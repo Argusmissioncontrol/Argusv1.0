@@ -1,0 +1,39 @@
+<Window x:Class="Argus.MissionControl.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ARGUS Mission Control"
+        Width="900"
+        Height="600"
+        Background="#0F151C"
+        Foreground="White"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+
+        <StackPanel
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center">
+
+            <TextBlock
+                Text="ARGUS"
+                FontSize="36"
+                FontWeight="Bold"
+                HorizontalAlignment="Center"/>
+
+            <TextBlock
+                Margin="0,15,0,0"
+                Text="Mission Control"
+                FontSize="22"
+                HorizontalAlignment="Center"/>
+
+            <TextBlock
+                Margin="0,40,0,0"
+                Text="Waiting for Elite Dangerous..."
+                FontSize="18"
+                HorizontalAlignment="Center"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>
