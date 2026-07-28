@@ -29,3 +29,38 @@ The Brain is responsible for evaluating the commander's situation and deciding w
 Result:
 
 Architecture now aligns with BRAIN.md and separates reasoning from presentation.
+
+2026-07-29
+
+Mission Control classified as a development and transparency interface, not the final ARGUS experience.
+
+Reason:
+
+The long-term product is intended to communicate primarily through voice and contextual interaction.
+
+Mission Control remains valuable for debugging, validation and showing what ARGUS currently believes.
+
+Result:
+
+Future development should avoid coupling ARGUS reasoning directly to the visual interface.
+2026-07-29
+
+ARGUS architecture divided into state, reasoning and domain expertise.
+
+Reason:
+
+CommanderState should represent facts about the commander and current game world.
+
+The ARGUS Brain should interpret those facts, decide what matters and determine whether anything should be communicated.
+
+Domain modules such as Exobiology should provide specialist knowledge rather than placing all domain logic inside the Brain.
+
+Result:
+
+Core stores state.
+
+Modules provide expertise.
+
+The Brain orchestrates and reasons.
+
+Mission Control, voice and overlays present the result.

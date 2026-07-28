@@ -1,29 +1,33 @@
-# ARGUS
+# ARGUS End Goal
 
-## Mission
+ARGUS is intended to become a persistent, context-aware Elite Dangerous companion.
 
-Build the definitive AI-powered Mission Control platform for Elite Dangerous.
+It should understand what the commander is doing, remember relevant past activity, consult specialist knowledge modules and decide when useful information should be presented.
 
-## Vision
+The final experience should feel less like a dashboard or notification system and more like a trusted crewmate.
 
-Provide every commander with a contextual AI co-pilot that understands gameplay, remembers discoveries, explains recommendations, and supports every playstyle.
+ARGUS should be capable of:
 
-## Motto
+- Understanding the commander's current situation
+- Maintaining a persistent model of commander state
+- Remembering relevant discoveries and preferences
+- Consulting domain modules such as Exobiology, Trading, Combat and Navigation
+- Forming conclusions with explicit confidence
+- Deciding when to speak and when to remain silent
+- Explaining recommendations when appropriate
+- Communicating primarily through natural voice
+- Supporting visual interfaces and overlays without depending on them
 
-ARGUS serves the Commander, not the playstyle.
+The journal is an input.
 
-## Current Milestone
+Mission Control is a development and transparency interface.
 
-0.2 — Pathfinder
+CommanderState is shared memory.
 
-## Current Objective
+Domain modules provide expertise.
 
-Create the first runnable desktop application capable of detecting Elite Dangerous and reading its journal.
-## Roadmap
+The ARGUS Brain interprets the situation and decides what should happen next.
 
-0.2 Pathfinder ✅
-0.3 Commander State 🚧
-0.4 Live Journal Monitoring
-0.5 Voice Prototype
-0.6 Exobiology Assistant
-1.0 Alpha
+The objective is not to tell the player how to play.
+
+ARGUS serves the commander, not the playstyle.
