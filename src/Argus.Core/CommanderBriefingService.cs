@@ -64,8 +64,8 @@ public class CommanderBriefingService
     root.TryGetProperty("StarSystem", out var systemProperty) &&
     systemProperty.ValueKind == JsonValueKind.String)
         {
-            _state.CurrentSystem = systemProperty.GetString()
-                ?? CommanderBriefing.Unknown;
+            _state.SetCurrentSystem(systemProperty.GetString()
+                ?? CommanderBriefing.Unknown);
 
             _briefing.System = _state.CurrentSystem;
         }
@@ -89,7 +89,7 @@ public class CommanderBriefingService
             dockedProperty.ValueKind is JsonValueKind.True or JsonValueKind.False &&
             dockedProperty.GetBoolean())
         {
-            _state.Status = CommanderStatus.Docked;
+            _state.SetStatus(CommanderStatus.Docked);
             _briefing.Status = FormatStatus(_state.Status);
         }
     }
@@ -106,14 +106,14 @@ public class CommanderBriefingService
 
     private void ProcessTouchdown(JsonElement root)
     {
-        _state.Status = CommanderStatus.Landed;
+        _state.SetStatus(CommanderStatus.Landed);
         _briefing.Status = FormatStatus(_state.Status);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
     systemProperty.ValueKind == JsonValueKind.String)
         {
-            _state.CurrentSystem = systemProperty.GetString()
-                ?? CommanderBriefing.Unknown;
+            _state.SetCurrentSystem(systemProperty.GetString()
+                ?? CommanderBriefing.Unknown);
 
             _briefing.System = _state.CurrentSystem;
         }
@@ -126,14 +126,14 @@ public class CommanderBriefingService
     }
     private void ProcessLiftoff(JsonElement root)
     {
-        _state.Status = CommanderStatus.Flying;
+        _state.SetStatus(CommanderStatus.Flying);
         _briefing.Status = FormatStatus(_state.Status);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
             systemProperty.ValueKind == JsonValueKind.String)
         {
-            _state.CurrentSystem = systemProperty.GetString()
-                ?? CommanderBriefing.Unknown;
+            _state.SetCurrentSystem(systemProperty.GetString()
+                 ?? CommanderBriefing.Unknown);
 
             _briefing.System = _state.CurrentSystem;
         }
@@ -147,14 +147,14 @@ public class CommanderBriefingService
 
     private void ProcessDocked(JsonElement root)
     {
-        _state.Status = CommanderStatus.Docked;
+        _state.SetStatus(CommanderStatus.Docked);
         _briefing.Status = FormatStatus(_state.Status);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
             systemProperty.ValueKind == JsonValueKind.String)
         {
-            _state.CurrentSystem = systemProperty.GetString()
-    ?? CommanderBriefing.Unknown;
+            _state.SetCurrentSystem(systemProperty.GetString()
+    ?? CommanderBriefing.Unknown);
 
             _briefing.System = _state.CurrentSystem;
         }
@@ -167,14 +167,14 @@ public class CommanderBriefingService
     }
     private void ProcessUndocked(JsonElement root)
     {
-        _state.Status = CommanderStatus.Flying;
+        _state.SetStatus(CommanderStatus.Flying);
         _briefing.Status = FormatStatus(_state.Status);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
     systemProperty.ValueKind == JsonValueKind.String)
         {
-            _state.CurrentSystem = systemProperty.GetString()
-                ?? CommanderBriefing.Unknown;
+            _state.SetCurrentSystem(systemProperty.GetString()
+                ?? CommanderBriefing.Unknown);
 
             _briefing.System = _state.CurrentSystem;
         }
@@ -187,14 +187,14 @@ public class CommanderBriefingService
     }
     private void ProcessFsdJump(JsonElement root)
     {
-        _state.Status = CommanderStatus.Flying;
+        _state.SetStatus(CommanderStatus.Flying);
         _briefing.Status = FormatStatus(_state.Status);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
             systemProperty.ValueKind == JsonValueKind.String)
         {
-            _state.CurrentSystem = systemProperty.GetString()
-                ?? CommanderBriefing.Unknown;
+            _state.SetCurrentSystem(systemProperty.GetString()
+                ?? CommanderBriefing.Unknown);
 
             _briefing.System = _state.CurrentSystem;
         }
@@ -203,14 +203,14 @@ public class CommanderBriefingService
     }
     private void ProcessSupercruiseEntry(JsonElement root)
     {
-        _state.Status = CommanderStatus.Supercruise;
+        _state.SetStatus(CommanderStatus.Supercruise);
         _briefing.Status = FormatStatus(_state.Status);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
             systemProperty.ValueKind == JsonValueKind.String)
         {
-            _state.CurrentSystem = systemProperty.GetString()
-                ?? CommanderBriefing.Unknown;
+            _state.SetCurrentSystem(systemProperty.GetString()
+                ?? CommanderBriefing.Unknown);
 
             _briefing.System = _state.CurrentSystem;
         }
@@ -219,7 +219,7 @@ public class CommanderBriefingService
     }
     private void ProcessSupercruiseExit(JsonElement root)
     {
-        _state.Status = CommanderStatus.Flying;
+        _state.SetStatus(CommanderStatus.Flying);
         _briefing.Status = FormatStatus(_state.Status);
 
         if (root.TryGetProperty("Body", out var bodyProperty) &&
@@ -230,7 +230,7 @@ public class CommanderBriefingService
     }
     private void ProcessApproachBody(JsonElement root)
     {
-        _state.Status = CommanderStatus.Supercruise;
+        _state.SetStatus(CommanderStatus.Supercruise);
         _briefing.Status = FormatStatus(_state.Status);
 
         if (root.TryGetProperty("Body", out var bodyProperty) &&
@@ -241,7 +241,7 @@ public class CommanderBriefingService
     }
     private void ProcessSellOrganicData(JsonElement root)
     {
-        _state.Activity = CommanderActivity.OrganicDataSold;
+        _state.SetActivity(CommanderActivity.OrganicDataSold);
         _briefing.Activity = FormatActivity(_state.Activity);
         _briefing.Species = "Completed";
         _briefing.Progress = "Sold";
@@ -329,12 +329,12 @@ public class CommanderBriefingService
 
     private void ProcessScanOrganic(JsonElement root)
     {
-        _state.Activity = CommanderActivity.BiologicalSampling;
+        _state.SetActivity(CommanderActivity.BiologicalSampling);
         _briefing.Activity = FormatActivity(_state.Activity);
 
         if (_briefing.Status == CommanderBriefing.Unknown)
         {
-            _state.Status = CommanderStatus.OnFoot;
+            _state.SetStatus(CommanderStatus.OnFoot);
             _briefing.Status = FormatStatus(_state.Status);
         }
 
@@ -363,17 +363,18 @@ public class CommanderBriefingService
         if (root.TryGetProperty("SRV", out var srvProperty) &&
             srvProperty.ValueKind is JsonValueKind.True or JsonValueKind.False)
         {
-            _state.Status = srvProperty.GetBoolean()
-                ? CommanderStatus.SRV
-                : CommanderStatus.InShip;
+            _state.SetStatus(
+    srvProperty.GetBoolean()
+        ? CommanderStatus.SRV
+        : CommanderStatus.InShip
+);
 
             _briefing.Status = FormatStatus(_state.Status);
-
         }
     }
     private void ProcessDisembark(JsonElement root)
     {
-        _state.Status = CommanderStatus.OnFoot;
+        _state.SetStatus(CommanderStatus.OnFoot);
         _briefing.Status = FormatStatus(_state.Status);
     }
     private static string FormatStatus(CommanderStatus status)
