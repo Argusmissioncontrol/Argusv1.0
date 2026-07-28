@@ -389,18 +389,33 @@ The intended final experience is primarily conversational and voice-driven.
 
 Mission Control is currently used to validate state and make ARGUS reasoning visible during development.
 
+
+Session Summary
+---------------
 Completed:
-- Removed duplicate CommanderState
-- Added encapsulated state mutation methods
-- Migrated all service assignments
-- Verified no direct state mutation remains
+- Introduced SetActivity() helper to centralize activity state transitions.
+- Introduced SetStatus() helper to centralize status state transitions.
+- Refactored all CommanderBriefingService status updates to use SetStatus().
+- Refactored all CommanderBriefingService activity updates to use SetActivity().
+- Removed OrganicDataSold from CommanderActivity.
+- CommanderActivity now represents persistent commander activity rather than transient journal events.
+- FSDJump now clears CommanderActivity.
+- SellOrganicData now clears CommanderActivity.
+- Verified no direct status/activity mutations remain in CommanderBriefingService.
+- Full solution builds successfully.
+
+Architecture Decisions:
+- Journal events are not commander activities.
+- CommanderStatus and CommanderActivity now have dedicated transition helpers.
+- CommanderState remains the single authoritative state model.
 
 Next Exact Step:
-- Define CommanderActivity semantics and vocabulary before implementing new inference rules
+- Review CommanderActivity lifecycle for remaining transitions.
+- Decide whether docking should preserve or clear activity.
+- Continue reducing duplication only where it improves clarity.
 
 Validation:
-- Full solution build successful
-- Git working tree clean
-- Branch pushed
+- dotnet build: PASS
+- Working functionality preserved
 
 See `PROJECT.md` for the full project objective.

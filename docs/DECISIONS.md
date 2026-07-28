@@ -64,3 +64,14 @@ Modules provide expertise.
 The Brain orchestrates and reasons.
 
 Mission Control, voice and overlays present the result.
+
+CommanderActivity Semantics
+
+Decision:
+CommanderActivity represents the commander's current ongoing activity,
+not the last journal event observed.
+
+Consequences:
+- OrganicDataSold removed from CommanderActivity.
+- SellOrganicData ends BiologicalSampling.
+- Future activities (Mining, Trading, Combat, etc.) should follow the same lifecycle.

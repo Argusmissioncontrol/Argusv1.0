@@ -89,8 +89,7 @@ public class CommanderBriefingService
             dockedProperty.ValueKind is JsonValueKind.True or JsonValueKind.False &&
             dockedProperty.GetBoolean())
         {
-            _state.SetStatus(CommanderStatus.Docked);
-            _briefing.Status = FormatStatus(_state.Status);
+            SetStatus(CommanderStatus.Docked);
         }
     }
 
@@ -106,8 +105,7 @@ public class CommanderBriefingService
 
     private void ProcessTouchdown(JsonElement root)
     {
-        _state.SetStatus(CommanderStatus.Landed);
-        _briefing.Status = FormatStatus(_state.Status);
+        SetStatus(CommanderStatus.Landed);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
     systemProperty.ValueKind == JsonValueKind.String)
@@ -126,8 +124,7 @@ public class CommanderBriefingService
     }
     private void ProcessLiftoff(JsonElement root)
     {
-        _state.SetStatus(CommanderStatus.Flying);
-        _briefing.Status = FormatStatus(_state.Status);
+        SetStatus(CommanderStatus.Flying);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
             systemProperty.ValueKind == JsonValueKind.String)
@@ -147,8 +144,7 @@ public class CommanderBriefingService
 
     private void ProcessDocked(JsonElement root)
     {
-        _state.SetStatus(CommanderStatus.Docked);
-        _briefing.Status = FormatStatus(_state.Status);
+        SetStatus(CommanderStatus.Docked);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
             systemProperty.ValueKind == JsonValueKind.String)
@@ -167,8 +163,7 @@ public class CommanderBriefingService
     }
     private void ProcessUndocked(JsonElement root)
     {
-        _state.SetStatus(CommanderStatus.Flying);
-        _briefing.Status = FormatStatus(_state.Status);
+        SetStatus(CommanderStatus.Flying);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
     systemProperty.ValueKind == JsonValueKind.String)
@@ -187,24 +182,26 @@ public class CommanderBriefingService
     }
     private void ProcessFsdJump(JsonElement root)
     {
-        _state.SetStatus(CommanderStatus.Flying);
+        SetStatus(CommanderStatus.Flying);
+        SetActivity(CommanderActivity.Unknown);
+
         _briefing.Status = FormatStatus(_state.Status);
+        _briefing.Activity = FormatActivity(_state.Activity);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
             systemProperty.ValueKind == JsonValueKind.String)
         {
-            _state.SetCurrentSystem(systemProperty.GetString()
-                ?? CommanderBriefing.Unknown);
+            _state.SetCurrentSystem(
+                systemProperty.GetString()
+                    ?? CommanderBriefing.Unknown
+            );
 
             _briefing.System = _state.CurrentSystem;
         }
-
-        _briefing.Location = "In system";
     }
     private void ProcessSupercruiseEntry(JsonElement root)
     {
-        _state.SetStatus(CommanderStatus.Supercruise);
-        _briefing.Status = FormatStatus(_state.Status);
+        SetStatus(CommanderStatus.Supercruise);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
             systemProperty.ValueKind == JsonValueKind.String)
@@ -219,8 +216,7 @@ public class CommanderBriefingService
     }
     private void ProcessSupercruiseExit(JsonElement root)
     {
-        _state.SetStatus(CommanderStatus.Flying);
-        _briefing.Status = FormatStatus(_state.Status);
+        SetStatus(CommanderStatus.Flying);
 
         if (root.TryGetProperty("Body", out var bodyProperty) &&
             bodyProperty.ValueKind == JsonValueKind.String)
@@ -230,8 +226,7 @@ public class CommanderBriefingService
     }
     private void ProcessApproachBody(JsonElement root)
     {
-        _state.SetStatus(CommanderStatus.Supercruise);
-        _briefing.Status = FormatStatus(_state.Status);
+        SetStatus(CommanderStatus.Supercruise);
 
         if (root.TryGetProperty("Body", out var bodyProperty) &&
             bodyProperty.ValueKind == JsonValueKind.String)
@@ -241,7 +236,7 @@ public class CommanderBriefingService
     }
     private void ProcessSellOrganicData(JsonElement root)
     {
-       
+        SetActivity(CommanderActivity.Unknown);
         _briefing.Species = "Completed";
         _briefing.Progress = "Sold";
     }
@@ -328,13 +323,11 @@ public class CommanderBriefingService
 
     private void ProcessScanOrganic(JsonElement root)
     {
-        _state.SetActivity(CommanderActivity.BiologicalSampling);
-        _briefing.Activity = FormatActivity(_state.Activity);
+        SetActivity(CommanderActivity.BiologicalSampling);
 
         if (_briefing.Status == CommanderBriefing.Unknown)
         {
-            _state.SetStatus(CommanderStatus.OnFoot);
-            _briefing.Status = FormatStatus(_state.Status);
+            SetStatus(CommanderStatus.OnFoot);
         }
 
         if (root.TryGetProperty("Species_Localised", out var speciesProperty) &&
@@ -362,7 +355,7 @@ public class CommanderBriefingService
         if (root.TryGetProperty("SRV", out var srvProperty) &&
             srvProperty.ValueKind is JsonValueKind.True or JsonValueKind.False)
         {
-            _state.SetStatus(
+            SetStatus(
     srvProperty.GetBoolean()
         ? CommanderStatus.SRV
         : CommanderStatus.InShip
@@ -373,9 +366,19 @@ public class CommanderBriefingService
     }
     private void ProcessDisembark(JsonElement root)
     {
-        _state.SetStatus(CommanderStatus.OnFoot);
-        _briefing.Status = FormatStatus(_state.Status);
+        SetStatus(CommanderStatus.OnFoot);
     }
+    private void SetStatus(CommanderStatus status)
+    {
+        _state.SetStatus(status);
+        _briefing.Status = FormatStatus(status);
+    }
+    private void SetActivity(CommanderActivity activity)
+    {
+        _state.SetActivity(activity);
+        _briefing.Activity = FormatActivity(activity);
+    }
+
     private static string FormatStatus(CommanderStatus status)
     {
         return status switch
@@ -395,7 +398,7 @@ public class CommanderBriefingService
         return activity switch
         {
             CommanderActivity.BiologicalSampling => "Biological sampling",
-           
+
             _ => CommanderBriefing.Unknown
         };
     }
