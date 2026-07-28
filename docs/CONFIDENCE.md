@@ -34,3 +34,6 @@ Every recommendation must include:
 - reason;
 - confidence level;
 - evidence source.
+
+
+28/7/2026: First successful test run, ladies and gentlemen Argus 1.0 Mission Control is officially online
