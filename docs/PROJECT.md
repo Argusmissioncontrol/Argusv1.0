@@ -19,3 +19,11 @@ ARGUS serves the Commander, not the playstyle.
 ## Current Objective
 
 Create the first runnable desktop application capable of detecting Elite Dangerous and reading its journal.
+## Roadmap
+
+0.2 Pathfinder ✅
+0.3 Commander State 🚧
+0.4 Live Journal Monitoring
+0.5 Voice Prototype
+0.6 Exobiology Assistant
+1.0 Alpha

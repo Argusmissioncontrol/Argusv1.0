@@ -3,21 +3,19 @@
 ```
 ARGUS
 
-├── Argus.Core
-│   Shared models and business logic
-│
-├── Argus.Data
-│   SQLite access and persistence
-│
-├── Argus.Elite
-│   Elite Dangerous journal integration
-│
-├── Argus.Modules.Exobiology
-│   Exobiology features
-│
-└── Argus.MissionControl
-    Desktop application
-```
+Elite Journal
+        │
+        ▼
+Journal Reader
+        │
+        ▼
+CommanderState
+        │
+        ▼
+CommanderBriefing
+        │
+        ▼
+Mission Control UI
 
 ## Rule
 

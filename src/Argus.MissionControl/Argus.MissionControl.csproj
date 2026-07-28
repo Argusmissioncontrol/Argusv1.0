@@ -11,5 +11,7 @@
     <RootNamespace>Argus.MissionControl</RootNamespace>
     <Version>0.2.0</Version>
   </PropertyGroup>
-
+<ItemGroup>
+    <ProjectReference Include="..\Argus.Core\Argus.Core.csproj" />
+</ItemGroup>
 </Project>
