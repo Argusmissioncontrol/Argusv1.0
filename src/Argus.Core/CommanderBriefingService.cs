@@ -199,6 +199,7 @@ public class CommanderBriefingService
             _briefing.System = _state.CurrentSystem;
         }
     }
+
     private void ProcessSupercruiseEntry(JsonElement root)
     {
         SetStatus(CommanderStatus.Supercruise);
@@ -214,6 +215,7 @@ public class CommanderBriefingService
 
         _briefing.Location = "In system";
     }
+
     private void ProcessSupercruiseExit(JsonElement root)
     {
         SetStatus(CommanderStatus.Flying);
@@ -233,6 +235,10 @@ public class CommanderBriefingService
         {
             _briefing.Location = bodyProperty.GetString();
         }
+    }
+    private void ProcessLaunchSRV(JsonElement root)
+    {
+        SetStatus(CommanderStatus.SRV);
     }
     private void ProcessSellOrganicData(JsonElement root)
     {
@@ -258,12 +264,20 @@ public class CommanderBriefingService
             _briefing.Status == CommanderBriefing.Unknown)
         {
             ProcessEmbark(root);
+
         }
         if (eventName == "Disembark" &&
                     _briefing.Status == CommanderBriefing.Unknown)
         {
             ProcessDisembark(root);
+
         }
+
+        if (eventName == "LaunchSRV")
+        {
+            ProcessLaunchSRV(root);
+        }
+
         if (eventName == "Touchdown" &&
                     _briefing.Status == CommanderBriefing.Unknown)
         {
@@ -350,20 +364,23 @@ public class CommanderBriefingService
             };
         }
     }
+
     private void ProcessEmbark(JsonElement root)
     {
         if (root.TryGetProperty("SRV", out var srvProperty) &&
             srvProperty.ValueKind is JsonValueKind.True or JsonValueKind.False)
         {
             SetStatus(
-    srvProperty.GetBoolean()
-        ? CommanderStatus.SRV
-        : CommanderStatus.InShip
-);
-
-            _briefing.Status = FormatStatus(_state.Status);
+                srvProperty.GetBoolean()
+                    ? CommanderStatus.SRV
+                    : CommanderStatus.InShip
+            );
         }
+
+
+        _briefing.Status = FormatStatus(_state.Status);
     }
+
     private void ProcessDisembark(JsonElement root)
     {
         SetStatus(CommanderStatus.OnFoot);
