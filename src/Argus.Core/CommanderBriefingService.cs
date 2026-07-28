@@ -241,8 +241,7 @@ public class CommanderBriefingService
     }
     private void ProcessSellOrganicData(JsonElement root)
     {
-        _state.SetActivity(CommanderActivity.OrganicDataSold);
-        _briefing.Activity = FormatActivity(_state.Activity);
+       
         _briefing.Species = "Completed";
         _briefing.Progress = "Sold";
     }
@@ -396,7 +395,7 @@ public class CommanderBriefingService
         return activity switch
         {
             CommanderActivity.BiologicalSampling => "Biological sampling",
-            CommanderActivity.OrganicDataSold => "Organic data sold",
+           
             _ => CommanderBriefing.Unknown
         };
     }

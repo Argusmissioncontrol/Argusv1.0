@@ -15,6 +15,5 @@ public enum CommanderStatus
 public enum CommanderActivity
 {
     Unknown,
-    BiologicalSampling,
-    OrganicDataSold
+    BiologicalSampling
 }

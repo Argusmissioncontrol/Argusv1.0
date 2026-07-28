@@ -389,4 +389,18 @@ The intended final experience is primarily conversational and voice-driven.
 
 Mission Control is currently used to validate state and make ARGUS reasoning visible during development.
 
+Completed:
+- Removed duplicate CommanderState
+- Added encapsulated state mutation methods
+- Migrated all service assignments
+- Verified no direct state mutation remains
+
+Next Exact Step:
+- Define CommanderActivity semantics and vocabulary before implementing new inference rules
+
+Validation:
+- Full solution build successful
+- Git working tree clean
+- Branch pushed
+
 See `PROJECT.md` for the full project objective.
