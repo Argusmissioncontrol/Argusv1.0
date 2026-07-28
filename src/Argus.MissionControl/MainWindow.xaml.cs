@@ -1,3 +1,5 @@
+
+using System.Windows.Threading;
 using Argus.Core;
 using System.Linq;
 using System.Text.Json;
@@ -10,13 +12,20 @@ namespace Argus.MissionControl;
 
 public partial class MainWindow : Window
 {
+    private readonly CommanderBriefingService _briefingService = new();
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
-
+    private readonly DispatcherTimer _journalTimer = new();
+    private string? _activeJournalPath;
     public MainWindow()
     {
+
         InitializeComponent();
+        _journalTimer.Interval = TimeSpan.FromSeconds(2);
+        _journalTimer.Tick += (_, _) => CheckJournalDirectory();
+        
         CheckJournalDirectory();
+        _journalTimer.Start();
     }
 
     private void CheckJournalDirectory()
@@ -41,6 +50,7 @@ public partial class MainWindow : Window
             "Welcome, Commander.";
 
         var newestJournal = _journalLocator.FindNewestJournal();
+        _activeJournalPath = newestJournal;
 
         var lastJournalLine = newestJournal is null
             ? null
@@ -67,8 +77,7 @@ public partial class MainWindow : Window
             ? Enumerable.Empty<string>()
             : _journalReader.ReadAllLines(newestJournal);
 
-        var briefingService = new CommanderBriefingService();
-        var briefing = briefingService.Build(journalLines);
+        var briefing = _briefingService.Build(journalLines);
 
         var journalLineCount = journalLines.Count();
 
@@ -85,7 +94,7 @@ public partial class MainWindow : Window
            "ScanOrganic",
            "SellOrganicData"
 };
-       
+
 
         if (newestJournal is null)
         {
