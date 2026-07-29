@@ -26,25 +26,66 @@ public class CommanderBriefingServiceTests
         Assert.Equal("Biological sampling", briefing.Activity);
     }
 
+
+    [Fact]
+    public void Build_DoesNotRestoreFlyingAfterDisembarkingOnSurface()
+    {
+        var journal = new[]
+            {
+        """
+        {
+            "event":"SupercruiseExit",
+            "Body":"Test Body"
+        }
+        """,
+
+        """
+        {
+            "event":"Touchdown",
+            "StarSystem":"Test System",
+            "Body":"Test Body"
+        }
+        """,
+
+        """
+        {
+            "event":"LaunchSRV"
+        }
+        """,
+
+        """
+        {
+            "event":"Disembark"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("On foot", briefing.Status);
+    }
+
     [Fact]
     public void Build_DoesNotResumeBiologicalSamplingAfterSellingOrganicData()
     {
         var journal = new[]
         {
-            """
-            {
-                "event":"ScanOrganic",
-                "Species_Localised":"Test Species",
-                "ScanType":"Log"
-            }
-            """,
+        """
+        {
+            "event":"ScanOrganic",
+            "Species_Localised":"Test Species",
+            "ScanType":"Log"
+        }
+        """,
 
-            """
-            {
-                "event":"SellOrganicData"
-            }
-            """
-        };
+        """
+        {
+            "event":"SellOrganicData"
+        }
+        """
+    };
 
         var service = new CommanderBriefingService();
 
@@ -53,3 +94,4 @@ public class CommanderBriefingServiceTests
         Assert.Equal("Unknown", briefing.Activity);
     }
 }
+

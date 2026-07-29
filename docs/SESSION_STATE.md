@@ -360,3 +360,32 @@ Current regression tests:
 These establish the Arrange → Act → Assert testing pattern for future CommanderBriefing reconstruction tests.
 
 The second test permanently protects against the previously fixed activity resurrection bug.
+
+### Phase 1.5 Live Validation
+
+Live Elite Dangerous validation performed.
+
+Confirmed:
+
+- Mission Control overlay usable in-game.
+- Live journal polling working.
+- System reconstruction working.
+- Location reconstruction working.
+- Ship/SRV/OnFoot transitions working.
+- Flight/Supercruise/Landed transitions working.
+- BiologicalSampling activity reconstruction working.
+- Species reconstruction working.
+
+Outstanding issues:
+
+- Progress (1/3, 2/3, 3/3) no longer displayed in Mission Control despite reconstruction existing.
+- Status incorrectly returns to Flying after disembarking following a landing sequence.
+- Startup still requires first journal trigger before status reconstruction.
+- Overlay currently captures mouse cursor; future overlay should become non-interactive/click-through.
+
+Overall result:
+
+Phase 1.5 highly successful.
+
+CommanderBriefing reconstruction continues to prove reliable.
+One status reconstruction edge case identified for investigation.

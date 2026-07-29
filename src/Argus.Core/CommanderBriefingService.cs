@@ -224,9 +224,13 @@ public class CommanderBriefingService
 
     private void ProcessSupercruiseExit(JsonElement root)
     {
-        SetStatus(CommanderStatus.Flying);
+        if (_briefing.Status == CommanderBriefing.Unknown)
+        {
+            SetStatus(CommanderStatus.Flying);
+        }
 
-        if (root.TryGetProperty("Body", out var bodyProperty) &&
+        if (_briefing.Location == CommanderBriefing.Unknown &&
+            root.TryGetProperty("Body", out var bodyProperty) &&
             bodyProperty.ValueKind == JsonValueKind.String)
         {
             _briefing.Location = bodyProperty.GetString();
