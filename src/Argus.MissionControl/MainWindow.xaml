@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="ARGUS Mission Control"
         Width="420"
-        Height="300"
+        Height="340"
         Background="#E6080808"
         Foreground="White"
         WindowStartupLocation="CenterScreen"
@@ -67,11 +67,12 @@
                         Margin="0,0,0,10"/>
 
                     <TextBlock
-                        x:Name="ActiveJournalText"
-                        FontSize="14"
-                        Foreground="White"
-                        TextAlignment="Left"
-                        TextWrapping="Wrap"/>
+                       <TextBlock
+    x:Name="ActiveJournalText"
+    FontSize="14"
+    Foreground="White"
+    TextAlignment="Center"
+    TextWrapping="Wrap"/>
 
                 </StackPanel>
 
