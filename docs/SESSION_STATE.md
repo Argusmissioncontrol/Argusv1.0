@@ -640,3 +640,33 @@ The first implementation target remains:
 Static vector emblem.
 
 Visual validation will be performed on the Home PC.
+
+Operation Bedrock Complete
+Completed
+Refactored CommanderBriefingService reconstruction lifetime.
+Build() now creates a fresh CommanderBriefing and CommanderState on every invocation.
+Eliminated shared reconstruction state between successive builds.
+CommanderBriefing now initializes all public properties to Unknown, removing dependence on manual initialization.
+Added regression tests verifying:
+independent CommanderBriefing snapshots
+no state leakage between consecutive Build() calls
+Resolved nullable reference warnings introduced during the refactor.
+Test project successfully executed and all tests passing.
+
+CommanderBriefingService is intentionally reusable.
+
+The journal is the source of truth.
+
+Each Build() reconstructs commander state from scratch and returns a new immutable snapshot for consumers.
+
+No reconstruction state is retained between Build() calls.
+
+Build: PASS
+Tests: PASS
+Architecture: Bedrock complete
+
+Resume ARGUS visual identity work.
+
+Redesign MainWindow composition before implementing emblem geometry, animations, or visual effects.
+
+Discovered that Argus.Core.Tests was not included in Argus.slnx. Added the test project to the solution so solution-wide test execution now validates the Core automatically.
