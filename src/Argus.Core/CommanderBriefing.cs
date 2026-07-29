@@ -9,11 +9,12 @@ public class CommanderBriefing
     public const string Landed = "Landed";
     public const string OnFoot = "On foot";
 
-public CommanderStatus State { get; set; } = CommanderStatus.Unknown;
-    public string? Status { get; set; }
-    public string? Location { get; set; }
-    public string? System { get; set; }
-    public string? Activity { get; set; }
-    public string? Species { get; set; }
-    public string? Progress { get; set; }
+    public CommanderStatus State { get; set; } = CommanderStatus.Unknown;
+
+    public string Status { get; set; } = Unknown;
+    public string Location { get; set; } = Unknown;
+    public string System { get; set; } = Unknown;
+    public string Activity { get; set; } = Unknown;
+    public string Species { get; set; } = Unknown;
+    public string Progress { get; set; } = Unknown;
 }

@@ -5,18 +5,14 @@ namespace Argus.Core;
 
 public class CommanderBriefingService
 {
-    private readonly CommanderBriefing _briefing = new();
-    private readonly CommanderState _state = new();
+    private CommanderBriefing _briefing = new();
+    private CommanderState _state = new();
     private bool _activityResolved;
 
     public CommanderBriefing Build(IEnumerable<string> journalLines)
     {
-        _briefing.Status = CommanderBriefing.Unknown;
-        _briefing.Activity = CommanderBriefing.Unknown;
-        _briefing.Location = CommanderBriefing.Unknown;
-        _briefing.System = CommanderBriefing.Unknown;
-        _briefing.Species = CommanderBriefing.Unknown;
-        _briefing.Progress = CommanderBriefing.Unknown;
+        _briefing = new CommanderBriefing();
+        _state = new CommanderState();
         _activityResolved = false;
 
         foreach (var line in journalLines.Reverse())
@@ -66,31 +62,39 @@ public class CommanderBriefingService
     }
     private void ProcessLocation(JsonElement root)
     {
-        if (_briefing.System == "Unknown" &&
-    root.TryGetProperty("StarSystem", out var systemProperty) &&
-    systemProperty.ValueKind == JsonValueKind.String)
+        if (_briefing.System == CommanderBriefing.Unknown &&
+            root.TryGetProperty("StarSystem", out var systemProperty) &&
+            systemProperty.ValueKind == JsonValueKind.String)
         {
-            _state.SetCurrentSystem(systemProperty.GetString()
-                ?? CommanderBriefing.Unknown);
+            _state.SetCurrentSystem(
+                systemProperty.GetString()
+                ?? CommanderBriefing.Unknown
+            );
 
-            _briefing.System = _state.CurrentSystem;
+            _briefing.System =
+                _state.CurrentSystem
+                ?? CommanderBriefing.Unknown;
         }
 
-        if (_briefing.Location == "Unknown")
+        if (_briefing.Location == CommanderBriefing.Unknown)
         {
             if (root.TryGetProperty("StationName", out var stationProperty) &&
                 stationProperty.ValueKind == JsonValueKind.String)
             {
-                _briefing.Location = stationProperty.GetString();
+                _briefing.Location =
+                    stationProperty.GetString()
+                    ?? CommanderBriefing.Unknown;
             }
             else if (root.TryGetProperty("Body", out var bodyProperty) &&
                      bodyProperty.ValueKind == JsonValueKind.String)
             {
-                _briefing.Location = bodyProperty.GetString();
+                _briefing.Location =
+                    bodyProperty.GetString()
+                    ?? CommanderBriefing.Unknown;
             }
         }
 
-        if (_briefing.Status == "Unknown" &&
+        if (_briefing.Status == CommanderBriefing.Unknown &&
             root.TryGetProperty("Docked", out var dockedProperty) &&
             dockedProperty.ValueKind is JsonValueKind.True or JsonValueKind.False &&
             dockedProperty.GetBoolean())
@@ -98,7 +102,6 @@ public class CommanderBriefingService
             SetStatus(CommanderStatus.Docked);
         }
     }
-
     private bool BriefingComplete()
     {
         return _briefing.Status != "Unknown"
@@ -119,13 +122,17 @@ public class CommanderBriefingService
             _state.SetCurrentSystem(systemProperty.GetString()
                 ?? CommanderBriefing.Unknown);
 
-            _briefing.System = _state.CurrentSystem;
+            _briefing.System =
+    _state.CurrentSystem
+    ?? CommanderBriefing.Unknown;
         }
 
         if (root.TryGetProperty("Body", out var bodyProperty) &&
             bodyProperty.ValueKind == JsonValueKind.String)
         {
-            _briefing.Location = bodyProperty.GetString();
+            _briefing.Location =
+    bodyProperty.GetString()
+    ?? CommanderBriefing.Unknown;
         }
     }
     private void ProcessLiftoff(JsonElement root)
@@ -138,13 +145,17 @@ public class CommanderBriefingService
             _state.SetCurrentSystem(systemProperty.GetString()
                  ?? CommanderBriefing.Unknown);
 
-            _briefing.System = _state.CurrentSystem;
+            _briefing.System =
+    _state.CurrentSystem
+    ?? CommanderBriefing.Unknown;
         }
 
         if (root.TryGetProperty("Body", out var bodyProperty) &&
             bodyProperty.ValueKind == JsonValueKind.String)
         {
-            _briefing.Location = bodyProperty.GetString();
+            _briefing.Location =
+    bodyProperty.GetString()
+    ?? CommanderBriefing.Unknown;
         }
     }
 
@@ -158,13 +169,17 @@ public class CommanderBriefingService
             _state.SetCurrentSystem(systemProperty.GetString()
     ?? CommanderBriefing.Unknown);
 
-            _briefing.System = _state.CurrentSystem;
+            _briefing.System =
+    _state.CurrentSystem
+    ?? CommanderBriefing.Unknown;
         }
 
         if (root.TryGetProperty("StationName", out var stationProperty) &&
             stationProperty.ValueKind == JsonValueKind.String)
         {
-            _briefing.Location = stationProperty.GetString();
+            _briefing.Location =
+    stationProperty.GetString()
+    ?? CommanderBriefing.Unknown;
         }
     }
     private void ProcessUndocked(JsonElement root)
@@ -177,13 +192,17 @@ public class CommanderBriefingService
             _state.SetCurrentSystem(systemProperty.GetString()
                 ?? CommanderBriefing.Unknown);
 
-            _briefing.System = _state.CurrentSystem;
+            _briefing.System =
+    _state.CurrentSystem
+    ?? CommanderBriefing.Unknown;
         }
 
         if (root.TryGetProperty("StationName", out var stationProperty) &&
             stationProperty.ValueKind == JsonValueKind.String)
         {
-            _briefing.Location = stationProperty.GetString();
+            _briefing.Location =
+    stationProperty.GetString()
+    ?? CommanderBriefing.Unknown;
         }
     }
     private void ProcessFsdJump(JsonElement root)
@@ -202,7 +221,9 @@ public class CommanderBriefingService
                     ?? CommanderBriefing.Unknown
             );
 
-            _briefing.System = _state.CurrentSystem;
+            _briefing.System =
+    _state.CurrentSystem
+    ?? CommanderBriefing.Unknown;
         }
     }
 
@@ -216,7 +237,9 @@ public class CommanderBriefingService
             _state.SetCurrentSystem(systemProperty.GetString()
                 ?? CommanderBriefing.Unknown);
 
-            _briefing.System = _state.CurrentSystem;
+            _briefing.System =
+    _state.CurrentSystem
+    ?? CommanderBriefing.Unknown;
         }
 
         _briefing.Location = "In system";
@@ -233,7 +256,9 @@ public class CommanderBriefingService
             root.TryGetProperty("Body", out var bodyProperty) &&
             bodyProperty.ValueKind == JsonValueKind.String)
         {
-            _briefing.Location = bodyProperty.GetString();
+            _briefing.Location =
+    bodyProperty.GetString()
+    ?? CommanderBriefing.Unknown;
         }
     }
     private void ProcessApproachBody(JsonElement root)
@@ -243,7 +268,9 @@ public class CommanderBriefingService
         if (root.TryGetProperty("Body", out var bodyProperty) &&
             bodyProperty.ValueKind == JsonValueKind.String)
         {
-            _briefing.Location = bodyProperty.GetString();
+            _briefing.Location =
+    bodyProperty.GetString()
+    ?? CommanderBriefing.Unknown;
         }
     }
     private void ProcessLaunchSRV(JsonElement root)
@@ -383,7 +410,9 @@ public class CommanderBriefingService
         if (root.TryGetProperty("Species_Localised", out var speciesProperty) &&
             speciesProperty.ValueKind == JsonValueKind.String)
         {
-            _briefing.Species = speciesProperty.GetString();
+            _briefing.Species =
+    speciesProperty.GetString()
+    ?? CommanderBriefing.Unknown;
         }
 
         if (root.TryGetProperty("ScanType", out var scanTypeProperty) &&
