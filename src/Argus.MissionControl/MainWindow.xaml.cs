@@ -2,8 +2,6 @@ using System.Windows.Input;
 using System.Windows.Threading;
 using Argus.Core;
 using System.Linq;
-using System.Text.Json;
-using System.IO;
 using System.Windows;
 using Argus.MissionControl.Services;
 using Argus.Core.Journal;
@@ -25,7 +23,6 @@ public partial class MainWindow : Window
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
     private readonly DispatcherTimer _journalTimer = new();
-    private string? _activeJournalPath;
     public MainWindow()
     {
 
@@ -39,9 +36,6 @@ public partial class MainWindow : Window
 
     private void CheckJournalDirectory()
     {
-        var journalDirectory =
-            _journalLocator.GetDefaultJournalDirectory();
-
         JournalPathText.Text = "All systems Nominal";
 
         if (!_journalLocator.JournalDirectoryExists())
@@ -59,28 +53,7 @@ public partial class MainWindow : Window
             "Welcome, Commander.";
 
         var newestJournal = _journalLocator.FindNewestJournal();
-        _activeJournalPath = newestJournal;
-
-        var lastJournalLine = newestJournal is null
-            ? null
-            : _journalReader.ReadLastLine(newestJournal);
-
-        string? lastEventName = null;
-
-        if (lastJournalLine is not null)
-        {
-            using JsonDocument journalEvent =
-                JsonDocument.Parse(lastJournalLine);
-
-            lastEventName =
-                journalEvent.RootElement
-                    .GetProperty("event")
-                    .GetString();
-        }
-
-        var lastModified = newestJournal is null
-            ? null
-            : _journalReader.GetLastModifiedTime(newestJournal);
+    
 
         var journalLines = newestJournal is null
             ? Enumerable.Empty<string>()
@@ -88,21 +61,6 @@ public partial class MainWindow : Window
 
         var briefing = _briefingService.Build(journalLines);
 
-        var journalLineCount = journalLines.Count();
-
-        var meaningfulEventNames = new[]
-        {
-           "Location",
-           "FSDJump",
-           "ApproachBody",
-           "SupercruiseExit",
-           "Touchdown",
-           "Liftoff",
-           "Docked",
-           "Undocked",
-           "ScanOrganic",
-           "SellOrganicData"
-};
 
 
         if (newestJournal is null)
