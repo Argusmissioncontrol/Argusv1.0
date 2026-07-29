@@ -920,7 +920,7 @@ OnFoot → SRV;
 
 SRV → OnFoot;
 
-ship/SRV/on-foot reconstruction generally working;
+ship/SRV/on-foot reconstruction generally working; # RESOLVED #
 
 on-foot no longer incorrectly displaying as Flying;
 
@@ -951,6 +951,12 @@ Confirmed:
 first ScanOrganic populates Biological Sampling activity;
 
 species reconstruction works;
+
+Live validation confirms complete ship ↔ SRV ↔ on-foot transitions;
+
+The previous "Flying after SRV disembark" reconstruction defect has been resolved.Flight;
+
+landing, and supercruise transitions verified in live gameplay;
 
 progress reconstruction exists;
 

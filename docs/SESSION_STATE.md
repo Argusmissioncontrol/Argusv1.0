@@ -440,11 +440,7 @@ A static, scalable, vector-based ARGUS emblem that compiles and renders correctl
 
 Pending live validation
 
-Verify Disembark → OnFoot reconstruction in Elite.
-
-Verify overlay click-through behaviour in Elite.
-
-Verify DockSRV → InShip live behaviour if it has not yet been explicitly recorded as passed.
+Verify overlay click-through behaviour in Elite. (currently failing)
 
 Do not block the documentation commit on these checks.
 
@@ -457,6 +453,8 @@ No confirmed active software defect is currently recorded.
 Items requiring verification rather than assumed defects:
 
 immediate startup reconstruction still waits for the first journal trigger;
+
+Startup continuity / last-known-state persistence # RESOLVED # or as my partner would say "Technically, what we've implemented is continuity within a running ARGUS instance across Elite journal sessions. We haven't yet added disk persistence if ARGUS itself is closed and restarted."
 
 pending live validation items above;
 
