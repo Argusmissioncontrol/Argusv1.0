@@ -2,7 +2,10 @@
 
 ## Purpose
 
-The ARGUS Brain is responsible for transforming raw information into useful recommendations.
+
+The ARGUS Brain transforms observations into understanding.
+
+Recommendations are one possible result of that understanding.
 
 It does not read Elite Dangerous journals directly.
 

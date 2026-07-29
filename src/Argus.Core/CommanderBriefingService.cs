@@ -7,6 +7,7 @@ public class CommanderBriefingService
 {
     private readonly CommanderBriefing _briefing = new();
     private readonly CommanderState _state = new();
+    private bool _activityResolved;
 
     public CommanderBriefing Build(IEnumerable<string> journalLines)
     {
@@ -16,6 +17,7 @@ public class CommanderBriefingService
         _briefing.System = CommanderBriefing.Unknown;
         _briefing.Species = CommanderBriefing.Unknown;
         _briefing.Progress = CommanderBriefing.Unknown;
+        _activityResolved = false;
 
         foreach (var line in journalLines.Reverse())
         {
@@ -58,6 +60,10 @@ public class CommanderBriefingService
         return _briefing;
     }
 
+    private void ProcessMaterialCollected(JsonElement root)
+    {
+        SetActivity(CommanderActivity.MaterialProspecting);
+    }
     private void ProcessLocation(JsonElement root)
     {
         if (_briefing.System == "Unknown" &&
@@ -253,15 +259,17 @@ public class CommanderBriefingService
     private void DispatchEvent(string eventName, JsonElement root)
     {
         if (eventName == "ScanOrganic" &&
-            _briefing.Activity == CommanderBriefing.Unknown)
+     !_activityResolved)
         {
             ProcessScanOrganic(root);
+            _activityResolved = true;
         }
 
         if (eventName == "SellOrganicData" &&
-            _briefing.Activity == CommanderBriefing.Unknown)
+            !_activityResolved)
         {
             ProcessSellOrganicData(root);
+            _activityResolved = true;
         }
         if (eventName == "LaunchSRV" &&
     _briefing.Status == CommanderBriefing.Unknown)
@@ -273,6 +281,12 @@ public class CommanderBriefingService
             _briefing.Status == CommanderBriefing.Unknown)
         {
             ProcessDockSRV(root);
+        }
+        if (eventName == "MaterialCollected" &&
+    !_activityResolved)
+        {
+            ProcessMaterialCollected(root);
+            _activityResolved = true;
         }
         if (eventName == "Embark" &&
             _briefing.Status == CommanderBriefing.Unknown)
@@ -314,9 +328,16 @@ public class CommanderBriefingService
         }
 
         if (eventName == "FSDJump" &&
-            _briefing.System == CommanderBriefing.Unknown)
+    _briefing.System == CommanderBriefing.Unknown)
         {
             ProcessFsdJump(root);
+        }
+
+        if (eventName == "FSDJump" &&
+            !_activityResolved)
+        {
+            SetActivity(CommanderActivity.Unknown);
+            _activityResolved = true;
         }
 
         if (eventName == "SupercruiseEntry" &&
@@ -426,7 +447,7 @@ public class CommanderBriefingService
         return activity switch
         {
             CommanderActivity.BiologicalSampling => "Biological sampling",
-
+            CommanderActivity.MaterialProspecting => "Material prospecting",
             _ => CommanderBriefing.Unknown
         };
     }

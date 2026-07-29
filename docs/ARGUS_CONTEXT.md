@@ -808,3 +808,38 @@ Architecture first.
 Code second.
 
 ARGUS should understand more than it says.
+
+# Commander Activity Model
+
+## Principle
+
+CommanderActivity represents the Commander's current primary activity.
+
+It is **not** the latest journal event.
+
+It is **not** a prediction.
+
+It is only changed when sufficient evidence exists.
+
+---
+
+## Confirmed Activities
+
+Biological Sampling
+...
+
+---
+
+## Candidate Activities
+
+Material Prospecting
+...
+
+---
+
+## Non-Activity Events
+
+Touchdown
+LaunchSRV
+Disembark
+...

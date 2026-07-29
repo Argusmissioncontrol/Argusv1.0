@@ -215,69 +215,148 @@ Keep the collaboration technical, candid, patient, and fun.
 When Visual Studio lights half the page red, stop, undo the malformed edit, and restore one clean block. When the build succeeds, it is GIG. When Elite proves the transition, record it as evidence.
 Mission Control standing by.
 
-with new agent 29/07/2026
+## Session - 29/07/2026
 
-Duplicate LaunchSRV dispatcher discovered and removed.
+### Mission Control / Live Journal
 
-DockSRV now follows the same reconstruction pattern as the other status events.
+#### JournalReader responsibilities confirmed
 
-JournalReader responsibilities confirmed:
+JournalReader is intentionally kept as a low-level component.
 
-- Reads raw files only.
+Responsibilities:
+- Reads raw journal files.
+- Returns journal lines.
 - No JSON parsing.
 - No event filtering.
-- No Elite-specific knowledge.
+- No Elite Dangerous knowledge.
 
-MainWindow:
+This preserves a clean separation between file I/O and domain logic.
 
-- Polls every 2 seconds.
-- Rebuilds briefing from current journal.
-- Displays resulting CommanderBriefing.
+---
 
-MainWindow currently contains unused variables:
+### Mission Control
 
-_activeJournalPath
-lastEventName
-lastModified
-journalLineCount
-meaningfulEventNames
+MainWindow now acts as the Mission Control diagnostic console.
 
-These appear dormant rather than broken.
-Leave untouched until a dedicated cleanup pass.
+Current behaviour:
+- Polls the live journal every 2 seconds.
+- Rebuilds CommanderBriefing from the current journal.
+- Displays reconstructed commander state.
+
+Several fields currently appear unused:
+
+- `_activeJournalPath`
+- `lastEventName`
+- `lastModified`
+- `journalLineCount`
+- `meaningfulEventNames`
+
+These appear to be dormant rather than broken.
+
+No cleanup performed during this session.
+Reserve for a dedicated refactoring pass.
+
+---
+
+### Overlay architecture
 
 Overlay V1 goals:
 
 - Borderless
-- Always-on-top
+- Always on top
 - Draggable
 - Compact
 - Non-invasive
 
-Future architecture:
+Long-term presentation architecture:
 
-MainWindow
-    Full Mission Control
+MissionControlWindow
+    Full diagnostic interface
 
 OverlayWindow
-    Cockpit display
+    Minimal cockpit information
 
 Speech Engine
-    Voice presentation
+    Spoken presentation
 
-Decision layer
-    Determines whether information should be shown, spoken, or ignored.
+Decision Layer
+    Chooses whether information should be displayed,
+    spoken, or ignored.
 
+---
 
-MC-003: DockSRV status transition
+## MC-003 - DockSRV reconstruction
 
 Status:
-READY FOR LIVE VALIDATION
+READY FOR LIVE ELITE VALIDATION
 
-Work completed:
-- Added ProcessDockSRV().
-- Added DockSRV dispatcher entry.
-- Removed duplicate LaunchSRV dispatcher entry.
-- Restored Status == Unknown guards for both LaunchSRV and DockSRV after confirming Build() reconstructs state newest-to-oldest.
+Completed:
+
+- Added `ProcessDockSRV()`.
+- Added DockSRV dispatcher.
+- Removed duplicated LaunchSRV dispatcher.
+- Restored `Status == Unknown` reconstruction guards after confirming newest-to-oldest journal reconstruction.
 
 Pending:
-- Live Elite validation on home PC.
+
+- Validate behaviour using a live Elite Dangerous session.
+
+---
+
+## Commander Activity Framework
+
+Major architectural improvement.
+
+Implemented:
+
+- Introduced `_activityResolved`.
+- Activity reconstruction is now independent of activity value.
+- Fixed activity lifecycle reconstruction.
+
+Activity termination now correctly occurs when:
+
+- `SellOrganicData`
+- `FSDJump`
+
+Both now prevent older activity events from incorrectly reactivating Biological Sampling during reconstruction.
+
+Expanded `CommanderActivity`:
+
+- BiologicalSampling
+- MaterialProspecting
+
+Established architectural model:
+
+Platform != Status != Activity != Intent
+
+Examples:
+
+Platform:
+- Ship
+- SRV
+- OnFoot
+
+Activity:
+- Biological Sampling
+- Material Prospecting
+
+Intent remains a future reasoning layer rather than reconstructed state.
+
+---
+
+## Automated Testing
+
+ARGUS now includes its first automated unit tests.
+
+Created test project:
+
+Argus.Core.Tests
+
+Current regression tests:
+
+- `Build_UsesNewestRelevantActivityEvent()`
+- `Build_DoesNotResumeBiologicalSamplingAfterSellingOrganicData()`
+
+These establish the Arrange → Act → Assert testing pattern for future CommanderBriefing reconstruction tests.
+
+The second test permanently protects against the previously fixed activity resurrection bug.
