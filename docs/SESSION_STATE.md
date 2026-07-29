@@ -581,3 +581,62 @@ Stop when the reaction is:
 There it is. That's ARGUS.
 
 Mission Control standing by.
+
+end current session of 29/07/2026 17:08pm
+
+results: 
+
+
+## ARGUS Visual Identity Foundation
+
+A new visual identity milestone has begun.
+
+Completed:
+
+- Created dedicated `Controls` folder.
+- Created dedicated `Models` folder.
+- Added reusable `ArgusCoreControl`.
+- Added presentation-only `ArgusState`.
+- Successfully built the solution (GIG) on the new
+  `feature/argus-core` branch.
+
+Architectural intent:
+
+`ArgusCoreControl` will become the reusable visual
+representation of ARGUS.
+
+It is intentionally independent from:
+
+- CommanderState
+- CommanderActivity
+- CommanderBriefing
+- Elite Dangerous journal events
+
+Mission Control will translate application state into
+presentation state.
+
+`ArgusCoreControl` should consume only `ArgusState`
+and future presentation properties (speaking, alert,
+pulse strength, etc.).
+
+This separation allows the same visual identity to be
+reused by:
+
+- BootView
+- Mission Control
+- Overlay
+- Voice activity
+- Alerts
+- Future UI surfaces
+
+Current implementation status:
+
+Scaffolding complete.
+
+Visual implementation has intentionally not begun.
+
+The first implementation target remains:
+
+Static vector emblem.
+
+Visual validation will be performed on the Home PC.

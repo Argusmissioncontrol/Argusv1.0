@@ -4,6 +4,19 @@
              MinWidth="100"
              MinHeight="100">
 
-    <Grid />
+    <Viewbox Stretch="Uniform">
+        <Grid Width="400"
+              Height="400">
+
+            <!-- ARGUS Core -->
+
+            <Ellipse Width="42"
+                     Height="42"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Fill="#D7F3FF"/>
+
+        </Grid>
+    </Viewbox>
 
 </UserControl>
