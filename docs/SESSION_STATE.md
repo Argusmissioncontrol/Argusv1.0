@@ -407,9 +407,16 @@ Resolved:
 - `ProcessSupercruiseExit()` may now reconstruct missing location data
   without overwriting a newer resolved commander status.
 
-  Outstanding issues:
+# Outstanding Issues
 
-- Progress (1/3, 2/3, 3/3) is reconstructed but not displayed.
-- Startup still requires the first journal trigger before status reconstruction.
-- Overlay currently captures the mouse cursor.
-- Live Elite validation of the Disembark/Flying fix is still required.
+None.
+
+# Pending Live Validation
+- Verify Disembark → On Foot reconstruction in Elite.
+- Verify click-through overlay behaviour in Elite.
+# Future Improvements
+- Immediate startup reconstruction on application launch.
+- Continue expanding activity and intent detection.
+- Mission Control V2 HUD redesign.
+- Voice integration.
+- Intent engine (State → Evidence → Activity → Intent).

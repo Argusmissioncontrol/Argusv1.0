@@ -89,62 +89,198 @@ Predictable
 
 Because the Brain is only as good as the information it receives.
 
-# Phase 2 — Commander Activities
+Updated Phase 2 --- Commander Activities
 
-Goal:
+Goal
 
 Teach ARGUS what the commander is actually doing.
 
+Core Principle
+
+Physical state does not determine activity.
+
+Instead, ARGUS should infer activities from evidence gathered through:
+
+Journal events
+
+Targets
+
+Scans
+
+Interactions
+
+Recent event sequences
+
+Examples
+
+The following should not automatically imply an activity:
+
+Landed
+
+does not mean:
+
+Exobiology
+
+Likewise:
+
+SRV
+
+does not mean:
+
+Material Prospecting
+
+Activities are confirmed only when sufficient evidence exists.
+
+Example Triggers
+
+Organic Scan
+→ Biological Sampling
+
+Material Collected
+→ Material Prospecting
+
+Targeted or Scanned Wreck
+→ Salvage / Exploration
+
+Hardpoints + Combat Events
+→ Combat
+
 Current activities:
 
-- Biological Sampling
-- Material Prospecting
+Biological Sampling
+
+Material Prospecting
 
 Future activities:
 
-- Mining
-- Trading
-- Surface Combat
-- Settlement Operations
-- Salvage
-- Rescue
-- Exploration
-- Cargo Operations
-- Additional activities as required
+Mining
+
+Trading
+
+Surface Combat
+
+Settlement Operations
+
+Salvage
+
+Rescue
+
+Exploration
+
+Cargo Operations
+
+Additional activities as required
 
 Every activity should include:
 
-- Journal reconstruction
-- Unit tests
-- Live validation
-- Mission Control display
+Trigger detection
+
+Journal reconstruction
+
+Confidence evaluation
+
+Unit tests
+
+Live validation
+
+Mission Control presentation
 
 ---
 
-# Phase 3 — Situation Awareness
+#Updated Phase 3 --- Situation Awareness
 
-Goal:
+Goal
 
 Move beyond reconstruction into reasoning.
 
-Instead of reconstructing:
+ARGUS should reason using layers of understanding rather than reactingdirectly to journal events.
 
-> Commander is On Foot.
+Journal Events
+        │
+        ▼
+Physical State
+(On Foot, SRV, Ship, Docked...)
 
-ARGUS should understand:
+        │
+        ▼
+Evidence
+(Targets, Scans, Interactions,
+Recent Event History)
 
-> Commander is probably collecting raw materials.
+        │
+        ▼
+Activity Detection
+(What is happening?)
 
-Possible reasoning outputs:
+        │
+        ▼
+Intent
+(What is the commander trying to achieve?)
 
-- Situation
-- Evidence
-- Confidence
-- Intent
-- Recommendations
+        │
+        ▼
+Priority Resolver
+(Which activity currently owns ARGUS?)
+
+        │
+        ▼
+Decision Layer
+
+Rather than assuming intent from state, ARGUS should infer intent usingaccumulated evidence.
+
+Examples
+
+Landed
+
+↓
+
+Planetary Context
+
+↓
+
+Unknown Intent
+
+becomes
+
+Organic Scan
+
+↓
+
+Biological Sampling
+
+or
+
+Target Wreck
+
+↓
+
+Salvage
+
+or
+
+Hardpoints + Incoming Fire
+
+↓
+
+Combat
+
+When evidence is insufficient, ARGUS should remain neutral rather thanguessing.
+
+Reasoning outputs may include:
+
+Situation
+
+Evidence
+
+Confidence
+
+Activity
+
+Intent
+
+Recommendations
 
 This is the beginning of the ARGUS Brain.
-
 ---
 
 # Phase 4 — Knowledge
@@ -289,6 +425,26 @@ Every architectural decision should favour:
 - Testability
 - Long-term maintainability
 
+New Development Principle --- Intent Before Personality
+
+ARGUS should never speak simply because an event occurred.
+
+Instead, it should determine:
+
+What happened?
+
+What evidence exists?
+
+What activity is occurring?
+
+What is the commander's intent?
+
+Is this worth communicating?
+
+Only then should the personality layer decide how to communicate it.
+
+Understanding always comes before presentation.
+
 ---
 
 # Guiding Principle
@@ -298,3 +454,18 @@ Mission Control is not the product.
 The Brain is the product.
 
 Everything else is simply another way for the Brain to communicate.
+
+
+Architectural Summary
+
+The mental model for ARGUS should be:
+
+State --- Where am I?
+
+Evidence --- What has just happened?
+
+Activity --- What am I currently doing?
+
+Intent --- What larger goal am I pursuing?
+
+This distinction allows ARGUS to behave like a knowledgeable crew memberrather than a journal event announcer. Presentation layers (MissionControl, Overlay, Speech, and future interfaces) should only communicatethe conclusions reached by the Brain---they should never infer gameplaylogic themselves.
