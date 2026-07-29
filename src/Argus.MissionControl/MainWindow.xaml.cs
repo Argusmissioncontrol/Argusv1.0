@@ -190,7 +190,7 @@ public partial class MainWindow : Window
         }
 
         StatusText.Text =
-            "Welcome, Commander.";
+            "Autonomous Reconnaissance Guidance Utility System";
 
         var newestJournal = _journalLocator.FindNewestJournal();
 
