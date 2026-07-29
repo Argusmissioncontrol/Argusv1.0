@@ -240,6 +240,10 @@ public class CommanderBriefingService
     {
         SetStatus(CommanderStatus.SRV);
     }
+    private void ProcessDockSRV(JsonElement root)
+    {
+        SetStatus(CommanderStatus.InShip);
+    }
     private void ProcessSellOrganicData(JsonElement root)
     {
         SetActivity(CommanderActivity.Unknown);
@@ -259,7 +263,15 @@ public class CommanderBriefingService
         {
             ProcessSellOrganicData(root);
         }
+        if (eventName == "LaunchSRV")
+        {
+            ProcessLaunchSRV(root);
+        }
 
+        if (eventName == "DockSRV")
+        {
+            ProcessDockSRV(root);
+        }
         if (eventName == "Embark" &&
             _briefing.Status == CommanderBriefing.Unknown)
         {
