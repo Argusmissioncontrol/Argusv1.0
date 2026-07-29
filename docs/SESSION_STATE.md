@@ -389,3 +389,27 @@ Phase 1.5 highly successful.
 
 CommanderBriefing reconstruction continues to prove reliable.
 One status reconstruction edge case identified for investigation.
+
+29/07/2026
+
+Current regression tests:
+
+- `Build_UsesNewestRelevantActivityEvent()`
+- `Build_DoesNotResumeBiologicalSamplingAfterSellingOrganicData()`
+- `Build_DoesNotRestoreFlyingAfterDisembarkingOnSurface()`
+
+Resolved:
+
+- Fixed status reconstruction incorrectly returning to Flying after
+  disembarking on a planetary surface.
+- Added a regression test reproducing the real Elite journal sequence:
+  SupercruiseExit → Touchdown → LaunchSRV → Disembark.
+- `ProcessSupercruiseExit()` may now reconstruct missing location data
+  without overwriting a newer resolved commander status.
+
+  Outstanding issues:
+
+- Progress (1/3, 2/3, 3/3) is reconstructed but not displayed.
+- Startup still requires the first journal trigger before status reconstruction.
+- Overlay currently captures the mouse cursor.
+- Live Elite validation of the Disembark/Flying fix is still required.

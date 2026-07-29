@@ -9,7 +9,10 @@ obj/
 .idea/
 
 # VS Code
-.vscode/
+.vscode/*
+!.vscode/
+!.vscode/launch.json
+!.vscode/tasks.json
 
 # User files
 *.user
