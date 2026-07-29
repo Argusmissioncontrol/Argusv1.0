@@ -105,6 +105,40 @@ State → Evidence → Activity → Intent
 
 The roadmap now treats Intent as a future reasoning layer rather than inferred physical state.
 
+## Visual Identity Foundation
+
+Created the initial Mission Control structure for reusable visual
+components.
+
+Added:
+
+Argus.MissionControl/
+    Controls/
+        ArgusCoreControl.xaml
+        ArgusCoreControl.xaml.cs
+
+    Models/
+        ArgusState.cs
+
+Architectural intent:
+
+- Controls contains reusable visual components that are independent of
+  Mission Control screens.
+
+- ArgusCoreControl will become ARGUS's reusable visual identity and
+  should not contain Elite Dangerous gameplay logic.
+
+- Models contains UI-specific models.
+
+- ArgusState represents the presentation state of the ARGUS core
+  (Listening, Online, Speaking, Alert, etc.) and is intentionally
+  separate from CommanderState.
+
+No functionality has been implemented yet.
+
+This commit establishes the project structure before visual
+implementation begins.
+
 ARGUS_CONTEXT.md
 
 Rebuilt to preserve durable truths while removing stale milestone assumptions.

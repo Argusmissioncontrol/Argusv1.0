@@ -1443,6 +1443,20 @@ Do not assume the active branch from documentation.
 
 Verify it in Git.
 
+### Presentation Components
+
+Reusable presentation controls should remain independent of gameplay
+logic.
+
+ArgusCoreControl represents the visual state of ARGUS itself.
+
+It should consume presentation state only (e.g. ArgusState) and must
+not directly understand Elite Dangerous journal events,
+CommanderStatus, CommanderActivity, or CommanderBriefing.
+
+Mission Control is responsible for translating application state into
+presentation state.
+
 21. Open questions
 
 The following remain intentionally open:
