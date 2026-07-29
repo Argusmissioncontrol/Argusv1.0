@@ -183,17 +183,15 @@ public partial class MainWindow : Window
             StatusText.Text =
                 "Elite Dangerous journal directory not found.";
 
-            ActiveJournalText.Text =
-                "No active journal available.";
+
 
             return;
         }
 
         StatusText.Text =
-            "Autonomous Reconnaissance Guidance Utility System";
+     "Autonomous Reconnaissance Guidance Utility System";
 
         var newestJournal = _journalLocator.FindNewestJournal();
-
 
         var journalLines = newestJournal is null
             ? Enumerable.Empty<string>()
@@ -201,21 +199,7 @@ public partial class MainWindow : Window
 
         var briefing = _briefingService.Build(journalLines);
 
-
-
-        if (newestJournal is null)
-        {
-            ActiveJournalText.Text = "No journal files found.";
-        }
-        else
-        {
-            ActiveJournalText.Text =
-     $"Status: {briefing.Status ?? "Unknown"}\n" +
-     $"Location: {briefing.Location ?? "Unknown"}\n" +
-     $"System: {briefing.System ?? "Unknown"}\n" +
-     $"Activity: {briefing.Activity ?? "Unknown"}\n" +
-     $"Species: {briefing.Species ?? "Unknown"}\n" +
-     $"Progress: {briefing.Progress ?? "Unknown"}";
-        }
+        CommanderBriefingPanel.Briefing = briefing;
     }
 }
+

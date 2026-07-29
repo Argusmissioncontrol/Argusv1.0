@@ -3,10 +3,135 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              MinWidth="280">
 
-    <Grid>
-        <TextBlock Text="Commander Briefing"
-                   Foreground="White"
-                   FontSize="18" />
-    </Grid>
+    <UserControl.Resources>
+        <Style x:Key="BriefingLabelStyle"
+               TargetType="TextBlock">
+            <Setter Property="Foreground"
+                    Value="#7896A8"/>
+            <Setter Property="FontSize"
+                    Value="11"/>
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+            <Setter Property="VerticalAlignment"
+                    Value="Center"/>
+        </Style>
+
+        <Style x:Key="BriefingValueStyle"
+               TargetType="TextBlock">
+            <Setter Property="Foreground"
+                    Value="#E7F5FF"/>
+            <Setter Property="FontSize"
+                    Value="14"/>
+            <Setter Property="TextWrapping"
+                    Value="Wrap"/>
+            <Setter Property="VerticalAlignment"
+                    Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Padding="16"
+            BorderBrush="#33485A"
+            BorderThickness="1"
+            CornerRadius="8">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="10"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Labels -->
+
+            <TextBlock Grid.Row="0"
+                       Grid.Column="0"
+                       Text="STATUS"
+                       Style="{StaticResource BriefingLabelStyle}"/>
+
+            <TextBlock Grid.Row="2"
+                       Grid.Column="0"
+                       Text="LOCATION"
+                       Style="{StaticResource BriefingLabelStyle}"/>
+
+            <TextBlock Grid.Row="4"
+                       Grid.Column="0"
+                       Text="SYSTEM"
+                       Style="{StaticResource BriefingLabelStyle}"/>
+
+            <TextBlock Grid.Row="6"
+                       Grid.Column="0"
+                       Text="ACTIVITY"
+                       Style="{StaticResource BriefingLabelStyle}"/>
+
+            <TextBlock Grid.Row="8"
+                       Grid.Column="0"
+                       Text="SPECIES"
+                       Style="{StaticResource BriefingLabelStyle}"/>
+
+            <TextBlock Grid.Row="10"
+                       Grid.Column="0"
+                       Text="PROGRESS"
+                       Style="{StaticResource BriefingLabelStyle}"/>
+
+            <!-- Values -->
+
+            <TextBlock Grid.Row="0"
+                       Grid.Column="2"
+                       Text="{Binding Briefing.Status,
+                                      RelativeSource={RelativeSource AncestorType=UserControl},
+                                      FallbackValue=Unknown}"
+                       Style="{StaticResource BriefingValueStyle}"/>
+
+            <TextBlock Grid.Row="2"
+                       Grid.Column="2"
+                       Text="{Binding Briefing.Location,
+                                      RelativeSource={RelativeSource AncestorType=UserControl},
+                                      FallbackValue=Unknown}"
+                       Style="{StaticResource BriefingValueStyle}"/>
+
+            <TextBlock Grid.Row="4"
+                       Grid.Column="2"
+                       Text="{Binding Briefing.System,
+                                      RelativeSource={RelativeSource AncestorType=UserControl},
+                                      FallbackValue=Unknown}"
+                       Style="{StaticResource BriefingValueStyle}"/>
+
+            <TextBlock Grid.Row="6"
+                       Grid.Column="2"
+                       Text="{Binding Briefing.Activity,
+                                      RelativeSource={RelativeSource AncestorType=UserControl},
+                                      FallbackValue=Unknown}"
+                       Style="{StaticResource BriefingValueStyle}"/>
+
+            <TextBlock Grid.Row="8"
+                       Grid.Column="2"
+                       Text="{Binding Briefing.Species,
+                                      RelativeSource={RelativeSource AncestorType=UserControl},
+                                      FallbackValue=Unknown}"
+                       Style="{StaticResource BriefingValueStyle}"/>
+
+            <TextBlock Grid.Row="10"
+                       Grid.Column="2"
+                       Text="{Binding Briefing.Progress,
+                                      RelativeSource={RelativeSource AncestorType=UserControl},
+                                      FallbackValue=Unknown}"
+                       Style="{StaticResource BriefingValueStyle}"/>
+        </Grid>
+    </Border>
+
 
 </UserControl>
