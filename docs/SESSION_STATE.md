@@ -214,3 +214,70 @@ Evidence -> hypothesis -> smallest change -> build -> GIG -> live test
 Keep the collaboration technical, candid, patient, and fun.
 When Visual Studio lights half the page red, stop, undo the malformed edit, and restore one clean block. When the build succeeds, it is GIG. When Elite proves the transition, record it as evidence.
 Mission Control standing by.
+
+with new agent 29/07/2026
+
+Duplicate LaunchSRV dispatcher discovered and removed.
+
+DockSRV now follows the same reconstruction pattern as the other status events.
+
+JournalReader responsibilities confirmed:
+
+- Reads raw files only.
+- No JSON parsing.
+- No event filtering.
+- No Elite-specific knowledge.
+
+MainWindow:
+
+- Polls every 2 seconds.
+- Rebuilds briefing from current journal.
+- Displays resulting CommanderBriefing.
+
+MainWindow currently contains unused variables:
+
+_activeJournalPath
+lastEventName
+lastModified
+journalLineCount
+meaningfulEventNames
+
+These appear dormant rather than broken.
+Leave untouched until a dedicated cleanup pass.
+
+Overlay V1 goals:
+
+- Borderless
+- Always-on-top
+- Draggable
+- Compact
+- Non-invasive
+
+Future architecture:
+
+MainWindow
+    Full Mission Control
+
+OverlayWindow
+    Cockpit display
+
+Speech Engine
+    Voice presentation
+
+Decision layer
+    Determines whether information should be shown, spoken, or ignored.
+
+
+MC-003: DockSRV status transition
+
+Status:
+READY FOR LIVE VALIDATION
+
+Work completed:
+- Added ProcessDockSRV().
+- Added DockSRV dispatcher entry.
+- Removed duplicate LaunchSRV dispatcher entry.
+- Restored Status == Unknown guards for both LaunchSRV and DockSRV after confirming Build() reconstructs state newest-to-oldest.
+
+Pending:
+- Live Elite validation on home PC.

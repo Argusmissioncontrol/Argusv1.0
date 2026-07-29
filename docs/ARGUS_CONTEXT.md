@@ -791,3 +791,20 @@ Trust the journal. Trust evidence. Keep the state model honest. Let the Brain gr
 And when the build passes:
 GIG.
 Mission Control, give 'em hell.
+
+with new agent 29/07/2026
+
+Engineering principle reinforced:
+
+Follow the evidence through the architecture before changing behaviour.
+
+Today's investigation disproved the initial hypothesis that the
+Status == Unknown guards were causing the issue.
+
+Tracing the full journal pipeline revealed that the guards are required
+because reconstruction runs newest-to-oldest.
+
+Architecture first.
+Code second.
+
+ARGUS should understand more than it says.

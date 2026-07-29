@@ -1,4 +1,4 @@
-
+using System.Windows.Input;
 using System.Windows.Threading;
 using Argus.Core;
 using System.Linq;
@@ -12,6 +12,15 @@ namespace Argus.MissionControl;
 
 public partial class MainWindow : Window
 {
+    private void Window_MouseLeftButtonDown(
+        object sender,
+        MouseButtonEventArgs e)
+    {
+        if (e.ButtonState == MouseButtonState.Pressed)
+        {
+            DragMove();
+        }
+    }
     private readonly CommanderBriefingService _briefingService = new();
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
@@ -23,7 +32,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         _journalTimer.Interval = TimeSpan.FromSeconds(2);
         _journalTimer.Tick += (_, _) => CheckJournalDirectory();
-        
+
         CheckJournalDirectory();
         _journalTimer.Start();
     }

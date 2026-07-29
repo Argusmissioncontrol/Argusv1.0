@@ -75,3 +75,14 @@ Consequences:
 - OrganicDataSold removed from CommanderActivity.
 - SellOrganicData ends BiologicalSampling.
 - Future activities (Mining, Trading, Combat, etc.) should follow the same lifecycle.
+
+29/07/2026
+
+Build() traverses journal history in reverse
+(newest → oldest).
+
+Therefore:
+
+Status == Unknown guards are intentional reconstruction logic.
+
+Do not remove these guards without changing the reconstruction strategy.

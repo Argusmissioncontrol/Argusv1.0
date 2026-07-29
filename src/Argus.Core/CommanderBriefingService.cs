@@ -263,12 +263,14 @@ public class CommanderBriefingService
         {
             ProcessSellOrganicData(root);
         }
-        if (eventName == "LaunchSRV")
+        if (eventName == "LaunchSRV" &&
+    _briefing.Status == CommanderBriefing.Unknown)
         {
             ProcessLaunchSRV(root);
         }
 
-        if (eventName == "DockSRV")
+        if (eventName == "DockSRV" &&
+            _briefing.Status == CommanderBriefing.Unknown)
         {
             ProcessDockSRV(root);
         }
@@ -285,10 +287,7 @@ public class CommanderBriefingService
 
         }
 
-        if (eventName == "LaunchSRV")
-        {
-            ProcessLaunchSRV(root);
-        }
+
 
         if (eventName == "Touchdown" &&
                     _briefing.Status == CommanderBriefing.Unknown)
