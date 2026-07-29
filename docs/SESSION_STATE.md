@@ -1,422 +1,549 @@
 SESSION_STATE.md
+
 Volatile checkpoint. Read ARGUS_CONTEXT.md first.
-Update this file at the end of every coding session. It records the present state, not the full project history.
+
+Update this file at the end of every coding session.
+
+This file records the present state, not the full project history.
 
 Timestamp
-2026-07-28
+
+2026-07-29
 
 Current branch
-Previously recorded:
-feature/mc-003-live-journal-reader
-Verify with Git before relying on this value.
+
+Not verified in this handover.
+
+Previously used development branches include Mission Control feature branches.
+
+Before making changes, run:
+
+git branch --show-current
+git status
+
+Do not rely on a branch name from memory.
 
 Current milestone
-Mission Control is online and reading live Elite Dangerous journal data.
-The current debugging focus is reliable Commander status transitions between:
-Landed
-SRV
-OnFoot
-InShip
-Flying
-Supercruise
-Docked
 
-Last known validation state
-Full solution build: GIG
-Home PC and Codespaces: synchronized before the latest live test
-Live Elite test: successful for the transitions listed below
-Git working tree: not re-verified after the latest edits
-Do not assume the latest LaunchSRV work has been committed or pushed. Check:
-git status
-git diff
+Documentation and design-definition milestone completed.
 
-What was completed in the latest debugging session
-1. LaunchSRV was added/handled
-A handler was added:
-private void ProcessLaunchSRV(JsonElement root)
-{
-    SetStatus(CommanderStatus.SRV);
-}
-A duplicate copy was accidentally created at one point, producing an ambiguous-call compiler error. One duplicate was removed.
-The dispatcher block was changed to process the event without requiring briefing status to be Unknown:
-if (eventName == "LaunchSRV")
-{
-    ProcessLaunchSRV(root);
-}
-The solution built successfully after the correction.
-2. Live SRV/on-foot behavior was verified
-Live Elite test results:
-OnFoot -> SRV: PASS
-SRV -> OnFoot: PASS
-OnFoot no longer displays as Flying: PASS
-This is confirmed behavior, not a hypothesis.
-3. A new status issue was discovered
-Observed sequence:
-Commander in SRV
--> dock SRV into ship
--> Commander returns to cockpit
--> Mission Control still shows SRV
-The journal was searched manually.
-Relevant live event:
-{
-  "timestamp": "2026-07-28T17:53:15Z",
-  "event": "DockSRV",
-  "SRVType": "testbuggy",
-  "SRVType_Localised": "SRV Scarab",
-  "ID": 6
-}
-A Loadout event followed immediately.
-Conclusion:
-Elite emits a dedicated DockSRV event.
-DockSRV should be the authoritative status transition.
-The following Loadout should not be used as a proxy for Commander status.
+ARGUS now has:
 
-Current unfinished bug fix
-Expected behavior
-DockSRV -> InShip
-Recommended handler
-Add once, alongside other event-processing methods:
-private void ProcessDockSRV(JsonElement root)
-{
-    SetStatus(CommanderStatus.InShip);
-}
-Recommended dispatcher entry
-Add once in DispatchEvent:
-if (eventName == "DockSRV")
-{
-    ProcessDockSRV(root);
-}
-Do not add a _briefing.Status == CommanderBriefing.Unknown guard to this live transition.
-Current completion status
-Journal evidence: CONFIRMED
-Proposed mapping: CONFIRMED by event semantics and observed symptom
-Handler added: NOT YET CONFIRMED
-Dispatcher entry added: NOT YET CONFIRMED
-Build after change: NOT YET DONE
-Live DockSRV test: NOT YET DONE
-Commit/push: NOT YET CONFIRMED
+an updated roadmap;
 
-Exact next action
-Open CommanderBriefingService or the file containing DispatchEvent.
-Search for: text private void ProcessDockSRV 
-If no result, add exactly one handler: csharp private void ProcessDockSRV(JsonElement root) { SetStatus(CommanderStatus.InShip); } 
-Search for: text eventName == "DockSRV" 
-If no result, add exactly one dispatcher block: csharp if (eventName == "DockSRV") { ProcessDockSRV(root); } 
-Build: bash dotnet build Argus.sln or use Visual Studio: text Ctrl + Shift + B 
-Confirm GIG.
-Launch Elite.
-Test:
-enter/deploy SRV
--> Mission Control shows SRV
+a dedicated ARGUS_DESIGN.md;
 
-dock SRV into ship and return to cockpit
--> Mission Control should show InShip
-Report the displayed status before making further changes.
+a refined activity/intent architecture;
 
-Important follow-up audit after DockSRV passes
-Inspect the complete event dispatcher for conditions such as:
-_briefing.Status == CommanderBriefing.Unknown
-These guards may suppress legitimate live transitions after the first known state.
-Do not remove them all at once.
-Create a list of every guarded event and determine whether the condition belongs to:
-startup reconstruction only; or
-live event processing.
-Likely desired result:
-live journal events are processed authoritatively;
-startup reconstruction uses a separate, explicit "fill only missing state" policy;
-CommanderBriefing does not control whether CommanderState may transition.
+a defined visual identity;
 
-Journal / IJournal audit reminder
-Recent work did not require confirmed edits to Journal or IJournal, but they must not be forgotten during the architecture audit.
-Inspect:
-IJournal
-Journal
-journal file locator/reader
-event parsing/filtering
-CommanderBriefingService
-DispatchEvent
-Determine whether:
-events are forwarded generically by name;
-there is a whitelist of supported events;
-startup reconstruction happens in the journal layer;
-Argus.Core contains Elite-specific behavior that should eventually move to Argus.Elite;
-changing the boundary would improve responsibility without creating duplication.
-Do not move code before documenting the decision.
+a planned reusable ArgusCoreControl;
 
-Known working features
-live Elite journal location detection;
-live journal reading;
-safe access while Elite writes to the file;
-polling for new journal entries;
-Commander status tracking;
-Commander activity tracking;
+a planned boot/listening experience;
+
+a clear transition from foundation work into ARGUS Visual Identity.
+
+The next coding milestone is:
+
+ARGUS Visual Identity — Sprint 1
+
+Initial target:
+
+ArgusState
+ArgusCoreControl
+Static vector emblem
+
+No animation, boot replacement, or journal integration until the static emblem compiles and renders correctly.
+
+Documentation work completed
+
+ARGUS_DESIGN.md
+
+Created and expanded into a dedicated living design specification.
+
+It now defines or begins to define:
+
+the ARGUS Design Manifesto;
+
+product identity;
+
+visual identity;
+
+boot philosophy;
+
+colour system;
+
+typography;
+
+geometry;
+
+motion principles;
+
+component direction;
+
+sound design;
+
+voice design;
+
+UI state flow;
+
+design principles;
+
+the “What would ARGUS do?” test.
+
+The document is intentionally separate from ARGUS_CONTEXT.md.
+
+Its role is:
+
+Define what ARGUS should look like, feel like, sound like, and how it should express intelligence.
+
+Roadmap
+
+Updated to reflect the architectural model:
+
+State → Evidence → Activity → Intent
+
+The roadmap now treats Intent as a future reasoning layer rather than inferred physical state.
+
+ARGUS_CONTEXT.md
+
+Rebuilt to preserve durable truths while removing stale milestone assumptions.
+
+It now includes:
+
+the refined state/evidence/activity/intent architecture;
+
+the visual identity breakthrough;
+
+the current transition into visual identity implementation;
+
+corrected reconstruction guidance;
+
+existing tests;
+
+overlay status;
+
+documentation responsibilities;
+
+the mandatory handover protocol.
+
+Confirmed implementation state
+
+Journal and reconstruction
+
+Known working:
+
+Elite journal location detection;
+
+safe reading while Elite writes;
+
+journal polling;
+
+Commander state reconstruction;
+
+status tracking;
+
+activity tracking;
+
 current-system tracking;
-biological sample/species/progress tracking;
-Mission Control WPF display;
-Touchdown -> Landed;
-OnFoot -> SRV;
-SRV -> OnFoot;
-on-foot no longer incorrectly shown as Flying;
-first ScanOrganic starts/populates Biological Sampling display.
 
-Known issues / open work
-Active
-DockSRV leaves status as SRV until the missing handler/dispatch path is implemented and verified.
-Needs audit
-dispatcher event guards tied to CommanderBriefing.Unknown;
-startup reconstruction versus live event processing;
-Journal / IJournal responsibilities;
-Argus.Core versus Argus.Elite boundary.
-Later
-improve initial Unknown values at startup;
-complete activity lifecycle rules;
-overlay mode;
-recommendation line;
-persistence;
-Brain/confidence/evidence model;
-voice.
+location tracking;
 
-Confirmed design decisions relevant to this work
-CommanderState is authoritative.
-CommanderBriefing is a presentation projection.
-state transitions use SetStatus.
-activity transitions use SetActivity.
-journal events are evidence, not activities.
-CommanderActivity represents ongoing activity.
-Mission Control is a development/transparency interface.
-live journal evidence takes priority over guesses.
-one small change, one build, one live test.
+species reconstruction;
 
-Session closing checklist
-After DockSRV is verified:
-dotnet build Argus.sln
-git status
-git diff
-git add .
-git commit -m "Handle SRV docking status transition"
-git push
-git status
-Then update:
-last validation state;
-completed work;
-active issue;
-next exact action.
-Final expected status:
-Build: GIG
-DockSRV -> InShip: live verified
-Working tree: clean
-Remote: pushed
-Home/Codespaces: synchronized as applicable
+biological sample progress reconstruction;
 
-Culture checkpoint
-The working rhythm matters:
-Evidence -> hypothesis -> smallest change -> build -> GIG -> live test
-Keep the collaboration technical, candid, patient, and fun.
-When Visual Studio lights half the page red, stop, undo the malformed edit, and restore one clean block. When the build succeeds, it is GIG. When Elite proves the transition, record it as evidence.
-Mission Control standing by.
+Mission Control WPF display.
 
-## Session - 29/07/2026
+Status transitions
 
-### Mission Control / Live Journal
+Known working or previously validated:
 
-#### JournalReader responsibilities confirmed
+Touchdown → Landed;
 
-JournalReader is intentionally kept as a low-level component.
+LaunchSRV → SRV;
 
-Responsibilities:
-- Reads raw journal files.
-- Returns journal lines.
-- No JSON parsing.
-- No event filtering.
-- No Elite Dangerous knowledge.
+SRV → OnFoot;
 
-This preserves a clean separation between file I/O and domain logic.
+OnFoot → SRV;
 
----
+DockSRV handling added;
 
-### Mission Control
+ship/SRV/on-foot reconstruction;
 
-MainWindow now acts as the Mission Control diagnostic console.
+flying/supercruise/landed reconstruction;
 
-Current behaviour:
-- Polls the live journal every 2 seconds.
-- Rebuilds CommanderBriefing from the current journal.
-- Displays reconstructed commander state.
+on-foot no longer incorrectly restored as Flying.
 
-Several fields currently appear unused:
+Pending live validation remains listed below.
 
-- `_activeJournalPath`
-- `lastEventName`
-- `lastModified`
-- `journalLineCount`
-- `meaningfulEventNames`
-
-These appear to be dormant rather than broken.
-
-No cleanup performed during this session.
-Reserve for a dedicated refactoring pass.
-
----
-
-### Overlay architecture
-
-Overlay V1 goals:
-
-- Borderless
-- Always on top
-- Draggable
-- Compact
-- Non-invasive
-
-Long-term presentation architecture:
-
-MissionControlWindow
-    Full diagnostic interface
-
-OverlayWindow
-    Minimal cockpit information
-
-Speech Engine
-    Spoken presentation
-
-Decision Layer
-    Chooses whether information should be displayed,
-    spoken, or ignored.
-
----
-
-## MC-003 - DockSRV reconstruction
-
-Status:
-READY FOR LIVE ELITE VALIDATION
-
-Completed:
-
-- Added `ProcessDockSRV()`.
-- Added DockSRV dispatcher.
-- Removed duplicated LaunchSRV dispatcher.
-- Restored `Status == Unknown` reconstruction guards after confirming newest-to-oldest journal reconstruction.
-
-Pending:
-
-- Validate behaviour using a live Elite Dangerous session.
-
----
-
-## Commander Activity Framework
-
-Major architectural improvement.
+Activity lifecycle
 
 Implemented:
 
-- Introduced `_activityResolved`.
-- Activity reconstruction is now independent of activity value.
-- Fixed activity lifecycle reconstruction.
+_activityResolved;
 
-Activity termination now correctly occurs when:
+activity reconstruction independent of the activity value;
 
-- `SellOrganicData`
-- `FSDJump`
+BiologicalSampling;
 
-Both now prevent older activity events from incorrectly reactivating Biological Sampling during reconstruction.
+MaterialProspecting;
 
-Expanded `CommanderActivity`:
+SellOrganicData terminates Biological Sampling;
 
-- BiologicalSampling
-- MaterialProspecting
+FSDJump terminates Biological Sampling;
 
-Established architectural model:
+older events no longer resurrect a terminated activity.
 
-Platform != Status != Activity != Intent
+Automated tests
 
-Examples:
+Known regression tests:
 
-Platform:
-- Ship
-- SRV
-- OnFoot
+Build_UsesNewestRelevantActivityEvent()
+Build_DoesNotResumeBiologicalSamplingAfterSellingOrganicData()
+Build_DoesNotRestoreFlyingAfterDisembarkingOnSurface()
 
-Activity:
-- Biological Sampling
-- Material Prospecting
+Overlay
 
-Intent remains a future reasoning layer rather than reconstructed state.
+Implemented:
 
----
+overlay architecture;
 
-## Automated Testing
+click-through behaviour in code.
 
-ARGUS now includes its first automated unit tests.
+Pending:
 
-Created test project:
+live Elite validation of click-through behaviour.
 
-Argus.Core.Tests
+Progress display
 
-Current regression tests:
+Previously missing from Mission Control.
 
-- `Build_UsesNewestRelevantActivityEvent()`
-- `Build_DoesNotResumeBiologicalSamplingAfterSellingOrganicData()`
+Now resolved.
 
-These establish the Arrange → Act → Assert testing pattern for future CommanderBriefing reconstruction tests.
+Architecture decisions confirmed
 
-The second test permanently protects against the previously fixed activity resurrection bug.
+CommanderState is authoritative.
 
-### Phase 1.5 Live Validation
+CommanderBriefing is a presentation projection.
 
-Live Elite Dangerous validation performed.
+Journal events are evidence, not activities.
 
-Confirmed:
+Physical state does not imply activity.
 
-- Mission Control overlay usable in-game.
-- Live journal polling working.
-- System reconstruction working.
-- Location reconstruction working.
-- Ship/SRV/OnFoot transitions working.
-- Flight/Supercruise/Landed transitions working.
-- BiologicalSampling activity reconstruction working.
-- Species reconstruction working.
+Activity does not automatically imply intent.
 
-Outstanding issues:
+Intent must be inferred from sufficient evidence.
 
-- Progress (1/3, 2/3, 3/3) no longer displayed in Mission Control despite reconstruction existing.
-- Status incorrectly returns to Flying after disembarking following a landing sequence.
-- Startup still requires first journal trigger before status reconstruction.
-- Overlay currently captures mouse cursor; future overlay should become non-interactive/click-through.
+Unknown is preferable to guessing.
 
-Overall result:
+Reconstruction currently runs newest-to-oldest.
 
-Phase 1.5 highly successful.
+Resolution guards must not be removed without tracing the reconstruction algorithm.
 
-CommanderBriefing reconstruction continues to prove reliable.
-One status reconstruction edge case identified for investigation.
+JournalReader remains a low-level component.
 
-29/07/2026
+Mission Control is development/transparency infrastructure.
 
-Current regression tests:
+The future primary interface is voice plus contextual presentation.
 
-- `Build_UsesNewestRelevantActivityEvent()`
-- `Build_DoesNotResumeBiologicalSamplingAfterSellingOrganicData()`
-- `Build_DoesNotRestoreFlyingAfterDisembarkingOnSurface()`
+The ARGUS emblem is a reusable identity component, not a disposable splash screen.
 
-Resolved:
+Intent comes before personality.
 
-- Fixed status reconstruction incorrectly returning to Flying after
-  disembarking on a planetary surface.
-- Added a regression test reproducing the real Elite journal sequence:
-  SupercruiseExit → Touchdown → LaunchSRV → Disembark.
-- `ProcessSupercruiseExit()` may now reconstruct missing location data
-  without overwriting a newer resolved commander status.
+Every visual, motion, sound, or voice decision should pass:
 
-# Outstanding Issues
+What would ARGUS do?
 
-None.
+Current UI breakthrough
 
-# Pending Live Validation
-- Verify Disembark → On Foot reconstruction in Elite.
-- Verify click-through overlay behaviour in Elite.
-# Future Improvements
-- Immediate startup reconstruction on application launch.
-- Continue expanding activity and intent detection.
-- Mission Control V2 HUD redesign.
-- Voice integration.
-- Intent engine (State → Evidence → Activity → Intent).
+ARGUS now has a defined visual identity.
+
+The core concept:
+
+abstract;
+
+non-humanoid;
+
+concentric segmented rings;
+
+glowing centre;
+
+orbiting particles;
+
+calm breathing motion;
+
+restrained sci-fi presence;
+
+no loading spinner;
+
+no generic waveform;
+
+no robot face;
+
+no arcade HUD.
+
+The boot experience represents:
+
+ARGUS is awake.
+ARGUS is listening.
+ARGUS is waiting for telemetry.
+
+Planned UI state model:
+
+public enum ArgusState
+{
+    Listening,
+    SignalDetected,
+    Initializing,
+    Online,
+    Speaking,
+    Alert
+}
+
+Planned reusable WPF control:
+
+ArgusCoreControl
+
+Planned boot host:
+
+BootView
+
+Planned transition:
+
+Listening
+    ↓
+Signal detected
+    ↓
+Reconstructing commander
+    ↓
+Mission Control
+
+No hard scene cut.
+
+The emblem should transform naturally into the live UI.
+
+Current Git objective
+
+Before beginning implementation:
+
+verify current branch;
+
+verify working tree;
+
+inspect documentation changes;
+
+commit the documentation milestone separately;
+
+push;
+
+confirm clean status;
+
+create the new feature branch.
+
+Suggested documentation commit message:
+
+docs: establish ARGUS design system and update project handover
+
+Suggested feature branch:
+
+feature/argus-core
+
+Do not create the feature branch until the documentation commit is safely pushed.
+
+Exact next action
+
+From the repository root:
+
+git branch --show-current
+git status
+git diff
+
+Confirm that the current changes are only the intended documentation updates.
+
+Then:
+
+git add .
+git commit -m "docs: establish ARGUS design system and update project handover"
+git push
+git status
+
+Expected result:
+
+Working tree clean
+Documentation milestone pushed
+
+Then create the new branch:
+
+git switch -c feature/argus-core
+git branch --show-current
+git status
+
+Expected branch:
+
+feature/argus-core
+
+After that, provide the next session with:
+
+ARGUS_CONTEXT.md
+
+SESSION_STATE.md
+
+The first coding task will be to inspect the existing WPF structure and identify the correct location for:
+
+ArgusState
+ArgusCoreControl
+
+Do not replace startup behaviour yet.
+
+Do not add animation yet.
+
+Do not add journal integration yet.
+
+First goal:
+
+A static, scalable, vector-based ARGUS emblem that compiles and renders correctly.
+
+Pending live validation
+
+Verify Disembark → OnFoot reconstruction in Elite.
+
+Verify overlay click-through behaviour in Elite.
+
+Verify DockSRV → InShip live behaviour if it has not yet been explicitly recorded as passed.
+
+Do not block the documentation commit on these checks.
+
+They belong to the next appropriate Elite validation session.
+
+Known issues
+
+No confirmed active software defect is currently recorded.
+
+Items requiring verification rather than assumed defects:
+
+immediate startup reconstruction still waits for the first journal trigger;
+
+pending live validation items above;
+
+exact ownership boundary between Argus.Core and Argus.Elite;
+
+dormant Mission Control fields identified during review.
+
+Future improvements
+
+Near-term:
+
+static ArgusCoreControl;
+
+core animation;
+
+BootView;
+
+first telemetry acknowledgement;
+
+smooth transition into Mission Control;
+
+Mission Control V2 visual redesign.
+
+Architecture:
+
+evidence model;
+
+broader activity inference;
+
+Intent Engine;
+
+priority resolver;
+
+decision layer;
+
+confidence and provenance;
+
+clearer live-processing versus reconstruction boundary.
+
+Product:
+
+voice integration;
+
+natural travel commentary;
+
+spoken exobiology progress;
+
+persistence;
+
+Commander history and preferences;
+
+broader domain modules.
+
+Session closing checklist
+
+At the end of the next coding session, update this file with:
+
+branch;
+
+files changed;
+
+completed work;
+
+architecture decisions;
+
+build result;
+
+test result;
+
+visual/manual validation result;
+
+pending issues;
+
+next exact action;
+
+Git status;
+
+push status.
+
+Mandatory commands:
+
+dotnet build Argus.sln
+git status
+git diff
+
+Then:
+
+git add .
+git commit -m "<meaningful message>"
+git push
+git status
+
+Final expected handover format:
+
+Branch:
+Completed:
+Architecture:
+Known issues:
+Next exact step:
+Build:
+Tests:
+Manual/live validation:
+Git status:
+Push status:
+
+Culture checkpoint
+
+The working rhythm remains:
+
+Evidence → Hypothesis → Smallest Change → Build → GIG → Test
+
+For the visual identity milestone, add one more test:
+
+Does it feel unmistakably like ARGUS?
+
+Do not settle for:
+
+It works.
+
+Stop when the reaction is:
+
+There it is. That's ARGUS.
+
+Mission Control standing by.

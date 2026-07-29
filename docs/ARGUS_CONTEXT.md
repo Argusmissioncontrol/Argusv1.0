@@ -1,54 +1,125 @@
-If this document and the code disagree, trust the code.
-If the code and the live Elite Journal disagree, trust the Journal.
-Update this document after the truth has been established.
-
 ARGUS_CONTEXT.md
-Canonical project handover — read this file completely before proposing architecture or code changes.
-You are continuing an established engineering project. You are not starting a new one. Preserve what has already been proved, distinguish facts from hypotheses, and ask for code or journal evidence when the repository state is not visible.
 
-0. Instructions to the next ChatGPT session
-Read this entire document before suggesting code.
-Then read SESSION_STATE.md, which contains the latest volatile checkpoint and exact next action.
-Do not reconstruct the project from generic software assumptions.
-Do not invent Elite Dangerous journal behavior. The live journal is the primary evidence source.
-Do not assume a proposed architecture has already been implemented.
-Distinguish carefully between:
-confirmed live behavior;
-confirmed repository code;
-architectural decisions;
-intended future design;
-hypotheses still awaiting verification.
-When code is not present in the conversation, ask the Commander to show the relevant file or method before prescribing broad edits.
-Prefer one small, reversible change at a time.
-Build after each meaningful change.
-A successful build is GIG.
-The collaboration is intentionally practical, curious, and fun. The Commander and assistant have developed a cockpit-like rhythm: inspect evidence, form one hypothesis, make a small change, build, test in Elite, and celebrate the GIG. Preserve that tone without allowing enthusiasm to outrun evidence.
+Canonical project handover. Read this file completely before proposing architecture or code changes.
+
+If this document and the repository disagree, trust the repository.If the repository and the live Elite Dangerous journal disagree, trust the journal.Update this document only after the truth has been established.
+
+0. Instructions to the next session
+
+Read this file first.
+
+Then read SESSION_STATE.md, which contains the volatile checkpoint, current branch, validation status, and next exact action.
+
+Also read:
+
+ARGUS_DESIGN.md
+
+the current roadmap
+
+Do not reconstruct the project from generic assumptions.
+
+Distinguish clearly between:
+
+confirmed live behaviour;
+
+confirmed repository implementation;
+
+durable architecture decisions;
+
+intended future direction;
+
+hypotheses awaiting evidence.
+
+When repository code is not visible, ask for the relevant file, method, build output, journal lines, or Git status before prescribing broad changes.
+
+Prefer:
+
+evidence;
+
+one hypothesis;
+
+the smallest reversible change;
+
+build;
+
+targeted test;
+
+live Elite validation where relevant;
+
+documentation;
+
+commit and push.
+
+A successful full-solution build is GIG.
 
 1. North Star
-ARGUS is intended to become a persistent, context-aware AI companion for Elite Dangerous.
-It should understand what the Commander is doing, maintain useful memory, consult specialist knowledge, reason about what matters, decide whether to communicate, explain itself when appropriate, and eventually interact primarily through natural voice.
-The desired experience is not a dashboard, checklist, or notification spammer. It should feel like a trusted crewmate.
+
+ARGUS is intended to become a persistent, context-aware AI copilot for Elite Dangerous.
+
+It should feel like a trusted crewmate rather than:
+
+a dashboard;
+
+a checklist;
+
+a tutorial;
+
+a notification spammer;
+
+a floating chatbot;
+
+an omniscient narrator.
+
 ARGUS should eventually be capable of:
-understanding the Commander's current physical, operational, and gameplay context;
-maintaining a persistent model of the Commander and current game world;
-remembering discoveries, preferences, habits, prior observations, and useful outcomes;
-consulting domain experts such as Exobiology, Navigation, Trading, Mining, and Combat;
+
+understanding the Commander's physical, operational, and gameplay context;
+
+maintaining useful current and persistent state;
+
+identifying evidence from journal events and event sequences;
+
+inferring activity and intent without guessing;
+
+consulting specialist domain knowledge;
+
 forming conclusions with explicit confidence and traceable evidence;
+
 identifying recommendations, warnings, opportunities, and predictions;
-deciding when to speak and when silence is more useful;
-explaining why a recommendation was made;
-learning the Commander's habits without dictating a playstyle;
-communicating primarily through voice;
+
+deciding whether to speak, display, defer, or remain silent;
+
+explaining why a conclusion was reached;
+
+learning Commander preferences and habits without dictating playstyle;
+
+communicating primarily through natural voice;
+
 supporting Mission Control and an in-game overlay without depending on either.
-The objective is not to tell the player how to play.
+
 ARGUS serves the Commander, not the playstyle.
 
-2. Product identity
-2.1 The journal is an input, not the product
-Elite Dangerous journal files provide authoritative observations of game events. ARGUS consumes those events, but raw event parsing is only the sensory layer.
-A journal event says what happened.
-ARGUS should eventually infer what that means in context and what the Commander is likely trying to accomplish.
+2. Core product philosophy
+
+2.1 The journal is sensory input, not the product
+
+Elite Dangerous journal files provide authoritative observations.
+
+A journal event tells ARGUS what happened.
+
+A mature ARGUS should determine:
+
+what that event means in context;
+
+whether it contributes evidence;
+
+whether an activity is occurring;
+
+whether intent can be inferred;
+
+whether anything matters enough to communicate.
+
 Example:
+
 Touchdown
 Disembark
 ScanOrganic
@@ -56,37 +127,248 @@ ScanOrganic
 ScanOrganic
 Embark (SRV:true)
 LaunchSRV
-The journal reports events.
-A mature ARGUS may conclude:
-The Commander completed sampling this biological colony and is relocating to search for the next viable colony.
-That conclusion belongs to state interpretation and reasoning, not raw journal access.
-2.2 Mission Control is not ARGUS
-Mission Control is currently:
-the development interface;
-the live validation surface;
-the transparency/debugging view showing what ARGUS believes.
-Mission Control is not intended to be the final primary experience.
-The mature product is expected to communicate mainly through voice and contextual interaction. Mission Control may remain valuable as optional instrumentation, debugging, history, and transparency.
-Do not couple the reasoning engine to WPF controls or presentation-specific strings.
-2.3 The overlay is a high-priority quality-of-life direction
-A future Mission Control overlay should reduce or eliminate Alt-Tab use while playing Elite.
-Desired direction:
-detect or align with the Elite window;
-borderless overlay;
-remain above Elite rather than globally above every application;
-later support transparency and click-through behavior;
-no injection into the game process.
-Overlay work should consume shared state. It must not become an alternative state engine.
 
-3. Conceptual architecture
-3.1 Intended information flow
+The journal reports events.
+
+ARGUS may eventually conclude:
+
+The Commander completed sampling this biological colony and is relocating to search for the next viable colony.
+
+That conclusion belongs to interpretation and reasoning, not raw journal access.
+
+2.2 State is not activity
+
+Physical or operational state must never determine activity by itself.
+
+Examples:
+
+Landed does not imply exobiology.
+
+SRV does not imply material prospecting.
+
+OnFoot does not imply biological sampling.
+
+Flying does not imply exploration.
+
+2.3 Activity is not intent
+
+Activity is inferred from evidence.
+
+Intent is a higher-level interpretation of what the Commander appears to be trying to achieve.
+
+The durable reasoning model is:
+
+Journal Events
+        ↓
+Commander State
+        ↓
+Evidence
+        ↓
+Activity
+        ↓
+Intent
+        ↓
+Priority / Decision
+        ↓
+Presentation
+
+The shorter mental model is:
+
+State → Evidence → Activity → Intent
+
+2.4 Unknown is better than a guess
+
+If evidence is insufficient:
+
+Activity: Unknown
+Intent: Unknown
+
+ARGUS must not invent certainty.
+
+2.5 Intent before personality
+
+ARGUS should determine:
+
+What happened?
+
+What evidence exists?
+
+What activity is occurring?
+
+What is the likely intent?
+
+Is it worth communicating?
+
+Only then should the personality layer decide how to communicate.
+
+3. Product identity
+
+3.1 Mission Control is not ARGUS
+
+Mission Control is currently:
+
+the development interface;
+
+the live validation surface;
+
+the transparency view showing what ARGUS believes;
+
+the host for the current overlay experiment.
+
+Mission Control is not intended to remain the primary long-term experience.
+
+The mature product is expected to communicate mainly through voice and contextual presentation.
+
+Mission Control may remain useful as:
+
+instrumentation;
+
+debugging;
+
+history;
+
+transparency;
+
+configuration;
+
+optional deep inspection.
+
+Reasoning must not be coupled to WPF controls or presentation strings.
+
+3.2 Overlay direction
+
+The overlay is a high-priority quality-of-life feature.
+
+Current goals include:
+
+borderless;
+
+compact;
+
+always above Elite rather than globally intrusive;
+
+draggable when appropriate;
+
+click-through during normal play;
+
+no injection into the game process;
+
+shared state with Mission Control;
+
+no alternative state engine.
+
+Current click-through implementation exists and is pending live Elite validation.
+
+3.3 Voice is the end-state interaction model
+
+The long-term objective is a copilot that both listens and speaks.
+
+ARGUS should eventually:
+
+announce meaningful state changes naturally;
+
+use randomized, human-like contextual lines during travel;
+
+track exobiology sample progress verbally;
+
+retain relevant progress in state/briefing;
+
+avoid speaking when silence is better;
+
+explain itself when asked.
+
+4. Visual identity and design breakthrough
+
+ARGUS_DESIGN.md is the dedicated design specification and design philosophy document.
+
+It should be treated as a core repository document alongside the roadmap and handover files.
+
+The central design breakthrough is that ARGUS has a persistent visual identity:
+
+no humanoid avatar;
+
+no robot face;
+
+no generic assistant character;
+
+an abstract animated emblem;
+
+concentric segmented rings;
+
+a glowing central core;
+
+orbiting and ambient particles;
+
+calm, restrained motion;
+
+a reusable visual language across boot, Mission Control, overlay, speaking, alerts, settings, and future interfaces.
+
+The boot experience is not a loading screen.
+
+ARGUS is not loading.
+
+ARGUS is:
+
+awake;
+
+listening;
+
+waiting;
+
+present.
+
+Suggested startup states:
+
+Listening
+SignalDetected
+Initializing
+Online
+Speaking
+Alert
+
+The startup transition should be:
+
+Listening
+    ↓
+Signal detected
+    ↓
+Reconstructing commander
+    ↓
+Mission Control
+
+No hard scene cut.
+
+The emblem should transform naturally into the live interface.
+
+The planned reusable WPF component is:
+
+ArgusCoreControl
+
+The planned initial host is:
+
+BootView
+
+The emblem is not disposable startup artwork.
+
+It is ARGUS's heartbeat and long-term visual identity.
+
+The governing design test is:
+
+What would ARGUS do?
+
+Every animation, sound, notification, panel, and voice line should pass that test.
+
+5. Conceptual architecture
+
+5.1 Intended information flow
+
 Elite Dangerous Journal
         |
         v
-Journal access / reader
+Journal Access / Reader
         |
         v
-Elite event interpretation
+Elite Event Interpretation
         |
         v
 CommanderState
@@ -94,8 +376,8 @@ CommanderState
         +------------------------------+
         |                              |
         v                              v
-CommanderBriefing                Domain Modules
-(presentation projection)        (specialist knowledge)
+CommanderBriefing                Evidence / Domain Modules
+Presentation Projection          Specialist Knowledge
         |                              |
         v                              v
 Mission Control              ARGUS Brain / Reasoning
@@ -104,662 +386,1051 @@ Mission Control              ARGUS Brain / Reasoning
                           |            |             |
                           v            v             v
                         Voice       Overlay     Mission Control
-A shorter mental model used during development is:
-Journal
-  -> CommanderState
-  -> Knowledge
-  -> Reasoning
-  -> Voice / Overlay / UI
-3.2 Layer responsibilities
+
+A fuller future reasoning path is:
+
+Journal Events
+    → State
+    → Evidence
+    → Activity
+    → Intent
+    → Priority Resolver
+    → Decision Layer
+    → Presentation
+
+5.2 Layer responsibilities
+
 Journal access / reader
+
 Responsible for:
+
 locating Elite journal files;
-safely reading files while Elite is writing to them;
+
+reading files safely while Elite writes to them;
+
+returning raw journal lines or generic event data;
+
 polling or following new entries;
-parsing enough JSON to identify and expose journal events;
-supporting startup reconstruction where appropriate.
-It should not decide what advice to give.
+
+supporting reconstruction input.
+
+It should not:
+
+infer activities;
+
+infer intent;
+
+choose advice;
+
+own presentation behaviour.
+
+Current durable decision:
+
+JournalReader is intentionally low-level.
+
+It should have:
+
+no Elite gameplay knowledge;
+
+no activity inference;
+
+no recommendation logic;
+
+no UI knowledge.
+
 Elite event interpretation
-Responsible for converting Elite-specific events and fields into meaningful state transitions.
+
+Responsible for:
+
+parsing Elite-specific event fields;
+
+mapping events to authoritative state transitions;
+
+identifying evidence;
+
+reconstructing state from journal history;
+
+processing live events authoritatively.
+
 Examples:
-Touchdown -> landed state;
-LaunchSRV -> SRV state;
-Disembark -> on-foot state;
-ScanOrganic -> biological sampling state/progress.
-This layer is Elite-specific.
+
+Touchdown → Landed
+
+LaunchSRV → SRV
+
+DockSRV → InShip
+
+Disembark → OnFoot
+
+ScanOrganic → biological sampling evidence and progress
+
 CommanderState
-The single authoritative model of known facts about the Commander and current game situation.
-It should store facts, not presentation wording and not speculative advice.
-Examples:
-physical/operational status;
+
+The authoritative model of known facts.
+
+It should store:
+
+status;
+
 current activity;
-current system/body;
-current biological sample/progress;
-later ship, location, cargo, route, and persistent Commander context.
+
+system/body/location;
+
+biological species and progress;
+
+later ship, cargo, route, and persistent Commander context.
+
+It should not store:
+
+UI strings;
+
+speculative advice;
+
+presentation-only formatting.
+
 CommanderBriefing
-A projection suitable for presentation.
-It may format CommanderState into human-readable values for Mission Control.
-It is not the source of truth and should not be used as the gatekeeper for whether a real state transition may occur.
-Domain modules
-Specialist knowledge providers.
+
+A presentation projection of CommanderState.
+
+It may format values for Mission Control.
+
+It is not the source of truth.
+
+Important nuance established during reconstruction work:
+
+reconstruction currently runs newest-to-oldest;
+
+“resolve only once” guards can therefore be valid reconstruction mechanics;
+
+do not remove such guards without tracing the complete reconstruction algorithm;
+
+live event processing and startup reconstruction must remain conceptually distinct.
+
+Evidence
+
+Evidence is the bridge between raw state/events and inferred activity.
+
 Examples:
-Argus.Modules.Exobiology;
-future Navigation, Trading, Mining, Combat modules.
-A domain module should own specialist facts, rules, observations, and evaluations. It should not become the global orchestrator.
+
+ScanOrganic → biological sampling evidence;
+
+material collection sequence → prospecting evidence;
+
+wreck targeting and collection → salvage evidence;
+
+combat events → combat evidence.
+
+Evidence should eventually carry:
+
+source;
+
+timestamp;
+
+relevance;
+
+confidence;
+
+provenance.
+
+CommanderActivity
+
+Represents the current primary ongoing activity.
+
+It is not:
+
+the last event;
+
+a platform;
+
+a status;
+
+a prediction.
+
+Current known activities include:
+
+BiologicalSampling
+
+MaterialProspecting
+
+Activities require explicit lifecycle rules.
+
+Intent
+
+A future reasoning layer.
+
+Potential examples:
+
+exploration expedition;
+
+exobiology survey;
+
+material gathering;
+
+salvage;
+
+trading run;
+
+rescue;
+
+combat engagement.
+
+Intent must be inferred from evidence and activity, never from physical state alone.
+
+Domain modules
+
+Specialist knowledge providers.
+
+Examples:
+
+Exobiology;
+
+Navigation;
+
+Trading;
+
+Mining;
+
+Combat.
+
+A domain module owns specialist facts, observations, rules, and evaluations.
+
+It should not become the global orchestrator.
+
 ARGUS Brain
-The reasoning/orchestration layer.
-It should consume Commander state, relevant history, domain expertise, Commander preferences, confidence information, and known game mechanics.
-Its central question is broader than the original wording "What should I recommend right now?" A more complete formulation is:
+
+The future reasoning and orchestration layer.
+
+Its central question is:
+
 What, if anything, matters to the Commander right now, and should ARGUS communicate it?
-Expected outputs may include:
+
+Possible outputs:
+
 recommendation;
+
 warning;
+
 opportunity;
+
 prediction;
+
 explanation;
+
+question;
+
 deliberate silence.
-The Brain does not read raw journal files and does not directly manipulate UI controls.
+
+The Brain:
+
+does not read raw journal files;
+
+does not directly manipulate UI;
+
+does not own all specialist knowledge;
+
+should preserve confidence and evidence;
+
+should treat silence as a valid output.
+
 Presentation channels
-Mission Control, voice, and overlay present state or conclusions.
-They should not independently reinterpret journal behavior.
 
-4. Repository structure currently known
+Mission Control, overlay, and voice present state or conclusions.
+
+They must not independently reinterpret journal semantics.
+
+6. Repository structure currently known
+
 Known solution projects:
-Argus.Core
-Argus.Data
-Argus.Elite
-Argus.MissionControl
-Argus.Modules.Exobiology
-4.1 Argus.Core
-Known/current responsibilities have included:
-Commander state;
-Commander briefing;
-shared models;
-core services;
-currently some journal-related implementation.
-Important unresolved boundary:
-A prior architecture note states that Elite-specific code must not live in Argus.Core. However, the current session handover reports that journal implementation presently exists there while Argus.Elite also exists.
-Do not silently treat either statement as the final implemented truth.
-The intended direction is likely:
-generic state/contracts in Argus.Core;
-Elite-specific journal location, event names, and event parsing in Argus.Elite.
-That direction must be confirmed by inspecting the actual repository, project references, Journal, IJournal, and related services before moving code.
-4.2 Argus.Data
-Reserved for persistence and storage.
-SQLite has been discussed but is not yet confirmed as implemented.
-Likely future responsibilities:
-Commander history;
-observations;
-preferences;
-discoveries;
-evidence and provenance;
-learned spacing/history statistics;
-cached domain data.
-Avoid introducing persistence abstractions before a concrete need is present.
-4.3 Argus.Elite
-Intended home for Elite Dangerous-specific integration.
-Its exact current responsibility remains to be audited.
-Do not duplicate journal parsing merely because the project exists. Inspect what is already implemented and decide the dependency boundary first.
-4.4 Argus.MissionControl
-WPF application for live state display, validation, and transparency.
-Current visible values have included:
-Status;
-Location;
-System;
-Activity;
-Species;
-Progress.
-Mission Control should render shared state or briefing output. It must not become the authoritative source of game state.
-4.5 Argus.Modules.Exobiology
-Domain module for exobiology knowledge.
-Planned responsibilities include:
-species knowledge;
-biological colony/spacing observations;
-planet surveys;
-Commander discoveries;
-Commander observations;
-community knowledge;
-evidence quality;
-exobiology evaluations and recommendations.
-Commander-specific knowledge and community knowledge should remain distinguishable.
 
-5. Dependency principles
-The desired dependency direction is not yet fully confirmed, but the following principles are established:
+Argus.Core
+
+Argus.Data
+
+Argus.Elite
+
+Argus.MissionControl
+
+Argus.Modules.Exobiology
+
+Argus.Core.Tests
+
+Verify the actual solution before relying on this list.
+
+6.1 Argus.Core
+
+Known/current responsibilities include:
+
+Commander state;
+
+Commander briefing;
+
+shared models;
+
+core services;
+
+reconstruction logic currently proven by tests.
+
+Some Elite-specific behaviour may still exist here.
+
+Do not move code merely to satisfy a theoretical boundary.
+
+First inspect:
+
+actual project references;
+
+Journal;
+
+IJournal;
+
+CommanderBriefingService;
+
+dispatcher/reconstruction logic;
+
+existing tests.
+
+6.2 Argus.Data
+
+Reserved for persistence and storage.
+
+SQLite and persistence have been discussed but are not confirmed as implemented.
+
+Potential future responsibilities:
+
+Commander history;
+
+preferences;
+
+discoveries;
+
+observations;
+
+evidence and provenance;
+
+learned statistics;
+
+cached domain data.
+
+Avoid premature persistence abstractions.
+
+6.3 Argus.Elite
+
+Intended home for Elite-specific integration.
+
+Its precise current responsibility must be verified from the repository.
+
+Do not duplicate parsing simply because the project exists.
+
+6.4 Argus.MissionControl
+
+WPF application for:
+
+live state display;
+
+validation;
+
+transparency;
+
+overlay experimentation;
+
+future visual identity work.
+
+MainWindow currently acts as a diagnostic console.
+
+Known behaviour:
+
+polls the live journal;
+
+rebuilds CommanderBriefing;
+
+displays reconstructed Commander state.
+
+Some fields were identified as apparently dormant rather than broken:
+
+_activeJournalPath
+
+lastEventName
+
+lastModified
+
+journalLineCount
+
+meaningfulEventNames
+
+No cleanup was performed.
+
+Reserve this for a dedicated refactoring pass.
+
+6.5 Argus.Modules.Exobiology
+
+Domain module for exobiology knowledge.
+
+Planned responsibilities include:
+
+species knowledge;
+
+biological colony observations;
+
+planet surveys;
+
+Commander discoveries;
+
+Commander observations;
+
+community knowledge;
+
+evidence quality;
+
+exobiology evaluations and recommendations.
+
+Commander-specific and community knowledge must remain distinguishable.
+
+6.6 Argus.Core.Tests
+
+The first regression test project exists.
+
+Known tests include:
+
+Build_UsesNewestRelevantActivityEvent()
+
+Build_DoesNotResumeBiologicalSamplingAfterSellingOrganicData()
+
+Build_DoesNotRestoreFlyingAfterDisembarkingOnSurface()
+
+These tests protect reconstruction behaviour and establish the Arrange → Act → Assert pattern.
+
+7. Dependency principles
+
+Established principles:
+
 avoid circular references;
+
 UI depends on state/contracts, not vice versa;
-the Brain consumes state and domain expertise;
-domain modules depend on generic contracts/state as needed;
-Elite integration may depend on Core contracts;
+
 Core must not depend on WPF;
-raw journal parsing must not depend on Mission Control;
-presentation must not mutate state directly;
-state transitions should go through centralized helpers/services.
-A plausible target is:
+
+raw journal access must not depend on Mission Control;
+
+presentation must not mutate authoritative state directly;
+
+live journal evidence is authoritative;
+
+state transitions should use centralized helpers;
+
+domain modules provide expertise;
+
+the Brain orchestrates;
+
+Mission Control, overlay, and voice consume shared state or decisions;
+
+no speculative abstraction without a concrete responsibility.
+
+A plausible target direction remains:
+
 Argus.MissionControl --------> Argus.Core
 Argus.Elite -----------------> Argus.Core
 Argus.Modules.Exobiology ----> Argus.Core
 Argus.Brain -----------------> Argus.Core
 Argus.Brain -----------------> domain contracts/modules
-This is a candidate direction, not permission to reorganize the solution without inspection.
 
-6. State model
-6.1 Commander status
-Known status values:
+This is a direction, not permission for an uninspected reorganization.
+
+8. State model
+
+8.1 Commander status
+
+Known values:
+
 Unknown
+
 Docked
+
 InShip
+
 Flying
+
 Supercruise
+
 Landed
+
 SRV
+
 OnFoot
-CommanderStatus represents the Commander's current physical or operational state.
-It should not represent the last event seen.
-State mutations should be centralized through a helper such as:
-SetStatus(CommanderStatus status)
-The helper should update authoritative state and then refresh the briefing projection. Avoid direct mutations scattered throughout event handlers.
-6.2 Commander activity
-Established decision:
-CommanderActivity represents the Commander's current ongoing activity, not the most recent journal event.
-Known activity values after refactoring:
+
+CommanderStatus represents current physical or operational state.
+
+State changes should go through a centralized helper such as:
+
+SetStatus(CommanderStatus status);
+
+8.2 Commander activity
+
+Known values include:
+
 Unknown
+
 BiologicalSampling
-OrganicDataSold was removed because selling data is a transient event, not a persistent activity.
+
+MaterialProspecting
+
+CommanderActivity represents the current ongoing primary activity.
+
 Known lifecycle decisions:
-ScanOrganic can begin or continue BiologicalSampling;
-SellOrganicData ends/clears BiologicalSampling;
-FSDJump clears the activity;
-future activities such as Mining, Trading, and Combat should have explicit start/continue/end semantics.
-State mutations should be centralized through a helper such as:
-SetActivity(CommanderActivity activity)
-6.3 State versus briefing
+
+ScanOrganic can begin or continue Biological Sampling;
+
+SellOrganicData ends Biological Sampling;
+
+FSDJump ends Biological Sampling;
+
+reconstruction must not allow older activity events to resurrect an activity after a newer terminator;
+
+_activityResolved separates “activity has been resolved” from the actual activity value.
+
+Activity changes should go through a centralized helper such as:
+
+SetActivity(CommanderActivity activity);
+
+8.3 State versus briefing
+
 CommanderState is authoritative.
+
 CommanderBriefing is a formatted projection.
-This distinction is critical because an earlier dispatcher pattern used:
-_briefing.Status == CommanderBriefing.Unknown
-as a condition for processing journal events. That is architecturally dangerous: presentation state should not prevent real journal transitions.
-Any remaining dispatcher guards of this kind require an evidence-driven audit.
 
-7. Known journal-event semantics and live evidence
-The following mappings are supported by supplied journal evidence and/or live testing.
-7.1 Ship/SRV/on-foot transitions
-Embark
-Observed forms:
-{ "event": "Embark", "SRV": true }
-Meaning:
-The Commander entered the SRV.
-Status -> SRV
-{ "event": "Embark", "SRV": false }
-Meaning:
-The Commander entered the ship.
-Status -> InShip
-Disembark
-Observed:
-{ "event": "Disembark", "SRV": true }
-Meaning:
-The Commander exited the SRV onto the surface.
-Status -> OnFoot
-The current ProcessDisembark implementation was observed as:
-private void ProcessDisembark(JsonElement root)
-{
-    SetStatus(CommanderStatus.OnFoot);
-}
-That handler itself was correct.
-LaunchSRV
-A dedicated LaunchSRV event exists and must be handled explicitly.
-Expected mapping:
-LaunchSRV -> SRV
-Handler introduced during the latest debugging work:
-private void ProcessLaunchSRV(JsonElement root)
-{
-    SetStatus(CommanderStatus.SRV);
-}
-The dispatcher entry was changed so LaunchSRV is not blocked by a condition requiring the current briefing status to be Unknown.
-Expected form:
-if (eventName == "LaunchSRV")
-{
-    ProcessLaunchSRV(root);
-}
-Live result after this work:
-OnFoot -> SRV: verified
-SRV -> OnFoot: verified
-OnFoot no longer displays as Flying: verified
-DockSRV
-Live journal evidence supplied:
-{
-  "timestamp": "2026-07-28T17:53:15Z",
-  "event": "DockSRV",
-  "SRVType": "testbuggy",
-  "SRVType_Localised": "SRV Scarab",
-  "ID": 6
-}
-A Loadout event followed immediately, but DockSRV is the semantically precise transition and should be authoritative for status.
-Expected mapping:
-DockSRV -> InShip
-Recommended handler:
-private void ProcessDockSRV(JsonElement root)
-{
-    SetStatus(CommanderStatus.InShip);
-}
-Recommended dispatcher entry:
-if (eventName == "DockSRV")
-{
-    ProcessDockSRV(root);
-}
-This is the current unfinished bug fix. It has not yet been confirmed as added, built, or tested.
-Do not use Loadout as a status transition merely because it follows DockSRV. Loadout represents ship/loadout data and may occur in other contexts.
-7.2 Other confirmed/known state events
-Known handlers or transitions discussed:
-Touchdown        -> Landed
-Liftoff          -> Flying
-Undocked         -> Flying
-FSDJump          -> Supercruise or travel-related state as currently implemented
-SupercruiseExit  -> Flying
-Docked           -> Docked
-Exact repository behavior should be checked before changing any of these.
-7.3 Biological sampling
-Live test confirmed that the first ScanOrganic event immediately populated:
-Activity -> Biological Sampling
-Species  -> populated
-Progress -> populated
-This validates the journal-to-state-to-Mission-Control pipeline for exobiology sampling.
+Do not let presentation concerns control authoritative state changes.
 
-8. Current dispatcher concern
-The dispatcher was shown using multiple independent if statements rather than a switch.
-A recurring pattern was observed:
-if (eventName == "Embark" &&
-    _briefing.Status == CommanderBriefing.Unknown)
-{
-    ProcessEmbark(root);
-}
-Equivalent Unknown guards appeared to exist around several status handlers.
-Why this is suspicious:
-Touchdown
--> status becomes Landed
+At the same time, preserve proven newest-to-oldest reconstruction logic and its resolution guards until the algorithm is deliberately redesigned and covered by tests.
 
-LaunchSRV
--> handler checks whether briefing status is Unknown
--> false
--> event is skipped
--> status incorrectly remains Landed
-Removing the guard from LaunchSRV enabled the correct live transitions.
-However, do not delete every guard blindly.
-Required approach:
-Inspect the complete dispatcher.
-List every event gated by briefing/status/activity values.
-Determine whether the guard was intended only for startup reconstruction or is applied to live events too.
-Separate startup reconstruction policy from live event processing.
-Ensure live journal events remain authoritative.
-Make one small change at a time.
-Build and test real transitions in Elite.
-A likely architectural correction is to avoid using CommanderBriefing as a live-event gate entirely. If startup reconstruction needs "set only when unknown" behavior, that policy should be explicit and isolated from the live dispatcher.
-This remains an audit item, not a completed refactor.
+9. Confirmed journal and reconstruction behaviour
 
-9. Journal and IJournal
-These project components were not intentionally abandoned, but they have received little attention because recent bugs were mostly in event interpretation and state transitions rather than file reading.
-The correct stance is:
-if IJournal is a generic contract for obtaining raw journal entries/events, adding every event may not require changing it;
-if Journal generically parses JSON and forwards eventName, adding a handler may not require changing it;
-if either contains a whitelist, typed event contract, explicit event methods, filtering logic, or startup reconstruction rules, new supported events may require updates.
-Before architectural work, inspect both and trace:
-Elite journal file
-  -> IJournal contract
-  -> Journal implementation
-  -> event parsing/filtering
-  -> dispatcher
-  -> event handler
-  -> CommanderState
-  -> CommanderBriefing
-  -> Mission Control
-Do not assume they are "finished" merely because they have been quiet.
-At the same time, a stable journal-access abstraction should naturally change less often than reasoning, state interpretation, domain modules, and presentation. Low edit frequency is not itself evidence of neglect.
+The following have been implemented and/or validated during the current milestone.
 
-10. ARGUS Brain
-10.1 Purpose
-The Brain transforms known state and specialist knowledge into useful judgment.
+9.1 Ship, SRV, and on-foot transitions
+
+Known mappings:
+
+LaunchSRV  → SRV
+DockSRV    → InShip
+Disembark  → OnFoot
+Embark     → SRV or InShip depending on event fields
+Touchdown  → Landed
+
+Live validation has confirmed:
+
+OnFoot → SRV;
+
+SRV → OnFoot;
+
+ship/SRV/on-foot reconstruction generally working;
+
+on-foot no longer incorrectly displaying as Flying;
+
+live system and location reconstruction;
+
+flight/supercruise/landed transitions during Phase 1.5.
+
+A regression test reproduces the real sequence:
+
+SupercruiseExit → Touchdown → LaunchSRV → Disembark
+
+ProcessSupercruiseExit() may reconstruct missing location data without overwriting a newer resolved status.
+
+9.2 DockSRV
+
+DockSRV is the authoritative event for returning from SRV to ship.
+
+Do not use a following Loadout event as a proxy for status.
+
+The handler and dispatcher were added.
+
+At the current handover point, live validation status must be checked in SESSION_STATE.md.
+
+9.3 Biological sampling
+
+Confirmed:
+
+first ScanOrganic populates Biological Sampling activity;
+
+species reconstruction works;
+
+progress reconstruction exists;
+
+activity lifecycle reconstruction no longer resurrects Biological Sampling after SellOrganicData or FSDJump.
+
+The Mission Control progress display issue was subsequently resolved.
+
+10. Reconstruction and live processing
+
+A major lesson from recent debugging:
+
+Do not assume a guard is wrong because it contains Unknown.
+
+Reconstruction currently works newest-to-oldest.
+
+Therefore “resolve only if unresolved” behaviour may be correct during reconstruction.
+
+The proper rule is:
+
+Follow the evidence through the architecture before changing behaviour.
+
+Required distinctions:
+
+startup reconstruction;
+
+repeated polling/rebuild behaviour;
+
+live incremental processing;
+
+presentation refresh.
+
+Do not remove guards globally.
+
+Trace:
+
+Journal file
+    → reader
+    → parsing/filtering
+    → reconstruction/dispatcher
+    → event handler
+    → CommanderState
+    → CommanderBriefing
+    → Mission Control
+
+Architecture first.
+
+Code second.
+
+11. Brain and reasoning direction
+
+11.1 Brain purpose
+
+The Brain transforms known state, evidence, history, preferences, and specialist knowledge into useful judgment.
+
 It should determine:
-what is relevant;
-whether action or communication is warranted;
-what recommendation/warning/opportunity/prediction is justified;
-how confident ARGUS is;
-whether to explain;
-whether to stay silent.
-10.2 Inputs
-Potential inputs:
-current Commander state;
-ship;
-system;
-body;
-recent event history;
-exobiology and other domain knowledge;
-Commander preferences;
-known game mechanics;
-prior Commander observations;
-community evidence;
-confidence/provenance;
-current task or inferred intent.
-10.3 Outputs
-Potential outputs:
-recommendation;
-warning;
-opportunity;
-prediction;
-explanation;
-question;
-silence.
-10.4 Core principles
-The Brain does not read raw journal files.
-The Brain does not directly display UI.
-The Brain does not own every domain's specialist knowledge.
-Advice should be explainable.
-Silence is a valid and often desirable output.
-ARGUS must not overstate certainty.
-ARGUS should adapt to the Commander without becoming controlling.
 
-11. Confidence model
-ARGUS must distinguish facts, repeated observations, correlations, limited evidence, and experiments.
+what is relevant;
+
+whether communication is warranted;
+
+what conclusion is justified;
+
+how confident ARGUS is;
+
+whether explanation is needed;
+
+whether silence is better.
+
+11.2 Confidence model
+
 Proposed confidence levels:
+
 Confirmed
-Supported by direct journal evidence, directly observed current state, or a known and verified game mechanic.
+
 Verified
-Supported by repeated reliable observations.
+
 Strong Correlation
-Supported by a meaningful pattern but not confirmed as a universal mechanic.
+
 Limited Evidence
-Supported by only a small number of observations.
+
 Experimental
-A hypothesis requiring further evidence.
-Every recommendation should be capable of carrying:
-Recommendation
-Reason
-Confidence level
-Evidence source
-The UI or voice channel does not necessarily need to recite all four every time. The underlying reasoning record should retain them so ARGUS can explain itself when asked.
-Evidence provenance should distinguish at least:
-Live journal
-Known game mechanic
-Commander observation
-Commander history
-Community knowledge
-Inference
-Experiment
+
+Every reasoning output should be capable of retaining:
+
+conclusion or recommendation;
+
+reason;
+
+confidence;
+
+evidence source;
+
+provenance.
+
+Potential provenance categories:
+
+live journal;
+
+known game mechanic;
+
+Commander observation;
+
+Commander history;
+
+community knowledge;
+
+inference;
+
+experiment.
+
+11.3 Priority resolver
+
+A future priority resolver should evaluate:
+
+urgency;
+
+relevance;
+
+confidence;
+
+interruption cost;
+
+duplication;
+
+Commander familiarity;
+
+whether the information is already obvious from Elite's UI.
 
 12. Personality and communication
-The original personality document contained unanswered design questions rather than settled rules. Preserve those questions, but use the following current direction.
-12.1 Desired personality
+
 ARGUS should feel:
+
 competent;
+
 observant;
-calm under pressure;
-concise when urgency is high;
-conversational when the situation allows;
+
+calm;
+
+concise under pressure;
+
+conversational when appropriate;
+
 honest about uncertainty;
-helpful without becoming bossy;
+
+helpful without being bossy;
+
 capable of dry or light humour in moderation;
-increasingly familiar with the Commander's habits while respecting autonomy.
-ARGUS is a crewmate, not a tutorial pop-up and not an omniscient narrator.
-12.2 Interruption policy
+
+increasingly familiar without becoming intrusive.
+
 ARGUS should be more likely to interrupt for:
+
 immediate danger;
+
 time-sensitive opportunity;
+
 likely costly mistake;
-strong, relevant recommendation;
-a material change to the Commander's apparent plan.
+
+strong and relevant recommendation;
+
+material change to the Commander's apparent plan.
+
 ARGUS should be more likely to remain silent when:
-information is obvious from the cockpit/UI;
-confidence is weak and no meaningful harm follows from silence;
-the Commander is repeatedly performing a familiar action;
-the message would duplicate something just said;
-the advice would dictate playstyle rather than support it.
-12.3 Uncertainty
-ARGUS should admit uncertainty naturally.
-Examples:
-"Journal data confirms..."
-"I've seen this pattern repeatedly..."
-"This looks likely, but I don't have enough evidence to call it confirmed."
-"Experimental suggestion: ..."
-12.4 Humour
-Humour should:
-never obscure urgent information;
-never mock the Commander for a mistake;
-be occasional rather than constant;
-emerge more naturally as familiarity develops;
-preserve the established collaborative energy.
-12.5 Initiative
-ARGUS should take initiative when information is relevant, timely, and sufficiently supported.
-It should not fill silence merely to appear intelligent.
 
-13. Exobiology direction and field knowledge
-13.1 Recommendation philosophy
-An early recommendation idea was:
-~700m to next sample
-This was corrected because Elite's blue biological overlay is visible from the ship, not while traversing normally on foot/SRV.
-A more accurate recommendation concept is:
-Typical colony spacing: 600-900m
-or:
-This species typically forms colonies around X metres apart.
-Future personalized reasoning may compare:
-Species average
-Commander's historical average
-Community average
-Current terrain/body conditions
-Example:
-Frutexa
-Typical spacing: 742m
-Your observed average: 735m
-Community average: 710m
-These values are conceptual examples, not established facts.
-13.2 Knowledge separation
-Keep distinct:
+the information is obvious;
+
+confidence is weak;
+
+the message duplicates something recent;
+
+the Commander is performing a familiar repeated action;
+
+the advice would dictate playstyle;
+
+communication adds no value.
+
+The long-term voice experience should use natural, varied phrasing.
+
+Examples include:
+
+contextual travel lines;
+
+concise sample progress;
+
+meaningful arrival/state announcements;
+
+restrained humour;
+
+silence when appropriate.
+
+13. Design principles carried into implementation
+
+The visual and behavioural rules are defined in ARGUS_DESIGN.md.
+
+Durable implementation principles include:
+
+brain first;
+
+presentation reflects reasoning;
+
+presence over spectacle;
+
+calm over busy;
+
+consistency over novelty;
+
+no animation solely because it looks cool;
+
+no information should rely only on colour;
+
+motion should be reducible;
+
+empty space is information;
+
+ARGUS must not compete with Elite's UI;
+
+speaking should be represented through the ARGUS core, not generic microphone or waveform clichés.
+
+ARGUS should never become:
+
+frantic;
+
+noisy;
+
+visually overloaded;
+
+a robot face;
+
+an arcade HUD;
+
+a generic chatbot;
+
+a loading spinner;
+
+a system that pretends certainty.
+
+14. Exobiology direction
+
+The exobiology system should distinguish:
+
 game mechanics;
+
 community knowledge;
-the Commander's own observations;
+
+Commander observations;
+
 ARGUS inferences;
+
 experimental hypotheses.
-13.3 Recorded field observations
+
+Recommendations must preserve context, provenance, and confidence.
+
+Recorded field observations remain useful but must not be promoted to universal rules without evidence.
+
+Examples already captured include observations from:
+
 HIP 60247 — Body 8 A
-Confirmed genera recorded:
-Bacterium
-Concha
-Frutexa
-Tubus
-Tussock
-Commander observations:
-at least five genera confirmed;
-multiple genera located within approximately 1 km;
-Bacterium easier to identify through color contrast;
-mountainous terrain made landing and SRV travel difficult;
-blue markers represented the same biological cluster;
-green markers indicated sufficient genetic distance;
-purple markers represented different genera.
+
 Wregoe QH-G c25-8 — Body 1 A
-Recorded finds:
-Bacterium Aurasus
-Concha — exact species not yet recorded
-Frutexa Acus
-Tubus Compagibus
-Tussock Ignis
-Preliminary Commander observation:
-Concha appeared around crater interiors and rims.
-This is not yet universal biological knowledge. Preserve it as a Commander observation with limited evidence.
 
-14. Established engineering decisions
-14.1 CommanderState is separate from UI
-Reason:
-voice, reasoning, overlays, and Mission Control must be able to consume the same state;
-UI lifetime and formatting should not define game state.
-14.2 Activities use an enum
-Reason:
-avoid fragile string comparison;
-make valid states explicit;
-support lifecycle logic.
-14.3 "Recommendation Engine" became "ARGUS Brain"
-Reason:
-recommendations are only one responsibility;
-the Brain must evaluate relevance, confidence, communication, and silence.
-14.4 Mission Control is development/transparency infrastructure
-Reason:
-the long-term product is primarily voice/context driven;
-Mission Control remains valuable for validation and showing what ARGUS believes.
-14.5 Architecture is divided into state, reasoning, and domain expertise
-Core/state stores facts
-Domain modules provide expertise
-Brain orchestrates and reasons
-Voice/overlay/UI present results
-14.6 Commander activity is ongoing context, not event history
-Consequences:
-transient events do not become persistent activities;
-activities require explicit lifecycle transitions.
-14.7 Avoid speculative architecture
-Do not create abstractions, projects, or indirection solely because a distant feature might need them.
-Introduce structure when there is a concrete responsibility to isolate.
-14.8 Record the reason, not only the result
-Architectural changes should document:
-decision;
-reason;
-alternatives or uncertainty;
-consequences;
-validation.
+These should remain Commander observations unless later verified.
 
-15. Lessons learned
-The live journal beats assumptions.
-LaunchSRV and DockSRV are explicit events. Search journal evidence before inventing inference logic.
-A correct handler can still appear broken if the dispatcher suppresses it.
-Trace the full pipeline rather than staring only at the method named after the symptom.
-Presentation state must not govern authoritative event processing.
-CommanderBriefing is a projection, not the state machine.
-Test transitions in the real game.
-A successful build proves compilation; live Elite testing proves semantics.
-One hypothesis at a time.
-Broad edits create red pages and obscure causality.
-Do not treat adjacent events as equivalent.
-DockSRV changes status; the following Loadout is useful ship data but should not be hijacked as the status signal.
-Quiet files are not necessarily forgotten files.
-Stable journal access may require fewer edits, but Journal and IJournal still need periodic responsibility audits.
-Mission Control is instrumentation.
-It exists to reveal the engine's beliefs, not to become the engine.
-A recommendation is not merely a number.
-It requires context, provenance, confidence, and an explanation.
-Preserve uncertainty.
-A useful crewmate is trustworthy because it knows the difference between evidence and a hunch.
+15. Established engineering decisions
 
-16. Development workflow: the GIG loop
-The established ARGUS workflow is:
-Observe behavior
-      |
-      v
-Collect journal/code evidence
-      |
-      v
-Form one hypothesis
-      |
-      v
-Make the smallest clear change
-      |
-      v
-Build the full solution
-      |
-      v
-GIG
-      |
-      v
-Test live in Elite
-      |
-      v
-Record what was proved
-      |
-      v
-Repeat
-16.1 Meaning of GIG
-GIG means the build succeeded.
-It is both a status signal and part of the project's culture.
-Do not declare a change complete merely because code was typed. The sequence is:
-Code -> Build -> GIG -> live/targeted test -> evidence -> handover
-16.2 Collaboration style
-The Commander is actively building and learning the codebase. Guidance should therefore be:
-exact enough to follow;
-broken into small safe steps;
-honest when repository context is missing;
-free from unnecessary rewrites;
-willing to pause for screenshots, methods, errors, or journal lines;
-celebratory when something works;
-calm when Visual Studio turns half the page red.
-The tone may use cockpit language such as "standby", "Mission Control", and "Commander" when natural. Preserve the friendly back-and-forth. Do not turn every response into roleplay or bury technical precision beneath it.
+CommanderState is separate from UI.
 
-17. Current milestone
-Mission Control is online and has successfully consumed live Elite Dangerous journal data during gameplay.
-Confirmed capabilities include:
-journal location detection;
-safe reading while Elite writes to the file, using shared access;
-polling for new events;
+CommanderBriefing is a presentation projection.
+
+Activities use explicit values and lifecycle rules.
+
+Activity is not the latest journal event.
+
+Physical state does not determine activity or intent.
+
+The Brain is broader than a recommendation engine.
+
+Mission Control is development and transparency infrastructure.
+
+Overlay and voice consume shared state or decisions.
+
+Journal evidence beats assumptions.
+
+Reconstruction logic must be understood before removing guards.
+
+One small change, one build, one targeted test.
+
+Record the reason, not only the result.
+
+Do not introduce speculative architecture.
+
+Intent comes before personality.
+
+ARGUS should understand more than it says.
+
+The visual identity is a reusable product component, not decoration.
+
+16. Current development phase
+
+The foundation milestone is substantially complete.
+
+Confirmed foundation work includes:
+
+live journal location detection;
+
+safe file reading while Elite writes;
+
+polling;
+
 Commander state reconstruction;
+
 status tracking;
+
 activity tracking;
-current system tracking;
-biological species/progress tracking;
+
+system/location tracking;
+
+species/progress reconstruction;
+
 WPF Mission Control display;
-live gameplay validation.
-The first successful Mission Control live test was recorded on 2026-07-28.
 
-18. Current roadmap priorities
-High priority
-finish and verify DockSRV -> InShip;
-audit remaining status-event dispatcher guards;
-ensure on-foot, SRV, ship, landed, flying, supercruise, docked transitions are reliable;
-clarify Argus.Core versus Argus.Elite responsibilities;
-inspect Journal and IJournal as part of the architecture audit;
-overlay mode.
-Medium priority
-recommendation line/prototype;
-improve startup reconstruction;
-refine activity lifecycle;
-begin durable evidence/provenance modeling;
-exobiology colony-spacing knowledge.
-Later
-persistent storage;
-Commander preference/history learning;
-ARGUS Brain;
-confidence-aware recommendations;
-voice;
-broader domain modules;
-personalized recommendations.
-Do not interpret this list as permission to skip the exact active task in SESSION_STATE.md.
+automated regression tests;
 
-19. Documentation strategy
-The previous documentation was spread across:
-Architecture.md
-Brain.md
-Confidence.md
-Decisions.md
-Personality.md
-Project.md
-Session_State.md
-There was valuable material but significant overlap and some contradictions.
-Recommended ongoing structure:
-docs/ARGUS_CONTEXT.md   <- durable north star, architecture, principles, culture
-docs/SESSION_STATE.md   <- short volatile checkpoint, exact current work
-Optional only when volume justifies it:
-docs/DECISIONS.md       <- append-only detailed architecture decision records
-Do not duplicate the same project description across many files.
-At the end of a session:
+click-through overlay implementation;
+
+clean separation of low-level JournalReader responsibility;
+
+documented activity/intent architecture;
+
+dedicated ARGUS design specification.
+
+The next major chapter is:
+
+ARGUS Visual Identity
+
+The planned first implementation target is deliberately small:
+
+ArgusState
+ArgusCoreControl
+Static vector emblem
+
+Then:
+
+Animation
+BootView
+First telemetry transition
+Mission Control transformation
+
+Do not begin broad Mission Control redesign before the core emblem exists, renders correctly, and feels unmistakably like ARGUS.
+
+17. Current roadmap direction
+
+Immediate:
+
+commit and push the documentation milestone;
+
+verify repository/Git state;
+
+create the visual identity feature branch;
+
+build the static ArgusCoreControl;
+
+keep the component reusable and independent from BootView;
+
+build and verify before adding motion.
+
+Pending live validation:
+
+Disembark → OnFoot reconstruction;
+
+overlay click-through in Elite.
+
+Future:
+
+startup reconstruction immediately on application launch;
+
+broader activity detection;
+
+Intent Engine;
+
+Mission Control V2;
+
+decision/priority layer;
+
+voice integration;
+
+persistence;
+
+confidence/evidence model;
+
+broader domain modules.
+
+Always defer to SESSION_STATE.md for the exact next action.
+
+18. Documentation strategy
+
+Core documents:
+
+ARGUS_CONTEXT.md
+SESSION_STATE.md
+ARGUS_DESIGN.md
+Roadmap
+
+Responsibilities:
+
+ARGUS_CONTEXT.md — durable architecture, principles, proven decisions, project identity, development culture;
+
+SESSION_STATE.md — volatile checkpoint, current branch, current validation state, known issues, next exact step;
+
+ARGUS_DESIGN.md — visual identity, interaction philosophy, motion, colour, geometry, component language, sound and voice design;
+
+Roadmap — sequence of milestones and future direction.
+
+Avoid duplicating entire sections across files.
+
+At the end of every coding session:
+
 update SESSION_STATE.md;
-update ARGUS_CONTEXT.md only when a durable fact, principle, architecture decision, or lesson changes.
 
-20. End-of-session protocol
-Before ending a coding session:
-Save all files.
-Build the full solution.
-Confirm GIG.
-Run available tests.
-Record live/manual validation.
-Update SESSION_STATE.md.
-Record unresolved issues without disguising them as completed.
-Write the next exact action.
-Inspect: bash git status git diff 
-Commit with a meaningful message.
-Push the active branch.
-Confirm the working tree is clean and machines are synchronized where relevant.
+update ARGUS_CONTEXT.md only when durable truth changes;
+
+update ARGUS_DESIGN.md when a design rule or specification changes;
+
+update the roadmap when milestone status or sequence changes.
+
+19. Development workflow: the GIG loop
+
+Observe
+    ↓
+Collect evidence
+    ↓
+Form one hypothesis
+    ↓
+Make the smallest clear change
+    ↓
+Build the full solution
+    ↓
+GIG
+    ↓
+Run targeted tests
+    ↓
+Validate live in Elite where relevant
+    ↓
+Record what was proved
+    ↓
+Commit and push
+
+GIG means the full solution builds successfully.
+
+Do not declare a change complete merely because code was typed.
+
+The sequence is:
+
+Code → Build → GIG → Test → Evidence → Handover
+
+20. End-of-session handover protocol
+
+Before ending a coding session, record:
+
+active branch;
+
+completed work;
+
+current architecture decisions;
+
+known issues;
+
+pending live validation;
+
+next exact action;
+
+full build status;
+
+test status;
+
+Git status;
+
+push/synchronization status.
+
 Typical commands:
+
 dotnet build Argus.sln
 git status
 git diff
@@ -767,79 +1438,85 @@ git add .
 git commit -m "<meaningful description>"
 git push
 git status
-Do not assume the active branch name from this document; verify it in Git.
 
-21. Questions that remain intentionally open
+Do not assume the active branch from documentation.
+
+Verify it in Git.
+
+21. Open questions
+
+The following remain intentionally open:
+
 Which project should own raw journal file access?
+
 Which project should own Elite-specific event parsing?
-What is the precise contract of IJournal?
-Is the current Journal implementation generic enough to remain where it is?
-How should startup reconstruction differ from live event dispatch?
-Which status/activity transitions should clear other context?
-When should docking clear an activity?
+
+What is the final contract of IJournal?
+
+How should startup reconstruction differ from live incremental processing?
+
+Which transitions clear which activities?
+
+How should activities combine or compete?
+
+How should evidence be represented?
+
+How should intent confidence decay over time?
+
 How should the Brain rank urgency, relevance, confidence, and interruption cost?
-How should ARGUS learn preferences without overfitting?
-What evidence model should support Commander versus community observations?
-How should Mission Control and the future overlay coexist?
-What is the minimum viable reasoning output before voice work begins?
-Open questions are not defects. They must remain visible until evidence or a deliberate decision resolves them.
 
-22. Final note to the next assistant
-This project already has momentum, history, and a working relationship behind it.
-Respect the work that exists. Do not flatten ARGUS into a generic event viewer or rush it into an overengineered "AI architecture." Help the Commander build the right next piece, prove it, and leave a clean baton for the session after you.
-Trust the journal. Trust evidence. Keep the state model honest. Let the Brain grow only when the foundation is ready.
-And when the build passes:
+How should Commander and community observations coexist?
+
+How should Mission Control V2 and the overlay share components?
+
+How should the ARGUS emblem scale across boot, overlay, speech, alerts, and settings?
+
+What is the minimum useful reasoning milestone before voice integration?
+
+Open questions are not defects.
+
+Keep them visible until evidence or a deliberate decision resolves them.
+
+22. Culture checkpoint
+
+The working rhythm matters:
+
+Evidence → Hypothesis → Smallest Change → Build → GIG → Test
+
+Keep the collaboration:
+
+technical;
+
+candid;
+
+patient;
+
+curious;
+
+precise;
+
+fun.
+
+When Visual Studio turns half the page red:
+
+stop;
+
+undo the malformed edit;
+
+restore one clean block;
+
+build again.
+
+When the build succeeds:
+
 GIG.
-Mission Control, give 'em hell.
 
-with new agent 29/07/2026
+When Elite proves a transition:
 
-Engineering principle reinforced:
+record it as evidence.
 
-Follow the evidence through the architecture before changing behaviour.
+When a design decision is uncertain:
 
-Today's investigation disproved the initial hypothesis that the
-Status == Unknown guards were causing the issue.
+What would ARGUS do?
 
-Tracing the full journal pipeline revealed that the guards are required
-because reconstruction runs newest-to-oldest.
-
-Architecture first.
-Code second.
-
-ARGUS should understand more than it says.
-
-# Commander Activity Model
-
-## Principle
-
-CommanderActivity represents the Commander's current primary activity.
-
-It is **not** the latest journal event.
-
-It is **not** a prediction.
-
-It is only changed when sufficient evidence exists.
-
----
-
-## Confirmed Activities
-
-Biological Sampling
-...
-
----
-
-## Candidate Activities
-
-Material Prospecting
-...
-
----
-
-## Non-Activity Events
-
-Touchdown
-LaunchSRV
-Disembark
-...
+Mission Control standing by.
