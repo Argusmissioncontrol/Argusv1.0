@@ -1,3 +1,25 @@
+# ARGUS
+
+> **"What kind of project is ARGUS?"**
+>
+> **"It's an Elite Dangerous crew member. Everything else—Mission Control, the overlay, the voice—is just how that crew member communicates with the Commander."**
+
+---
+
+## What is ARGUS?
+
+ARGUS is an open-source Elite Dangerous copilot whose goal is not simply to display information, but to understand the Commander's situation.
+
+Rather than acting as another overlay filled with statistics, ARGUS aims to become a trusted crew member—one that quietly observes, builds an accurate understanding of the current situation, and communicates only when it has something meaningful to contribute.
+
+Mission Control, the cockpit overlay, and the speech engine are not separate products.
+
+They are simply different ways for the ARGUS Brain to communicate with the Commander.
+
+The Brain is the product.
+
+Everything else is presentation.
+
 # ARGUS Documentation
 
 The documentation is intentionally divided into two categories.
