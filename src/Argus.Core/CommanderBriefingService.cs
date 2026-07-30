@@ -299,8 +299,17 @@ public class CommanderBriefingService
                 "Hyperspace",
                 StringComparison.OrdinalIgnoreCase))
         {
-            SetStatus(CommanderStatus.Hyperspace);
+            SetStatusIfUnknown(CommanderStatus.Hyperspace);
             SetActivity(CommanderActivity.Jumping);
+            return;
+        }
+
+        if (string.Equals(
+                jumpType,
+                "Supercruise",
+                StringComparison.OrdinalIgnoreCase))
+        {
+            SetActivity(CommanderActivity.InTransit);
         }
     }
 
@@ -316,7 +325,9 @@ public class CommanderBriefingService
         SetStatusIfUnknown(CommanderStatus.Supercruise);
         SetSystemIfUnknown(root);
         SetLocationIfUnknown("In system");
+        SetActivity(CommanderActivity.InTransit);
     }
+
 
     private void ProcessSupercruiseExit(JsonElement root)
     {
@@ -380,7 +391,7 @@ public class CommanderBriefingService
 
     private void ProcessSellOrganicData()
     {
-        SetActivity(CommanderActivity.Unknown);
+        SetActivity(CommanderActivity.Idle);
         _briefing.Species = "Completed";
         _briefing.Progress = "Sold";
     }

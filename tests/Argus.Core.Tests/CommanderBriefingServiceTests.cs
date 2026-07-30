@@ -91,7 +91,7 @@ public class CommanderBriefingServiceTests
 
         var briefing = service.Build(journal);
 
-        Assert.Equal("Unknown", briefing.Activity);
+        Assert.Equal("Idle", briefing.Activity);
     }
     [Fact]
     public void Build_ReturnsIndependentSnapshots()
@@ -133,11 +133,40 @@ public class CommanderBriefingServiceTests
 
         var briefing = service.Build(journal);
 
+        Assert.Equal("Hyperspace", briefing.Status);
         Assert.Equal("Jumping", briefing.Activity);
+    }
+    [Fact]
+    public void Build_OlderStartJumpDoesNotOverwriteNewerCommanderStatus()
+    {
+        var journal = new[]
+        {
+        """
+        {
+            "event":"StartJump",
+            "JumpType":"Hyperspace",
+            "StarSystem":"Destination System"
+        }
+        """,
+
+        """
+        {
+            "event":"Disembark",
+            "OnPlanet":true,
+            "Body":"Test Body"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("On foot", briefing.Status);
     }
 
     [Fact]
-    public void Build_DoesNotReportJumpingForSupercruiseStart()
+    public void Build_ReportsInTransitForSupercruiseStart()
     {
         var journal = new[]
         {
@@ -153,7 +182,7 @@ public class CommanderBriefingServiceTests
 
         var briefing = service.Build(journal);
 
-        Assert.Equal("Unknown", briefing.Activity);
+        Assert.Equal("In Transit", briefing.Activity);
     }
 
     [Fact]

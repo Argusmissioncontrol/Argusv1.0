@@ -267,3 +267,16 @@ Before finishing:
 - [ ] git add .
 - [ ] git commit
 - [ ] git push
+
+
+zip -r ARGUS_Audit.zip . \
+
+    -x ".git/*" \
+
+    -x "bin/*" \
+
+    -x "obj/*" \
+
+    -x ".vs/*" \
+
+    -x ".vscode/*"
