@@ -249,9 +249,6 @@ public partial class MainWindow : Window
                 previous.Progress,
                 current.Progress),
 
-            State = current.State != CommanderStatus.Unknown
-                ? current.State
-                : previous.State
         };
     }
 

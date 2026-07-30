@@ -9,7 +9,6 @@ public class CommanderBriefing
     public const string Landed = "Landed";
     public const string OnFoot = "On foot";
 
-    public CommanderStatus State { get; set; } = CommanderStatus.Unknown;
 
     public string Status { get; set; } = Unknown;
     public string Location { get; set; } = Unknown;

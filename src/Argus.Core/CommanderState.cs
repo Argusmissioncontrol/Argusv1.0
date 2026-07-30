@@ -8,12 +8,11 @@ public class CommanderState
 
     public CommanderActivity Activity { get; set; } = CommanderActivity.Unknown;
 
-    public DateTime LastUpdated { get; private set; } = DateTime.UtcNow;
 
     public void SetStatus(CommanderStatus status)
     {
         Status = status;
-        LastUpdated = DateTime.UtcNow;
+        
     }
 
     public void SetCurrentSystem(string system)
@@ -22,12 +21,12 @@ public class CommanderState
             ? CommanderBriefing.Unknown
             : system;
 
-        LastUpdated = DateTime.UtcNow;
+       
     }
 
     public void SetActivity(CommanderActivity activity)
     {
         Activity = activity;
-        LastUpdated = DateTime.UtcNow;
+        
     }
 }
