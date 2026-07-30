@@ -156,9 +156,11 @@ public class CommanderBriefingService
         if (root.TryGetProperty("Body", out var bodyProperty) &&
             bodyProperty.ValueKind == JsonValueKind.String)
         {
-            _briefing.Location =
-    bodyProperty.GetString()
-    ?? CommanderBriefing.Unknown;
+            var body = bodyProperty.GetString();
+
+            _briefing.Location = body is null
+                ? CommanderBriefing.Unknown
+                : $"Surface of {body}";
         }
     }
 
@@ -245,7 +247,7 @@ public class CommanderBriefingService
     _state.CurrentSystem
     ?? CommanderBriefing.Unknown;
         }
-        _briefing.Location = "In Space";
+        _briefing.Location = "In system";
     }
 
     private void ProcessSupercruiseEntry(JsonElement root)
@@ -310,11 +312,15 @@ public class CommanderBriefingService
     }
     private void DispatchEvent(string eventName, JsonElement root)
     {
-        if (eventName == "ScanOrganic" &&
-     !_activityResolved)
+        if (eventName == "ScanOrganic")
         {
-            ProcessScanOrganic(root);
-            _activityResolved = true;
+            ProcessScanOrganic(root, !_activityResolved);
+
+            if (!_activityResolved &&
+                _briefing.Activity != CommanderBriefing.Unknown)
+            {
+                _activityResolved = true;
+            }
         }
 
         if (eventName == "SellOrganicData" &&
@@ -357,10 +363,11 @@ public class CommanderBriefingService
             _activityResolved = true;
         }
         if (eventName == "Embark" &&
-            _briefing.Status == CommanderBriefing.Unknown)
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             !_activityResolved))
         {
             ProcessEmbark(root);
-
+            _activityResolved = true;
         }
         if (eventName == "Disembark" &&
                     _briefing.Status == CommanderBriefing.Unknown)
@@ -372,9 +379,11 @@ public class CommanderBriefingService
 
 
         if (eventName == "Touchdown" &&
-                    _briefing.Status == CommanderBriefing.Unknown)
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             !_activityResolved))
         {
             ProcessTouchdown(root);
+            _activityResolved = true;
         }
 
         if (eventName == "Liftoff" &&
@@ -429,16 +438,22 @@ public class CommanderBriefingService
 
     }
 
-    private void ProcessScanOrganic(JsonElement root)
+    private void ProcessScanOrganic(
+        JsonElement root,
+        bool resolveActivity)
     {
-        SetActivity(CommanderActivity.BiologicalSampling);
+        if (resolveActivity)
+        {
+            SetActivity(CommanderActivity.BiologicalSampling);
+        }
 
         if (_briefing.Status == CommanderBriefing.Unknown)
         {
             SetStatus(CommanderStatus.OnFoot);
         }
 
-        if (root.TryGetProperty("Species_Localised", out var speciesProperty) &&
+        if (_briefing.Species == CommanderBriefing.Unknown &&
+            root.TryGetProperty("Species_Localised", out var speciesProperty) &&
             speciesProperty.ValueKind == JsonValueKind.String)
         {
             _briefing.Species =
@@ -446,7 +461,8 @@ public class CommanderBriefingService
     ?? CommanderBriefing.Unknown;
         }
 
-        if (root.TryGetProperty("ScanType", out var scanTypeProperty) &&
+        if (_briefing.Progress == CommanderBriefing.Unknown &&
+            root.TryGetProperty("ScanType", out var scanTypeProperty) &&
             scanTypeProperty.ValueKind == JsonValueKind.String)
         {
             var scanType = scanTypeProperty.GetString();
@@ -475,11 +491,22 @@ public class CommanderBriefingService
 
 
         _briefing.Status = FormatStatus(_state.Status);
+        SetActivity(CommanderActivity.Idle);
     }
 
     private void ProcessDisembark(JsonElement root)
     {
         SetStatus(CommanderStatus.OnFoot);
+
+        if (root.TryGetProperty("Body", out var bodyProperty) &&
+            bodyProperty.ValueKind == JsonValueKind.String)
+        {
+            var body = bodyProperty.GetString();
+
+            _briefing.Location = body is null
+                ? CommanderBriefing.Unknown
+                : $"Surface of {body}";
+        }
     }
     private void SetStatus(CommanderStatus status)
     {
