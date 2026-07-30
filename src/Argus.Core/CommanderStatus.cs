@@ -18,5 +18,6 @@ public enum CommanderActivity
     BiologicalSampling,
     MaterialProspecting,
     Jumping,
-    InTransit
+    InTransit,
+Idle
 }

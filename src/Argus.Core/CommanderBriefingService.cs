@@ -115,6 +115,7 @@ public class CommanderBriefingService
     private void ProcessTouchdown(JsonElement root)
     {
         SetStatus(CommanderStatus.Landed);
+        SetActivity(CommanderActivity.Idle);
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
     systemProperty.ValueKind == JsonValueKind.String)
@@ -130,9 +131,11 @@ public class CommanderBriefingService
         if (root.TryGetProperty("Body", out var bodyProperty) &&
             bodyProperty.ValueKind == JsonValueKind.String)
         {
-            _briefing.Location =
-    bodyProperty.GetString()
-    ?? CommanderBriefing.Unknown;
+            var body = bodyProperty.GetString();
+
+            _briefing.Location = body is null
+                ? CommanderBriefing.Unknown
+                : $"Surface of {body}";
         }
     }
     private void ProcessLiftoff(JsonElement root)
@@ -242,6 +245,7 @@ public class CommanderBriefingService
     _state.CurrentSystem
     ?? CommanderBriefing.Unknown;
         }
+        _briefing.Location = "In Space";
     }
 
     private void ProcessSupercruiseEntry(JsonElement root)
@@ -510,6 +514,7 @@ public class CommanderBriefingService
             CommanderActivity.MaterialProspecting => "Material prospecting",
             CommanderActivity.Jumping => "Jumping",
             CommanderActivity.InTransit => "In Transit",
+            CommanderActivity.Idle => "Idle",
             _ => CommanderBriefing.Unknown
         };
     }

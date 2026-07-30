@@ -188,6 +188,7 @@ git push
 New machine:
 
 ```bash
+dotnet build .\src\Argus.slnx            or CTRL+SHIFT+B
 git status
 git pull
 dotnet test tests/Argus.Core.Tests/Argus.Core.Tests.csproj
