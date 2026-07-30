@@ -631,6 +631,43 @@ Manual/live validation:
 Git status:
 Push status:
 
+### Commander State Model Refinement (G.I.G.)
+
+Completed a major refinement of the CommanderBriefingService state model following extensive live gameplay validation.
+
+**Status**
+- Restored `InShip` as a valid occupancy state.
+- Validated transitions for Docked, InShip, OnFoot, SRV, Flying, Landed and Supercruise.
+- Added `Hyperspace` status during interstellar jumps (`StartJump`), replacing the previous temporary Supercruise state while jumping.
+
+**Location**
+- Refined location reconstruction to distinguish Station, Surface of <Body>, and In system.
+- Prevented premature "Surface of..." updates while merely approaching a planet in Supercruise.
+- Improved event-based location reconstruction using station/planet context.
+
+**Activity**
+- Confirmed correct lifecycle for Idle, Jumping, In Transit, Biological Sampling and Material Prospecting.
+- Supercruise now restores `In Transit`.
+- Embarking correctly clears temporary activities while preserving mission context.
+
+**Journal Reconstruction**
+- Reverse replay now reconstructs commander state more reliably.
+- Species and exobiology progress remain independent of activity reconstruction.
+- Reconstruction no longer incorrectly resumes Biological Sampling from historical ScanOrganic events.
+
+**Live Validation**
+Verified successfully through gameplay:
+- Cold start while landed in ship
+- Ship ↔ On-foot transitions
+- Repeated SRV deploy/dock cycles
+- Liftoff
+- Supercruise
+- Atmospheric exit
+- Interstellar jump
+- General state consistency across repeated transitions
+
+Current state model is considered stable and G.I.G., with only minor future refinements expected as additional edge cases are discovered.
+
 Culture checkpoint
 
 The working rhythm remains:
