@@ -110,3 +110,35 @@ or
 "Looks like this body isn't worth landing on."
 
 Mission Control also becomes a true window into the brain rather than a collection of raw values.
+
+
+Operation CONSTRUCTION
+
+Make CommanderState the owner of truth.
+Separate knowledge from presentation.
+Shrink the Brain until its responsibilities are obvious.
+
+Operation CONTEXT
+
+Wake up Situation.
+Teach ARGUS what's happening, not just what happened.
+
+Operation VOICE
+
+Connect the speech engine to understanding.
+First meaningful greetings.
+First contextual travel chatter.
+First "One of three" exobiology callouts.
+
+Operation OVERLAY
+
+Build the cockpit companion.
+Clean, calm, glanceable.
+Information first, decoration second.
+
+Operation PERSONALITY
+
+Dry humour.
+Timing.
+Silence.
+Presence.
