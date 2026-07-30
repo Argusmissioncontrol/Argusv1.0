@@ -13,83 +13,84 @@
         ResizeMode="NoResize"
         Topmost="True"
         ShowInTaskbar="False">
-        
+
 
 
 
 
     <Grid Margin="14">
 
-    <Border
-        Background="#D9080808"
-        BorderBrush="#28FFFFFF"
-        BorderThickness="1"
-        CornerRadius="12">
+        <Border
+            Background="#D9080808"
+            BorderBrush="#28FFFFFF"
+            BorderThickness="1"
+            CornerRadius="12">
 
-        <Grid Margin="18,14,18,16">
+            <Grid Margin="18,14,18,16">
 
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="82"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="82"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-            <!-- Identity -->
+                <!-- Identity -->
 
-            <TextBlock
-                Grid.Row="0"
-                Text="ARGUS"
-                FontSize="40"
-                FontWeight="Regular"
-                FontFamily="Mandioca"
-                HorizontalAlignment="Center"/>
+                <TextBlock
+                    Grid.Row="0"
+                    Text="ARGUS"
+                    FontSize="40"
+                    FontWeight="Regular"
+                    FontFamily="Mandioca"
+                    HorizontalAlignment="Center"/>
 
-            <TextBlock
-                Grid.Row="1"
-                x:Name="StatusText"
-                Text="Autonomous Reconnaissance Guidance Utility System"
-                FontSize="11"
-                Opacity="0.5"
-                TextAlignment="Center"
-                TextWrapping="Wrap"
-                HorizontalAlignment="Center"
-                MaxWidth="300"
-                Margin="0,2,0,10"/>
+                <TextBlock
+                    Grid.Row="1"
+                    x:Name="StatusText"
+                    Text="Autonomous Reconnaissance Guidance Utility System"
+                    FontSize="11"
+                    Opacity="0.5"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap"
+                    HorizontalAlignment="Center"
+                    MaxWidth="300"
+                    Margin="0,2,0,10"/>
 
-            <!-- Core -->
+                <!-- Core -->
 
-            <controls:ArgusCoreControl
-                Grid.Row="2"
-                Width="320"
-                Height="320"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Margin="0,-10,0,12"/>
+                <controls:EyeControl
+                    Grid.Row="2"
+                    Width="320"
+                    Height="320"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Margin="0,-10,0,12"
+                    State="Ready"/>
 
-            <!-- System message -->
+                <!-- System message -->
 
-            <TextBlock
-                Grid.Row="3"
-                x:Name="JournalPathText"
-                FontSize="11"
-                Opacity="0.48"
-                TextAlignment="Center"
-                TextWrapping="Wrap"
-                Margin="0,-8,0,14"/>
+                <TextBlock
+                    Grid.Row="3"
+                    x:Name="JournalPathText"
+                    FontSize="11"
+                    Opacity="0.48"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap"
+                    Margin="0,-8,0,14"/>
 
-            <!-- Briefing display -->
-
-
-            <controls:CommanderBriefingControl
-                Grid.Row="4"
-                x:Name="CommanderBriefingPanel"/>
+                <!-- Briefing display -->
 
 
-        </Grid>
+                <controls:CommanderBriefingControl
+                    Grid.Row="4"
+                    x:Name="CommanderBriefingPanel"/>
 
-    </Border>
+
+            </Grid>
+
+        </Border>
 
     </Grid>
 

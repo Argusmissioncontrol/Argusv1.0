@@ -70,3 +70,13 @@ Subtitles should remain concise and easy to read.
 - Prefer subtlety over spectacle.
 - Every animation should communicate something meaningful.
 - The Commander should eventually stop thinking of ARGUS as software and instead feel that another crew member is quietly sharing the cockpit.
+
+Operation GHOST: Mission Control complete
+
+- Introduced attached maintenance controls
+- Permanent click-through overlay
+- Refined window interaction and positioning
+- Reorganized Mission Control architecture
+- Prepared infrastructure for Operation AWAKENING
+
+The ghost has become part of the ship.
