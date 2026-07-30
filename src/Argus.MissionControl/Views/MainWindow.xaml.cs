@@ -1,3 +1,4 @@
+using Argus.MissionControl.Models;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -93,9 +94,9 @@ public partial class MainWindow : Window
         base.OnClosed(e);
     }
 
-    private void MainWindow_Loaded(
-        object sender,
-        RoutedEventArgs e)
+    private async void MainWindow_Loaded(
+    object sender,
+    RoutedEventArgs e)
     {
         _overlayControls = new OverlayControls
         {
@@ -104,8 +105,28 @@ public partial class MainWindow : Window
 
         PositionOverlayControls();
         _overlayControls.Show();
-    }
 
+        await RunStartupEyeSequenceAsync();
+    }
+    private async Task RunStartupEyeSequenceAsync()
+    {
+        // Operation AWAKENING:
+        //
+        // First autonomous Eye transition.
+        // MainWindow temporarily orchestrates startup until
+        // the dedicated presentation coordinator exists.
+
+        ArgusEye.State = EyeState.Initializing;
+
+        await Task.Delay(TimeSpan.FromSeconds(1.5));
+
+        if (!IsLoaded)
+        {
+            return;
+        }
+
+        ArgusEye.State = EyeState.Ready;
+    }
     private void PositionOverlayControls()
     {
         if (_overlayControls is null)
