@@ -52,7 +52,7 @@ public class CommanderBriefingService
                 }
             }
         }
-
+        UpdateBriefingFromState();
         return _briefing;
     }
 
@@ -509,15 +509,19 @@ public class CommanderBriefingService
             return false;
         }
 
-        _briefing.Location = $"Surface of {body}";
+        _state.SetLocation($"Surface of {body}");
+        _briefing.Location = _state.Location;
         return true;
     }
 
     private void SetLocationIfUnknown(string location)
     {
-        if (_briefing.Location == CommanderBriefing.Unknown)
+        if (_state.Location == CommanderBriefing.Unknown)
         {
-            _briefing.Location = location;
+            _state.SetLocation(location);
+
+            // Temporary mirror while Communication still owns presentation.
+            _briefing.Location = _state.Location;
         }
     }
 
@@ -575,6 +579,17 @@ public class CommanderBriefingService
 
         value = property.GetBoolean();
         return true;
+    }
+
+    private void UpdateBriefingFromState()
+    {
+        _briefing.Status = FormatStatus(_state.Status);
+        _briefing.Activity = FormatActivity(_state.Activity);
+
+        _briefing.System = _state.CurrentSystem;
+        _briefing.Location = _state.Location;
+        _briefing.Species = _state.Species;
+        _briefing.Progress = _state.Progress;
     }
 
     private void SetStatus(CommanderStatus status)
