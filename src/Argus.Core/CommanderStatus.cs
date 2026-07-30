@@ -16,5 +16,7 @@ public enum CommanderActivity
 {
     Unknown,
     BiologicalSampling,
-    MaterialProspecting
+    MaterialProspecting,
+    Jumping,
+    InTransit
 }

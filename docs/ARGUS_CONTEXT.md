@@ -1,20 +1,102 @@
 ARGUS_CONTEXT.md
+# ARGUS_CONTEXT.md
 
-Canonical project handover. Read this file completely before proposing architecture or code changes.
+> Canonical project context.
+>
+> Read this file first.
+>
+> It explains what ARGUS is, how it is built, and how engineering decisions should be made.
 
-If this document and the repository disagree, trust the repository.If the repository and the live Elite Dangerous journal disagree, trust the journal.Update this document only after the truth has been established.
+---
 
-0. Instructions to the next session
+# BRIDGE BRIEFING
 
-Read this file first.
+If you read nothing else before opening the code, understand these points.
 
-Then read SESSION_STATE.md, which contains the volatile checkpoint, current branch, validation status, and next exact action.
+## What ARGUS is
 
-Also read:
+ARGUS is intended to become a persistent, context-aware AI copilot for Elite Dangerous.
 
-ARGUS_DESIGN.md
+Its primary interface will eventually be voice.
 
-the current roadmap
+Mission Control and the overlay exist to expose and validate ARGUS's reasoning—not replace it.
+
+---
+
+## Current architecture
+
+Elite Journal
+    ↓
+JournalReader
+    ↓
+CommanderBriefingService
+    ↓
+CommanderBriefing
+    ↓
+Mission Control
+    ↓
+CommanderBriefingControl
+
+Mission Control owns orchestration.
+
+CommanderBriefingService owns journal interpretation and state reconstruction.
+
+CommanderBriefing is a presentation projection.
+
+The UI never interprets journal semantics.
+
+---
+
+## Current engineering philosophy
+
+Prefer:
+
+- evidence over assumptions;
+- small reversible changes;
+- live Elite validation;
+- green builds before new features.
+
+Unknown is always preferable to an incorrect conclusion.
+
+---
+
+## Current development priorities
+
+The authoritative task list is maintained in:
+
+ROADMAP.md
+
+The current checkpoint is maintained in:
+
+SESSION_STATE.md
+
+Architecture decisions belong in:
+
+ARCHITECTURE.md
+
+---
+
+## Before proposing changes
+
+Distinguish carefully between:
+
+- confirmed implementation;
+- confirmed live behaviour;
+- architecture decisions;
+- intended future direction;
+- hypotheses.
+
+Do not refactor solely for elegance.
+
+Do not introduce abstractions before they solve a demonstrated problem.
+
+When uncertain, inspect the repository before proposing architectural changes.
+
+---
+
+Continue reading for the complete philosophy and long-term design.
+
+
 
 Do not reconstruct the project from generic assumptions.
 

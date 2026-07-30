@@ -205,13 +205,30 @@ public class CommanderBriefingService
     ?? CommanderBriefing.Unknown;
         }
     }
+
+    private void ProcessStartJump(JsonElement root)
+    {
+        if (!root.TryGetProperty("JumpType", out var jumpTypeProperty) ||
+            jumpTypeProperty.ValueKind != JsonValueKind.String)
+        {
+            return;
+        }
+
+        var jumpType = jumpTypeProperty.GetString();
+
+        if (string.Equals(
+                jumpType,
+                "Hyperspace",
+                StringComparison.OrdinalIgnoreCase))
+        {
+            SetActivity(CommanderActivity.Jumping);
+        }
+    }
     private void ProcessFsdJump(JsonElement root)
     {
         SetStatus(CommanderStatus.Flying);
-        SetActivity(CommanderActivity.Unknown);
 
-        _briefing.Status = FormatStatus(_state.Status);
-        _briefing.Activity = FormatActivity(_state.Activity);
+
 
         if (root.TryGetProperty("StarSystem", out var systemProperty) &&
             systemProperty.ValueKind == JsonValueKind.String)
@@ -307,6 +324,22 @@ public class CommanderBriefingService
         {
             ProcessLaunchSRV(root);
         }
+        if (eventName == "StartJump" &&
+            !_activityResolved)
+        {
+            ProcessStartJump(root);
+
+            if (_briefing.Activity != CommanderBriefing.Unknown)
+            {
+                _activityResolved = true;
+            }
+        }
+        if (eventName == "FSDJump" &&
+            !_activityResolved)
+        {
+            SetActivity(CommanderActivity.InTransit);
+            _activityResolved = true;
+        }
 
         if (eventName == "DockSRV" &&
             _briefing.Status == CommanderBriefing.Unknown)
@@ -364,12 +397,6 @@ public class CommanderBriefingService
             ProcessFsdJump(root);
         }
 
-        if (eventName == "FSDJump" &&
-            !_activityResolved)
-        {
-            SetActivity(CommanderActivity.Unknown);
-            _activityResolved = true;
-        }
 
         if (eventName == "SupercruiseEntry" &&
             _briefing.Status == CommanderBriefing.Unknown)
@@ -481,6 +508,8 @@ public class CommanderBriefingService
         {
             CommanderActivity.BiologicalSampling => "Biological sampling",
             CommanderActivity.MaterialProspecting => "Material prospecting",
+            CommanderActivity.Jumping => "Jumping",
+            CommanderActivity.InTransit => "In Transit",
             _ => CommanderBriefing.Unknown
         };
     }

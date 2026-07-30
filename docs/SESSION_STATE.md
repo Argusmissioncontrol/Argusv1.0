@@ -456,6 +456,49 @@ immediate startup reconstruction still waits for the first journal trigger;
 
 Startup continuity / last-known-state persistence # RESOLVED # or as my partner would say "Technically, what we've implemented is continuity within a running ARGUS instance across Elite journal sessions. We haven't yet added disk persistence if ARGUS itself is closed and restarted."
 
+Operation Continuity — COMPLETE
+Summary
+
+Implemented last-known state continuity for Commander Briefing.
+
+ARGUS no longer discards confirmed Commander information when Elite Dangerous starts a new journal session. Instead, newly reconstructed briefing data is merged with the previously known briefing, allowing confirmed information to persist until newer journal evidence replaces it.
+
+Architecture
+CommanderBriefingService remains stateless and continues to reconstruct a briefing solely from the supplied journal data.
+Continuity logic is implemented in Mission Control (MainWindow), preserving separation of responsibilities.
+Introduced MergeBriefings() to merge the newly reconstructed briefing with the previous briefing.
+Added KeepKnownValue() helper to prevent "Unknown" values from overwriting confirmed information.
+Added _lastBriefing cache to retain the previous Commander Briefing during the current ARGUS session.
+Live Validation
+
+PASS
+
+Validated in Elite Dangerous.
+
+Observed behaviour:
+
+Startup no longer resets briefing to Unknown.
+Previous System, Location, Activity, Species and Progress remain available until replaced by new journal evidence.
+Boarding SRV correctly updates Status (On foot → SRV) while preserving unrelated fields.
+No regressions observed in existing status transitions.
+Design Principle
+
+Established the Continuity Rule:
+
+A new journal session is not evidence that the Commander's state has changed.
+
+Only explicit journal events may replace previously confirmed Commander information.
+
+Known Limitation
+
+Current continuity exists while ARGUS is running.
+
+Persistent storage across ARGUS restarts (disk/database persistence) has not yet been implemented and remains a future enhancement.
+
+Next Priority
+
+Implement Jumping activity (StartJump) to provide a fast, repeatable live test for activity transitions and continuity replacement logic.
+
 pending live validation items above;
 
 exact ownership boundary between Argus.Core and Argus.Elite;
@@ -477,6 +520,34 @@ first telemetry acknowledgement;
 smooth transition into Mission Control;
 
 Mission Control V2 visual redesign.
+
+Summary
+
+Completed the first visual refinement pass for the Commander Briefing.
+
+This was intentionally a quality-of-life facelift, not a UI redesign. Functionality remains the primary focus of ARGUS development.
+
+Changes
+Improved Commander Briefing presentation and readability.
+Introduced reusable CommanderBriefingControl.
+Refined spacing, alignment and information hierarchy.
+Improved visual consistency across briefing fields.
+Reduced visual clutter while preserving rapid information scanning.
+No changes to underlying briefing architecture or state logic.
+Validation
+Live tested during Elite Dangerous gameplay.
+No observable UI lag or responsiveness issues.
+Briefing updates remained immediate during status transitions.
+Design Decision
+
+Visual work is considered sufficient for the current development stage.
+
+Future development priority returns to:
+
+Core functionality
+Commander intelligence
+Event coverage
+Additional UI polish only after functional milestones are complete.
 
 Architecture:
 

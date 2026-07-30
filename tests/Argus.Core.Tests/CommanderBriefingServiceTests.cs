@@ -116,6 +116,158 @@ public class CommanderBriefingServiceTests
     }
 
     [Fact]
+    public void Build_ReportsJumpingWhenHyperspaceJumpStarts()
+    {
+        var journal = new[]
+        {
+        """
+        {
+            "event":"StartJump",
+            "JumpType":"Hyperspace",
+            "StarSystem":"Destination System"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("Jumping", briefing.Activity);
+    }
+
+    [Fact]
+    public void Build_DoesNotReportJumpingForSupercruiseStart()
+    {
+        var journal = new[]
+        {
+        """
+        {
+            "event":"StartJump",
+            "JumpType":"Supercruise"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("Unknown", briefing.Activity);
+    }
+
+    [Fact]
+    public void Build_ReplacesJumpingWithInTransitAfterFsdJump()
+    {
+        var journal = new[]
+        {
+        """
+        {
+            "event":"StartJump",
+            "JumpType":"Hyperspace",
+            "StarSystem":"Destination System"
+        }
+        """,
+
+        """
+        {
+            "event":"FSDJump",
+            "StarSystem":"Destination System"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("In Transit", briefing.Activity);
+        Assert.Equal("Destination System", briefing.System);
+        Assert.Equal("Flying", briefing.Status);
+    }
+
+    [Fact]
+    public void Build_ReportsJumpingDuringSecondConsecutiveJump()
+    {
+        var journal = new[]
+        {
+        """
+        {
+            "event":"StartJump",
+            "JumpType":"Hyperspace",
+            "StarSystem":"First Destination"
+        }
+        """,
+
+        """
+        {
+            "event":"FSDJump",
+            "StarSystem":"First Destination"
+        }
+        """,
+
+        """
+        {
+            "event":"StartJump",
+            "JumpType":"Hyperspace",
+            "StarSystem":"Second Destination"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("Jumping", briefing.Activity);
+    }
+
+    [Fact]
+    public void Build_ReportsInTransitAfterSecondConsecutiveJumpCompletes()
+    {
+        var journal = new[]
+        {
+        """
+        {
+            "event":"StartJump",
+            "JumpType":"Hyperspace",
+            "StarSystem":"First Destination"
+        }
+        """,
+
+        """
+        {
+            "event":"FSDJump",
+            "StarSystem":"First Destination"
+        }
+        """,
+
+        """
+        {
+            "event":"StartJump",
+            "JumpType":"Hyperspace",
+            "StarSystem":"Second Destination"
+        }
+        """,
+
+        """
+        {
+            "event":"FSDJump",
+            "StarSystem":"Second Destination"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("In Transit", briefing.Activity);
+        Assert.Equal("Second Destination", briefing.System);
+        Assert.Equal("Flying", briefing.Status);
+    }
+
+    [Fact]
     public void Build_DoesNotLeakStateBetweenCalls()
     {
         var firstJournal = new[]
