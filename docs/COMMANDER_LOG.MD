@@ -10,3 +10,63 @@ Success Criteria:
 Every currently handled event is catalogued, understood, and assigned a clear architectural responsibility before any new functionality is added.
 
 End result: A SHIT TON OF THINGS WERE TALKED ABOUT HOLY FUCKING SHIT OMFG 
+
+
+## ARGUS Design Philosophy (Locked In)
+
+ARGUS's long-term goal is not to become another HUD overlay, but to become a subtle, living presence within the Elite Dangerous cockpit.
+
+The end-state UI should be intentionally minimal:
+- A small animated eye in the corner of the screen.
+- No permanent panels or intrusive interface.
+- Menus appear only when explicitly requested by the Commander and disappear when closed.
+- The eye remains as the only persistent visual element, giving the impression that ARGUS is quietly observing, listening and assisting.
+
+### The Eye
+
+The eye is not a static image. It is an animation system driven by ARGUS's internal state.
+
+Rather than predefined animations, the eye reacts through behaviours:
+- Idle
+- Listening
+- Thinking
+- Speaking
+- Scanning
+- Alert
+- Warning
+- Critical
+- Mission Complete
+- Sleeping (future)
+
+Animation exists only to communicate state. Every movement must have purpose. Visual effects that do not convey information or personality should be avoided.
+
+### Communication Architecture
+
+ARGUS's brain decides **what** should be communicated.
+
+Separate communication channels decide **how** it is communicated.
+
+Possible output channels include:
+- Eye (visual expression)
+- Voice
+- Subtitles
+- Future outputs (Stream Deck, LEDs, etc.)
+
+The brain must never depend on a specific output method.
+
+### Subtitle Philosophy
+
+Subtitles are an information channel, not a transcript.
+
+Voice may be conversational.
+
+Subtitles should remain concise and easy to read.
+
+### Design Principles
+
+- ARGUS should never demand attention; it should earn it.
+- Avoid persistent modes that the Commander must remember.
+- Prefer behaviour over decoration.
+- Prefer subtlety over spectacle.
+- Every animation should communicate something meaningful.
+- The Commander should eventually stop thinking of ARGUS as software and instead feel that another crew member is quietly sharing the cockpit.

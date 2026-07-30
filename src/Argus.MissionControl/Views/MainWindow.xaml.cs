@@ -1,14 +1,14 @@
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
-using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
 using Argus.Core;
 using Argus.Core.Journal;
+using Argus.MissionControl.Controls;
 using Argus.MissionControl.Services;
 
-namespace Argus.MissionControl;
+namespace Argus.MissionControl.Views;
 
 public partial class MainWindow : Window
 {
@@ -18,12 +18,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _journalTimer = new();
 
     private CommanderBriefing? _lastBriefing;
-
-    private const int HotkeyId = 9000;
-    private const int WmHotkey = 0x0312;
-
-    private const uint ModControl = 0x0002;
-    private const uint ModShift = 0x0004;
+    private OverlayControls? _overlayControls;
 
     private const int GwlExStyle = -20;
     private const int WsExTransparent = 0x00000020;
@@ -34,28 +29,18 @@ public partial class MainWindow : Window
     private const uint SwpNoZOrder = 0x0004;
     private const uint SwpFrameChanged = 0x0020;
 
-    private bool _clickThroughEnabled;
     private IntPtr _windowHandle;
-    private HwndSource? _windowSource;
 
-    [DllImport("user32.dll")]
-    private static extern bool RegisterHotKey(
-        IntPtr windowHandle,
-        int hotkeyId,
-        uint modifiers,
-        uint virtualKey);
-
-    [DllImport("user32.dll")]
-    private static extern bool UnregisterHotKey(
-        IntPtr windowHandle,
-        int hotkeyId);
-
-    [DllImport("user32.dll", EntryPoint = "GetWindowLongPtr")]
+    [DllImport(
+        "user32.dll",
+        EntryPoint = "GetWindowLongPtr")]
     private static extern IntPtr GetWindowLongPtr64(
         IntPtr windowHandle,
         int index);
 
-    [DllImport("user32.dll", EntryPoint = "SetWindowLongPtr")]
+    [DllImport(
+        "user32.dll",
+        EntryPoint = "SetWindowLongPtr")]
     private static extern IntPtr SetWindowLongPtr64(
         IntPtr windowHandle,
         int index,
@@ -75,6 +60,10 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
+        Loaded += MainWindow_Loaded;
+        LocationChanged += (_, _) => PositionOverlayControls();
+        SizeChanged += (_, _) => PositionOverlayControls();
+
         _journalTimer.Interval = TimeSpan.FromSeconds(2);
         _journalTimer.Tick += (_, _) => CheckJournalDirectory();
 
@@ -82,87 +71,69 @@ public partial class MainWindow : Window
         _journalTimer.Start();
     }
 
-    private void Window_MouseLeftButtonDown(
-        object sender,
-        MouseButtonEventArgs e)
-    {
-        if (e.ButtonState == MouseButtonState.Pressed)
-        {
-            DragMove();
-        }
-    }
-
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
 
         _windowHandle = new WindowInteropHelper(this).Handle;
-        _windowSource = HwndSource.FromHwnd(_windowHandle);
-        _windowSource?.AddHook(WindowMessageHook);
 
-        const uint virtualKeyO = 0x4F;
-
-        var registered = RegisterHotKey(
-            _windowHandle,
-            HotkeyId,
-            ModControl | ModShift,
-            virtualKeyO);
-
-        if (!registered)
-        {
-            StatusText.Text = "Could not register Ctrl + Shift + O.";
-        }
+        EnableClickThrough();
     }
 
     protected override void OnClosed(EventArgs e)
     {
         _journalTimer.Stop();
 
-        if (_windowHandle != IntPtr.Zero)
+        if (_overlayControls is not null)
         {
-            UnregisterHotKey(_windowHandle, HotkeyId);
+            _overlayControls.Close();
+            _overlayControls = null;
         }
-
-        _windowSource?.RemoveHook(WindowMessageHook);
 
         base.OnClosed(e);
     }
 
-    private IntPtr WindowMessageHook(
-        IntPtr windowHandle,
-        int message,
-        IntPtr wordParameter,
-        IntPtr longParameter,
-        ref bool handled)
+    private void MainWindow_Loaded(
+        object sender,
+        RoutedEventArgs e)
     {
-        if (message == WmHotkey &&
-            wordParameter.ToInt32() == HotkeyId)
+        _overlayControls = new OverlayControls
         {
-            ToggleClickThrough();
-            handled = true;
-        }
+            Owner = this
+        };
 
-        return IntPtr.Zero;
+        PositionOverlayControls();
+        _overlayControls.Show();
     }
 
-    private void ToggleClickThrough()
+    private void PositionOverlayControls()
     {
-        _clickThroughEnabled = !_clickThroughEnabled;
+        if (_overlayControls is null)
+        {
+            return;
+        }
 
+        const double rightInset = 15;
+        const double topInset = 12.5;
+
+        _overlayControls.Left =
+            Left +
+            ActualWidth -
+            _overlayControls.Width -
+            rightInset;
+
+        _overlayControls.Top =
+            Top + topInset;
+    }
+
+    private void EnableClickThrough()
+    {
         var currentStyle = GetWindowLongPtr64(
             _windowHandle,
             GwlExStyle).ToInt64();
 
-        if (_clickThroughEnabled)
-        {
-            currentStyle |= WsExTransparent;
-            currentStyle |= WsExNoActivate;
-        }
-        else
-        {
-            currentStyle &= ~WsExTransparent;
-            currentStyle &= ~WsExNoActivate;
-        }
+        currentStyle |= WsExTransparent;
+        currentStyle |= WsExNoActivate;
 
         SetWindowLongPtr64(
             _windowHandle,
@@ -203,7 +174,8 @@ public partial class MainWindow : Window
             ? Enumerable.Empty<string>()
             : _journalReader.ReadAllLines(newestJournal);
 
-        var currentBriefing = _briefingService.Build(journalLines);
+        var currentBriefing =
+            _briefingService.Build(journalLines);
 
         var mergedBriefing = MergeBriefings(
             _lastBriefing,
@@ -247,8 +219,7 @@ public partial class MainWindow : Window
 
             Progress = KeepKnownValue(
                 previous.Progress,
-                current.Progress),
-
+                current.Progress)
         };
     }
 

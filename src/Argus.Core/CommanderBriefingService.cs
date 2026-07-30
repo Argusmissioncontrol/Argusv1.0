@@ -274,7 +274,8 @@ public class CommanderBriefingService
         if (_briefing.Location == CommanderBriefing.Unknown &&
             TryGetString(root, "StationName", out var station))
         {
-            _briefing.Location = station;
+            _state.SetLocation(station);
+            _briefing.Location = _state.Location;
         }
     }
 
@@ -435,7 +436,8 @@ public class CommanderBriefingService
         {
             if (TryGetString(root, "StationName", out var station))
             {
-                _briefing.Location = station;
+                _state.SetLocation(station);
+                _briefing.Location = _state.Location;
             }
             else if (HasSurfaceCoordinates(root))
             {
@@ -480,7 +482,8 @@ public class CommanderBriefingService
             onStation &&
             TryGetString(root, "StationName", out var station))
         {
-            _briefing.Location = station;
+            _state.SetLocation(station);
+            _briefing.Location = _state.Location;
             return true;
         }
 
@@ -494,7 +497,8 @@ public class CommanderBriefingService
         // station name. Prefer that over incorrectly labelling it as a surface.
         if (TryGetString(root, "StationName", out station))
         {
-            _briefing.Location = station;
+            _state.SetLocation(station);
+            _briefing.Location = _state.Location;
             return true;
         }
 
@@ -586,10 +590,14 @@ public class CommanderBriefingService
         _briefing.Status = FormatStatus(_state.Status);
         _briefing.Activity = FormatActivity(_state.Activity);
 
-        _briefing.System = _state.CurrentSystem;
+        _briefing.System =
+            _state.CurrentSystem
+            ?? CommanderBriefing.Unknown;
+
         _briefing.Location = _state.Location;
-        _briefing.Species = _state.Species;
-        _briefing.Progress = _state.Progress;
+
+        // Species and Progress still use legacy briefing ownership.
+        // Project them only after all writes have migrated to CommanderState.
     }
 
     private void SetStatus(CommanderStatus status)

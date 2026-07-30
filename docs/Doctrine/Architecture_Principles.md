@@ -357,3 +357,5 @@ Understanding always comes before expression.
 If an implementation weakens one of these statements, the implementation should change.
 
 Not the compass.
+
+ARGUS should feel present, not alive.
