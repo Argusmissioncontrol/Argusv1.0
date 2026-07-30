@@ -60,7 +60,19 @@ Depth is preferred over breadth.
 
 ---
 
-# Chapter I — Observation
+Current Position
+
+✓ CARTOGRAPHER Complete
+
+ARGUS is currently transitioning from
+Observation
+to
+Understanding.
+
+Current focus:
+Implement the doctrine established by CARTOGRAPHER.
+
+# Capability I — Observation
 
 Mission
 
@@ -81,7 +93,7 @@ ARGUS consistently knows what happened.
 
 ---
 
-# Chapter II — Understanding
+# Capability II — Understanding
 
 Mission
 
@@ -102,7 +114,7 @@ ARGUS consistently understands what is happening.
 
 ---
 
-# Chapter III — Memory
+# Capability III — Memory
 
 Mission
 
@@ -125,7 +137,7 @@ Not because of additional programming.
 
 ---
 
-# Chapter IV — Conversation
+# Capability IV — Conversation
 
 Mission
 
@@ -146,7 +158,7 @@ ARGUS speaks only when communication improves the Commander's experience.
 
 ---
 
-# Chapter V — Judgement
+# Capability V — Judgement
 
 Mission
 
@@ -169,7 +181,7 @@ Not merely what happened.
 
 ---
 
-# Chapter VI — Initiative
+# Capability VI — Initiative
 
 Mission
 
@@ -190,7 +202,7 @@ ARGUS quietly prepares before the Commander asks.
 
 ---
 
-# Chapter VII — Companionship
+# Capability VII — Companionship
 
 Mission
 
@@ -368,3 +380,16 @@ Every capability should strengthen companionship.
 Every improvement should reinforce one simple illusion:
 
 There is someone competent sitting beside the Commander.
+
+
+## Current Milestone 30/07/2026 ##
+
+☑ Freeze CARTOGRAPHER v1.0.
+☐ Refactor the brain architecture.
+☐ Align CommanderBriefingService with the doctrine.
+☐ Add the missing foundational journal events.
+☐ Test live in Elite Dangerous.
+☐ Introduce richer context and understanding.
+☐ Build the compact Overlay.
+☐ Expand voice and personality.
+☐ Polish Mission Control.

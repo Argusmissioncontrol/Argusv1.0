@@ -1,136 +1,112 @@
-# TODO
+# Phase 1 — Make the Brain match the Doctrine ⭐⭐⭐⭐⭐
 
-## 🚨 High Priority — World Model
+This is the highest priority.
 
-### 🚨 Operation CARTOGRAPHER — Phase I: Current-State Audit
+Right now CommanderBriefingService still mixes several responsibilities. CARTOGRAPHER has given us a clean target.
 
-Objective
+The immediate goal isn't "support more journal events."
 
-Audit ARGUS's current understanding.
+It's to make the internal pipeline look like the model.
 
-Tasks
+Journal
+    ↓
+Observation
+    ↓
+State
+    ↓
+Context
+    ↓
+Understanding
+    ↓
+Communication
 
-- [ ] List every handled journal event.
-- [ ] Identify where each event is processed.
-- [ ] Record what understanding each event produces.
-- [ ] Record which World Model fields change.
-- [ ] Identify duplicate logic.
-- [ ] Identify missing understanding.
-- [ ] Produce an event inventory.
+That means:
 
-Deliverable
+Create or formalize a proper World/Commander State model.
+Separate state updates from understanding.
+Move interpretation into the reasoning layer.
+Leave UI and speech as consumers, not participants.
 
-A complete inventory of ARGUS's current observational capabilities.
+This is the foundation every later feature will stand on.
 
----
+# Phase 2 — Complete foundational journal coverage ⭐⭐⭐⭐☆
 
-### Operation CARTOGRAPHER — Phase II: Coverage
+CARTOGRAPHER already identified the important gaps.
 
-- [ ] List every important journal event not yet handled.
-- [ ] Decide which missing events ARGUS should care about.
-- [ ] Record the understanding each missing event could provide.
+I'd implement the foundational events first:
 
----
+LoadGame
+FSDTarget
+ApproachBody / LeaveBody refinements
+Scan
+SAASignalsFound
+MissionAccepted
+Cargo
+UnderAttack
+ShieldState
+HullDamage
 
-### Operation CARTOGRAPHER — Phase III: Classification
+Not because you need "100% coverage," but because these unlock far richer understanding.
 
-- [ ] Categorize events by architectural responsibility.
-- [ ] Assign ownership across Observation, Evidence, World Model and Understanding.
-- [ ] Identify events that should be ignored deliberately.
+# Phase 3 — Build the reasoning engine ⭐⭐⭐⭐⭐
 
----
+This is where ARGUS starts feeling like a crew member.
 
-### Architecture Compliance
+Instead of code like:
 
-- [ ] Verify CommanderBriefingService only performs understanding.
-- [ ] Identify decision-making or presentation logic that does not belong there.
+if (event == ScanOrganic)
+    Activity = Exobiology;
 
+you'll have reasoning such as:
 
-- [ ] List every important journal event not yet handled.
-- [ ] Categorize events by responsibility (Observation, Evidence, World Model, etc.).
-- [ ] Verify CommanderBriefingService only performs understanding.
+Current state...
+Recent observations...
+Context...
+Therefore...
 
----
+Understanding becomes:
 
-## 🚨 High Priority — Commander State
+"Commander is conducting exobiology."
 
-- [ ] Review CommanderStatus transitions.
-- [ ] Verify impossible states cannot occur.
-- [ ] Review Unknown defaults.
-- [ ] Verify state transitions remain deterministic.
+instead of
 
----
+"ScanOrganic happened."
 
-## 🚨 High Priority — Activity Recognition
+That's the leap from event handling to reasoning.
 
-Current activities to verify:
+# Phase 4 — Bring ARGUS to life ⭐⭐⭐⭐⭐
 
-- [ ] Travelling
-- [ ] Docking
-- [ ] Landed
-- [ ] On Foot
-- [ ] SRV
-- [ ] Biological Sampling
+This is the fun part.
 
-Activities still missing:
+Everything you've wanted from the beginning starts to emerge naturally.
 
-- [ ] Prospecting
-- [ ] Salvage
-- [ ] Combat
-- [ ] Trading
-- [ ] Mining
-- [ ] Exploration (non-exobiology)
+For example:
 
----
+Overlay
 
-## 🟡 Medium Priority — Event Coverage
+Status
+Location
+Activity
+Threat
+Mission
+Progress
 
-Review:
+Voice
 
-- [ ] FSDJump
-- [ ] SupercruiseEntry
-- [ ] SupercruiseExit
-- [ ] Docked
-- [ ] Undocked
-- [ ] Liftoff
-- [ ] ApproachBody
-- [ ] Scan
-- [ ] SAAScanComplete
-- [ ] Cargo events
-- [ ] Material events
-- [ ] Combat events
+Instead of fixed announcements:
 
-Document missing understanding.
+"FSD Jump."
 
----
+You get:
 
-## 🟡 Medium Priority — World Model Expansion
+"Welcome to Colonia."
 
-Current World Model knows:
+or
 
-- Commander State
-- Activity
-- Species
-- Progress
+"One sample remaining."
 
-Potential additions:
+or
 
-- [ ] Current Body
-- [ ] Current Planet
-- [ ] Current Star
-- [ ] Current Vehicle
-- [ ] Current Settlement
-- [ ] Current Target
-- [ ] Current Expedition
-- [ ] Current Mission
+"Looks like this body isn't worth landing on."
 
----
-
-## 🟢 Future
-
-- [ ] Overlay redesign.
-- [ ] Mission Control redesign.
-- [ ] Speech improvements.
-- [ ] Voice variation.
-- [ ] Attention Engine.
-- [ ] Conversation Planner.
+Mission Control also becomes a true window into the brain rather than a collection of raw values.
