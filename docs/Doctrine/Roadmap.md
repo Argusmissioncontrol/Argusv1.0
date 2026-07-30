@@ -60,17 +60,7 @@ Depth is preferred over breadth.
 
 ---
 
-Current Position
 
-✓ CARTOGRAPHER Complete
-
-ARGUS is currently transitioning from
-Observation
-to
-Understanding.
-
-Current focus:
-Implement the doctrine established by CARTOGRAPHER.
 
 # Capability I — Observation
 
@@ -220,6 +210,19 @@ Objectives
 Success
 
 Flying without ARGUS feels like an empty seat.
+
+
+Current Position
+
+✓ CARTOGRAPHER Complete
+
+ARGUS is currently transitioning from
+Observation
+to
+Understanding.
+
+Current focus:
+Implement the doctrine established by CARTOGRAPHER.
 
 ---
 
