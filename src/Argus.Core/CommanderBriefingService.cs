@@ -56,262 +56,21 @@ public class CommanderBriefingService
         return _briefing;
     }
 
-    private void ProcessMaterialCollected(JsonElement root)
-    {
-        SetActivity(CommanderActivity.MaterialProspecting);
-    }
-    private void ProcessLocation(JsonElement root)
-    {
-        if (_briefing.System == CommanderBriefing.Unknown &&
-            root.TryGetProperty("StarSystem", out var systemProperty) &&
-            systemProperty.ValueKind == JsonValueKind.String)
-        {
-            _state.SetCurrentSystem(
-                systemProperty.GetString()
-                ?? CommanderBriefing.Unknown
-            );
-
-            _briefing.System =
-                _state.CurrentSystem
-                ?? CommanderBriefing.Unknown;
-        }
-
-        if (_briefing.Location == CommanderBriefing.Unknown)
-        {
-            if (root.TryGetProperty("StationName", out var stationProperty) &&
-                stationProperty.ValueKind == JsonValueKind.String)
-            {
-                _briefing.Location =
-                    stationProperty.GetString()
-                    ?? CommanderBriefing.Unknown;
-            }
-            else if (root.TryGetProperty("Body", out var bodyProperty) &&
-                     bodyProperty.ValueKind == JsonValueKind.String)
-            {
-                _briefing.Location =
-                    bodyProperty.GetString()
-                    ?? CommanderBriefing.Unknown;
-            }
-        }
-
-        if (_briefing.Status == CommanderBriefing.Unknown &&
-            root.TryGetProperty("Docked", out var dockedProperty) &&
-            dockedProperty.ValueKind is JsonValueKind.True or JsonValueKind.False &&
-            dockedProperty.GetBoolean())
-        {
-            SetStatus(CommanderStatus.Docked);
-        }
-    }
     private bool BriefingComplete()
     {
-        return _briefing.Status != "Unknown"
-            && _briefing.Location != "Unknown"
-            && _briefing.System != "Unknown"
-            && _briefing.Activity != "Unknown"
-            && _briefing.Species != "Unknown"
-            && _briefing.Progress != "Unknown";
+        return _briefing.Status != CommanderBriefing.Unknown
+            && _briefing.Location != CommanderBriefing.Unknown
+            && _briefing.System != CommanderBriefing.Unknown
+            && _briefing.Activity != CommanderBriefing.Unknown
+            && _briefing.Species != CommanderBriefing.Unknown
+            && _briefing.Progress != CommanderBriefing.Unknown;
     }
 
-    private void ProcessTouchdown(JsonElement root)
-    {
-        SetStatus(CommanderStatus.Landed);
-        SetActivity(CommanderActivity.Idle);
-
-        if (root.TryGetProperty("StarSystem", out var systemProperty) &&
-    systemProperty.ValueKind == JsonValueKind.String)
-        {
-            _state.SetCurrentSystem(systemProperty.GetString()
-                ?? CommanderBriefing.Unknown);
-
-            _briefing.System =
-    _state.CurrentSystem
-    ?? CommanderBriefing.Unknown;
-        }
-
-        if (root.TryGetProperty("Body", out var bodyProperty) &&
-            bodyProperty.ValueKind == JsonValueKind.String)
-        {
-            var body = bodyProperty.GetString();
-
-            _briefing.Location = body is null
-                ? CommanderBriefing.Unknown
-                : $"Surface of {body}";
-        }
-    }
-    private void ProcessLiftoff(JsonElement root)
-    {
-        SetStatus(CommanderStatus.Flying);
-
-        if (root.TryGetProperty("StarSystem", out var systemProperty) &&
-            systemProperty.ValueKind == JsonValueKind.String)
-        {
-            _state.SetCurrentSystem(systemProperty.GetString()
-                 ?? CommanderBriefing.Unknown);
-
-            _briefing.System =
-    _state.CurrentSystem
-    ?? CommanderBriefing.Unknown;
-        }
-
-        if (root.TryGetProperty("Body", out var bodyProperty) &&
-            bodyProperty.ValueKind == JsonValueKind.String)
-        {
-            var body = bodyProperty.GetString();
-
-            _briefing.Location = body is null
-                ? CommanderBriefing.Unknown
-                : $"Surface of {body}";
-        }
-    }
-
-    private void ProcessDocked(JsonElement root)
-    {
-        SetStatus(CommanderStatus.Docked);
-
-        if (root.TryGetProperty("StarSystem", out var systemProperty) &&
-            systemProperty.ValueKind == JsonValueKind.String)
-        {
-            _state.SetCurrentSystem(systemProperty.GetString()
-    ?? CommanderBriefing.Unknown);
-
-            _briefing.System =
-    _state.CurrentSystem
-    ?? CommanderBriefing.Unknown;
-        }
-
-        if (root.TryGetProperty("StationName", out var stationProperty) &&
-            stationProperty.ValueKind == JsonValueKind.String)
-        {
-            _briefing.Location =
-    stationProperty.GetString()
-    ?? CommanderBriefing.Unknown;
-        }
-    }
-    private void ProcessUndocked(JsonElement root)
-    {
-        SetStatus(CommanderStatus.Flying);
-
-        if (root.TryGetProperty("StarSystem", out var systemProperty) &&
-    systemProperty.ValueKind == JsonValueKind.String)
-        {
-            _state.SetCurrentSystem(systemProperty.GetString()
-                ?? CommanderBriefing.Unknown);
-
-            _briefing.System =
-    _state.CurrentSystem
-    ?? CommanderBriefing.Unknown;
-        }
-
-        if (root.TryGetProperty("StationName", out var stationProperty) &&
-            stationProperty.ValueKind == JsonValueKind.String)
-        {
-            _briefing.Location =
-    stationProperty.GetString()
-    ?? CommanderBriefing.Unknown;
-        }
-    }
-
-    private void ProcessStartJump(JsonElement root)
-    {
-        if (!root.TryGetProperty("JumpType", out var jumpTypeProperty) ||
-            jumpTypeProperty.ValueKind != JsonValueKind.String)
-        {
-            return;
-        }
-
-        var jumpType = jumpTypeProperty.GetString();
-
-        if (string.Equals(
-                jumpType,
-                "Hyperspace",
-                StringComparison.OrdinalIgnoreCase))
-        {
-            SetActivity(CommanderActivity.Jumping);
-        }
-    }
-    private void ProcessFsdJump(JsonElement root)
-    {
-        SetStatus(CommanderStatus.Flying);
-
-
-
-        if (root.TryGetProperty("StarSystem", out var systemProperty) &&
-            systemProperty.ValueKind == JsonValueKind.String)
-        {
-            _state.SetCurrentSystem(
-                systemProperty.GetString()
-                    ?? CommanderBriefing.Unknown
-            );
-
-            _briefing.System =
-    _state.CurrentSystem
-    ?? CommanderBriefing.Unknown;
-        }
-        _briefing.Location = "In system";
-    }
-
-    private void ProcessSupercruiseEntry(JsonElement root)
-    {
-        SetStatus(CommanderStatus.Supercruise);
-
-        if (root.TryGetProperty("StarSystem", out var systemProperty) &&
-            systemProperty.ValueKind == JsonValueKind.String)
-        {
-            _state.SetCurrentSystem(systemProperty.GetString()
-                ?? CommanderBriefing.Unknown);
-
-            _briefing.System =
-    _state.CurrentSystem
-    ?? CommanderBriefing.Unknown;
-        }
-
-        _briefing.Location = "In system";
-    }
-
-    private void ProcessSupercruiseExit(JsonElement root)
-    {
-        if (_briefing.Status == CommanderBriefing.Unknown)
-        {
-            SetStatus(CommanderStatus.Flying);
-        }
-
-        if (_briefing.Location == CommanderBriefing.Unknown &&
-            root.TryGetProperty("Body", out var bodyProperty) &&
-            bodyProperty.ValueKind == JsonValueKind.String)
-        {
-            _briefing.Location =
-    bodyProperty.GetString()
-    ?? CommanderBriefing.Unknown;
-        }
-    }
-    private void ProcessApproachBody(JsonElement root)
-    {
-        SetStatus(CommanderStatus.Supercruise);
-
-        if (root.TryGetProperty("Body", out var bodyProperty) &&
-            bodyProperty.ValueKind == JsonValueKind.String)
-        {
-            _briefing.Location =
-    bodyProperty.GetString()
-    ?? CommanderBriefing.Unknown;
-        }
-    }
-    private void ProcessLaunchSRV(JsonElement root)
-    {
-        SetStatus(CommanderStatus.SRV);
-    }
-    private void ProcessDockSRV(JsonElement root)
-    {
-        SetStatus(CommanderStatus.InShip);
-    }
-    private void ProcessSellOrganicData(JsonElement root)
-    {
-        SetActivity(CommanderActivity.Unknown);
-        _briefing.Species = "Completed";
-        _briefing.Progress = "Sold";
-    }
     private void DispatchEvent(string eventName, JsonElement root)
     {
+        // Species and progress are mission context. Recover them from the
+        // newest organic scan even when a newer event has already resolved
+        // the commander's current activity.
         if (eventName == "ScanOrganic")
         {
             ProcessScanOrganic(root, !_activityResolved);
@@ -326,14 +85,10 @@ public class CommanderBriefingService
         if (eventName == "SellOrganicData" &&
             !_activityResolved)
         {
-            ProcessSellOrganicData(root);
+            ProcessSellOrganicData();
             _activityResolved = true;
         }
-        if (eventName == "LaunchSRV" &&
-    _briefing.Status == CommanderBriefing.Unknown)
-        {
-            ProcessLaunchSRV(root);
-        }
+
         if (eventName == "StartJump" &&
             !_activityResolved)
         {
@@ -344,98 +99,290 @@ public class CommanderBriefingService
                 _activityResolved = true;
             }
         }
-        if (eventName == "FSDJump" &&
-            !_activityResolved)
+
+        if (eventName == "FSDJump")
         {
-            SetActivity(CommanderActivity.InTransit);
-            _activityResolved = true;
+            if (!_activityResolved)
+            {
+                SetActivity(CommanderActivity.InTransit);
+                _activityResolved = true;
+            }
+
+            ProcessFsdJump(root);
         }
 
-        if (eventName == "DockSRV" &&
-            _briefing.Status == CommanderBriefing.Unknown)
-        {
-            ProcessDockSRV(root);
-        }
-        if (eventName == "MaterialCollected" &&
-    !_activityResolved)
-        {
-            ProcessMaterialCollected(root);
-            _activityResolved = true;
-        }
+        // Embarking into the ship changes occupancy, not the ship's movement
+        // state. Reverse replay must continue until it finds Touchdown,
+        // Liftoff, Docked, SupercruiseEntry, etc.
         if (eventName == "Embark" &&
             (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown ||
              !_activityResolved))
         {
             ProcessEmbark(root);
-            _activityResolved = true;
+
+            if (!_activityResolved)
+            {
+                SetActivity(CommanderActivity.Idle);
+                _activityResolved = true;
+            }
         }
+
         if (eventName == "Disembark" &&
-                    _briefing.Status == CommanderBriefing.Unknown)
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown))
         {
             ProcessDisembark(root);
-
         }
 
+        if (eventName == "LaunchSRV" &&
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown))
+        {
+            ProcessLaunchSRV(root);
+        }
 
+        // Docking the SRV means the commander is back aboard the landed ship.
+        // It does not mean the ship is flying.
+        if (eventName == "DockSRV" &&
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown ||
+             !_activityResolved))
+        {
+            ProcessDockSRV(root);
+
+            if (!_activityResolved)
+            {
+                SetActivity(CommanderActivity.Idle);
+                _activityResolved = true;
+            }
+        }
+
+        if (eventName == "MaterialCollected" &&
+            !_activityResolved)
+        {
+            SetActivity(CommanderActivity.MaterialProspecting);
+            _activityResolved = true;
+        }
 
         if (eventName == "Touchdown" &&
             (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown ||
+             _briefing.System == CommanderBriefing.Unknown ||
              !_activityResolved))
         {
             ProcessTouchdown(root);
-            _activityResolved = true;
+
+            if (!_activityResolved)
+            {
+                SetActivity(CommanderActivity.Idle);
+                _activityResolved = true;
+            }
         }
 
         if (eventName == "Liftoff" &&
-            _briefing.Status == CommanderBriefing.Unknown)
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown ||
+             _briefing.System == CommanderBriefing.Unknown))
         {
             ProcessLiftoff(root);
         }
 
         if (eventName == "Docked" &&
-            _briefing.Status == CommanderBriefing.Unknown)
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown ||
+             _briefing.System == CommanderBriefing.Unknown ||
+             !_activityResolved))
         {
             ProcessDocked(root);
+
+            if (!_activityResolved)
+            {
+                SetActivity(CommanderActivity.Idle);
+                _activityResolved = true;
+            }
         }
 
         if (eventName == "Undocked" &&
-            _briefing.Status == CommanderBriefing.Unknown)
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown ||
+             _briefing.System == CommanderBriefing.Unknown))
         {
             ProcessUndocked(root);
         }
 
-        if (eventName == "FSDJump" &&
-    _briefing.System == CommanderBriefing.Unknown)
-        {
-            ProcessFsdJump(root);
-        }
-
-
         if (eventName == "SupercruiseEntry" &&
-            _briefing.Status == CommanderBriefing.Unknown)
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown ||
+             _briefing.System == CommanderBriefing.Unknown ||
+             !_activityResolved))
         {
             ProcessSupercruiseEntry(root);
+
+            if (!_activityResolved)
+            {
+                SetActivity(CommanderActivity.InTransit);
+                _activityResolved = true;
+            }
         }
 
         if (eventName == "SupercruiseExit" &&
-            _briefing.Location == CommanderBriefing.Unknown)
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown ||
+             _briefing.System == CommanderBriefing.Unknown))
         {
             ProcessSupercruiseExit(root);
         }
 
         if (eventName == "ApproachBody" &&
-            _briefing.Location == CommanderBriefing.Unknown)
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown))
         {
             ProcessApproachBody(root);
         }
 
         if (eventName == "Location" &&
-            (_briefing.System == CommanderBriefing.Unknown ||
-             _briefing.Location == CommanderBriefing.Unknown))
+            (_briefing.Status == CommanderBriefing.Unknown ||
+             _briefing.Location == CommanderBriefing.Unknown ||
+             _briefing.System == CommanderBriefing.Unknown))
         {
             ProcessLocation(root);
         }
+    }
 
+    private void ProcessTouchdown(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.Landed);
+        SetSystemIfUnknown(root);
+        SetSurfaceLocationIfUnknown(root);
+    }
+
+    private void ProcessLiftoff(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.Flying);
+        SetSystemIfUnknown(root);
+
+        // Liftoff means airborne, but still within the body's surface context.
+        SetSurfaceLocationIfUnknown(root);
+    }
+
+    private void ProcessDocked(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.Docked);
+        SetSystemIfUnknown(root);
+
+        if (_briefing.Location == CommanderBriefing.Unknown &&
+            TryGetString(root, "StationName", out var station))
+        {
+            _briefing.Location = station;
+        }
+    }
+
+    private void ProcessUndocked(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.Flying);
+        SetSystemIfUnknown(root);
+
+        // Once clear of the station, the useful generic location is the system.
+        SetLocationIfUnknown("In system");
+    }
+
+    private void ProcessStartJump(JsonElement root)
+    {
+        if (!TryGetString(root, "JumpType", out var jumpType))
+        {
+            return;
+        }
+
+        if (string.Equals(
+                jumpType,
+                "Hyperspace",
+                StringComparison.OrdinalIgnoreCase))
+        {
+            SetStatus(CommanderStatus.Hyperspace);
+            SetActivity(CommanderActivity.Jumping);
+        }
+    }
+
+    private void ProcessFsdJump(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.Flying);
+        SetSystemIfUnknown(root);
+        SetLocationIfUnknown("In system");
+    }
+
+    private void ProcessSupercruiseEntry(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.Supercruise);
+        SetSystemIfUnknown(root);
+        SetLocationIfUnknown("In system");
+    }
+
+    private void ProcessSupercruiseExit(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.Flying);
+        SetSystemIfUnknown(root);
+
+        // A body in SupercruiseExit means the commander has arrived in that
+        // body's local flight context. Preserve the richer surface wording.
+        if (!SetSurfaceLocationIfUnknown(root))
+        {
+            SetLocationIfUnknown("In system");
+        }
+    }
+
+    private void ProcessApproachBody(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.Supercruise);
+
+        // ApproachBody can occur while the ship is still hundreds or thousands
+        // of kilometres away. Keep the generic system-level location until an
+        // actual SupercruiseExit, Touchdown, Disembark, or SRV event proves
+        // that the commander is in the body's local surface context.
+        SetLocationIfUnknown("In system");
+    }
+
+    private void ProcessLaunchSRV(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.SRV);
+        SetEventLocationIfUnknown(root);
+    }
+
+    private void ProcessDockSRV(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.InShip);
+        SetEventLocationIfUnknown(root);
+    }
+
+    private void ProcessEmbark(JsonElement root)
+    {
+        if (TryGetBoolean(root, "SRV", out var enteringSrv) &&
+            enteringSrv)
+        {
+            SetStatusIfUnknown(CommanderStatus.SRV);
+        }
+        else
+        {
+            // Occupancy is useful when Embark is the newest journal fact.
+            // A later Liftoff, SupercruiseEntry, Touchdown, or Docked event
+            // will naturally supersede it during reverse reconstruction.
+            SetStatusIfUnknown(CommanderStatus.InShip);
+        }
+
+        SetEventLocationIfUnknown(root);
+    }
+
+    private void ProcessDisembark(JsonElement root)
+    {
+        SetStatusIfUnknown(CommanderStatus.OnFoot);
+        SetEventLocationIfUnknown(root);
+    }
+
+    private void ProcessSellOrganicData()
+    {
+        SetActivity(CommanderActivity.Unknown);
+        _briefing.Species = "Completed";
+        _briefing.Progress = "Sold";
     }
 
     private void ProcessScanOrganic(
@@ -447,72 +394,184 @@ public class CommanderBriefingService
             SetActivity(CommanderActivity.BiologicalSampling);
         }
 
-        if (_briefing.Status == CommanderBriefing.Unknown)
-        {
-            SetStatus(CommanderStatus.OnFoot);
-        }
+        SetStatusIfUnknown(CommanderStatus.OnFoot);
+        SetSurfaceLocationIfUnknown(root);
 
         if (_briefing.Species == CommanderBriefing.Unknown &&
-            root.TryGetProperty("Species_Localised", out var speciesProperty) &&
-            speciesProperty.ValueKind == JsonValueKind.String)
+            TryGetString(root, "Species_Localised", out var species))
         {
-            _briefing.Species =
-    speciesProperty.GetString()
-    ?? CommanderBriefing.Unknown;
+            _briefing.Species = species;
         }
 
         if (_briefing.Progress == CommanderBriefing.Unknown &&
-            root.TryGetProperty("ScanType", out var scanTypeProperty) &&
-            scanTypeProperty.ValueKind == JsonValueKind.String)
+            TryGetString(root, "ScanType", out var scanType))
         {
-            var scanType = scanTypeProperty.GetString();
-
             _briefing.Progress = scanType switch
             {
                 "Log" => "1 of 3",
                 "Sample" => "2 of 3",
                 "Analyse" => "3 of 3",
-                _ => "Unknown"
+                _ => CommanderBriefing.Unknown
             };
         }
     }
 
-    private void ProcessEmbark(JsonElement root)
+    private void ProcessLocation(JsonElement root)
     {
-        if (root.TryGetProperty("SRV", out var srvProperty) &&
-            srvProperty.ValueKind is JsonValueKind.True or JsonValueKind.False)
+        SetSystemIfUnknown(root);
+
+        if (_briefing.Location == CommanderBriefing.Unknown)
         {
-            SetStatus(
-                srvProperty.GetBoolean()
-                    ? CommanderStatus.SRV
-                    : CommanderStatus.InShip
-            );
+            if (TryGetString(root, "StationName", out var station))
+            {
+                _briefing.Location = station;
+            }
+            else if (HasSurfaceCoordinates(root))
+            {
+                SetSurfaceLocationIfUnknown(root);
+            }
+            else
+            {
+                SetLocationIfUnknown("In system");
+            }
         }
 
-
-        _briefing.Status = FormatStatus(_state.Status);
-        SetActivity(CommanderActivity.Idle);
-    }
-
-    private void ProcessDisembark(JsonElement root)
-    {
-        SetStatus(CommanderStatus.OnFoot);
-
-        if (root.TryGetProperty("Body", out var bodyProperty) &&
-            bodyProperty.ValueKind == JsonValueKind.String)
+        if (_briefing.Status == CommanderBriefing.Unknown &&
+            TryGetBoolean(root, "Docked", out var docked) &&
+            docked)
         {
-            var body = bodyProperty.GetString();
-
-            _briefing.Location = body is null
-                ? CommanderBriefing.Unknown
-                : $"Surface of {body}";
+            SetStatus(CommanderStatus.Docked);
         }
     }
+
+    private void SetSystemIfUnknown(JsonElement root)
+    {
+        if (_briefing.System != CommanderBriefing.Unknown ||
+            !TryGetString(root, "StarSystem", out var system))
+        {
+            return;
+        }
+
+        _state.SetCurrentSystem(system);
+        _briefing.System =
+            _state.CurrentSystem
+            ?? CommanderBriefing.Unknown;
+    }
+
+    private bool SetEventLocationIfUnknown(JsonElement root)
+    {
+        if (_briefing.Location != CommanderBriefing.Unknown)
+        {
+            return false;
+        }
+
+        if (TryGetBoolean(root, "OnStation", out var onStation) &&
+            onStation &&
+            TryGetString(root, "StationName", out var station))
+        {
+            _briefing.Location = station;
+            return true;
+        }
+
+        if (TryGetBoolean(root, "OnPlanet", out var onPlanet) &&
+            onPlanet)
+        {
+            return SetSurfaceLocationIfUnknown(root);
+        }
+
+        // Some journal versions omit OnStation/OnPlanet but still include a
+        // station name. Prefer that over incorrectly labelling it as a surface.
+        if (TryGetString(root, "StationName", out station))
+        {
+            _briefing.Location = station;
+            return true;
+        }
+
+        return SetSurfaceLocationIfUnknown(root);
+    }
+
+    private bool SetSurfaceLocationIfUnknown(JsonElement root)
+    {
+        if (_briefing.Location != CommanderBriefing.Unknown ||
+            !TryGetString(root, "Body", out var body))
+        {
+            return false;
+        }
+
+        _briefing.Location = $"Surface of {body}";
+        return true;
+    }
+
+    private void SetLocationIfUnknown(string location)
+    {
+        if (_briefing.Location == CommanderBriefing.Unknown)
+        {
+            _briefing.Location = location;
+        }
+    }
+
+    private void SetStatusIfUnknown(CommanderStatus status)
+    {
+        if (_briefing.Status == CommanderBriefing.Unknown)
+        {
+            SetStatus(status);
+        }
+    }
+
+    private static bool HasSurfaceCoordinates(JsonElement root)
+    {
+        return root.TryGetProperty("Latitude", out _)
+            || root.TryGetProperty("Longitude", out _);
+    }
+
+    private static bool TryGetString(
+        JsonElement root,
+        string propertyName,
+        out string value)
+    {
+        value = string.Empty;
+
+        if (!root.TryGetProperty(propertyName, out var property) ||
+            property.ValueKind != JsonValueKind.String)
+        {
+            return false;
+        }
+
+        var parsed = property.GetString();
+
+        if (string.IsNullOrWhiteSpace(parsed))
+        {
+            return false;
+        }
+
+        value = parsed;
+        return true;
+    }
+
+    private static bool TryGetBoolean(
+        JsonElement root,
+        string propertyName,
+        out bool value)
+    {
+        value = false;
+
+        if (!root.TryGetProperty(propertyName, out var property) ||
+            property.ValueKind is not (
+                JsonValueKind.True or JsonValueKind.False))
+        {
+            return false;
+        }
+
+        value = property.GetBoolean();
+        return true;
+    }
+
     private void SetStatus(CommanderStatus status)
     {
         _state.SetStatus(status);
         _briefing.Status = FormatStatus(status);
     }
+
     private void SetActivity(CommanderActivity activity)
     {
         _state.SetActivity(activity);
@@ -526,6 +585,7 @@ public class CommanderBriefingService
             CommanderStatus.OnFoot => "On foot",
             CommanderStatus.InShip => "In ship",
             CommanderStatus.Supercruise => "Supercruise",
+            CommanderStatus.Hyperspace => "Hyperspace",
             CommanderStatus.Docked => "Docked",
             CommanderStatus.Flying => "Flying",
             CommanderStatus.Landed => "Landed",
@@ -533,6 +593,7 @@ public class CommanderBriefingService
             _ => CommanderBriefing.Unknown
         };
     }
+
     private static string FormatActivity(CommanderActivity activity)
     {
         return activity switch

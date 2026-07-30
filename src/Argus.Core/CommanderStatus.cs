@@ -9,7 +9,8 @@ public enum CommanderStatus
     Landed,
     OnFoot,
     SRV,
-    InShip
+    InShip,
+    Hyperspace
 }
 
 public enum CommanderActivity
