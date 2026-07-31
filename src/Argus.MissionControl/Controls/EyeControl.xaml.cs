@@ -35,8 +35,7 @@ public partial class EyeControl : UserControl
     //
     // Physical pulse halos are collected first, then grouped into
     // higher-level visual energy regions after ring construction.
-    private readonly List<Path> _primaryRingPulsePaths = [];
-    private readonly List<List<Path>> _primaryRingEnergyRegions = [];
+   
     private List<Ellipse> _calibrationDots = [];
     private void BuildCalibrationTicks()
     {
@@ -143,8 +142,7 @@ public partial class EyeControl : UserControl
         GeneratedRingLayer.Children.Clear();
         _outerCompanionGlowPaths.Clear();
         _primaryRingGlowPaths.Clear();
-        _primaryRingPulsePaths.Clear();
-        _primaryRingEnergyRegions.Clear();
+       
 
         Brush ghostBrush =
             new SolidColorBrush(Color.FromArgb(45, 110, 225, 255));
@@ -216,7 +214,7 @@ public partial class EyeControl : UserControl
         (228d, 338d)
     ]);
 
-        BuildPrimaryRingEnergyRegions();
+       
 
         // Inner ghost ring
         _innerGhostRing = BuildRing(
@@ -253,42 +251,7 @@ public partial class EyeControl : UserControl
         BuildRingBeadClusters();
     }
 
-    private void BuildPrimaryRingEnergyRegions()
-    {
-        _primaryRingEnergyRegions.Clear();
-
-        if (_primaryRingPulsePaths.Count == 0)
-        {
-            return;
-        }
-
-        if (_primaryRingPulsePaths.Count % 2 != 0)
-        {
-            System.Diagnostics.Debug.WriteLine(
-                $"Operation CURRENT found an odd pulse-path count: " +
-                $"{_primaryRingPulsePaths.Count}.");
-        }
-
-        // Each relief gap divides one structural arc into two physical paths.
-        // Pair adjacent halves so CURRENT animates three visual arcs.
-        for (int index = 0;
-             index < _primaryRingPulsePaths.Count;
-             index += 2)
-        {
-            var region = new List<Path>
-            {
-                _primaryRingPulsePaths[index]
-            };
-
-            if (index + 1 < _primaryRingPulsePaths.Count)
-            {
-                region.Add(
-                    _primaryRingPulsePaths[index + 1]);
-            }
-
-            _primaryRingEnergyRegions.Add(region);
-        }
-    }
+    
 
     // Operation LIFEBLOOD:
     //
@@ -884,29 +847,7 @@ alpha: 105);
             startAngle +
             totalLength * profile.SecondBoundary;
 
-        Path pulseHalo = AddRingSegment(
-layer,
-center,
-radius,
-startAngle,
-endAngle,
-thickness + 4.0,
-stroke);
-
-        pulseHalo.Opacity = 0.0;
-        pulseHalo.IsHitTestVisible = false;
-
-        pulseHalo.Effect = new DropShadowEffect
-        {
-            Color = Color.FromRgb(71, 207, 255),
-            BlurRadius = 14.0,
-            ShadowDepth = 0,
-            Opacity = 0.90
-        };
-
-
-        _primaryRingPulsePaths.Add(pulseHalo);
-        paths.Add(pulseHalo);
+        
         Path firstGlowZone = AddRingSegment(
             layer,
             center,
@@ -1008,92 +949,8 @@ stroke);
     // Adjacent halo halves are paired into three structural energy regions.
     // Their broad overlap reads as power redistribution rather than a
     // six-step clockwise chase.
-    private void StartIdlePulse()
-    {
-        StopIdlePulse();
-
-        const double cycleSeconds = 6.0;
-        const double regionOffsetSeconds = 0.55;
-
-        for (int regionIndex = 0;
-             regionIndex < _primaryRingEnergyRegions.Count;
-             regionIndex++)
-        {
-            List<Path> energyRegion =
-                _primaryRingEnergyRegions[regionIndex];
-
-            double offsetSeconds =
-                regionIndex * regionOffsetSeconds;
-
-            foreach (Path pulseHalo in energyRegion)
-            {
-                var currentAnimation =
-                    new DoubleAnimationUsingKeyFrames
-                    {
-                        Duration = TimeSpan.FromSeconds(cycleSeconds),
-                        RepeatBehavior = RepeatBehavior.Forever
-                    };
-
-                currentAnimation.KeyFrames.Add(
-                    new LinearDoubleKeyFrame(
-                        0.08,
-                        KeyTime.FromTimeSpan(TimeSpan.Zero)));
-
-                if (offsetSeconds > 0.0)
-                {
-                    currentAnimation.KeyFrames.Add(
-                        new LinearDoubleKeyFrame(
-                            0.08,
-                            KeyTime.FromTimeSpan(
-                                TimeSpan.FromSeconds(offsetSeconds))));
-                }
-
-                currentAnimation.KeyFrames.Add(
-                    new SplineDoubleKeyFrame(
-                        0.68,
-                        KeyTime.FromTimeSpan(
-                            TimeSpan.FromSeconds(offsetSeconds + 0.90)),
-                        new KeySpline(0.25, 0.0, 0.35, 1.0)));
-
-                currentAnimation.KeyFrames.Add(
-                    new LinearDoubleKeyFrame(
-                        0.68,
-                        KeyTime.FromTimeSpan(
-                            TimeSpan.FromSeconds(offsetSeconds + 2.40))));
-
-                currentAnimation.KeyFrames.Add(
-                    new SplineDoubleKeyFrame(
-                        0.14,
-                        KeyTime.FromTimeSpan(
-                            TimeSpan.FromSeconds(offsetSeconds + 4.00)),
-                        new KeySpline(0.35, 0.0, 0.65, 1.0)));
-
-                currentAnimation.KeyFrames.Add(
-                    new LinearDoubleKeyFrame(
-                        0.08,
-                        KeyTime.FromTimeSpan(
-                            TimeSpan.FromSeconds(cycleSeconds))));
-
-                pulseHalo.BeginAnimation(
-                    UIElement.OpacityProperty,
-                    currentAnimation,
-                    HandoffBehavior.SnapshotAndReplace);
-            }
-        }
-    }
-
-    private void StopIdlePulse()
-    {
-        foreach (Path pulseHalo in _primaryRingPulsePaths)
-        {
-            pulseHalo.BeginAnimation(
-                UIElement.OpacityProperty,
-                null);
-
-            pulseHalo.Opacity = 0.0;
-        }
-    }
-
+    
+    
     public static readonly DependencyProperty StateProperty =
         DependencyProperty.Register(
             nameof(State),
@@ -1145,7 +1002,7 @@ stroke);
         ApplyRingHierarchy();
 
         // Ensure the idle pulse is removed before applying the new state.
-        StopIdlePulse();
+       
         switch (state)
         {
             case EyeState.Offline:
@@ -1174,14 +1031,6 @@ stroke);
 
                 CalibrationTickLayer.Opacity = 1.0;
 
-
-
-
-                // Operation SEMANTICS:
-                // The old CURRENT pulse is intentionally disabled.
-                // Idle illumination must remain quiet and must not imitate
-                // event-driven progress, acknowledgement, or boot behaviour.
-                // StartIdlePulse();
 
                 break;
 
