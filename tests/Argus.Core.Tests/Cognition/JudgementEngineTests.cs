@@ -1,4 +1,5 @@
-using Argus.Core.Cognition;
+using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Judgement;
 
 namespace Argus.Core.Tests.Cognition;
 

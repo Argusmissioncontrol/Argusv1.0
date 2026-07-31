@@ -1,4 +1,6 @@
-namespace Argus.Core.Cognition;
+using Argus.Core.Cognition.Concepts;
+
+namespace Argus.Core.Cognition.Judgement;
 
 /// <summary>
 /// Operation JUDGEMENT:
