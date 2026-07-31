@@ -7,6 +7,7 @@ using Argus.MissionControl.Models;
 using System.Windows.Shapes;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
+using Argus.MissionControl.Presentation;
 
 namespace Argus.MissionControl.Controls;
 
@@ -101,6 +102,37 @@ public partial class EyeControl : UserControl
             CalibrationTickLayer.Children.Add(tick);
         }
     }
+    public void ApplyVisualRequest(VisualRequest request)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+
+        VisualResolution resolution =
+            VisualStateResolver.Resolve(request);
+
+        State = resolution.State;
+
+        ApplyVisualResponse(resolution.Response);
+    }
+    private void ApplyVisualResponse(VisualResponse response)
+    {
+        // -------------------------------------------------------------------------
+        // Operation SEMANTICS
+        //
+        // This method is the future entry point for temporary Eye reactions.
+        //
+        // Persistent state is handled through the State dependency property.
+        // Transient responses will eventually overlay that state without replacing
+        // it, then return control to the persistent presentation mode.
+        //
+        // No visual behaviour is implemented here yet.
+        // -------------------------------------------------------------------------
+
+        if (response.Kind == VisualResponseKind.None)
+        {
+            return;
+        }
+    }
+
     private void BuildGeneratedRings()
     {
         GeneratedRingLayer.Children.Clear();

@@ -7,6 +7,7 @@ using System.Windows.Threading;
 using Argus.Core;
 using Argus.Core.Journal;
 using Argus.MissionControl.Controls;
+using Argus.MissionControl.Presentation;
 using Argus.MissionControl.Services;
 
 namespace Argus.MissionControl.Views;
@@ -129,11 +130,16 @@ public partial class MainWindow : Window
     {
         // Operation AWAKENING:
         //
-        // First autonomous Eye transition.
-        // MainWindow temporarily orchestrates startup until
-        // the dedicated presentation coordinator exists.
+        // First autonomous Eye transition using the semantic
+        // presentation request pipeline.
+        //
+        // MainWindow describes what ARGUS is doing.
+        // EyeControl decides how that meaning is rendered.
 
-        ArgusEye.State = EyeState.Initializing;
+        ArgusEye.ApplyVisualRequest(
+            new VisualRequest(
+                VisualIntent.Boot,
+                VisualImportance.Normal));
 
         await Task.Delay(TimeSpan.FromSeconds(1.5));
 
@@ -142,7 +148,10 @@ public partial class MainWindow : Window
             return;
         }
 
-        ArgusEye.State = EyeState.Ready;
+        ArgusEye.ApplyVisualRequest(
+            new VisualRequest(
+                VisualIntent.Idle,
+                VisualImportance.Normal));
     }
     private void PositionOverlayControls()
     {
