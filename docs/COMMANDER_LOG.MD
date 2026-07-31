@@ -374,3 +374,44 @@ When designing a new visual effect, first ask:
 "If I pause the animation on a single frame, does it still look like ARGUS?"
 
 If the answer is no, improve the static composition before adding more animation.
+
+---
+
+# 2026-07-31 — Visual Identity Breakthrough
+
+The previous Core experiments established what ARGUS should not be.
+
+Rejected directions included permanent emitters, lenses, plasma spheres, beads, fluid bodies, filaments and decorative centre objects.
+
+The canonical direction is now:
+
+- the centre remains empty during Idle;
+- mechanical structures align during initialization;
+- independent energy layers communicate runtime state;
+- the centre bloom appears only during meaningful activity;
+- the Eye itself encodes semantic information.
+
+Operation ARISE has evolved into Operation AWAKENING.
+
+The canonical startup sequence now prioritises large, deliberate mechanical ring alignment before energy convergence.
+
+Operation CURRENT remains a useful prototype and source of energy-region infrastructure, but its sequential Idle pulse is not the final resting behaviour.
+
+Operation LIFEBLOOD is currently responsible for completing independent energy layers across the three dominant structural rings.
+
+The first semantic gameplay proof will be biological sampling:
+
+- Sample One retains Ring One.
+- Sample Two retains Ring Two.
+- Sample Three retains Ring Three.
+- Completion produces a temporary centre bloom.
+
+Permanent rule:
+
+Movement belongs to machinery.
+
+Light belongs to energy.
+
+The Eye does not animate to entertain.
+
+The Eye animates to communicate.

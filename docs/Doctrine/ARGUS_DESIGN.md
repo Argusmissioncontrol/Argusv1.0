@@ -899,3 +899,201 @@ Every light has purpose.
 Every pulse tells a story.
 
 The boot sequence awakens the machine. The energy layers awaken the presence.
+
+
+---
+
+# The Eye Is an Instrument
+
+## Important and Non-Negotiable
+
+The ARGUS Eye is not decorative artwork.
+
+It is a visual instrument that communicates ARGUS's state, attention, progress and energy.
+
+The Eye does not animate to entertain.
+
+The Eye animates to communicate.
+
+Every movement, change in light, pulse, bloom, colour shift or structural emphasis must represent meaningful system behaviour.
+
+If a visual effect communicates nothing, it should not exist.
+
+Implementation may change.
+
+The principle must not.
+
+---
+
+# Movement and Energy
+
+ARGUS separates mechanical movement from emitted energy.
+
+> Movement belongs to machinery.
+
+> Light belongs to energy.
+
+Structural geometry represents the physical instrument.
+
+During initialization, structural rings may rotate, align, index and lock into position. Once initialization is complete, the machinery should remain mechanically settled unless a significant state explicitly requires movement.
+
+Energy layers communicate operational life.
+
+They may illuminate, breathe, pulse, surge, retain progress or change intensity without distorting the underlying structure.
+
+The structural instrument and its energy are independent systems.
+
+The machinery establishes credibility.
+
+The energy communicates meaning.
+
+---
+
+# Operation AWAKENING
+
+Operation AWAKENING is the canonical ARGUS startup ritual.
+
+It is not a generic loading animation.
+
+It represents a powerful precision instrument assembling, calibrating and becoming operational.
+
+The canonical sequence is:
+
+Offline
+
+↓
+
+ARGUS establishes visual presence
+
+↓
+
+Major structural rings rotate from deliberately misaligned positions
+
+↓
+
+Mechanical assemblies index and lock into alignment
+
+↓
+
+Calibration instrumentation resolves
+
+↓
+
+Energy propagates inward through the instrument
+
+↓
+
+A temporary centre bloom confirms successful activation
+
+↓
+
+The centre returns to rest
+
+↓
+
+ARGUS enters quiet readiness
+
+The mechanical alignment choreography is part of ARGUS's visual identity.
+
+Timing, easing and implementation details may be refined, but the meaning and overall sequence must be preserved.
+
+Boot movement must feel deliberate, powerful and mechanically confident.
+
+It must never resemble a loading spinner or decorative rotation.
+
+---
+
+# The Centre
+
+The centre of the Eye is intentionally empty while ARGUS is idle.
+
+Empty space is not unfinished space.
+
+It represents inactive visual potential.
+
+The centre must not contain a permanent bead, sphere, lens, pupil, plasma ball or decorative light.
+
+A centre bloom appears only when ARGUS is actively expressing something meaningful.
+
+Examples include:
+
+- initialization completion;
+- listening;
+- thinking;
+- speaking;
+- activity completion;
+- significant acknowledgements;
+- warning and critical events.
+
+Because the centre is normally quiet, its appearance carries significance.
+
+The bloom is behaviour.
+
+It is not permanent identity.
+
+---
+
+# Semantic Visual Communication
+
+Whenever practical, the Eye itself should communicate state rather than relying on a separate indicator.
+
+The structure may encode progress, readiness, attention and completion.
+
+The strongest current example is biological sampling.
+
+Biological sampling always requires three samples.
+
+ARGUS has three dominant structural energy rings.
+
+Each completed sample should energize and retain one ring.
+
+Sample One
+
+↓
+
+First ring retained
+
+Sample Two
+
+↓
+
+Second ring retained
+
+Sample Three
+
+↓
+
+Third ring retained
+
+↓
+
+Completion bloom
+
+This is not a decorative animation.
+
+It is visual data encoding.
+
+The Eye becomes the progress instrument.
+
+This principle should be extended to other activities only where the mapping is natural and understandable.
+
+---
+
+# Visual Rest State
+
+Idle is the home state of the Eye.
+
+Idle should be calm, restrained and sustainable during long play sessions.
+
+In Idle:
+
+- structural rings are mechanically settled;
+- the centre remains empty;
+- energy layers remain dim but alive;
+- different primary rings may hold subtly different light intensities;
+- any energy variation is slow, uneven and unsynchronised;
+- no response should imply that an event is currently occurring.
+
+Every temporary behaviour must depart from Idle and return cleanly to it.
+
+Stillness communicates confidence.

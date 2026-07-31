@@ -226,6 +226,174 @@ Implement the doctrine established by CARTOGRAPHER.
 
 ---
 
+# Current Presentation Programme.
+
+---
+
+# Current Presentation Programme
+
+ARGUS is currently developing its semantic visual language.
+
+This work does not replace the primary Roadmap capabilities.
+
+It strengthens the Presentation layer through which future understanding, communication and judgement will be expressed.
+
+---
+
+## Operation SEMANTICS
+
+Status
+
+Foundation Complete
+
+Mission
+
+Separate visual meaning from visual implementation.
+
+Completed
+
+- VisualIntent semantic vocabulary.
+- VisualImportance classification.
+- VisualRequest input contract.
+- VisualResponse and VisualResponseKind transient-response contracts.
+- VisualResolution combined output contract.
+- VisualStateResolver translation layer.
+- EyeControl.ApplyVisualRequest presentation boundary.
+- MainWindow startup migrated from direct EyeState assignment to semantic VisualRequest routing.
+
+Current pipeline
+
+VisualRequest
+
+↓
+
+VisualStateResolver
+
+↓
+
+VisualResolution
+
+↓
+
+Persistent EyeState plus optional transient VisualResponse
+
+↓
+
+EyeControl
+
+Result
+
+External systems can describe what ARGUS intends to communicate without knowing how the Eye renders it.
+
+No additional presentation abstractions should be introduced unless a demonstrated behaviour requires them.
+
+---
+
+## Operation AWAKENING
+
+Status
+
+Canonical Mechanical Choreography Established
+
+Mission
+
+Give ARGUS a recognizable startup ritual.
+
+Completed
+
+- Semantic Boot request connected to startup.
+- Smooth initial presence and scale transition.
+- Large mechanical ring rotations.
+- Alternating alignment directions.
+- Staggered structural indexing.
+- Calibration acknowledgement.
+- Transition into quiet Ready state.
+- Startup duration extended to allow the mechanical sequence to complete.
+
+Confirmed design result
+
+The Eye reads as a powerful precision instrument setting itself up and locking into operational alignment.
+
+Protected decision
+
+The canonical mechanical startup choreography must not be casually redesigned.
+
+Future work may refine timing, easing and visual continuity without removing its identity.
+
+Remaining
+
+- Complete inward energy propagation.
+- Add the final temporary centre activation bloom.
+- Confirm clean handoff from boot energy to Idle energy.
+- Review all boot paths so structure and associated energy remain aligned.
+
+---
+
+## Operation LIFEBLOOD
+
+Status
+
+In Progress
+
+Mission
+
+Create independent emitted-energy layers for the three dominant structural rings.
+
+Required architecture
+
+Each dominant ring must possess:
+
+- a structural layer;
+- an independent energy layer.
+
+Structural layers move during Operation AWAKENING.
+
+Energy layers communicate runtime state.
+
+Required rings
+
+- outer fragmented structural ring;
+- primary fragmented structural ring;
+- secondary fragmented structural ring.
+
+Objectives
+
+1. Audit and remove obsolete experimental glow and pulse infrastructure.
+2. Define one reusable energy-layer construction path.
+3. Build independent energy collections for all three dominant rings.
+4. Preserve sharp structural strokes above their emitted light.
+5. Keep energy geometry aligned with structure during startup.
+6. Establish the quiet Idle energy state.
+7. Add transient energy responses for attention, progress, completion and alerts.
+8. Add centre bloom behaviour for Listening, Thinking, Speaking and completion.
+
+Idle requirements
+
+- no permanent centre light;
+- no synchronized global pulse;
+- no continuous mechanical movement;
+- low and uneven light intensity;
+- independently timed, subtle energy variation;
+- readable against Elite Dangerous backgrounds.
+
+---
+
+## First Semantic Proof
+
+After LIFEBLOOD establishes stable energy layers, implement biological sampling as the first complete semantic visual behaviour.
+
+Three samples map to the three dominant energy rings.
+
+Each sample retains one additional energized ring.
+
+The third sample produces a completion response and temporary centre bloom.
+
+Success condition
+
+The Commander can understand biological sampling progress from the Eye without reading a separate progress indicator.
+
+---
+
 # Foundation Work
 
 Some work benefits every chapter.
@@ -1014,3 +1182,4 @@ but never replace or distort the underlying structure.
 Movement belongs to machinery.
 
 Light belongs to energy.
+

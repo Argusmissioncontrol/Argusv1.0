@@ -38,33 +38,31 @@ Read After
 
 # Current Mission
 
-Continue building ARGUS into a trusted AI crew member by strengthening understanding before expanding behaviour.
+Complete the ARGUS Eye's semantic visual system without weakening the architecture or the canonical startup identity.
 
-Current development prioritises architectural maturity over feature count.
+Current work is divided between:
 
-The objective is depth.
+- preserving Operation AWAKENING;
+- completing Operation LIFEBLOOD;
+- preparing the Eye for its first gameplay-driven semantic behaviour.
 
-Not breadth.
+The immediate priority is an audit and cleanup of the Eye subsystem before additional energy-layer code is introduced.
 
 ---
 
 # Current Chapter
 
-Roadmap Chapter
+Primary Roadmap capability
 
-Current focus:
+Understanding remains the wider ARGUS capability priority.
 
-Understanding
+Current presentation chapter
 
-Current architectural priority:
+Semantic visual communication.
 
-World Model maturity.
+Current visual objective
 
-Evidence quality.
-
-Responsibility separation.
-
-Everything else builds upon these foundations.
+Complete the separation between mechanical structure and emitted energy.
 
 ---
 
@@ -72,338 +70,322 @@ Everything else builds upon these foundations.
 
 ARGUS currently possesses:
 
-✓ Reliable observation pipeline.
+✓ Reliable journal ingestion and reconstruction.
 
-✓ Journal reconstruction.
-
-✓ Commander state reconstruction.
+✓ Commander briefing reconstruction.
 
 ✓ Initial activity recognition.
 
-✓ Early reasoning architecture.
+✓ Mission Control and overlay presentation surfaces.
 
-✓ Foundational documentation.
+✓ Frozen ARGUS Eye structural identity.
 
-Current focus is improving quality rather than introducing additional systems.
+✓ Intentionally empty centre during Idle.
+
+✓ Semantic presentation request pipeline.
+
+✓ Canonical mechanical startup sequence.
+
+✓ Quiet Idle baseline.
+
+The Eye now feels like a precision instrument rather than a decorative interface.
 
 ---
 
-# Current Architecture
+# Current Presentation Architecture
 
-The architecture currently follows the layered model defined by the Doctrine.
+The active presentation pipeline is:
 
-Observation
-
-↓
-
-Evidence
+VisualRequest
 
 ↓
 
-World Model
+VisualStateResolver
 
 ↓
 
-Understanding
+VisualResolution
 
 ↓
 
-Reasoning
+EyeState plus VisualResponse
 
 ↓
 
-Attention
+EyeControl.ApplyVisualRequest
 
 ↓
 
-Decision
+Eye renderer
 
-↓
+VisualRequest contains:
 
-Expression
+- VisualIntent;
+- VisualImportance;
+- normalized Progress where relevant.
 
-↓
+EyeState represents persistent presentation mode.
 
-Presentation
+VisualResponse represents a temporary visual reaction layered over the persistent state.
 
-New features should reinforce this flow rather than bypass it.
+MainWindow startup now uses this semantic pipeline rather than assigning EyeState directly.
 
 ---
 
 # Recent Milestones
 
-Major milestones should be recorded here.
-
-Example.
-
----
-
-Operation MAGPIE
+## Operation SEMANTICS
 
 Purpose
 
-Architectural simplification.
+Separate meaning from rendering.
 
 Outcome
 
-Responsibilities clarified.
+Created the semantic presentation contracts and resolver:
 
-CommanderBriefingService refocused on understanding rather than decision making.
+- VisualIntent;
+- VisualImportance;
+- VisualRequest;
+- VisualResponseKind;
+- VisualResponse;
+- VisualResolution;
+- VisualStateResolver.
+
+EyeControl now exposes ApplyVisualRequest.
+
+MainWindow routes Boot and Idle through VisualRequest.
+
+Status
+
+Foundation complete and integrated.
 
 ---
 
-Operation REFORGE
+## Operation AWAKENING
 
 Purpose
 
-Rewrite the engineering doctrine.
+Create the canonical ARGUS startup ritual.
 
 Outcome
 
-Unified philosophy established across Context, Principles, Architecture, Personality, Design and Roadmap.
+ARGUS now:
 
-The project now has a single coherent engineering identity.
+- establishes visual presence;
+- rotates major asymmetric rings through large mechanical arcs;
+- alternates alignment direction;
+- indexes assemblies into position;
+- resolves calibration instrumentation;
+- locks into quiet readiness.
 
----
+The sequence has been visually validated and is considered a defining part of ARGUS's identity.
 
-Future milestones should follow the same structure.
+Status
 
----
+Mechanical choreography established.
 
-# Architectural Decisions
-
-Record significant engineering decisions.
-
-Example.
-
-Decision
-
-World Model owns truth.
-
-Reason
-
-Presentation must never infer reality.
+Energy convergence and final centre bloom remain incomplete.
 
 ---
 
-Decision
+## Operation LIFEBLOOD
 
-Speech follows reasoning.
+Purpose
 
-Reason
+Create independent energy layers for the dominant structural rings.
 
-Prevents reactive behaviour.
+Current finding
 
----
+Only the primary fragmented ring currently possesses the established uneven illuminated rendering.
 
-Decision
+The outer and secondary fragmented rings still lack equivalent independent energy layers.
 
-Unknown is preferable to incorrect certainty.
+An attempted outer-ring implementation exposed uncertainty around existing ring helpers and confirmed that the Eye subsystem should be audited before further patching.
 
-Reason
+Status
 
-Trust depends on honesty.
+In progress.
 
----
-
-Only record decisions expected to remain valuable in future years.
+No further implementation should occur until the Eye energy and pulse code has been cleaned and its responsibilities are explicit.
 
 ---
 
-# Lessons Learned
+# Protected Decisions
 
-Record discoveries.
+## The Eye animates to communicate
 
-Not implementation details.
+No visual behaviour exists solely for decoration.
 
-Example.
+## Movement belongs to machinery
 
-Discovery
+Mechanical rotation is primarily reserved for initialization and exceptional meaningful events.
 
-Landing does not imply intent.
+## Light belongs to energy
 
-Outcome
+Runtime state should normally be expressed through independent energy layers rather than by moving structural geometry.
 
-Intent became a separate architectural responsibility.
+## The centre remains empty during Idle
+
+No permanent dot, orb, lens, sphere or reactor object belongs in the centre.
+
+The centre bloom is transient behaviour.
+
+## The Eye is the UI
+
+Where a natural mapping exists, the Eye itself should encode information.
+
+Biological sampling will be the first proof through three retained energy rings for three samples.
+
+## Protect Operation AWAKENING
+
+The startup choreography may be tuned but must not be casually replaced or diluted.
 
 ---
 
-Discovery
+# Known Issues
 
-Conversation quality depends more on timing than vocabulary.
+## EyeControl responsibility density
 
-Outcome
+EyeControl.xaml.cs currently combines:
 
-Conversation planning became independent from reasoning.
+- ring construction;
+- glow construction;
+- old pulse infrastructure;
+- boot choreography;
+- semantic request handling;
+- state rendering;
+- calibration and decorative instrumentation helpers.
+
+The file remains functional but is becoming difficult to reason about safely.
+
+Do not split it into new classes during the immediate cleanup.
+
+First organize and remove obsolete responsibilities.
+
+## Legacy primary-ring energy infrastructure
+
+The following concepts require review:
+
+- primary-ring glow collections;
+- primary-ring pulse-halo collections;
+- grouped energy regions;
+- disabled Idle pulse code;
+- CURRENT-era comments and assumptions;
+- helpers that create structure and energy as side effects of one operation.
+
+Some of this code will remain useful.
+
+Some is obsolete.
+
+Do not delete it blindly.
+
+## Energy architecture inconsistency
+
+The primary ring currently receives specialized illuminated construction.
+
+The outer and secondary dominant rings are constructed as ordinary structural rings.
+
+Operation LIFEBLOOD must establish consistent independent structure and energy layers without changing the frozen ring geometry.
+
+## Archive Git status
+
+The audit archive includes `.git`, but extracted files appear modified because of archive or line-ending normalization.
+
+Do not use the extracted archive's Git status as evidence of repository changes.
+
+The working repository should be treated as the source of truth.
 
 ---
 
-Future lessons should describe understanding rather than code.
+# Next Exact Step
+
+Perform a focused Eye subsystem maintenance flight.
+
+Required sequence:
+
+1. Inspect the current committed EyeControl.xaml.cs from the working repository.
+2. Catalogue every ring collection and state its responsibility.
+3. Catalogue every glow, pulse and animation collection.
+4. Identify which CURRENT-era methods are active, disabled or obsolete.
+5. Remove only confirmed dead experimental code.
+6. Preserve Operation AWAKENING unchanged.
+7. Build and launch.
+8. Confirm the canonical startup sequence remains visually identical.
+9. Commit the cleanup as a standalone checkpoint.
+10. Resume Operation LIFEBLOOD with one independent outer-ring energy layer.
+
+Do not add the centre bloom during this cleanup.
+
+Do not implement Exobiology visuals yet.
+
+Do not introduce another presentation abstraction.
 
 ---
 
-# Current Priorities
+# Ordered Priorities
 
-Maintain a short ordered list.
-
-Highest priority first.
-
-Example.
-
-1. Strengthen World Model.
-
-2. Expand Understanding.
-
-3. Improve Reasoning.
-
-4. Improve Memory.
-
-5. Expand Conversation.
-
-Avoid maintaining long TODO lists.
-
-Focus on immediate engineering direction.
+1. Audit and stabilize EyeControl internals.
+2. Preserve and document Operation AWAKENING.
+3. Complete independent energy layers for all three dominant rings.
+4. Establish quiet unsynchronized Idle energy.
+5. Implement the temporary centre bloom.
+6. Implement Listening, Thinking and Speaking behaviours.
+7. Implement three-ring biological sampling progress.
+8. Perform a final Eye subsystem maintenance flight.
 
 ---
 
 # Open Questions
 
-Record research questions.
+How should the three dominant rings be ordered for biological sampling progress?
 
-Examples.
+Should progress energize rings from outside inward or from inside outward?
 
-How should confidence be represented?
+How should temporary responses combine with persistent states such as Listening or Speaking?
 
-How should memory decay?
+Should Warning and Critical responses modify hue, brightness, motion, or a controlled combination?
 
-Should ARGUS recognise routines automatically?
-
-How should long-term trust influence behaviour?
-
-Questions are expected.
-
-Uncertainty is healthy.
-
----
-
-# Technical Debt
-
-Record intentional debt only.
-
-Every deferred item should include:
-
-Reason.
-
-Impact.
-
-Conditions for reconsideration.
-
-Technical debt should always be conscious.
-
-Never accidental.
+How should speech cadence eventually drive centre bloom intensity without creating distracting visual noise?
 
 ---
 
 # Repository Status
 
-Update after every development session.
-
 Current branch
+
+`feature/argus-core`
+
+Latest archived commit
+
+`52437a7 checkpoint`
+
+Remote tracking branch
+
+`origin/feature/argus-core`
 
 Build status
 
+GIG in the working repository before archive creation.
+
+Application status
+
+ARGUS launched successfully.
+
+Canonical startup sequence visually validated.
+
 Test status
+
+Not independently executed during this audit.
 
 Git status
 
+The extracted audit archive reports widespread modifications caused by line-ending or archive normalization.
+
+Verify status in the original working repository before the next commit.
+
 Documentation status
 
-Current blocker
+Design doctrine contains the central semantic visual principle.
 
-Next action
-
-Keep this section factual.
-
----
-
-# End-of-Session Checklist
-
-Every development session should finish by confirming:
-
-Repository state understood.
-
-Build verified.
-
-Tests executed where appropriate.
-
-Documentation updated.
-
-Architecture still follows the Doctrine.
-
-Exactly one next step identified.
-
-If these cannot be answered confidently, the session is not yet complete.
-
----
-
-# Project Compass
-
-Before beginning new work, remember:
-
-ARGUS exists to be a trusted crew member.
-
-Truth comes from evidence.
-
-The Commander remains the protagonist.
-
-Understanding always comes before expression.
-
-When uncertain, consult the Doctrine.
-
-Not assumptions.
-
----
-
-# Closing Statement
-
-A successful development session is not measured by the amount of code written.
-
-It is measured by the amount of clarity gained.
-
-Every session should leave ARGUS easier to understand than it was before.
-
-Every decision should make the next decision easier.
-
-Every improvement should strengthen one enduring illusion:
-
-There is a capable crew member quietly sitting beside the Commander.
-
-That illusion is the project.
-
-Sensor Core Status
-
-Operation AIRLOCK complete.
-
-Legacy animation systems removed.
-
-Sensor Core is now the sole visual implementation.
-
-Named Path references are available for future animation.
-
-The project is ready to begin state-driven motion.
-
-# Next Objective
-
-Implement the first state-driven Sensor Core movement.
-
-Scope:
-- Animate ONLY the Outer Companion Ring.
-- Use the stored Path references introduced during the Sensor Core refactor.
-- Movement should be subtle (a few degrees), smooth, and deliberate.
-- No continuous spinning.
-- No animation of the entire control.
-- Validate the architecture before introducing additional animated elements.
-
-### REMEMBER ###
-
-Prove the architecture before adding complexity.
+Roadmap and Session State require the updates recorded in this handover.
