@@ -379,3 +379,31 @@ Every improvement should strengthen one enduring illusion:
 There is a capable crew member quietly sitting beside the Commander.
 
 That illusion is the project.
+
+Sensor Core Status
+
+Operation AIRLOCK complete.
+
+Legacy animation systems removed.
+
+Sensor Core is now the sole visual implementation.
+
+Named Path references are available for future animation.
+
+The project is ready to begin state-driven motion.
+
+# Next Objective
+
+Implement the first state-driven Sensor Core movement.
+
+Scope:
+- Animate ONLY the Outer Companion Ring.
+- Use the stored Path references introduced during the Sensor Core refactor.
+- Movement should be subtle (a few degrees), smooth, and deliberate.
+- No continuous spinning.
+- No animation of the entire control.
+- Validate the architecture before introducing additional animated elements.
+
+### REMEMBER ###
+
+Prove the architecture before adding complexity.

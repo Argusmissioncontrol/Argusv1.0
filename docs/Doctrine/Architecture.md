@@ -486,3 +486,21 @@ Every future subsystem should strengthen one simple illusion:
 That there is a capable crew member quietly sitting beside the Commander.
 
 Everything else is implementation.
+
+
+Current Architecture Status
+
+Brain
+✓ Stable
+
+Sensor Core
+✓ Stable
+✓ Legacy animation removed
+✓ Ready for state-driven motion
+
+Commander Briefing
+✓ Stable
+Next focus: Intent & Context expansion
+
+Overlay
+Prototype
