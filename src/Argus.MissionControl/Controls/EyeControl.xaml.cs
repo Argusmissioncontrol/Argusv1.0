@@ -1102,6 +1102,9 @@ alpha: 105);
         SetRingOpacity(_secondaryRing, 0.78);
         SetRingOpacity(_hairlineRing, 0.34);
     }
+
+
+
     private void AnimateBootRingAlignment()
     {
         // Operation AWAKENING — Mechanical alignment:
@@ -1146,6 +1149,286 @@ startingAngle: -140.0,
 beginSeconds: 0.76,
 durationSeconds: 0.90);
     }
+
+    // Operation DORMANCY:
+    //
+    // Candidate shutdown animation discovered during
+    // Operation FIRST BREATH experimentation.
+    //
+    // Visual language:
+    //
+    // Strong containment pulse
+    // ↓
+    // Brief delay
+    // ↓
+    // Softer residual pulse
+    // ↓
+    // Energy dissipates into darkness
+    //
+    // This behaviour reads as a controlled power-down,
+    // not as startup completion.
+    //
+    // Reserved for the future Offline transition.
+    public async Task PlayShutdownContainmentFadeAsync()
+    {
+        await Task.Delay(150);
+
+        DoubleAnimationUsingKeyFrames opacity = new()
+        {
+            Duration = TimeSpan.FromMilliseconds(1050)
+        };
+
+        opacity.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.0,
+                KeyTime.FromTimeSpan(TimeSpan.Zero)));
+
+        opacity.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.88,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(180)),
+                new QuadraticEase
+                {
+                    EasingMode = EasingMode.EaseOut
+                }));
+
+        // Let the bloom fully establish itself.
+        opacity.KeyFrames.Add(
+            new LinearDoubleKeyFrame(
+                0.88,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(330))));
+
+        // Controlled contraction.
+        opacity.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.48,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(520)),
+                new QuadraticEase
+                {
+                    EasingMode = EasingMode.EaseInOut
+                }));
+
+        // Small rebound: part of the same throb, not a second pulse.
+        opacity.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.66,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(680)),
+                new QuadraticEase
+                {
+                    EasingMode = EasingMode.EaseOut
+                }));
+
+        opacity.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.0,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(1050)),
+                new QuadraticEase
+                {
+                    EasingMode = EasingMode.EaseIn
+                }));
+
+
+        DoubleAnimationUsingKeyFrames scaleX = new()
+        {
+            Duration = TimeSpan.FromMilliseconds(1050)
+        };
+
+        scaleX.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                1.12,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(180))));
+
+        scaleX.KeyFrames.Add(
+            new LinearDoubleKeyFrame(
+                1.12,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(330))));
+
+        scaleX.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.94,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(520))));
+
+        scaleX.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                1.03,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(680))));
+
+        scaleX.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                1.00,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(1050))));
+
+        DoubleAnimationUsingKeyFrames scaleY =
+            scaleX.Clone();
+
+        Storyboard storyboard = new();
+
+        // Centre opacity — two visible pulses.
+        Storyboard.SetTarget(
+            opacity,
+            CenterBloom);
+
+        Storyboard.SetTargetProperty(
+            opacity,
+            new PropertyPath(UIElement.OpacityProperty));
+
+        // Horizontal bloom expansion.
+        Storyboard.SetTarget(
+            scaleX,
+            CenterBloomScale);
+
+        Storyboard.SetTargetProperty(
+            scaleX,
+            new PropertyPath(ScaleTransform.ScaleXProperty));
+
+        // Vertical bloom expansion.
+        Storyboard.SetTarget(
+            scaleY,
+            CenterBloomScale);
+
+        Storyboard.SetTargetProperty(
+            scaleY,
+            new PropertyPath(ScaleTransform.ScaleYProperty));
+
+        storyboard.Children.Add(opacity);
+        storyboard.Children.Add(scaleX);
+        storyboard.Children.Add(scaleY);
+
+        storyboard.Begin();
+
+        await Task.Delay(1070);
+    }
+
+    public async Task PlayBootContainmentBloomAsync()
+    {
+        // Operation AWAKENING — containment confirmation:
+        //
+        // One confident optical bloom confirms that mechanical alignment
+        // and energy stabilization have completed.
+        //
+        // This is not a permanent centre object and not a shutdown echo.
+        // It appears once, holds briefly, then dissolves into quiet Idle.
+
+        DoubleAnimationUsingKeyFrames opacity = new()
+        {
+            Duration = TimeSpan.FromMilliseconds(620)
+        };
+
+        opacity.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.0,
+                KeyTime.FromTimeSpan(TimeSpan.Zero)));
+
+        opacity.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.88,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(150)),
+                new QuadraticEase
+                {
+                    EasingMode = EasingMode.EaseOut
+                }));
+
+        opacity.KeyFrames.Add(
+            new LinearDoubleKeyFrame(
+                0.88,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(300))));
+
+        opacity.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.0,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(620)),
+                new QuadraticEase
+                {
+                    EasingMode = EasingMode.EaseIn
+                }));
+
+        DoubleAnimationUsingKeyFrames scaleX = new()
+        {
+            Duration = TimeSpan.FromMilliseconds(620)
+        };
+
+        scaleX.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                0.72,
+                KeyTime.FromTimeSpan(TimeSpan.Zero)));
+
+        scaleX.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                1.08,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(170)),
+                new QuadraticEase
+                {
+                    EasingMode = EasingMode.EaseOut
+                }));
+
+        scaleX.KeyFrames.Add(
+            new LinearDoubleKeyFrame(
+                1.08,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(300))));
+
+        scaleX.KeyFrames.Add(
+            new EasingDoubleKeyFrame(
+                1.00,
+                KeyTime.FromTimeSpan(
+                    TimeSpan.FromMilliseconds(620)),
+                new QuadraticEase
+                {
+                    EasingMode = EasingMode.EaseInOut
+                }));
+
+        DoubleAnimationUsingKeyFrames scaleY =
+            scaleX.Clone();
+
+        Storyboard storyboard = new();
+
+        Storyboard.SetTarget(
+            opacity,
+            CenterBloom);
+
+        Storyboard.SetTargetProperty(
+            opacity,
+            new PropertyPath(UIElement.OpacityProperty));
+
+        Storyboard.SetTarget(
+            scaleX,
+            CenterBloomScale);
+
+        Storyboard.SetTargetProperty(
+            scaleX,
+            new PropertyPath(ScaleTransform.ScaleXProperty));
+
+        Storyboard.SetTarget(
+            scaleY,
+            CenterBloomScale);
+
+        Storyboard.SetTargetProperty(
+            scaleY,
+            new PropertyPath(ScaleTransform.ScaleYProperty));
+
+        storyboard.Children.Add(opacity);
+        storyboard.Children.Add(scaleX);
+        storyboard.Children.Add(scaleY);
+
+        storyboard.Begin();
+
+        await Task.Delay(640);
+    }
+
 
     private static void AnimateRingIntoAlignment(
     IEnumerable<Path> ring,

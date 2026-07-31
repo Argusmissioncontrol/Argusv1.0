@@ -130,18 +130,21 @@ public partial class MainWindow : Window
     {
         // Operation AWAKENING:
         //
-        // First autonomous Eye transition using the semantic
-        // presentation request pipeline.
+        // 1. Start mechanical initialization.
+        // 2. Allow all ring assemblies to align and lock.
+        // 3. Enter quiet Idle.
         //
-        // MainWindow describes what ARGUS is doing.
-        // EyeControl decides how that meaning is rendered.
+        // The startup containment bloom will be rebuilt separately.
+        // The preserved two-stage bloom now belongs to Operation DORMANCY.
 
         ArgusEye.ApplyVisualRequest(
             new VisualRequest(
                 VisualIntent.Boot,
                 VisualImportance.Normal));
 
-        await Task.Delay(TimeSpan.FromSeconds(2.2));
+        await Task.Delay(TimeSpan.FromSeconds(0.95));
+
+        await ArgusEye.PlayBootContainmentBloomAsync();
 
         if (!IsLoaded)
         {
@@ -153,6 +156,7 @@ public partial class MainWindow : Window
                 VisualIntent.Idle,
                 VisualImportance.Normal));
     }
+
     private void PositionOverlayControls()
     {
         if (_overlayControls is null)

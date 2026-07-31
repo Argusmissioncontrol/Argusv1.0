@@ -53,6 +53,71 @@
                     IsHitTestVisible="False"/>
 
             <!--
+    Operation LIFEBLOOD — Transient Centre Bloom
+
+    This is emitted light, not a physical object.
+
+    It remains completely invisible during Idle and may only be revealed
+    by meaningful behaviour such as startup completion, listening,
+    thinking, speaking, acknowledgement, completion, or alert states.
+
+    Do not convert this into a permanent bead, sphere, lens, or nucleus.
+-->
+            <Grid x:Name="CenterBloom"
+                  Width="28"
+                  Height="28"
+                  HorizontalAlignment="Center"
+                  VerticalAlignment="Center"
+                  Opacity="0"
+                  IsHitTestVisible="False"
+                  RenderTransformOrigin="0.5,0.5">
+
+                <Grid.RenderTransform>
+                    <ScaleTransform x:Name="CenterBloomScale"
+                                    ScaleX="0.65"
+                                    ScaleY="0.65"/>
+                </Grid.RenderTransform>
+
+                <Grid.Background>
+                    <RadialGradientBrush
+                        Center="0.50,0.50"
+                        GradientOrigin="0.47,0.44"
+                        RadiusX="0.82"
+                        RadiusY="0.82">
+
+                        <!-- Optical saturation, not a visible white dot. -->
+                        <GradientStop Offset="0.00"
+                                      Color="#C8FFFFFF"/>
+
+                        <GradientStop Offset="0.10"
+                                      Color="#A8EFFFFF"/>
+
+                        <GradientStop Offset="0.28"
+                                      Color="#7068E4FF"/>
+
+                        <GradientStop Offset="0.50"
+                                      Color="#284ED4F2"/>
+
+                        <GradientStop Offset="0.72"
+                                      Color="#0848CBEA"/>
+
+                        <GradientStop Offset="1.00"
+                                      Color="#0048CBEA"/>
+
+                    </RadialGradientBrush>
+                </Grid.Background>
+
+                <Grid.Effect>
+                    <DropShadowEffect
+                        Color="#73E9FF"
+                        BlurRadius="20"
+                        ShadowDepth="0"
+                        Opacity="0.88"/>
+                </Grid.Effect>
+
+            </Grid>
+
+            <!--
                 The centre is deliberately blank.
 
                 Do not add a permanent bead, sphere, nucleus, plasma body,
