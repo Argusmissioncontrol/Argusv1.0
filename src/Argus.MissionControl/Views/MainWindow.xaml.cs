@@ -13,6 +13,16 @@ namespace Argus.MissionControl.Views;
 
 public partial class MainWindow : Window
 {
+
+    // Operation VITAL SIGNS:
+    //
+    // Temporary presentation mode while developing
+    // ARGUS's visual language.
+    //
+    // This will later evolve into selectable Mission
+    // Control presentation modes.
+
+    private const bool PrototypeMode = true;
     private readonly CommanderBriefingService _briefingService = new();
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
@@ -105,6 +115,13 @@ public partial class MainWindow : Window
 
         PositionOverlayControls();
         _overlayControls.Show();
+
+        if (PrototypeMode)
+        {
+            JournalPathText.Visibility = Visibility.Collapsed;
+            StatusText.Visibility = Visibility.Collapsed;
+            CommanderBriefingPanel.Visibility = Visibility.Collapsed;
+        }
 
         await RunStartupEyeSequenceAsync();
     }

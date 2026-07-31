@@ -1,3 +1,16 @@
+<!--
+    Operation VITAL SIGNS
+
+    The title and Sensor Core intentionally share the same luminous
+    ARGUS Blue language.
+
+    The Sensor Core remains the visual focal point.
+    The title is secondary and should never visually overpower it.
+
+    Layout is optically centred rather than mathematically centred.
+-->
+
+
 <UserControl x:Class="Argus.MissionControl.Controls.EyeControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -7,37 +20,103 @@
     <Viewbox Stretch="Uniform">
 
         <Grid x:Name="EyeVisualRoot"
-              Width="400"
-              Height="400"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Center"
               RenderTransformOrigin="0.5,0.5">
 
             <Grid.RenderTransform>
                 <TransformGroup>
-
-                    <!--
-                    Operation AWAKENING:
-
-                    EyeState owns the overall presentation scale.
-                    Natural Eye behaviour uses separate transforms so
-                    blinking does not overwrite state-driven scaling.
-                    -->
-                    <ScaleTransform x:Name="EyeScale"
-                                    ScaleX="1"
-                                    ScaleY="1"/>
-
-                    <ScaleTransform x:Name="EyeBlinkScale"
-                                    ScaleX="1"
-                                    ScaleY="1"/>
-
+                    <ScaleTransform x:Name="EyeScale"/>
+                    <ScaleTransform x:Name="EyeBreathingScale"/>
+                    <ScaleTransform x:Name="EyeBlinkScale"/>
                 </TransformGroup>
             </Grid.RenderTransform>
 
-            <!-- ARGUS Eye -->
-            <Ellipse Width="42"
-                     Height="42"
+            <!--
+                Operation VITAL SIGNS — Sensor Core construction
+
+                These names describe each visual layer by responsibility,
+                not by drawing order. Future animation code should target
+                the named layer whose role matches the behaviour:
+
+                OuterGuideRing     — quiet boundary and spatial reference.
+                PrimarySensorRing  — dominant segmented sensing layer.
+                ProcessingRing     — fine inner computation/calibration layer.
+                SensorEmitter      — central focal point and future pulse source.
+
+                Blink and ambient whole-core breathing remain intentionally
+                disabled while the ring structure establishes ARGUS's visual
+                language. Motion will return later as state-specific behaviour.
+            -->
+
+            <Ellipse x:Name="OuterGuideRing"
+                     Width="220"
+                     Height="220"
                      HorizontalAlignment="Center"
                      VerticalAlignment="Center"
-                     Fill="#D7F3FF"/>
+                     Fill="Transparent"
+                     Stroke="#2E9CC8"
+                     StrokeThickness="2"
+                     Opacity="0.35"/>
+
+            <Ellipse x:Name="PrimarySensorRing"
+                     Width="154"
+                     Height="154"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Fill="Transparent"
+                     Stroke="#7FDFFF"
+                     StrokeThickness="3"
+                     StrokeDashArray="26 8"
+                     StrokeDashCap="Round"
+                     Opacity="0.95"/>
+
+            <!--
+    Operation INSTRUMENTATION:
+
+    CalibrationRing introduces fine measurement detail around the
+    Sensor Core. It is intentionally subtle and should support the
+    active rings without competing with them.
+
+    This ring may later become a true tick-based calibration layer.
+-->
+            <Ellipse x:Name="CalibrationRing"
+                     Width="118"
+                     Height="118"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Fill="Transparent"
+                     Stroke="#4ECFFF"
+                     StrokeThickness="1"
+                     StrokeDashArray="1 3"
+                     StrokeDashCap="Round"
+                     Opacity="0.65"/>
+
+            <Ellipse x:Name="ProcessingRing"
+                     Width="86"
+                     Height="86"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Fill="Transparent"
+                     Stroke="#8FDFFF"
+                     StrokeThickness="1.5"
+                     Opacity="0.95"/>
+
+            <Ellipse x:Name="SensorEmitter"
+                     Width="18"
+                     Height="18"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     Fill="#D7F3FF">
+
+                <Ellipse.Effect>
+                    <DropShadowEffect Color="#47CFFF"
+                                      BlurRadius="16"
+                                      ShadowDepth="0"
+                                      Opacity="0.9"/>
+                </Ellipse.Effect>
+
+            </Ellipse>
 
         </Grid>
 

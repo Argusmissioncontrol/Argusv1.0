@@ -15,7 +15,17 @@
         ShowInTaskbar="False">
 
 
+    <!--
+    Operation VITAL SIGNS
 
+    The A.R.G.U.S. title intentionally shares the same luminous
+    design language as the Sensor Core.
+
+    The title identifies the system.
+    The Sensor Core remains the visual focal point.
+
+    Future typography changes should preserve this hierarchy.
+-->
 
 
     <Grid Margin="14">
@@ -31,20 +41,32 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="82"/>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <!-- Identity -->
 
                 <TextBlock
                     Grid.Row="0"
-                    Text="ARGUS"
+                    Text="A.R.G.U.S"
                     FontSize="40"
                     FontWeight="Regular"
                     FontFamily="Mandioca"
-                    HorizontalAlignment="Center"/>
+                    Foreground="#D7F3FF"
+                    Margin="0,-5,0,0"
+                    HorizontalAlignment="Center">
+
+                    <TextBlock.Effect>
+                        <DropShadowEffect
+                            Color="#47CFFF"
+                            BlurRadius="10"
+                            ShadowDepth="0"
+                            Opacity="0.45"/>
+                    </TextBlock.Effect>
+
+                </TextBlock>
 
                 <TextBlock
                     Grid.Row="1"
