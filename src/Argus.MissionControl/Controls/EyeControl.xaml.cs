@@ -18,12 +18,16 @@ public partial class EyeControl : UserControl
     //
     // Independent emitted-light layer for the outer structural ring.
     // The structure moves during boot; this layer communicates powered presence.
-    private List<Path> _outerCompanionGlowPaths = [];
+    private List<Path> _outerEnergyLayer = [];
     private List<Path> _outerGhostRing = [];
     private List<Path> _middleGhostRing = [];
     private List<Path> _primaryRing = [];
     private List<Path> _innerGhostRing = [];
     private List<Path> _secondaryRing = [];
+    // Operation LIFEBLOOD:
+    //
+    // Independent emitted-light layer for the secondary structural ring.
+    private List<Path> _secondaryEnergyLayer = [];
     private List<Path> _hairlineRing = [];
     // Operation CONSTELLATION:
     // Deliberately positioned reference points that enrich the Sensor Core
@@ -35,7 +39,7 @@ public partial class EyeControl : UserControl
     //
     // Physical pulse halos are collected first, then grouped into
     // higher-level visual energy regions after ring construction.
-   
+
     private List<Ellipse> _calibrationDots = [];
     private void BuildCalibrationTicks()
     {
@@ -140,9 +144,10 @@ public partial class EyeControl : UserControl
     private void BuildGeneratedRings()
     {
         GeneratedRingLayer.Children.Clear();
-        _outerCompanionGlowPaths.Clear();
+        _outerEnergyLayer.Clear();
+        _secondaryEnergyLayer.Clear();
         _primaryRingGlowPaths.Clear();
-       
+
 
         Brush ghostBrush =
             new SolidColorBrush(Color.FromArgb(45, 110, 225, 255));
@@ -158,11 +163,11 @@ public partial class EyeControl : UserControl
         //
         // This is deliberately built before the structural stroke so the sharp
         // machinery remains visually above its emitted light.
-        _outerCompanionGlowPaths = BuildStaticEnergyRing(
+        _outerEnergyLayer = BuildStaticEnergyRing(
             radius: 98,
             thickness: 0.9,
             brush: secondaryBrush,
-            energyScale: 0.72,
+            energyScale: 3.00,
             segments:
             [
                 (18d, 82d),
@@ -214,7 +219,7 @@ public partial class EyeControl : UserControl
         (228d, 338d)
     ]);
 
-       
+
 
         // Inner ghost ring
         _innerGhostRing = BuildRing(
@@ -224,6 +229,16 @@ public partial class EyeControl : UserControl
             segments:
             [
                 (12d, 348d)
+            ]);
+        _secondaryEnergyLayer = BuildStaticEnergyRing(
+            radius: 63,
+            thickness: 1.15,
+            brush: secondaryBrush,
+            energyScale: 3.0,
+            segments:
+            [
+                (42d, 148d),
+        (188d, 320d)
             ]);
 
         // Secondary fragmented ring
@@ -251,7 +266,7 @@ public partial class EyeControl : UserControl
         BuildRingBeadClusters();
     }
 
-    
+
 
     // Operation LIFEBLOOD:
     //
@@ -847,7 +862,7 @@ alpha: 105);
             startAngle +
             totalLength * profile.SecondBoundary;
 
-        
+
         Path firstGlowZone = AddRingSegment(
             layer,
             center,
@@ -949,8 +964,8 @@ alpha: 105);
     // Adjacent halo halves are paired into three structural energy regions.
     // Their broad overlap reads as power redistribution rather than a
     // six-step clockwise chase.
-    
-    
+
+
     public static readonly DependencyProperty StateProperty =
         DependencyProperty.Register(
             nameof(State),
@@ -1002,7 +1017,7 @@ alpha: 105);
         ApplyRingHierarchy();
 
         // Ensure the idle pulse is removed before applying the new state.
-       
+
         switch (state)
         {
             case EyeState.Offline:
@@ -1104,7 +1119,7 @@ alpha: 105);
             beginSeconds: 0.08,
             durationSeconds: 0.92);
         AnimateRingIntoAlignment(
-_outerCompanionGlowPaths,
+_outerEnergyLayer,
 startingAngle: -180.0,
 beginSeconds: 0.08,
 durationSeconds: 0.92);
@@ -1125,6 +1140,11 @@ durationSeconds: 0.92);
             startingAngle: -140.0,
             beginSeconds: 0.76,
             durationSeconds: 0.90);
+        AnimateRingIntoAlignment(
+_secondaryEnergyLayer,
+startingAngle: -140.0,
+beginSeconds: 0.76,
+durationSeconds: 0.90);
     }
 
     private static void AnimateRingIntoAlignment(
