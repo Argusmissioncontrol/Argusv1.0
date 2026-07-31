@@ -2,6 +2,23 @@ using Argus.Core.Cognition.Concepts;
 
 namespace Argus.Core.Cognition.Judgement;
 
+// -----------------------------------------------------------------------------
+// Capability:
+//
+// Bounded Procedure Delegation
+//
+// Supported Flight Manual scenarios:
+//
+// FM-001
+// FM-002
+// FM-003
+// FM-004
+//
+// This capability determines whether ARGUS may safely execute
+// a bounded Commander-delegated procedure such as docking or landing.
+//
+// -----------------------------------------------------------------------------
+
 /// <summary>
 /// Operation JUDGEMENT:
 ///
