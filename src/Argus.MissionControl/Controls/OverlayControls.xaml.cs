@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Interop;
 
+
 namespace Argus.MissionControl.Controls;
 
 public partial class OverlayControls : Window
