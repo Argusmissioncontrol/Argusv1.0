@@ -5,6 +5,56 @@ namespace Argus.Core.Tests.Cognition;
 
 public sealed class JudgementContextBuilderTests
 {
+
+    [Fact]
+    public void BuildAndEvaluate_ClearDockInterpretationAndValidReality_ActsAsCrewmate()
+    {
+        // Operation SYNAPSE:
+        //
+        // Proves the first complete Understanding-to-Judgement flow.
+        //
+        // Language interpretation proposes Dock.
+        // Operational understanding confirms that docking is available and safe.
+        // Judgement then authorises the bounded procedure.
+
+        var interpretation = new IntentInterpretation(
+            CandidateIntent: CommanderIntent.Dock,
+            Confidence: 0.95,
+            TargetClarity: TargetClarity.Clear);
+
+        var operationalFacts = new OperationalFacts(
+            ProcedureAvailability: ProcedureAvailability.Available,
+            OperationalSafety: OperationalSafety.Safe);
+
+        var builder = new JudgementContextBuilder();
+
+        JudgementContext context =
+            builder.Build(
+                interpretation,
+                operationalFacts);
+
+        var engine = new JudgementEngine();
+
+        JudgementResult result =
+            engine.Evaluate(context);
+
+        Assert.Equal(
+            JudgementOutcome.Act,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Crewmate,
+            result.Behaviour);
+
+        Assert.True(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
+
+
+
     [Fact]
     public void Build_ClearDockInterpretationAndValidReality_CreatesActionableContext()
     {
@@ -54,5 +104,8 @@ public sealed class JudgementContextBuilderTests
         Assert.Equal(
             OperationalSafety.Safe,
             context.OperationalSafety);
+
+
     }
+
 }
