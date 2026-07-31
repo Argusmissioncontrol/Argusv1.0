@@ -1013,15 +1013,35 @@ stroke);
                 break;
 
             case EyeState.Initializing:
-                EyeVisualRoot.Opacity = 0.45;
-                SetScale(0.94);
+                EyeVisualRoot.Opacity = 1.00;
+                SetScale(1.00);
+
+                AnimateBootPresence();
+                AnimateBootOuterSystems();
+                AnimateBootRingAlignment();
+
+
                 break;
 
             case EyeState.Ready:
                 EyeVisualRoot.Opacity = 1.00;
                 SetScale(1.00);
-                AnimateOuterCompanionRing(4.0);
-                StartIdlePulse();
+
+                CalibrationTickLayer.BeginAnimation(
+                    UIElement.OpacityProperty,
+                    null);
+
+                CalibrationTickLayer.Opacity = 1.0;
+
+
+
+
+                // Operation SEMANTICS:
+                // The old CURRENT pulse is intentionally disabled.
+                // Idle illumination must remain quiet and must not imitate
+                // event-driven progress, acknowledgement, or boot behaviour.
+                // StartIdlePulse();
+
                 break;
 
             case EyeState.Listening:
@@ -1077,35 +1097,64 @@ stroke);
         SetRingOpacity(_secondaryRing, 0.78);
         SetRingOpacity(_hairlineRing, 0.34);
     }
-
-    private void AnimateOuterCompanionRing(double targetAngle)
+    private void AnimateBootRingAlignment()
     {
-        // Sensor Core motion proof:
+        // Operation AWAKENING — Mechanical alignment:
         //
-        // The Outer Companion Ring performs one subtle, deliberate movement
-        // when ARGUS enters a presentation state.
+        // Only visibly asymmetric structures rotate during startup.
+        // Complete guide rings are rotationally symmetrical and therefore
+        // cannot communicate mechanical movement.
         //
-        // This is intentionally not a continuous or decorative animation.
-        // Future Sensor Core motion should continue to communicate state,
-        // intent, or activity rather than movement for its own sake.
+        // The large starting offsets are deliberate: ARGUS is a powerful
+        // machine assembling and indexing its optical systems into position.
 
-        var duration = new Duration(
-            TimeSpan.FromMilliseconds(350));
+        AnimateRingIntoAlignment(
+            _outerCompanionRing,
+            startingAngle: -180.0,
+            beginSeconds: 0.08,
+            durationSeconds: 0.92);
 
-        foreach (Path segment in _outerCompanionRing)
+        AnimateCalibrationIntoAlignment(
+            startingAngle: 135.0,
+            beginSeconds: 0.28,
+            durationSeconds: 0.88);
+
+        AnimateRingIntoAlignment(
+            _primaryRing,
+            startingAngle: 165.0,
+            beginSeconds: 0.48,
+            durationSeconds: 0.96);
+
+        AnimateRingIntoAlignment(
+            _secondaryRing,
+            startingAngle: -140.0,
+            beginSeconds: 0.76,
+            durationSeconds: 0.90);
+    }
+
+    private static void AnimateRingIntoAlignment(
+    IEnumerable<Path> ring,
+    double startingAngle,
+    double beginSeconds,
+    double durationSeconds)
+    {
+        foreach (Path segment in ring)
         {
             var rotation = new RotateTransform
             {
                 CenterX = 110,
-                CenterY = 110
+                CenterY = 110,
+                Angle = startingAngle
             };
 
             segment.RenderTransform = rotation;
 
             var animation = new DoubleAnimation
             {
-                To = targetAngle,
-                Duration = duration,
+                From = startingAngle,
+                To = 0.0,
+                BeginTime = TimeSpan.FromSeconds(beginSeconds),
+                Duration = TimeSpan.FromSeconds(durationSeconds),
                 EasingFunction = new CubicEase
                 {
                     EasingMode = EasingMode.EaseOut
@@ -1115,7 +1164,184 @@ stroke);
 
             rotation.BeginAnimation(
                 RotateTransform.AngleProperty,
-                animation);
+                animation,
+                HandoffBehavior.SnapshotAndReplace);
+        }
+    }
+
+    private void AnimateCalibrationIntoAlignment(
+        double startingAngle,
+        double beginSeconds,
+        double durationSeconds)
+    {
+        var rotation = new RotateTransform
+        {
+            CenterX = 37,
+            CenterY = 37,
+            Angle = startingAngle
+        };
+
+        CalibrationTickLayer.RenderTransform = rotation;
+
+        var animation = new DoubleAnimation
+        {
+            From = startingAngle,
+            To = 0.0,
+            BeginTime = TimeSpan.FromSeconds(beginSeconds),
+            Duration = TimeSpan.FromSeconds(durationSeconds),
+            EasingFunction = new CubicEase
+            {
+                EasingMode = EasingMode.EaseOut
+            },
+            FillBehavior = FillBehavior.HoldEnd
+        };
+
+        rotation.BeginAnimation(
+            RotateTransform.AngleProperty,
+            animation,
+            HandoffBehavior.SnapshotAndReplace);
+    }
+
+    private void AnimateBootPresence()
+    {
+        // Operation AWAKENING:
+        //
+        // ARGUS enters operational presence rather than simply appearing.
+        // The Eye begins dim and slightly contracted, then settles into its
+        // initializing posture before the Ready state takes control.
+        //
+        // This is the first state-driven visual behaviour in the semantic
+        // presentation pipeline.
+
+        var duration = new Duration(
+    TimeSpan.FromSeconds(1.5));
+
+        var easing = new CubicEase
+        {
+            EasingMode = EasingMode.EaseOut
+        };
+
+        var opacityAnimation = new DoubleAnimation
+        {
+            From = 0.15,
+            To = 1.00,
+            Duration = duration,
+            EasingFunction = easing,
+            FillBehavior = FillBehavior.Stop
+        };
+
+        var scaleXAnimation = new DoubleAnimation
+        {
+            From = 0.90,
+            To = 1.00,
+            Duration = duration,
+            EasingFunction = easing,
+            FillBehavior = FillBehavior.Stop
+        };
+
+        var scaleYAnimation = new DoubleAnimation
+        {
+            From = 0.90,
+            To = 1.00,
+            Duration = duration,
+            EasingFunction = easing,
+            FillBehavior = FillBehavior.Stop
+        };
+
+        EyeVisualRoot.BeginAnimation(
+            UIElement.OpacityProperty,
+            opacityAnimation,
+            HandoffBehavior.SnapshotAndReplace);
+
+        EyeScale.BeginAnimation(
+            ScaleTransform.ScaleXProperty,
+            scaleXAnimation,
+            HandoffBehavior.SnapshotAndReplace);
+
+        EyeScale.BeginAnimation(
+            ScaleTransform.ScaleYProperty,
+            scaleYAnimation,
+            HandoffBehavior.SnapshotAndReplace);
+    }
+    private void AnimateBootOuterSystems()
+    {
+        // Operation AWAKENING — Phase 2:
+        //
+        // The outer structure establishes power first.
+        // Later phases will carry that activation inward before
+        // the temporary centre bloom confirms successful startup.
+        AnimateBootRingGroup(
+            _middleGhostRing,
+            fromOpacity: 0.02,
+            toOpacity: 0.50,
+            beginSeconds: 0.72,
+            durationSeconds: 0.58);
+
+        AnimateBootRingGroup(
+            _primaryRing,
+            fromOpacity: 0.04,
+            toOpacity: 1.00,
+            beginSeconds: 0.86,
+            durationSeconds: 0.62);
+
+        AnimateBootRingGroup(
+            _outerGhostRing,
+            fromOpacity: 0.02,
+            toOpacity: 0.38,
+            beginSeconds: 0.15,
+            durationSeconds: 0.65);
+
+        AnimateBootRingGroup(
+            _outerCompanionRing,
+            fromOpacity: 0.04,
+            toOpacity: 0.72,
+            beginSeconds: 0.28,
+            durationSeconds: 0.72);
+
+        var calibrationAnimation = new DoubleAnimation
+        {
+            From = 0.0,
+            To = 1.0,
+            BeginTime = TimeSpan.FromSeconds(0.42),
+            Duration = TimeSpan.FromSeconds(0.65),
+            EasingFunction = new CubicEase
+            {
+                EasingMode = EasingMode.EaseOut
+            },
+            FillBehavior = FillBehavior.HoldEnd
+        };
+
+        CalibrationTickLayer.BeginAnimation(
+            UIElement.OpacityProperty,
+            calibrationAnimation,
+            HandoffBehavior.SnapshotAndReplace);
+    }
+    private static void AnimateBootRingGroup(
+    IEnumerable<Path> ring,
+    double fromOpacity,
+    double toOpacity,
+    double beginSeconds,
+    double durationSeconds)
+    {
+        foreach (Path segment in ring)
+        {
+            var animation = new DoubleAnimation
+            {
+                From = fromOpacity,
+                To = toOpacity,
+                BeginTime = TimeSpan.FromSeconds(beginSeconds),
+                Duration = TimeSpan.FromSeconds(durationSeconds),
+                EasingFunction = new CubicEase
+                {
+                    EasingMode = EasingMode.EaseOut
+                },
+                FillBehavior = FillBehavior.Stop
+            };
+
+            segment.BeginAnimation(
+                UIElement.OpacityProperty,
+                animation,
+                HandoffBehavior.SnapshotAndReplace);
         }
     }
     private void SetScale(double scale)

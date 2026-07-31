@@ -141,7 +141,7 @@ public partial class MainWindow : Window
                 VisualIntent.Boot,
                 VisualImportance.Normal));
 
-        await Task.Delay(TimeSpan.FromSeconds(1.5));
+        await Task.Delay(TimeSpan.FromSeconds(2.2));
 
         if (!IsLoaded)
         {
