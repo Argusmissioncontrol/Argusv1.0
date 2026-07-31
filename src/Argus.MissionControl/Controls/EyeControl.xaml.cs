@@ -5,6 +5,7 @@ using System.Windows.Media;
 using Argus.MissionControl.Models;
 using System.Windows.Shapes;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Effects;
 
 namespace Argus.MissionControl.Controls;
 
@@ -20,6 +21,9 @@ public partial class EyeControl : UserControl
     // Operation CONSTELLATION:
     // Deliberately positioned reference points that enrich the Sensor Core
     // without introducing another complete ring.
+    // Operation PULSE:
+    // Tracks only the glow underlays of the primary structural ring.
+    private List<Path> _primaryRingGlowPaths = [];
     private List<Ellipse> _calibrationDots = [];
     private void BuildCalibrationTicks()
     {
@@ -93,6 +97,7 @@ public partial class EyeControl : UserControl
     private void BuildGeneratedRings()
     {
         GeneratedRingLayer.Children.Clear();
+        _primaryRingGlowPaths.Clear();
 
         Brush ghostBrush =
             new SolidColorBrush(Color.FromArgb(45, 110, 225, 255));
@@ -210,16 +215,13 @@ public partial class EyeControl : UserControl
 
     // Operation PARALLAX:
     //
-    // Structural rings will eventually use this builder to introduce
-    // deliberate engineering joints and relief gaps.
-    //
-    // For now it delegates to BuildRing so this architectural step
-    // produces no visual change.
+    // Structural rings use this builder to introduce deliberate
+    // engineering joints and relief gaps.
     private List<Path> BuildSegmentedRing(
-     double radius,
-     double thickness,
-     Brush brush,
-     params (double Start, double End)[] segments)
+        double radius,
+        double thickness,
+        Brush brush,
+        params (double Start, double End)[] segments)
     {
         List<Path> paths = [];
 
@@ -232,7 +234,6 @@ public partial class EyeControl : UserControl
             double totalLength =
                 segment.End - segment.Start;
 
-            // One deliberately positioned cut per source arc.
             double gapOffset =
                 segmentIndex switch
                 {
@@ -260,25 +261,27 @@ public partial class EyeControl : UserControl
             double gapEnd =
                 gapCenter + gapSize / 2.0;
 
-            paths.Add(
-                AddRingSegment(
+            paths.AddRange(
+                AddIlluminatedRingSegment(
                     GeneratedRingLayer,
                     110,
                     radius,
                     segment.Start,
                     gapStart,
                     thickness,
-                    brush));
+                    brush,
+                    segmentIndex));
 
-            paths.Add(
-                AddRingSegment(
+            paths.AddRange(
+                AddIlluminatedRingSegment(
                     GeneratedRingLayer,
                     110,
                     radius,
                     gapEnd,
                     segment.End,
                     thickness,
-                    brush));
+                    brush,
+                    segmentIndex));
         }
 
         return paths;
@@ -576,7 +579,180 @@ alpha: 105);
 
         return path;
     }
+    // Operation LUMINANCE:
+    //
+    // Structural light is rendered as two aligned paths:
+    //
+    // - a wider, low-opacity energy underlay
+    // - the original sharp core stroke
+    //
+    // This remains separate from AddRingSegment so ghost and guide rings
+    // retain their restrained single-stroke rendering.
+    private List<Path> AddIlluminatedRingSegment(
+    Canvas layer,
+    double center,
+    double radius,
+    double startAngle,
+    double endAngle,
+    double thickness,
+    Brush stroke,
+    int profileIndex)
+    {
+        List<Path> paths = [];
 
+        double totalLength =
+            endAngle - startAngle;
+
+        (
+         double FirstBoundary,
+         double SecondBoundary,
+         double FirstOpacity,
+         double SecondOpacity,
+         double ThirdOpacity,
+         double FirstBlur,
+         double SecondBlur,
+         double ThirdBlur
+     ) profile;
+
+        switch (profileIndex % 3)
+        {
+            // Quiet beginning, strongest middle.
+            case 0:
+                profile = (
+                    FirstBoundary: 0.30,
+                    SecondBoundary: 0.72,
+                    FirstOpacity: 0.20,
+                    SecondOpacity: 0.40,
+                    ThirdOpacity: 0.27,
+                    FirstBlur: 4.0,
+                    SecondBlur: 7.0,
+                    ThirdBlur: 5.0);
+                break;
+
+            // Stronger beginning, quieter middle.
+            case 1:
+                profile = (
+                    FirstBoundary: 0.38,
+                    SecondBoundary: 0.70,
+                    FirstOpacity: 0.40,
+                    SecondOpacity: 0.21,
+                    ThirdOpacity: 0.31,
+                    FirstBlur: 7.0,
+                    SecondBlur: 4.0,
+                    ThirdBlur: 5.5);
+                break;
+
+            // Quiet beginning and middle, charged ending.
+            default:
+                profile = (
+                    FirstBoundary: 0.28,
+                    SecondBoundary: 0.66,
+                    FirstOpacity: 0.23,
+                    SecondOpacity: 0.29,
+                    ThirdOpacity: 0.43,
+                    FirstBlur: 4.5,
+                    SecondBlur: 5.0,
+                    ThirdBlur: 7.0);
+                break;
+        }
+
+        double firstZoneEnd =
+            startAngle +
+            totalLength * profile.FirstBoundary;
+
+        double secondZoneEnd =
+            startAngle +
+            totalLength * profile.SecondBoundary;
+
+        Path firstGlowZone = AddRingSegment(
+            layer,
+            center,
+            radius,
+            startAngle,
+            firstZoneEnd,
+            thickness + 0.7,
+            stroke);
+
+        firstGlowZone.Opacity =
+            profile.FirstOpacity;
+
+        firstGlowZone.IsHitTestVisible = false;
+
+        firstGlowZone.Effect = new DropShadowEffect
+        {
+            Color = Color.FromRgb(71, 207, 255),
+            BlurRadius = profile.FirstBlur,
+            ShadowDepth = 0,
+            Opacity = 0.50
+        };
+        _primaryRingGlowPaths.Add(firstGlowZone);
+
+        paths.Add(firstGlowZone);
+
+        Path secondGlowZone = AddRingSegment(
+            layer,
+            center,
+            radius,
+            firstZoneEnd,
+            secondZoneEnd,
+            thickness + 0.8,
+            stroke);
+
+        secondGlowZone.Opacity =
+            profile.SecondOpacity;
+
+        secondGlowZone.IsHitTestVisible = false;
+
+        secondGlowZone.Effect = new DropShadowEffect
+        {
+            Color = Color.FromRgb(71, 207, 255),
+            BlurRadius = profile.SecondBlur,
+            ShadowDepth = 0,
+            Opacity = 0.50
+        };
+
+        paths.Add(secondGlowZone);
+
+        Path thirdGlowZone = AddRingSegment(
+            layer,
+            center,
+            radius,
+            secondZoneEnd,
+            endAngle,
+            thickness + 0.75,
+            stroke);
+
+        thirdGlowZone.Opacity =
+            profile.ThirdOpacity;
+
+        thirdGlowZone.IsHitTestVisible = false;
+
+        thirdGlowZone.Effect = new DropShadowEffect
+        {
+            Color = Color.FromRgb(71, 207, 255),
+            BlurRadius = profile.ThirdBlur,
+            ShadowDepth = 0,
+            Opacity = 0.50
+        };
+        _primaryRingGlowPaths.Add(secondGlowZone);
+
+        paths.Add(thirdGlowZone);
+
+        Path coreStroke = AddRingSegment(
+            layer,
+            center,
+            radius,
+            startAngle,
+            endAngle,
+            thickness,
+            stroke);
+
+        coreStroke.IsHitTestVisible = false;
+
+        paths.Add(coreStroke);
+
+        return paths;
+    }
     public static readonly DependencyProperty StateProperty =
         DependencyProperty.Register(
             nameof(State),

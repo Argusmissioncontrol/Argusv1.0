@@ -126,3 +126,18 @@ Teach the Sensor Core how to breathe.
 Operation VITAL SIGNS — Milestone 1 Complete
 
 Today ARGUS ceased to be represented by a temporary eye scaffold and began its transition into the Sensor Core. The visual system now possesses hierarchy, named architectural layers, and the beginnings of an instrumentation language. Future work shifts from placeholder geometry to purpose-driven visual components and stateful animation.
+
+Operation AIRLOCK
+STATUS: COMPLETE
+
+Operation HIERARCHY
+STATUS: COMPLETE
+
+Operation CONSTELLATION
+STATUS: COMPLETE
+
+Operation PARALLAX
+STATUS: COMPLETE
+
+Current Build
+STATUS: G.I.G.
