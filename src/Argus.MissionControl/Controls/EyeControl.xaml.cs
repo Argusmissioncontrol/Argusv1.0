@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Argus.MissionControl.Models;
 using System.Windows.Shapes;
+using System.Windows.Media.Animation;
 
 namespace Argus.MissionControl.Controls;
 
@@ -11,10 +12,15 @@ public partial class EyeControl : UserControl
 {
     private List<Path> _outerCompanionRing = [];
     private List<Path> _outerGhostRing = [];
+    private List<Path> _middleGhostRing = [];
     private List<Path> _primaryRing = [];
     private List<Path> _innerGhostRing = [];
     private List<Path> _secondaryRing = [];
     private List<Path> _hairlineRing = [];
+    // Operation CONSTELLATION:
+    // Deliberately positioned reference points that enrich the Sensor Core
+    // without introducing another complete ring.
+    private List<Ellipse> _calibrationDots = [];
     private void BuildCalibrationTicks()
     {
         // Operation INSTRUMENTATION:
@@ -119,8 +125,8 @@ public partial class EyeControl : UserControl
                 (8d, 352d)
             ]);
 
-        // Outer ghost ring
-        BuildRing(
+        // Middle ghost ring
+        _middleGhostRing = BuildRing(
             radius: 72,
             thickness: 0.7,
             brush: ghostBrush,
@@ -130,16 +136,16 @@ public partial class EyeControl : UserControl
             ]);
 
         // Primary fragmented ring
-        _primaryRing = BuildRing(
-            radius: 69,
-            thickness: 2.2,
-            brush: primaryBrush,
-            segments:
-            [
-                (18d, 110d),
-            (145d, 198d),
-            (228d, 338d)
-            ]);
+        _primaryRing = BuildSegmentedRing(
+    radius: 69,
+    thickness: 1.7,
+    brush: primaryBrush,
+    segments:
+    [
+        (18d, 110d),
+        (145d, 198d),
+        (228d, 338d)
+    ]);
 
         // Inner ghost ring
         _innerGhostRing = BuildRing(
@@ -154,7 +160,7 @@ public partial class EyeControl : UserControl
         // Secondary fragmented ring
         _secondaryRing = BuildRing(
             radius: 63,
-            thickness: 1.3,
+            thickness: 1.15,
             brush: secondaryBrush,
             segments:
             [
@@ -171,9 +177,12 @@ public partial class EyeControl : UserControl
             [
                 (4d, 356d)
             ]);
+
+        BuildCalibrationDots();
+        BuildRingBeadClusters();
     }
 
-   
+
     private List<Path> BuildRing(
      double radius,
      double thickness,
@@ -197,6 +206,324 @@ public partial class EyeControl : UserControl
         }
 
         return paths;
+    }
+
+    // Operation PARALLAX:
+    //
+    // Structural rings will eventually use this builder to introduce
+    // deliberate engineering joints and relief gaps.
+    //
+    // For now it delegates to BuildRing so this architectural step
+    // produces no visual change.
+    private List<Path> BuildSegmentedRing(
+     double radius,
+     double thickness,
+     Brush brush,
+     params (double Start, double End)[] segments)
+    {
+        List<Path> paths = [];
+
+        for (int segmentIndex = 0;
+             segmentIndex < segments.Length;
+             segmentIndex++)
+        {
+            var segment = segments[segmentIndex];
+
+            double totalLength =
+                segment.End - segment.Start;
+
+            // One deliberately positioned cut per source arc.
+            double gapOffset =
+                segmentIndex switch
+                {
+                    0 => 0.68,
+                    1 => 0.44,
+                    2 => 0.76,
+                    _ => 0.50
+                };
+
+            double gapSize =
+                segmentIndex switch
+                {
+                    0 => 1.8,
+                    1 => 1.3,
+                    2 => 2.1,
+                    _ => 1.5
+                };
+
+            double gapCenter =
+                segment.Start + totalLength * gapOffset;
+
+            double gapStart =
+                gapCenter - gapSize / 2.0;
+
+            double gapEnd =
+                gapCenter + gapSize / 2.0;
+
+            paths.Add(
+                AddRingSegment(
+                    GeneratedRingLayer,
+                    110,
+                    radius,
+                    segment.Start,
+                    gapStart,
+                    thickness,
+                    brush));
+
+            paths.Add(
+                AddRingSegment(
+                    GeneratedRingLayer,
+                    110,
+                    radius,
+                    gapEnd,
+                    segment.End,
+                    thickness,
+                    brush));
+        }
+
+        return paths;
+    }
+    private Ellipse AddCalibrationDot(
+    double radius,
+    double angle,
+    double diameter,
+    byte alpha)
+    {
+        const double center = 110.0;
+
+        double radians =
+            angle * Math.PI / 180.0;
+
+        double x =
+            center + radius * Math.Cos(radians);
+
+        double y =
+            center + radius * Math.Sin(radians);
+
+        var dot = new Ellipse
+        {
+            Width = diameter,
+            Height = diameter,
+
+            Fill = new SolidColorBrush(
+                Color.FromArgb(
+                    alpha,
+                    110,
+                    225,
+                    255)),
+
+            IsHitTestVisible = false
+        };
+
+        Canvas.SetLeft(
+            dot,
+            x - diameter / 2.0);
+
+        Canvas.SetTop(
+            dot,
+            y - diameter / 2.0);
+
+        GeneratedRingLayer.Children.Add(dot);
+
+        return dot;
+    }
+
+    private Ellipse AddRingBead(
+    double radius,
+    double angle,
+    double diameter,
+    byte alpha)
+    {
+        const double center = 110.0;
+
+        double radians =
+            angle * Math.PI / 180.0;
+
+        double x =
+            center + radius * Math.Cos(radians);
+
+        double y =
+            center + radius * Math.Sin(radians);
+
+        var bead = new Ellipse
+        {
+            Width = diameter,
+            Height = diameter,
+
+            Fill = new SolidColorBrush(
+                Color.FromArgb(
+                    alpha,
+                    110,
+                    225,
+                    255)),
+
+            IsHitTestVisible = false
+        };
+
+        Canvas.SetLeft(
+            bead,
+            x - diameter / 2.0);
+
+        Canvas.SetTop(
+            bead,
+            y - diameter / 2.0);
+
+        GeneratedRingLayer.Children.Add(bead);
+
+        return bead;
+    }
+    private void AddRingBeadCluster(
+    double radius,
+    double startAngle,
+    int beadCount,
+    double angleSpacing,
+    double diameter,
+    byte alpha,
+    int anchorIndex = -1,
+    double anchorScale = 1.5)
+    {
+        for (int index = 0; index < beadCount; index++)
+        {
+            double angle =
+                startAngle + index * angleSpacing;
+
+            double currentDiameter =
+                index == anchorIndex
+                    ? diameter * anchorScale
+                    : diameter;
+
+            AddRingBead(
+                radius,
+                angle,
+                currentDiameter,
+                alpha);
+        }
+    }
+
+
+    private void BuildCalibrationDots()
+    {
+        // Operation CONSTELLATION:
+        //
+        // These points are intentionally asymmetric.
+        // They behave as sparse calibration references rather than decoration.
+        //
+        // Avoid evenly distributing them or generating them randomly.
+        // Their placement should remain curated against the reference concept art.
+
+        _calibrationDots.Clear();
+
+        _calibrationDots.Add(
+            AddCalibrationDot(
+                radius: 95,
+                angle: 34,
+                diameter: 2.2,
+                alpha: 175));
+
+        _calibrationDots.Add(
+            AddCalibrationDot(
+                radius: 88,
+                angle: 126,
+                diameter: 1.6,
+                alpha: 115));
+
+        _calibrationDots.Add(
+            AddCalibrationDot(
+                radius: 76,
+                angle: 204,
+                diameter: 1.8,
+                alpha: 140));
+
+        _calibrationDots.Add(
+            AddCalibrationDot(
+                radius: 105,
+                angle: 252,
+                diameter: 1.4,
+                alpha: 100));
+
+        _calibrationDots.Add(
+            AddCalibrationDot(
+                radius: 83,
+                angle: 318,
+                diameter: 2.0,
+                alpha: 155));
+    }
+
+    private void BuildRingBeadClusters()
+    {
+        // Operation CONSTELLATION:
+        //
+        // These short dotted runs sit directly on existing ring radii.
+        // They are deliberately sparse and asymmetrical, reproducing the
+        // reference concept's instrument-detail language without creating
+        // another continuous ring.
+        //
+        // Keep these positions curated. Do not randomize them.
+
+        AddRingBeadCluster(
+            radius: 102,
+            startAngle: 176,
+            beadCount: 7,
+            angleSpacing: 1.35,
+            diameter: 1.0,
+            alpha: 125);
+
+        AddRingBeadCluster(
+     radius: 102,
+     startAngle: 350,
+     beadCount: 5,
+     angleSpacing: 1.45,
+     diameter: 1.0,
+     alpha: 145,
+     anchorIndex: 2);
+
+        AddRingBeadCluster(
+            radius: 98,
+            startAngle: 157,
+            beadCount: 4,
+            angleSpacing: 1.5,
+            diameter: 1.1,
+            alpha: 155);
+
+        AddRingBeadCluster(
+            radius: 72,
+            startAngle: 312,
+            beadCount: 3,
+            angleSpacing: 1.7,
+            diameter: 1.0,
+            alpha: 110);
+
+        AddRingBeadCluster(
+            radius: 66,
+            startAngle: 20,
+            beadCount: 3,
+            angleSpacing: 1.8,
+            diameter: 0.9,
+            alpha: 115);
+        AddRingBeadCluster(
+radius: 72,
+startAngle: 232,
+beadCount: 4,
+angleSpacing: 1.55,
+diameter: 0.95,
+alpha: 105);
+
+        AddRingBeadCluster(
+    radius: 66,
+    startAngle: 103,
+    beadCount: 3,
+    angleSpacing: 1.7,
+    diameter: 0.9,
+    alpha: 120,
+    anchorIndex: 1);
+
+        AddRingBeadCluster(
+            radius: 60,
+            startAngle: 286,
+            beadCount: 3,
+            angleSpacing: 1.8,
+            diameter: 0.85,
+            alpha: 95);
     }
 
     private Path AddRingSegment(
@@ -298,7 +625,7 @@ public partial class EyeControl : UserControl
         // EyeControl owns how that state is visually expressed.
 
         ToolTip = $"ARGUS Eye: {state}";
-
+        ApplyRingHierarchy();
         switch (state)
         {
             case EyeState.Offline:
@@ -314,6 +641,7 @@ public partial class EyeControl : UserControl
             case EyeState.Ready:
                 EyeVisualRoot.Opacity = 1.00;
                 SetScale(1.00);
+                AnimateOuterCompanionRing(4.0);
                 break;
 
             case EyeState.Listening:
@@ -344,7 +672,75 @@ public partial class EyeControl : UserControl
 
     }
 
+    private static void SetRingOpacity(
+    IEnumerable<Path> ring,
+    double opacity)
+    {
+        foreach (Path segment in ring)
+        {
+            segment.Opacity = opacity;
+        }
+    }
 
+    private void ApplyRingHierarchy()
+    {
+        // Operation HIERARCHY:
+        //
+        // Each generated ring has a permanent visual responsibility.
+        // Brightness establishes importance and depth before movement
+        // introduces state-specific expression.
+
+        SetRingOpacity(_outerCompanionRing, 0.72);
+        SetRingOpacity(_outerGhostRing, 0.38);
+        SetRingOpacity(_middleGhostRing, 0.50);
+
+        SetRingOpacity(_primaryRing, 1.00);
+
+        SetRingOpacity(_innerGhostRing, 0.42);
+        SetRingOpacity(_secondaryRing, 0.78);
+        SetRingOpacity(_hairlineRing, 0.34);
+    }
+
+    private void AnimateOuterCompanionRing(double targetAngle)
+    {
+        // Sensor Core motion proof:
+        //
+        // The Outer Companion Ring performs one subtle, deliberate movement
+        // when ARGUS enters a presentation state.
+        //
+        // This is intentionally not a continuous or decorative animation.
+        // Future Sensor Core motion should continue to communicate state,
+        // intent, or activity rather than movement for its own sake.
+
+        var duration = new Duration(
+            TimeSpan.FromMilliseconds(350));
+
+        foreach (Path segment in _outerCompanionRing)
+        {
+            var rotation = new RotateTransform
+            {
+                CenterX = 110,
+                CenterY = 110
+            };
+
+            segment.RenderTransform = rotation;
+
+            var animation = new DoubleAnimation
+            {
+                To = targetAngle,
+                Duration = duration,
+                EasingFunction = new CubicEase
+                {
+                    EasingMode = EasingMode.EaseOut
+                },
+                FillBehavior = FillBehavior.HoldEnd
+            };
+
+            rotation.BeginAnimation(
+                RotateTransform.AngleProperty,
+                animation);
+        }
+    }
     private void SetScale(double scale)
     {
         EyeScale.ScaleX = scale;
