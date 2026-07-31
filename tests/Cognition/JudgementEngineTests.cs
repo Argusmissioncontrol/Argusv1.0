@@ -1,0 +1,44 @@
+using Argus.Core.Cognition;
+
+namespace Argus.Core.Tests.Cognition;
+
+public sealed class JudgementEngineTests
+{
+    [Fact]
+    public void Evaluate_ValidDockingDelegation_ActsAsCrewmate()
+    {
+        // Flight Manual FM-001:
+        //
+        // The Commander has selected a known station,
+        // docking is available, and no danger exists.
+        //
+        // ARGUS may execute the bounded procedure,
+        // but it must not assume broader control.
+
+        var context = new JudgementContext(
+            CommanderIntent: CommanderIntent.Dock,
+            Attention: AttentionTarget.Navigation,
+            TargetClarity: TargetClarity.Clear,
+            ProcedureAvailability: ProcedureAvailability.Available,
+            OperationalSafety: OperationalSafety.Safe);
+
+        var engine = new JudgementEngine();
+
+        JudgementResult result =
+            engine.Evaluate(context);
+
+        Assert.Equal(
+            JudgementOutcome.Act,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Crewmate,
+            result.Behaviour);
+
+        Assert.True(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
+}

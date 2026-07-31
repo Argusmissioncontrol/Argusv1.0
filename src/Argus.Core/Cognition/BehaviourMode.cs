@@ -1,4 +1,4 @@
-namespace Argus.MissionControl.Cognition;
+namespace Argus.Core.Cognition;
 
 /// <summary>
 /// Behaviour modes describe how ARGUS expresses
