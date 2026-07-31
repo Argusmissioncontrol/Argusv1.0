@@ -431,3 +431,469 @@ Reveal more through understanding than decoration.
 The Commander should never admire the interface.
 
 The Commander should simply trust it.
+
+
+31/07/2026
+
+ARGUS Eye Visual Roadmap
+✅ Operation AIRLOCK (Complete)
+
+Goal: Establish visual breathing room and remove the feeling of a cramped HUD.
+
+Completed
+Increased spacing between rings.
+Improved negative space.
+Established a cleaner visual silhouette.
+✅ Operation HIERARCHY (Complete)
+
+Goal: Give every ring a permanent visual responsibility.
+
+Completed
+Defined primary, secondary and ghost ring hierarchy.
+Established permanent opacity levels.
+Prevented all rings from competing equally for attention.
+
+Result
+
+The Eye reads as a layered instrument rather than concentric circles.
+
+✅ Operation CONSTELLATION (Complete)
+
+Goal: Add instrumentation detail without introducing additional rings.
+
+Completed
+Calibration dots.
+Bead clusters.
+Curated asymmetry.
+Larger anchor beads.
+
+Design rule
+
+Never add another complete ring if sparse instrumentation can achieve the same visual richness.
+
+✅ Operation PARALLAX (Complete)
+
+Goal: Break perfect geometry.
+
+Completed
+Relief cuts.
+Uneven segmentation.
+Engineering joints.
+Non-uniform gap placement.
+
+Result
+
+The Eye now resembles manufactured hardware rather than perfect geometry.
+
+✅ Operation LUMINANCE (Complete)
+
+Goal: Give structural rings depth through light.
+
+Completed
+Multi-layer illuminated ring rendering.
+Uneven glow profiles.
+Permanent structural glow independent from animation.
+Core stroke separated from luminance layer.
+✅ Operation CURRENT (Prototype Complete)
+
+Goal
+
+Discover how ARGUS should express idle electrical energy.
+
+Findings
+
+Attempted:
+
+global pulse
+opacity animation
+blur animation
+dedicated pulse halo
+energy migration
+physical arc animation
+grouped energy regions
+Conclusion
+
+Current architecture is valid.
+
+Current animation is not the final behaviour.
+
+Most important lesson:
+
+Animation should operate on visual energy regions, not physical geometry.
+
+This operation produced the required infrastructure for future state animations.
+
+🔜 Operation EQUILIBRIUM
+
+Highest Priority
+
+Goal
+
+Define ARGUS' natural resting appearance.
+
+This is not an animation task.
+
+This is a visual identity task.
+
+The Eye should appear electrically alive even while completely static.
+
+Objectives
+Every ring has its own luminance identity.
+Uneven glow across every structural ring.
+Permanent powered appearance.
+No perfectly uniform illumination.
+A frozen screenshot should already feel like a functioning ship subsystem.
+Design Principle
+
+Identity first.
+
+Behaviour second.
+
+🔜 Operation ARISE
+
+Boot Sequence
+
+Executed only once during initialization.
+
+Sequence
+Offline
+
+↓
+
+Center emitter ignites
+
+↓
+
+Inner ring comes online
+
+↓
+
+Primary ring initializes in structural segments
+
+↓
+
+Companion rings activate
+
+↓
+
+Calibration details appear
+
+↓
+
+Single synchronization pulse
+
+↓
+
+Brief stillness
+
+↓
+
+Ready
+Design Rules
+Not a light show.
+Not decorative.
+Represents hardware initialization.
+Every visual event communicates system state.
+Startup ends by reaching the EQUILIBRIUM state.
+Future Behaviour States
+
+These operate after EQUILIBRIUM has been established.
+
+Ready
+
+Very subtle energy drift.
+
+Not a breathing animation.
+
+Almost imperceptible.
+
+Simply prevents the Eye from feeling frozen.
+
+Listening
+
+The Eye focuses.
+
+Possible behaviour:
+
+outer rings soften
+inner structures sharpen
+emitter becomes more intense
+
+Feels like sensor focus rather than excitement.
+
+Speaking
+
+Energy expands outward.
+
+Emitter remains bright.
+
+Structural rings become slightly more energized.
+
+Feels like information leaving ARGUS.
+
+Alert
+
+High-energy state.
+
+Possible behaviour:
+
+sharper glow
+stronger contrast
+one or two decisive synchronization pulses
+optional alternate alert hue (to be evaluated later)
+
+Must remain readable within Elite Dangerous' visual language.
+
+Design Philosophy
+
+The Eye is not decorative.
+
+Every animation must communicate one of three things:
+
+State
+Intent
+Energy
+
+If an animation exists only because it "looks cool", it should be rejected.
+
+The objective is for ARGUS to feel like a subsystem that Frontier Developments forgot to ship with Elite Dangerous—not like an overlay or a sci-fi screensaver.
+
+
+I'd add this as a permanent design rule:
+
+When designing a new visual effect, first ask:
+
+"If I pause the animation on a single frame, does it still look like ARGUS?"
+
+If the answer is no, improve the static composition before adding more animation.
+
+The Eye does not animate to entertain. It animates to communicate. Every change in light, motion, or intensity represents a meaningful change in ARGUS' internal state or attention.
+
+
+### IMPORTANT AND NON NEGOCIABLE ###
+
+ARGUS Visual Design Philosophy
+The Eye is an Instrument, Not an Animation
+Core Principle
+
+The ARGUS Eye is not decorative artwork. It is a visual instrument that communicates the internal state of the system.
+
+Every visible change—movement, light, bloom, intensity, colour, or geometry—must represent meaningful system behaviour. Nothing animates simply because animation looks appealing.
+
+If an animation does not communicate information, it should not exist.
+
+Identity vs Behaviour
+
+The visual identity of ARGUS remains constant.
+
+The Eye is always recognizable regardless of what it is doing.
+
+Behaviour is expressed through temporary changes to that identity.
+
+Examples include:
+
+ring activation
+bloom intensity
+rotational speed
+pulse strength
+hue shifts
+structural emphasis
+
+The Eye never changes for decoration. It changes because ARGUS itself has changed state.
+
+The Centre
+
+The centre of the Eye is intentionally restrained.
+
+It is not a permanent glowing reactor.
+
+It is not a decorative energy ball.
+
+It is not a plasma effect.
+
+It is not a physical object.
+
+Instead, the centre represents concentrated system activity.
+
+Most of the time it remains empty or dormant.
+
+Only meaningful events justify the appearance of a bloom or concentrated light.
+
+The centre therefore becomes one of the strongest communication tools in the interface.
+
+Its rarity gives it significance.
+
+Meaning Before Motion
+
+Every animation must answer one question:
+
+"What is ARGUS trying to communicate?"
+
+Never:
+
+"What would look cool here?"
+
+Visual effects exist to transmit information, not to decorate the interface.
+
+State-Driven Behaviour
+
+The Eye is a visual state machine.
+
+Every system state has a corresponding visual language.
+
+Examples:
+
+Offline
+
+No energy
+No movement
+Physical instrument only
+
+Boot
+
+Sequential activation
+Calibration
+Ring synchronization
+Single containment bloom when initialization completes
+
+Idle
+
+Slow rotation
+Minimal breathing motion
+Low intensity illumination
+Quiet centre
+
+Listening
+
+Gentle centre pulse
+Calm, rhythmic breathing
+
+Thinking
+
+Stable concentrated glow
+Minimal movement
+Focused energy
+
+Speaking
+
+Centre bloom synchronized with speech cadence
+Dynamic intensity matching voice output
+
+Minor Events
+
+Brief acknowledgement pulse
+Localized ring response
+Short-lived centre bloom if appropriate
+
+Major Events
+
+Strong system-wide pulse
+Increased brightness
+Faster motion
+Temporary emphasis across the entire Eye
+
+Critical Events
+
+Immediate high-energy response
+Distinct alert behaviour
+Reserved exclusively for genuinely critical situations
+Semantic Animation
+
+ARGUS does not play animations.
+
+ARGUS expresses meaning.
+
+Animations should emerge naturally from system state.
+
+Whenever possible, visual behaviour should encode information rather than simply indicate activity.
+
+The Eye Is the UI
+
+Whenever practical, game progress should be represented through the Eye itself rather than external interface elements.
+
+The Eye should become the display.
+
+Examples:
+
+Exobiology
+
+Three dominant rings represent the three biological samples.
+
+Sample 1
+
+→ Ring One retained
+
+Sample 2
+
+→ Ring Two retained
+
+Sample 3
+
+→ Ring Three retained
+
+Completion
+
+→ Centre bloom and completion acknowledgement
+
+The Eye itself communicates progress without requiring a separate progress indicator.
+
+The same philosophy should extend to future systems wherever appropriate:
+
+Frame Shift Drive charging
+Surface scanning
+Route computation
+Fuel scooping
+Discovery scans
+Mission milestones
+Voice interaction
+Sensor focus
+
+Each system should have its own visual language while remaining consistent with the overall design philosophy.
+
+Progressive Memory
+
+Where possible, the Eye should retain temporary visual memory of ongoing tasks.
+
+Progress is accumulated rather than replayed.
+
+For example:
+
+Instead of flashing three identical acknowledgements during exobiology, each completed sample permanently energizes another ring until the activity is complete.
+
+This creates visual continuity and allows users to understand progress at a glance.
+
+Visual Hierarchy
+
+Not every event deserves the same response.
+
+Small events should remain subtle.
+
+Large events should feel significant.
+
+Critical events should be unmistakable.
+
+Visual intensity must always scale with event importance.
+
+Design Rule
+
+When designing a new visual feature, ask these questions in order:
+
+What information is ARGUS communicating?
+Does this require a visual response?
+Which existing visual language can express it?
+Is the response proportional to the importance of the event?
+Can the Eye itself communicate this instead of introducing new UI?
+
+If any answer is "no", the feature should be reconsidered.
+
+The Golden Rule
+
+The Eye does not animate to entertain.
+
+The Eye animates to communicate.
+
+Every movement has meaning.
+
+Every light has purpose.
+
+Every pulse tells a story.
