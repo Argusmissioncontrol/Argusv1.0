@@ -897,3 +897,5 @@ Every movement has meaning.
 Every light has purpose.
 
 Every pulse tells a story.
+
+The boot sequence awakens the machine. The energy layers awaken the presence.

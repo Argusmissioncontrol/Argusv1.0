@@ -995,3 +995,22 @@ Milestone 2: Teach it to Communicate (state engine).
 Milestone 3: Teach it Meaning (semantic behaviours).
 
 Milestone 4: Refine the Experience (polish and personality).
+
+
+IMPORTANT
+
+Each primary structural ring consists of two independent layers:
+
+- Structural layer
+- Energy layer
+
+Structural layers define the instrument itself.
+They only move during Operation AWAKENING.
+
+Energy layers communicate ARGUS's operational state.
+They illuminate, pulse, propagate and retain progress,
+but never replace or distort the underlying structure.
+
+Movement belongs to machinery.
+
+Light belongs to energy.

@@ -14,6 +14,11 @@ namespace Argus.MissionControl.Controls;
 public partial class EyeControl : UserControl
 {
     private List<Path> _outerCompanionRing = [];
+    // Operation LIFEBLOOD:
+    //
+    // Independent emitted-light layer for the outer structural ring.
+    // The structure moves during boot; this layer communicates powered presence.
+    private List<Path> _outerCompanionGlowPaths = [];
     private List<Path> _outerGhostRing = [];
     private List<Path> _middleGhostRing = [];
     private List<Path> _primaryRing = [];
@@ -136,6 +141,7 @@ public partial class EyeControl : UserControl
     private void BuildGeneratedRings()
     {
         GeneratedRingLayer.Children.Clear();
+        _outerCompanionGlowPaths.Clear();
         _primaryRingGlowPaths.Clear();
         _primaryRingPulsePaths.Clear();
         _primaryRingEnergyRegions.Clear();
@@ -150,6 +156,23 @@ public partial class EyeControl : UserControl
             new SolidColorBrush(Color.FromArgb(140, 100, 220, 255));
 
         // Outer fragmented companion
+        // Outer fragmented companion energy layer.
+        //
+        // This is deliberately built before the structural stroke so the sharp
+        // machinery remains visually above its emitted light.
+        _outerCompanionGlowPaths = BuildStaticEnergyRing(
+            radius: 98,
+            thickness: 0.9,
+            brush: secondaryBrush,
+            energyScale: 0.72,
+            segments:
+            [
+                (18d, 82d),
+        (112d, 170d),
+        (212d, 330d)
+            ]);
+
+        // Outer fragmented companion structure
         _outerCompanionRing = BuildRing(
             radius: 98,
             thickness: 0.9,
@@ -157,8 +180,8 @@ public partial class EyeControl : UserControl
             segments:
             [
                 (18d, 82d),
-            (112d, 170d),
-            (212d, 330d)
+        (112d, 170d),
+        (212d, 330d)
             ]);
 
         // Outer companion ring
@@ -267,11 +290,130 @@ public partial class EyeControl : UserControl
         }
     }
 
+    // Operation LIFEBLOOD:
+    //
+    // Builds emitted light independently from structural ring geometry.
+    //
+    // Unlike AddIlluminatedRingSegment, this helper creates no event pulse halo
+    // and does not register paths with the old primary-ring pulse system.
+    // It exists specifically for quiet, persistent energy presence.
+    private List<Path> BuildStaticEnergyRing(
+        double radius,
+        double thickness,
+        Brush brush,
+        double energyScale,
+        params (double Start, double End)[] segments)
+    {
+        List<Path> paths = [];
+
+        for (int segmentIndex = 0;
+             segmentIndex < segments.Length;
+             segmentIndex++)
+        {
+            var segment = segments[segmentIndex];
+
+            double totalLength =
+                segment.End - segment.Start;
+
+            double firstBoundary =
+                segmentIndex switch
+                {
+                    0 => 0.31,
+                    1 => 0.43,
+                    2 => 0.27,
+                    _ => 0.35
+                };
+
+            double secondBoundary =
+                segmentIndex switch
+                {
+                    0 => 0.73,
+                    1 => 0.69,
+                    2 => 0.66,
+                    _ => 0.70
+                };
+
+            double firstZoneEnd =
+                segment.Start +
+                totalLength * firstBoundary;
+
+            double secondZoneEnd =
+                segment.Start +
+                totalLength * secondBoundary;
+
+            paths.Add(
+                AddStaticEnergyZone(
+                    GeneratedRingLayer,
+                    radius,
+                    segment.Start,
+                    firstZoneEnd,
+                    thickness,
+                    brush,
+                    opacity: 0.18 * energyScale,
+                    blurRadius: 5.0));
+
+            paths.Add(
+                AddStaticEnergyZone(
+                    GeneratedRingLayer,
+                    radius,
+                    firstZoneEnd,
+                    secondZoneEnd,
+                    thickness,
+                    brush,
+                    opacity: 0.34 * energyScale,
+                    blurRadius: 8.0));
+
+            paths.Add(
+                AddStaticEnergyZone(
+                    GeneratedRingLayer,
+                    radius,
+                    secondZoneEnd,
+                    segment.End,
+                    thickness,
+                    brush,
+                    opacity: 0.24 * energyScale,
+                    blurRadius: 6.0));
+        }
+
+        return paths;
+    }
+    private Path AddStaticEnergyZone(
+        Canvas layer,
+        double radius,
+        double startAngle,
+        double endAngle,
+        double thickness,
+        Brush stroke,
+        double opacity,
+        double blurRadius)
+    {
+        Path glowZone = AddRingSegment(
+            layer,
+            center: 110,
+            radius,
+            startAngle,
+            endAngle,
+            thickness + 1.1,
+            stroke);
+
+        glowZone.Opacity = opacity;
+        glowZone.IsHitTestVisible = false;
+
+        glowZone.Effect = new DropShadowEffect
+        {
+            Color = Color.FromRgb(71, 207, 255),
+            BlurRadius = blurRadius,
+            ShadowDepth = 0,
+            Opacity = 0.58
+        };
+
+        return glowZone;
+    }
     private List<Path> BuildRing(
-     double radius,
-     double thickness,
-     Brush brush,
-     params (double Start, double End)[] segments)
+        double radius,
+        double thickness,
+        Brush brush,
+        params (double Start, double End)[] segments)
     {
         List<Path> paths = [];
 
@@ -291,7 +433,6 @@ public partial class EyeControl : UserControl
 
         return paths;
     }
-
     // Operation PARALLAX:
     //
     // Structural rings use this builder to introduce deliberate
@@ -1113,6 +1254,11 @@ stroke);
             startingAngle: -180.0,
             beginSeconds: 0.08,
             durationSeconds: 0.92);
+        AnimateRingIntoAlignment(
+_outerCompanionGlowPaths,
+startingAngle: -180.0,
+beginSeconds: 0.08,
+durationSeconds: 0.92);
 
         AnimateCalibrationIntoAlignment(
             startingAngle: 135.0,
