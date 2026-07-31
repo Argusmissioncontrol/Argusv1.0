@@ -27,8 +27,6 @@
             <Grid.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform x:Name="EyeScale"/>
-                    <ScaleTransform x:Name="EyeBreathingScale"/>
-                    <ScaleTransform x:Name="EyeBlinkScale"/>
                 </TransformGroup>
             </Grid.RenderTransform>
 
@@ -70,7 +68,7 @@
     Future presentation states manipulate semantic ring segments
     instead of individual Path definitions.
 -->
-                <Canvas x:Name="GeneratedRingLayer"
+            <Canvas x:Name="GeneratedRingLayer"
                     Width="220"
                     Height="220"
                     HorizontalAlignment="Center"
