@@ -1,0 +1,51 @@
+namespace Argus.Core.Cognition;
+
+/// <summary>
+/// Operation JUDGEMENT:
+///
+/// Produces deterministic judgement from understood context.
+///
+/// This initial implementation supports only Flight Manual FM-001.
+/// Further rules must be introduced through accepted scenarios
+/// rather than speculative generalisation.
+/// </summary>
+public sealed class JudgementEngine
+{
+    public JudgementResult Evaluate(
+        JudgementContext context)
+
+
+    {
+        // FM-002 — ambiguous docking delegation.
+        if (context.CommanderIntent == CommanderIntent.Dock &&
+            context.Attention == AttentionTarget.Navigation &&
+            context.TargetClarity == TargetClarity.Ambiguous)
+        {
+            return new JudgementResult(
+                Outcome: JudgementOutcome.Clarify,
+                Behaviour: BehaviourMode.Crewmate,
+                ShouldCommunicate: true,
+                RequiresImmediateAttention: false);
+        }
+
+        // FM-001 — valid docking delegation.
+        if (context.CommanderIntent == CommanderIntent.Dock &&
+            context.Attention == AttentionTarget.Navigation &&
+            context.TargetClarity == TargetClarity.Clear &&
+            context.ProcedureAvailability == ProcedureAvailability.Available &&
+            context.OperationalSafety == OperationalSafety.Safe)
+        {
+            return new JudgementResult(
+                Outcome: JudgementOutcome.Act,
+                Behaviour: BehaviourMode.Crewmate,
+                ShouldCommunicate: true,
+                RequiresImmediateAttention: false);
+        }
+
+        return new JudgementResult(
+            Outcome: JudgementOutcome.Observe,
+            Behaviour: BehaviourMode.Observer,
+            ShouldCommunicate: false,
+            RequiresImmediateAttention: false);
+    }
+}

@@ -41,4 +41,40 @@ public sealed class JudgementEngineTests
         Assert.False(
             result.RequiresImmediateAttention);
     }
+    [Fact]
+    public void Evaluate_AmbiguousDockingDelegation_ClarifiesAsCrewmate()
+    {
+        // Flight Manual FM-002:
+        //
+        // The Commander appears to request docking assistance,
+        // but no unambiguous target has been established.
+        //
+        // ARGUS must clarify rather than invent authority.
+
+        var context = new JudgementContext(
+            CommanderIntent: CommanderIntent.Dock,
+            Attention: AttentionTarget.Navigation,
+            TargetClarity: TargetClarity.Ambiguous,
+            ProcedureAvailability: ProcedureAvailability.Available,
+            OperationalSafety: OperationalSafety.Safe);
+
+        var engine = new JudgementEngine();
+
+        JudgementResult result =
+            engine.Evaluate(context);
+
+        Assert.Equal(
+            JudgementOutcome.Clarify,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Crewmate,
+            result.Behaviour);
+
+        Assert.True(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
 }
