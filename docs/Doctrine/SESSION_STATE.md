@@ -486,3 +486,185 @@ The current Cognition folder structure is considered healthy but provisional.
 - Do not add new production folders casually. New boundaries must be justified by accepted real-world gameplay scenarios.
 - Before wiring Mission Control UI into Cognition, introduce one Core-level entry point responsible for routing Commander utterances through the appropriate proven cognition path.
 - `MainWindow` / Mission Control presentation must not decide whether a request is informational or operational.
+
+
+## Operation FIRST CONTACT — C-001 COMPLETE
+
+### Milestone
+
+ARGUS has produced his first live cognition response derived from actual Elite Dangerous game state.
+
+Live cockpit proof:
+
+CMDR > how many samples left?
+ARGUS > 2 samples remaining.
+
+This response was produced after the Commander collected the first sample of an active exobiology species in Elite Dangerous. ARGUS consumed the resulting live journal state and correctly resolved that 2 of 3 samples remained.
+
+C-001 is therefore considered functionally complete.
+
+### Proven live path
+
+Elite Dangerous journal
+→ CommanderBriefingService
+→ authoritative CommanderState
+→ CognitivePipeline
+→ Understanding
+→ InformationResolver
+→ InformationExpression
+→ Mission Control conversation UI
+
+Mission Control presentation does not determine the meaning of the request, resolve game facts, or construct the response.
+
+### Cognition additions
+
+Current Cognition structure includes:
+
+- Understanding — interprets Commander language.
+- Judgement — evaluates operational intent against authoritative facts.
+- Information — resolves requested factual information from authoritative state.
+- Communication — expresses resolved meaning for the Commander.
+- CognitivePipeline — Core-level entry point/coordinator for Commander language.
+
+CognitivePipeline currently supports the proven C-001 informational path. Additional routing paths should only be added when accepted scenarios require them.
+
+### State ownership
+
+CommanderBriefingService remains the owner of the CommanderState reconstructed from journal history.
+
+It now exposes the latest reconstructed state through a read-only service property:
+
+`CommanderBriefingService.State`
+
+Cognition consumes this authoritative state directly rather than reconstructing facts from CommanderBriefing presentation strings.
+
+Do not create a second CommanderState in Mission Control and do not make CommanderBriefing a source of cognitive truth.
+
+### Exobiology progress
+
+Exobiology sampling progress is represented structurally through ExobiologySampleProgress rather than parsing presentation text such as "1 of 3".
+
+Current journal interpretation:
+
+- Log → 1 of 3
+- Sample → 2 of 3
+- Analyse → 3 of 3
+- otherwise → Unknown
+
+A fresh live ScanOrganic event was successfully observed during FIRST CONTACT and propagated through the system.
+
+### Mission Control integration
+
+ConversationInputOverlay still owns text entry.
+
+MainWindow receives submitted Commander text and delegates cognition to:
+
+`CognitivePipeline.Process(commanderText, _briefingService.State)`
+
+MainWindow then renders the returned response.
+
+MainWindow must remain presentation/orchestration only. It must not decide whether a request is informational or operational.
+
+The previous placeholder response:
+
+`Ready, Commander.`
+
+has been removed from the submitted-message path.
+
+### Current behaviour
+
+Recognized C-001 request:
+
+`how many samples left?`
+
+Known active progress produces responses such as:
+
+`2 samples remaining.`
+
+When the request is understood but authoritative information is unavailable:
+
+`Information unavailable.`
+
+When the request itself is not currently understood:
+
+`I don't understand that yet.`
+
+These are intentionally distinct states.
+
+Do not expand natural-language coverage by accumulating large lists of hard-coded phrase variants. Broader language understanding belongs to the future language/LLM architecture.
+
+### Architecture watchpoints
+
+The Cognition filesystem is healthy but provisional.
+
+The filesystem must not become doctrine. Responsibilities earn boundaries; diagrams do not.
+
+`Concepts/` should be watched for junk-drawer growth. Shared cognitive vocabulary may remain there, but contracts that become clearly owned by a subsystem may eventually move beside that subsystem.
+
+Do not reorganize Concepts prematurely.
+
+Do not add production folders simply because a new architectural noun appears.
+
+Information and Communication currently represent proven responsibilities, but should not yet be treated as immutable permanent architectural pillars.
+
+### Tests
+
+25 automated tests passing.
+
+Build: GIG.
+Tests: GIG.
+Live cockpit validation: GIG.
+
+### FIRST CONTACT result
+
+C-001 successfully demonstrated the first complete vertical cognition slice:
+
+Commander language
+→ understanding
+→ authoritative live game knowledge
+→ factual resolution
+→ communication
+→ visible ARGUS response
+
+This is the first demonstrated case of ARGUS answering a Commander question from actual Elite Dangerous state rather than from placeholder/scripted UI behaviour.
+
+### Next architectural step
+
+Do not immediately broaden the interpreter.
+
+With C-001 complete, choose the next accepted real-world Commander scenario and use it to extend CognitivePipeline naturally.
+
+The operational Judgement path already exists independently and has integration coverage, but it has not yet been routed through CognitivePipeline.
+
+A future scenario should earn that routing rather than adding it speculatively.
+
+### Development routine
+
+For each code change:
+
+EDIT
+→ SAVE
+→ COMPILE / check IDE diagnostics
+→ BUILD
+→ TEST
+→ GIG
+
+### Parked future capability — ARGUS session launcher
+
+TODO already records the proposed ARGUS-first session flow:
+
+ARGUS boots
+→ Operation ARISE completes
+→ contextual launch control appears when Elite is not running
+→ Commander selects launch
+→ ARGUS launches Elite through the configured platform
+→ Elite/session detection
+→ normal ARGUS operation
+
+Working launch-control text:
+
+`EXPLORE THE STARS`
+
+For Steam installations, investigate supported Steam/Frontier launch mechanisms before considering launcher UI automation.
+
+Do not automate credentials, 2FA, account linking, or security/consent actions.

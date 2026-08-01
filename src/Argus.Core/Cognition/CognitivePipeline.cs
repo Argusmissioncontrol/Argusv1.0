@@ -2,6 +2,7 @@ using Argus.Core.Cognition.Communication;
 using Argus.Core.Cognition.Concepts;
 using Argus.Core.Cognition.Information;
 using Argus.Core.Cognition.Understanding;
+using Argus.Core.Cognition.Judgement;
 
 namespace Argus.Core.Cognition;
 
@@ -27,11 +28,32 @@ public sealed class CognitivePipeline
         new();
 
     private readonly InformationExpression _informationExpression =
+     new();
+    private readonly IntentInterpreter _intentInterpreter =
         new();
 
-    public string Process(
+    private readonly JudgementContextBuilder _judgementContextBuilder =
+        new();
+
+    private readonly JudgementEngine _judgementEngine =
+        new();
+
+
+
+    public CognitivePipelineResult Process(
+     string commanderText,
+     CommanderState state)
+    {
+        return Process(
+            commanderText,
+            state,
+            operationalFacts: null);
+    }
+
+    public CognitivePipelineResult Process(
         string commanderText,
-        CommanderState state)
+        CommanderState state,
+        OperationalFacts? operationalFacts)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(
             commanderText);
@@ -43,22 +65,58 @@ public sealed class CognitivePipeline
             new CommanderUtterance(
                 commanderText);
 
-        CommanderRequestInterpretation interpretation =
+        CommanderRequestInterpretation requestInterpretation =
             _requestInterpreter.Interpret(
                 utterance);
 
-        if (interpretation.Kind ==
+        if (requestInterpretation.Kind ==
             CommanderRequestKind.InformationRequest)
         {
             InformationResolution resolution =
                 _informationResolver.Resolve(
-                    interpretation.InformationSubject,
+                    requestInterpretation.InformationSubject,
                     state);
 
-            return _informationExpression.Express(
-                resolution);
+            string communication =
+                _informationExpression.Express(
+                    resolution);
+
+            return new CognitivePipelineResult(
+                Communication: communication,
+                Judgement: null);
         }
 
-        return "I don't understand that yet.";
+        IntentInterpretation intentInterpretation =
+            _intentInterpreter.Interpret(
+                utterance);
+
+        if (intentInterpretation.CandidateIntent ==
+            CommanderIntent.Unknown)
+        {
+            return new CognitivePipelineResult(
+                Communication:
+                    "I don't understand that yet.",
+                Judgement: null);
+        }
+
+        if (operationalFacts is null)
+        {
+            return new CognitivePipelineResult(
+                Communication: null,
+                Judgement: null);
+        }
+
+        JudgementContext context =
+            _judgementContextBuilder.Build(
+                intentInterpretation,
+                operationalFacts);
+
+        JudgementResult judgement =
+            _judgementEngine.Evaluate(
+                context);
+
+        return new CognitivePipelineResult(
+            Communication: null,
+            Judgement: judgement);
     }
 }

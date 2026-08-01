@@ -6,6 +6,7 @@ using Argus.Core.Cognition.Communication;
 using Argus.Core.Cognition.Information;
 using Argus.Core.Cognition;
 
+
 namespace Argus.Core.Tests.Cognition;
 
 public sealed class CognitivePipelineTests
@@ -114,14 +115,58 @@ public sealed class CognitivePipelineTests
             informationResolver.Resolve(
                 interpretation.InformationSubject,
                 state);
+        var pipeline =
+            new CognitivePipeline();
 
-        string response =
-            informationExpression.Express(
-                resolution);
+        CognitivePipelineResult result =
+
+    pipeline.Process(
+        "how many samples left?",
+        state);
 
         Assert.Equal(
             "One sample remaining.",
-            response);
+            result.Communication);
+
+        Assert.Null(
+            result.Judgement);
+    }
+
+    [Fact]
+    public void C002_Dock_WithValidOperationalReality_ReturnsActJudgement()
+    {
+        var state =
+            new CommanderState();
+
+        var operationalFacts =
+            new OperationalFacts(
+                ProcedureAvailability:
+                    ProcedureAvailability.Available,
+                OperationalSafety:
+                    OperationalSafety.Safe);
+
+        var pipeline =
+            new CognitivePipeline();
+
+        CognitivePipelineResult result =
+            pipeline.Process(
+                "dock",
+                state,
+                operationalFacts);
+
+        Assert.Null(
+            result.Communication);
+
+        Assert.NotNull(
+            result.Judgement);
+
+        Assert.Equal(
+            JudgementOutcome.Act,
+            result.Judgement.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Crewmate,
+            result.Judgement.Behaviour);
     }
 
     [Fact]
@@ -136,15 +181,15 @@ public sealed class CognitivePipelineTests
                 Required: 3));
 
         var pipeline =
-            new CognitivePipeline();
+    new CognitivePipeline();
 
-        string response =
+        CognitivePipelineResult result =
             pipeline.Process(
                 "how many samples left?",
                 state);
 
         Assert.Equal(
             "One sample remaining.",
-            response);
+            result.Communication);
     }
 }

@@ -12,6 +12,7 @@ using Argus.MissionControl.Services;
 using System.Windows.Media;
 using System.Windows.Controls;
 using Argus.Core.Cognition;
+using Argus.Core.Cognition.Concepts;
 
 
 namespace Argus.MissionControl.Views;
@@ -287,10 +288,14 @@ public partial class MainWindow : Window
             text: commanderText,
             speakerBrush: "#8CA3B5");
 
+        CognitivePipelineResult cognitiveResult =
+     _cognitivePipeline.Process(
+         commanderText,
+         _briefingService.State);
+
         string argusResponse =
-            _cognitivePipeline.Process(
-                commanderText,
-                _briefingService.State);
+            cognitiveResult.Communication
+            ?? "I don't understand that yet.";
 
         AddConversationMessage(
             speaker: "ARGUS",
