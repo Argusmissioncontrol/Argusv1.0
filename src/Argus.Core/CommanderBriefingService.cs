@@ -8,6 +8,12 @@ public class CommanderBriefingService
     private CommanderBriefing _briefing = new();
     private CommanderState _state = new();
     private bool _activityResolved;
+
+    private string _rememberedSpecies =
+    CommanderBriefing.Unknown;
+
+    private ExobiologySampleProgress _rememberedSampleProgress =
+        ExobiologySampleProgress.Unknown;
     /// <summary>
     /// Operation STATE OWNERSHIP:
     ///
@@ -67,6 +73,7 @@ public class CommanderBriefingService
             }
         }
         UpdateBriefingFromState();
+        PreserveExobiologyKnowledge();
         return _briefing;
     }
 
@@ -80,6 +87,30 @@ public class CommanderBriefingService
             && _state.SampleProgress.IsKnown;
     }
 
+    private void PreserveExobiologyKnowledge()
+    {
+        if (_state.Species != CommanderBriefing.Unknown)
+        {
+            _rememberedSpecies =
+                _state.Species;
+        }
+        else if (_rememberedSpecies != CommanderBriefing.Unknown)
+        {
+            _state.SetSpecies(
+                _rememberedSpecies);
+        }
+
+        if (_state.SampleProgress.IsKnown)
+        {
+            _rememberedSampleProgress =
+                _state.SampleProgress;
+        }
+        else if (_rememberedSampleProgress.IsKnown)
+        {
+            _state.SetSampleProgress(
+                _rememberedSampleProgress);
+        }
+    }
     private void DispatchEvent(string eventName, JsonElement root)
     {
         // Species and progress are mission context. Recover them from the
@@ -697,4 +728,5 @@ public class CommanderBriefingService
 
         return $"{progress.Completed} of {progress.Required}";
     }
+
 }

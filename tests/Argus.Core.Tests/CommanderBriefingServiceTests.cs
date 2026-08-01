@@ -394,5 +394,97 @@ public class CommanderBriefingServiceTests
         Assert.Equal("Test Species", briefing.Species);
         Assert.Equal("3 of 3", briefing.Progress);
     }
+    [Fact]
+    public void State_RetainsExobiologyProgressAcrossUnrelatedBuilds()
+    {
+        var firstJournal = new[]
+        {
+        """
+        {
+            "event":"ScanOrganic",
+            "Species_Localised":"Test Species",
+            "ScanType":"Log"
+        }
+        """
+    };
+
+        var secondJournal = new[]
+        {
+        """
+        {
+            "event":"Disembark"
+        }
+        """
+    };
+
+        var service =
+            new CommanderBriefingService();
+
+        service.Build(firstJournal);
+        service.Build(secondJournal);
+
+        Assert.Equal(
+            "Test Species",
+            service.State.Species);
+
+        Assert.True(
+            service.State.SampleProgress.IsKnown);
+
+        Assert.Equal(
+            1,
+            service.State.SampleProgress.Completed);
+
+        Assert.Equal(
+            3,
+            service.State.SampleProgress.Required);
+    }
+    [Fact]
+    public void Build_RecoversExobiologyProgressFromEarlierJournalHistory()
+    {
+        var journalHistory = new[]
+        {
+        """
+        {
+            "event":"ScanOrganic",
+            "Species_Localised":"Test Species",
+            "ScanType":"Log"
+        }
+        """,
+        """
+        {
+            "event":"ScanOrganic",
+            "Species_Localised":"Test Species",
+            "ScanType":"Sample"
+        }
+        """,
+        """
+        {
+            "event":"Embark",
+            "SRV":true
+        }
+        """
+    };
+
+        var service =
+            new CommanderBriefingService();
+
+        service.Build(
+            journalHistory);
+
+        Assert.Equal(
+            "Test Species",
+            service.State.Species);
+
+        Assert.True(
+            service.State.SampleProgress.IsKnown);
+
+        Assert.Equal(
+            2,
+            service.State.SampleProgress.Completed);
+
+        Assert.Equal(
+            3,
+            service.State.SampleProgress.Required);
+    }
 }
 

@@ -8,7 +8,7 @@ using Argus.Core;
 using Argus.Core.Journal;
 using Argus.MissionControl.Controls;
 using Argus.MissionControl.Presentation;
-using Argus.MissionControl.Services;
+
 using System.Windows.Media;
 using System.Windows.Controls;
 using Argus.Core.Cognition;
@@ -34,6 +34,8 @@ public partial class MainWindow : Window
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
     private readonly DispatcherTimer _journalTimer = new();
+ 
+    private readonly JournalHistoryReader _journalHistoryReader;
 
     private CommanderBriefing? _lastBriefing;
     private OverlayControls? _overlayControls;
@@ -107,6 +109,10 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        _journalHistoryReader =
+    new JournalHistoryReader(
+        _journalLocator,
+        _journalReader);
 
         Loaded += MainWindow_Loaded;
         LocationChanged += (_, _) =>
@@ -486,14 +492,13 @@ public partial class MainWindow : Window
         StatusText.Text =
             "Autonomous Reconnaissance Guidance Utility System";
 
-        var newestJournal = _journalLocator.FindNewestJournal();
-
-        var journalLines = newestJournal is null
-            ? Enumerable.Empty<string>()
-            : _journalReader.ReadAllLines(newestJournal);
+        IReadOnlyList<string> journalLines =
+     _journalHistoryReader.ReadRecentHistory(
+         maximumJournalCount: 2);
 
         var currentBriefing =
-            _briefingService.Build(journalLines);
+            _briefingService.Build(
+                journalLines);
 
         var mergedBriefing = MergeBriefings(
             _lastBriefing,

@@ -209,8 +209,7 @@ public sealed class CognitivePipelineTests
                 "dock",
                 state);
 
-        Assert.Null(
-            result.Communication);
+
 
         Assert.NotNull(
             result.Judgement);
@@ -225,5 +224,8 @@ public sealed class CognitivePipelineTests
 
         Assert.True(
             result.Judgement.ShouldCommunicate);
+        Assert.Equal(
+"I can't do that from here.",
+result.Communication);
     }
 }

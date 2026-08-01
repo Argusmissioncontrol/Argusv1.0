@@ -31,7 +31,8 @@ public sealed class CognitivePipeline
      new();
     private readonly IntentInterpreter _intentInterpreter =
         new();
-
+    private readonly JudgementExpression _judgementExpression =
+new();
     private readonly OperationalFactsBuilder _operationalFactsBuilder =
 new();
 
@@ -114,8 +115,14 @@ new();
             _judgementEngine.Evaluate(
                 context);
 
+        string? communication =
+    judgement.ShouldCommunicate
+        ? _judgementExpression.Express(
+            judgement)
+        : null;
+
         return new CognitivePipelineResult(
-            Communication: null,
+            Communication: communication,
             Judgement: judgement);
     }
 
