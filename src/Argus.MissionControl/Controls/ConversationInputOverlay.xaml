@@ -1,0 +1,95 @@
+<Window x:Class="Argus.MissionControl.Controls.ConversationInputOverlay"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStartupLocation="Manual"
+        Width="300"
+        Height="52"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        Topmost="True">
+
+    <!--
+        Operation FIRST CONTACT
+
+        Interactive text-entry overlay for the Commander.
+
+        MainWindow remains permanently click-through.
+        This narrow owned window is the only interactive region
+        used for typed conversation.
+    -->
+
+    <Border Background="#E6111417"
+            BorderBrush="#553FD7FF"
+            BorderThickness="1"
+            CornerRadius="12"
+            Padding="10,6">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="36"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="ConversationInput"
+                     Grid.Column="0"
+                     Margin="2,0,8,0"
+                     VerticalContentAlignment="Center"
+                     Background="Transparent"
+                     BorderThickness="0"
+                     Foreground="#E8F4FA"
+                     CaretBrush="#6EEBFF"
+                     FontSize="13"
+                     TextWrapping="NoWrap"
+                     AcceptsReturn="False"
+                     KeyDown="ConversationInput_KeyDown"/>
+
+            <Button Grid.Column="1"
+                    Width="32"
+                    Height="32"
+                    Click="ConversationSendButton_Click"
+                    Background="#153FD7FF"
+                    BorderBrush="#553FD7FF"
+                    BorderThickness="1"
+                    Cursor="Hand"
+                    ToolTip="Send">
+
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBackground"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="16">
+
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver"
+                                     Value="True">
+                                <Setter TargetName="ButtonBackground"
+                                        Property="Background"
+                                        Value="#253FD7FF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed"
+                                     Value="True">
+                                <Setter TargetName="ButtonBackground"
+                                        Property="Background"
+                                        Value="#403FD7FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+
+                <TextBlock Text="↑"
+                           FontSize="16"
+                           Foreground="#6EEBFF"/>
+            </Button>
+        </Grid>
+    </Border>
+</Window>

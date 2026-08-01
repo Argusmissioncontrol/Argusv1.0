@@ -4,7 +4,6 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
-using System.Windows.Input;
 using Argus.Core;
 using Argus.Core.Journal;
 using Argus.MissionControl.Controls;
@@ -35,6 +34,8 @@ public partial class MainWindow : Window
 
     private CommanderBriefing? _lastBriefing;
     private OverlayControls? _overlayControls;
+
+    private ConversationInputOverlay? _conversationInputOverlay;
 
     private const int GwlExStyle = -20;
     private const int WsExTransparent = 0x00000020;
@@ -105,8 +106,17 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         Loaded += MainWindow_Loaded;
-        LocationChanged += (_, _) => PositionOverlayControls();
-        SizeChanged += (_, _) => PositionOverlayControls();
+        LocationChanged += (_, _) =>
+{
+    PositionOverlayControls();
+    PositionConversationInputOverlay();
+};
+
+        SizeChanged += (_, _) =>
+        {
+            PositionOverlayControls();
+            PositionConversationInputOverlay();
+        };
 
         _journalTimer.Interval = TimeSpan.FromSeconds(2);
         _journalTimer.Tick += (_, _) => CheckJournalDirectory();
@@ -134,6 +144,15 @@ public partial class MainWindow : Window
             _overlayControls = null;
         }
 
+        if (_conversationInputOverlay is not null)
+        {
+            _conversationInputOverlay.MessageSubmitted -=
+                ConversationInputOverlay_MessageSubmitted;
+
+            _conversationInputOverlay.Close();
+            _conversationInputOverlay = null;
+        }
+
         base.OnClosed(e);
     }
 
@@ -145,6 +164,15 @@ public partial class MainWindow : Window
         {
             Owner = this
         };
+
+        _conversationInputOverlay =
+            new ConversationInputOverlay
+            {
+                Owner = this
+            };
+
+        _conversationInputOverlay.MessageSubmitted +=
+            ConversationInputOverlay_MessageSubmitted;
 
         PositionOverlayControls();
         _overlayControls.Show();
@@ -207,194 +235,154 @@ public partial class MainWindow : Window
 
         if (_isConversationMode)
         {
-            DisableClickThrough();
+            AddInitialConversationOpening();
 
-            if (_isConversationMode)
-{
-    DisableClickThrough();
+            // Operation FIRST CONTACT:
+            //
+            // Complete the MainWindow layout before positioning the hidden
+            // input overlay. This prevents Windows from painting one frame
+            // at the overlay's default location before it snaps into place.
 
-    AddInitialConversationOpening();
+            UpdateLayout();
+            ConversationPanel.UpdateLayout();
 
-    Activate();
+            PositionConversationInputOverlay();
 
-            Activate();
-
-            Dispatcher.BeginInvoke(
-                () =>
-                {
-                    ConversationInput.Focus();
-                    Keyboard.Focus(ConversationInput);
-                },
-                DispatcherPriority.Input);
+            _conversationInputOverlay?.ShowInput();
         }
         else
         {
-            ConversationInput.Clear();
-
-            EnableClickThrough();
+            _conversationInputOverlay?.HideInput();
         }
-    }
-    }
 
-private void AddInitialConversationOpening()
-{
-    if (_hasOpenedConversation)
-    {
-        return;
-    }
-
-    _hasOpenedConversation = true;
-
-    string openingLine =
-        ConversationOpeningLines[
-            Random.Shared.Next(
-                ConversationOpeningLines.Length)];
-
-    AddConversationMessage(
-        speaker: "ARGUS",
-        text: openingLine,
-        speakerBrush: "#6EEBFF");
 }
-
-    private void ConversationInput_KeyDown(
-        object sender,
-        KeyEventArgs e)
+    private void AddInitialConversationOpening()
     {
-        if (e.Key != Key.Enter)
+        if (_hasOpenedConversation)
         {
             return;
         }
 
-        e.Handled = true;
+        _hasOpenedConversation = true;
 
-        SendPrototypeConversationMessage();
+        string openingLine =
+            ConversationOpeningLines[
+                Random.Shared.Next(
+                    ConversationOpeningLines.Length)];
+
+        AddConversationMessage(
+            speaker: "ARGUS",
+            text: openingLine,
+            speakerBrush: "#6EEBFF");
     }
 
-    private void ConversationSendButton_Click(
-        object sender,
-        RoutedEventArgs e)
+    private void ConversationInputOverlay_MessageSubmitted(
+        object? sender,
+        string commanderText)
     {
-        SendPrototypeConversationMessage();
-    }
-
-    private void SendPrototypeConversationMessage()
-    {
-        string commanderText =
-            ConversationInput.Text.Trim();
-
-        if (string.IsNullOrWhiteSpace(
-                commanderText))
-        {
-            return;
-        }
-
         AddConversationMessage(
             speaker: "CMDR",
             text: commanderText,
             speakerBrush: "#8CA3B5");
 
-        ConversationInput.Clear();
-
         AddConversationMessage(
             speaker: "ARGUS",
             text: "Ready, Commander.",
             speakerBrush: "#6EEBFF");
-
-        ConversationInput.Focus();
     }
 
     private void AddConversationMessage(
     string speaker,
     string text,
     string speakerBrush)
-{
-    bool shouldAutoScroll =
-        ConversationScrollViewer.ScrollableHeight -
-        ConversationScrollViewer.VerticalOffset <
-        24;
-
-    var messageRow = new Grid
     {
-        Margin = new Thickness(
-            0,
-            2,
-            0,
-            2)
-    };
+        bool shouldAutoScroll =
+            ConversationScrollViewer.ScrollableHeight -
+            ConversationScrollViewer.VerticalOffset <
+            24;
 
-    messageRow.ColumnDefinitions.Add(
-        new ColumnDefinition
+        var messageRow = new Grid
         {
-            Width = new GridLength(58)
-        });
+            Margin = new Thickness(
+                0,
+                2,
+                0,
+                2)
+        };
 
-    messageRow.ColumnDefinitions.Add(
-        new ColumnDefinition
+        messageRow.ColumnDefinitions.Add(
+            new ColumnDefinition
+            {
+                Width = new GridLength(58)
+            });
+
+        messageRow.ColumnDefinitions.Add(
+            new ColumnDefinition
+            {
+                Width = new GridLength(
+                    1,
+                    GridUnitType.Star)
+            });
+
+        var speakerText = new TextBlock
         {
-            Width = new GridLength(
-                1,
-                GridUnitType.Star)
-        });
+            Text = $"{speaker} >",
+            Foreground =
+                new System.Windows.Media.BrushConverter()
+                    .ConvertFromString(speakerBrush)
+                    as System.Windows.Media.Brush
+                ?? System.Windows.Media.Brushes.White,
 
-    var speakerText = new TextBlock
-    {
-        Text = $"{speaker} >",
-        Foreground =
-            new System.Windows.Media.BrushConverter()
-                .ConvertFromString(speakerBrush)
-                as System.Windows.Media.Brush
-            ?? System.Windows.Media.Brushes.White,
+            FontFamily =
+                new System.Windows.Media.FontFamily(
+                    "Consolas"),
 
-        FontFamily =
-            new System.Windows.Media.FontFamily(
-                "Consolas"),
+            FontSize = 11,
+            FontWeight = FontWeights.SemiBold,
+            VerticalAlignment = VerticalAlignment.Top
+        };
 
-        FontSize = 11,
-        FontWeight = FontWeights.SemiBold,
-        VerticalAlignment = VerticalAlignment.Top
-    };
+        var messageText = new TextBlock
+        {
+            Text = text,
+            Foreground =
+                new System.Windows.Media.BrushConverter()
+                    .ConvertFromString("#E8F4FA")
+                    as System.Windows.Media.Brush
+                ?? System.Windows.Media.Brushes.White,
 
-    var messageText = new TextBlock
-    {
-        Text = text,
-        Foreground =
-            new System.Windows.Media.BrushConverter()
-                .ConvertFromString("#E8F4FA")
-                as System.Windows.Media.Brush
-            ?? System.Windows.Media.Brushes.White,
+            FontFamily =
+                new System.Windows.Media.FontFamily(
+                    "Consolas"),
 
-        FontFamily =
-            new System.Windows.Media.FontFamily(
-                "Consolas"),
+            FontSize = 12,
+            TextWrapping = TextWrapping.Wrap
+        };
 
-        FontSize = 12,
-        TextWrapping = TextWrapping.Wrap
-    };
+        Grid.SetColumn(
+            speakerText,
+            0);
 
-    Grid.SetColumn(
-        speakerText,
-        0);
+        Grid.SetColumn(
+            messageText,
+            1);
 
-    Grid.SetColumn(
-        messageText,
-        1);
+        messageRow.Children.Add(
+            speakerText);
 
-    messageRow.Children.Add(
-        speakerText);
+        messageRow.Children.Add(
+            messageText);
 
-    messageRow.Children.Add(
-        messageText);
+        ConversationHistory.Children.Add(
+            messageRow);
 
-    ConversationHistory.Children.Add(
-        messageRow);
-
-    if (shouldAutoScroll)
-    {
-        Dispatcher.BeginInvoke(
-            ConversationScrollViewer.ScrollToEnd,
-            DispatcherPriority.Background);
+        if (shouldAutoScroll)
+        {
+            Dispatcher.BeginInvoke(
+                ConversationScrollViewer.ScrollToEnd,
+                DispatcherPriority.Background);
+        }
     }
-}
     private void PositionOverlayControls()
     {
         if (_overlayControls is null)
@@ -415,32 +403,35 @@ private void AddInitialConversationOpening()
             Top + topInset;
     }
 
-    private void DisableClickThrough()
+    private void PositionConversationInputOverlay()
     {
-        var currentStyle = GetWindowLongPtr64(
-            _windowHandle,
-            GwlExStyle).ToInt64();
+        if (_conversationInputOverlay is null ||
+            !ConversationPanel.IsVisible)
+        {
+            return;
+        }
 
-        currentStyle &= ~WsExTransparent;
-        currentStyle &= ~WsExNoActivate;
+        Point panelBottomLeft =
+            ConversationPanel.TranslatePoint(
+                new Point(
+                    0,
+                    ConversationPanel.ActualHeight),
+                this);
 
-        SetWindowLongPtr64(
-            _windowHandle,
-            GwlExStyle,
-            new IntPtr(currentStyle));
+        _conversationInputOverlay.Left =
+            Left +
+            panelBottomLeft.X +
+            (
+                ConversationPanel.ActualWidth -
+                _conversationInputOverlay.Width
+            ) / 2;
 
-        SetWindowPos(
-            _windowHandle,
-            IntPtr.Zero,
-            0,
-            0,
-            0,
-            0,
-            SwpNoMove |
-            SwpNoSize |
-            SwpNoZOrder |
-            SwpFrameChanged);
+        _conversationInputOverlay.Top =
+            Top +
+            panelBottomLeft.Y -
+            _conversationInputOverlay.Height;
     }
+
     private void EnableClickThrough()
     {
         var currentStyle = GetWindowLongPtr64(

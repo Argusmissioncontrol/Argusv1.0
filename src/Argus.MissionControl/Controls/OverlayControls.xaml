@@ -17,7 +17,7 @@
         by Windows so the mouse cursor appears before reaching the tab.
     -->
     <Grid x:Name="RootGrid"
-      Background="#01000000">
+          Background="#01000000">
 
         <!-- Visible maintenance tab -->
         <Border Width="94"
@@ -160,55 +160,8 @@
      This lives in OverlayControls because MainWindow remains
      click-through. The bar is collapsed in Eye mode and will
      later be positioned across the bottom of ConversationPanel. -->
-        <Border x:Name="ConversationInputBar"
-                Width="300"
-                Height="52"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Bottom"
-                Visibility="Collapsed"
-                Background="#E6111417"
-                BorderBrush="#553FD7FF"
-                BorderThickness="1"
-                CornerRadius="12"
-                Padding="10,6">
 
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="36"/>
-                </Grid.ColumnDefinitions>
 
-                <TextBox x:Name="ConversationInput"
-                         Grid.Column="0"
-                         Margin="0,0,8,0"
-                         VerticalContentAlignment="Center"
-                         Background="Transparent"
-                         BorderThickness="0"
-                         Foreground="#E8F4FA"
-                         CaretBrush="#6EEBFF"
-                         FontSize="13"
-                         TextWrapping="NoWrap"
-                         AcceptsReturn="False"/>
-
-                <Button x:Name="ConversationSendButton"
-                        Grid.Column="1"
-                        Width="32"
-                        Height="32"
-                        Background="#153FD7FF"
-                        BorderBrush="#553FD7FF"
-                        BorderThickness="1"
-                        Cursor="Hand"
-                        ToolTip="Send">
-
-                    <TextBlock Text="↑"
-                               FontSize="16"
-                               Foreground="#6EEBFF"
-                               HorizontalAlignment="Center"
-                               VerticalAlignment="Center"/>
-                </Button>
-            </Grid>
-        </Border>
-
-        </Grid>
+    </Grid>
 
 </Window>

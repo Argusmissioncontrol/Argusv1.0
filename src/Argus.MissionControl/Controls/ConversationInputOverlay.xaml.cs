@@ -1,0 +1,76 @@
+using System.Windows;
+using System.Windows.Input;
+
+namespace Argus.MissionControl.Controls;
+
+public partial class ConversationInputOverlay : Window
+{
+    public event EventHandler<string>? MessageSubmitted;
+
+    public ConversationInputOverlay()
+    {
+        InitializeComponent();
+    }
+
+    public void ShowInput()
+    {
+        if (!IsVisible)
+        {
+            Show();
+        }
+
+        Activate();
+
+        Dispatcher.BeginInvoke(
+            () =>
+            {
+                ConversationInput.Focus();
+                Keyboard.Focus(ConversationInput);
+            });
+    }
+
+    public void HideInput()
+    {
+        ConversationInput.Clear();
+        Hide();
+    }
+
+    private void ConversationInput_KeyDown(
+        object sender,
+        KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter)
+        {
+            return;
+        }
+
+        e.Handled = true;
+
+        SubmitMessage();
+    }
+
+    private void ConversationSendButton_Click(
+        object sender,
+        RoutedEventArgs e)
+    {
+        SubmitMessage();
+    }
+
+    private void SubmitMessage()
+    {
+        string text =
+            ConversationInput.Text.Trim();
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return;
+        }
+
+        MessageSubmitted?.Invoke(
+            this,
+            text);
+
+        ConversationInput.Clear();
+        ConversationInput.Focus();
+    }
+}
