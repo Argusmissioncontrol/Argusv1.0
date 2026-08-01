@@ -34,7 +34,7 @@ public partial class MainWindow : Window
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
     private readonly DispatcherTimer _journalTimer = new();
- 
+
     private readonly JournalHistoryReader _journalHistoryReader;
 
     private CommanderBriefing? _lastBriefing;
@@ -493,8 +493,7 @@ public partial class MainWindow : Window
             "Autonomous Reconnaissance Guidance Utility System";
 
         IReadOnlyList<string> journalLines =
-     _journalHistoryReader.ReadRecentHistory(
-         maximumJournalCount: 2);
+    _journalHistoryReader.ReadHistoryThroughLatestOrganicEvent();
 
         var currentBriefing =
             _briefingService.Build(

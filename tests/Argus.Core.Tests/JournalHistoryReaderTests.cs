@@ -81,4 +81,415 @@ public sealed class JournalHistoryReaderTests
                 recursive: true);
         }
     }
+    [Fact]
+    public void ReadHistoryThroughLatestOrganicEvent_IncludesOlderJournalContainingOrganicScan()
+    {
+        string directory =
+            Path.Combine(
+                Path.GetTempPath(),
+                Guid.NewGuid().ToString());
+
+        Directory.CreateDirectory(
+            directory);
+
+        try
+        {
+            string biologicalJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.biological.log");
+
+            string intermediateJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.intermediate.log");
+
+            string currentJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.current.log");
+
+            File.WriteAllText(
+                biologicalJournal,
+                """
+            {"event":"ScanOrganic","Species_Localised":"Test Species","ScanType":"Sample"}
+            """);
+
+            File.WriteAllText(
+                intermediateJournal,
+                """
+            {"event":"LoadGame"}
+            """);
+
+            File.WriteAllText(
+                currentJournal,
+                """
+            {"event":"Embark","SRV":true}
+            """);
+
+            DateTime now =
+                DateTime.UtcNow;
+
+            File.SetLastWriteTimeUtc(
+                biologicalJournal,
+                now.AddMinutes(-3));
+
+            File.SetLastWriteTimeUtc(
+                intermediateJournal,
+                now.AddMinutes(-2));
+
+            File.SetLastWriteTimeUtc(
+                currentJournal,
+                now.AddMinutes(-1));
+
+            var historyReader =
+                new JournalHistoryReader(
+                    new JournalLocator(directory),
+                    new JournalReader());
+
+            IReadOnlyList<string> lines =
+                historyReader.ReadHistoryThroughLatestOrganicEvent();
+
+            Assert.Equal(
+                3,
+                lines.Count);
+
+            Assert.Contains(
+                "\"ScanOrganic\"",
+                lines[0]);
+
+            Assert.Contains(
+                "\"LoadGame\"",
+                lines[1]);
+
+            Assert.Contains(
+                "\"Embark\"",
+                lines[2]);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive: true);
+        }
+    }
+    [Fact]
+    public void ReadHistoryThroughLatestOrganicEvent_ReconstructsOlderExobiologyProgress()
+    {
+        string directory =
+            Path.Combine(
+                Path.GetTempPath(),
+                Guid.NewGuid().ToString());
+
+        Directory.CreateDirectory(
+            directory);
+
+        try
+        {
+            string biologicalJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.biological.log");
+
+            string intermediateJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.intermediate.log");
+
+            string currentJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.current.log");
+
+            File.WriteAllLines(
+                biologicalJournal,
+                new[]
+                {
+                """
+                {"event":"ScanOrganic","Species_Localised":"Test Species","ScanType":"Log"}
+                """,
+                """
+                {"event":"ScanOrganic","Species_Localised":"Test Species","ScanType":"Sample"}
+                """
+                });
+
+            File.WriteAllText(
+                intermediateJournal,
+                """
+            {"event":"LoadGame"}
+            """);
+
+            File.WriteAllText(
+                currentJournal,
+                """
+            {"event":"Embark","SRV":true}
+            """);
+
+            DateTime now =
+                DateTime.UtcNow;
+
+            File.SetLastWriteTimeUtc(
+                biologicalJournal,
+                now.AddMinutes(-3));
+
+            File.SetLastWriteTimeUtc(
+                intermediateJournal,
+                now.AddMinutes(-2));
+
+            File.SetLastWriteTimeUtc(
+                currentJournal,
+                now.AddMinutes(-1));
+
+            var historyReader =
+                new JournalHistoryReader(
+                    new JournalLocator(directory),
+                    new JournalReader());
+
+            IReadOnlyList<string> history =
+                historyReader.ReadHistoryThroughLatestOrganicEvent();
+
+            var briefingService =
+                new CommanderBriefingService();
+
+            briefingService.Build(
+                history);
+
+            Assert.Equal(
+                "Test Species",
+                briefingService.State.Species);
+
+            Assert.True(
+                briefingService.State.SampleProgress.IsKnown);
+
+            Assert.Equal(
+                2,
+                briefingService.State.SampleProgress.Completed);
+
+            Assert.Equal(
+                3,
+                briefingService.State.SampleProgress.Required);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive: true);
+        }
+    }
+    [Fact]
+    public void ReadHistoryThroughLatestOrganicEvent_PreservesCompletedExobiologyProgress()
+    {
+        string directory =
+            Path.Combine(
+                Path.GetTempPath(),
+                Guid.NewGuid().ToString());
+
+        Directory.CreateDirectory(
+            directory);
+
+        try
+        {
+            string biologicalJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.biological.log");
+
+            string intermediateJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.intermediate.log");
+
+            string currentJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.current.log");
+
+            File.WriteAllLines(
+                biologicalJournal,
+                new[]
+                {
+                """
+                {"event":"ScanOrganic","Species_Localised":"Test Species","ScanType":"Log"}
+                """,
+                """
+                {"event":"ScanOrganic","Species_Localised":"Test Species","ScanType":"Sample"}
+                """,
+                """
+                {"event":"ScanOrganic","Species_Localised":"Test Species","ScanType":"Analyse"}
+                """
+                });
+
+            File.WriteAllText(
+                intermediateJournal,
+                """
+            {"event":"LoadGame"}
+            """);
+
+            File.WriteAllText(
+                currentJournal,
+                """
+            {"event":"Embark","SRV":true}
+            """);
+
+            DateTime now =
+                DateTime.UtcNow;
+
+            File.SetLastWriteTimeUtc(
+                biologicalJournal,
+                now.AddMinutes(-3));
+
+            File.SetLastWriteTimeUtc(
+                intermediateJournal,
+                now.AddMinutes(-2));
+
+            File.SetLastWriteTimeUtc(
+                currentJournal,
+                now.AddMinutes(-1));
+
+            var historyReader =
+                new JournalHistoryReader(
+                    new JournalLocator(directory),
+                    new JournalReader());
+
+            IReadOnlyList<string> history =
+                historyReader.ReadHistoryThroughLatestOrganicEvent();
+
+            var briefingService =
+                new CommanderBriefingService();
+
+            briefingService.Build(
+                history);
+
+            Assert.Equal(
+                "Test Species",
+                briefingService.State.Species);
+
+            Assert.True(
+                briefingService.State.SampleProgress.IsKnown);
+
+            Assert.Equal(
+                3,
+                briefingService.State.SampleProgress.Completed);
+
+            Assert.Equal(
+                3,
+                briefingService.State.SampleProgress.Required);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive: true);
+        }
+
+    }
+    [Fact]
+    public void ReadHistoryThroughLatestOrganicEvent_PrefersNewestExobiologyProgress()
+    {
+        string directory =
+            Path.Combine(
+                Path.GetTempPath(),
+                Guid.NewGuid().ToString());
+
+        Directory.CreateDirectory(
+            directory);
+
+        try
+        {
+            string olderBiologicalJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.older-biological.log");
+
+            string newerBiologicalJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.newer-biological.log");
+
+            string currentJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.current.log");
+
+            File.WriteAllLines(
+                olderBiologicalJournal,
+                new[]
+                {
+                """
+                {"event":"ScanOrganic","Species_Localised":"Old Species","ScanType":"Log"}
+                """,
+                """
+                {"event":"ScanOrganic","Species_Localised":"Old Species","ScanType":"Sample"}
+                """
+                });
+
+            File.WriteAllText(
+                newerBiologicalJournal,
+                """
+            {"event":"ScanOrganic","Species_Localised":"New Species","ScanType":"Log"}
+            """);
+
+            File.WriteAllText(
+                currentJournal,
+                """
+            {"event":"Embark","SRV":true}
+            """);
+
+            DateTime now =
+                DateTime.UtcNow;
+
+            File.SetLastWriteTimeUtc(
+                olderBiologicalJournal,
+                now.AddMinutes(-3));
+
+            File.SetLastWriteTimeUtc(
+                newerBiologicalJournal,
+                now.AddMinutes(-2));
+
+            File.SetLastWriteTimeUtc(
+                currentJournal,
+                now.AddMinutes(-1));
+
+            var historyReader =
+                new JournalHistoryReader(
+                    new JournalLocator(directory),
+                    new JournalReader());
+
+            IReadOnlyList<string> history =
+                historyReader.ReadHistoryThroughLatestOrganicEvent();
+
+            var briefingService =
+                new CommanderBriefingService();
+
+            briefingService.Build(
+                history);
+
+            Assert.Equal(
+                "New Species",
+                briefingService.State.Species);
+
+            Assert.True(
+                briefingService.State.SampleProgress.IsKnown);
+
+            Assert.Equal(
+                1,
+                briefingService.State.SampleProgress.Completed);
+
+            Assert.Equal(
+                3,
+                briefingService.State.SampleProgress.Required);
+
+            Assert.DoesNotContain(
+                history,
+                line => line.Contains(
+                    "Old Species",
+                    StringComparison.Ordinal));
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive: true);
+        }
+    }
 }

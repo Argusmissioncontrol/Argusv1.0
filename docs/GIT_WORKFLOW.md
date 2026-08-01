@@ -1,282 +1,339 @@
+
 # ARGUS Development Workflow
 
-This document describes the standard workflow for working on ARGUS across multiple machines (Codespaces, desktop PC, laptop, etc.).
+This document defines the standard development workflow...
 
-The goal is to always know:
 
-- Where the latest code is.
-- Whether local changes exist.
-- How to safely start and finish a development session.
+Starting a Development Session
 
----
+Before editing code, establish repository state.
 
-# Starting a Development Session
-
-Before writing any code, always check the repository state.
-
-## Step 1
-
-Check repository status.
-
-```bash
+1. Confirm branch and working tree
 git status
-```
+git branch --show-current
 
-Expected result:
-
-```text
-On branch feature/...
-nothing to commit, working tree clean
-```
-
-If there are unexpected local changes:
+If unexpected local changes exist:
 
 Stop.
 
-Determine whether they should be committed before continuing.
+Determine whether they belong to unfinished work before pulling or editing.
 
----
+2. Synchronize with the remote
 
-## Step 2
+When the working tree is clean:
 
-Download the latest changes.
-
-```bash
 git pull
-```
 
-This ensures the current machine has the latest version from GitHub.
+If the branch or remote state is unexpected, resolve that before development
+continues.
 
----
+Do not begin new work on an uncertain repository state.
 
-## Step 3
+3. Verify the environment
 
-Verify the project builds.
+Build:
 
-```bash
-dotnet build
-```
+dotnet build ./src/Argus.slnx
 
-or, preferably:
+Test:
 
-```bash
-dotnet test tests/Argus.Core.Tests/Argus.Core.Tests.csproj
-```
+dotnet test ./tests/Argus.Core.Tests/Argus.Core.Tests.csproj
 
-If the tests pass, the local environment matches the latest repository state.
+Both should be green before unrelated new work begins.
 
----
+4. Read the continuity package
 
-Now development can begin.
+At minimum, review:
 
----
+docs/Doctrine/README.md
+docs/Doctrine/Roadmap.md
+docs/Doctrine/SESSION_STATE.md
+docs/TODO.md
 
-# During Development
+Use additional Doctrine documents when the current operation touches their
+architectural responsibility.
 
-Work normally.
+SESSION_STATE.md tells Mission Control where ARGUS is now.
 
-Whenever a bug is fixed:
+TODO.md defines active and intentionally deferred engineering work.
 
-Ask:
+The Roadmap describes capability direction.
 
-> Can this become a regression test?
+Doctrine documents define the principles and architecture that implementation
+must preserve.
 
-If yes:
+During Development
 
-Add the test before finishing the session.
+Use the normal ARGUS development rhythm:
 
-This prevents the bug from returning in the future.
+EDIT
+→ SAVE
+→ CHECK IDE DIAGNOSTICS
+→ BUILD
+→ TEST
+→ GIG
 
----
+For small intermediate edits, IDE diagnostics may provide quick feedback.
 
-# Before Ending the Session
+Before accepting a checkpoint, use the authoritative solution build and Core
+regression suite.
 
-## Step 1
+Regression Discipline
 
-Update documentation.
+Whenever a defect is fixed, ask:
 
-Review whether any of these need updating:
+Can the behaviour that failed become a regression test?
 
-- SESSION_STATE.md
-- ARGUS_CONTEXT.md
-- ROADMAP.md
-- README.md
+If yes, add the test.
 
-Architecture decisions are just as important as code.
+Whenever a new architectural boundary is introduced, test the behaviour at that
+boundary rather than merely testing implementation details.
 
----
+A red test may be intentional during test-first development.
 
-## Step 2
+An intentional red test is not a completed checkpoint.
 
-Review changed files.
+Live Elite Dangerous Validation
 
-```bash
+Automated tests prove the implementation against known expectations.
+
+Elite Dangerous validates the assumptions behind those expectations.
+
+Use live validation when behaviour depends on real journal sequences,
+game-state transitions or Commander interaction.
+
+Typical checks include:
+
+launch Elite Dangerous;
+launch ARGUS;
+verify journal/state reconstruction;
+verify cognition against real Commander state;
+verify Mission Control presentation where relevant;
+reproduce the accepted scenario;
+record unexpected behaviour before changing code.
+
+Do not use live testing as a substitute for regression coverage where the
+behaviour can reasonably be automated.
+
+Documentation Ownership
+
+ARGUS documentation has distinct responsibilities.
+
+ARGUS_CONTEXT / Principles
+    → Why ARGUS exists and what must remain true.
+
+Architecture / CARTOGRAPHER / CORTEX
+    → Architectural responsibility and knowledge models.
+
+Roadmap
+    → Where ARGUS capabilities are going.
+
+TODO
+    → What engineering work exists now or is intentionally deferred.
+
+SESSION_STATE
+    → Exact current checkpoint and next step.
+
+COMMANDER_LOG
+    → Historical development record.
+
+Research
+    → How important conclusions were reached.
+
+Git history
+    → What literally changed.
+
+Do not append current implementation status to stable doctrine simply because a
+document is already open.
+
+Historical entries do not need to be rewritten to match the present.
+
+Before Ending a Development Session
+1. Build
+dotnet build ./src/Argus.slnx
+
+Must be green.
+
+2. Test
+dotnet test ./tests/Argus.Core.Tests/Argus.Core.Tests.csproj
+
+Must be green unless the session is deliberately being handed over with a known
+failing state, which must be explicitly documented.
+
+3. Update Session State
+
+Update:
+
+docs/Doctrine/SESSION_STATE.md
+
+Record:
+
+current branch;
+completed work;
+architectural decisions;
+known defects;
+exact next step;
+build status;
+test status;
+Git status.
+
+Do not create another "Current Session State" beneath the previous one.
+
+Rewrite the document so there is only one current reality.
+
+4. Review repository changes
 git status
-```
+git diff --stat
+git diff --check
 
-Read the output.
+git diff --check should normally produce no output.
 
-Confirm every modified file was intentionally changed.
+Review every changed, added and deleted file.
 
----
+Do not stage files merely because they happen to be present.
 
-## Step 3
-
-Stage the changes.
-
-```bash
+5. Stage deliberately
 git add .
-```
+git status
 
----
+Review the staged set before committing.
 
-## Step 4
+6. Commit descriptively
 
-Create a meaningful commit.
+Prefer messages that make future archaeology easy.
 
 Example:
 
-```bash
-git commit -m "Implement activity reconstruction and add regression tests"
-```
+fix: restore exobiology persistence across ARGUS restarts
 
-Good commit messages explain:
+A useful commit answers:
 
-"What changed?"
+What changed?
 
-rather than:
+and, where useful, the commit body explains:
 
-"When?"
+Why?
 
-Avoid commit messages like:
+Avoid historical treasures such as:
 
-- Stuff
-- Update
-- Today was a good day
+stuff
+update
+we doing it
+too many things to tell honestly
 
-Future-you will appreciate descriptive history.
+Moses is not permitted to author commit messages.
 
----
-
-## Step 5
-
-Push the changes.
-
-```bash
+7. Push
 git push
-```
 
-This publishes the work to GitHub.
+Then verify:
 
-At this point the repository becomes the source of truth.
-
----
-
-# Switching Between Machines
-
-Whenever changing computers:
-
-Old machine:
-
-```bash
 git status
+git log --oneline --decorate -5
+
+The desired final state is:
+
+working tree clean;
+local branch synchronized;
+pushed checkpoint visible at HEAD and the tracked remote branch.
+Switching Between Machines
+Machine being left
+
+Finish the normal end-of-session protocol:
+
+git status
+dotnet build ./src/Argus.slnx
+dotnet test ./tests/Argus.Core.Tests/Argus.Core.Tests.csproj
 git add .
-git commit -m "Meaningful description"
+git commit
 git push
-```
+Machine being entered
 
-New machine:
+From the repository:
 
-```bash
-dotnet build .\src\Argus.slnx            or CTRL+SHIFT+B
 git status
+git branch --show-current
 git pull
-dotnet test tests/Argus.Core.Tests/Argus.Core.Tests.csproj
-```
+dotnet build ./src/Argus.slnx
+dotnet test ./tests/Argus.Core.Tests/Argus.Core.Tests.csproj
 
-If the tests pass:
+In GitHub Codespaces, prefer terminal-based build/test commands and do not
+assume local Windows filesystem paths.
 
-Development can continue.
+Development begins only after branch, synchronization, build and test state are
+understood.
 
----
+Creating an ARGUS Audit Archive
 
-# Live Elite Validation
+From the repository root in PowerShell:
 
-Before introducing additional features, validate completed work inside Elite Dangerous.
+Compress-Archive `
+  -Path (Get-ChildItem -Force |
+    Where-Object {
+      $_.Name -notin @('.git', 'bin', 'obj')
+    }) `
+  -DestinationPath ..\argus-audit.zip `
+  -Force
 
-Typical checklist:
+This is the currently proven ARGUS audit archive command.
 
-- Launch Elite Dangerous
-- Launch ARGUS
-- Verify Mission Control updates correctly
-- Confirm new reconstruction behaviour
-- Look for unexpected transitions
-- Record observations
-- Update SESSION_STATE if required
+It excludes root-level .git, bin and obj.
 
-Remember:
+Nested generated directories may still appear in the archive. They may be
+ignored during source audits.
 
-Unit tests prove the code.
+Do not "improve" the command casually.
 
-Elite Dangerous proves the assumptions.
+It works.
 
-Both are important.
+Engineering Philosophy
 
----
-
-# Philosophy
-
-ARGUS follows a simple engineering principle:
-
-> Build confidence before building intelligence.
+Build confidence before building intelligence.
 
 Confidence comes from:
 
-- Clear architecture
-- Live validation
-- Automated testing
-- Good documentation
+clear architectural responsibility;
+authoritative state;
+regression coverage;
+live validation where necessary;
+trustworthy documentation;
+descriptive Git history;
+reproducible development procedure.
 
-Once CommanderBriefing is trusted, the ARGUS Brain can safely reason about the Commander's situation.
+Mission Control is a development and presentation surface.
 
-Mission Control is not the product.
+It does not own ARGUS's truth, understanding or judgement.
 
-The Brain is the product.
+Every session should leave ARGUS easier for the next Mission Control to
+understand and continue.
 
-Everything else is simply another way for the Brain to communicate.
-
-# ARGUS Session Checklist
-
-Before starting:
-
-- [ ] git status
-- [ ] git pull
-- [ ] dotnet test
-- [ ] Read SESSION_STATE.md
-- [ ] Read ROADMAP.md
-- [ ] Decide today's objective
-
-Before finishing:
-
-- [ ] Build succeeds
-- [ ] Tests pass
-- [ ] Live validation performed (if applicable)
-- [ ] SESSION_STATE updated
-- [ ] Documentation updated
-- [ ] git status
-- [ ] git add .
-- [ ] git commit
-- [ ] git push
+Quick Session Checklist
+Start
+ git status
+ Verify branch
+ git pull
+ Solution build passes
+ Core tests pass
+ Read current Session State
+ Confirm today's objective
+Finish
+ Solution build passes
+ Core tests pass
+ Live validation completed where applicable
+ Session State updated
+ Relevant documentation updated
+ git diff --check clean
+ git status reviewed
+ Changes staged deliberately
+ Descriptive commit created
+ Commit pushed
+ Local/remote state verified
 
 
-zip -r ARGUS_Audit.zip . \
-
-    -x ".git/*" \
-
-    -x "bin/*" \
-
-    -x "obj/*" \
-
-    -x ".vs/*" \
-
-    -x ".vscode/*"
+    Compress-Archive `
+  -Path (Get-ChildItem -Force |
+    Where-Object {
+      $_.Name -notin @('.git', 'bin', 'obj')
+    }) `
+  -DestinationPath ..\argus-audit.zip `
+  -Force

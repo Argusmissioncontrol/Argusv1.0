@@ -18,6 +18,19 @@ These principles should only change if the identity of ARGUS itself changes.
 
 ---
 
+## Document Status
+
+**Stable doctrine.**
+
+This document defines enduring ARGUS engineering principles rather than current
+implementation state.
+
+A new Mission Control should treat these principles as authoritative unless the
+Commander has explicitly decided that ARGUS's identity or engineering philosophy
+has fundamentally changed.
+
+---
+
 ## Audience
 
 Anyone designing, implementing or reviewing ARGUS.

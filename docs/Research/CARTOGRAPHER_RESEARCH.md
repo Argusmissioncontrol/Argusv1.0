@@ -1,3 +1,24 @@
+# Operation CARTOGRAPHER — Research Record
+
+> **Document status — Historical research archive**
+>
+> This document preserves the working investigation that produced
+> `docs/Doctrine/CARTOGRAPHER.md`.
+>
+> It intentionally contains intermediate hypotheses, superseded classifications,
+> implementation observations, conversational reasoning, and capability
+> priorities from the time of the investigation.
+>
+> Do not update this document to reflect the current ARGUS implementation.
+>
+> The distilled architectural conclusions belong in
+> `docs/Doctrine/CARTOGRAPHER.md`.
+>
+> Current engineering state and priorities belong in
+> `docs/Doctrine/SESSION_STATE.md` and `docs/TODO.md`.
+
+---
+
 Version 1.0
 
 Design Principle

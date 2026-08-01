@@ -344,25 +344,3 @@ If the answer is no, the feature should be reconsidered regardless of how techni
 Everything else is implementation.
 
 This principle is permanent.
-
-Operation AIRLOCK completed.
-
-- Removed obsolete blink system.
-- Removed obsolete breathing system.
-- Removed unused XAML transforms.
-- Sensor Core is now the sole implementation.
-- BuildRing() returns List<Path>.
-- AddRingSegment() returns Path.
-- Named ring references introduced for future animation.
-- Visual output verified unchanged after cleanup.
-
-Next objective:
-Implement the first state-driven movement:
-Rotate the outer companion ring by a few degrees as a proof of architecture.
-
-Sensor Core Motion Principle
-
-Motion is communication.
-
-Movement should convey state, intent, or activity rather than exist for decoration.
-Prefer subtle, purposeful motion of individual sensor elements over continuous whole-control animation.

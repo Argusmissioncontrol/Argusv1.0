@@ -564,3 +564,21 @@ activity as an evidence-based conclusion rather than a direct event mapping.
 The model explains the journal behaviour examined across travel, occupancy, exploration, exobiology, mining, combat, trading, maintenance, and missions.
 
 Future revisions must be driven by implementation experience, live testing, or newly discovered evidence. Changes should clarify the model rather than expand it without demonstrated need.
+
+Operation CARTOGRAPHER — Version 1.0
+
+> **Document status — Frozen architectural study**
+>
+> CARTOGRAPHER v1.0 records the conclusions of the journal and third-party
+> capability investigation that established ARGUS's foundational knowledge
+> model.
+>
+> Its principles remain architectural guidance, but implementation findings,
+> event-coverage priorities, and references to the "current" codebase describe
+> the project at the time CARTOGRAPHER was completed.
+>
+> Do not update this document to track day-to-day implementation.
+>
+> Current engineering state and priorities belong in `SESSION_STATE.md` and
+> `TODO.md`. Later implementation may supersede specific findings here without
+> invalidating the underlying CARTOGRAPHER model.

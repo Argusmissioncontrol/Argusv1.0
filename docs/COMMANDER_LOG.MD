@@ -1,3 +1,24 @@
+# ARGUS Commander Log
+
+> **Document status — Historical development record**
+>
+> This document preserves ARGUS development milestones, experiments,
+> discoveries, abandoned directions and Commander/Mission Control notes.
+>
+> Entries describe the project as it existed when they were written.
+> Later entries may supersede earlier conclusions.
+>
+> This document is not current doctrine and should not be used as the
+> authoritative source for present architecture, implementation state or
+> engineering priorities.
+>
+> For current truth, consult the Doctrine package and `SESSION_STATE.md`.
+> For active work, consult `TODO.md`.
+>
+> Do not rewrite old entries to match the present. Their purpose is to
+> preserve how ARGUS evolved.
+
+
 Operation CARTOGRAPHER
 
 Status:

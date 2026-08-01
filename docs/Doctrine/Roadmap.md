@@ -212,169 +212,94 @@ Success
 Flying without ARGUS feels like an empty seat.
 
 
-Current Position
+# Current Position
 
-✓ CARTOGRAPHER Complete
+ARGUS has established meaningful foundations across several capabilities rather
+than progressing through them as strictly isolated phases.
 
-ARGUS is currently transitioning from
-Observation
-to
-Understanding.
+## Observation
 
-Current focus:
-Implement the doctrine established by CARTOGRAPHER.
+**Established foundation**
 
----
+ARGUS can ingest Elite Dangerous journal history and reconstruct authoritative
+semantic Commander state.
 
-# Current Presentation Programme.
+Observation continues to expand as new gameplay evidence becomes necessary.
 
----
+## Understanding
 
-# Current Presentation Programme
+**Active and proven**
 
-ARGUS is currently developing its semantic visual language.
+ARGUS possesses a Cognition pipeline with implemented Understanding,
+Information, Judgement and Communication responsibilities.
 
-This work does not replace the primary Roadmap capabilities.
+FIRST CONTACT proved that ARGUS can answer Commander requests from authoritative
+live game state.
 
-It strengthens the Presentation layer through which future understanding, communication and judgement will be expressed.
+Understanding remains an active growth area.
 
----
+## Memory
 
-## Operation SEMANTICS
+**Early foundation**
 
-Status
+Persistent exobiology knowledge can survive Elite and ARGUS restarts through
+historical journal reconstruction.
 
-Foundation Complete
+This is not yet the broader long-term Memory capability described by this
+Roadmap.
 
-Mission
+## Conversation
 
-Separate visual meaning from visual implementation.
+**Early foundation**
 
-Completed
+Mission Control provides the first interactive text conversation surface.
 
-- VisualIntent semantic vocabulary.
-- VisualImportance classification.
-- VisualRequest input contract.
-- VisualResponse and VisualResponseKind transient-response contracts.
-- VisualResolution combined output contract.
-- VisualStateResolver translation layer.
-- EyeControl.ApplyVisualRequest presentation boundary.
-- MainWindow startup migrated from direct EyeState assignment to semantic VisualRequest routing.
+Natural speech, silence, variation and richer contextual dialogue remain future
+work.
 
-Current pipeline
+## Judgement
 
-VisualRequest
+**Early foundation**
 
-↓
+Operational judgement exists for proven scenarios such as contextual docking
+requests.
 
-VisualStateResolver
+Broader attention, recommendation, risk and prioritisation systems remain
+future capabilities.
 
-↓
+## Initiative
 
-VisualResolution
+**Future**
 
-↓
+ARGUS does not yet independently prepare or act ahead of Commander requests.
 
-Persistent EyeState plus optional transient VisualResponse
+## Companionship
 
-↓
+**Long-term objective**
 
-EyeControl
-
-Result
-
-External systems can describe what ARGUS intends to communicate without knowing how the Eye renders it.
-
-No additional presentation abstractions should be introduced unless a demonstrated behaviour requires them.
+The Eye, cognition and communication architecture establish pieces of the
+eventual crew-member experience, but true relationship continuity and adaptive
+companionship remain future work.
 
 ---
 
-## Operation AWAKENING
+## Current Engineering Focus
 
-Status
+ARGUS is temporarily prioritising consolidation over capability expansion.
 
-Canonical Mechanical Choreography Established
+The active cleanup and architectural work is tracked in:
 
-Mission
+- `TODO.md`
+- `SESSION_STATE.md`
 
-Give ARGUS a recognizable startup ritual.
+The next major architectural operation is **Operation CONSTRUCTION**.
 
-Completed
+The Roadmap should describe capability direction.
 
-- Semantic Boot request connected to startup.
-- Smooth initial presence and scale transition.
-- Large mechanical ring rotations.
-- Alternating alignment directions.
-- Staggered structural indexing.
-- Calibration acknowledgement.
-- Transition into quiet Ready state.
-- Startup duration extended to allow the mechanical sequence to complete.
-
-Confirmed design result
-
-The Eye reads as a powerful precision instrument setting itself up and locking into operational alignment.
-
-Protected decision
-
-The canonical mechanical startup choreography must not be casually redesigned.
-
-Future work may refine timing, easing and visual continuity without removing its identity.
-
-Remaining
-
-- Complete inward energy propagation.
-- Add the final temporary centre activation bloom.
-- Confirm clean handoff from boot energy to Idle energy.
-- Review all boot paths so structure and associated energy remain aligned.
+It should not duplicate current-session implementation instructions.
 
 ---
 
-## Operation LIFEBLOOD
-
-Status
-
-In Progress
-
-Mission
-
-Create independent emitted-energy layers for the three dominant structural rings.
-
-Required architecture
-
-Each dominant ring must possess:
-
-- a structural layer;
-- an independent energy layer.
-
-Structural layers move during Operation AWAKENING.
-
-Energy layers communicate runtime state.
-
-Required rings
-
-- outer fragmented structural ring;
-- primary fragmented structural ring;
-- secondary fragmented structural ring.
-
-Objectives
-
-1. Audit and remove obsolete experimental glow and pulse infrastructure.
-2. Define one reusable energy-layer construction path.
-3. Build independent energy collections for all three dominant rings.
-4. Preserve sharp structural strokes above their emitted light.
-5. Keep energy geometry aligned with structure during startup.
-6. Establish the quiet Idle energy state.
-7. Add transient energy responses for attention, progress, completion and alerts.
-8. Add centre bloom behaviour for Listening, Thinking, Speaking and completion.
-
-Idle requirements
-
-- no permanent centre light;
-- no synchronized global pulse;
-- no continuous mechanical movement;
-- low and uneven light intensity;
-- independently timed, subtle energy variation;
-- readable against Elite Dangerous backgrounds.
 
 ---
 
@@ -552,617 +477,6 @@ Every improvement should reinforce one simple illusion:
 
 There is someone competent sitting beside the Commander.
 
-
-## Current Milestone 30/07/2026 ##
-
-☑ Freeze CARTOGRAPHER v1.0.
-☐ Refactor the brain architecture.
-☐ Align CommanderBriefingService with the doctrine.
-☐ Add the missing foundational journal events.
-☐ Test live in Elite Dangerous.
-☐ Introduce richer context and understanding.
-☐ Build the compact Overlay.
-☐ Expand voice and personality.
-☐ Polish Mission Control.
-
-
-ARGUS Eye Visual Roadmap
-✅ Operation AIRLOCK (Complete)
-
-Goal: Establish visual breathing room and remove the feeling of a cramped HUD.
-
-Completed
-Increased spacing between rings.
-Improved negative space.
-Established a cleaner visual silhouette.
-✅ Operation HIERARCHY (Complete)
-
-Goal: Give every ring a permanent visual responsibility.
-
-Completed
-Defined primary, secondary and ghost ring hierarchy.
-Established permanent opacity levels.
-Prevented all rings from competing equally for attention.
-
-Result
-
-The Eye reads as a layered instrument rather than concentric circles.
-
-✅ Operation CONSTELLATION (Complete)
-
-Goal: Add instrumentation detail without introducing additional rings.
-
-Completed
-Calibration dots.
-Bead clusters.
-Curated asymmetry.
-Larger anchor beads.
-
-Design rule
-
-Never add another complete ring if sparse instrumentation can achieve the same visual richness.
-
-✅ Operation PARALLAX (Complete)
-
-Goal: Break perfect geometry.
-
-Completed
-Relief cuts.
-Uneven segmentation.
-Engineering joints.
-Non-uniform gap placement.
-
-Result
-
-The Eye now resembles manufactured hardware rather than perfect geometry.
-
-✅ Operation LUMINANCE (Complete)
-
-Goal: Give structural rings depth through light.
-
-Completed
-Multi-layer illuminated ring rendering.
-Uneven glow profiles.
-Permanent structural glow independent from animation.
-Core stroke separated from luminance layer.
-✅ Operation CURRENT (Prototype Complete)
-
-Goal
-
-Discover how ARGUS should express idle electrical energy.
-
-Findings
-
-Attempted:
-
-global pulse
-opacity animation
-blur animation
-dedicated pulse halo
-energy migration
-physical arc animation
-grouped energy regions
-Conclusion
-
-Current architecture is valid.
-
-Current animation is not the final behaviour.
-
-Most important lesson:
-
-Animation should operate on visual energy regions, not physical geometry.
-
-This operation produced the required infrastructure for future state animations.
-
-🔜 Operation EQUILIBRIUM
-
-Highest Priority
-
-Goal
-
-Define ARGUS' natural resting appearance.
-
-This is not an animation task.
-
-This is a visual identity task.
-
-The Eye should appear electrically alive even while completely static.
-
-Objectives
-Every ring has its own luminance identity.
-Uneven glow across every structural ring.
-Permanent powered appearance.
-No perfectly uniform illumination.
-A frozen screenshot should already feel like a functioning ship subsystem.
-Design Principle
-
-Identity first.
-
-Behaviour second.
-
-🔜 Operation ARISE
-
-Boot Sequence
-
-Executed only once during initialization.
-
-Sequence
-Offline
-
-↓
-
-Center emitter ignites
-
-↓
-
-Inner ring comes online
-
-↓
-
-Primary ring initializes in structural segments
-
-↓
-
-Companion rings activate
-
-↓
-
-Calibration details appear
-
-↓
-
-Single synchronization pulse
-
-↓
-
-Brief stillness
-
-↓
-
-Ready
-Design Rules
-Not a light show.
-Not decorative.
-Represents hardware initialization.
-Every visual event communicates system state.
-Startup ends by reaching the EQUILIBRIUM state.
-Future Behaviour States
-
-These operate after EQUILIBRIUM has been established.
-
-Ready
-
-Very subtle energy drift.
-
-Not a breathing animation.
-
-Almost imperceptible.
-
-Simply prevents the Eye from feeling frozen.
-
-Listening
-
-The Eye focuses.
-
-Possible behaviour:
-
-outer rings soften
-inner structures sharpen
-emitter becomes more intense
-
-Feels like sensor focus rather than excitement.
-
-Speaking
-
-Energy expands outward.
-
-Emitter remains bright.
-
-Structural rings become slightly more energized.
-
-Feels like information leaving ARGUS.
-
-Alert
-
-High-energy state.
-
-Possible behaviour:
-
-sharper glow
-stronger contrast
-one or two decisive synchronization pulses
-optional alternate alert hue (to be evaluated later)
-
-Must remain readable within Elite Dangerous' visual language.
-
-Design Philosophy
-
-The Eye is not decorative.
-
-Every animation must communicate one of three things:
-
-State
-Intent
-Energy
-
-If an animation exists only because it "looks cool", it should be rejected.
-
-The objective is for ARGUS to feel like a subsystem that Frontier Developments forgot to ship with Elite Dangerous—not like an overlay or a sci-fi screensaver.
-
-
-I'd add this as a permanent design rule:
-
-When designing a new visual effect, first ask:
-
-"If I pause the animation on a single frame, does it still look like ARGUS?"
-
-If the answer is no, improve the static composition before adding more animation.
-
-
-31/07/2026
-
-current design roadmap:
-
-ARGUS Visual Roadmap v1
-Phase 0 — Foundation ✅
-
-Goal: Establish the visual language.
-
-Completed:
-
-✔ Eye silhouette
-✔ Engineering language
-✔ Recursive philosophy
-✔ Identity vs Behaviour
-✔ State-driven design
-✔ Center philosophy
-✔ Non-negotiable design manifesto
-
-At this point, ARGUS has an identity.
-
-Phase 1 — Structural Foundation
-Goal
-
-Finish the Eye as a physical instrument.
-
-No fancy behaviours yet.
-
-Deliverables
-Final ring geometry
-Ring spacing
-Segment layout
-Companion rings
-Outer detailing
-Center aperture
-Glow tuning
-Final proportions
-
-Questions to answer:
-
-If everything was turned off...
-
-Would someone still recognize ARGUS?
-
-If yes...
-
-The structure is complete.
-
-Phase 2 — State Engine
-
-This is the biggest milestone.
-
-Instead of animations...
-
-We create states.
-
-For example:
-
-Offline
-
-↓
-
-Boot
-
-↓
-
-Idle
-
-↓
-
-Listening
-
-↓
-
-Thinking
-
-↓
-
-Speaking
-
-↓
-
-MinorEvent
-
-↓
-
-MajorEvent
-
-↓
-
-CriticalEvent
-
-Every animation afterwards becomes:
-
-State -> Visual Response
-
-instead of
-
-PlayAnimation42()
-
-This keeps the project scalable.
-
-Phase 3 — Visual Vocabulary
-
-Now we define what each state is allowed to manipulate.
-
-Not code.
-
-Concepts.
-
-For example:
-
-Rotation
-
-Can vary
-
-speed
-direction
-Glow
-
-Can vary
-
-intensity
-radius
-Bloom
-
-Can vary
-
-existence
-size
-opacity
-Hue
-
-Can vary
-
-neutral
-warning
-danger
-Ring emphasis
-
-Can vary
-
-outer
-middle
-inner
-Segment activation
-
-Can vary
-
-sequential
-retained
-ripple
-simultaneous
-
-These become the "words" ARGUS speaks.
-
-Phase 4 — Semantic Behaviours
-
-This is the exciting one.
-
-Now the Eye starts representing Elite Dangerous itself.
-
-Examples:
-
-Exobiology
-
-Three rings.
-
-Three samples.
-
-Persistent progress.
-
-FSD
-
-Charging sequence.
-
-Jump.
-
-Reset.
-
-Discovery
-
-System-wide acknowledgement.
-
-Fuel Scoop
-
-Outer ring intake.
-
-Docking
-
-Stable synchronization.
-
-Guardian
-
-Progressive activation.
-
-Route plotting
-
-Calculation language.
-
-Voice
-
-Speaking.
-
-Listening.
-
-Thinking.
-
-Nothing decorative.
-
-Everything meaningful.
-
-Phase 5 — Behaviour Polish
-
-Only now do we start asking:
-
-"What makes this feel premium?"
-
-Examples:
-
-easing
-inertia
-tiny delays
-bloom decay
-overshoot
-shader work
-motion smoothing
-
-Notice something?
-
-These never define behaviour.
-
-They only improve it.
-
-Phase 6 — Personality Layer
-
-This is something we haven't really talked about yet.
-
-Not humour.
-
-Not voice lines.
-
-Visual personality.
-
-Examples:
-
-When ARGUS succeeds...
-
-Its pulse feels confident.
-
-When searching...
-
-It feels curious.
-
-When waiting...
-
-It feels patient.
-
-When warning...
-
-It feels focused.
-
-Not through faces.
-
-Not through emojis.
-
-Through timing.
-
-That's incredibly subtle.
-
-Phase 7 — Adaptive Intelligence
-
-Long-term dream.
-
-ARGUS begins combining behaviours.
-
-Imagine:
-
-Listening
-
-Exobiology
-
-Danger nearby
-
-The Eye becomes a composition of states instead of a single animation.
-
-That's where it starts feeling alive.
-
-Underneath all of this...
-
-I think there's one architectural piece we should add.
-
-Visual Event Pipeline
-
-Instead of every subsystem touching the UI directly...
-
-Everything should emit visual events.
-
-Something like:
-
-Game Event
-
-↓
-
-Visual Intent
-
-↓
-
-State Resolver
-
-↓
-
-Animation Engine
-
-↓
-
-Eye
-
-Example:
-
-Bio Sample Collected
-
-↓
-
-Progress +1
-
-↓
-
-Semantic Mapper
-
-↓
-
-Ring 2 retained
-
-↓
-
-Pulse
-
-↓
-
-Done
-
-The Eye never needs to know what "Exobiology" is.
-
-It only understands concepts like:
-
-progress
-completion
-attention
-urgency
-speaking
-listening
-focus
-alert
-
-That's a clean separation of responsibilities.
-
-Milestone 1: Complete the Instrument (structure).
-
-Milestone 2: Teach it to Communicate (state engine).
-
-Milestone 3: Teach it Meaning (semantic behaviours).
-
-Milestone 4: Refine the Experience (polish and personality).
 
 
 IMPORTANT

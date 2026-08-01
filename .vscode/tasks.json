@@ -2,18 +2,28 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build",
+            "label": "ARGUS: Build Solution",
             "type": "process",
             "command": "dotnet",
             "args": [
                 "build",
-                "${workspaceFolder}/src/Argus.MissionControl/Argus.MissionControl.csproj"
+                "${workspaceFolder}/src/Argus.slnx"
             ],
             "problemMatcher": "$msCompile",
             "group": {
                 "kind": "build",
                 "isDefault": true
             }
+        },
+        {
+            "label": "ARGUS: Run Tests",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "test",
+                "${workspaceFolder}/src/Argus.slnx"
+            ],
+            "problemMatcher": "$msCompile"
         }
     ]
 }

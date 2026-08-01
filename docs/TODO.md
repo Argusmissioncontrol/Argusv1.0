@@ -1,12 +1,94 @@
-# Phase 1 — Make the Brain match the Doctrine ⭐⭐⭐⭐⭐
+# ARGUS Engineering Backlog
 
-This is the highest priority.
+This document tracks actionable engineering work.
 
-Right now CommanderBriefingService still mixes several responsibilities. CARTOGRAPHER has given us a clean target.
+Completed historical phases belong in project history and session-state
+documentation, not in the active backlog.
 
-The immediate goal isn't "support more journal events."
+Deferred work must have a reason and a condition for reconsideration.
 
-It's to make the internal pipeline look like the model.
+---
+
+# CLEANUP GATE — Current Priority
+
+ARGUS has reached the point where architectural coherence takes priority over
+adding new capability.
+
+No new journal/event capability should be added until this gate is complete.
+
+## 1. Operation PERSISTENCE II — COMPLETE
+
+Persistent exobiology reconstruction must not depend on an arbitrary number of
+recent Elite journal files.
+
+Completed:
+
+- Removed the production `maximumJournalCount: 2` assumption.
+- Journal history now searches backward to the newest journal containing
+  persistent exobiology evidence.
+- Selected history is reconstructed chronologically.
+- Verified recovery of older 2/3 exobiology progress.
+- Verified completed 3/3 progress remains completed.
+- Verified newer species/progress takes precedence over older biological state.
+- Regression suite: 39 tests green at completion.
+
+Persistence and transient-state reconstruction remain separate architectural
+concerns and should become more explicit during Operation CONSTRUCTION.
+
+## 2. Repository hygiene — IN PROGRESS
+
+Remove investigation/build artifacts that do not belong to the product.
+
+Completed:
+
+- Remove `before-stateless.txt`.
+- Remove `after-stateless.txt`.
+- Confirm `build.log` is not tracked.
+- Make the VS Code default build task build `src/Argus.slnx`.
+
+Remaining:
+
+- Review working tree before cleanup checkpoint.
+- Ensure repository documentation describes the authoritative build/test
+  workflow.
+
+## 3. Documentation reconciliation — IN PROGRESS
+
+Bring project documentation into agreement with the actual implementation.
+
+Required:
+
+- Replace the obsolete historical TODO with this actionable backlog.
+- Update README to describe the current ARGUS architecture and maturity.
+- Update SESSION_STATE with the current operation and exact next step.
+- Reconcile roadmap/history documents where they incorrectly describe
+  completed work as future work.
+
+## 4. Conversation UI defect — FIX NOW
+
+Confirmed live defect:
+
+As conversation history grows, transcript content can render/scroll beneath the
+conversation input overlay.
+
+Fix the layout/scroll boundary without expanding MainWindow responsibilities.
+
+---
+
+# Operation CONSTRUCTION — NEXT ARCHITECTURAL PRIORITY
+
+Goal:
+
+Make responsibilities in the ARGUS brain explicit before adding additional
+journal capabilities.
+
+Current concern:
+
+`CommanderBriefingService` still combines too many responsibilities, including
+journal-event interpretation, state mutation, reconstruction, persistent
+knowledge and briefing projection.
+
+Required direction:
 
 Journal
     ↓
@@ -20,139 +102,148 @@ Understanding
     ↓
 Communication
 
-That means:
+Work:
 
-Create or formalize a proper World/Commander State model.
-Separate state updates from understanding.
-Move interpretation into the reasoning layer.
-Leave UI and speech as consumers, not participants.
+- Separate journal reconstruction from persistent ARGUS knowledge.
+- Separate state mutation from briefing/presentation projection.
+- Reduce `CommanderBriefingService` until its responsibility is obvious.
+- Preserve `CommanderState` as the owner of current truth.
+- Keep Cognition dependent on semantic state rather than UI strings.
+- Add regression tests around extracted boundaries before expanding journal
+  coverage.
 
-This is the foundation every later feature will stand on.
+Reconsider additional journal events only after this responsibility split is
+stable.
 
-# Phase 2 — Complete foundational journal coverage ⭐⭐⭐⭐☆
+---
 
-CARTOGRAPHER already identified the important gaps.
+# Operation CONTEXT — JUSTIFIED LATER
 
-I'd implement the foundational events first:
+Wake up `Situation`.
 
-LoadGame
-FSDTarget
-ApproachBody / LeaveBody refinements
-Scan
-SAASignalsFound
-MissionAccepted
-Cargo
-UnderAttack
-ShieldState
-HullDamage
+Goal:
 
-Not because you need "100% coverage," but because these unlock far richer understanding.
+Teach ARGUS what is happening, not merely what event happened.
 
-# Phase 3 — Build the reasoning engine ⭐⭐⭐⭐⭐
+`Situation.cs` is currently an intentional breadcrumbed placeholder.
 
-This is where ARGUS starts feeling like a crew member.
+Begin CONTEXT after Operation CONSTRUCTION provides a clean state/knowledge
+boundary.
 
-Instead of code like:
+---
 
-if (event == ScanOrganic)
-    Activity = Exobiology;
+# Foundational Journal Coverage — DEFERRED
 
-you'll have reasoning such as:
+Candidate events:
 
-Current state...
-Recent observations...
-Context...
-Therefore...
+- LoadGame
+- FSDTarget
+- ApproachBody / LeaveBody refinements
+- Scan
+- SAASignalsFound
+- MissionAccepted
+- Cargo
+- UnderAttack
+- ShieldState
+- HullDamage
 
-Understanding becomes:
+Reason for deferral:
 
-"Commander is conducting exobiology."
+Adding event coverage before Operation CONSTRUCTION would increase the
+responsibility and complexity of the existing reconstruction service.
 
-instead of
+Reconsider when:
 
-"ScanOrganic happened."
+Operation CONSTRUCTION is complete and new observations have an explicit,
+tested ownership path.
 
-That's the leap from event handling to reasoning.
+---
 
-# Phase 4 — Bring ARGUS to life ⭐⭐⭐⭐⭐
+# Operation VOICE — DEFERRED
 
-This is the fun part.
+Connect speech to ARGUS understanding rather than directly to journal events.
 
-Everything you've wanted from the beginning starts to emerge naturally.
+Targets include:
 
-For example:
+- Meaningful greetings.
+- Contextual travel chatter.
+- Exobiology sample callouts such as "One of three."
+- Natural state announcements.
 
-Overlay
+Reason for deferral:
 
-Status
-Location
-Activity
-Threat
-Mission
-Progress
+Semantic state, context and cognition should be stable before voice becomes
+another consumer.
 
-Voice
+Reconsider when:
 
-Instead of fixed announcements:
+CONSTRUCTION and the first useful CONTEXT model are stable.
 
-"FSD Jump."
+---
 
-You get:
+# Operation OVERLAY — PARTLY DELIVERED
 
-"Welcome to Colonia."
+ARGUS already has Mission Control, the Eye and an interactive conversation
+surface.
 
-or
+Immediate work is limited to confirmed defects such as the transcript/input
+overlap.
 
-"One sample remaining."
+Broader goal remains:
 
-or
+A clean, calm and glanceable cockpit companion where information takes priority
+over decoration.
 
-"Looks like this body isn't worth landing on."
+Do not perform opportunistic EyeControl refactoring merely because the control
+is large. Significant Eye identity and choreography are intentional.
 
-Mission Control also becomes a true window into the brain rather than a collection of raw values.
+---
 
+# Operation PERSONALITY — DEFERRED
 
-Operation CONSTRUCTION
+Desired qualities:
 
-Make CommanderState the owner of truth.
-Separate knowledge from presentation.
-Shrink the Brain until its responsibilities are obvious.
+- Dry humour.
+- Timing.
+- Silence.
+- Presence.
+- Context-sensitive variation.
 
-Operation CONTEXT
+Personality should emerge through Cognition/Communication rather than a growing
+collection of hard-coded phrase exceptions.
 
-Wake up Situation.
-Teach ARGUS what's happening, not just what happened.
+Reconsider when:
 
-Operation VOICE
+ARGUS has sufficient Context and Voice capability to express personality
+naturally.
 
-Connect the speech engine to understanding.
-First meaningful greetings.
-First contextual travel chatter.
-First "One of three" exobiology callouts.
+---
 
-Operation OVERLAY
+# Future Capability — ARGUS Session Launcher
 
-Build the cockpit companion.
-Clean, calm, glanceable.
-Information first, decoration second.
+ARGUS should eventually become the natural entry point into an Elite Dangerous
+session.
 
-Operation PERSONALITY
+After Operation ARISE reaches Ready, when Elite Dangerous is not already
+running, the Eye may expose a contextual launch control beneath it (working
+text: "EXPLORE THE STARS").
 
-Dry humour.
-Timing.
-Silence.
-Presence.
+Selecting it should delegate to an ARGUS-owned launch service rather than
+launching Elite directly from Mission Control presentation code.
 
-### Future capability — ARGUS session launcher
+The implementation should support configurable launch methods/targets rather
+than assuming one machine-specific executable path.
 
-ARGUS should be the natural entry point into an Elite Dangerous session.
-
-After Operation ARISE reaches Ready, when Elite Dangerous is not already running, the Eye may expose a contextual launch control beneath it (working text: "EXPLORE THE STARS").
-
-Selecting it should delegate to an ARGUS-owned launch service rather than launching Elite directly from Mission Control presentation code.
-
-The implementation should support configurable launch methods/targets rather than assuming one machine-specific executable path.
-
-When Elite is detected as active, the launch control should disappear and ARGUS should transition into normal session operation.
+When Elite is detected as active, the launch control should disappear and ARGUS
+should transition into normal session operation.
 
 Do not introduce button-text randomization in the first implementation.
+
+Reason for deferral:
+
+This is useful product integration but does not unblock the current brain,
+persistence or UI architecture.
+
+Reconsider when:
+
+The cleanup gate and core architectural work are complete.

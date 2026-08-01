@@ -102,6 +102,46 @@ Every layer has one responsibility.
 
 No layer should bypass another.
 
+## Relationship to CARTOGRAPHER
+
+This document defines ARGUS's broad architectural responsibilities.
+
+Operation CARTOGRAPHER later refined the knowledge path used when interpreting
+Elite Dangerous observations:
+
+    Observation
+        ↓
+      State
+        ↓
+     Context
+        ↓
+  Understanding
+        ↓
+     Intent
+        ↓
+ Communication
+
+These models operate at different levels and should not be treated as competing
+pipelines.
+
+The architecture in this document describes the broad responsibilities required
+to turn reality into behaviour and presentation.
+
+CARTOGRAPHER describes how observed gameplay information becomes retained fact,
+relevant context, inferred understanding and optional intent before it is
+communicated.
+
+Where terminology differs, CARTOGRAPHER governs the semantics of journal-derived
+knowledge.
+
+In particular:
+
+- authoritative current facts belong to State;
+- Context is derived from State, observations, sequence and relevance;
+- activity is generally Understanding rather than authoritative State;
+- Intent may remain unknown even when Understanding is available;
+- Communication and Presentation consume truth rather than create it.
+
 ---
 
 # Layer 1 — Observation
@@ -173,7 +213,6 @@ Ship state.
 
 Commander status.
 
-Current activity.
 
 Known species.
 
@@ -486,21 +525,3 @@ Every future subsystem should strengthen one simple illusion:
 That there is a capable crew member quietly sitting beside the Commander.
 
 Everything else is implementation.
-
-
-Current Architecture Status
-
-Brain
-✓ Stable
-
-Sensor Core
-✓ Stable
-✓ Legacy animation removed
-✓ Ready for state-driven motion
-
-Commander Briefing
-✓ Stable
-Next focus: Intent & Context expansion
-
-Overlay
-Prototype

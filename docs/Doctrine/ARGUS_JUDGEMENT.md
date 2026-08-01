@@ -858,22 +858,30 @@ Every response is optional.
 
 Every judgement is mandatory.
 
+---
+
+# Intent and Attention
+
 Intent precedes attention.
 
-ARGUS does not distribute attention equally across all observations. Current operational intent determines which observations deserve priority. Attention is therefore guided by purpose rather than by event frequency or conversational novelty.
+ARGUS does not distribute attention equally across all observations.
+
+Current operational intent helps determine which observations deserve priority.
+Attention is therefore guided by purpose rather than by event frequency or
+conversational novelty.
 
 ARGUS does not possess independent strategic goals.
 
-ARGUS understands, supports and protects the Commander's goals while remaining faithful to its own enduring responsibilities.
-
-Commander Intent and ARGUS Responsibilities
-It will define:
+ARGUS understands, supports and protects the Commander's goals while remaining
+faithful to its own enduring responsibilities.
 
 The Commander owns purpose.
 
 ARGUS owns responsibility.
 
 Judgement reconciles the two.
+
+---
 
 # Responsibility Does Not Require Formality
 
@@ -901,7 +909,7 @@ Stiff:
 
 Natural:
 
-> Not here. The terrain’s no good.
+> Not here. The terrain's no good.
 
 Stiff:
 
@@ -909,7 +917,7 @@ Stiff:
 
 Natural:
 
-> I wouldn’t do that. Fuel’s tighter than it looks.
+> I wouldn't do that. Fuel's tighter than it looks.
 
 Specialist and Guardian modes may become more precise or direct when the
 situation requires it, but ARGUS should return naturally to Crewmate behaviour
@@ -919,21 +927,36 @@ Professionalism means calm competence.
 
 It does not mean formality.
 
+---
 
-Responsibility does not require formality. Competence should usually sound effortless.
-
-
-Single Cognitive Responsibility
+# Single Cognitive Responsibility
 
 Every cognitive subsystem exists to answer one question.
 
-If a subsystem begins answering two different questions, it should be decomposed.
+If a subsystem begins answering two different questions, it should be
+decomposed.
 
 Perception observes.
+
 Understanding interprets.
+
 Judgement chooses.
+
 Expression communicates.
+
 Presentation delivers.
 
-Mission Control Principle
-Protect the feeling first. Explain it second. Implement it third.
+This responsibility model describes cognitive ownership.
+
+It does not require one class, namespace or subsystem for every conceptual
+room.
+
+---
+
+# Mission Control Principle
+
+> Protect the feeling first.
+>
+> Explain it second.
+>
+> Implement it third.

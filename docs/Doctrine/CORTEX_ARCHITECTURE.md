@@ -199,49 +199,27 @@ Presentation never changes judgement.
 # Information Flow
 
 Reality
-
 ↓
-
 Perception
-
 ↓
-
 Observation
-
 ↓
-
 Understanding
-
 ↓
-
-Understanding
-
+Understanding Result
 ↓
-
 Judgement
-
 ↓
-
-JudgementResult
-
+Judgement Result
 ↓
-
 Expression
-
 ↓
-
 Message
-
 ↓
-
 Presentation
-
 ↓
-
 Commander
-
 ↓
-
 Reality
 
 This is a continuous loop.
@@ -276,11 +254,12 @@ Presentation exports experiences.
 
 ---
 
-## No Shortcuts
+## No Cognitive Shortcuts
 
-No room may bypass another room.
+Within the cognitive pipeline, no responsibility may bypass another responsibility
+when the skipped responsibility is required to establish meaning or behaviour.
 
-Illegal:
+Illegal cognitive shortcut:
 
 Perception
 
@@ -288,7 +267,9 @@ Perception
 
 Judgement
 
-Illegal:
+when meaning has not first been established.
+
+Illegal cognitive shortcut:
 
 Understanding
 
@@ -296,8 +277,18 @@ Understanding
 
 Presentation
 
-Every cognitive transition must pass through the intermediate room.
+when ARGUS is attempting to communicate a behavioural decision that has not
+passed through Judgement and Expression.
 
+This rule governs cognitive behaviour.
+
+It does not require every observation to produce understanding, judgement,
+expression or presentation.
+
+It does not prohibit non-cognitive presentation from consuming authoritative
+state where appropriate.
+
+Silence and no further processing are valid outcomes.
 ---
 
 ## Judgement Before Language

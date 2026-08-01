@@ -46,4 +46,41 @@ public sealed class JournalHistoryReader
 
         return lines;
     }
+    public IReadOnlyList<string> ReadHistoryThroughLatestOrganicEvent()
+    {
+        IReadOnlyList<string> journals =
+            _journalLocator.FindJournalsNewestFirst();
+
+        var selectedJournals =
+            new List<string>();
+
+        foreach (string journal in journals)
+        {
+            var lines =
+    _journalReader.ReadAllLines(
+        journal);
+            selectedJournals.Add(
+                journal);
+
+            if (lines.Any(line =>
+                line.Contains(
+                    "\"event\":\"ScanOrganic\"",
+                    StringComparison.Ordinal)))
+            {
+                break;
+            }
+        }
+
+        var history =
+            new List<string>();
+
+        foreach (string journal in selectedJournals.AsEnumerable().Reverse())
+        {
+            history.AddRange(
+                _journalReader.ReadAllLines(
+                    journal));
+        }
+
+        return history;
+    }
 }

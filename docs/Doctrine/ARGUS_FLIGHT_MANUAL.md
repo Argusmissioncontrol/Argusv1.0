@@ -504,9 +504,9 @@ Brief acknowledgement is appropriate.
 
 ## Action
 
-Retain the first semantic energy ring as completed progress.
+Retain the authoritative biological progress.
 
-Update operational state.
+Make the updated progress available to downstream presentation.
 
 ## Why
 
@@ -551,11 +551,13 @@ A concise completion acknowledgement is appropriate.
 
 ## Action
 
-Retain all three semantic energy rings.
 
-Trigger the completion response.
+
+Retain the completed biological progress.
 
 Update operational state and memory where appropriate.
+
+Make completion available to downstream expression and presentation.
 
 ## Why
 

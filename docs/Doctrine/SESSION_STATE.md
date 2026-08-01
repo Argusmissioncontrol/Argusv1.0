@@ -1,670 +1,419 @@
-# Session State
+# ARGUS Session State
 
 ---
 
-## Session Outcome
+## Status
 
-### Status
+🟢 Stable engineering checkpoint.
 
-🟢 Stable checkpoint reached.
+ARGUS is currently in a deliberate cleanup and consolidation phase.
 
-### Completed
-
-- Established the first CORTEX pipeline.
-- Introduced the Understanding room.
-- Implemented the first deterministic `IntentInterpreter`.
-- Added `JudgementContextBuilder`.
-- Added `OperationalFacts`.
-- Verified unit and pipeline tests.
-- Reorganized the test project to mirror the cognitive architecture.
-- CORTEX Phase 1 declared stable.
-
-### Next Operation
-
-Operation FIRST CONTACT
-
-Implement the first interactive text conversation with ARGUS inside Mission Control.
----
-
-## Document Purpose
-
-Records the current engineering state of the ARGUS project.
-
-This document exists to provide continuity between development sessions.
-
-It captures where the project stands today, why it stands there, and what should happen next.
-
-Unlike the Doctrine, this document changes continuously.
-
-Unlike implementation notes, it records engineering decisions rather than personal reminders.
+New feature expansion is paused while known architectural, documentation and
+presentation debt is resolved.
 
 ---
 
-## Audience
-
-The next developer who opens the repository.
-
-That developer may be another contributor.
-
-That developer may also simply be future-you.
-
-Write accordingly.
-
----
-
-## Read Order
-
-Read After
-
-- Roadmap.md
-
----
-
-# Current Mission
-
-Complete the ARGUS Eye's semantic visual system without weakening the architecture or the canonical startup identity.
-
-Current work is divided between:
-
-- preserving Operation AWAKENING;
-- completing Operation LIFEBLOOD;
-- preparing the Eye for its first gameplay-driven semantic behaviour.
-
-The immediate priority is an audit and cleanup of the Eye subsystem before additional energy-layer code is introduced.
-
----
-
-# Current Chapter
-
-Primary Roadmap capability
-
-Understanding remains the wider ARGUS capability priority.
-
-Current presentation chapter
-
-Semantic visual communication.
-
-Current visual objective
-
-Complete the separation between mechanical structure and emitted energy.
-
----
-
-# Current State
-
-ARGUS currently possesses:
-
-✓ Reliable journal ingestion and reconstruction.
-
-✓ Commander briefing reconstruction.
-
-✓ Initial activity recognition.
-
-✓ Mission Control and overlay presentation surfaces.
-
-✓ Frozen ARGUS Eye structural identity.
-
-✓ Intentionally empty centre during Idle.
-
-✓ Semantic presentation request pipeline.
-
-✓ Canonical mechanical startup sequence.
-
-✓ Quiet Idle baseline.
-
-The Eye now feels like a precision instrument rather than a decorative interface.
-
----
-
-# Current Presentation Architecture
-
-The active presentation pipeline is:
-
-VisualRequest
-
-↓
-
-VisualStateResolver
-
-↓
-
-VisualResolution
-
-↓
-
-EyeState plus VisualResponse
-
-↓
-
-EyeControl.ApplyVisualRequest
-
-↓
-
-Eye renderer
-
-VisualRequest contains:
-
-- VisualIntent;
-- VisualImportance;
-- normalized Progress where relevant.
-
-EyeState represents persistent presentation mode.
-
-VisualResponse represents a temporary visual reaction layered over the persistent state.
-
-MainWindow startup now uses this semantic pipeline rather than assigning EyeState directly.
-
----
-
-# Recent Milestones
-
-## Operation SEMANTICS
-
-Purpose
-
-Separate meaning from rendering.
-
-Outcome
-
-Created the semantic presentation contracts and resolver:
-
-- VisualIntent;
-- VisualImportance;
-- VisualRequest;
-- VisualResponseKind;
-- VisualResponse;
-- VisualResolution;
-- VisualStateResolver.
-
-EyeControl now exposes ApplyVisualRequest.
-
-MainWindow routes Boot and Idle through VisualRequest.
-
-Status
-
-Foundation complete and integrated.
-
----
-
-## Operation AWAKENING
-
-Purpose
-
-Create the canonical ARGUS startup ritual.
-
-Outcome
-
-ARGUS now:
-
-- establishes visual presence;
-- rotates major asymmetric rings through large mechanical arcs;
-- alternates alignment direction;
-- indexes assemblies into position;
-- resolves calibration instrumentation;
-- locks into quiet readiness.
-
-The sequence has been visually validated and is considered a defining part of ARGUS's identity.
-
-Status
-
-Mechanical choreography established.
-
-Energy convergence and final centre bloom remain incomplete.
-
----
-
-## Operation LIFEBLOOD
-
-Purpose
-
-Create independent energy layers for the dominant structural rings.
-
-Current finding
-
-Only the primary fragmented ring currently possesses the established uneven illuminated rendering.
-
-The outer and secondary fragmented rings still lack equivalent independent energy layers.
-
-An attempted outer-ring implementation exposed uncertainty around existing ring helpers and confirmed that the Eye subsystem should be audited before further patching.
-
-Status
-
-In progress.
-
-No further implementation should occur until the Eye energy and pulse code has been cleaned and its responsibilities are explicit.
-
----
-
-# Protected Decisions
-
-## The Eye animates to communicate
-
-No visual behaviour exists solely for decoration.
-
-## Movement belongs to machinery
-
-Mechanical rotation is primarily reserved for initialization and exceptional meaningful events.
-
-## Light belongs to energy
-
-Runtime state should normally be expressed through independent energy layers rather than by moving structural geometry.
-
-## The centre remains empty during Idle
-
-No permanent dot, orb, lens, sphere or reactor object belongs in the centre.
-
-The centre bloom is transient behaviour.
-
-## The Eye is the UI
-
-Where a natural mapping exists, the Eye itself should encode information.
-
-Biological sampling will be the first proof through three retained energy rings for three samples.
-
-## Protect Operation AWAKENING
-
-The startup choreography may be tuned but must not be casually replaced or diluted.
-
----
-
-# Known Issues
-
-## EyeControl responsibility density
-
-EyeControl.xaml.cs currently combines:
-
-- ring construction;
-- glow construction;
-- old pulse infrastructure;
-- boot choreography;
-- semantic request handling;
-- state rendering;
-- calibration and decorative instrumentation helpers.
-
-The file remains functional but is becoming difficult to reason about safely.
-
-Do not split it into new classes during the immediate cleanup.
-
-First organize and remove obsolete responsibilities.
-
-## Legacy primary-ring energy infrastructure
-
-The following concepts require review:
-
-- primary-ring glow collections;
-- primary-ring pulse-halo collections;
-- grouped energy regions;
-- disabled Idle pulse code;
-- CURRENT-era comments and assumptions;
-- helpers that create structure and energy as side effects of one operation.
-
-Some of this code will remain useful.
-
-Some is obsolete.
-
-Do not delete it blindly.
-
-## Energy architecture inconsistency
-
-The primary ring currently receives specialized illuminated construction.
-
-The outer and secondary dominant rings are constructed as ordinary structural rings.
-
-Operation LIFEBLOOD must establish consistent independent structure and energy layers without changing the frozen ring geometry.
-
-## Archive Git status
-
-The audit archive includes `.git`, but extracted files appear modified because of archive or line-ending normalization.
-
-Do not use the extracted archive's Git status as evidence of repository changes.
-
-The working repository should be treated as the source of truth.
-
----
-
-# Next Exact Step
-
-Perform a focused Eye subsystem maintenance flight.
-
-Required sequence:
-
-1. Inspect the current committed EyeControl.xaml.cs from the working repository.
-2. Catalogue every ring collection and state its responsibility.
-3. Catalogue every glow, pulse and animation collection.
-4. Identify which CURRENT-era methods are active, disabled or obsolete.
-5. Remove only confirmed dead experimental code.
-6. Preserve Operation AWAKENING unchanged.
-7. Build and launch.
-8. Confirm the canonical startup sequence remains visually identical.
-9. Commit the cleanup as a standalone checkpoint.
-10. Resume Operation LIFEBLOOD with one independent outer-ring energy layer.
-
-Do not add the centre bloom during this cleanup.
-
-Do not implement Exobiology visuals yet.
-
-Do not introduce another presentation abstraction.
-
----
-
-# Ordered Priorities
-
-1. Audit and stabilize EyeControl internals.
-2. Preserve and document Operation AWAKENING.
-3. Complete independent energy layers for all three dominant rings.
-4. Establish quiet unsynchronized Idle energy.
-5. Implement the temporary centre bloom.
-6. Implement Listening, Thinking and Speaking behaviours.
-7. Implement three-ring biological sampling progress.
-8. Perform a final Eye subsystem maintenance flight.
-
----
-
-# Open Questions
-
-How should the three dominant rings be ordered for biological sampling progress?
-
-Should progress energize rings from outside inward or from inside outward?
-
-How should temporary responses combine with persistent states such as Listening or Speaking?
-
-Should Warning and Critical responses modify hue, brightness, motion, or a controlled combination?
-
-How should speech cadence eventually drive centre bloom intensity without creating distracting visual noise?
-
----
-
-# Repository Status
-
-Current branch
+## Current Branch
 
 `feature/argus-core`
 
-Latest archived commit
+## Last Clean Pushed Checkpoint
 
-`52437a7 checkpoint`
+`7df4930` — `fix: restore exobiology persistence across ARGUS restarts`
 
-Remote tracking branch
+At that checkpoint:
 
-`origin/feature/argus-core`
+- local and remote branches were synchronized;
+- working tree was clean;
+- build succeeded;
+- 35 automated Core tests passed.
 
-Build status
-
-GIG in the working repository before archive creation.
-
-Application status
-
-ARGUS launched successfully.
-
-Canonical startup sequence visually validated.
-
-Test status
-
-Not independently executed during this audit.
-
-Git status
-
-The extracted audit archive reports widespread modifications caused by line-ending or archive normalization.
-
-Verify status in the original working repository before the next commit.
-
-Documentation status
-
-Design doctrine contains the central semantic visual principle.
-
-Roadmap and Session State require the updates recorded in this handover.
-
-# Current Session State
-
-## Active Operation
-
-**Operation FIRST CONTACT**
-
-CORTEX Phase 1 has reached a stable, tested architectural checkpoint.
-
-The project is now pivoting from isolated cognitive architecture work toward the first usable text-based ARGUS interaction.
-
-This is not a throwaway prototype.
-
-FIRST CONTACT will be built as the first production-quality vertical slice of the final ARGUS architecture.
+The working tree has changed since that checkpoint as part of the current
+cleanup operation.
 
 ---
 
-## Current Objective
+# Current Operation
 
-Allow the Commander to interact with ARGUS through typed text inside Mission Control.
+## CLEANUP GATE
 
-The first usable version should:
+The repository audit concluded that ARGUS is moving in the correct architectural
+direction, but accumulated debt should be resolved before further capability is
+added.
 
-- accept typed Commander input;
-- pass that input through the existing CORTEX pipeline;
-- combine interpreted intent with authoritative operational context;
-- produce deterministic judgement;
-- generate an ARGUS response;
-- display conversation history;
-- expose useful cognition diagnostics during development;
-- preserve clean boundaries for future local-model and voice integration.
+Current ordered priorities:
 
-The immediate goal is a usable text conversation loop.
-
-Voice remains a future presentation/input channel and must not be required for FIRST CONTACT.
+1. Finish Operation PERSISTENCE II.
+2. Remove repository investigation debris.
+3. Reconcile active documentation with implementation reality.
+4. Fix the confirmed Mission Control conversation-layout defect.
+5. Begin Operation CONSTRUCTION.
+6. Reduce MainWindow orchestration at an appropriate architectural seam.
+7. Resume capability expansion only after these boundaries are stable.
 
 ---
 
-## Completed CORTEX Foundation
+# Completed During Current Cleanup
 
-### Doctrine
+## Operation PERSISTENCE II
 
-The following governing documents now define ARGUS cognition and behaviour:
+Status: COMPLETE.
 
-- `Architecture_Principles.md`
-- `ARGUS_PERSONALITY.md`
-- `ARGUS_JUDGEMENT.md`
-- `ARGUS_FLIGHT_MANUAL.md`
-- `CORTEX_ARCHITECTURE.md`
+The previous restart-recovery implementation used:
 
-Key governing chain:
+`maximumJournalCount: 2`
 
-```text
-Perception
-→ Understanding
-→ Judgement
-→ Expression
-→ Presentation
+That was sufficient for the original live test but did not represent the actual
+persistence requirement.
 
-Current git branch feature/mc-004-commander-state
-git status clean
-
-
-### Cognition structure — current constraint
-
-The current Cognition folder structure is considered healthy but provisional.
-
-- `Understanding`, `Judgement`, `Information`, and `Communication` currently represent real responsibilities proven by implemented scenarios.
-- The filesystem must not be treated as doctrine: a folder exists because behaviour exists, not because an architectural diagram contains a noun.
-- `Concepts/` is being watched for "junk drawer" growth. Shared cognitive vocabulary may remain there, but contracts that become clearly owned by a subsystem should eventually move beside that subsystem.
-- Do not add new production folders casually. New boundaries must be justified by accepted real-world gameplay scenarios.
-- Before wiring Mission Control UI into Cognition, introduce one Core-level entry point responsible for routing Commander utterances through the appropriate proven cognition path.
-- `MainWindow` / Mission Control presentation must not decide whether a request is informational or operational.
-
-
-## Operation FIRST CONTACT — C-001 COMPLETE
-
-### Milestone
-
-ARGUS has produced his first live cognition response derived from actual Elite Dangerous game state.
-
-Live cockpit proof:
-
-CMDR > how many samples left?
-ARGUS > 2 samples remaining.
-
-This response was produced after the Commander collected the first sample of an active exobiology species in Elite Dangerous. ARGUS consumed the resulting live journal state and correctly resolved that 2 of 3 samples remained.
-
-C-001 is therefore considered functionally complete.
-
-### Proven live path
-
-Elite Dangerous journal
-→ CommanderBriefingService
-→ authoritative CommanderState
-→ CognitivePipeline
-→ Understanding
-→ InformationResolver
-→ InformationExpression
-→ Mission Control conversation UI
-
-Mission Control presentation does not determine the meaning of the request, resolve game facts, or construct the response.
-
-### Cognition additions
-
-Current Cognition structure includes:
-
-- Understanding — interprets Commander language.
-- Judgement — evaluates operational intent against authoritative facts.
-- Information — resolves requested factual information from authoritative state.
-- Communication — expresses resolved meaning for the Commander.
-- CognitivePipeline — Core-level entry point/coordinator for Commander language.
-
-CognitivePipeline currently supports the proven C-001 informational path. Additional routing paths should only be added when accepted scenarios require them.
-
-### State ownership
-
-CommanderBriefingService remains the owner of the CommanderState reconstructed from journal history.
-
-It now exposes the latest reconstructed state through a read-only service property:
-
-`CommanderBriefingService.State`
-
-Cognition consumes this authoritative state directly rather than reconstructing facts from CommanderBriefing presentation strings.
-
-Do not create a second CommanderState in Mission Control and do not make CommanderBriefing a source of cognitive truth.
-
-### Exobiology progress
-
-Exobiology sampling progress is represented structurally through ExobiologySampleProgress rather than parsing presentation text such as "1 of 3".
-
-Current journal interpretation:
-
-- Log → 1 of 3
-- Sample → 2 of 3
-- Analyse → 3 of 3
-- otherwise → Unknown
-
-A fresh live ScanOrganic event was successfully observed during FIRST CONTACT and propagated through the system.
-
-### Mission Control integration
-
-ConversationInputOverlay still owns text entry.
-
-MainWindow receives submitted Commander text and delegates cognition to:
-
-`CognitivePipeline.Process(commanderText, _briefingService.State)`
-
-MainWindow then renders the returned response.
-
-MainWindow must remain presentation/orchestration only. It must not decide whether a request is informational or operational.
-
-The previous placeholder response:
-
-`Ready, Commander.`
-
-has been removed from the submitted-message path.
+ARGUS must be able to recover the newest relevant persistent exobiology
+knowledge even when that evidence exists more than two Elite journal files in
+the past.
 
 ### Current behaviour
 
-Recognized C-001 request:
+Journal history discovery now:
+
+1. Starts at the newest Elite journal.
+2. Searches backward through journal files.
+3. Stops after including the newest journal containing `ScanOrganic`.
+4. Returns the selected journal history in chronological order.
+5. Allows normal reconstruction to recover the newest relevant biological
+   knowledge.
+
+Production no longer depends on an arbitrary two-journal limit.
+
+### Regression coverage
+
+Verified:
+
+- biological evidence can be recovered across multiple newer journals;
+- historical 2/3 progress reconstructs correctly;
+- completed 3/3 progress remains completed;
+- newer biological species/progress takes precedence over older biological
+  history;
+- older biological history beyond the newest relevant biological journal is
+  not unnecessarily included.
+
+Current Core regression result:
+
+**39 tests passed, 0 failed.**
+
+Build: GIG.
+
+Tests: GIG.
+
+---
+
+# Repository Cleanup
+
+Completed:
+
+- `before-stateless.txt` removed.
+- `after-stateless.txt` removed.
+- Confirmed `build.log` is not tracked.
+- VS Code default build task now builds the authoritative solution:
+  `src/Argus.slnx`.
+- Added an explicit ARGUS Core test task.
+- `docs/GIT_WORKFLOW.md` now records the working repository ZIP/archive command.
+- `docs/TODO.md` has been replaced with an actionable engineering backlog.
+- README has been expanded into an actual project entry point.
+
+Do not restore investigation artifacts merely for historical reference.
+Git history already provides that history.
+
+---
+
+# Current Architecture
+
+## Journal
+
+Journal infrastructure belongs to `Argus.Core`.
+
+Relevant components include:
+
+- `JournalLocator`
+- `JournalReader`
+- `JournalHistoryReader`
+
+`JournalLocator` no longer belongs to Mission Control presentation/services.
+
+Historical journal recovery exists to reconstruct relevant knowledge across
+ARGUS restarts.
+
+---
+
+## State
+
+`CommanderState` represents authoritative semantic Commander/game state.
+
+Cognition consumes structured state directly.
+
+Do not create parallel state inside Mission Control.
+
+Do not use `CommanderBriefing` presentation strings as cognitive truth.
+
+---
+
+## CommanderBriefingService
+
+`CommanderBriefingService` remains a responsibility hotspot.
+
+It currently participates in several concerns including:
+
+- journal-event interpretation;
+- state reconstruction;
+- state mutation;
+- persistent exobiology knowledge;
+- briefing/presentation projection.
+
+Do not add broad new journal-event capability to this service before Operation
+CONSTRUCTION.
+
+Persistent knowledge, reconstruction and presentation need clearer ownership.
+
+---
+
+## Cognition
+
+Current Cognition areas include:
+
+- Understanding
+- Information
+- Judgement
+- Communication
+- Concepts
+- `CognitivePipeline`
+
+These currently represent real implemented responsibilities.
+
+The filesystem is not doctrine.
+
+Do not create additional Cognition folders merely because an architectural noun
+exists.
+
+`Concepts/` should continue to be watched for junk-drawer growth, but should not
+be reorganized without an earned ownership boundary.
+
+---
+
+## Situation
+
+`Situation.cs` remains an intentional placeholder for future Operation CONTEXT.
+
+Its breadcrumb comments are deliberate.
+
+Do not remove it as dead code and do not prematurely implement CONTEXT during
+the cleanup gate.
+
+---
+
+# Proven Cognition
+
+ARGUS has completed the FIRST CONTACT vertical slice.
+
+Live cockpit proof established:
+
+Commander language
+→ CognitivePipeline
+→ Understanding
+→ authoritative CommanderState
+→ information/judgement
+→ Communication
+→ Mission Control response
+
+Examples already proven include:
 
 `how many samples left?`
 
-Known active progress produces responses such as:
+with known biological progress producing contextual answers such as:
 
-`2 samples remaining.`
+`One sample remaining.`
 
-When the request is understood but authoritative information is unavailable:
+Operational cognition has also been proven with contextual docking behaviour.
 
-`Information unavailable.`
+Mission Control must remain presentation/orchestration rather than becoming the
+owner of request meaning or operational judgement.
 
-When the request itself is not currently understood:
+---
 
-`I don't understand that yet.`
+# Proven Persistence
 
-These are intentionally distinct states.
+Exobiology state has been live verified across:
 
-Do not expand natural-language coverage by accumulating large lists of hard-coded phrase variants. Broader language understanding belongs to the future language/LLM architecture.
+- unrelated state changes;
+- Elite shutdown;
+- Elite restart;
+- ARGUS restart.
 
-### Architecture watchpoints
+A live 2/3 biological sample state successfully reconstructed after ARGUS
+restart and produced:
 
-The Cognition filesystem is healthy but provisional.
+`One sample remaining.`
 
-The filesystem must not become doctrine. Responsibilities earn boundaries; diagrams do not.
+Operation PERSISTENCE II subsequently removed the arbitrary two-journal recovery
+limit and added regression coverage for deeper history.
 
-`Concepts/` should be watched for junk-drawer growth. Shared cognitive vocabulary may remain there, but contracts that become clearly owned by a subsystem may eventually move beside that subsystem.
+---
 
-Do not reorganize Concepts prematurely.
+# Mission Control
 
-Do not add production folders simply because a new architectural noun appears.
+Mission Control currently provides:
 
-Information and Communication currently represent proven responsibilities, but should not yet be treated as immutable permanent architectural pillars.
+- ARGUS Eye presentation;
+- Commander text input;
+- conversation history;
+- cognition integration;
+- journal polling/orchestration;
+- briefing/state presentation.
 
-### Tests
+`MainWindow.xaml.cs` is now a responsibility hotspot.
 
-25 automated tests passing.
+Do not expand its responsibilities casually.
 
-Build: GIG.
-Tests: GIG.
-Live cockpit validation: GIG.
+A future cleanup should extract responsibilities only when a clear ownership
+boundary has been established.
 
-### FIRST CONTACT result
+---
 
-C-001 successfully demonstrated the first complete vertical cognition slice:
+# Confirmed Defect
 
-Commander language
-→ understanding
-→ authoritative live game knowledge
-→ factual resolution
-→ communication
-→ visible ARGUS response
+## Conversation transcript/input overlap
 
-This is the first demonstrated case of ARGUS answering a Commander question from actual Elite Dangerous state rather than from placeholder/scripted UI behaviour.
+Live testing confirmed that sufficiently long conversation history can
+render/scroll underneath the conversation input overlay.
 
-### Next architectural step
+This is a real presentation defect.
 
-Do not immediately broaden the interpreter.
+It is the next user-visible issue to fix after documentation reconciliation.
 
-With C-001 complete, choose the next accepted real-world Commander scenario and use it to extend CognitivePipeline naturally.
+Do not confuse this with cognition behaviour.
 
-The operational Judgement path already exists independently and has integration coverage, but it has not yet been routed through CognitivePipeline.
+---
 
-A future scenario should earn that routing rather than adding it speculatively.
+# Eye Status
 
-### Development routine
+The ARGUS Eye has an established visual identity and semantic presentation
+architecture.
 
-For each code change:
+Operation AWAKENING startup choreography is considered intentional and should
+not be casually replaced.
+
+`EyeControl.xaml.cs` is large, but size alone is not justification for
+refactoring it during the current cleanup.
+
+Do not perform opportunistic Eye restructuring while fixing unrelated Core or
+Mission Control issues.
+
+Future visual work should preserve the established Eye identity.
+
+---
+
+# Deferred Work
+
+Deferred work is tracked in `docs/TODO.md`.
+
+Major deferred operations include:
+
+- Operation CONSTRUCTION
+- Operation CONTEXT
+- expanded journal coverage
+- Operation VOICE
+- broader OVERLAY development
+- Operation PERSONALITY
+- ARGUS session launcher
+
+Deferral must remain intentional.
+
+Each deferred capability should have a reason and a condition for
+reconsideration in the active backlog.
+
+---
+
+# Development Routine
+
+For code changes:
 
 EDIT
 → SAVE
-→ COMPILE / check IDE diagnostics
+→ CHECK IDE DIAGNOSTICS
 → BUILD
 → TEST
 → GIG
 
-### Parked future capability — ARGUS session launcher
+Authoritative solution build:
 
-TODO already records the proposed ARGUS-first session flow:
+`dotnet build ./src/Argus.slnx`
 
-ARGUS boots
-→ Operation ARISE completes
-→ contextual launch control appears when Elite is not running
-→ Commander selects launch
-→ ARGUS launches Elite through the configured platform
-→ Elite/session detection
-→ normal ARGUS operation
+Authoritative Core test command:
 
-Working launch-control text:
+`dotnet test ./tests/Argus.Core.Tests/Argus.Core.Tests.csproj`
 
-`EXPLORE THE STARS`
+VS Code `Ctrl+Shift+B` is configured to build the solution rather than only the
+Mission Control project.
 
-For Steam installations, investigate supported Steam/Frontier launch mechanisms before considering launcher UI automation.
+---
 
-Do not automate credentials, 2FA, account linking, or security/consent actions.
+# End-of-Session Protocol
+
+Before ending an ARGUS coding session:
+
+1. Build the authoritative solution.
+2. Run the Core regression suite.
+3. Update this Session State with:
+   - current branch;
+   - completed work;
+   - architectural decisions;
+   - known issues;
+   - exact next step;
+   - build/test status.
+4. Run `git status`.
+5. Review all staged changes.
+6. Commit with a descriptive message.
+7. Push.
+8. Verify local and remote branch state.
+
+Do not leave the next Mission Control dependent on chat history.
+
+---
+
+
+## Documentation Reconciliation
+
+Status: COMPLETE.
+
+The Doctrine continuity package has been audited and reconciled.
+
+Completed:
+
+- removed stale implementation/progress material from enduring doctrine;
+- clarified the Doctrine directory as the Mission Control continuity package;
+- separated current state, roadmap, historical record, research and doctrine responsibilities;
+- preserved CARTOGRAPHER as a frozen architectural study;
+- preserved CARTOGRAPHER research as its historical investigation record;
+- formalized CORTEX_PROGRESS as the proven cognitive competency ledger;
+- removed empty COGNITIVE_SESSIONS.md and SCRATCHPAD.md;
+- classified COMMANDER_LOG.md as historical development record;
+- reconciled Architecture with CARTOGRAPHER knowledge semantics;
+- reconciled CORTEX, Judgement, Personality, Design and Flight Manual responsibility boundaries.
+
+Documentation should now distinguish clearly between enduring principles, current
+engineering state, future direction, historical development and research.
+
+# Next Exact Step
+
+Fix the confirmed Mission Control conversation transcript/input overlap defect.
+
+Do not begin Operation CONSTRUCTION until that presentation defect is resolved
+and the resulting checkpoint is green.
+
+After the UI defect is resolved:
+
+Begin **Operation CONSTRUCTION**.
+
+Primary CONSTRUCTION objective:
+
+Separate reconstruction, persistent knowledge and presentation responsibilities
+that currently accumulate inside `CommanderBriefingService`.
+
+Do not expand journal coverage before that boundary is established.
