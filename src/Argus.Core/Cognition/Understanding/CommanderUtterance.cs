@@ -1,17 +1,12 @@
 namespace Argus.Core.Cognition.Understanding;
-
-/// <summary>
-/// Operation UNDERSTANDING:
-///
-/// Represents a Commander utterance exactly as received by ARGUS.
-///
-/// The utterance is intentionally unprocessed.
-/// No interpretation or judgement has yet occurred.
-///
-/// Future sources may include:
-/// - speech recognition
-/// - typed chat
-/// - future external interfaces
-/// </summary>
+// NOTE:
+//
+// CommanderUtterance currently resides within Understanding
+// because it is only consumed there.
+//
+// As the Perception subsystem emerges,
+// reconsider whether this contract should become
+// a Perception output instead.
+//
 public sealed record CommanderUtterance(
     string Text);
