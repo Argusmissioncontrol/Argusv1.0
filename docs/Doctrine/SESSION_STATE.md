@@ -2,6 +2,30 @@
 
 ---
 
+## Session Outcome
+
+### Status
+
+🟢 Stable checkpoint reached.
+
+### Completed
+
+- Established the first CORTEX pipeline.
+- Introduced the Understanding room.
+- Implemented the first deterministic `IntentInterpreter`.
+- Added `JudgementContextBuilder`.
+- Added `OperationalFacts`.
+- Verified unit and pipeline tests.
+- Reorganized the test project to mirror the cognitive architecture.
+- CORTEX Phase 1 declared stable.
+
+### Next Operation
+
+Operation FIRST CONTACT
+
+Implement the first interactive text conversation with ARGUS inside Mission Control.
+---
+
 ## Document Purpose
 
 Records the current engineering state of the ARGUS project.
@@ -389,3 +413,64 @@ Documentation status
 Design doctrine contains the central semantic visual principle.
 
 Roadmap and Session State require the updates recorded in this handover.
+
+# Current Session State
+
+## Active Operation
+
+**Operation FIRST CONTACT**
+
+CORTEX Phase 1 has reached a stable, tested architectural checkpoint.
+
+The project is now pivoting from isolated cognitive architecture work toward the first usable text-based ARGUS interaction.
+
+This is not a throwaway prototype.
+
+FIRST CONTACT will be built as the first production-quality vertical slice of the final ARGUS architecture.
+
+---
+
+## Current Objective
+
+Allow the Commander to interact with ARGUS through typed text inside Mission Control.
+
+The first usable version should:
+
+- accept typed Commander input;
+- pass that input through the existing CORTEX pipeline;
+- combine interpreted intent with authoritative operational context;
+- produce deterministic judgement;
+- generate an ARGUS response;
+- display conversation history;
+- expose useful cognition diagnostics during development;
+- preserve clean boundaries for future local-model and voice integration.
+
+The immediate goal is a usable text conversation loop.
+
+Voice remains a future presentation/input channel and must not be required for FIRST CONTACT.
+
+---
+
+## Completed CORTEX Foundation
+
+### Doctrine
+
+The following governing documents now define ARGUS cognition and behaviour:
+
+- `Architecture_Principles.md`
+- `ARGUS_PERSONALITY.md`
+- `ARGUS_JUDGEMENT.md`
+- `ARGUS_FLIGHT_MANUAL.md`
+- `CORTEX_ARCHITECTURE.md`
+
+Key governing chain:
+
+```text
+Perception
+→ Understanding
+→ Judgement
+→ Expression
+→ Presentation
+
+Current git branch feature/mc-004-commander-state
+git status clean

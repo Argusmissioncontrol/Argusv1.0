@@ -4,11 +4,15 @@ using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
 using System.Windows.Threading;
+using System.Windows.Input;
 using Argus.Core;
 using Argus.Core.Journal;
 using Argus.MissionControl.Controls;
 using Argus.MissionControl.Presentation;
 using Argus.MissionControl.Services;
+using System.Windows.Media;
+using System.Windows.Controls;
+
 
 namespace Argus.MissionControl.Views;
 
@@ -40,6 +44,34 @@ public partial class MainWindow : Window
     private const uint SwpNoMove = 0x0002;
     private const uint SwpNoZOrder = 0x0004;
     private const uint SwpFrameChanged = 0x0020;
+
+    // Operation FIRST CONTACT:
+    //
+    // Temporary presentation-state flag for switching between
+    // the Eye and the future conversation surface.
+    //
+    // This remains intentionally simple until additional
+    // presentation modes prove that a dedicated enum is required.
+    private bool _isConversationMode;
+
+    // Operation FIRST CONTACT:
+    //
+    // Initial conversation acknowledgements.
+    //
+    // These lines are intentionally brief and restrained.
+    // Opening-line selection belongs to presentation for this prototype.
+    // A later Expression subsystem may select context-aware openings.
+    private static readonly string[] ConversationOpeningLines =
+    [
+        "Ready, Commander.",
+    "Go ahead.",
+    "Ready.",
+    "Standing by.",
+    "I'm here.",
+    "What've you got?"
+    ];
+
+    private bool _hasOpenedConversation;
 
     private IntPtr _windowHandle;
 
@@ -157,6 +189,212 @@ public partial class MainWindow : Window
                 VisualImportance.Normal));
     }
 
+
+    public void ToggleConversationMode()
+    {
+        _isConversationMode =
+            !_isConversationMode;
+
+        ArgusEye.Visibility =
+            _isConversationMode
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+
+        ConversationPanel.Visibility =
+            _isConversationMode
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+        if (_isConversationMode)
+        {
+            DisableClickThrough();
+
+            if (_isConversationMode)
+{
+    DisableClickThrough();
+
+    AddInitialConversationOpening();
+
+    Activate();
+
+            Activate();
+
+            Dispatcher.BeginInvoke(
+                () =>
+                {
+                    ConversationInput.Focus();
+                    Keyboard.Focus(ConversationInput);
+                },
+                DispatcherPriority.Input);
+        }
+        else
+        {
+            ConversationInput.Clear();
+
+            EnableClickThrough();
+        }
+    }
+    }
+
+private void AddInitialConversationOpening()
+{
+    if (_hasOpenedConversation)
+    {
+        return;
+    }
+
+    _hasOpenedConversation = true;
+
+    string openingLine =
+        ConversationOpeningLines[
+            Random.Shared.Next(
+                ConversationOpeningLines.Length)];
+
+    AddConversationMessage(
+        speaker: "ARGUS",
+        text: openingLine,
+        speakerBrush: "#6EEBFF");
+}
+
+    private void ConversationInput_KeyDown(
+        object sender,
+        KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter)
+        {
+            return;
+        }
+
+        e.Handled = true;
+
+        SendPrototypeConversationMessage();
+    }
+
+    private void ConversationSendButton_Click(
+        object sender,
+        RoutedEventArgs e)
+    {
+        SendPrototypeConversationMessage();
+    }
+
+    private void SendPrototypeConversationMessage()
+    {
+        string commanderText =
+            ConversationInput.Text.Trim();
+
+        if (string.IsNullOrWhiteSpace(
+                commanderText))
+        {
+            return;
+        }
+
+        AddConversationMessage(
+            speaker: "CMDR",
+            text: commanderText,
+            speakerBrush: "#8CA3B5");
+
+        ConversationInput.Clear();
+
+        AddConversationMessage(
+            speaker: "ARGUS",
+            text: "Ready, Commander.",
+            speakerBrush: "#6EEBFF");
+
+        ConversationInput.Focus();
+    }
+
+    private void AddConversationMessage(
+    string speaker,
+    string text,
+    string speakerBrush)
+{
+    bool shouldAutoScroll =
+        ConversationScrollViewer.ScrollableHeight -
+        ConversationScrollViewer.VerticalOffset <
+        24;
+
+    var messageRow = new Grid
+    {
+        Margin = new Thickness(
+            0,
+            2,
+            0,
+            2)
+    };
+
+    messageRow.ColumnDefinitions.Add(
+        new ColumnDefinition
+        {
+            Width = new GridLength(58)
+        });
+
+    messageRow.ColumnDefinitions.Add(
+        new ColumnDefinition
+        {
+            Width = new GridLength(
+                1,
+                GridUnitType.Star)
+        });
+
+    var speakerText = new TextBlock
+    {
+        Text = $"{speaker} >",
+        Foreground =
+            new System.Windows.Media.BrushConverter()
+                .ConvertFromString(speakerBrush)
+                as System.Windows.Media.Brush
+            ?? System.Windows.Media.Brushes.White,
+
+        FontFamily =
+            new System.Windows.Media.FontFamily(
+                "Consolas"),
+
+        FontSize = 11,
+        FontWeight = FontWeights.SemiBold,
+        VerticalAlignment = VerticalAlignment.Top
+    };
+
+    var messageText = new TextBlock
+    {
+        Text = text,
+        Foreground =
+            new System.Windows.Media.BrushConverter()
+                .ConvertFromString("#E8F4FA")
+                as System.Windows.Media.Brush
+            ?? System.Windows.Media.Brushes.White,
+
+        FontFamily =
+            new System.Windows.Media.FontFamily(
+                "Consolas"),
+
+        FontSize = 12,
+        TextWrapping = TextWrapping.Wrap
+    };
+
+    Grid.SetColumn(
+        speakerText,
+        0);
+
+    Grid.SetColumn(
+        messageText,
+        1);
+
+    messageRow.Children.Add(
+        speakerText);
+
+    messageRow.Children.Add(
+        messageText);
+
+    ConversationHistory.Children.Add(
+        messageRow);
+
+    if (shouldAutoScroll)
+    {
+        Dispatcher.BeginInvoke(
+            ConversationScrollViewer.ScrollToEnd,
+            DispatcherPriority.Background);
+    }
+}
     private void PositionOverlayControls()
     {
         if (_overlayControls is null)
@@ -177,6 +415,32 @@ public partial class MainWindow : Window
             Top + topInset;
     }
 
+    private void DisableClickThrough()
+    {
+        var currentStyle = GetWindowLongPtr64(
+            _windowHandle,
+            GwlExStyle).ToInt64();
+
+        currentStyle &= ~WsExTransparent;
+        currentStyle &= ~WsExNoActivate;
+
+        SetWindowLongPtr64(
+            _windowHandle,
+            GwlExStyle,
+            new IntPtr(currentStyle));
+
+        SetWindowPos(
+            _windowHandle,
+            IntPtr.Zero,
+            0,
+            0,
+            0,
+            0,
+            SwpNoMove |
+            SwpNoSize |
+            SwpNoZOrder |
+            SwpFrameChanged);
+    }
     private void EnableClickThrough()
     {
         var currentStyle = GetWindowLongPtr64(
