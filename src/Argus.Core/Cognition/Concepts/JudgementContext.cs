@@ -17,3 +17,5 @@ public sealed record JudgementContext(
     TargetClarity TargetClarity,
     ProcedureAvailability ProcedureAvailability,
     OperationalSafety OperationalSafety);
+
+    
