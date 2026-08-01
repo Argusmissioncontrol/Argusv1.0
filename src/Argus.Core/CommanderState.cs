@@ -9,7 +9,8 @@ public class CommanderState
     public string Species { get; set; } = CommanderBriefing.Unknown;
 
 
-    public string Progress { get; set; } = CommanderBriefing.Unknown;
+    public ExobiologySampleProgress SampleProgress { get; set; } =
+     ExobiologySampleProgress.Unknown;
 
     public string CurrentSystem { get; set; } = CommanderBriefing.Unknown;
 
@@ -30,11 +31,11 @@ public class CommanderState
             : species;
     }
 
-    public void SetProgress(string progress)
+    public void SetSampleProgress(
+    ExobiologySampleProgress progress)
     {
-        Progress = string.IsNullOrWhiteSpace(progress)
-            ? CommanderBriefing.Unknown
-            : progress;
+        SampleProgress =
+            progress ?? ExobiologySampleProgress.Unknown;
     }
 
     public void SetStatus(CommanderStatus status)

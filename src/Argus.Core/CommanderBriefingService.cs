@@ -8,6 +8,20 @@ public class CommanderBriefingService
     private CommanderBriefing _briefing = new();
     private CommanderState _state = new();
     private bool _activityResolved;
+    /// <summary>
+    /// Operation STATE OWNERSHIP:
+    ///
+    /// Exposes the authoritative Commander state reconstructed by
+    /// the most recent journal build.
+    ///
+    /// Consumers may observe this state but ownership remains with
+    /// CommanderBriefingService.
+    ///
+    /// Cognition should reason from this authoritative state rather
+    /// than reverse-engineering presentation values from
+    /// CommanderBriefing.
+    /// </summary>
+    public CommanderState State => _state;
 
     public CommanderBriefing Build(IEnumerable<string> journalLines)
     {
@@ -62,8 +76,8 @@ public class CommanderBriefingService
             && _briefing.Location != CommanderBriefing.Unknown
             && _briefing.System != CommanderBriefing.Unknown
             && _briefing.Activity != CommanderBriefing.Unknown
-            && _briefing.Species != CommanderBriefing.Unknown
-            && _briefing.Progress != CommanderBriefing.Unknown;
+            && _state.Species != CommanderBriefing.Unknown
+            && _state.SampleProgress.IsKnown;
     }
 
     private void DispatchEvent(string eventName, JsonElement root)
@@ -393,8 +407,10 @@ public class CommanderBriefingService
     private void ProcessSellOrganicData()
     {
         SetActivity(CommanderActivity.Idle);
-        _briefing.Species = "Completed";
-        _briefing.Progress = "Sold";
+
+        _state.SetSpecies("Completed");
+        _state.SetSampleProgress(
+            ExobiologySampleProgress.Unknown);
     }
 
     private void ProcessScanOrganic(
@@ -409,22 +425,38 @@ public class CommanderBriefingService
         SetStatusIfUnknown(CommanderStatus.OnFoot);
         SetSurfaceLocationIfUnknown(root);
 
-        if (_briefing.Species == CommanderBriefing.Unknown &&
-            TryGetString(root, "Species_Localised", out var species))
+        if (_state.Species == CommanderBriefing.Unknown &&
+     TryGetString(root, "Species_Localised", out var species))
         {
-            _briefing.Species = species;
+            _state.SetSpecies(species);
         }
 
-        if (_briefing.Progress == CommanderBriefing.Unknown &&
-            TryGetString(root, "ScanType", out var scanType))
+        if (!_state.SampleProgress.IsKnown &&
+    TryGetString(root, "ScanType", out var scanType))
         {
-            _briefing.Progress = scanType switch
-            {
-                "Log" => "1 of 3",
-                "Sample" => "2 of 3",
-                "Analyse" => "3 of 3",
-                _ => CommanderBriefing.Unknown
-            };
+            ExobiologySampleProgress progress =
+     scanType switch
+     {
+         "Log" =>
+             new ExobiologySampleProgress(
+                 Completed: 1,
+                 Required: 3),
+
+         "Sample" =>
+             new ExobiologySampleProgress(
+                 Completed: 2,
+                 Required: 3),
+
+         "Analyse" =>
+             new ExobiologySampleProgress(
+                 Completed: 3,
+                 Required: 3),
+
+         _ =>
+             ExobiologySampleProgress.Unknown
+     };
+
+            _state.SetSampleProgress(progress);
         }
     }
 
@@ -596,8 +628,10 @@ public class CommanderBriefingService
 
         _briefing.Location = _state.Location;
 
-        // Species and Progress still use legacy briefing ownership.
-        // Project them only after all writes have migrated to CommanderState.
+        _briefing.Species = _state.Species;
+        _briefing.Progress =
+    FormatSampleProgress(
+        _state.SampleProgress);
     }
 
     private void SetStatus(CommanderStatus status)
@@ -628,16 +662,39 @@ public class CommanderBriefingService
         };
     }
 
-    private static string FormatActivity(CommanderActivity activity)
+    private static string FormatActivity(
+    CommanderActivity activity)
     {
         return activity switch
         {
-            CommanderActivity.BiologicalSampling => "Biological sampling",
-            CommanderActivity.MaterialProspecting => "Material prospecting",
-            CommanderActivity.Jumping => "Jumping",
-            CommanderActivity.InTransit => "In Transit",
-            CommanderActivity.Idle => "Idle",
-            _ => CommanderBriefing.Unknown
+            CommanderActivity.BiologicalSampling =>
+                "Biological sampling",
+
+            CommanderActivity.MaterialProspecting =>
+                "Material prospecting",
+
+            CommanderActivity.Jumping =>
+                "Jumping",
+
+            CommanderActivity.InTransit =>
+                "In Transit",
+
+            CommanderActivity.Idle =>
+                "Idle",
+
+            _ =>
+                CommanderBriefing.Unknown
         };
+    }
+
+    private static string FormatSampleProgress(
+    ExobiologySampleProgress progress)
+    {
+        if (!progress.IsKnown)
+        {
+            return CommanderBriefing.Unknown;
+        }
+
+        return $"{progress.Completed} of {progress.Required}";
     }
 }

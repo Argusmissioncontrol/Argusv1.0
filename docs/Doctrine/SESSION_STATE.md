@@ -474,3 +474,15 @@ Perception
 
 Current git branch feature/mc-004-commander-state
 git status clean
+
+
+### Cognition structure — current constraint
+
+The current Cognition folder structure is considered healthy but provisional.
+
+- `Understanding`, `Judgement`, `Information`, and `Communication` currently represent real responsibilities proven by implemented scenarios.
+- The filesystem must not be treated as doctrine: a folder exists because behaviour exists, not because an architectural diagram contains a noun.
+- `Concepts/` is being watched for "junk drawer" growth. Shared cognitive vocabulary may remain there, but contracts that become clearly owned by a subsystem should eventually move beside that subsystem.
+- Do not add new production folders casually. New boundaries must be justified by accepted real-world gameplay scenarios.
+- Before wiring Mission Control UI into Cognition, introduce one Core-level entry point responsible for routing Commander utterances through the appropriate proven cognition path.
+- `MainWindow` / Mission Control presentation must not decide whether a request is informational or operational.

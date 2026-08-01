@@ -54,3 +54,7 @@ Commander Notes
 - Green search routes often led to new biological discoveries.
 - Purple markers proved useful for identifying different genera during manual surveying.
 - Planet successfully used to validate ARGUS exobiology workflow and search methodology.
+
+
+
+### Preserve Argus.Modules.Exobiology. Current codex.md becomes an Exobiology Field Log. Future structured Codex data will contain authoritative biological knowledge; field observations remain separately attributable and may later enrich ARGUS's reasoning.

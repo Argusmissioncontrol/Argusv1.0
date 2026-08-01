@@ -329,5 +329,70 @@ public class CommanderBriefingServiceTests
         Assert.Equal("Unknown", second.Species);
         Assert.Equal("Unknown", second.Progress);
     }
+    [Fact]
+    public void Build_ReportsFirstExobiologySampleProgress()
+    {
+        var journal = new[]
+        {
+        """
+        {
+            "event":"ScanOrganic",
+            "Species_Localised":"Test Species",
+            "ScanType":"Log"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("Test Species", briefing.Species);
+        Assert.Equal("1 of 3", briefing.Progress);
+    }
+
+    [Fact]
+    public void Build_ReportsSecondExobiologySampleProgress()
+    {
+        var journal = new[]
+        {
+        """
+        {
+            "event":"ScanOrganic",
+            "Species_Localised":"Test Species",
+            "ScanType":"Sample"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("Test Species", briefing.Species);
+        Assert.Equal("2 of 3", briefing.Progress);
+    }
+
+    [Fact]
+    public void Build_ReportsCompletedExobiologySampleProgress()
+    {
+        var journal = new[]
+        {
+        """
+        {
+            "event":"ScanOrganic",
+            "Species_Localised":"Test Species",
+            "ScanType":"Analyse"
+        }
+        """
+    };
+
+        var service = new CommanderBriefingService();
+
+        var briefing = service.Build(journal);
+
+        Assert.Equal("Test Species", briefing.Species);
+        Assert.Equal("3 of 3", briefing.Progress);
+    }
 }
 

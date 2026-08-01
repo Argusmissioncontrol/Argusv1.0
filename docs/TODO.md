@@ -142,3 +142,17 @@ Dry humour.
 Timing.
 Silence.
 Presence.
+
+### Future capability — ARGUS session launcher
+
+ARGUS should be the natural entry point into an Elite Dangerous session.
+
+After Operation ARISE reaches Ready, when Elite Dangerous is not already running, the Eye may expose a contextual launch control beneath it (working text: "EXPLORE THE STARS").
+
+Selecting it should delegate to an ARGUS-owned launch service rather than launching Elite directly from Mission Control presentation code.
+
+The implementation should support configurable launch methods/targets rather than assuming one machine-specific executable path.
+
+When Elite is detected as active, the launch control should disappear and ARGUS should transition into normal session operation.
+
+Do not introduce button-text randomization in the first implementation.

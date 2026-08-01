@@ -11,6 +11,7 @@ using Argus.MissionControl.Presentation;
 using Argus.MissionControl.Services;
 using System.Windows.Media;
 using System.Windows.Controls;
+using Argus.Core.Cognition;
 
 
 namespace Argus.MissionControl.Views;
@@ -28,6 +29,7 @@ public partial class MainWindow : Window
 
     private const bool PrototypeMode = true;
     private readonly CommanderBriefingService _briefingService = new();
+    private readonly CognitivePipeline _cognitivePipeline = new();
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
     private readonly DispatcherTimer _journalTimer = new();
@@ -255,7 +257,7 @@ public partial class MainWindow : Window
             _conversationInputOverlay?.HideInput();
         }
 
-}
+    }
     private void AddInitialConversationOpening()
     {
         if (_hasOpenedConversation)
@@ -277,17 +279,22 @@ public partial class MainWindow : Window
     }
 
     private void ConversationInputOverlay_MessageSubmitted(
-        object? sender,
-        string commanderText)
+    object? sender,
+    string commanderText)
     {
         AddConversationMessage(
             speaker: "CMDR",
             text: commanderText,
             speakerBrush: "#8CA3B5");
 
+        string argusResponse =
+            _cognitivePipeline.Process(
+                commanderText,
+                _briefingService.State);
+
         AddConversationMessage(
             speaker: "ARGUS",
-            text: "Ready, Commander.",
+            text: argusResponse,
             speakerBrush: "#6EEBFF");
     }
 
