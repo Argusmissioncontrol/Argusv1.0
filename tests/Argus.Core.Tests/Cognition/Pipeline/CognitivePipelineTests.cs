@@ -192,4 +192,38 @@ public sealed class CognitivePipelineTests
             "One sample remaining.",
             result.Communication);
     }
+    [Fact]
+    public void Process_DockWhileOnFoot_ReturnsRefuseJudgement()
+    {
+        var state =
+            new CommanderState();
+
+        state.SetStatus(
+            CommanderStatus.OnFoot);
+
+        var pipeline =
+            new CognitivePipeline();
+
+        CognitivePipelineResult result =
+            pipeline.Process(
+                "dock",
+                state);
+
+        Assert.Null(
+            result.Communication);
+
+        Assert.NotNull(
+            result.Judgement);
+
+        Assert.Equal(
+            JudgementOutcome.Refuse,
+            result.Judgement.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Crewmate,
+            result.Judgement.Behaviour);
+
+        Assert.True(
+            result.Judgement.ShouldCommunicate);
+    }
 }

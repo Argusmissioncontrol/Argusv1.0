@@ -78,4 +78,37 @@ public sealed class JudgementEngineTests
         Assert.False(
             result.RequiresImmediateAttention);
     }
+    [Fact]
+    public void Dock_WhenProcedureUnavailable_RefusesAsCrewmate()
+    {
+        var context =
+            new JudgementContext(
+                CommanderIntent: CommanderIntent.Dock,
+                Attention: AttentionTarget.Navigation,
+                TargetClarity: TargetClarity.Clear,
+                ProcedureAvailability:
+                    ProcedureAvailability.Unavailable,
+                OperationalSafety:
+                    OperationalSafety.Unknown);
+
+        var engine =
+            new JudgementEngine();
+
+        JudgementResult result =
+            engine.Evaluate(context);
+
+        Assert.Equal(
+            JudgementOutcome.Refuse,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Crewmate,
+            result.Behaviour);
+
+        Assert.True(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
 }

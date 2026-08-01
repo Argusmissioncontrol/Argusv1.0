@@ -32,6 +32,9 @@ public sealed class CognitivePipeline
     private readonly IntentInterpreter _intentInterpreter =
         new();
 
+    private readonly OperationalFactsBuilder _operationalFactsBuilder =
+new();
+
     private readonly JudgementContextBuilder _judgementContextBuilder =
         new();
 
@@ -41,13 +44,79 @@ public sealed class CognitivePipeline
 
 
     public CognitivePipelineResult Process(
-     string commanderText,
-     CommanderState state)
+    string commanderText,
+    CommanderState state)
     {
-        return Process(
-            commanderText,
-            state,
-            operationalFacts: null);
+        ArgumentException.ThrowIfNullOrWhiteSpace(
+            commanderText);
+
+        ArgumentNullException.ThrowIfNull(
+            state);
+
+        var utterance =
+            new CommanderUtterance(
+                commanderText);
+
+        CommanderRequestInterpretation requestInterpretation =
+            _requestInterpreter.Interpret(
+                utterance);
+
+        if (requestInterpretation.Kind ==
+            CommanderRequestKind.InformationRequest)
+        {
+            InformationResolution resolution =
+                _informationResolver.Resolve(
+                    requestInterpretation.InformationSubject,
+                    state);
+
+            string communication =
+                _informationExpression.Express(
+                    resolution);
+
+            return new CognitivePipelineResult(
+                Communication: communication,
+                Judgement: null);
+        }
+
+        IntentInterpretation intentInterpretation =
+            _intentInterpreter.Interpret(
+                utterance);
+
+        if (intentInterpretation.CandidateIntent ==
+            CommanderIntent.Unknown)
+        {
+            return new CognitivePipelineResult(
+                Communication:
+                    "I don't understand that yet.",
+                Judgement: null);
+        }
+
+        OperationalFacts operationalFacts =
+            _operationalFactsBuilder.Build(
+                intentInterpretation.CandidateIntent,
+                state);
+
+        return ProcessOperationalIntent(
+            intentInterpretation,
+            operationalFacts);
+    }
+
+    private CognitivePipelineResult ProcessOperationalIntent(
+    IntentInterpretation intentInterpretation,
+    OperationalFacts operationalFacts)
+    {
+        JudgementContext context =
+            _judgementContextBuilder.Build(
+                intentInterpretation,
+                operationalFacts);
+
+        JudgementResult judgement =
+            _judgementEngine.Evaluate(
+                context);
+
+        return new CognitivePipelineResult(
+            Communication: null,
+            Judgement: judgement);
     }
 
     public CognitivePipelineResult Process(

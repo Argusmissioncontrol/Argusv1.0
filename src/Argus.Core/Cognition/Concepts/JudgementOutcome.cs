@@ -36,5 +36,8 @@ public enum JudgementOutcome
 
     Interrupt,
 
-    Defer
+    Defer,
+    Refuse
+
 }
+

@@ -47,6 +47,19 @@ public sealed class JudgementEngine
                 RequiresImmediateAttention: false);
         }
 
+        // FM-003 — docking procedure unavailable.
+        if (context.CommanderIntent == CommanderIntent.Dock &&
+            context.Attention == AttentionTarget.Navigation &&
+            context.TargetClarity == TargetClarity.Clear &&
+            context.ProcedureAvailability == ProcedureAvailability.Unavailable)
+        {
+            return new JudgementResult(
+                Outcome: JudgementOutcome.Refuse,
+                Behaviour: BehaviourMode.Crewmate,
+                ShouldCommunicate: true,
+                RequiresImmediateAttention: false);
+        }
+
         // FM-001 — valid docking delegation.
         if (context.CommanderIntent == CommanderIntent.Dock &&
             context.Attention == AttentionTarget.Navigation &&
