@@ -4,13 +4,5 @@ public enum SituationType
 {
     Unknown,
 
-    Travelling,
-
-    Exploring,
-
-    BiologicalSampling,
-
-    ReturningToShip,
-
-    Docked
+    ReturnedToShip
 }

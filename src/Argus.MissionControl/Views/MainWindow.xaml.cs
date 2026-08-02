@@ -13,6 +13,8 @@ using System.Windows.Media;
 using System.Windows.Controls;
 using Argus.Core.Cognition;
 using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Context;
+using Argus.Core.Cognition.Perception;
 
 
 namespace Argus.MissionControl.Views;
@@ -34,6 +36,13 @@ public partial class MainWindow : Window
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
     private readonly DispatcherTimer _journalTimer = new();
+
+    private readonly JournalObservationReader _journalObservationReader;
+    private readonly JournalPerception _journalPerception =
+        new();
+
+    private readonly ContextResolver _contextResolver =
+        new();
 
     private readonly JournalHistoryReader _journalHistoryReader;
 
@@ -113,6 +122,10 @@ public partial class MainWindow : Window
     new JournalHistoryReader(
         _journalLocator,
         _journalReader);
+
+        _journalObservationReader =
+    new JournalObservationReader(
+        _journalLocator);
 
         Loaded += MainWindow_Loaded;
         LocationChanged += (_, _) =>
@@ -480,7 +493,8 @@ public partial class MainWindow : Window
 
     private void CheckJournalDirectory()
     {
-        JournalPathText.Text = "All systems Nominal";
+        JournalPathText.Text =
+            "All systems Nominal";
 
         if (!_journalLocator.JournalDirectoryExists())
         {
@@ -493,20 +507,58 @@ public partial class MainWindow : Window
         StatusText.Text =
             "Autonomous Reconnaissance Guidance Utility System";
 
+        CommanderState previousState =
+            _briefingService.State;
+
+        IReadOnlyList<string> newJournalLines =
+            _journalObservationReader.ReadNewLines();
+
         IReadOnlyList<string> journalLines =
-    _journalHistoryReader.ReadHistoryThroughLatestOrganicEvent();
+            _journalHistoryReader
+                .ReadHistoryThroughLatestOrganicEvent();
 
         var currentBriefing =
             _briefingService.Build(
                 journalLines);
 
-        var mergedBriefing = MergeBriefings(
-            _lastBriefing,
-            currentBriefing);
+        CommanderState currentState =
+            _briefingService.State;
 
-        _lastBriefing = mergedBriefing;
+        var observations =
+            new List<Observation>();
 
-        CommanderBriefingPanel.Briefing = mergedBriefing;
+        foreach (string journalLine in newJournalLines)
+        {
+            Observation? observation =
+                _journalPerception.Perceive(
+                    journalLine);
+
+            if (observation is not null)
+            {
+                observations.Add(
+                    observation);
+            }
+        }
+
+        ContextResolution context =
+            _contextResolver.Resolve(
+                previousState,
+                observations,
+                currentState);
+
+        
+
+
+        var mergedBriefing =
+            MergeBriefings(
+                _lastBriefing,
+                currentBriefing);
+
+        _lastBriefing =
+            mergedBriefing;
+
+        CommanderBriefingPanel.Briefing =
+            mergedBriefing;
     }
 
     private static CommanderBriefing MergeBriefings(

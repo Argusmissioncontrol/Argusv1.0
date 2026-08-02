@@ -39,28 +39,176 @@ cleanup operation.
 
 # Current Operation
 
-## Operation CONTEXT — NEXT
+## Current Checkpoint — Operation CONTEXT
 
-Operation CONSTRUCTION established the state/knowledge/presentation boundaries
-required before ARGUS begins modelling situations.
+### Status
 
-Next engineering direction:
+Operation CONTEXT is active.
 
-1. Begin Operation CONTEXT.
-2. Wake the intentional `Situation.cs` breadcrumb at an earned architectural
-   seam.
-3. Teach ARGUS to represent what is happening, not merely which journal event
-   occurred.
-4. Keep Context dependent on semantic Commander state rather than journal or UI
-   strings.
-5. Reconsider broader journal coverage only through explicit, tested ownership
-   paths.
+Current build/test checkpoint:
 
-Do not treat this ordering as a rigid waterfall.
+- Branch: `feature/argus-core`
+- Build: GREEN
+- Tests: 50 total, 50 succeeded, 0 failed, 0 skipped
+- Live CONTEXT vertical slice: VERIFIED
 
-Journal coverage may expand after CONSTRUCTION where ownership is explicit and
-tested. VOICE remains gated on a useful CONTEXT model. OVERLAY already exists
-and continues to mature as a presentation consumer.
+### Semantic Decisions
+
+CONTEXT began with a deliberate re-evaluation of `Situation`.
+
+Current semantic model:
+
+- State asks: **What is true?**
+- Status asks: **What condition/configuration is the Commander currently in?**
+- Activity asks: **What is the Commander doing?**
+- Context evaluates authoritative facts and recent observations to identify relevant circumstances and transitions.
+- Situation represents a contextual circumstance when one actually exists.
+- Situation is **not State 2**.
+- A Situation is not required to exist at all times.
+- `null` Situation means Context evaluated the circumstances and no Situation applies.
+- `Unknown` remains semantically distinct from no Situation.
+- Context does not determine whether ARGUS should react. That remains Judgement's responsibility.
+
+Doctrine is design guidance rather than immutable authority. Architecture should be challenged against actual Elite telemetry, clear semantic ownership, working behaviour, tests, and live validation before abstractions are introduced.
+
+### Observation / Perception
+
+Introduced the first Perception path.
+
+`Observation` currently preserves:
+
+- journal event name
+- timestamp
+- raw journal evidence
+
+`JournalPerception` converts a raw Elite journal line into an `Observation` without assigning contextual meaning.
+
+Real Elite journal data was inspected during implementation.
+
+Important distinction established:
+
+- `Embark` is an Observation.
+- `ReturnedToShip` is not an Observation.
+- `ReturnedToShip` requires temporal/contextual meaning derived from authoritative State plus the occurrence.
+
+A separate Evidence implementation was considered because Doctrine describes Observation → Evidence, but deliberately NOT introduced yet. It must earn implementation through an actual requirement rather than being created solely because Doctrine names the layer.
+
+### First Context Vertical Slice
+
+Introduced `ContextResolver`.
+
+Current input contract:
+
+- previous authoritative `CommanderState`
+- batch of recent `Observation` instances
+- current authoritative `CommanderState`
+
+First supported Situation:
+
+`ReturnedToShip`
+
+Established when:
+
+- previous Status = `OnFoot`
+- recent observations contain `Embark`
+- current Status = `InShip`
+
+Explicitly verified negative cases:
+
+- `OnFoot + Embark + SRV` → no Situation
+- `Unknown + Embark + InShip` → no assumption of return
+- unrelated observation → no Situation
+- an `Embark` contained within a multi-event polling batch is still recognized
+
+Context does not inspect the raw `SRV` payload to determine ship/SRV occupancy. It relies on authoritative reconstructed State.
+
+### Runtime Integration
+
+The live Mission Control journal polling path now connects:
+
+Elite journal
+→ `JournalObservationReader`
+→ new journal lines
+→ `JournalPerception`
+→ Observations
+→ previous/current authoritative Commander State
+→ `ContextResolver`
+
+`CommanderBriefingService` remains owner of authoritative Commander State.
+
+Mission Control does not maintain a duplicate Commander State.
+
+The existing `CommanderBriefingService.Build()` ordering and CONSTRUCTION no-state-leak contract remain intact.
+
+### Live Verification
+
+Live Elite test successfully verified the complete first CONTEXT vertical slice.
+
+Observed sequence:
+
+- Commander was OnFoot.
+- Commander boarded the ship.
+- Elite emitted `Embark`.
+- ARGUS reconstructed `InShip`.
+- Context resolved `ReturnedToShip`.
+
+Temporary diagnostic output displayed:
+
+`CTX > [DEBUG] ReturnedToShip`
+
+The diagnostic was then removed.
+
+This proves live:
+
+Elite
+→ journal observation
+→ Perception
+→ State transition
+→ Context
+→ `ReturnedToShip`
+
+### UI / Developer Tooling Direction
+
+Live testing demonstrated a genuine need for an ARGUS Dev Console.
+
+Current design direction:
+
+- The persistent ARGUS visual is conceptually the **Sensor**; “Eye” remains a convenient nickname.
+- Do not perform a naming/purity refactor of existing `EyeControl` / `EyeState` without an architectural reason.
+- End-state Sensor should be a nearly frameless/transparent overlay anchored in a top screen corner.
+- Richer interfaces should be temporary workspaces summoned from the Sensor.
+- Dev Console should be an engineering diagnostic surface separate from Commander-facing Chat.
+- Preferred expansion direction is downward from the top-anchored ARGUS surface.
+- Dev Console should retain recent diagnostic history so it need not remain visible during active gameplay.
+- Future diagnostics should expose pipeline stages such as Observation/Perception, State, Context, Understanding, Judgement, Communication and Voice.
+- Cognition should eventually emit diagnostics through a UI-neutral diagnostic mechanism rather than depending on WPF.
+
+Communication UI direction was also clarified:
+
+- Voice remains a primary ARGUS communication channel.
+- Spoken ARGUS communication should also have a transient bordered subtitle because Elite can be loud/busy enough for voice to be missed.
+- Voice and subtitle should represent the same ARGUS utterance.
+- Chat remains deliberate Commander interaction and conversation history.
+- ARGUS subtitles its own communication, not raw telemetry.
+
+Working distinction:
+
+- Sensor = persistent ARGUS presence/state feedback
+- Subtitle = transient visual redundancy for ARGUS speech
+- Chat = deliberate conversation/history
+- Dev Console = engineering diagnostics/explanation
+
+### Next Exact Step
+
+Continue Operation CONTEXT from the live-verified `ReturnedToShip` vertical slice.
+
+Do NOT add more Situation definitions merely to populate the taxonomy.
+
+Next architectural question:
+
+Determine how the resolved `ReturnedToShip` Context should enter the existing cognitive pipeline, beginning with the boundary into Judgement, without allowing Context to decide whether ARGUS should react.
+
+The newly identified Dev Console is a legitimate supporting development feature and may be implemented before deeper Judgement integration if useful for upcoming live cognitive testing.
 
 ## Operation PERSISTENCE II
 
