@@ -445,9 +445,10 @@ public partial class MainWindow : Window
             ) / 2;
 
         _conversationInputOverlay.Top =
-            Top +
-            panelBottomLeft.Y -
-            _conversationInputOverlay.Height;
+     Top +
+     panelBottomLeft.Y -
+     _conversationInputOverlay.Height +
+     15;
     }
 
     private void EnableClickThrough()

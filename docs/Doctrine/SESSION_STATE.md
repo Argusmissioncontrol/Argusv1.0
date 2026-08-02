@@ -6,11 +6,15 @@
 
 🟢 Stable engineering checkpoint.
 
-ARGUS is currently in a deliberate cleanup and consolidation phase.
+Operation CONSTRUCTION has completed its first major architectural objective.
 
-New feature expansion is paused while known architectural, documentation and
-presentation debt is resolved.
+ARGUS now has explicit ownership boundaries between journal reconstruction,
+authoritative Commander state, persistent exobiology knowledge and briefing
+presentation.
 
+The confirmed Mission Control conversation-layout defect is also fixed.
+
+The next architectural operation is CONTEXT.
 ---
 
 ## Current Branch
@@ -35,25 +39,28 @@ cleanup operation.
 
 # Current Operation
 
-## CLEANUP GATE
+## Operation CONTEXT — NEXT
 
-The repository audit concluded that ARGUS is moving in the correct architectural
-direction, but accumulated debt should be resolved before further capability is
-added.
+Operation CONSTRUCTION established the state/knowledge/presentation boundaries
+required before ARGUS begins modelling situations.
 
-Current ordered priorities:
+Next engineering direction:
 
-1. Finish Operation PERSISTENCE II.
-2. Remove repository investigation debris.
-3. Reconcile active documentation with implementation reality.
-4. Fix the confirmed Mission Control conversation-layout defect.
-5. Begin Operation CONSTRUCTION.
-6. Reduce MainWindow orchestration at an appropriate architectural seam.
-7. Resume capability expansion only after these boundaries are stable.
+1. Begin Operation CONTEXT.
+2. Wake the intentional `Situation.cs` breadcrumb at an earned architectural
+   seam.
+3. Teach ARGUS to represent what is happening, not merely which journal event
+   occurred.
+4. Keep Context dependent on semantic Commander state rather than journal or UI
+   strings.
+5. Reconsider broader journal coverage only through explicit, tested ownership
+   paths.
 
----
+Do not treat this ordering as a rigid waterfall.
 
-# Completed During Current Cleanup
+Journal coverage may expand after CONSTRUCTION where ownership is explicit and
+tested. VOICE remains gated on a useful CONTEXT model. OVERLAY already exists
+and continues to mature as a presentation consumer.
 
 ## Operation PERSISTENCE II
 
@@ -152,6 +159,44 @@ Cognition consumes structured state directly.
 Do not create parallel state inside Mission Control.
 
 Do not use `CommanderBriefing` presentation strings as cognitive truth.
+
+### Reconstruction ownership
+
+`CommanderStateReconstructor` owns reconstruction of authoritative
+`CommanderState` from journal history.
+
+It owns:
+
+- reverse journal replay,
+- journal-event dispatch and interpretation,
+- reconstruction completion policy,
+- activity-resolution bookkeeping,
+- semantic state mutation during reconstruction.
+
+`CommanderBriefingService` no longer owns journal interpretation.
+
+It is now a thin coordinator:
+
+1. request reconstructed state from `CommanderStateReconstructor`,
+2. project the per-build `CommanderBriefing`,
+3. preserve and restore longer-lived knowledge through `CommanderKnowledge`,
+4. expose the authoritative resulting `CommanderState`.
+
+`CommanderKnowledge` owns selected semantic knowledge that must survive
+individual reconstruction passes. Current persistent knowledge includes
+exobiology species and sample progress.
+
+`CommanderBriefingProjector` owns the transformation from semantic
+`CommanderState` into presentation-facing `CommanderBriefing` values.
+
+The ordering inside `CommanderBriefingService.Build()` is intentional:
+
+1. reconstruct state,
+2. project the per-build briefing,
+3. preserve/restore longer-lived knowledge.
+
+Do not move knowledge restoration before briefing projection without
+reconsidering the existing no-state-leak contract.
 
 ---
 
@@ -276,19 +321,22 @@ boundary has been established.
 
 ---
 
-# Confirmed Defect
+# Resolved Presentation Defect
 
 ## Conversation transcript/input overlap
 
-Live testing confirmed that sufficiently long conversation history can
-render/scroll underneath the conversation input overlay.
+The confirmed Mission Control conversation-layout defect is fixed.
 
-This is a real presentation defect.
+Changes:
 
-It is the next user-visible issue to fix after documentation reconciliation.
+- conversation history now reserves bottom space so transcript content does not
+  render underneath the Commander input overlay;
+- the input overlay position was adjusted downward for better visual alignment;
+- live validation confirmed the transcript and input no longer overlap.
 
-Do not confuse this with cognition behaviour.
+The fix is presentation-only and does not alter cognition behaviour.
 
+Build and tests remained green after the change.
 ---
 
 # Eye Status

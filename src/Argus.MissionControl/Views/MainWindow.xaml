@@ -122,7 +122,8 @@ Commander can type directly into this surface.
                     <ScrollViewer x:Name="ConversationScrollViewer"
                                   VerticalScrollBarVisibility="Hidden"
                                   HorizontalScrollBarVisibility="Disabled"
-                                  IsHitTestVisible="False">
+                                  IsHitTestVisible="False"
+                                  Margin="0,0,0,52">
 
                         <StackPanel x:Name="ConversationHistory"/>
 

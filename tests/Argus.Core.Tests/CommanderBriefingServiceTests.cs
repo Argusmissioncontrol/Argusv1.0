@@ -438,6 +438,10 @@ public class CommanderBriefingServiceTests
             3,
             service.State.SampleProgress.Required);
     }
+
+   
+
+
     [Fact]
     public void Build_RecoversExobiologyProgressFromEarlierJournalHistory()
     {
