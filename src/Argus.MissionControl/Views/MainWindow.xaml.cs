@@ -56,6 +56,14 @@ public partial class MainWindow : Window
     private const int WsExNoActivate = 0x08000000;
 
     private const uint SwpNoSize = 0x0001;
+
+    private const double CollapsedWindowHeight =
+    432.0;
+
+    private const double ExpandedWindowHeight =
+        624.0;
+
+    private bool _isDevConsoleOpen;
     private const uint SwpNoMove = 0x0002;
     private const uint SwpNoZOrder = 0x0004;
     private const uint SwpFrameChanged = 0x0020;
@@ -244,6 +252,18 @@ public partial class MainWindow : Window
     {
         _isConversationMode =
             !_isConversationMode;
+        if (_isConversationMode &&
+    _isDevConsoleOpen)
+        {
+            _isDevConsoleOpen =
+                false;
+
+            DevConsolePanel.Visibility =
+                Visibility.Collapsed;
+
+            Height =
+                CollapsedWindowHeight;
+        }
 
         ArgusEye.Visibility =
             _isConversationMode
@@ -277,6 +297,136 @@ public partial class MainWindow : Window
             _conversationInputOverlay?.HideInput();
         }
 
+    }
+
+    public void ToggleDevConsole()
+    {
+        if (_isConversationMode)
+        {
+            return;
+        }
+        _isDevConsoleOpen =
+            !_isDevConsoleOpen;
+
+        DevConsolePanel.Visibility =
+            _isDevConsoleOpen
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
+        Height =
+            _isDevConsoleOpen
+                ? ExpandedWindowHeight
+                : CollapsedWindowHeight;
+
+        if (_isDevConsoleOpen)
+        {
+            Dispatcher.BeginInvoke(
+                DevConsoleScrollViewer.ScrollToEnd,
+                DispatcherPriority.Background);
+        }
+    }
+
+    public void AddDevDiagnostic(
+        string category,
+        string message)
+    {
+        var diagnosticRow =
+            new Grid
+            {
+                Margin =
+                    new Thickness(
+                        0,
+                        1,
+                        0,
+                        1)
+            };
+
+        diagnosticRow.ColumnDefinitions.Add(
+            new ColumnDefinition
+            {
+                Width =
+                    new GridLength(58)
+            });
+
+        diagnosticRow.ColumnDefinitions.Add(
+            new ColumnDefinition
+            {
+                Width =
+                    new GridLength(
+                        1,
+                        GridUnitType.Star)
+            });
+
+        var categoryText =
+            new TextBlock
+            {
+                Text =
+                    $"{category} >",
+
+                Foreground =
+                    new System.Windows.Media.BrushConverter()
+                        .ConvertFromString("#8CA3B5")
+                        as System.Windows.Media.Brush
+                    ?? System.Windows.Media.Brushes.White,
+
+                FontFamily =
+                    new System.Windows.Media.FontFamily(
+                        "Consolas"),
+
+                FontSize = 10,
+                FontWeight =
+                    FontWeights.SemiBold,
+
+                VerticalAlignment =
+                    VerticalAlignment.Top
+            };
+
+        var diagnosticText =
+            new TextBlock
+            {
+                Text =
+                    $"{DateTime.Now:HH:mm:ss}  {message}",
+
+                Foreground =
+                    new System.Windows.Media.BrushConverter()
+                        .ConvertFromString("#D7E8F0")
+                        as System.Windows.Media.Brush
+                    ?? System.Windows.Media.Brushes.White,
+
+                FontFamily =
+                    new System.Windows.Media.FontFamily(
+                        "Consolas"),
+
+                FontSize = 10,
+                TextWrapping =
+                    TextWrapping.Wrap
+            };
+
+        Grid.SetColumn(
+            categoryText,
+            0);
+
+        Grid.SetColumn(
+            diagnosticText,
+            1);
+
+        diagnosticRow.Children.Add(
+            categoryText);
+
+        diagnosticRow.Children.Add(
+            diagnosticText);
+
+        DevConsoleHistory.Children.Add(
+            diagnosticRow);
+
+        Dispatcher.BeginInvoke(
+            DevConsoleScrollViewer.ScrollToEnd,
+            DispatcherPriority.Background);
+    }
+
+    public void ClearDevDiagnostics()
+    {
+        DevConsoleHistory.Children.Clear();
     }
     private void AddInitialConversationOpening()
     {
@@ -546,8 +696,12 @@ public partial class MainWindow : Window
                 observations,
                 currentState);
 
-        
-
+        if (context.Situation is SituationType situation)
+        {
+            AddDevDiagnostic(
+                "CTX",
+                situation.ToString());
+        }
 
         var mergedBriefing =
             MergeBriefings(

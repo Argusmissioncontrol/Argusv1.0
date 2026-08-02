@@ -11,7 +11,7 @@ public partial class OverlayControls : Window
 {
     private const int WmNcLButtonDown = 0x00A1;
     private const int HtCaption = 0x0002;
-    
+
     [DllImport("user32.dll")]
     private static extern bool ReleaseCapture();
 
@@ -48,7 +48,7 @@ public partial class OverlayControls : Window
             IntPtr.Zero);
     }
 
-    
+
     private void CloseButton_Click(
         object sender,
         RoutedEventArgs e)
@@ -63,6 +63,15 @@ public partial class OverlayControls : Window
         if (Owner is MainWindow mainWindow)
         {
             mainWindow.ToggleConversationMode();
+        }
+    }
+    private void DevConsoleButton_Click(
+    object sender,
+    RoutedEventArgs e)
+    {
+        if (Owner is MainWindow mainWindow)
+        {
+            mainWindow.ToggleDevConsole();
         }
     }
 

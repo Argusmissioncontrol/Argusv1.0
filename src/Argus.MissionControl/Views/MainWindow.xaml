@@ -30,7 +30,15 @@
 
     <Grid Margin="14">
 
+        <Grid.RowDefinitions>
+            <!-- Preserve ARGUS's original 432px window geometry.
+             432 minus the outer 14px top/bottom margin = 404px. -->
+            <RowDefinition Height="404"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
         <Border x:Name="MainShell"
+                Grid.Row="0"
                 Background="#D9080808"
                 BorderBrush="#28FFFFFF"
                 BorderThickness="1"
@@ -45,6 +53,8 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
+
+
 
                 <!-- Identity -->
 
@@ -129,6 +139,9 @@ Commander can type directly into this surface.
 
                     </ScrollViewer>
 
+
+
+
                 </Grid>
 
                 <!-- System message -->
@@ -149,6 +162,57 @@ Commander can type directly into this surface.
                     Grid.Row="4"
                     x:Name="CommanderBriefingPanel"/>
 
+
+            </Grid>
+
+        </Border>
+
+        <!-- Operation MAINTENANCE HATCH:
+     Developer-only diagnostic surface.
+
+     The console is a sibling of the normal ARGUS surface so opening it
+     cannot resize or reflow Sensor/Conversation presentation.
+
+     MainShell remains fixed in its original footprint while this drawer
+     expands downward beneath it.
+
+     This surface is presentation-only. Cognition must not depend on WPF. -->
+
+        <Border x:Name="DevConsolePanel"
+                Grid.Row="1"
+                Height="180"
+                Margin="0,4,0,0"
+                Padding="10,8"
+                Visibility="Collapsed"
+                Background="#D9080808"
+                BorderBrush="#28FFFFFF"
+                BorderThickness="1"
+                CornerRadius="12">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="DEV CONSOLE"
+                           FontFamily="Consolas"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Foreground="#8CA3B5"
+                           Margin="0,0,0,6"/>
+
+                <ScrollViewer x:Name="DevConsoleScrollViewer"
+                              Grid.Row="1"
+                              VerticalScrollBarVisibility="Hidden"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsHitTestVisible="False">
+
+                    <StackPanel x:Name="DevConsoleHistory"/>
+
+                </ScrollViewer>
 
             </Grid>
 
