@@ -463,7 +463,7 @@ The Mushroom Pie Flight Manual scenario explicitly protects this boundary.
 
 ## Status
 
-**IN PROGRESS — FINAL CONSOLIDATION PASS**
+**Completed**
 
 The documentation package has undergone a full evidence-led audit.
 

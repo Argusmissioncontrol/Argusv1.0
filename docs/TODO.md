@@ -52,7 +52,7 @@ Remaining:
 - Ensure repository documentation describes the authoritative build/test
   workflow.
 
-## 3. Documentation reconciliation — IN PROGRESS
+## 3. Documentation reconciliation — Completed
 
 Bring project documentation into agreement with the actual implementation.
 
@@ -64,23 +64,10 @@ Completed:
   responsibility model.
 - Established explicit documentation ownership and continuity-maintenance rules
   in GIT_WORKFLOW.md.
-
-Remaining:
-
-- Update SESSION_STATE with the verified current implementation checkpoint and
-  exact next engineering step.
-- Complete the final cross-document consistency check.
 - Retire superseded consolidation donors only after the surviving package has
   passed that check.
+- Complete the final cross-document consistency check.
 
-## 4. Conversation UI defect — FIX NOW
-
-Confirmed live defect:
-
-As conversation history grows, transcript content can render/scroll beneath the
-conversation input overlay.
-
-Fix the layout/scroll boundary without expanding MainWindow responsibilities.
 
 ---
 
