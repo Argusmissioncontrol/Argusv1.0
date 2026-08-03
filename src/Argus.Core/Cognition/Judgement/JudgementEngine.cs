@@ -31,6 +31,18 @@ namespace Argus.Core.Cognition.Judgement;
 public sealed class JudgementEngine
 {
     public JudgementResult Evaluate(
+    ContextResolution context)
+    {
+        ArgumentNullException.ThrowIfNull(
+            context);
+
+        return new JudgementResult(
+            Outcome: JudgementOutcome.Observe,
+            Behaviour: BehaviourMode.Observer,
+            ShouldCommunicate: false,
+            RequiresImmediateAttention: false);
+    }
+    public JudgementResult Evaluate(
         JudgementContext context)
 
 

@@ -119,26 +119,60 @@ Documentation Ownership
 
 ARGUS documentation has distinct responsibilities.
 
-ARGUS_CONTEXT / Principles
-    → Why ARGUS exists and what must remain true.
+Maintained canonical core:
 
-Architecture / CARTOGRAPHER / CORTEX
-    → Architectural responsibility and knowledge models.
+ARGUS.md
+    → Why ARGUS exists, who ARGUS is and the enduring principles that must remain true.
 
-Roadmap
-    → Where ARGUS capabilities are going.
+Architecture.md
+    → Current whole-system architectural responsibilities and ownership boundaries.
 
-TODO
-    → What engineering work exists now or is intentionally deferred.
+Roadmap.md
+    → Where ARGUS is in its development path and where accepted capability development is going.
 
-SESSION_STATE
-    → Exact current checkpoint and next step.
+TODO.md
+    → Accepted engineering work that exists now or is intentionally deferred.
 
-COMMANDER_LOG
-    → Historical development record.
+SESSION_STATE.md
+    → Exact current implementation checkpoint, repository condition and next step.
 
-Research
-    → How important conclusions were reached.
+README.md
+    → Front door to the continuity package and authoritative reading/navigation order.
+
+Living specialist doctrine and records:
+
+CORTEX_ARCHITECTURE.md
+    → Cognitive responsibility architecture.
+
+CORTEX_PROGRESS.md
+    → Proven cognitive achievements and specialist CORTEX progress.
+
+ARGUS_JUDGEMENT.md
+    → Judgement rules, authority boundaries and behavioural decision doctrine.
+
+ARGUS_FLIGHT_MANUAL.md
+    → Human-readable behavioural acceptance scenarios.
+
+ARGUS_DESIGN.md
+    → Visual, presentation and experience doctrine.
+
+SCAVENGER_RESEARCH.md
+    → Proven SCAVENGER-derived research, reusable findings and implementation evidence.
+
+Operational doctrine:
+
+GIT_WORKFLOW.md
+    → Repository safety, session protocol and continuity-maintenance procedure.
+
+Frozen historical evidence:
+
+CARTOGRAPHER.md
+CARTOGRAPHER_RESEARCH.md
+COMMANDER_LOG.md
+    → Historical conclusions, research provenance and development history.
+
+Frozen documents are evidence of how ARGUS reached its current architecture.
+They are not maintained as descriptions of current implementation state.
 
 Git history
     → What literally changed.
@@ -146,7 +180,63 @@ Git history
 Do not append current implementation status to stable doctrine simply because a
 document is already open.
 
-Historical entries do not need to be rewritten to match the present.
+Do not rewrite frozen historical material to make it appear current.
+
+Current implementation truth belongs in SESSION_STATE.md.
+
+Accepted current and deferred engineering obligations belong in TODO.md.
+
+When documents disagree about present architecture, Architecture.md owns the
+whole-system responsibility model. Specialist doctrine owns its narrower domain
+only within that model.
+
+Continuity Maintenance
+
+Documentation maintenance is part of engineering work.
+
+Every development session should leave ARGUS and its continuity package at least
+as trustworthy as they were when the session began.
+
+The goal is not to update every document after every code change.
+
+The goal is to update the document that owns the truth that changed.
+
+During development:
+
+- update specialist documentation when its owned responsibility materially changes;
+- update stable doctrine only when the underlying doctrine or architecture genuinely changes;
+- record newly accepted engineering obligations in TODO.md rather than allowing them to survive only in conversation;
+- keep implementation-state claims out of stable doctrine;
+- never rewrite frozen historical evidence to make it appear current.
+
+Before handover:
+
+1. Reconcile SESSION_STATE.md with the actual repository state.
+2. Confirm TODO.md represents accepted active and deferred engineering obligations.
+3. Confirm Roadmap.md still makes the current position and intended direction understandable.
+4. Update specialist doctrine if the session changed a responsibility it owns.
+5. Check that new architectural decisions do not contradict ARGUS.md or Architecture.md.
+6. Check for stale navigation, renamed documents or references to retired files.
+7. Preserve research provenance when implementation adopts or adapts findings from a research document.
+8. Ensure the continuity package tells one consistent story:
+
+       where ARGUS is
+           ↓
+       what comes next
+           ↓
+       why
+           ↓
+       where deeper evidence lives
+
+Do not manufacture documentation work merely to satisfy this checklist.
+
+If nothing owned by a document changed, that document does not need an edit.
+
+The standard is trustworthy continuity, not documentation churn.
+
+> **Every session leaves the project clearer.**
+
+---
 
 Before Ending a Development Session
 1. Build
@@ -328,12 +418,3 @@ Finish
  Descriptive commit created
  Commit pushed
  Local/remote state verified
-
-
-    Compress-Archive `
-  -Path (Get-ChildItem -Force |
-    Where-Object {
-      $_.Name -notin @('.git', 'bin', 'obj')
-    }) `
-  -DestinationPath ..\argus-audit.zip `
-  -Force

@@ -8,13 +8,15 @@ using Argus.Core;
 using Argus.Core.Journal;
 using Argus.MissionControl.Controls;
 using Argus.MissionControl.Presentation;
-
+using Argus.Core.Cognition.Judgement;
 using System.Windows.Media;
 using System.Windows.Controls;
 using Argus.Core.Cognition;
 using Argus.Core.Cognition.Concepts;
 using Argus.Core.Cognition.Context;
 using Argus.Core.Cognition.Perception;
+using Argus.Core.Cognition.Understanding;
+using Argus.Core.Telemetry;
 
 
 namespace Argus.MissionControl.Views;
@@ -40,9 +42,16 @@ public partial class MainWindow : Window
     private readonly JournalObservationReader _journalObservationReader;
     private readonly JournalPerception _journalPerception =
         new();
+    private readonly EliteStatusReader _eliteStatusReader;
+    private readonly StatusPerception _statusPerception;
+    private readonly ActivityInterpreter _activityInterpreter;
+
+    private EliteStatus? _previousEliteStatus;
 
     private readonly ContextResolver _contextResolver =
         new();
+    private readonly JudgementEngine _judgementEngine =
+new();
 
     private readonly JournalHistoryReader _journalHistoryReader;
 
@@ -134,6 +143,17 @@ public partial class MainWindow : Window
         _journalObservationReader =
     new JournalObservationReader(
         _journalLocator);
+
+        _eliteStatusReader =
+    new EliteStatusReader(
+        _journalLocator,
+        new EliteStatusParser());
+
+        _statusPerception =
+            new StatusPerception();
+
+        _activityInterpreter =
+            new ActivityInterpreter();
 
         Loaded += MainWindow_Loaded;
         LocationChanged += (_, _) =>
@@ -663,6 +683,9 @@ public partial class MainWindow : Window
         IReadOnlyList<string> newJournalLines =
             _journalObservationReader.ReadNewLines();
 
+        EliteStatus? currentEliteStatus =
+_eliteStatusReader.ReadCurrent();
+
         IReadOnlyList<string> journalLines =
             _journalHistoryReader
                 .ReadHistoryThroughLatestOrganicEvent();
@@ -689,18 +712,73 @@ public partial class MainWindow : Window
                     observation);
             }
         }
+        if (_previousEliteStatus is not null &&
+    currentEliteStatus is not null)
+        {
+            Observation? statusObservation =
+                _statusPerception.PerceiveSelectedWeaponChange(
+                    _previousEliteStatus,
+                    currentEliteStatus);
+
+            if (statusObservation is not null)
+            {
+                observations.Add(
+                    statusObservation);
+            }
+        }
+        CommanderActivity previousStatusActivity =
+    _previousEliteStatus is not null
+        ? _activityInterpreter.Interpret(
+            _previousEliteStatus)
+        : CommanderActivity.Unknown;
+
+        _previousEliteStatus =
+            currentEliteStatus;
+
+        CommanderActivity observedActivity =
+CommanderActivity.Unknown;
+
+        foreach (Observation observation in observations)
+        {
+            CommanderActivity interpretedActivity =
+                _activityInterpreter.Interpret(
+                    observation);
+
+            if (interpretedActivity !=
+                CommanderActivity.Unknown)
+            {
+                observedActivity =
+                    interpretedActivity;
+            }
+        }
+        if (observedActivity ==
+        CommanderActivity.Unknown &&
+    previousStatusActivity !=
+        CommanderActivity.Unknown)
+        {
+            observedActivity =
+                previousStatusActivity;
+        }
 
         ContextResolution context =
             _contextResolver.Resolve(
-                previousState,
-                observations,
-                currentState);
+    previousState,
+    observations,
+    currentState,
+     observedActivity);
 
         if (context.Situation is SituationType situation)
         {
             AddDevDiagnostic(
-                "CTX",
-                situation.ToString());
+    "CTX",
+    $"{situation} | Activity={context.RelevantActivity}");
+            JudgementResult judgement =
+_judgementEngine.Evaluate(
+    context);
+
+            AddDevDiagnostic(
+                "JUDGE",
+                $"{judgement.Outcome} | Communicate={judgement.ShouldCommunicate}");
         }
 
         var mergedBriefing =

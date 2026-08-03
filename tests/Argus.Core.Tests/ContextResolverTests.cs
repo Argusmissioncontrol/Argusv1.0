@@ -42,13 +42,64 @@ public class ContextResolverTests
     resolver.Resolve(
         previousState,
         new[] { observation },
-        currentState);
+        currentState,
+        CommanderActivity.Unknown);
 
         Assert.Equal(
     SituationType.ReturnedToShip,
     context.Situation);
     }
-    
+    [Fact]
+    public void Resolve_ReturnedToShipAfterBiologicalSampling_PreservesRelevantActivity()
+    {
+        var previousState =
+            new CommanderState();
+
+        previousState.SetStatus(
+            CommanderStatus.OnFoot);
+
+        previousState.SetActivity(
+            CommanderActivity.BiologicalSampling);
+
+        var observation =
+            new Observation(
+                EventName: "Embark",
+                Timestamp: DateTimeOffset.Parse(
+                    "2026-07-21T16:09:01Z"),
+                RawData:
+                    """
+                {
+                    "timestamp":"2026-07-21T16:09:01Z",
+                    "event":"Embark",
+                    "SRV":false
+                }
+                """);
+
+        var currentState =
+            new CommanderState();
+
+        currentState.SetStatus(
+            CommanderStatus.InShip);
+
+        var resolver =
+            new ContextResolver();
+
+        var context =
+            resolver.Resolve(
+                previousState,
+                new[] { observation },
+                currentState,
+                CommanderActivity.Unknown);
+
+        Assert.Equal(
+            SituationType.ReturnedToShip,
+            context.Situation);
+
+        Assert.Equal(
+            CommanderActivity.BiologicalSampling,
+            context.RelevantActivity);
+    }
+
     [Fact]
     public void Resolve_NoMeaningfulTransition_ReturnsNoSituation()
     {
@@ -80,12 +131,12 @@ public class ContextResolverTests
         var resolver =
             new ContextResolver();
 
-       var context =
+        var context =
     resolver.Resolve(
         previousState,
         new[] { observation },
-        currentState);
-
+        currentState,
+        CommanderActivity.Unknown);
         Assert.Null(
             context.Situation);
     }
@@ -125,7 +176,8 @@ public class ContextResolverTests
     resolver.Resolve(
         previousState,
         new[] { observation },
-        currentState);
+        currentState,
+        CommanderActivity.Unknown);
 
         Assert.Null(
             context.Situation);
@@ -160,10 +212,11 @@ public class ContextResolverTests
             new ContextResolver();
 
         var context =
-    resolver.Resolve(
-        previousState,
-        new[] { observation },
-        currentState);
+     resolver.Resolve(
+         previousState,
+         new[] { observation },
+         currentState,
+         CommanderActivity.Unknown);
 
         Assert.Null(
             context.Situation);
@@ -228,13 +281,64 @@ public class ContextResolverTests
             new ContextResolver();
 
         var context =
-            resolver.Resolve(
-                previousState,
-                observations,
-                currentState);
+    resolver.Resolve(
+        previousState,
+        observations,
+        currentState,
+        CommanderActivity.Unknown);
 
         Assert.Equal(
             SituationType.ReturnedToShip,
             context.Situation);
     }
+    [Fact]
+public void Resolve_FreshObservedActivity_OverridesPreviousActivity()
+{
+    var previousState =
+        new CommanderState();
+
+    previousState.SetStatus(
+        CommanderStatus.OnFoot);
+
+    previousState.SetActivity(
+        CommanderActivity.Idle);
+
+    var observation =
+        new Observation(
+            EventName: "Embark",
+            Timestamp: DateTimeOffset.Parse(
+                "2026-08-02T18:40:00Z"),
+            RawData:
+                """
+                {
+                    "timestamp":"2026-08-02T18:40:00Z",
+                    "event":"Embark",
+                    "SRV":false
+                }
+                """);
+
+    var currentState =
+        new CommanderState();
+
+    currentState.SetStatus(
+        CommanderStatus.InShip);
+
+    var resolver =
+        new ContextResolver();
+
+    var context =
+        resolver.Resolve(
+            previousState,
+            new[] { observation },
+            currentState,
+            CommanderActivity.BiologicalSampling);
+
+    Assert.Equal(
+        SituationType.ReturnedToShip,
+        context.Situation);
+
+    Assert.Equal(
+        CommanderActivity.BiologicalSampling,
+        context.RelevantActivity);
+}
 }

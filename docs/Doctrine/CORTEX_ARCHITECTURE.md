@@ -1,6 +1,6 @@
 # CORTEX Architecture
 
-CORTEX is the architecture.
+CORTEX is ARGUS's cognitive architecture.
 
 Cognition is the behaviour.
 
@@ -39,6 +39,21 @@ The Commander should experience coherent behaviour even if the expression system
 ---
 
 # The Five Rooms
+
+## Relationship to ARGUS Architecture
+
+The Five Rooms describe cognitive responsibilities within the broader ARGUS
+architecture.
+
+They do not replace authoritative State, persistent Knowledge, Context, Memory,
+Execution or other responsibilities defined in `Architecture.md`.
+
+Those responsibilities may provide evidence to Cognition, receive outcomes from
+Cognition or support the circumstances in which Cognition operates.
+
+When terminology or responsibility appears ambiguous, `Architecture.md` owns the
+whole-system architectural model and this document owns the cognitive
+responsibility model.
 
 Every cognitive subsystem answers exactly one question.
 
@@ -337,9 +352,15 @@ ARGUS never replaces the Commander as the decision maker.
 
 # Design Principle
 
-If a proposed feature cannot be placed inside exactly one room...
+A feature may legitimately span multiple cognitive rooms.
 
-The design is probably wrong.
+What matters is that each cognitive responsibility within that feature has a
+clear owner.
+
+If one implementation component begins answering multiple unrelated cognitive
+questions, the boundary should be examined.
+
+Clear ownership matters more than perfect symmetry.
 
 ---
 

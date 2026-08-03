@@ -15,4 +15,5 @@ namespace Argus.Core.Cognition.Concepts;
 /// should react; that remains Judgement's responsibility.
 /// </summary>
 public sealed record ContextResolution(
-    SituationType? Situation);
+    SituationType? Situation,
+    CommanderActivity RelevantActivity);

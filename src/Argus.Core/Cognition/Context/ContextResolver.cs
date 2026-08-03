@@ -5,9 +5,12 @@ namespace Argus.Core.Cognition.Context;
 public sealed class ContextResolver
 {
     public ContextResolution Resolve(
-        CommanderState previousState,
-        IReadOnlyList<Observation> observations,
-        CommanderState currentState)
+    CommanderState previousState,
+    IReadOnlyList<Observation> observations,
+    CommanderState currentState,
+    CommanderActivity observedActivity)
+
+
     {
         ArgumentNullException.ThrowIfNull(
             previousState);
@@ -17,6 +20,11 @@ public sealed class ContextResolver
 
         ArgumentNullException.ThrowIfNull(
             currentState);
+
+        CommanderActivity relevantActivity =
+observedActivity != CommanderActivity.Unknown
+    ? observedActivity
+    : previousState.Activity;
 
         bool embarkObserved = false;
 
@@ -38,10 +46,12 @@ public sealed class ContextResolver
                 CommanderStatus.InShip)
         {
             return new ContextResolution(
-                SituationType.ReturnedToShip);
+                Situation: SituationType.ReturnedToShip,
+                RelevantActivity: relevantActivity);
         }
 
         return new ContextResolution(
-            null);
+            Situation: null,
+            RelevantActivity: relevantActivity);
     }
 }

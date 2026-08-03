@@ -26,7 +26,7 @@ Anyone designing interfaces, animations, audio or interaction.
 
 Read After
 
-- ARGUS_PERSONALITY.md
+ARGUS.md
 
 Read Before
 
@@ -435,238 +435,137 @@ The Commander should simply trust it.
 
 
 
-### IMPORTANT AND NON NEGOCIABLE ###
+---
 
-ARGUS Visual Design Philosophy
-The Eye is an Instrument, Not an Animation
-Core Principle
+# Identity and Behaviour
 
-The ARGUS Eye is not decorative artwork. It is a visual instrument that communicates the internal state of the system.
+The Eye must remain recognizably ARGUS regardless of what it is communicating.
 
-Every visible change—movement, light, bloom, intensity, colour, or geometry—must represent meaningful system behaviour. Nothing animates simply because animation looks appealing.
+Its underlying visual identity remains stable.
 
-If an animation does not communicate information, it should not exist.
+Behaviour is expressed through temporary changes in energy, illumination, pulse,
+bloom, intensity, colour, emphasis and, where meaningful, mechanical movement.
 
-Identity vs Behaviour
+Visual change must communicate a change in ARGUS or in something ARGUS is
+tracking.
 
-The visual identity of ARGUS remains constant.
+The Eye does not change merely to create visual activity.
 
-The Eye is always recognizable regardless of what it is doing.
+---
 
-Behaviour is expressed through temporary changes to that identity.
-
-Examples include:
-
-ring activation
-bloom intensity
-rotational speed
-pulse strength
-hue shifts
-structural emphasis
-
-The Eye never changes for decoration. It changes because ARGUS itself has changed state.
-
-The Centre
+# The Centre
 
 The centre of the Eye is intentionally restrained.
 
-It is not a permanent glowing reactor.
+It is not a permanent glowing reactor, decorative energy ball, plasma effect or
+physical object.
 
-It is not a decorative energy ball.
+The centre represents concentrated system activity.
 
-It is not a plasma effect.
+Most of the time it should remain empty or dormant.
 
-It is not a physical object.
+Only meaningful events should justify a bloom or concentrated light response.
 
-Instead, the centre represents concentrated system activity.
+Because centre activity is uncommon, it carries greater visual significance.
 
-Most of the time it remains empty or dormant.
-
-Only meaningful events justify the appearance of a bloom or concentrated light.
-
-The centre therefore becomes one of the strongest communication tools in the interface.
-
-Its rarity gives it significance.
-
-Meaning Before Motion
-
-Every animation must answer one question:
-
-"What is ARGUS trying to communicate?"
-
-Never:
-
-"What would look cool here?"
-
-Visual effects exist to transmit information, not to decorate the interface.
-
-State-Driven Behaviour
-
-The Eye is a visual state machine.
-
-Every system state has a corresponding visual language.
-
-Examples:
-
-Offline
-
-No energy
-No movement
-Physical instrument only
-
-Boot
-
-Sequential activation
-Calibration
-Ring synchronization
-Single containment bloom when initialization completes
-
-Idle
-
-Slow rotation
-Minimal breathing motion
-Low intensity illumination
-Quiet centre
-
-Listening
-
-Gentle centre pulse
-Calm, rhythmic breathing
-
-Thinking
-
-Stable concentrated glow
-Minimal movement
-Focused energy
-
-Speaking
-
-Centre bloom synchronized with speech cadence
-Dynamic intensity matching voice output
-
-Minor Events
-
-Brief acknowledgement pulse
-Localized ring response
-Short-lived centre bloom if appropriate
-
-Major Events
-
-Strong system-wide pulse
-Increased brightness
-Faster motion
-Temporary emphasis across the entire Eye
-
-Critical Events
-
-Immediate high-energy response
-Distinct alert behaviour
-Reserved exclusively for genuinely critical situations
-Semantic Animation
-
-ARGUS does not play animations.
-
-ARGUS expresses meaning.
-
-Animations should emerge naturally from system state.
-
-Whenever possible, visual behaviour should encode information rather than simply indicate activity.
-
-The Eye Is the UI
-
-Whenever practical, game progress should be represented through the Eye itself rather than external interface elements.
-
-The Eye should become the display.
-
-Examples:
-
-Exobiology
-
-Three dominant rings represent the three biological samples.
-
-Sample 1
-
-→ Ring One retained
-
-Sample 2
-
-→ Ring Two retained
-
-Sample 3
-
-→ Ring Three retained
-
-Completion
-
-→ Centre bloom and completion acknowledgement
-
-The Eye itself communicates progress without requiring a separate progress indicator.
-
-The same philosophy should extend to future systems wherever appropriate:
-
-Frame Shift Drive charging
-Surface scanning
-Route computation
-Fuel scooping
-Discovery scans
-Mission milestones
-Voice interaction
-Sensor focus
-
-Each system should have its own visual language while remaining consistent with the overall design philosophy.
-
-Progressive Memory
-
-Where possible, the Eye should retain temporary visual memory of ongoing tasks.
-
-Progress is accumulated rather than replayed.
-
-For example:
-
-Instead of flashing three identical acknowledgements during exobiology, each completed sample permanently energizes another ring until the activity is complete.
-
-This creates visual continuity and allows users to understand progress at a glance.
-
-Visual Hierarchy
-
-Not every event deserves the same response.
-
-Small events should remain subtle.
-
-Large events should feel significant.
-
-Critical events should be unmistakable.
-
-Visual intensity must always scale with event importance.
-
-Design Rule
-
-When designing a new visual feature, ask these questions in order:
-
-What information is ARGUS communicating?
-Does this require a visual response?
-Which existing visual language can express it?
-Is the response proportional to the importance of the event?
-Can the Eye itself communicate this instead of introducing new UI?
-
-If any answer is "no", the feature should be reconsidered.
-
-The Golden Rule
-
-The Eye does not animate to entertain.
-
-The Eye animates to communicate.
-
-Every movement has meaning.
-
-Every light has purpose.
-
-Every pulse tells a story.
-
-The boot sequence awakens the machine. The energy layers awaken the presence.
-
+Its rarity is part of its meaning.
 
 ---
+
+# Semantic Visual Behaviour
+
+ARGUS does not play animations for decoration.
+
+The Eye expresses meaning.
+
+Visual behaviour may communicate state, attention, progress, acknowledgement,
+urgency or other meaningful ARGUS-owned information.
+
+A visual response should be proportional to the importance of what it
+communicates.
+
+Minor events should remain subtle.
+
+Major events may justify stronger emphasis.
+
+Critical events must be unmistakable without making ordinary operation
+visually noisy.
+
+The specific visual language may evolve as implementation develops.
+
+The governing principle does not:
+
+> **Meaning before motion.**
+
+---
+
+# The Eye as Information Surface
+
+Whenever practical, information that naturally belongs to ARGUS may be
+communicated through the Eye rather than by introducing another conventional UI
+element.
+
+This does not mean every piece of information must be encoded into the Eye.
+
+The Eye should carry information when doing so remains legible, meaningful and
+consistent with its identity as an instrument.
+
+Exobiology provides the established example.
+
+Three dominant rings may represent the three biological samples.
+
+As samples are completed, progress can remain visibly retained rather than
+being represented only by repeated acknowledgement effects.
+
+This allows the Eye to communicate ongoing progress at a glance while
+preserving continuity between events.
+
+The same principle may be explored for future systems when the information has
+earned a meaningful visual representation.
+
+---
+
+# Progressive Visual Memory
+
+Where useful, the Eye may retain temporary visual evidence of an unresolved or
+ongoing activity.
+
+Progress should accumulate when accumulation communicates more than repeatedly
+replaying the same acknowledgement.
+
+For exobiology, completed samples may remain represented until the sampling
+sequence is complete.
+
+This creates visual continuity.
+
+Temporary visual memory must remain subordinate to authoritative ARGUS State
+and Knowledge.
+
+The Eye represents what ARGUS already knows.
+
+It does not become a second source of truth.
+
+---
+
+# Visual Design Test
+
+Before introducing new Eye behaviour, ask:
+
+1. What information is ARGUS communicating?
+2. Does that information require a visual response?
+3. Can an existing visual language communicate it?
+4. Is the response proportional to the importance of the event?
+5. Can the Eye communicate it clearly without introducing unnecessary UI?
+6. Does the behaviour preserve the Eye's identity as a believable instrument?
+
+If those questions do not produce a convincing reason for the behaviour, the
+feature should be reconsidered.
+
+The governing rule remains:
+
+> **The Eye does not animate to entertain.**
+>
+> **The Eye animates to communicate.**
 
 # The Eye Is an Instrument
 
@@ -704,7 +603,8 @@ During initialization, structural rings may rotate, align, index and lock into p
 
 Energy layers communicate operational life.
 
-They may illuminate, breathe, pulse, surge, retain progress or change intensity without distorting the underlying structure.
+They may illuminate, pulse, surge, retain progress or change intensity without
+distorting the underlying structure.
 
 The structural instrument and its energy are independent systems.
 
@@ -713,6 +613,137 @@ The machinery establishes credibility.
 The energy communicates meaning.
 
 ---
+---
+
+# Identity and Behaviour
+
+The Eye must remain recognizably ARGUS regardless of what it is communicating.
+
+Its underlying visual identity remains stable.
+
+Behaviour is expressed through temporary changes in energy, illumination, pulse,
+bloom, intensity, colour, emphasis and, where meaningful, mechanical movement.
+
+Visual change must communicate a change in ARGUS or in something ARGUS is
+tracking.
+
+The Eye does not change merely to create visual activity.
+
+---
+
+# The Centre
+
+The centre of the Eye is intentionally restrained.
+
+It is not a permanent glowing reactor, decorative energy ball, plasma effect or
+physical object.
+
+The centre represents concentrated system activity.
+
+Most of the time it should remain empty or dormant.
+
+Only meaningful events should justify a bloom or concentrated light response.
+
+Because centre activity is uncommon, it carries greater visual significance.
+
+Its rarity is part of its meaning.
+
+---
+
+# Semantic Visual Behaviour
+
+ARGUS does not play animations for decoration.
+
+The Eye expresses meaning.
+
+Visual behaviour may communicate state, attention, progress, acknowledgement,
+urgency or other meaningful ARGUS-owned information.
+
+A visual response should be proportional to the importance of what it
+communicates.
+
+Minor events should remain subtle.
+
+Major events may justify stronger emphasis.
+
+Critical events must be unmistakable without making ordinary operation
+visually noisy.
+
+The specific visual language may evolve as implementation develops.
+
+The governing principle does not:
+
+> **Meaning before motion.**
+
+---
+
+# The Eye as Information Surface
+
+Whenever practical, information that naturally belongs to ARGUS may be
+communicated through the Eye rather than by introducing another conventional UI
+element.
+
+This does not mean every piece of information must be encoded into the Eye.
+
+The Eye should carry information when doing so remains legible, meaningful and
+consistent with its identity as an instrument.
+
+Exobiology provides the established example.
+
+Three dominant rings may represent the three biological samples.
+
+As samples are completed, progress can remain visibly retained rather than
+being represented only by repeated acknowledgement effects.
+
+This allows the Eye to communicate ongoing progress at a glance while
+preserving continuity between events.
+
+The same principle may be explored for future systems when the information has
+earned a meaningful visual representation.
+
+---
+
+# Progressive Visual Memory
+
+Where useful, the Eye may retain temporary visual evidence of an unresolved or
+ongoing activity.
+
+Progress should accumulate when accumulation communicates more than repeatedly
+replaying the same acknowledgement.
+
+For exobiology, completed samples may remain represented until the sampling
+sequence is complete.
+
+This creates visual continuity.
+
+Temporary visual memory must remain subordinate to authoritative ARGUS State
+and Knowledge.
+
+The Eye represents what ARGUS already knows.
+
+It does not become a second source of truth.
+
+---
+
+# Visual Design Test
+
+Before introducing new Eye behaviour, ask:
+
+1. What information is ARGUS communicating?
+2. Does that information require a visual response?
+3. Can an existing visual language communicate it?
+4. Is the response proportional to the importance of the event?
+5. Can the Eye communicate it clearly without introducing unnecessary UI?
+6. Does the behaviour preserve the Eye's identity as a believable instrument?
+
+If those questions do not produce a convincing reason for the behaviour, the
+feature should be reconsidered.
+
+The governing rule remains:
+
+> **The Eye does not animate to entertain.**
+>
+> **The Eye animates to communicate.**
 
 # Operation AWAKENING
 
@@ -806,7 +837,8 @@ The structure may encode progress, readiness, attention and completion.
 
 The strongest current example is biological sampling.
 
-Biological sampling always requires three samples.
+ARGUS's established biological-sampling progress model uses a three-sample
+sequence.
 
 ARGUS has three dominant structural energy rings.
 

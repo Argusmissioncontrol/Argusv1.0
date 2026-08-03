@@ -111,4 +111,35 @@ public sealed class JudgementEngineTests
         Assert.False(
             result.RequiresImmediateAttention);
     }
+    [Fact]
+    public void Evaluate_ReturnedToShipWithoutAdditionalSignificance_ObservesWithoutCommunicating()
+    {
+        var engine =
+            new JudgementEngine();
+
+        var context =
+    new ContextResolution(
+        Situation:
+            SituationType.ReturnedToShip,
+        RelevantActivity:
+            CommanderActivity.Unknown);
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+
+        Assert.Equal(
+            JudgementOutcome.Observe,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Observer,
+            result.Behaviour);
+
+        Assert.False(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
 }

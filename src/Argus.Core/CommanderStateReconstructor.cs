@@ -65,6 +65,17 @@ public class CommanderStateReconstructor
                 {
                     break;
                 }
+                if (eventName == "LoadGame")
+                {
+                    if (!activityResolved)
+                    {
+                        SetActivity(
+                            CommanderActivity.Idle);
+
+                        activityResolved = true;
+                    }
+
+                }
             }
         }
 
@@ -713,7 +724,6 @@ public class CommanderStateReconstructor
 
         return true;
     }
-
     private static bool TryGetString(
         JsonElement root,
         string propertyName,
@@ -728,7 +738,13 @@ public class CommanderStateReconstructor
             return false;
         }
 
-        var text =
+        if (property.ValueKind !=
+            JsonValueKind.String)
+        {
+            return false;
+        }
+
+        string? text =
             property.GetString();
 
         if (string.IsNullOrWhiteSpace(text))

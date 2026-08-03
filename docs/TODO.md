@@ -56,13 +56,22 @@ Remaining:
 
 Bring project documentation into agreement with the actual implementation.
 
-Required:
+Completed:
 
-- Replace the obsolete historical TODO with this actionable backlog.
-- Update README to describe the current ARGUS architecture and maturity.
-- Update SESSION_STATE with the current operation and exact next step.
-- Reconcile roadmap/history documents where they incorrectly describe
-  completed work as future work.
+- Replaced the obsolete historical TODO with this actionable backlog.
+- Rebuilt README as the front door to the Mission Control continuity package.
+- Reconciled canonical and specialist doctrine with the current architectural
+  responsibility model.
+- Established explicit documentation ownership and continuity-maintenance rules
+  in GIT_WORKFLOW.md.
+
+Remaining:
+
+- Update SESSION_STATE with the verified current implementation checkpoint and
+  exact next engineering step.
+- Complete the final cross-document consistency check.
+- Retire superseded consolidation donors only after the surviving package has
+  passed that check.
 
 ## 4. Conversation UI defect — FIX NOW
 
@@ -75,68 +84,88 @@ Fix the layout/scroll boundary without expanding MainWindow responsibilities.
 
 ---
 
-# Operation CONSTRUCTION — NEXT ARCHITECTURAL PRIORITY
+# Operation CONSTRUCTION — FIRST OBJECTIVE COMPLETE
 
 Goal:
 
-Make responsibilities in the ARGUS brain explicit before adding additional
-journal capabilities.
+Make responsibilities in the ARGUS brain explicit before broad journal
+capability expansion.
 
-Current concern:
+Completed first objective:
 
-`CommanderBriefingService` still combines too many responsibilities, including
-journal-event interpretation, state mutation, reconstruction, persistent
-knowledge and briefing projection.
+- Extracted authoritative State reconstruction into
+  `CommanderStateReconstructor`.
+- Established `CommanderKnowledge` ownership for selected persistent semantic
+  knowledge.
+- Established `CommanderBriefingProjector` ownership for presentation-facing
+  briefing projection.
+- Reduced `CommanderBriefingService` to coordination across those
+  responsibilities.
+- Preserved Cognition's dependency on semantic State rather than presentation
+  strings.
+- Added regression coverage around the extracted boundaries.
 
-Required direction:
+CONSTRUCTION remains an architectural discipline rather than a permanently
+closed operation.
 
-Journal
-    ↓
-Observation
-    ↓
-State
-    ↓
-Context
-    ↓
-Understanding
-    ↓
-Communication
+Do not allow responsibilities to collapse back into
+`CommanderBriefingService`, Mission Control or another convenient coordinator.
 
-Work:
-
-- Separate journal reconstruction from persistent ARGUS knowledge.
-- Separate state mutation from briefing/presentation projection.
-- Reduce `CommanderBriefingService` until its responsibility is obvious.
-- Preserve `CommanderState` as the owner of current truth.
-- Keep Cognition dependent on semantic state rather than UI strings.
-- Add regression tests around extracted boundaries before expanding journal
-  coverage.
-
-Reconsider additional journal events only after this responsibility split is
-stable.
+Further extraction must be earned by a clear ownership problem rather than by
+class size or architectural symmetry.
 
 ---
 
-# Operation CONTEXT — JUSTIFIED LATER
-
-Wake up `Situation`.
+# Operation CONTEXT — ACTIVE
 
 Goal:
 
 Teach ARGUS what is happening, not merely what event happened.
 
-`Situation.cs` is currently an intentional breadcrumbed placeholder.
+Current proven capability:
 
-Begin CONTEXT after Operation CONSTRUCTION provides a clean state/knowledge
-boundary.
+`ReturnedToShip`
+
+Context now evaluates:
+
+- previous authoritative State;
+- recent Observations;
+- current authoritative State;
+- fresh observed Activity where available.
+
+`ContextResolution` currently carries:
+
+- `Situation`;
+- `RelevantActivity`.
+
+Established rules:
+
+- Situation is contextual meaning, not State 2.
+- A Situation is not required to exist at all times.
+- no Situation is distinct from Unknown.
+- fresh observed Activity takes precedence when available;
+- relevant previous Activity may survive when fresh Activity is Unknown;
+- Context does not decide whether ARGUS should react.
+
+The Context → Judgement boundary is implemented and regression tested.
+
+`ReturnedToShip` without additional significance currently resolves through
+Judgement to observation without communication.
+
+Current live/runtime work also incorporates Status.json-derived Perception and
+Activity interpretation.
+
+Do not add Situation definitions merely to populate a taxonomy.
+
+Next CONTEXT work must be driven by an ARGUS capability that requires additional
+contextual understanding.
 
 ---
 
 # Foundational Journal Coverage — DEFERRED
 
-Candidate events:
+Candidate future coverage includes:
 
-- LoadGame
 - FSDTarget
 - ApproachBody / LeaveBody refinements
 - Scan
@@ -147,15 +176,28 @@ Candidate events:
 - ShieldState
 - HullDamage
 
+`LoadGame` already participates in reconstruction and currently provides a
+bounded Activity fallback to `Idle` when no stronger Activity has been
+reconstructed.
+
+Existing handling of an event does not imply that every potentially useful
+semantic interpretation of that event has been exhausted.
+
+
 Reason for deferral:
 
-Adding event coverage before Operation CONSTRUCTION would increase the
-responsibility and complexity of the existing reconstruction service.
+The first CONSTRUCTION responsibility split is complete, but additional journal
+coverage should still be driven by an earned ARGUS capability rather than by a
+desire to support events for their own sake.
+
+New observations must enter through an explicit semantic ownership path and
+must not cause reconstruction, Context, Cognition or Mission Control
+responsibilities to collapse back together.
 
 Reconsider when:
 
-Operation CONSTRUCTION is complete and new observations have an explicit,
-tested ownership path.
+A current ARGUS capability requires additional journal evidence and its
+ownership, interpretation and regression boundary can be stated clearly.
 
 ---
 
@@ -172,12 +214,20 @@ Targets include:
 
 Reason for deferral:
 
-Semantic state, context and cognition should be stable before voice becomes
-another consumer.
+The first CONSTRUCTION and CONTEXT foundations now exist.
+
+The remaining gate is not basic plumbing.
+
+ARGUS must deepen Judgement before Voice becomes another communication channel.
+
+Voice should consume an ARGUS-owned semantic decision about whether and what to
+communicate. It must not create a parallel assistant or give the
+personality-bearing generative model authority to determine ARGUS's answer.
 
 Reconsider when:
 
-CONSTRUCTION and the first useful CONTEXT model are stable.
+Roadmap step 3 — Deepen Judgement — has established a sufficiently useful and
+tested decision boundary for natural spoken communication to consume.
 
 ---
 
@@ -186,8 +236,11 @@ CONSTRUCTION and the first useful CONTEXT model are stable.
 ARGUS already has Mission Control, the Eye and an interactive conversation
 surface.
 
-Immediate work is limited to confirmed defects such as the transcript/input
-overlap.
+The previously confirmed transcript/input overlap defect has been fixed and
+live validated.
+
+Further presentation work should be driven by an earned Commander-facing or
+development-tooling need rather than opportunistic UI expansion.
 
 Broader goal remains:
 

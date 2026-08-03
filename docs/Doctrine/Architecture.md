@@ -1,527 +1,1179 @@
-# Architecture
+# ARGUS Architecture
 
 ---
 
 ## Document Purpose
 
-Defines how ARGUS transforms observations into intelligent behaviour.
+This document defines the current architectural responsibility model of ARGUS.
 
-This document describes architectural responsibilities.
+It answers:
 
-It intentionally avoids implementation details that may change over time.
+> How does ARGUS transform reality into coherent understanding, judgement,
+> communication and behaviour?
 
-Projects, namespaces and frameworks are implementation.
+This document describes responsibilities.
 
-Responsibilities are architecture.
+It does not prescribe one class, folder, namespace, framework or language for
+every architectural concept.
+
+Implementation changes.
+
+Responsibilities evolve more slowly.
+
+Architecture may still change when live Elite Dangerous evidence, working
+behaviour, tests or clearer semantic ownership prove that a better model exists.
+
+The Vision in `ARGUS.md` remains above this document.
 
 ---
 
 ## Audience
 
-Anyone designing or implementing ARGUS.
+Anyone designing or changing ARGUS Core, Cognition, telemetry, memory,
+communication or provider integrations.
 
 ---
 
 ## Read Order
 
-Read After
+Read after:
 
-- Architecture_Principles.md
+- `README.md`
+- `ARGUS.md`
 
-Read Before
+Read before:
 
-- ARGUS_PERSONALITY.md
+- `Roadmap.md`
+- `SESSION_STATE.md`
 
----
+When working deeply inside a specialist responsibility, also consult:
 
-# Introduction
-
-ARGUS is not built around user interfaces.
-
-It is built around understanding.
-
-Every subsystem exists to answer one question.
-
-Together, these questions transform raw game events into meaningful companionship.
-
-The architecture therefore represents a flow of understanding rather than a hierarchy of software projects.
+- `ARGUS_JUDGEMENT.md`
+- `ARGUS_DESIGN.md`
+- `ARGUS_FLIGHT_MANUAL.md`
 
 ---
 
-# The Flow of Understanding
+# Architectural Objective
 
-Reality enters ARGUS through observation.
+ARGUS should behave like one coherent crew member even though many independent
+systems contribute to that behaviour.
 
-Everything else builds upon it.
+The architecture exists to prevent those systems from confusing their
+responsibilities.
 
-```
-Elite Dangerous
+Telemetry should not decide dialogue.
 
-↓
+Presentation should not invent game truth.
 
-Journal Events
+A language model should not become persistent memory.
 
-↓
+Memory should not silently redefine current activity.
 
-Observation
+Expression should not override Judgement.
 
-↓
+Mission Control should not become the hidden owner of Cognition.
 
-Evidence
-
-↓
-
-World Model
-
-↓
-
-Understanding
-
-↓
-
-Reasoning
-
-↓
-
-Attention
-
-↓
-
-Decision
-
-↓
-
-Expression
-
-↓
-
-Presentation
-```
-
-Every layer has one responsibility.
-
-No layer should bypass another.
-
-## Relationship to CARTOGRAPHER
-
-This document defines ARGUS's broad architectural responsibilities.
-
-Operation CARTOGRAPHER later refined the knowledge path used when interpreting
-Elite Dangerous observations:
-
-    Observation
-        ↓
-      State
-        ↓
-     Context
-        ↓
-  Understanding
-        ↓
-     Intent
-        ↓
- Communication
-
-These models operate at different levels and should not be treated as competing
-pipelines.
-
-The architecture in this document describes the broad responsibilities required
-to turn reality into behaviour and presentation.
-
-CARTOGRAPHER describes how observed gameplay information becomes retained fact,
-relevant context, inferred understanding and optional intent before it is
-communicated.
-
-Where terminology differs, CARTOGRAPHER governs the semantics of journal-derived
-knowledge.
-
-In particular:
-
-- authoritative current facts belong to State;
-- Context is derived from State, observations, sequence and relevance;
-- activity is generally Understanding rather than authoritative State;
-- Intent may remain unknown even when Understanding is available;
-- Communication and Presentation consume truth rather than create it.
+The architecture protects coherence by making ownership explicit.
 
 ---
 
-# Layer 1 — Observation
+# Reality Comes First
 
-Question
+ARGUS begins with reality.
+
+Reality may reach ARGUS through sources such as:
+
+- Elite Dangerous journal events;
+- `Status.json`;
+- future authoritative Elite sidecars;
+- Commander speech;
+- Commander text;
+- confirmed settings or preferences;
+- verified external knowledge;
+- internal timers or system signals.
+
+Not every source has been implemented.
+
+Architecture distinguishes the responsibility from the currently available
+sensor.
+
+New sources should be added only when an accepted capability earns them.
+
+Do not build a universal telemetry system merely because more data exists.
+
+---
+
+# Truth, Inference and Behaviour
+
+ARGUS must distinguish three fundamentally different things:
+
+## Truth
+
+What authoritative evidence supports.
+
+## Inference
+
+What ARGUS concludes from truth, sequence, context, memory and uncertainty.
+
+## Behaviour
+
+What ARGUS decides to do about that understanding.
+
+These must remain separable.
+
+A failure in truth acquisition is different from a failure in interpretation.
+
+A failure in interpretation is different from a poor judgement.
+
+A poor judgement is different from bad phrasing.
+
+This separation is essential for debugging, trust and future model replacement.
+
+---
+
+# The Cognitive Responsibility Model
+
+CORTEX defines five primary cognitive responsibilities:
+
+1. Perception
+2. Understanding
+3. Judgement
+4. Expression
+5. Presentation
+
+These are often called the Five Rooms.
+
+They are conceptual responsibilities.
+
+They do not require five classes, five folders, five services or a rigid linear
+pipeline.
+
+A feature may legitimately span several rooms.
+
+What matters is that each responsibility has a clear owner.
+
+---
+
+# Room I — Perception
+
+Question:
 
 > What happened?
 
-Observation records facts exactly as they occur.
-
-No interpretation takes place.
+Perception receives external reality and converts it into factual observations.
 
 Examples include:
 
-- Journal events
-- Game API updates
-- External data
-- Commander input
+- a journal event occurred;
+- a `Status.json` value changed;
+- the Commander spoke;
+- the Commander typed a request;
+- a known external source returned verified data.
 
-Observation is passive.
+Perception preserves what was observed.
 
-Its only responsibility is recording reality.
+It does not decide why the observation matters.
+
+It does not determine Commander intent.
+
+It does not decide whether ARGUS should communicate.
+
+It does not mutate presentation directly.
 
 ---
 
-# Layer 2 — Evidence
+## Observation
 
-Question
+An `Observation` records that something occurred.
 
-> What evidence now exists?
+Current journal Perception preserves:
 
-Observations become structured evidence.
+- event name;
+- timestamp;
+- raw evidence.
+
+Observations are occurrences.
 
 Examples:
 
-Journal event:
+- `Embark`;
+- `ScanOrganic`;
+- `FSDJump`;
+- selected hand-item change.
 
-```
-ScanOrganic
-```
+An Observation is not automatically a Situation, Activity, Intent or
+Recommendation.
 
-Evidence:
+For example:
 
-- Species detected
-- Sample number
-- Planet
-- Position
-- Time
+`Embark`
 
-Evidence remains factual.
+is an Observation.
 
-It does not infer intent.
+`ReturnedToShip`
 
----
-
-# Layer 3 — World Model
-
-Question
-
-> What do we currently know?
-
-The World Model represents ARGUS's current understanding of reality.
-
-Examples include:
-
-Current system.
-
-Ship state.
-
-Commander status.
-
-
-Known species.
-
-Current mission.
-
-Route.
-
-Engineering progress.
-
-Biological sampling progress.
-
-The World Model is the single source of truth.
-
-Presentation must never invent additional state.
+is contextual meaning derived from the Observation and authoritative State.
 
 ---
 
-# Layer 4 — Understanding
+# Authoritative State
 
-Question
+State answers:
+
+> What is true now?
+
+`CommanderState` represents authoritative semantic Commander/game state.
+
+Cognition consumes semantic State.
+
+Presentation strings do not become cognitive truth.
+
+Mission Control must not maintain a parallel authoritative Commander State.
+
+State may be reconstructed from historical evidence or changed through current
+evidence.
+
+Examples of State include concepts such as:
+
+- Commander status;
+- current location where supported;
+- ship condition where supported;
+- current exobiology progress;
+- other established semantic facts.
+
+State contains truth.
+
+It should not contain speculative judgement merely because storing a conclusion
+would be convenient.
+
+---
+
+# Reconstruction
+
+Historical journal reconstruction exists because ARGUS may start after Elite
+Dangerous has already generated relevant evidence.
+
+`CommanderStateReconstructor` owns reconstruction of semantic Commander State
+from journal history.
+
+Reconstruction is not presentation.
+
+Reconstruction is not Judgement.
+
+Reconstruction answers:
+
+> Given available historical evidence, what authoritative semantic state can
+> ARGUS recover?
+
+Journal replay policy, event interpretation and reconstruction completion
+belong to this responsibility rather than Mission Control UI.
+
+---
+
+# Persistent Knowledge
+
+Persistent knowledge and current State are related but not identical.
+
+Some information must survive an individual reconstruction pass because it
+represents meaningful longer-lived knowledge.
+
+Current proven example:
+
+- exobiology species and sample progress.
+
+`CommanderKnowledge` currently preserves selected longer-lived semantic
+knowledge.
+
+Persistent knowledge must not automatically define current Activity.
+
+For example:
+
+> Two biological samples remain.
+
+may still be true after the Commander stops sampling.
+
+That does not mean:
+
+> The Commander is currently BiologicalSampling.
+
+This distinction is architecturally important.
+
+Persistent knowledge answers:
+
+> What meaningful information should ARGUS continue to know?
+
+Current Activity answers a different question.
+
+---
+
+# The Gain Test
+
+Before information becomes persistent knowledge, ask:
+
+> What does ARGUS gain by remembering this?
+
+Retain information when it can improve:
+
+- future understanding;
+- continuity;
+- judgement;
+- prioritisation;
+- communication;
+- useful shared history.
+
+Do not persist data simply because storage is technically possible.
+
+A useful idea does not automatically deserve a database, model, service or new
+architectural layer.
+
+Complexity must earn its place.
+
+---
+
+# Context
+
+Context answers:
+
+> What circumstances are relevant now?
+
+Context is derived.
+
+It is not a second authoritative State store.
+
+Context may consider:
+
+- previous authoritative State;
+- current authoritative State;
+- recent Observations;
+- event sequence;
+- relevant persistent knowledge;
+- current Activity;
+- time;
+- surrounding conditions.
+
+A Context result may exist only when a meaningful circumstance has actually
+been established.
+
+No Situation is required to exist at all times.
+
+`null` Situation and `Unknown` are not automatically the same meaning.
+
+Current live-proven contextual example:
+
+    previous State: OnFoot
+    +
+    Observation: Embark
+    +
+    current State: InShip
+    ↓
+    Situation: ReturnedToShip
+
+Context establishes circumstance.
+
+It does not decide whether ARGUS should react.
+
+That belongs to Judgement.
+
+---
+
+# Status and Activity
+
+ARGUS distinguishes:
+
+## Status
+
+> What condition or configuration is the Commander currently in?
+
+Examples may include:
+
+- OnFoot;
+- InShip;
+- SRV;
+- other established status values.
+
+## Activity
+
+> What is the Commander doing?
+
+Activity may require interpretation from fresh evidence.
+
+A current proven example uses Elite `Status.json`.
+
+When Elite reports:
+
+    SelectedWeapon = "$humanoid_sampletool_name;"
+
+ARGUS may interpret that live evidence as:
+
+    CommanderActivity.BiologicalSampling
+
+When the Commander is unarmed, ARGUS does not invent a specialised activity from
+that fact.
+
+This distinction prevents persistent unfinished exobiology knowledge from being
+mistaken for current BiologicalSampling activity.
+
+---
+
+# Room II — Understanding
+
+Question:
 
 > What does this mean?
 
-Understanding identifies relationships.
+Understanding interprets Perception and semantic facts.
 
-Examples:
+It may determine:
 
-Three biological samples imply species completion.
+- likely Commander request meaning;
+- Activity;
+- relationships between observations;
+- relevant information subject;
+- contextual meaning;
+- other derived interpretations.
 
-Repeated SRV deployment suggests surface exploration.
+Understanding may be deterministic.
 
-Docking after exploration suggests expedition completion.
+It may use bounded specialised model-assisted techniques where a specific
+responsibility has earned them and ARGUS retains semantic ownership.
 
-Understanding is contextual.
+The personality-bearing generative language model is not the owner of
+Understanding.
 
-It transforms isolated facts into meaningful situations.
+Its primary role belongs downstream in Expression after ARGUS has already
+established the semantic answer and Judgement.
 
----
+Understanding proposes meaning.
 
-# Layer 5 — Reasoning
+It does not gain authority merely because the implementation is intelligent.
 
-Question
-
-> What conclusions can be drawn?
-
-Reasoning combines:
-
-Current understanding.
-
-Memory.
-
-Knowledge.
-
-Goals.
-
-Context.
-
-Reasoning determines:
-
-Likely intent.
-
-Possible opportunities.
-
-Potential risks.
-
-Relevant recommendations.
-
-Reasoning produces options.
-
-Not behaviour.
+Where evidence is insufficient, Understanding may remain Unknown or ambiguous.
 
 ---
 
-# Layer 6 — Attention
+# Intent
 
-Question
+Intent is an interpretation of what the Commander appears to want or pursue.
 
-> What deserves attention?
+Intent is not required for every understood situation.
 
-Most conclusions never reach the Commander.
+ARGUS may understand:
 
-Attention filters them.
+> The Commander is biologically sampling.
 
-Examples that deserve attention:
+without yet knowing:
 
-Danger.
+> The Commander intends to complete every biological species on this body.
 
-New discoveries.
+Likewise:
 
-Mission risks.
+Activity:
 
-Important reminders.
+    Combat
 
-Unusual events.
+Possible Intent:
 
-Examples that often do not:
+    Escape
 
-Routine jumps.
+Activity and Intent must not be collapsed merely because they often correlate.
 
-Repeated scans.
+Explicit Commander language may establish intent more strongly than inferred
+gameplay patterns.
 
-Expected travel.
-
-Normal docking.
-
-Attention determines significance.
-
-Not communication.
+Intent remains subject to uncertainty.
 
 ---
 
-# Layer 7 — Decision
+# Room III — Judgement
 
-Question
+Question:
 
-> What should ARGUS do?
+> What deserves attention, action or communication?
 
-Possible decisions include:
+Judgement receives established meaning and decides what ARGUS should do with it.
 
-Speak.
+Possible outcomes include concepts such as:
 
-Display.
+- Ignore;
+- Observe;
+- Remember;
+- Prepare;
+- Advise;
+- Clarify;
+- Act;
+- Communicate;
+- Interrupt;
+- Defer.
 
-Recommend.
+Judgement owns significance.
 
-Remember.
+Understanding does not decide that something should be said.
 
-Wait.
+Perception does not decide that an event is important.
 
-Ignore.
+Expression does not invent a behavioural decision.
 
-Ask.
+Presentation does not decide urgency.
 
-Every decision should be proportional.
+Detailed Judgement discipline belongs to:
 
-Doing nothing is always a valid outcome.
-
----
-
-# Layer 8 — Expression
-
-Question
-
-> How should ARGUS express the decision?
-
-Expression determines presentation.
-
-Examples:
-
-Speech.
-
-Overlay.
-
-Mission Control.
-
-Notification.
-
-Animation.
-
-Audio cue.
-
-Expression never changes the decision.
-
-It only determines its form.
+`ARGUS_JUDGEMENT.md`
 
 ---
 
-# Layer 9 — Presentation
+# Authority
 
-Question
+Technical capability does not grant behavioural authority.
 
-> How does the Commander experience ARGUS?
+ARGUS may eventually be able to perform many actions.
 
-Presentation includes every interface.
+Execution must still respect:
 
-Mission Control.
+- Commander authority;
+- target clarity;
+- safety;
+- reversibility;
+- context;
+- explicit or established delegation;
+- preservation of meaningful gameplay.
 
-Overlay.
+The Commander owns strategic purpose.
 
-Voice.
+ARGUS may own subordinate responsibilities necessary to support that purpose.
 
-Future mobile applications.
+ARGUS may form concerns, prepare information and make recommendations without
+waiting for a request.
 
-Future wearable devices.
+Operational authority remains bounded.
 
-Presentation consumes information.
+---
 
-It never owns truth.
+# Execution
+
+Execution is distinct from Judgement.
+
+Judgement may authorize an action.
+
+Execution performs the approved procedure.
+
+A future execution subsystem should validate authoritative operational reality
+before acting.
+
+Sending an input is not proof that the intended action succeeded.
+
+Where possible:
+
+    Judgement authorizes
+        ↓
+    Execution performs
+        ↓
+    Perception observes
+        ↓
+    State confirms success or failure
+
+ARGUS should observe the result rather than assume that pressing a control
+completed the intended action.
+
+Execution has not earned broad implementation yet.
+
+Do not create a large action framework prematurely.
+
+---
+
+# Room IV — Expression
+
+Question:
+
+> How should ARGUS express the established judgement?
+
+Expression transforms meaning into natural communication.
+
+Expression may determine:
+
+- wording;
+- brevity;
+- tone;
+- conversational variation;
+- relationship-aware phrasing;
+- appropriate technical precision.
+
+Expression may use:
+
+- deterministic text;
+- templates;
+- local language models;
+- hosted models;
+- future language systems.
+
+Expression receives established meaning and behavioural constraints.
+
+It must not silently replace the underlying judgement.
+
+A fluent model response is not evidence that the decision was correct.
+
+---
+
+# Communication
+
+Communication is the semantic result ARGUS intends the Commander to receive.
+
+Communication and delivery are distinct.
+
+The same meaning may be delivered through:
+
+- voice;
+- subtitle;
+- conversation text;
+- Mission Control;
+- another future surface.
+
+Communication should remain valid regardless of the delivery technology.
+
+Natural language is a representation of ARGUS's conclusion.
+
+It is not authoritative game State.
+
+---
+
+# Room V — Presentation
+
+Question:
+
+> How does the Commander receive ARGUS?
+
+Presentation includes interfaces and delivery channels such as:
+
+- the Eye / Sensor;
+- Mission Control;
+- subtitles;
+- conversation UI;
+- synthesized voice;
+- future overlay surfaces.
+
+Presentation consumes established truth, meaning and communication.
+
+It does not own them.
+
+A presentation layer may display authoritative State directly where that is
+appropriate.
+
+That does not transfer ownership of the State to presentation.
+
+Detailed presentation doctrine belongs to:
+
+`ARGUS_DESIGN.md`
 
 ---
 
 # Memory
 
-Memory is not part of observation.
+Memory supports continuity across time.
 
-Nor reasoning.
+Memory is broader than current State.
 
-It is a shared resource available throughout the architecture.
+Potential future memory may include:
 
-Memory contains:
+- shared expedition history;
+- meaningful discoveries;
+- Commander preferences;
+- relationship history;
+- previous decisions;
+- recurring patterns;
+- long-term milestones.
 
-Shared experiences.
+Memory should improve future behaviour.
 
-Commander preferences.
+It should not exist merely to prove that ARGUS can remember.
 
-Historical discoveries.
+Memory must retain provenance where practical.
 
-Long-term knowledge.
+A remembered fact, an inference and verified external knowledge should not
+silently become indistinguishable.
 
-Learned routines.
+Broad long-term Memory architecture remains an evolving capability.
 
-Memory improves judgement.
-
-It does not replace evidence.
+Do not confuse current exobiology persistence with the final Memory system.
 
 ---
 
 # Knowledge
 
-Knowledge is distinct from memory.
+Knowledge is information ARGUS may use that is not necessarily personal memory.
 
-Memory is personal.
+Examples may include:
 
-Knowledge is general.
+- game mechanics;
+- exobiology value data;
+- engineering information;
+- astronomical facts;
+- verified external data.
+
+Knowledge should retain provenance where practical.
+
+A read-only catalogue and a remembered shared experience are different semantic
+things even if both can answer a question.
+
+---
+
+# Models Are Replaceable Machinery
+
+## Brain First. Model Last.
+
+This is a non-negotiable architectural boundary.
+
+ARGUS cognition establishes truth, understanding, judgement, authority and the
+semantic meaning of a response before the personality-bearing generative
+language model is invoked.
+
+The generative model is primarily an Expression mechanism.
+
+It may turn an ARGUS-owned conclusion into natural language.
+
+It may not independently determine ARGUS's:
+
+- authoritative State;
+- persistent Memory or Knowledge;
+- Judgement;
+- behavioural authority;
+- intended action;
+- identity;
+- semantic answer.
+
+Commander input must not be routed directly to a general-purpose generative
+model and returned as though the model's answer were ARGUS's answer.
+
+The governing relationship is:
+
+    ARGUS cognition
+        ↓
+    established meaning and Judgement
+        ↓
+    generative Expression
+        ↓
+    Presentation
+
+A specialised model may assist another bounded responsibility when deliberately
+designed for that purpose.
+
+That does not change the core rule:
+
+> **ARGUS thinks. The model expresses.**
+
+> **Brain first. Model last.**
+
+---
+
+ARGUS owns the mind.
+
+Models provide replaceable capability.
+
+Future model boundaries may include concepts such as:
+
+- language model;
+- speech-to-text;
+- text-to-speech.
+
+Exact interfaces should be introduced only when their operation earns
+implementation.
+
+Architecture must not depend on one provider's proprietary assumptions.
+
+Do not design Cognition around requirements such as:
+
+- provider-owned memory;
+- proprietary conversation state;
+- mandatory vendor-specific function calling;
+- paid API availability;
+- one model family remaining best forever.
+
+A future local Llama-family model, Mistral-family model, Ollama adapter,
+llama.cpp adapter, hosted provider or another system should be replaceable
+without rewriting ARGUS's identity or authoritative State.
+
+This is an architectural direction.
+
+It does not claim that all provider interfaces already exist in code.
+
+---
+
+# Voice Boundaries
+
+Voice is a future communication/input capability.
+
+Its architectural direction is:
+
+    Microphone
+        ↓
+    Speech recognition
+        ↓
+    Commander utterance
+        ↓
+    ARGUS Understanding
+        ↓
+    Judgement
+        ↓
+    Expression / Communication
+        ↓
+    Speech synthesis
+        ↓
+    Speakers
+
+Speech recognition does not own Commander intent.
+
+Text-to-speech does not own Communication.
+
+Audio-device failure must not redefine Cognition.
+
+Barge-in, VAD, asynchronous playback and provider selection are useful future
+implementation concerns, not reasons to collapse Voice into ARGUS's brain.
+
+---
+
+# Telemetry Sources
+
+The journal is an established evidence source.
+
+`Status.json` is now also an established live evidence source.
+
+Current Status work has proven:
+
+- Status acquisition;
+- parsing;
+- selected hand-item evidence;
+- Genetic Sampler recognition;
+- activity interpretation;
+- runtime use in Context.
+
+Future sidecars such as:
+
+- NavRoute;
+- Cargo;
+- Backpack;
+- ShipLocker;
+- Modules;
+- other Elite sidecars
+
+remain available architectural possibilities.
+
+They are not automatically required.
+
+Add individual sensors only when a capability has earned them.
+
+---
+
+# Resilient Boundaries
+
+External inputs are not guaranteed to behave perfectly.
+
+Elite may write files partially.
+
+Audio devices may fail.
+
+Models may become unavailable.
+
+External providers may time out.
+
+ARGUS should contain failure at the boundary where it occurs whenever practical.
+
+A telemetry-read failure should not corrupt authoritative Cognition.
+
+An audio failure should not erase State.
+
+A model failure should not invent authoritative truth.
+
+A presentation failure should not change Judgement.
+
+Failure containment is part of competence.
+
+---
+
+# Mission Control
+
+Mission Control is a presentation and development/orchestration surface.
+
+It currently participates in:
+
+- Eye presentation;
+- Commander text input;
+- conversation history;
+- cognition integration;
+- journal/status polling orchestration;
+- briefing/state presentation;
+- diagnostic development surfaces.
+
+Mission Control must not become the owner of:
+
+- authoritative Commander truth;
+- Understanding;
+- Judgement;
+- persistent cognitive memory.
+
+`MainWindow.xaml.cs` should be treated carefully because orchestration can easily
+accumulate responsibilities.
+
+Extraction should occur only when an earned ownership boundary exists.
+
+Do not refactor merely because a file is large.
+
+---
+
+# Briefing Architecture
+
+`CommanderBriefing` is presentation-facing information.
+
+It is not authoritative cognitive truth.
+
+`CommanderBriefingProjector` owns transformation from semantic Commander State
+into presentation-facing briefing values.
+
+`CommanderBriefingService` coordinates reconstructed State, projection and
+longer-lived knowledge.
+
+The service should remain a coordinator rather than slowly reacquiring event
+interpretation or cognitive judgement.
+
+The established ordering around reconstruction, projection and knowledge
+restoration must not be casually rearranged without reconsidering the behaviour
+that existing regression tests protect.
+
+---
+
+# Historical Recovery
+
+ARGUS reconstructs relevant journal history across restarts.
+
+The current persistence rule does not depend on an arbitrary fixed number of
+recent journals.
+
+For exobiology recovery, history discovery searches backward until the newest
+journal containing relevant `ScanOrganic` evidence has been included, then
+returns selected history in chronological order for reconstruction.
+
+This is a current implementation rule because it expresses the actual recovery
+requirement:
+
+> Recover relevant persistent knowledge, not an arbitrary number of files.
+
+Future persistent domains may require different bounded recovery rules.
+
+Do not generalise the current exobiology rule blindly.
+
+---
+
+# No Architecture by Vocabulary
+
+A noun appearing in doctrine does not automatically require an implementation
+type.
 
 Examples:
 
-Galactic information.
+- Evidence;
+- Intent;
+- Context;
+- Memory;
+- Objective;
+- Attention.
 
-Engineering recipes.
+These may be valid concepts without immediately deserving:
 
-Game mechanics.
+- a class;
+- an interface;
+- a service;
+- a folder;
+- a namespace;
+- a persistent store.
 
-Astronomical data.
+Architecture follows earned responsibility.
 
-Knowledge should retain provenance whenever possible.
+Do not create placeholder architecture simply to make the filesystem resemble
+a diagram.
 
----
-
-# Artificial Intelligence
-
-Large language models exist inside the Reasoning and Expression layers.
-
-They assist interpretation.
-
-Conversation.
-
-Explanation.
-
-Summarisation.
-
-They never become the authoritative source of truth.
-
-Reality always originates from evidence.
+When intentional placeholder types do exist, leave clear breadcrumb comments
+describing why they exist and what future capability may earn them.
 
 ---
 
-# Architectural Responsibilities
+# No Cognitive Shortcuts
 
-Every layer owns exactly one responsibility.
+A behavioural decision must not bypass responsibilities necessary to establish
+its meaning.
 
-Every responsibility belongs to exactly one layer.
+For example:
 
-Whenever uncertainty exists, move behaviour toward the layer whose question it answers.
+    raw telemetry
+        ↓
+    "Speak immediately"
 
-This prevents responsibility drift.
+is invalid when no semantic interpretation or Judgement established that
+communication was warranted.
+
+Likewise:
+
+    language model output
+        ↓
+    authoritative State mutation
+
+is invalid merely because the generated result sounds plausible.
+
+However, not every observation must travel through every room.
+
+Some observations may:
+
+- update State;
+- remain diagnostic evidence;
+- be discarded after use;
+- produce no further cognition.
+
+Silence and no further processing are valid outcomes.
+
+Architecture defines responsibility.
+
+It does not require pointless pipeline traversal.
 
 ---
 
-# Architectural Growth
+# Clear Ownership Over Perfect Symmetry
 
-Future features should strengthen existing layers before introducing new ones.
+The architecture does not need to look mathematically elegant.
 
-The preferred evolution is deeper understanding rather than additional complexity.
+It needs to make responsibility understandable.
 
-Architecture grows by increasing capability.
+Avoid creating abstractions merely to make every conceptual layer symmetrical.
 
-Not by increasing the number of subsystems.
+Prefer a slightly uneven but truthful architecture over a perfectly shaped
+diagram that does not match working behaviour.
+
+The filesystem is implementation.
+
+The architecture is responsibility.
 
 ---
 
-# The Nine Questions
+# Testing Boundaries
 
-Every feature should naturally belong to one of these questions.
+Tests should protect behaviour and semantic boundaries rather than merely
+implementation shape.
 
-| Layer | Question |
-|--------|----------|
-| Observation | What happened? |
-| Evidence | What evidence exists? |
-| World Model | What do we know? |
-| Understanding | What does it mean? |
-| Reasoning | What conclusions can be drawn? |
-| Attention | What matters? |
-| Decision | What should ARGUS do? |
-| Expression | How should ARGUS express it? |
-| Presentation | How does the Commander experience it? |
+When a defect is fixed, ask whether the failed behaviour can become a regression
+test.
 
-If a feature cannot be placed within this table, its responsibility should be reconsidered.
+When an architectural boundary is introduced, test what the boundary promises.
+
+Automated tests establish behaviour against known expectations.
+
+Live Elite Dangerous validation establishes whether assumptions about real game
+telemetry are actually true.
+
+Both matter.
+
+A green test suite cannot prove that Elite emits evidence we never verified.
+
+Live testing cannot replace regression coverage where behaviour can reasonably
+be automated.
+
+---
+
+# The Current Proven Chain
+
+ARGUS currently contains working pieces of the following broader loop:
+
+    Elite Dangerous reality
+        ↓
+    Journal / Status acquisition
+        ↓
+    Perception / Observation
+        ↓
+    authoritative State and persistent Knowledge
+        ↓
+    Context / Understanding
+        ↓
+    Judgement where applicable
+        ↓
+    Communication
+        ↓
+    Mission Control presentation
+
+This diagram describes current capability at a high level.
+
+It is not a mandate that every event follow the complete chain.
+
+It is not a claim that every future responsibility already has a final
+implementation boundary.
+
+The active implementation checkpoint belongs in `SESSION_STATE.md`.
+
+---
+
+# Architectural Growth Rule
+
+When adding capability:
+
+1. Establish the gameplay/product need.
+2. Inspect authoritative evidence.
+3. Determine semantic ownership.
+4. Reuse an existing responsibility where appropriate.
+5. Introduce a new abstraction only when the old ownership model becomes
+   insufficient.
+6. Add regression coverage.
+7. Live-validate assumptions that depend on Elite itself.
+8. Update architecture only if architectural truth actually changed.
+
+Do not expand architecture simply because another project contains more
+systems.
+
+Scavenge solved plumbing.
+
+Preserve ARGUS's brain.
 
 ---
 
 # Architectural Compass
 
-The purpose of the architecture is not to produce software.
+When responsibility is unclear, ask:
 
-Its purpose is to produce understanding.
+> What question is this component actually answering?
 
-Every future subsystem should strengthen one simple illusion:
+Perception:
 
-That there is a capable crew member quietly sitting beside the Commander.
+> What happened?
 
-Everything else is implementation.
+State:
+
+> What is true?
+
+Context:
+
+> What circumstances matter now?
+
+Understanding:
+
+> What does this mean?
+
+Judgement:
+
+> What should ARGUS do about it?
+
+Expression:
+
+> How should ARGUS express that decision?
+
+Presentation:
+
+> How does the Commander receive it?
+
+Memory:
+
+> What should remain useful across time?
+
+If one implementation component begins answering unrelated questions, examine
+the boundary.
+
+If two components answer the same question without a clear reason, examine the
+duplication.
+
+If the architecture disagrees with proven reality, examine the architecture.
+
+ARGUS exists to become one coherent crew member.
+
+The architecture exists to make that possible.

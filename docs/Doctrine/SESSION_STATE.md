@@ -2,614 +2,655 @@
 
 ---
 
-## Status
+## Document Purpose
 
-🟢 Stable engineering checkpoint.
+This document records one current engineering reality.
 
-Operation CONSTRUCTION has completed its first major architectural objective.
+It is deliberately volatile.
 
-ARGUS now has explicit ownership boundaries between journal reconstruction,
-authoritative Commander state, persistent exobiology knowledge and briefing
-presentation.
+It should tell a new Mission Control:
 
-The confirmed Mission Control conversation-layout defect is also fixed.
+- where the repository is;
+- what has actually been implemented;
+- what has been verified;
+- what is currently unfinished;
+- what the exact immediate next step is.
 
-The next architectural operation is CONTEXT.
+Do not append a second current state beneath this one.
+
+Rewrite this document whenever the checkpoint materially changes.
+
+Historical development belongs in Git history, `COMMANDER_LOG.md`, frozen
+research records and the Roadmap.
+
 ---
 
-## Current Branch
+# Current Repository Checkpoint
+
+Branch:
 
 `feature/argus-core`
 
-## Last Clean Pushed Checkpoint
+Current HEAD:
 
-`7df4930` — `fix: restore exobiology persistence across ARGUS restarts`
+`33193a2` — `feat: add developer diagnostic console`
 
-At that checkpoint:
+At the beginning of the current documentation-reconciliation checkpoint:
 
-- local and remote branches were synchronized;
-- working tree was clean;
-- build succeeded;
-- 35 automated Core tests passed.
+- `HEAD` and `origin/feature/argus-core` were synchronized at `33193a2`;
+- the working tree was intentionally dirty with current engineering and
+  documentation work;
+- authoritative solution build: GREEN;
+- Core regression suite: **73 total, 73 passed, 0 failed**.
 
-The working tree has changed since that checkpoint as part of the current
-cleanup operation.
+The current uncommitted work must not be treated as safely checkpointed until it
+has passed the full end-of-session protocol and been committed and pushed.
 
 ---
 
-# Current Operation
+# Current Engineering State
 
-## Current Checkpoint — Operation CONTEXT
+ARGUS has progressed beyond the original first CONTEXT vertical slice.
 
-### Status
+The current working implementation now includes a live path spanning:
 
-Operation CONTEXT is active.
+    Elite journal / Status.json
+        ↓
+    Perception
+        ↓
+    authoritative State and observed Activity
+        ↓
+    Context
+        ↓
+    Judgement
+        ↓
+    diagnostic / presentation integration
 
-Current build/test checkpoint:
+The current work remains deliberately bounded.
 
-- Branch: `feature/argus-core`
-- Build: GREEN
-- Tests: 50 total, 50 succeeded, 0 failed, 0 skipped
-- Live CONTEXT vertical slice: VERIFIED
+It does not represent a complete implementation of every CORTEX responsibility
+or every future gameplay domain.
 
-### Semantic Decisions
+---
 
-CONTEXT began with a deliberate re-evaluation of `Situation`.
+# Operation CONSTRUCTION
 
-Current semantic model:
+## Status
 
-- State asks: **What is true?**
-- Status asks: **What condition/configuration is the Commander currently in?**
-- Activity asks: **What is the Commander doing?**
-- Context evaluates authoritative facts and recent observations to identify relevant circumstances and transitions.
-- Situation represents a contextual circumstance when one actually exists.
-- Situation is **not State 2**.
-- A Situation is not required to exist at all times.
-- `null` Situation means Context evaluated the circumstances and no Situation applies.
-- `Unknown` remains semantically distinct from no Situation.
-- Context does not determine whether ARGUS should react. That remains Judgement's responsibility.
+First major architectural objective: **COMPLETE**
 
-Doctrine is design guidance rather than immutable authority. Architecture should be challenged against actual Elite telemetry, clear semantic ownership, working behaviour, tests, and live validation before abstractions are introduced.
+CONSTRUCTION established clearer ownership between:
 
-### Observation / Perception
+- historical journal reconstruction;
+- authoritative Commander State;
+- persistent semantic Knowledge;
+- presentation-facing briefing projection.
 
-Introduced the first Perception path.
+Current established responsibilities include:
 
-`Observation` currently preserves:
+### `CommanderStateReconstructor`
 
-- journal event name
-- timestamp
-- raw journal evidence
+Owns reconstruction of authoritative semantic Commander State from journal
+history.
 
-`JournalPerception` converts a raw Elite journal line into an `Observation` without assigning contextual meaning.
+### `CommanderKnowledge`
 
-Real Elite journal data was inspected during implementation.
+Owns selected longer-lived semantic knowledge that must survive individual
+reconstruction passes.
 
-Important distinction established:
+Current proven persistent domain:
 
-- `Embark` is an Observation.
-- `ReturnedToShip` is not an Observation.
-- `ReturnedToShip` requires temporal/contextual meaning derived from authoritative State plus the occurrence.
+- exobiology species and sampling progress.
 
-A separate Evidence implementation was considered because Doctrine describes Observation → Evidence, but deliberately NOT introduced yet. It must earn implementation through an actual requirement rather than being created solely because Doctrine names the layer.
+Persistent Knowledge does not automatically define current Activity.
 
-### First Context Vertical Slice
+### `CommanderBriefingProjector`
 
-Introduced `ContextResolver`.
+Owns transformation from semantic Commander State into presentation-facing
+briefing values.
 
-Current input contract:
+### `CommanderBriefingService`
 
-- previous authoritative `CommanderState`
-- batch of recent `Observation` instances
-- current authoritative `CommanderState`
+Acts as coordinator around reconstructed State, projection and longer-lived
+Knowledge.
 
-First supported Situation:
+It should not silently reacquire journal interpretation, cognitive Judgement or
+presentation ownership.
+
+CONSTRUCTION is not interpreted as "finished architecture forever."
+
+Its completed objective was establishing the first major responsibility split
+needed for continued cognitive development.
+
+---
+
+# Operation CONTEXT
+
+## Status
+
+**ACTIVE AND LIVE-PROVEN**
+
+The first contextual Situation remains:
 
 `ReturnedToShip`
 
-Established when:
+It is established from:
 
-- previous Status = `OnFoot`
-- recent observations contain `Embark`
-- current Status = `InShip`
+    previous State: OnFoot
+        +
+    Observation: Embark
+        +
+    current State: InShip
+        ↓
+    Situation: ReturnedToShip
 
-Explicitly verified negative cases:
+Context relies on authoritative semantic State rather than attempting to
+reinterpret raw occupancy evidence independently.
 
-- `OnFoot + Embark + SRV` → no Situation
-- `Unknown + Embark + InShip` → no assumption of return
-- unrelated observation → no Situation
-- an `Embark` contained within a multi-event polling batch is still recognized
+Context does not decide whether ARGUS should react.
 
-Context does not inspect the raw `SRV` payload to determine ship/SRV occupancy. It relies on authoritative reconstructed State.
-
-### Runtime Integration
-
-The live Mission Control journal polling path now connects:
-
-Elite journal
-→ `JournalObservationReader`
-→ new journal lines
-→ `JournalPerception`
-→ Observations
-→ previous/current authoritative Commander State
-→ `ContextResolver`
-
-`CommanderBriefingService` remains owner of authoritative Commander State.
-
-Mission Control does not maintain a duplicate Commander State.
-
-The existing `CommanderBriefingService.Build()` ordering and CONSTRUCTION no-state-leak contract remain intact.
-
-### Live Verification
-
-Live Elite test successfully verified the complete first CONTEXT vertical slice.
-
-Observed sequence:
-
-- Commander was OnFoot.
-- Commander boarded the ship.
-- Elite emitted `Embark`.
-- ARGUS reconstructed `InShip`.
-- Context resolved `ReturnedToShip`.
-
-Temporary diagnostic output displayed:
-
-`CTX > [DEBUG] ReturnedToShip`
-
-The diagnostic was then removed.
-
-This proves live:
-
-Elite
-→ journal observation
-→ Perception
-→ State transition
-→ Context
-→ `ReturnedToShip`
-
-### UI / Developer Tooling Direction
-
-Live testing demonstrated a genuine need for an ARGUS Dev Console.
-
-Current design direction:
-
-- The persistent ARGUS visual is conceptually the **Sensor**; “Eye” remains a convenient nickname.
-- Do not perform a naming/purity refactor of existing `EyeControl` / `EyeState` without an architectural reason.
-- End-state Sensor should be a nearly frameless/transparent overlay anchored in a top screen corner.
-- Richer interfaces should be temporary workspaces summoned from the Sensor.
-- Dev Console should be an engineering diagnostic surface separate from Commander-facing Chat.
-- Preferred expansion direction is downward from the top-anchored ARGUS surface.
-- Dev Console should retain recent diagnostic history so it need not remain visible during active gameplay.
-- Future diagnostics should expose pipeline stages such as Observation/Perception, State, Context, Understanding, Judgement, Communication and Voice.
-- Cognition should eventually emit diagnostics through a UI-neutral diagnostic mechanism rather than depending on WPF.
-
-Communication UI direction was also clarified:
-
-- Voice remains a primary ARGUS communication channel.
-- Spoken ARGUS communication should also have a transient bordered subtitle because Elite can be loud/busy enough for voice to be missed.
-- Voice and subtitle should represent the same ARGUS utterance.
-- Chat remains deliberate Commander interaction and conversation history.
-- ARGUS subtitles its own communication, not raw telemetry.
-
-Working distinction:
-
-- Sensor = persistent ARGUS presence/state feedback
-- Subtitle = transient visual redundancy for ARGUS speech
-- Chat = deliberate conversation/history
-- Dev Console = engineering diagnostics/explanation
-
-### Next Exact Step
-
-Continue Operation CONTEXT from the live-verified `ReturnedToShip` vertical slice.
-
-Do NOT add more Situation definitions merely to populate the taxonomy.
-
-Next architectural question:
-
-Determine how the resolved `ReturnedToShip` Context should enter the existing cognitive pipeline, beginning with the boundary into Judgement, without allowing Context to decide whether ARGUS should react.
-
-The newly identified Dev Console is a legitimate supporting development feature and may be implemented before deeper Judgement integration if useful for upcoming live cognitive testing.
-
-## Operation PERSISTENCE II
-
-Status: COMPLETE.
-
-The previous restart-recovery implementation used:
-
-`maximumJournalCount: 2`
-
-That was sufficient for the original live test but did not represent the actual
-persistence requirement.
-
-ARGUS must be able to recover the newest relevant persistent exobiology
-knowledge even when that evidence exists more than two Elite journal files in
-the past.
-
-### Current behaviour
-
-Journal history discovery now:
-
-1. Starts at the newest Elite journal.
-2. Searches backward through journal files.
-3. Stops after including the newest journal containing `ScanOrganic`.
-4. Returns the selected journal history in chronological order.
-5. Allows normal reconstruction to recover the newest relevant biological
-   knowledge.
-
-Production no longer depends on an arbitrary two-journal limit.
-
-### Regression coverage
-
-Verified:
-
-- biological evidence can be recovered across multiple newer journals;
-- historical 2/3 progress reconstructs correctly;
-- completed 3/3 progress remains completed;
-- newer biological species/progress takes precedence over older biological
-  history;
-- older biological history beyond the newest relevant biological journal is
-  not unnecessarily included.
-
-Current Core regression result:
-
-**39 tests passed, 0 failed.**
-
-Build: GIG.
-
-Tests: GIG.
+That responsibility belongs to Judgement.
 
 ---
 
-# Repository Cleanup
+# ContextResolution
 
-Completed:
+`ContextResolution` now carries:
 
-- `before-stateless.txt` removed.
-- `after-stateless.txt` removed.
-- Confirmed `build.log` is not tracked.
-- VS Code default build task now builds the authoritative solution:
-  `src/Argus.slnx`.
-- Added an explicit ARGUS Core test task.
-- `docs/GIT_WORKFLOW.md` now records the working repository ZIP/archive command.
-- `docs/TODO.md` has been replaced with an actionable engineering backlog.
-- README has been expanded into an actual project entry point.
+- `Situation`;
+- `RelevantActivity`.
 
-Do not restore investigation artifacts merely for historical reference.
-Git history already provides that history.
+Current contract:
 
----
+    SituationType? Situation
+    CommanderActivity RelevantActivity
 
-# Current Architecture
+Relevant Activity uses fresh observed Activity when available.
 
-## Journal
+When fresh Activity is Unknown, Context may retain the previous authoritative
+Activity when it remains relevant.
 
-Journal infrastructure belongs to `Argus.Core`.
+Regression coverage verifies:
 
-Relevant components include:
+- `ReturnedToShip` after Biological Sampling retains BiologicalSampling as
+  relevant Activity;
+- fresh observed Activity overrides older Activity;
+- existing negative Situation cases remain protected.
 
-- `JournalLocator`
-- `JournalReader`
-- `JournalHistoryReader`
-
-`JournalLocator` no longer belongs to Mission Control presentation/services.
-
-Historical journal recovery exists to reconstruct relevant knowledge across
-ARGUS restarts.
+This is a richer Context boundary than the original first vertical slice.
 
 ---
 
-## State
+# Context → Judgement Boundary
 
-`CommanderState` represents authoritative semantic Commander/game state.
+## Status
 
-Cognition consumes structured state directly.
+**IMPLEMENTED AND REGRESSION TESTED**
 
-Do not create parallel state inside Mission Control.
+`JudgementEngine` now accepts a `ContextResolution`.
 
-Do not use `CommanderBriefing` presentation strings as cognitive truth.
+The currently proven `ReturnedToShip` path deliberately resolves to:
 
-### Reconstruction ownership
+- Outcome: `Observe`;
+- Behaviour: `Observer`;
+- ShouldCommunicate: `false`;
+- RequiresImmediateAttention: `false`.
 
-`CommanderStateReconstructor` owns reconstruction of authoritative
-`CommanderState` from journal history.
+Dedicated regression coverage verifies:
 
-It owns:
+`Evaluate_ReturnedToShipWithoutAdditionalSignificance_ObservesWithoutCommunicating`
 
-- reverse journal replay,
-- journal-event dispatch and interpretation,
-- reconstruction completion policy,
-- activity-resolution bookkeeping,
-- semantic state mutation during reconstruction.
+This establishes an important responsibility boundary:
 
-`CommanderBriefingService` no longer owns journal interpretation.
+> Context may identify a meaningful circumstance without deciding that ARGUS
+> should speak.
 
-It is now a thin coordinator:
+Judgement determines significance.
 
-1. request reconstructed state from `CommanderStateReconstructor`,
-2. project the per-build `CommanderBriefing`,
-3. preserve and restore longer-lived knowledge through `CommanderKnowledge`,
-4. expose the authoritative resulting `CommanderState`.
-
-`CommanderKnowledge` owns selected semantic knowledge that must survive
-individual reconstruction passes. Current persistent knowledge includes
-exobiology species and sample progress.
-
-`CommanderBriefingProjector` owns the transformation from semantic
-`CommanderState` into presentation-facing `CommanderBriefing` values.
-
-The ordering inside `CommanderBriefingService.Build()` is intentional:
-
-1. reconstruct state,
-2. project the per-build briefing,
-3. preserve/restore longer-lived knowledge.
-
-Do not move knowledge restoration before briefing projection without
-reconsidering the existing no-state-leak contract.
+Silence remains a valid result.
 
 ---
 
-## CommanderBriefingService
+# SCAVENGER Extraction State
 
-`CommanderBriefingService` remains a responsibility hotspot.
+SCAVENGER is a source of proven parts, not an alternative ARGUS architecture.
 
-It currently participates in several concerns including:
+Current extraction state:
 
-- journal-event interpretation;
-- state reconstruction;
-- state mutation;
-- persistent exobiology knowledge;
-- briefing/presentation projection.
+## A1 — Exobiology Value Catalogue
 
-Do not add broad new journal-event capability to this service before Operation
-CONSTRUCTION.
+**EXTRACTED**
 
-Persistent knowledge, reconstruction and presentation need clearer ownership.
+Current implementation includes:
 
----
+`ExobiologyValueCatalogue`
 
-## Cognition
+This provides deterministic exobiology value knowledge without making the
+catalogue an owner of cognition or gameplay truth.
 
-Current Cognition areas include:
+## A2 — Organic Sampling Lifecycle
 
-- Understanding
-- Information
-- Judgement
-- Communication
-- Concepts
-- `CognitivePipeline`
+**EXTRACTED AND LIVE VERIFIED**
 
-These currently represent real implemented responsibilities.
+The current exobiology lifecycle distinguishes persistent biological Knowledge
+from current Activity.
 
-The filesystem is not doctrine.
+Unfinished sampling knowledge may survive after the Commander stops actively
+sampling.
 
-Do not create additional Cognition folders merely because an architectural noun
-exists.
+## A3 — Status.json Perception
 
-`Concepts/` should continue to be watched for junk-drawer growth, but should not
-be reorganized without an earned ownership boundary.
+**EXTRACTED, REGRESSION TESTED AND LIVE VERIFIED**
 
----
+Current implementation includes:
 
-## Situation
+- `EliteStatusReader`;
+- `EliteStatusParser`;
+- `EliteStatus`;
+- `StatusPerception`.
 
-`Situation.cs` remains an intentional placeholder for future Operation CONTEXT.
+`Status.json` is now an established live evidence source alongside the journal.
 
-Its breadcrumb comments are deliberate.
+## A4 — Genetic Sampler Evidence
 
-Do not remove it as dead code and do not prematurely implement CONTEXT during
-the cleanup gate.
+**EXTRACTED, REGRESSION TESTED AND LIVE VERIFIED**
 
----
+Current implementation includes:
 
-# Proven Cognition
+`ActivityInterpreter`
 
-ARGUS has completed the FIRST CONTACT vertical slice.
+Genetic Sampler evidence may establish:
 
-Live cockpit proof established:
+`CommanderActivity.BiologicalSampling`
 
-Commander language
-→ CognitivePipeline
-→ Understanding
-→ authoritative CommanderState
-→ information/judgement
-→ Communication
-→ Mission Control response
+when supported by current Status evidence.
 
-Examples already proven include:
+An unarmed state does not automatically invent another specialised Activity.
 
-`how many samples left?`
+## A5 — NavRoute
 
-with known biological progress producing contextual answers such as:
+**TAGGED — NOT IMPLEMENTED**
 
-`One sample remaining.`
+NavRoute remains available research.
 
-Operational cognition has also been proven with contextual docking behaviour.
+It is not automatically the next capability.
 
-Mission Control must remain presentation/orchestration rather than becoming the
-owner of request meaning or operational judgement.
+## A6 — Additional Sidecars
+
+**TAGGED — IMPLEMENT ONLY WHEN EARNED**
+
+Do not add sidecars merely because Elite exposes them.
+
+ARGUS architecture determines what evidence a capability requires.
+
+SCAVENGER provides proven parts when those needs arise.
 
 ---
 
-# Proven Persistence
+# Current Status.json Runtime Integration
 
-Exobiology state has been live verified across:
+Mission Control currently integrates live Status processing into its polling
+path.
 
-- unrelated state changes;
-- Elite shutdown;
-- Elite restart;
-- ARGUS restart.
+Current flow includes:
 
-A live 2/3 biological sample state successfully reconstructed after ARGUS
-restart and produced:
+    EliteStatusReader
+        ↓
+    EliteStatusParser
+        ↓
+    StatusPerception
+        ↓
+    Observation
+        ↓
+    ActivityInterpreter
+        ↓
+    ContextResolver
+        ↓
+    JudgementEngine
 
-`One sample remaining.`
+The runtime preserves previous Status evidence so meaningful changes may be
+observed.
 
-Operation PERSISTENCE II subsequently removed the arbitrary two-journal recovery
-limit and added regression coverage for deeper history.
+Fresh interpreted Activity is supplied to Context.
+
+When no fresh recognised Activity exists, current logic may retain relevant
+previous Activity rather than inventing a new one.
+
+This runtime integration is part of the current uncommitted working tree.
+
+---
+
+# Reconstruction Changes in Current Working Tree
+
+`CommanderStateReconstructor` has also changed beyond the last pushed
+checkpoint.
+
+Current verified changes include:
+
+- `LoadGame` may resolve Activity to `Idle` when no stronger Activity has
+  already been reconstructed;
+- JSON string retrieval now explicitly rejects non-string values rather than
+  treating every property as a valid string.
+
+These changes are covered by the current green regression checkpoint but remain
+part of the uncommitted working tree until the final checkpoint is created.
+
+---
+
+# Developer Diagnostics
+
+Developer diagnostic capability now exists at the pushed checkpoint
+`33193a2`.
+
+Current working integration emits diagnostic information for the developing
+Context/Judgement path, including forms such as:
+
+    CTX > <Situation> | Activity=<RelevantActivity>
+
+and:
+
+    JUDGE > <Outcome> | Communicate=<true/false>
+
+Diagnostics are development tooling.
+
+They are not Commander-facing ARGUS communication.
+
+Cognition should remain independent of presentation-specific diagnostic
+surfaces.
 
 ---
 
 # Mission Control
 
-Mission Control currently provides:
+Mission Control remains presentation and orchestration.
 
-- ARGUS Eye presentation;
-- Commander text input;
+It currently participates in responsibilities including:
+
+- Eye / Sensor presentation;
+- Commander text interaction;
 - conversation history;
+- journal polling;
+- Status polling;
 - cognition integration;
-- journal polling/orchestration;
-- briefing/state presentation.
+- briefing/state presentation;
+- developer diagnostics.
 
-`MainWindow.xaml.cs` is now a responsibility hotspot.
+Mission Control must not become authoritative Commander truth or the owner of
+Understanding and Judgement merely because runtime integration currently passes
+through it.
 
-Do not expand its responsibilities casually.
+`MainWindow.xaml.cs` remains a responsibility hotspot.
 
-A future cleanup should extract responsibilities only when a clear ownership
-boundary has been established.
+Do not extract responsibilities merely because the file is large.
 
----
-
-# Resolved Presentation Defect
-
-## Conversation transcript/input overlap
-
-The confirmed Mission Control conversation-layout defect is fixed.
-
-Changes:
-
-- conversation history now reserves bottom space so transcript content does not
-  render underneath the Commander input overlay;
-- the input overlay position was adjusted downward for better visual alignment;
-- live validation confirmed the transcript and input no longer overlap.
-
-The fix is presentation-only and does not alter cognition behaviour.
-
-Build and tests remained green after the change.
----
-
-# Eye Status
-
-The ARGUS Eye has an established visual identity and semantic presentation
-architecture.
-
-Operation AWAKENING startup choreography is considered intentional and should
-not be casually replaced.
-
-`EyeControl.xaml.cs` is large, but size alone is not justification for
-refactoring it during the current cleanup.
-
-Do not perform opportunistic Eye restructuring while fixing unrelated Core or
-Mission Control issues.
-
-Future visual work should preserve the established Eye identity.
+Extract when an ownership boundary has earned implementation.
 
 ---
 
-# Deferred Work
+# Proven Cognition
 
-Deferred work is tracked in `docs/TODO.md`.
+ARGUS has proven more than request/response plumbing.
 
-Major deferred operations include:
+Established bounded cognition includes:
 
-- Operation CONSTRUCTION
-- Operation CONTEXT
-- expanded journal coverage
-- Operation VOICE
-- broader OVERLAY development
-- Operation PERSONALITY
-- ARGUS session launcher
+- contextual Commander questions against authoritative State;
+- exobiology progress responses such as `One sample remaining`;
+- contextual docking behaviour;
+- `ReturnedToShip` Context resolution;
+- preservation of relevant Activity through Context;
+- Context entering Judgement without automatically producing speech.
 
-Deferral must remain intentional.
+`CORTEX_PROGRESS.md` remains the specialist ledger for cognitive competencies
+that have formally earned that status.
 
-Each deferred capability should have a reason and a condition for
-reconsideration in the active backlog.
-
----
-
-# Development Routine
-
-For code changes:
-
-EDIT
-→ SAVE
-→ CHECK IDE DIAGNOSTICS
-→ BUILD
-→ TEST
-→ GIG
-
-Authoritative solution build:
-
-`dotnet build ./src/Argus.slnx`
-
-Authoritative Core test command:
-
-`dotnet test ./tests/Argus.Core.Tests/Argus.Core.Tests.csproj`
-
-VS Code `Ctrl+Shift+B` is configured to build the solution rather than only the
-Mission Control project.
+Do not automatically promote every working pipeline connection into a new
+competency.
 
 ---
 
-# End-of-Session Protocol
+# Proven Persistence
 
-Before ending an ARGUS coding session:
+Persistent exobiology recovery no longer depends on an arbitrary fixed number
+of recent journal files.
 
-1. Build the authoritative solution.
-2. Run the Core regression suite.
-3. Update this Session State with:
-   - current branch;
-   - completed work;
-   - architectural decisions;
-   - known issues;
-   - exact next step;
-   - build/test status.
-4. Run `git status`.
-5. Review all staged changes.
-6. Commit with a descriptive message.
-7. Push.
-8. Verify local and remote branch state.
+Journal-history discovery searches backward until the newest journal containing
+relevant `ScanOrganic` evidence has been included and returns selected history
+chronologically for reconstruction.
 
-Do not leave the next Mission Control dependent on chat history.
+Verified behaviour includes:
+
+- recovery of historical 2/3 sampling progress;
+- completed 3/3 progress remaining complete;
+- newer species/progress taking precedence over older biological state;
+- biological evidence surviving Elite and ARGUS restart scenarios.
+
+Persistence and current Activity remain different responsibilities.
 
 ---
 
+# Brain First. Model Last.
 
-## Documentation Reconciliation
+This is now a non-negotiable project invariant.
 
-Status: COMPLETE.
+ARGUS determines the semantic answer through ARGUS-owned cognition before the
+personality-bearing generative language model is invoked.
 
-The Doctrine continuity package has been audited and reconciled.
+The generative model is primarily downstream Expression machinery.
 
-Completed:
+It may render an established ARGUS meaning naturally.
 
-- removed stale implementation/progress material from enduring doctrine;
-- clarified the Doctrine directory as the Mission Control continuity package;
-- separated current state, roadmap, historical record, research and doctrine responsibilities;
-- preserved CARTOGRAPHER as a frozen architectural study;
-- preserved CARTOGRAPHER research as its historical investigation record;
-- formalized CORTEX_PROGRESS as the proven cognitive competency ledger;
-- removed empty COGNITIVE_SESSIONS.md and SCRATCHPAD.md;
-- classified COMMANDER_LOG.md as historical development record;
-- reconciled Architecture with CARTOGRAPHER knowledge semantics;
-- reconciled CORTEX, Judgement, Personality, Design and Flight Manual responsibility boundaries.
+It does not independently own:
 
-Documentation should now distinguish clearly between enduring principles, current
-engineering state, future direction, historical development and research.
+- authoritative State;
+- persistent Knowledge or Memory;
+- Understanding;
+- Judgement;
+- behavioural authority;
+- intended action;
+- identity;
+- the semantic answer.
 
-# Next Exact Step
+The Commander must never receive a general-purpose model's answer disguised as
+ARGUS's answer.
 
-Fix the confirmed Mission Control conversation transcript/input overlap defect.
+> **ARGUS thinks. The model expresses.**
 
-Do not begin Operation CONSTRUCTION until that presentation defect is resolved
-and the resulting checkpoint is green.
+The Mushroom Pie Flight Manual scenario explicitly protects this boundary.
 
-After the UI defect is resolved:
+---
 
-Begin **Operation CONSTRUCTION**.
+# Documentation Reconciliation
 
-Primary CONSTRUCTION objective:
+## Status
 
-Separate reconstruction, persistent knowledge and presentation responsibilities
-that currently accumulate inside `CommanderBriefingService`.
+**IN PROGRESS — FINAL CONSOLIDATION PASS**
 
-Do not expand journal coverage before that boundary is established.
+The documentation package has undergone a full evidence-led audit.
+
+Current canonical/groomed documents include:
+
+- `README.md`;
+- `ARGUS.md`;
+- `Architecture.md`;
+- `Roadmap.md`;
+- `CORTEX_ARCHITECTURE.md`;
+- `ARGUS_JUDGEMENT.md`;
+- `ARGUS_FLIGHT_MANUAL.md`;
+- `ARGUS_DESIGN.md`;
+- `GIT_WORKFLOW.md`.
+
+Current documentation work has:
+
+- rebuilt README as the Mission Control front door;
+- established explicit document ownership and lifecycle categories;
+- introduced continuity-maintenance rules;
+- reconciled CORTEX with whole-system Architecture;
+- reconciled Judgement and Flight Manual with Brain First / Model Last;
+- strengthened Mushroom Pie as an architectural boundary acceptance test;
+- consolidated duplicated visual doctrine;
+- preserved SCAVENGER provenance;
+- identified frozen historical records that should remain untouched.
+
+Superseded consolidation donors retired after final cross-document
+verification:
+
+- `ARGUS_CONTEXT.md`;
+- `Architecture_Principles.md`;
+- `ARGUS_PERSONALITY.md`.
+
+The surviving continuity package now owns the active architectural,
+behavioural, visual and project identity responsibilities.
+
+Historical reasoning remains available through Git history.
+
+---
+
+# Documentation Lifecycles
+
+Current package model:
+
+## Canonical
+
+Must describe current ARGUS.
+
+## Specialist
+
+Maintained when the owned specialist domain changes.
+
+## Operational
+
+Maintained when development procedure changes.
+
+## Frozen
+
+Preserved as historical evidence and not rewritten to appear current.
+
+Current implementation truth belongs here in `SESSION_STATE.md`.
+
+Accepted active and intentionally deferred obligations belong in `TODO.md`.
+
+---
+
+# Current Known Cleanup
+
+Before the final checkpoint:
+
+- review formatting introduced during active Context/Judgement edits;
+- resolve `git diff --check` findings;
+- ensure files end with normal newlines where required;
+- review every modified, added and deleted file;
+- ensure no investigation artifact is accidentally staged;
+- complete final documentation consistency review;
+- retire superseded donor documents only after replacement is confirmed;
+- update TODO if final repository verification changes any active/deferred
+  obligation.
+
+Formatting cleanup must not be used as an excuse for unrelated refactoring.
+
+---
+
+# Current Validation
+
+Verified during the present reconciliation session:
+
+Branch:
+
+`feature/argus-core`
+
+HEAD before final consolidation commit:
+
+`33193a2` — `feat: add developer diagnostic console`
+
+Remote state at that checkpoint:
+
+`HEAD` and `origin/feature/argus-core` synchronized.
+
+Authoritative build:
+
+**GREEN / GIG**
+
+Core regression suite:
+
+**73 total**
+**73 passed**
+**0 failed**
+
+Working tree:
+
+**DIRTY BY DESIGN**
+
+The dirty tree contains current implementation and documentation work that has
+not yet been committed.
+
+---
+
+# Immediate Next Step
+
+Finish the current documentation/repository reconciliation before beginning new
+product capability.
+
+The exact sequence is:
+
+1. Save this rebuilt `SESSION_STATE.md`.
+2. Reconcile `TODO.md` against the verified current implementation state.
+3. Perform the final cross-document consistency check.
+4. Retire only confirmed superseded donor documents.
+5. Run:
+   - `git diff --check`
+   - `git status`
+6. Review all modified, added and deleted files deliberately.
+7. Run the authoritative solution build.
+8. Run the authoritative Core regression suite.
+9. Update this Session State if the final validation result differs from the
+   checkpoint recorded above.
+10. Stage deliberately.
+11. Commit with a descriptive consolidation/checkpoint message.
+12. Push.
+13. Verify local and remote branch state.
+
+Do not begin another implementation operation before this checkpoint is safely
+committed and pushed.
+
+---
+
+# Next Engineering Direction After Consolidation
+
+Do not infer the next engineering operation from stale historical Session State.
+
+The following work is already complete or underway and must not be incorrectly
+restarted:
+
+- the first major CONSTRUCTION responsibility split;
+- the first CONTEXT vertical slice;
+- `ReturnedToShip`;
+- Context → Judgement integration;
+- SCAVENGER A1 through A4 extraction;
+- Status.json / Genetic Sampler Perception.
+
+A5 NavRoute remains research and is not automatically next.
+
+The exact next product-engineering objective must be selected from the
+reconciled `TODO.md` and Roadmap after this consolidation checkpoint.
+
+The next operation should be chosen because ARGUS architecture and product need
+earn it, not because an old document once listed it as future work.
+
+---
+
+# Handover Rule
+
+This document must leave the next Mission Control able to answer:
+
+    where ARGUS is
+        ↓
+    what was just completed
+        ↓
+    what remains unresolved
+        ↓
+    what happens next
+        ↓
+    where the evidence lives
+
+If it cannot do that, rewrite it before handover.
+
+Do not make the Commander reconstruct the present from conversation history.

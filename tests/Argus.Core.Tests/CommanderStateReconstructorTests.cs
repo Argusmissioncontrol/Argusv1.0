@@ -1,0 +1,135 @@
+using Argus.Core;
+using Xunit;
+
+namespace Argus.Core.Tests;
+
+public class CommanderStateReconstructorTests
+{
+    [Fact]
+    public void Reconstruct_ScanOrganicWithNumericBody_DoesNotThrow()
+    {
+        string[] journalLines =
+        {
+            """
+            {
+                "timestamp":"2026-08-02T14:54:30Z",
+                "event":"ScanOrganic",
+                "ScanType":"Sample",
+                "Genus":"$Codex_Ent_Bacterial_Genus_Name;",
+                "Genus_Localised":"Bacterium",
+                "Species":"$Codex_Ent_Bacterial_01_Name;",
+                "Species_Localised":"Bacterium Aurasus",
+                "Variant":"$Codex_Ent_Bacterial_01_G_Name;",
+                "Variant_Localised":"Bacterium Aurasus - Emerald",
+                "WasLogged":false,
+                "SystemAddress":2283211657946,
+                "Body":10
+            }
+            """
+        };
+
+        var reconstructor =
+            new CommanderStateReconstructor();
+
+        CommanderState state =
+            reconstructor.Reconstruct(
+                journalLines);
+
+        Assert.Equal(
+            CommanderActivity.BiologicalSampling,
+            state.Activity);
+    }
+    [Fact]
+    public void Reconstruct_OlderUnfinishedOrganicScan_DoesNotOverrideNewerEmbarkActivity()
+    {
+        string[] journalLines =
+        {
+        """
+        {
+            "timestamp":"2026-08-02T15:57:07Z",
+            "event":"ScanOrganic",
+            "ScanType":"Sample",
+            "Species_Localised":"Bacterium Aurasus"
+        }
+        """,
+        """
+        {
+            "timestamp":"2026-08-02T16:50:01Z",
+            "event":"Embark",
+            "SRV":false,
+            "OnPlanet":true,
+            "Body":"Wregoe QH-G c25-8 1 b"
+        }
+        """
+    };
+
+        var reconstructor =
+            new CommanderStateReconstructor();
+
+        CommanderState state =
+            reconstructor.Reconstruct(
+                journalLines);
+
+        Assert.Equal(
+            CommanderActivity.Idle,
+            state.Activity);
+
+        Assert.Equal(
+            2,
+            state.SampleProgress.Completed);
+
+        Assert.Equal(
+            3,
+            state.SampleProgress.Required);
+    }
+    [Fact]
+public void Reconstruct_FreshLoginAfterHistoricalUnfinishedScan_DoesNotResumeSamplingActivity()
+{
+    string[] journalLines =
+    {
+        """
+        {
+            "timestamp":"2026-08-01T20:00:00Z",
+            "event":"ScanOrganic",
+            "ScanType":"Sample",
+            "Species_Localised":"Bacterium Aurasus"
+        }
+        """,
+        """
+        {
+            "timestamp":"2026-08-02T15:47:53Z",
+            "event":"LoadGame",
+            "Ship":"ExplorationSuit_Class1",
+            "Ship_Localised":"Artemis Suit"
+        }
+        """,
+        """
+        {
+            "timestamp":"2026-08-02T15:48:13Z",
+            "event":"Location",
+            "OnFoot":true,
+            "Body":"Wregoe QH-G c25-8 1 b"
+        }
+        """
+    };
+
+    var reconstructor =
+        new CommanderStateReconstructor();
+
+    CommanderState state =
+        reconstructor.Reconstruct(
+            journalLines);
+
+    Assert.Equal(
+        CommanderActivity.Idle,
+        state.Activity);
+
+    Assert.Equal(
+        2,
+        state.SampleProgress.Completed);
+
+    Assert.Equal(
+        3,
+        state.SampleProgress.Required);
+}
+}

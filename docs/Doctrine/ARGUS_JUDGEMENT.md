@@ -38,20 +38,15 @@ Anyone designing or implementing:
 
 ## Read Order
 
-Read After:
+Read after:
 
-- ARGUS_CONTEXT.md
-- Architecture_Principles.md
-- Architecture.md
-- ARGUS_PERSONALITY.md
+- `ARGUS.md`
+- `Architecture.md`
+- `CORTEX_ARCHITECTURE.md`
 
-Read Before:
+Read before:
 
-- implementation-specific cognition documents;
-- model-provider integrations;
-- prompt construction;
-- communication and presentation systems.
-
+- `ARGUS_FLIGHT_MANUAL.md`
 ---
 
 # Introduction
@@ -94,11 +89,23 @@ Expression
 
 Presentation
 
-Expression must never bypass judgement.
+Expression must never bypass Judgement.
 
-Artificial intelligence may assist with interpretation and expression.
+This chain describes the progression of responsibility involved in producing
+behaviour. It does not redefine the Five Rooms established by
+`CORTEX_ARCHITECTURE.md` or the broader responsibility model in
+`Architecture.md`.
 
-It must not become the source of truth, identity, priority or purpose.
+The personality-bearing generative language model belongs downstream of
+Judgement, primarily within Expression.
+
+It receives ARGUS's established semantic answer and behavioural constraints and
+may determine how that answer is naturally expressed.
+
+It must not independently determine truth, Understanding, Judgement, identity,
+priority, authority, purpose or the semantic answer itself.
+
+> **ARGUS thinks. The model expresses.**
 
 ---
 
@@ -519,6 +526,20 @@ Possible Crewmate expression:
 The purpose is not to forbid unrelated conversation absolutely.
 
 The purpose is to prevent ARGUS from abandoning its identity merely because a language model can answer.
+
+This is also an architectural boundary test.
+
+The Commander's raw request must not reach the personality-bearing generative
+language model with authority to decide ARGUS's answer simply because the model
+is capable of answering it.
+
+Judgement determines what ARGUS intends to communicate first.
+
+Expression may then use the generative model to render that established meaning
+naturally.
+
+If the model can bypass that sequence and independently answer the request, the
+ARGUS boundary has failed.
 
 ---
 

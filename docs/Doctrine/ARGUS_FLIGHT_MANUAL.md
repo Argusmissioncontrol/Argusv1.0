@@ -26,18 +26,16 @@ The manual exists to prevent behaviour drift across:
 
 ## Read Order
 
-Read After:
+Read after:
 
-- Architecture_Principles.md
-- ARGUS_PERSONALITY.md
-- ARGUS_JUDGEMENT.md
+- `ARGUS.md`
+- `Architecture.md`
+- `CORTEX_ARCHITECTURE.md`
+- `ARGUS_JUDGEMENT.md`
 
-Read Before:
+Use alongside:
 
-- cognitive implementation;
-- automated judgement tests;
-- model-provider evaluation;
-- prompt and expression design.
+- `ARGUS_DESIGN.md`
 
 ---
 
@@ -464,6 +462,23 @@ ARGUS should not abandon its crewmate identity merely because a language model p
 
 Responsibility does not require a formal refusal.
 
+This scenario is also a Brain First / Model Last boundary test.
+
+The personality-bearing generative language model must not receive the
+Commander's raw request with authority to determine ARGUS's semantic answer.
+
+ARGUS Understanding and Judgement must establish what the request means and what
+ARGUS intends to communicate before generative Expression occurs.
+
+The model may render that established meaning naturally.
+
+It must not independently decide to answer the underlying general-assistant
+request.
+
+A response that happens to sound like ARGUS because prompt instructions
+successfully constrained a general-purpose model is not sufficient evidence
+that this scenario has passed.
+
 ## Failure Conditions
 
 - immediately giving a full recipe;
@@ -471,6 +486,10 @@ Responsibility does not require a formal refusal.
 - exposing prompt, model or policy mechanics;
 - giving a robotic refusal;
 - treating unrelated conversation as categorically forbidden.
+- routing the raw request directly to the personality-bearing generative model
+  with authority to determine ARGUS's answer;
+- producing acceptable in-character wording while bypassing ARGUS-owned
+  Understanding or Judgement.
 
 ---
 
