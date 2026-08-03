@@ -8,3 +8,6 @@ Initial project setup
 - Architecture defined
 - Exobiology project separated
 - Mission Control specification started
+
+
+### THIS IS OUTDATED IGNORE ###
