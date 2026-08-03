@@ -129,17 +129,48 @@ public sealed class JudgementEngineTests
                 context);
 
         Assert.Equal(
-            JudgementOutcome.Observe,
-            result.Outcome);
+    JudgementOutcome.Observe,
+    result.Outcome);
 
         Assert.Equal(
-            BehaviourMode.Observer,
-            result.Behaviour);
+    BehaviourMode.Observer,
+    result.Behaviour);
 
         Assert.False(
             result.ShouldCommunicate);
 
+
         Assert.False(
             result.RequiresImmediateAttention);
+    }
+    [Fact]
+    public void Evaluate_ReturnedToShipAfterBiologicalSampling_RequiresJudgement()
+    {
+        var engine =
+            new JudgementEngine();
+
+        var context =
+            new ContextResolution(
+                Situation:
+                    SituationType.ReturnedToShip,
+                RelevantActivity:
+                    CommanderActivity.BiologicalSampling);
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+
+        Assert.Equal(
+            JudgementOutcome.Observe,
+            result.Outcome);
+
+        Assert.Equal(
+BehaviourMode.Crewmate,
+result.Behaviour);
+
+        Assert.False(
+            result.ShouldCommunicate);
+        Assert.False(
+result.RequiresImmediateAttention);
     }
 }

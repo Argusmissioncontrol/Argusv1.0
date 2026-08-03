@@ -36,6 +36,17 @@ public sealed class JudgementEngine
         ArgumentNullException.ThrowIfNull(
             context);
 
+        if (context.Situation == SituationType.ReturnedToShip &&
+            context.RelevantActivity != CommanderActivity.Unknown &&
+            context.RelevantActivity != CommanderActivity.Idle)
+        {
+            return new JudgementResult(
+                Outcome: JudgementOutcome.Observe,
+                Behaviour: BehaviourMode.Crewmate,
+                ShouldCommunicate: false,
+                RequiresImmediateAttention: false);
+        }
+
         return new JudgementResult(
             Outcome: JudgementOutcome.Observe,
             Behaviour: BehaviourMode.Observer,
