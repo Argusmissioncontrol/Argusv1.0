@@ -110,8 +110,8 @@ public sealed class JudgementEngine
         ArgumentNullException.ThrowIfNull(
             context);
 
-        if (context.Availability == CommanderAvailability.Limited &&
-    context.Attention == AttentionTarget.Commander)
+        if (context.Availability != CommanderAvailability.Available &&
+     context.Attention == AttentionTarget.Commander)
         {
             return new JudgementResult(
                 Outcome: JudgementOutcome.Defer,
