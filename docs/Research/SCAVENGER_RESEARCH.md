@@ -371,15 +371,44 @@ This is preferable to blindly polling every Elite sidecar continuously.
 
 ## Real-Time Reader Resilience
 
-COVAS:NEXT retries partial JSON writes and restarts processing loops with backoff following ingestion failures.
+COVAS:NEXT demonstrated retry/recovery behaviour around partial JSON writes and
+ingestion failures.
 
-ARGUS should adopt the principle:
+ARGUS adopted the governing principle:
 
-> Frontier writing malformed or incomplete transient telemetry must not kill ARGUS.
+> Frontier writing malformed, incomplete or temporarily inaccessible live
+> telemetry must not kill ARGUS.
 
-Telemetry acquisition should fail locally, recover safely, and avoid taking Cognition or the UI down with it.
+### ARGUS implementation evidence
 
-**TAGGED FOR FUTURE HARDENING**
+During live low-fuel validation, Elite was actively rewriting `Status.json`
+while ARGUS attempted to read it.
+
+This reproduced a real:
+
+`System.IO.IOException`
+
+caused by temporary file sharing/access conflict.
+
+`EliteStatusReader` now performs bounded acquisition retries and treats
+transient failures as a missed polling snapshot rather than a fatal
+application error.
+
+Current handled transient conditions include:
+
+- temporary `IOException`;
+- empty intermediate content;
+- incomplete / temporarily invalid JSON.
+
+Dedicated regression coverage verifies locked-file and incomplete-JSON
+behaviour.
+
+Subsequent live Elite validation completed without recurrence of the crash.
+
+### Status
+
+**IMPLEMENTED, REGRESSION TESTED AND LIVE VERIFIED**
+
 
 ---
 
@@ -797,19 +826,96 @@ Combine destination and NavRoute evidence for:
 
 ## B8 — Danger / Condition Understanding
 
-Potential Status evidence includes:
+## B8 — Danger / Condition Understanding
 
-- danger
-- interdiction
-- overheating
-- fuel
-- shields
-- oxygen
-- health
+### Status
 
-These become operational facts available to Judgement.
+**PARTIALLY EXTRACTED — FIRST LIVE-PROVEN SLICE**
+
+Potential evidence includes:
+
+- danger;
+- interdiction;
+- overheating;
+- fuel;
+- shields;
+- oxygen;
+- health;
+- hull condition;
+- other operational-risk evidence.
+
+These are evidence available to ARGUS Understanding and Judgement.
 
 They do not independently decide whether ARGUS should interrupt.
+
+### First extracted capability — Low Fuel
+
+Operation COGNITION earned the first B8 extraction through an accepted safety
+judgement need.
+
+Current proven path:
+
+    Status.json Low Fuel flag
+        ↓
+    StatusPerception
+        ↓
+    LowFuelWarning Observation
+        ↓
+    AutonomousAttentionResolver
+        ↓
+    Safety
+        ↓
+    Judgement
+        ↓
+    Interrupt / Guardian
+
+This path is regression tested and live verified.
+
+Live validation confirmed:
+
+- initial low-fuel detection;
+- no repeated warning while the condition remained active;
+- successful re-arm after fuel recovery;
+- successful second Guardian judgement when the low-fuel condition returned.
+
+### Additional live research evidence
+
+The same live validation session produced real journal evidence including:
+
+- `HeatWarning`;
+- `HeatDamage`;
+- `HullDamage` with `Health`;
+- repeated `ReservoirReplenished` fuel values;
+- `FuelScoop`;
+- `FSDTarget`;
+- `StartJump`;
+- `FSDJump`;
+- `ModuleInfo`.
+
+Observed `HullDamage` values included approximately:
+
+- `0.795176`;
+- `0.594539`.
+
+The journal also showed rapid fuel depletion through repeated
+`ReservoirReplenished` events and later explicit `FuelScoop` recovery.
+
+`ModuleInfo` was observed, but the journal event alone did not identify which
+module had failed.
+
+Do not infer module-failure semantics without additional authoritative evidence.
+
+### Cognitive implication
+
+Several simultaneous warnings may represent one deteriorating operational
+situation.
+
+ARGUS should eventually judge the meaningful situation rather than narrating
+each telemetry warning independently.
+
+Additional B8 extraction must remain scenario-driven.
+
+Research evidence is not an implementation command.
 
 ---
 

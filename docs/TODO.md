@@ -185,62 +185,94 @@ contextual understanding.
 
 Goal:
 
-Allow ARGUS to make autonomous communication decisions from understood
-situational context rather than direct rules or raw activity checks.
+Deepen ARGUS Judgement so autonomous behaviour is driven by understood
+significance, timing, relevance and competing concerns rather than direct
+telemetry-to-speech rules.
 
 Current proven capability:
 
-ARGUS now has an initial autonomous judgement foundation.
+ARGUS now has live-proven autonomous communication restraint and a first
+autonomous Guardian safety path.
 
-Current pipeline:
+Current proven paths include:
 
-    CommanderActivity
+    non-critical observation
+        +
+    Commander availability
         ↓
-    CommanderAvailabilityResolver
+    Defer or Communicate
+
+and:
+
+    verified LowFuelWarning
         ↓
-    CommanderAvailability
+    Safety attention
         ↓
-    AutonomousJudgementContextBuilder
+    Judgement
         ↓
-    AutonomousJudgementContext
-        ↓
-    JudgementEngine
-        ↓
-    Behaviour decision
+    Interrupt / Guardian
 
 Completed:
 
-- Added `CommanderAvailability` as a Cognition.Context concept.
-- Added `CommanderAvailabilityResolver` to interpret understood activity into
-  communication availability context.
-- Added `AutonomousJudgementContextBuilder` following the existing
-  `JudgementContextBuilder` responsibility pattern.
-- Migrated autonomous judgement tests to use the resolver and builder path.
-- Verified regression coverage remains green.
+- Reviewed `AutonomousJudgementContext` after the availability-model
+  introduction.
+- Added regression coverage proving `Unavailable` defers non-critical
+  autonomous communication.
+- Added safety arbitration proving Safety attention overrides ordinary
+  communication availability.
+- Added `AutonomousAttentionResolver`.
+- Extended Status perception to preserve Elite `Flags`.
+- Added low-fuel warning transition perception.
+- Added first-snapshot active-warning handling.
+- Added warning de-duplication and re-arm behaviour.
+- Wired the proven autonomous safety path into the live Mission Control polling
+  integration without giving Mission Control ownership of Judgement.
+- Hardened `EliteStatusReader` against transient file locks, empty writes and
+  incomplete JSON.
+- Reproduced the live Status-file sharing failure and verified the hardened
+  reader against subsequent live Elite operation.
+- Live verified low-fuel Safety → Interrupt → Guardian judgement.
+- Live verified no repeated warning while the condition remained active.
+- Live verified clear → re-trigger lifecycle.
+- Verified regression checkpoint:
+  - 87 total tests;
+  - 87 passed;
+  - 0 failed.
 
 Established boundaries:
 
-- Availability is contextual understanding, not judgement.
-- Resolver interprets.
-- Builder composes validated context.
+- Perception reports factual evidence.
+- Context/Understanding converts evidence into judgement-relevant meaning.
+- Availability represents non-critical communication suitability.
+- Attention identifies the primary concern.
 - Judgement decides behavioural response.
-- Communication remains downstream expression.
+- Mission Control exposes diagnostics but does not own cognition.
+- Communication and future Voice remain downstream.
+- Safety significance does not justify bypassing Brain First / Model Last.
 
-Design principles:
+Current limitation:
 
-ARGUS should not simulate human mental states unless an actual capability
-requires that model.
+`AttentionTarget.Safety` is currently a bounded accepted safety concern.
 
-The objective is not to measure Commander attention or interruption cost.
+ARGUS does not yet model:
 
-The objective is to determine whether communication is appropriate from
-ARGUS-owned understanding.
+- safety severity;
+- several competing safety concerns;
+- deteriorating ship condition as one combined situation;
+- duplicate-warning suppression against existing Elite UI/COVAS output;
+- richer operational workload beyond current Activity-derived availability.
 
 Next:
 
-- Review `AutonomousJudgementContext` after the availability model introduction.
-- Expand autonomous judgement only through validated scenarios.
-- Avoid introducing cognitive concepts without an earned capability need.
+- Define the smallest accepted scenario for autonomous significance/arbitration
+  during a deteriorating ship condition.
+- Use scenario need to decide whether heat, hull, module, fuel-rate or other
+  evidence earns implementation.
+- Do not add warning telemetry merely because Elite exposes it.
+- Prefer one meaningful ARGUS judgement over several independent warning
+  narrations.
+- Keep Voice deferred until ARGUS-owned Judgement determines whether and what
+  should be communicated.
 
 ---
 

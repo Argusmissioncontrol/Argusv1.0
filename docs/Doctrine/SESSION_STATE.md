@@ -20,8 +20,8 @@ Do not append a second current state beneath this one.
 
 Rewrite this document whenever the checkpoint materially changes.
 
-Historical development belongs in Git history, `COMMANDER_LOG.md`, frozen
-research records and the Roadmap.
+Historical development belongs in Git history, frozen research records,
+`COMMANDER_LOG.md` and the Roadmap.
 
 ---
 
@@ -31,23 +31,25 @@ Branch:
 
 `feature/argus-core`
 
-Current HEAD:
+Latest proven implementation checkpoint:
 
-`de0cae0` — `feat: establish autonomous judgement foundation`
+`ba455de` — `feat: add live low fuel guardian cognition`
 
-Current working tree: 
-**CLEAN AFTER CHECKPOINT COMMIT**
+Remote:
 
-The Operation COGNITION implementation and documentation reconciliation have
-been committed and pushed.
+`origin/feature/argus-core`
 
-The repository is now checkpointed at:
+Repository condition immediately before this documentation reconciliation:
 
-`de0cae0` — `feat: establish autonomous judgement foundation`
+**CLEAN / PUSHED / SYNCHRONIZED**
 
-These changes are not considered safely checkpointed until the final
-end-of-session protocol has completed and the changes have been committed and
-pushed.
+A documentation-only checkpoint may sit above the implementation commit after
+this file is reconciled.
+
+When taking the con, verify the live repository with:
+
+    git status
+    git log -1 --oneline
 
 Authoritative solution build:
 
@@ -55,72 +57,62 @@ Authoritative solution build:
 
 Core regression suite:
 
-**78 total**
-**78 passed**
+**87 total**
+**87 passed**
 **0 failed**
 
 ---
 
-# Current Engineering State
+# Current Engineering Position
 
-ARGUS has progressed beyond the original first CONTEXT vertical slice.
+ARGUS remains inside:
 
-The current working implementation now includes a live path spanning:
+**Operation COGNITION**
 
-    Elite journal / Status.json
-        ↓
+The active strategic direction remains:
+
     Perception
         ↓
-    authoritative State and observed Activity
-        ↓
-    Context
+    Understanding / Context
         ↓
     Judgement
         ↓
-    diagnostic / presentation integration
+    Expression / Voice later
 
-The current cognitive work has now extended the Context → Judgement boundary.
+Brain First / Model Last remains unchanged.
 
-ARGUS can derive judgement-relevant availability context through:
+ARGUS has now progressed beyond an autonomous-judgement foundation.
 
-    CommanderActivity
-        ↓
-    CommanderAvailabilityResolver
-        ↓
-    CommanderAvailability
-        ↓
-    AutonomousJudgementContextBuilder
-        ↓
-    AutonomousJudgementContext
-        ↓
-    JudgementEngine
+He has a first live-proven autonomous safety judgement path driven by real
+Elite Dangerous telemetry.
 
 ---
 
-# Operation CONSTRUCTION
+# Established Cognitive Foundations
 
-## Status
+Existing proven responsibilities remain intact.
 
-First major architectural objective: **COMPLETE**
+## Perception
 
-CONSTRUCTION established clearer ownership between:
+ARGUS can receive evidence from:
 
-- historical journal reconstruction;
-- authoritative Commander State;
-- persistent semantic Knowledge;
-- presentation-facing briefing projection.
+- Elite journal events;
+- live `Status.json`.
 
-Current established responsibilities include:
+Perception preserves factual evidence.
 
-### `CommanderStateReconstructor`
+It does not decide meaning, importance, communication or behaviour.
 
-Owns reconstruction of authoritative semantic Commander State from journal
-history.
+## Authoritative State
 
-### `CommanderKnowledge`
+`CommanderState` remains semantic game/Commander truth consumed by Cognition.
 
-Owns selected longer-lived semantic knowledge that must survive individual
-reconstruction passes.
+Mission Control does not own a parallel authoritative State.
+
+## Persistent Knowledge
+
+`CommanderKnowledge` remains responsible for selected longer-lived semantic
+knowledge.
 
 Current proven persistent domain:
 
@@ -128,127 +120,21 @@ Current proven persistent domain:
 
 Persistent Knowledge does not automatically define current Activity.
 
-### `CommanderBriefingProjector`
+## Context
 
-Owns transformation from semantic Commander State into presentation-facing
-briefing values.
-
-### `CommanderBriefingService`
-
-Acts as coordinator around reconstructed State, projection and longer-lived
-Knowledge.
-
-It should not silently reacquire journal interpretation, cognitive Judgement or
-presentation ownership.
-
-CONSTRUCTION is not interpreted as "finished architecture forever."
-
-Its completed objective was establishing the first major responsibility split
-needed for continued cognitive development.
-
----
-
-# Operation CONTEXT
-
-## Status
-
-**ACTIVE AND LIVE-PROVEN**
-
-The first contextual Situation remains:
+The first proven contextual Situation remains:
 
 `ReturnedToShip`
 
-It is established from:
+Context may preserve relevant Activity when fresh evidence is Unknown.
 
-    previous State: OnFoot
-        +
-    Observation: Embark
-        +
-    current State: InShip
-        ↓
-    Situation: ReturnedToShip
+Context does not decide whether ARGUS should speak.
 
-Context relies on authoritative semantic State rather than attempting to
-reinterpret raw occupancy evidence independently.
+## Judgement
 
-Context does not decide whether ARGUS should react.
+Judgement owns behavioural significance.
 
-That responsibility belongs to Judgement.
-Context-derived semantic interpretation now feeds deeper cognition.
-
-Current proven extension:
-
-CommanderActivity
-    ↓
-CommanderAvailabilityResolver
-    ↓
-CommanderAvailability
-    ↓
-AutonomousJudgementContextBuilder
-    ↓
-JudgementEngine
-
-CommanderAvailability is not a replacement for Context.
-It is a judgement-relevant interpretation derived from understood context.
-
----
-
-
-# ContextResolution
-
-`ContextResolution` now carries:
-
-- `Situation`;
-- `RelevantActivity`.
-
-Current contract:
-
-    SituationType? Situation
-    CommanderActivity RelevantActivity
-
-Relevant Activity uses fresh observed Activity when available.
-
-When fresh Activity is Unknown, Context may retain the previous authoritative
-Activity when it remains relevant.
-
-Regression coverage verifies:
-
-- `ReturnedToShip` after Biological Sampling retains BiologicalSampling as
-  relevant Activity;
-- fresh observed Activity overrides older Activity;
-- existing negative Situation cases remain protected.
-
-This is a richer Context boundary than the original first vertical slice.
-
----
-
-# Context → Judgement Boundary
-
-## Status
-
-**IMPLEMENTED AND REGRESSION TESTED**
-
-`JudgementEngine` now accepts a `ContextResolution`.
-
-The currently proven `ReturnedToShip` path deliberately resolves to:
-
-- Outcome: `Observe`;
-- Behaviour: `Observer`;
-- ShouldCommunicate: `false`;
-- RequiresImmediateAttention: `false`.
-
-Dedicated regression coverage verifies:
-
-`Evaluate_ReturnedToShipWithoutAdditionalSignificance_ObservesWithoutCommunicating`
-
-This establishes an important responsibility boundary:
-
-> Context may identify a meaningful circumstance without deciding that ARGUS
-> should speak.
-
-Judgement determines significance.
-
-Silence remains a valid result.
+Silence remains a valid judgement result.
 
 ---
 
@@ -256,526 +142,436 @@ Silence remains a valid result.
 
 ## Status
 
-ACTIVE AND IMPLEMENTED FOUNDATION
+**ACTIVE / LIVE-PROVEN**
 
-ARGUS now has an initial autonomous judgement foundation.
-
-The current purpose is not full autonomous behaviour.
-
-It establishes that ARGUS can:
-
-- observe a situation;
-- derive semantic context;
-- assemble judgement input;
-- make a behavioural decision;
-- remain silent when appropriate.
-
-Current pipeline:
-
-CommanderActivity
-    ↓
-CommanderAvailabilityResolver
-    ↓
-CommanderAvailability
-    ↓
-AutonomousJudgementContextBuilder
-    ↓
-AutonomousJudgementContext
-    ↓
-JudgementEngine
-
-Established responsibilities:
-
-CommanderAvailabilityResolver:
-- interprets understood activity into availability context.
-
-AutonomousJudgementContextBuilder:
-- composes validated judgement context.
-- does not perform judgement.
-
-JudgementEngine:
-- owns behavioural decisions.
-
-Rejected concepts during design:
-- Focus as a measurable metric.
-- InterruptionPriority due to ambiguous meaning.
-- CommunicationSuitability as a primary state.
-
-Reasoning:
-
-ARGUS does not need to simulate human concentration.
-ARGUS needs to determine whether communication is appropriate from understood
-context.
+ARGUS now has both communication-restraint judgement and a first autonomous
+Guardian safety path.
 
 ---
 
-# SCAVENGER Extraction State
+## Commander Availability
 
-SCAVENGER is a source of proven parts, not an alternative ARGUS architecture.
+Current interpretation path:
 
-Current extraction state:
+    CommanderActivity
+        ↓
+    CommanderAvailabilityResolver
+        ↓
+    CommanderAvailability
 
-## A1 — Exobiology Value Catalogue
+Current availability states:
 
-**EXTRACTED**
+- `Unavailable`;
+- `Limited`;
+- `Available`.
 
-Current implementation includes:
+Availability describes suitability for non-critical communication.
 
-`ExobiologyValueCatalogue`
+It is contextual understanding.
 
-This provides deterministic exobiology value knowledge without making the
-catalogue an owner of cognition or gameplay truth.
+It is not itself Judgement.
 
-## A2 — Organic Sampling Lifecycle
+Current proven restraint behaviour includes:
 
-**EXTRACTED AND LIVE VERIFIED**
-
-The current exobiology lifecycle distinguishes persistent biological Knowledge
-from current Activity.
-
-Unfinished sampling knowledge may survive after the Commander stops actively
-sampling.
-
-## A3 — Status.json Perception
-
-**EXTRACTED, REGRESSION TESTED AND LIVE VERIFIED**
-
-Current implementation includes:
-
-- `EliteStatusReader`;
-- `EliteStatusParser`;
-- `EliteStatus`;
-- `StatusPerception`.
-
-`Status.json` is now an established live evidence source alongside the journal.
-
-## A4 — Genetic Sampler Evidence
-
-**EXTRACTED, REGRESSION TESTED AND LIVE VERIFIED**
-
-Current implementation includes:
-
-`ActivityInterpreter`
-
-Genetic Sampler evidence may establish:
-
-`CommanderActivity.BiologicalSampling`
-
-when supported by current Status evidence.
-
-An unarmed state does not automatically invent another specialised Activity.
-
-## A5 — NavRoute
-
-**TAGGED — NOT IMPLEMENTED**
-
-NavRoute remains available research.
-
-It is not automatically the next capability.
-
-## A6 — Additional Sidecars
-
-**TAGGED — IMPLEMENT ONLY WHEN EARNED**
-
-Do not add sidecars merely because Elite exposes them.
-
-ARGUS architecture determines what evidence a capability requires.
-
-SCAVENGER provides proven parts when those needs arise.
+- non-critical autonomous communication defers when the Commander is
+  `Unavailable`;
+- an interesting Commander-focused observation defers while availability is
+  `Limited`;
+- an interesting Commander-focused observation may communicate while
+  availability is `Available`.
 
 ---
 
-# Current Status.json Runtime Integration
+# Autonomous Safety Judgement
 
-Mission Control currently integrates live Status processing into its polling
-path.
+ARGUS now has a first scenario where significance overrides ordinary
+communication restraint.
 
-Current flow includes:
+Current proven rule:
 
+    AttentionTarget.Safety
+        ↓
+    JudgementEngine
+        ↓
+    Outcome: Interrupt
+    Behaviour: Guardian
+    ShouldCommunicate: true
+    RequiresImmediateAttention: true
+
+Safety currently wins regardless of ordinary Commander communication
+availability.
+
+Automated coverage includes the safety path while Commander availability is
+`Unavailable`.
+
+Live Elite validation demonstrated the same Guardian outcome while availability
+resolved separately to both:
+
+- `Limited`;
+- `Available`.
+
+This proves that the current safety decision is not dependent on the Commander
+being considered free for ordinary conversation.
+
+---
+
+# Live Low-Fuel Guardian Path
+
+## Status
+
+**IMPLEMENTED, REGRESSION TESTED AND LIVE VERIFIED**
+
+The first live autonomous safety capability is Elite's low-fuel warning.
+
+Current path:
+
+    Elite Status.json
+        ↓
     EliteStatusReader
         ↓
     EliteStatusParser
         ↓
+    EliteStatus.Flags
+        ↓
     StatusPerception
         ↓
-    Observation
+    Observation: LowFuelWarning
         ↓
-    ActivityInterpreter
+    AutonomousAttentionResolver
         ↓
-    ContextResolver
+    AttentionTarget.Safety
+        ↓
+    CommanderAvailabilityResolver
+        ↓
+    AutonomousJudgementContextBuilder
+        ↓
+    AutonomousJudgementContext
         ↓
     JudgementEngine
+        ↓
+    Interrupt / Guardian
+        ↓
+    Mission Control AUTO diagnostic
 
-The runtime preserves previous Status evidence so meaningful changes may be
-observed.
+Mission Control displays the result.
 
-Fresh interpreted Activity is supplied to Context.
-
-When no fresh recognised Activity exists, current logic may retain relevant
-previous Activity rather than inventing a new one.
-
-This runtime integration is part of the current uncommitted working tree.
+Mission Control does not decide that low fuel is Safety and does not decide the
+Guardian outcome.
 
 ---
 
-# Reconstruction Changes in Current Working Tree
+# Low-Fuel Perception Behaviour
 
-`CommanderStateReconstructor` has also changed beyond the last pushed
-checkpoint.
+`StatusPerception` detects activation of Elite's low-fuel Status flag.
 
-Current verified changes include:
+Current behaviour:
 
-- `LoadGame` may resolve Activity to `Idle` when no stronger Activity has
-  already been reconstructed;
-- JSON string retrieval now explicitly rejects non-string values rather than
-  treating every property as a valid string.
+- inactive → active:
+  emits `LowFuelWarning`;
+- active → active:
+  emits no duplicate warning;
+- first valid ARGUS snapshot already active:
+  emits one `LowFuelWarning`;
+- warning clears and later activates again:
+  the capability re-arms and may emit again.
 
-These changes are covered by the current green regression checkpoint but remain
-part of the uncommitted working tree until the final checkpoint is created.
+Live validation confirmed:
+
+- the first active warning triggered immediately;
+- the warning did not spam while remaining active;
+- fuel recovery above the threshold cleared the condition;
+- dropping below the threshold again successfully triggered a second autonomous
+  Guardian judgement.
+
+---
+
+# Status.json Reader Resilience
+
+## Status
+
+**IMPLEMENTED, REGRESSION TESTED AND LIVE VERIFIED**
+
+Live validation exposed a real telemetry-acquisition defect.
+
+Elite rewrote `Status.json` while ARGUS attempted to read it, producing:
+
+`System.IO.IOException`
+
+The failure occurred in telemetry acquisition before Cognition.
+
+`EliteStatusReader` now treats transient live-file failures as local acquisition
+failures rather than fatal application errors.
+
+Current behaviour includes bounded retry handling for:
+
+- temporary file-access / sharing failures;
+- empty intermediate reads;
+- incomplete or temporarily invalid JSON.
+
+If a usable snapshot cannot be acquired after the bounded attempts, the reader
+returns no snapshot for that poll.
+
+ARGUS then tries again on a later polling cycle.
+
+Missing one transient snapshot is acceptable.
+
+Crashing ARGUS is not.
+
+Dedicated regression coverage protects:
+
+- locked `Status.json`;
+- incomplete JSON.
+
+The subsequent live low-fuel test completed without recurrence of the crash.
+
+---
+
+# Autonomous Attention
+
+Current implementation includes:
+
+`AutonomousAttentionResolver`
+
+Current accepted mapping:
+
+    LowFuelWarning
+        ↓
+    AttentionTarget.Safety
+
+This is deliberately narrow.
+
+The resolver does not yet arbitrate several simultaneous concerns.
+
+No severity taxonomy has been introduced.
+
+No generic priority score has been introduced.
+
+Additional attention/significance concepts must be earned by accepted
+behavioural scenarios.
 
 ---
 
 # Developer Diagnostics
 
-Developer diagnostic capability now exists at the pushed checkpoint
-`33193a2`.
+Mission Control remains a presentation/orchestration surface.
 
-Current working integration emits diagnostic information for the developing
-Context/Judgement path, including forms such as:
+Current diagnostics include forms such as:
 
-    CTX > <Situation> | Activity=<RelevantActivity>
+    CTX
+    <Situation> | Activity=<RelevantActivity>
 
-and:
+    JUDGE
+    <Outcome> | Communicate=<true/false>
 
-    JUDGE > <Outcome> | Communicate=<true/false>
+    AUTO
+    <Attention> |
+    Activity=<RelevantActivity> |
+    Availability=<CommanderAvailability> |
+    <Outcome> |
+    Behaviour=<BehaviourMode> |
+    Communicate=<true/false> |
+    Immediate=<true/false>
 
-Diagnostics are development tooling.
+The `Activity=` field was added so Mission Control can observe what ARGUS
+actually understood when resolving Commander availability.
 
-They are not Commander-facing ARGUS communication.
+Diagnostics must not be mistaken for Commander-facing ARGUS communication.
 
-Cognition should remain independent of presentation-specific diagnostic
-surfaces.
+They expose Cognition.
+
+They do not own Cognition.
 
 ---
 
-# Mission Control
+# Current Limits
 
-Mission Control remains presentation and orchestration.
+The current safety implementation is intentionally bounded.
 
-It currently participates in responsibilities including:
+ARGUS does not yet possess a general ship-danger model.
 
-- Eye / Sensor presentation;
-- Commander text interaction;
-- conversation history;
-- journal polling;
-- Status polling;
-- cognition integration;
-- briefing/state presentation;
-- developer diagnostics.
+Current limitations include:
 
-Mission Control must not become authoritative Commander truth or the owner of
-Understanding and Judgement merely because runtime integration currently passes
-through it.
+- low fuel is the only live safety observation currently mapped into autonomous
+  Safety attention;
+- `AttentionTarget.Safety` currently represents an accepted safety concern but
+  does not express degrees of severity;
+- multiple simultaneous ship-condition concerns are not yet arbitrated;
+- heat, hull damage, module condition and other danger evidence are not yet part
+  of this autonomous path;
+- Commander availability is still derived primarily from understood Activity
+  and may be too coarse for future high-workload ship conditions;
+- immediate safety attention currently produces communication in the proven
+  rule;
+- ARGUS does not yet determine whether its spoken contribution would merely
+  duplicate Elite's existing UI/COVAS warning;
+- Voice and model-based Expression remain deferred.
 
-`MainWindow.xaml.cs` remains a responsibility hotspot.
+Do not interpret the current low-fuel rule as the final safety communication
+model.
 
-Do not extract responsibilities merely because the file is large.
+---
 
-Extract when an ownership boundary has earned implementation.
+# Live B8 Research Evidence
+
+The live low-fuel validation session also produced useful real Elite journal
+evidence for future Danger / Condition Understanding.
+
+Observed evidence includes:
+
+- `HeatWarning`;
+- `HeatDamage`;
+- `HullDamage` with an authoritative `Health` value;
+- repeated `ReservoirReplenished` events exposing changing `FuelMain` and
+  `FuelReservoir`;
+- `FuelScoop` with scooped and resulting total fuel;
+- `FSDTarget`;
+- `StartJump`;
+- `FSDJump` with `FuelUsed` and `FuelLevel`;
+- `ModuleInfo`.
+
+The test journal demonstrated hull health values around:
+
+- `0.795176`;
+- `0.594539`.
+
+`ModuleInfo` was observed after damaging operation, but the journal event by
+itself did not establish which module failed.
+
+Do not invent module-failure semantics from that event without additional
+evidence.
+
+These findings are research evidence.
+
+They are not automatic implementation commitments.
+
+---
+
+# SCAVENGER Position
+
+SCAVENGER remains a source of proven sensors, telemetry knowledge and peripheral
+engineering.
+
+It does not own the development roadmap.
+
+Current first B8 extraction:
+
+**Low-fuel safety evidence — IMPLEMENTED AND LIVE VERIFIED**
+
+The previously tagged real-time reader resilience principle has also now been
+implemented for `Status.json`.
+
+Other B8 evidence remains available research until a Cognition scenario earns
+it.
+
+NavRoute remains research and is not automatically next.
 
 ---
 
 # Proven Cognition
 
-ARGUS has proven more than request/response plumbing.
-
-Established bounded cognition includes:
+Current proven bounded cognition includes:
 
 - contextual Commander questions against authoritative State;
-- exobiology progress responses such as `One sample remaining`;
-- contextual docking behaviour;
-- `ReturnedToShip` Context resolution;
-- preservation of relevant Activity through Context;
-- Context entering Judgement without automatically producing speech.
+- exobiology progress responses;
+- bounded docking/delegation judgement;
+- `ReturnedToShip` contextual understanding;
+- communication restraint;
+- Commander-availability interpretation;
+- autonomous defer-vs-communicate judgement;
+- autonomous safety significance overriding ordinary communication
+  availability;
+- live autonomous Guardian judgement from real Elite low-fuel telemetry.
 
-`CORTEX_PROGRESS.md` remains the specialist ledger for cognitive competencies
-that have formally earned that status.
-
-Do not automatically promote every working pipeline connection into a new
-competency.
-
----
-
-# Proven Persistence
-
-Persistent exobiology recovery no longer depends on an arbitrary fixed number
-of recent journal files.
-
-Journal-history discovery searches backward until the newest journal containing
-relevant `ScanOrganic` evidence has been included and returns selected history
-chronologically for reconstruction.
-
-Verified behaviour includes:
-
-- recovery of historical 2/3 sampling progress;
-- completed 3/3 progress remaining complete;
-- newer species/progress taking precedence over older biological state;
-- biological evidence surviving Elite and ARGUS restart scenarios.
-
-Persistence and current Activity remain different responsibilities.
+`CORTEX_PROGRESS.md` owns formally demonstrated cognitive competencies.
 
 ---
 
-# Brain First. Model Last.
+# Current Research Interpretation
 
-This is now a non-negotiable project invariant.
+The latest live test suggests a valuable future Cognition problem:
 
-ARGUS determines the semantic answer through ARGUS-owned cognition before the
-personality-bearing generative language model is invoked.
+several factual warnings may describe one deteriorating operational situation.
 
-The generative model is primarily downstream Expression machinery.
+Example evidence may include:
 
-It may render an established ARGUS meaning naturally.
+    HeatWarning
+        +
+    HeatDamage
+        +
+    falling Hull Health
+        +
+    rapid fuel depletion
 
-It does not independently own:
+Future ARGUS should not automatically treat those as several unrelated reasons
+to speak.
 
-- authoritative State;
-- persistent Knowledge or Memory;
-- Understanding;
-- Judgement;
-- behavioural authority;
-- intended action;
-- identity;
-- the semantic answer.
+The important Judgement question is whether ARGUS can recognise and prioritise
+the meaningful situation rather than becoming another warning narrator.
 
-The Commander must never receive a general-purpose model's answer disguised as
-ARGUS's answer.
-
-> **ARGUS thinks. The model expresses.**
-
-The Mushroom Pie Flight Manual scenario explicitly protects this boundary.
-
----
-
-# Documentation Reconciliation
-
-## Status
-
-**Completed**
-
-The documentation package has undergone a full evidence-led audit.
-
-Current canonical/groomed documents include:
-
-- `README.md`;
-- `ARGUS.md`;
-- `Architecture.md`;
-- `Roadmap.md`;
-- `CORTEX_ARCHITECTURE.md`;
-- `ARGUS_JUDGEMENT.md`;
-- `ARGUS_FLIGHT_MANUAL.md`;
-- `ARGUS_DESIGN.md`;
-- `GIT_WORKFLOW.md`.
-
-Current documentation work has:
-
-- rebuilt README as the Mission Control front door;
-- established explicit document ownership and lifecycle categories;
-- introduced continuity-maintenance rules;
-- reconciled CORTEX with whole-system Architecture;
-- reconciled Judgement and Flight Manual with Brain First / Model Last;
-- strengthened Mushroom Pie as an architectural boundary acceptance test;
-- consolidated duplicated visual doctrine;
-- preserved SCAVENGER provenance;
-- identified frozen historical records that should remain untouched.
-
-Superseded consolidation donors retired after final cross-document
-verification:
-
-- `ARGUS_CONTEXT.md`;
-- `Architecture_Principles.md`;
-- `ARGUS_PERSONALITY.md`.
-
-The surviving continuity package now owns the active architectural,
-behavioural, visual and project identity responsibilities.
-
-Historical reasoning remains available through Git history.
-
----
-
-# Documentation Lifecycles
-
-Current package model:
-
-## Canonical
-
-Must describe current ARGUS.
-
-## Specialist
-
-Maintained when the owned specialist domain changes.
-
-## Operational
-
-Maintained when development procedure changes.
-
-## Frozen
-
-Preserved as historical evidence and not rewritten to appear current.
-
-Current implementation truth belongs here in `SESSION_STATE.md`.
-
-Accepted active and intentionally deferred obligations belong in `TODO.md`.
-
----
-
-# Current Known Cleanup
-
-Before the final checkpoint:
-
-- review formatting introduced during active Context/Judgement edits;
-- resolve `git diff --check` findings;
-- ensure files end with normal newlines where required;
-- review every modified, added and deleted file;
-- ensure no investigation artifact is accidentally staged;
-- complete final documentation consistency review;
-- retire superseded donor documents only after replacement is confirmed;
-- update TODO if final repository verification changes any active/deferred
-  obligation.
-
-Formatting cleanup must not be used as an excuse for unrelated refactoring.
-
----
-
-# Current Validation
-
-Verified during the present reconciliation session:
-
-Branch:
-
-`feature/argus-core`
-
-HEAD before final consolidation commit:
-
-[unchanged until consolidation commit]
-
-Remote state at that checkpoint:
-
-`HEAD` and `origin/feature/argus-core` synchronized.
-
-Authoritative build:
-
-**GREEN / GIG**
-
-Core regression suite:
-
-**78 total**
-**78 passed**
-**0 failed**
-
-Working tree:
-
-Current working tree:
-Contains Operation COGNITION implementation and documentation updates.
-
+This is not yet implemented.
 
 ---
 
 # Immediate Next Step
 
-Complete the current documentation/repository reconciliation checkpoint before
-ending the session.
+Remain inside:
 
-Required protocol sequence:
+**Operation COGNITION**
 
-1. Update `TODO.md` against verified implementation state.
-2. Update `SESSION_STATE.md`.
-3. Review/update `Roadmap.md` if architectural direction changed.
-4. Run final validation:
-   - `git diff --check`
-   - `git status`
-   - authoritative solution build
-   - authoritative Core regression suite
-5. Review modified, added and deleted files deliberately.
-6. Stage deliberately.
-7. Commit with a descriptive checkpoint message.
-8. Push.
-9. Verify local and remote branch state.
+Do not add another telemetry source or danger event merely because evidence now
+exists.
 
----
+The exact next engineering action is:
 
-## Engineering Continuation Point
+1. Review the relevant Judgement / Flight Manual safety scenarios.
+2. Define the smallest accepted autonomous scenario that forces ARGUS to judge
+   significance or arbitration across a deteriorating ship condition.
+3. Decide what ARGUS should do before deciding what new telemetry or cognitive
+   input is required.
+4. Only then implement the minimum evidence/model expansion earned by that
+   scenario.
 
-The current implementation session stopped after establishing the initial
-Operation COGNITION foundation.
+Candidate problem:
 
-Completed during this session:
+> When several ship-condition warnings describe one worsening operational
+> situation, what deserves ARGUS's attention and communication?
 
-- Added `CommanderAvailability`.
-- Added `CommanderAvailabilityResolver`.
-- Added `AutonomousJudgementContextBuilder`.
-- Migrated `AutonomousJudgementTests` to use the resolver + builder path.
-- Verified build and regression suite:
-  - 78 total tests;
-  - 78 passed;
-  - 0 failed.
+The next implementation should deepen Judgement.
 
-The exact next engineering action after the documentation checkpoint is:
-
-Open and review:
-
-`src/Argus.Core/Cognition/Judgement/AutonomousJudgementContext.cs`
-
-Reason:
-
-The context model changed from receiving direct activity assumptions toward
-receiving judgement-relevant availability interpretation.
-
-Confirm that its naming, comments and ownership still accurately represent the
-current Cognition/Judgement boundary before extending further.
-
-Do not begin additional cognition capability until this review is complete.
+It should not become a telemetry enumeration exercise.
 
 ---
 
-# Next Engineering Direction After Consolidation
+# Evidence Checkpoint
 
-Do not infer the next engineering operation from stale historical Session State.
+Implementation checkpoint:
 
-The following work is already complete or underway and must not be incorrectly
-restarted:
+`ba455de` — `feat: add live low fuel guardian cognition`
 
-- the first major CONSTRUCTION responsibility split;
-- the first CONTEXT vertical slice;
-- `ReturnedToShip`;
-- Context → Judgement integration;
-- SCAVENGER A1 through A4 extraction;
-- Status.json / Genetic Sampler Perception.
+Verification:
 
-A5 NavRoute remains research and is not automatically next.
-
-The exact next product-engineering objective must be selected from the
-reconciled `TODO.md` and Roadmap after this consolidation checkpoint.
-
-The next operation should be chosen because ARGUS architecture and product need
-earn it, not because an old document once listed it as future work.
+- authoritative solution build: GIG;
+- Core regression suite: 87 / 87 GIG;
+- live low-fuel Guardian path: verified;
+- persistent low-fuel condition: no duplicate autonomous warning;
+- clear → re-trigger lifecycle: verified;
+- transient Status file-lock failure: reproduced, fixed and live revalidated.
 
 ---
 
 # Handover Rule
 
-This document must leave the next Mission Control able to answer:
+A new Mission Control should be able to determine from this file:
 
     where ARGUS is
         ↓
-    what was just completed
+    what was just proven
         ↓
-    what remains unresolved
+    what remains deliberately unresolved
         ↓
     what happens next
         ↓
     where the evidence lives
 
-If it cannot do that, rewrite it before handover.
-
-Do not make the Commander reconstruct the present from conversation history.
+Do not make the Commander reconstruct the current engineering state from chat
+history.
