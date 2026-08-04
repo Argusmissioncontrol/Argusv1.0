@@ -92,6 +92,39 @@ result.Outcome);
         Assert.False(
             result.ShouldCommunicate);
     }
+
+    [Fact]
+    public void SafetyConcern_WhenCommanderIsUnavailable_ShouldInterruptCommunication()
+    {
+        var engine =
+            new JudgementEngine();
+
+        var builder =
+            new AutonomousJudgementContextBuilder();
+
+        var context =
+            builder.Build(
+                AttentionTarget.Safety,
+                CommanderAvailability.Unavailable);
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+
+        Assert.Equal(
+            JudgementOutcome.Interrupt,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Guardian,
+            result.Behaviour);
+
+        Assert.True(
+            result.ShouldCommunicate);
+
+        Assert.True(
+            result.RequiresImmediateAttention);
+    }
     [Fact]
     public void InterestingObservation_WhenCommanderIsInTransit_ShouldCommunicate()
     {

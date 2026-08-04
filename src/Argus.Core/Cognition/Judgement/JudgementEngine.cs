@@ -110,6 +110,15 @@ public sealed class JudgementEngine
         ArgumentNullException.ThrowIfNull(
             context);
 
+        if (context.Attention == AttentionTarget.Safety)
+        {
+            return new JudgementResult(
+                Outcome: JudgementOutcome.Interrupt,
+                Behaviour: BehaviourMode.Guardian,
+                ShouldCommunicate: true,
+                RequiresImmediateAttention: true);
+        }
+
         if (context.Availability != CommanderAvailability.Available &&
      context.Attention == AttentionTarget.Commander)
         {
