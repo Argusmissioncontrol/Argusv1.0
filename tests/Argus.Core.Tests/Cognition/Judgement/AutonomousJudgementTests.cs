@@ -1,0 +1,99 @@
+// -----------------------------------------------------------------------------
+// Operation COGNITION
+//
+// Autonomous judgement foundation.
+//
+// This test suite validates the path where ARGUS observes a situation,
+// evaluates whether it deserves attention, and decides whether communication
+// is appropriate.
+//
+// Unlike Commander request scenarios (FM-001 → FM-004), these scenarios begin
+// from ARGUS-owned observations rather than direct Commander intent.
+//
+// Initial scope:
+// - communication restraint;
+// - relevance judgement;
+// - defer vs communicate decisions.
+//
+// This is intentionally minimal. Additional judgement inputs should only be
+// introduced when an accepted Flight Manual scenario proves they are required.
+//
+// ----------------------------------------------------------------------------- 
+using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Judgement;
+using Argus.Core.Cognition.Context;
+using Argus.Core;
+
+namespace Argus.Core.Tests.Cognition;
+
+public sealed class AutonomousJudgementTests
+{
+    [Fact]
+    public void InterestingObservation_WhenCommanderIsBiologicallySampling_ShouldDeferCommunication()
+    {
+        var engine =
+    new JudgementEngine();
+
+        var resolver =
+            new CommanderAvailabilityResolver();
+
+        var availability =
+            resolver.Resolve(
+                CommanderActivity.BiologicalSampling);
+        var builder =
+new AutonomousJudgementContextBuilder();
+
+        var context =
+     builder.Build(
+         AttentionTarget.Commander,
+         availability);
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+        Assert.Equal(
+JudgementOutcome.Defer,
+result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Observer,
+            result.Behaviour);
+
+        Assert.False(
+            result.ShouldCommunicate);
+    }
+    [Fact]
+    public void InterestingObservation_WhenCommanderIsInTransit_ShouldCommunicate()
+    {
+        var engine =
+    new JudgementEngine();
+
+        var resolver =
+            new CommanderAvailabilityResolver();
+
+        var availability =
+            resolver.Resolve(
+                CommanderActivity.InTransit);
+        var builder =
+new AutonomousJudgementContextBuilder();
+
+        var context =
+    builder.Build(
+        AttentionTarget.Commander,
+        availability);
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+        Assert.Equal(
+JudgementOutcome.Communicate,
+result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Crewmate,
+            result.Behaviour);
+
+        Assert.True(
+            result.ShouldCommunicate);
+    }
+}

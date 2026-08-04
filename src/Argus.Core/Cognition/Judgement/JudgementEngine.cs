@@ -1,4 +1,5 @@
 using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Context;
 
 namespace Argus.Core.Cognition.Judgement;
 
@@ -101,6 +102,28 @@ public sealed class JudgementEngine
             Outcome: JudgementOutcome.Observe,
             Behaviour: BehaviourMode.Observer,
             ShouldCommunicate: false,
+            RequiresImmediateAttention: false);
+    }
+    public JudgementResult Evaluate(
+    AutonomousJudgementContext context)
+    {
+        ArgumentNullException.ThrowIfNull(
+            context);
+
+        if (context.Availability == CommanderAvailability.Limited &&
+    context.Attention == AttentionTarget.Commander)
+        {
+            return new JudgementResult(
+                Outcome: JudgementOutcome.Defer,
+                Behaviour: BehaviourMode.Observer,
+                ShouldCommunicate: false,
+                RequiresImmediateAttention: false);
+        }
+
+        return new JudgementResult(
+            Outcome: JudgementOutcome.Communicate,
+            Behaviour: BehaviourMode.Crewmate,
+            ShouldCommunicate: true,
             RequiresImmediateAttention: false);
     }
 }

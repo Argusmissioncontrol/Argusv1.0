@@ -133,8 +133,37 @@ Established rules:
 - fresh observed Activity takes precedence when available;
 - relevant previous Activity may survive when fresh Activity is Unknown;
 - Context does not decide whether ARGUS should react.
+- Context provides semantic understanding.
+- Judgement owns behavioural decisions.
 
 The Context → Judgement boundary is implemented and regression tested.
+
+Current evolution:
+
+Context remains responsible for understanding what is happening.
+
+Autonomous judgement now introduces an additional interpretation layer where
+understood activity/context can be transformed into judgement-relevant meaning.
+
+Example:
+
+CommanderActivity
+    ↓
+CommanderAvailabilityResolver
+    ↓
+CommanderAvailability
+    ↓
+Judgement
+
+CommanderAvailability is not a replacement for Context.
+It is a judgement input derived from understood context.
+
+Established boundary:
+
+- Context explains the situation.
+- Context-derived resolvers provide semantic inputs.
+- Judgement decides behavioural response.
+- Communication remains downstream expression.
 
 `ReturnedToShip` without additional significance currently resolves through
 Judgement to observation without communication.
@@ -146,6 +175,72 @@ Do not add Situation definitions merely to populate a taxonomy.
 
 Next CONTEXT work must be driven by an ARGUS capability that requires additional
 contextual understanding.
+
+---
+
+
+---
+
+# Operation COGNITION — ACTIVE
+
+Goal:
+
+Allow ARGUS to make autonomous communication decisions from understood
+situational context rather than direct rules or raw activity checks.
+
+Current proven capability:
+
+ARGUS now has an initial autonomous judgement foundation.
+
+Current pipeline:
+
+    CommanderActivity
+        ↓
+    CommanderAvailabilityResolver
+        ↓
+    CommanderAvailability
+        ↓
+    AutonomousJudgementContextBuilder
+        ↓
+    AutonomousJudgementContext
+        ↓
+    JudgementEngine
+        ↓
+    Behaviour decision
+
+Completed:
+
+- Added `CommanderAvailability` as a Cognition.Context concept.
+- Added `CommanderAvailabilityResolver` to interpret understood activity into
+  communication availability context.
+- Added `AutonomousJudgementContextBuilder` following the existing
+  `JudgementContextBuilder` responsibility pattern.
+- Migrated autonomous judgement tests to use the resolver and builder path.
+- Verified regression coverage remains green.
+
+Established boundaries:
+
+- Availability is contextual understanding, not judgement.
+- Resolver interprets.
+- Builder composes validated context.
+- Judgement decides behavioural response.
+- Communication remains downstream expression.
+
+Design principles:
+
+ARGUS should not simulate human mental states unless an actual capability
+requires that model.
+
+The objective is not to measure Commander attention or interruption cost.
+
+The objective is to determine whether communication is appropriate from
+ARGUS-owned understanding.
+
+Next:
+
+- Review `AutonomousJudgementContext` after the availability model introduction.
+- Expand autonomous judgement only through validated scenarios.
+- Avoid introducing cognitive concepts without an earned capability need.
 
 ---
 

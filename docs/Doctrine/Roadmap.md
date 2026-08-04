@@ -141,6 +141,65 @@ Accepted engineering work and ordering belong in `TODO.md`.
 
 ---
 
+# Current Development Arc
+
+The root Roadmap describes the complete capability journey of ARGUS.
+
+The current active development route represents the path being prioritised
+within that larger journey.
+
+Current arc:
+
+    Observation
+        ↓
+    Understanding and Context
+        ↓
+    Judgement
+        ↓
+    Conversation and Voice
+        ↓
+    Memory expansion
+        ↓
+    Initiative
+        ↓
+    Companionship
+
+Current strategic priority:
+
+ARGUS should deepen understanding and judgement before expanding expression
+layers.
+
+The current route is:
+
+1. Strengthen Context so ARGUS understands situations rather than isolated
+   events.
+
+2. Deepen Judgement so ARGUS determines what deserves attention and when
+   restraint is appropriate.
+
+3. Establish Voice as an expression layer consuming ARGUS-owned decisions,
+   rather than becoming a parallel assistant.
+
+4. Expand Memory where retained knowledge creates meaningful continuity and
+   improves future understanding.
+
+5. Earn Initiative through stronger understanding, judgement and authority
+   boundaries.
+
+This is an active route, not a replacement for the root Roadmap.
+
+The route may evolve as ARGUS reveals new architectural needs.
+
+The governing principle remains:
+
+ARGUS understands first.
+
+ARGUS judges second.
+
+ARGUS expresses third.
+
+---
+
 ## Current Development Approach
 
 ARGUS is currently benefiting from the results of Operation SCAVENGER.
@@ -729,6 +788,10 @@ Not every tagged source should be implemented.
 
 As Understanding becomes richer, ARGUS must become better at deciding what
 deserves attention.
+
+Current progress has established the first bounded judgement input path through
+Context-derived availability interpretation. Future judgement growth should
+continue by adding earned decision inputs rather than expanding rule complexity.
 
 Develop toward:
 

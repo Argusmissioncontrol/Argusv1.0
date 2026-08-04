@@ -33,18 +33,26 @@ Branch:
 
 Current HEAD:
 
-`33193a2` — `feat: add developer diagnostic console`
+`[update after final commit]`
 
-At the beginning of the current documentation-reconciliation checkpoint:
+Current working tree:
 
-- `HEAD` and `origin/feature/argus-core` were synchronized at `33193a2`;
-- the working tree was intentionally dirty with current engineering and
-  documentation work;
-- authoritative solution build: GREEN;
-- Core regression suite: **73 total, 73 passed, 0 failed**.
+The working tree contains the current Operation COGNITION implementation and
+documentation reconciliation changes.
 
-The current uncommitted work must not be treated as safely checkpointed until it
-has passed the full end-of-session protocol and been committed and pushed.
+These changes are not considered safely checkpointed until the final
+end-of-session protocol has completed and the changes have been committed and
+pushed.
+
+Authoritative solution build:
+
+**GREEN / GIG**
+
+Core regression suite:
+
+**78 total**
+**78 passed**
+**0 failed**
 
 ---
 
@@ -66,10 +74,21 @@ The current working implementation now includes a live path spanning:
         ↓
     diagnostic / presentation integration
 
-The current work remains deliberately bounded.
+The current cognitive work has now extended the Context → Judgement boundary.
 
-It does not represent a complete implementation of every CORTEX responsibility
-or every future gameplay domain.
+ARGUS can derive judgement-relevant availability context through:
+
+    CommanderActivity
+        ↓
+    CommanderAvailabilityResolver
+        ↓
+    CommanderAvailability
+        ↓
+    AutonomousJudgementContextBuilder
+        ↓
+    AutonomousJudgementContext
+        ↓
+    JudgementEngine
 
 ---
 
@@ -150,8 +169,25 @@ reinterpret raw occupancy evidence independently.
 Context does not decide whether ARGUS should react.
 
 That responsibility belongs to Judgement.
+Context-derived semantic interpretation now feeds deeper cognition.
+
+Current proven extension:
+
+CommanderActivity
+    ↓
+CommanderAvailabilityResolver
+    ↓
+CommanderAvailability
+    ↓
+AutonomousJudgementContextBuilder
+    ↓
+JudgementEngine
+
+CommanderAvailability is not a replacement for Context.
+It is a judgement-relevant interpretation derived from understood context.
 
 ---
+
 
 # ContextResolution
 
@@ -208,6 +244,63 @@ This establishes an important responsibility boundary:
 Judgement determines significance.
 
 Silence remains a valid result.
+
+---
+
+# Operation COGNITION
+
+## Status
+
+ACTIVE AND IMPLEMENTED FOUNDATION
+
+ARGUS now has an initial autonomous judgement foundation.
+
+The current purpose is not full autonomous behaviour.
+
+It establishes that ARGUS can:
+
+- observe a situation;
+- derive semantic context;
+- assemble judgement input;
+- make a behavioural decision;
+- remain silent when appropriate.
+
+Current pipeline:
+
+CommanderActivity
+    ↓
+CommanderAvailabilityResolver
+    ↓
+CommanderAvailability
+    ↓
+AutonomousJudgementContextBuilder
+    ↓
+AutonomousJudgementContext
+    ↓
+JudgementEngine
+
+Established responsibilities:
+
+CommanderAvailabilityResolver:
+- interprets understood activity into availability context.
+
+AutonomousJudgementContextBuilder:
+- composes validated judgement context.
+- does not perform judgement.
+
+JudgementEngine:
+- owns behavioural decisions.
+
+Rejected concepts during design:
+- Focus as a measurable metric.
+- InterruptionPriority due to ambiguous meaning.
+- CommunicationSuitability as a primary state.
+
+Reasoning:
+
+ARGUS does not need to simulate human concentration.
+ARGUS needs to determine whether communication is appropriate from understood
+context.
 
 ---
 
@@ -559,7 +652,7 @@ Branch:
 
 HEAD before final consolidation commit:
 
-`33193a2` — `feat: add developer diagnostic console`
+[unchanged until consolidation commit]
 
 Remote state at that checkpoint:
 
@@ -571,45 +664,72 @@ Authoritative build:
 
 Core regression suite:
 
-**73 total**
-**73 passed**
+**78 total**
+**78 passed**
 **0 failed**
 
 Working tree:
 
-**DIRTY BY DESIGN**
+Current working tree:
+Contains Operation COGNITION implementation and documentation updates.
 
-The dirty tree contains current implementation and documentation work that has
-not yet been committed.
 
 ---
 
 # Immediate Next Step
 
-Finish the current documentation/repository reconciliation before beginning new
-product capability.
+Complete the current documentation/repository reconciliation checkpoint before
+ending the session.
 
-The exact sequence is:
+Required protocol sequence:
 
-1. Save this rebuilt `SESSION_STATE.md`.
-2. Reconcile `TODO.md` against the verified current implementation state.
-3. Perform the final cross-document consistency check.
-4. Retire only confirmed superseded donor documents.
-5. Run:
+1. Update `TODO.md` against verified implementation state.
+2. Update `SESSION_STATE.md`.
+3. Review/update `Roadmap.md` if architectural direction changed.
+4. Run final validation:
    - `git diff --check`
    - `git status`
-6. Review all modified, added and deleted files deliberately.
-7. Run the authoritative solution build.
-8. Run the authoritative Core regression suite.
-9. Update this Session State if the final validation result differs from the
-   checkpoint recorded above.
-10. Stage deliberately.
-11. Commit with a descriptive consolidation/checkpoint message.
-12. Push.
-13. Verify local and remote branch state.
+   - authoritative solution build
+   - authoritative Core regression suite
+5. Review modified, added and deleted files deliberately.
+6. Stage deliberately.
+7. Commit with a descriptive checkpoint message.
+8. Push.
+9. Verify local and remote branch state.
 
-Do not begin another implementation operation before this checkpoint is safely
-committed and pushed.
+---
+
+## Engineering Continuation Point
+
+The current implementation session stopped after establishing the initial
+Operation COGNITION foundation.
+
+Completed during this session:
+
+- Added `CommanderAvailability`.
+- Added `CommanderAvailabilityResolver`.
+- Added `AutonomousJudgementContextBuilder`.
+- Migrated `AutonomousJudgementTests` to use the resolver + builder path.
+- Verified build and regression suite:
+  - 78 total tests;
+  - 78 passed;
+  - 0 failed.
+
+The exact next engineering action after the documentation checkpoint is:
+
+Open and review:
+
+`src/Argus.Core/Cognition/Judgement/AutonomousJudgementContext.cs`
+
+Reason:
+
+The context model changed from receiving direct activity assumptions toward
+receiving judgement-relevant availability interpretation.
+
+Confirm that its naming, comments and ownership still accurately represent the
+current Cognition/Judgement boundary before extending further.
+
+Do not begin additional cognition capability until this review is complete.
 
 ---
 
