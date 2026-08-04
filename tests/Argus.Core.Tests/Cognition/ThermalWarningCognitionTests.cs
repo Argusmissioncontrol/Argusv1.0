@@ -292,4 +292,150 @@ public sealed class ThermalWarningCognitionTests
         Assert.False(
             result.RequiresImmediateAttention);
     }
+    [Fact]
+    public void SustainedOverHeating_WhenThresholdIsCrossed_ClaimsShipConditionAttentionAgain()
+    {
+        var resolver =
+            new AutonomousAttentionResolver();
+
+        AttentionTarget initial =
+            resolver.Resolve(
+                new[]
+                {
+                HeatWarning(
+                    "2026-08-04T21:00:00Z")
+                },
+                lowFuelActive: false,
+                overHeatingActive: true);
+
+        var thermalContext =
+            new ThermalConditionContext(
+                OverHeating: true,
+                Duration:
+                    TimeSpan.FromSeconds(10),
+                IsSustained: true,
+                BecameSustained: true);
+
+        AttentionTarget sustained =
+            resolver.Resolve(
+                Array.Empty<Observation>(),
+                lowFuelActive: false,
+                overHeatingActive: true,
+                thermalContext: thermalContext);
+
+        Assert.Equal(
+            AttentionTarget.ShipCondition,
+            initial);
+
+        Assert.Equal(
+            AttentionTarget.ShipCondition,
+            sustained);
+    }
+
+    [Fact]
+    public void SustainedOverHeating_AfterThreshold_DoesNotClaimAttentionAgain()
+    {
+        var resolver =
+            new AutonomousAttentionResolver();
+
+        var firstSustained =
+            new ThermalConditionContext(
+                OverHeating: true,
+                Duration:
+                    TimeSpan.FromSeconds(10),
+                IsSustained: true,
+                BecameSustained: true);
+
+        var stillSustained =
+            new ThermalConditionContext(
+                OverHeating: true,
+                Duration:
+                    TimeSpan.FromSeconds(20),
+                IsSustained: true,
+                BecameSustained: false);
+
+        AttentionTarget first =
+            resolver.Resolve(
+                Array.Empty<Observation>(),
+                lowFuelActive: false,
+                overHeatingActive: true,
+                thermalContext: firstSustained);
+
+        AttentionTarget later =
+            resolver.Resolve(
+                Array.Empty<Observation>(),
+                lowFuelActive: false,
+                overHeatingActive: true,
+                thermalContext: stillSustained);
+
+        Assert.Equal(
+            AttentionTarget.ShipCondition,
+            first);
+
+        Assert.Equal(
+            AttentionTarget.None,
+            later);
+    }
+
+    [Fact]
+    public void HeatDamageAndSustainedOverHeatingInSameCycle_SafetyWins()
+    {
+        var resolver =
+            new AutonomousAttentionResolver();
+
+        var thermalContext =
+            new ThermalConditionContext(
+                OverHeating: true,
+                Duration:
+                    TimeSpan.FromSeconds(10),
+                IsSustained: true,
+                BecameSustained: true);
+
+        Observation heatDamage =
+            new(
+                EventName: "HeatDamage",
+                Timestamp:
+                    DateTimeOffset.Parse(
+                        "2026-08-04T21:00:10Z"),
+                RawData:
+                    """
+                {
+                    "event":"HeatDamage"
+                }
+                """);
+
+        AttentionTarget result =
+            resolver.Resolve(
+                new[]
+                {
+                heatDamage
+                },
+                lowFuelActive: true,
+                overHeatingActive: true,
+                thermalContext: thermalContext);
+
+        Assert.Equal(
+            AttentionTarget.Safety,
+            result);
+    }
+    [Fact]
+    public void HeatWarning_WhenCurrentStatusHasAlreadyCooled_DoesNotClaimAttention()
+    {
+        var resolver =
+            new AutonomousAttentionResolver();
+
+        AttentionTarget result =
+            resolver.Resolve(
+                new[]
+                {
+                HeatWarning(
+                    "2026-08-04T21:00:00Z")
+                },
+                lowFuelActive: false,
+                overHeatingActive: false);
+
+        Assert.Equal(
+            AttentionTarget.None,
+            result);
+    }
 }

@@ -25,6 +25,14 @@ namespace Argus.Core.Cognition.Context;
 // first recognised overheating evidence
 // -> ShipCondition attention.
 //
+// Sustained thermal-condition scenario:
+// continuous overheating crosses ARGUS's contextual persistence threshold
+// -> ShipCondition attention once again because the unresolved condition has
+//    become newly significant.
+//
+// Persistence alone does NOT establish a higher danger level.
+// It does NOT automatically become Guardian attention.
+//
 // Repeated HeatWarning evidence during the same unresolved overheating episode
 // does not repeatedly claim attention.
 //
@@ -49,7 +57,8 @@ public sealed class AutonomousAttentionResolver
     public AttentionTarget Resolve(
         IReadOnlyList<Observation> observations,
         bool lowFuelActive = false,
-        bool overHeatingActive = false)
+        bool overHeatingActive = false,
+        ThermalConditionContext? thermalContext = null)
     {
         ArgumentNullException.ThrowIfNull(
             observations);
@@ -148,8 +157,24 @@ public sealed class AutonomousAttentionResolver
             return AttentionTarget.Safety;
         }
 
-        if (overHeatingEvidenceObserved &&
-            !_overHeatingConcernRecognized)
+        if (overHeatingActive &&
+            thermalContext?.BecameSustained == true)
+        {
+            // Context has established a new fact:
+            // this same uninterrupted overheating episode has persisted long
+            // enough to cross ARGUS's configured contextual threshold.
+            //
+            // This remains ShipCondition attention. Persistence is evidence,
+            // not an automatic declaration of greater danger.
+            _overHeatingConcernRecognized =
+                true;
+
+            return AttentionTarget.ShipCondition;
+        }
+
+        if (overHeatingActive &&
+    overHeatingEvidenceObserved &&
+    !_overHeatingConcernRecognized)
         {
             _overHeatingConcernRecognized =
                 true;
