@@ -47,11 +47,21 @@ public sealed class EliteStatusParser
                 root,
                 "SelectedWeapon_Localised");
 
+        long flags =
+            root.TryGetProperty(
+                "Flags",
+                out JsonElement flagsElement) &&
+            flagsElement.TryGetInt64(
+                out long parsedFlags)
+                ? parsedFlags
+                : 0;
+
         return new EliteStatus(
             Timestamp: timestamp,
             SelectedWeapon: selectedWeapon,
             SelectedWeaponLocalised:
-                selectedWeaponLocalised);
+                selectedWeaponLocalised,
+            Flags: flags);
     }
 
     private static string? TryGetString(

@@ -49,9 +49,19 @@ public partial class MainWindow : Window
     private EliteStatus? _previousEliteStatus;
 
     private readonly ContextResolver _contextResolver =
+     new();
+
+    private readonly AutonomousAttentionResolver _autonomousAttentionResolver =
         new();
+
+    private readonly CommanderAvailabilityResolver _commanderAvailabilityResolver =
+        new();
+
+    private readonly AutonomousJudgementContextBuilder _autonomousJudgementContextBuilder =
+        new();
+
     private readonly JudgementEngine _judgementEngine =
-new();
+        new();
 
     private readonly JournalHistoryReader _journalHistoryReader;
 
@@ -713,17 +723,31 @@ _eliteStatusReader.ReadCurrent();
             }
         }
         if (_previousEliteStatus is not null &&
-    currentEliteStatus is not null)
+     currentEliteStatus is not null)
         {
-            Observation? statusObservation =
+            Observation? selectedWeaponObservation =
                 _statusPerception.PerceiveSelectedWeaponChange(
                     _previousEliteStatus,
                     currentEliteStatus);
 
-            if (statusObservation is not null)
+            if (selectedWeaponObservation is not null)
             {
                 observations.Add(
-                    statusObservation);
+                    selectedWeaponObservation);
+            }
+        }
+
+        if (currentEliteStatus is not null)
+        {
+            Observation? lowFuelObservation =
+                _statusPerception.PerceiveLowFuelWarning(
+                    _previousEliteStatus,
+                    currentEliteStatus);
+
+            if (lowFuelObservation is not null)
+            {
+                observations.Add(
+                    lowFuelObservation);
             }
         }
         CommanderActivity previousStatusActivity =
@@ -779,6 +803,35 @@ _judgementEngine.Evaluate(
             AddDevDiagnostic(
                 "JUDGE",
                 $"{judgement.Outcome} | Communicate={judgement.ShouldCommunicate}");
+        }
+        AttentionTarget autonomousAttention =
+    _autonomousAttentionResolver.Resolve(
+        observations);
+
+        if (autonomousAttention != AttentionTarget.None)
+        {
+            CommanderAvailability commanderAvailability =
+                _commanderAvailabilityResolver.Resolve(
+                    context.RelevantActivity);
+
+            AutonomousJudgementContext autonomousContext =
+                _autonomousJudgementContextBuilder.Build(
+                    autonomousAttention,
+                    commanderAvailability);
+
+            JudgementResult autonomousJudgement =
+                _judgementEngine.Evaluate(
+                    autonomousContext);
+
+            AddDevDiagnostic(
+    "AUTO",
+    $"{autonomousAttention} | " +
+    $"Activity={context.RelevantActivity} | " +
+    $"Availability={commanderAvailability} | " +
+    $"{autonomousJudgement.Outcome} | " +
+    $"Behaviour={autonomousJudgement.Behaviour} | " +
+    $"Communicate={autonomousJudgement.ShouldCommunicate} | " +
+    $"Immediate={autonomousJudgement.RequiresImmediateAttention}");
         }
 
         var mergedBriefing =

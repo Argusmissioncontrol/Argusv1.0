@@ -15,4 +15,5 @@ namespace Argus.Core.Cognition.Perception;
 public sealed record EliteStatus(
     DateTimeOffset Timestamp,
     string? SelectedWeapon,
-    string? SelectedWeaponLocalised);
+    string? SelectedWeaponLocalised,
+    long Flags = 0);

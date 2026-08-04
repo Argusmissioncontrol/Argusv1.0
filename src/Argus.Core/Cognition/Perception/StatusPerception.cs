@@ -17,14 +17,18 @@ namespace Argus.Core.Cognition.Perception;
 /// It does not mutate Commander State.
 /// It does not perform judgement or communication.
 ///
-/// Initial capability:
+/// Current capabilities:
 /// - Selected hand-item changes while OnFoot.
+/// - Low-fuel warning activation.
 ///
 /// Future Status.json facts should be added only when an ARGUS capability
 /// demonstrates a concrete need for them.
 /// </summary>
 public sealed class StatusPerception
 {
+    private const long LowFuelFlag =
+        1L << 19;
+
     public Observation? PerceiveSelectedWeaponChange(
         EliteStatus previous,
         EliteStatus current)
@@ -53,6 +57,39 @@ public sealed class StatusPerception
 
         return new Observation(
             EventName: "SelectedWeaponChanged",
+            Timestamp: current.Timestamp,
+            RawData: rawData);
+    }
+
+    public Observation? PerceiveLowFuelWarning(
+        EliteStatus? previous,
+        EliteStatus current)
+    {
+        ArgumentNullException.ThrowIfNull(
+            current);
+
+        bool wasLowFuel =
+            previous is not null &&
+            (previous.Flags & LowFuelFlag) != 0;
+
+        bool isLowFuel =
+            (current.Flags & LowFuelFlag) != 0;
+
+        if (!isLowFuel ||
+            wasLowFuel)
+        {
+            return null;
+        }
+
+        string rawData =
+            JsonSerializer.Serialize(
+                new
+                {
+                    current.Flags
+                });
+
+        return new Observation(
+            EventName: "LowFuelWarning",
             Timestamp: current.Timestamp,
             RawData: rawData);
     }

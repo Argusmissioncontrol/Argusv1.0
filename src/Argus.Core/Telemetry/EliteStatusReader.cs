@@ -1,4 +1,6 @@
 using System.IO;
+using System.Text.Json;
+using System.Threading;
 using Argus.Core.Cognition.Perception;
 using Argus.Core.Journal;
 
@@ -16,11 +18,22 @@ namespace Argus.Core.Telemetry;
 /// reuses JournalLocator's established directory resolution rather than
 /// duplicating Frontier path knowledge.
 ///
+/// Elite may rewrite Status.json while ARGUS is polling it.
+/// Brief file locks, empty intermediate writes, or incomplete JSON therefore
+/// represent transient acquisition failures rather than fatal application
+/// errors.
+///
 /// Future telemetry files should receive their own readers only when an
 /// accepted ARGUS capability demonstrates the need.
 /// </summary>
 public sealed class EliteStatusReader
 {
+    private const int MaximumReadAttempts =
+        3;
+
+    private const int RetryDelayMilliseconds =
+        10;
+
     private readonly JournalLocator _journalLocator;
     private readonly EliteStatusParser _statusParser;
 
@@ -48,17 +61,58 @@ public sealed class EliteStatusReader
             return null;
         }
 
-        string statusJson =
-            File.ReadAllText(
-                statusPath);
-
-        if (string.IsNullOrWhiteSpace(
-                statusJson))
+        for (int attempt = 1;
+             attempt <= MaximumReadAttempts;
+             attempt++)
         {
-            return null;
+            try
+            {
+                string statusJson =
+                    File.ReadAllText(
+                        statusPath);
+
+                if (string.IsNullOrWhiteSpace(
+                        statusJson))
+                {
+                    if (attempt <
+                        MaximumReadAttempts)
+                    {
+                        Thread.Sleep(
+                            RetryDelayMilliseconds);
+
+                        continue;
+                    }
+
+                    return null;
+                }
+
+                return _statusParser.Parse(
+                    statusJson);
+            }
+            catch (IOException)
+            {
+                if (attempt >=
+                    MaximumReadAttempts)
+                {
+                    return null;
+                }
+
+                Thread.Sleep(
+                    RetryDelayMilliseconds);
+            }
+            catch (JsonException)
+            {
+                if (attempt >=
+                    MaximumReadAttempts)
+                {
+                    return null;
+                }
+
+                Thread.Sleep(
+                    RetryDelayMilliseconds);
+            }
         }
 
-        return _statusParser.Parse(
-            statusJson);
+        return null;
     }
 }
