@@ -20,6 +20,7 @@ namespace Argus.Core.Cognition.Perception;
 /// Current capabilities:
 /// - Selected hand-item changes while OnFoot.
 /// - Low-fuel warning activation.
+/// - Overheating activation.
 ///
 /// Future Status.json facts should be added only when an ARGUS capability
 /// demonstrates a concrete need for them.
@@ -86,6 +87,38 @@ public sealed class StatusPerception
 
         return new Observation(
             EventName: "LowFuelWarning",
+            Timestamp: current.Timestamp,
+            RawData: rawData);
+    }
+
+    public Observation? PerceiveOverHeatingStart(
+        EliteStatus? previous,
+        EliteStatus current)
+    {
+        ArgumentNullException.ThrowIfNull(
+            current);
+
+        bool wasOverHeating =
+            previous?.OverHeatingActive == true;
+
+        bool isOverHeating =
+            current.OverHeatingActive;
+
+        if (!isOverHeating ||
+            wasOverHeating)
+        {
+            return null;
+        }
+
+        string rawData =
+            JsonSerializer.Serialize(
+                new
+                {
+                    current.Flags
+                });
+
+        return new Observation(
+            EventName: "OverHeatingStarted",
             Timestamp: current.Timestamp,
             RawData: rawData);
     }

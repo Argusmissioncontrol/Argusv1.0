@@ -749,6 +749,17 @@ _eliteStatusReader.ReadCurrent();
                 observations.Add(
                     lowFuelObservation);
             }
+
+            Observation? overHeatingObservation =
+                _statusPerception.PerceiveOverHeatingStart(
+                    _previousEliteStatus,
+                    currentEliteStatus);
+
+            if (overHeatingObservation is not null)
+            {
+                observations.Add(
+                    overHeatingObservation);
+            }
         }
         CommanderActivity previousStatusActivity =
     _previousEliteStatus is not null
@@ -805,9 +816,12 @@ _judgementEngine.Evaluate(
                 $"{judgement.Outcome} | Communicate={judgement.ShouldCommunicate}");
         }
         AttentionTarget autonomousAttention =
-    _autonomousAttentionResolver.Resolve(
-        observations,
-        currentEliteStatus?.LowFuelWarningActive == true);
+     _autonomousAttentionResolver.Resolve(
+         observations,
+         lowFuelActive:
+             currentEliteStatus?.LowFuelWarningActive == true,
+         overHeatingActive:
+             currentEliteStatus?.OverHeatingActive == true);
 
         if (autonomousAttention != AttentionTarget.None)
         {

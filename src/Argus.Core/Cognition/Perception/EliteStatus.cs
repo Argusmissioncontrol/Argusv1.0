@@ -24,6 +24,9 @@ public sealed record EliteStatus(
     private const long LowFuelFlag =
         1L << 19;
 
+    private const long OverHeatingFlag =
+        1L << 20;
+
     /// <summary>
     /// True when Elite's authoritative low-fuel warning flag
     /// is currently active.
@@ -32,4 +35,14 @@ public sealed record EliteStatus(
     /// </summary>
     public bool LowFuelWarningActive =>
         (Flags & LowFuelFlag) != 0;
+
+    /// <summary>
+    /// True when Elite reports that the ship is currently
+    /// overheating above its warning threshold.
+    ///
+    /// This is a decoded telemetry fact, not a judgement
+    /// about how dangerous the condition is.
+    /// </summary>
+    public bool OverHeatingActive =>
+        (Flags & OverHeatingFlag) != 0;
 }

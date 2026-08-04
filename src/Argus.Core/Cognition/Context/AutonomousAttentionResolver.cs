@@ -21,12 +21,20 @@ namespace Argus.Core.Cognition.Context;
 // low fuel remains active + first new HeatDamage evidence
 // -> Safety attention again because the operational situation has worsened.
 //
-// Repeated HeatDamage during the same unresolved low-fuel episode does not
-// repeatedly claim Safety attention.
+// Thermal-condition scenario:
+// first recognised overheating evidence
+// -> ShipCondition attention.
 //
-// Once low fuel clears, the bounded escalation state resets.
+// Repeated HeatWarning evidence during the same unresolved overheating episode
+// does not repeatedly claim attention.
 //
-// HeatDamage alone is deliberately NOT promoted by this scenario.
+// Once overheating clears, the bounded thermal concern resets.
+//
+// Safety attention takes precedence over ordinary ShipCondition attention when
+// both are present in the same cognitive cycle.
+//
+// HeatDamage alone is deliberately NOT promoted to Safety by the thermal
+// scenario. The existing low-fuel deterioration scenario remains bounded.
 //
 // This is session-lifetime contextual state only.
 // It is not persistent Memory and it is not communication history.
@@ -36,9 +44,12 @@ public sealed class AutonomousAttentionResolver
 {
     private bool _heatDamageEscalationRecognizedDuringLowFuel;
 
+    private bool _overHeatingConcernRecognized;
+
     public AttentionTarget Resolve(
         IReadOnlyList<Observation> observations,
-        bool lowFuelActive = false)
+        bool lowFuelActive = false,
+        bool overHeatingActive = false)
     {
         ArgumentNullException.ThrowIfNull(
             observations);
@@ -47,6 +58,9 @@ public sealed class AutonomousAttentionResolver
             false;
 
         bool heatDamageObserved =
+            false;
+
+        bool overHeatingEvidenceObserved =
             false;
 
         foreach (Observation observation in observations)
@@ -66,6 +80,17 @@ public sealed class AutonomousAttentionResolver
                 heatDamageObserved =
                     true;
             }
+
+            if (observation.EventName.Equals(
+                    "HeatWarning",
+                    StringComparison.Ordinal) ||
+                observation.EventName.Equals(
+                    "OverHeatingStarted",
+                    StringComparison.Ordinal))
+            {
+                overHeatingEvidenceObserved =
+                    true;
+            }
         }
 
         if (!lowFuelActive)
@@ -74,14 +99,35 @@ public sealed class AutonomousAttentionResolver
                 false;
         }
 
+        if (!overHeatingActive)
+        {
+            _overHeatingConcernRecognized =
+                false;
+        }
+
         if (lowFuelWarningObserved)
         {
+            // Safety owns primary attention when low fuel and thermal evidence
+            // arrive together. Record any thermal onset so the same condition
+            // is not narrated again as a lower-priority concern next cycle.
+            if (overHeatingEvidenceObserved)
+            {
+                _overHeatingConcernRecognized =
+                    true;
+            }
+
             // If HeatDamage arrived in the same polling cycle as the initial
             // low-fuel warning, the first Guardian judgement already covers
             // that deteriorated condition. Do not immediately re-escalate on
             // another HeatDamage event from the same episode.
             _heatDamageEscalationRecognizedDuringLowFuel =
                 heatDamageObserved;
+
+            if (heatDamageObserved)
+            {
+                _overHeatingConcernRecognized =
+                    true;
+            }
 
             return AttentionTarget.Safety;
         }
@@ -93,7 +139,22 @@ public sealed class AutonomousAttentionResolver
             _heatDamageEscalationRecognizedDuringLowFuel =
                 true;
 
+            // Actual heat damage has already progressed beyond the ordinary
+            // overheating concern. Do not later emit a lower-priority thermal
+            // observation from the same unresolved condition.
+            _overHeatingConcernRecognized =
+                true;
+
             return AttentionTarget.Safety;
+        }
+
+        if (overHeatingEvidenceObserved &&
+            !_overHeatingConcernRecognized)
+        {
+            _overHeatingConcernRecognized =
+                true;
+
+            return AttentionTarget.ShipCondition;
         }
 
         return AttentionTarget.None;
