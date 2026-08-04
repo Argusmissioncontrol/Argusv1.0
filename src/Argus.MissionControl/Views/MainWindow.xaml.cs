@@ -806,7 +806,8 @@ _judgementEngine.Evaluate(
         }
         AttentionTarget autonomousAttention =
     _autonomousAttentionResolver.Resolve(
-        observations);
+        observations,
+        currentEliteStatus?.LowFuelWarningActive == true);
 
         if (autonomousAttention != AttentionTarget.None)
         {

@@ -26,9 +26,6 @@ namespace Argus.Core.Cognition.Perception;
 /// </summary>
 public sealed class StatusPerception
 {
-    private const long LowFuelFlag =
-        1L << 19;
-
     public Observation? PerceiveSelectedWeaponChange(
         EliteStatus previous,
         EliteStatus current)
@@ -69,11 +66,10 @@ public sealed class StatusPerception
             current);
 
         bool wasLowFuel =
-            previous is not null &&
-            (previous.Flags & LowFuelFlag) != 0;
+            previous?.LowFuelWarningActive == true;
 
         bool isLowFuel =
-            (current.Flags & LowFuelFlag) != 0;
+            current.LowFuelWarningActive;
 
         if (!isLowFuel ||
             wasLowFuel)
