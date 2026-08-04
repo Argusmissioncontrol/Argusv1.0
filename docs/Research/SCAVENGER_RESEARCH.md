@@ -13,6 +13,24 @@ The purpose of this operation was not to copy another assistant.
 
 It was to identify solved peripheral engineering that could let ARGUS spend more development effort on its defining capability: its own cognition.
 
+The operation also served as limited ecosystem reconnaissance.
+
+Part of the research question was:
+
+> What have mature Elite Dangerous companion projects already demonstrated,
+> and where might ARGUS bring something meaningfully different?
+
+Part of it was equally pragmatic:
+
+> What useful solved engineering or domain knowledge can ARGUS responsibly
+> salvage rather than rediscover?
+
+This market / ecosystem perspective does not turn SCAVENGER into a product
+comparison or roadmap.
+
+The projects remain reference mines, not definitions of what ARGUS should
+become.
+
 ---
 
 ## Governing Salvage Rules
@@ -823,14 +841,11 @@ Combine destination and NavRoute evidence for:
 - contextual travel behavior
 
 ---
-
-## B8 — Danger / Condition Understanding
-
 ## B8 — Danger / Condition Understanding
 
 ### Status
 
-**PARTIALLY EXTRACTED — FIRST LIVE-PROVEN SLICE**
+**PARTIALLY EXTRACTED — MULTIPLE LIVE-PROVEN SLICES**
 
 Potential evidence includes:
 
@@ -842,13 +857,17 @@ Potential evidence includes:
 - oxygen;
 - health;
 - hull condition;
+- module condition;
 - other operational-risk evidence.
 
-These are evidence available to ARGUS Understanding and Judgement.
+These are evidence available to ARGUS Understanding, Context and Judgement.
 
-They do not independently decide whether ARGUS should interrupt.
+They do not independently decide whether ARGUS should interrupt, communicate,
+act or remain silent.
 
-### First extracted capability — Low Fuel
+---
+
+### Extracted capability — Low Fuel
 
 Operation COGNITION earned the first B8 extraction through an accepted safety
 judgement need.
@@ -876,11 +895,169 @@ Live validation confirmed:
 - initial low-fuel detection;
 - no repeated warning while the condition remained active;
 - successful re-arm after fuel recovery;
-- successful second Guardian judgement when the low-fuel condition returned.
+- successful later Guardian judgement when low fuel returned.
 
-### Additional live research evidence
+---
 
-The same live validation session produced real journal evidence including:
+### Extracted capability — Bounded Deteriorating Condition
+
+Live journal evidence established `HeatDamage` as a real operational event.
+
+ARGUS subsequently earned one deliberately narrow deterioration rule:
+
+    low fuel already active
+        +
+    first new HeatDamage
+        ↓
+    worsening operational situation
+        ↓
+    Safety
+        ↓
+    Interrupt / Guardian
+
+Current proven boundaries:
+
+- `HeatDamage` alone is not automatically promoted to Safety;
+- the first new `HeatDamage` during an unresolved low-fuel episode may renew
+  Safety significance;
+- repeated `HeatDamage` during that same episode does not repeatedly interrupt;
+- clearing low fuel resets the bounded deterioration episode;
+- a later valid episode may re-arm.
+
+This is not a general danger-combination engine.
+
+It is one scenario-driven relationship earned by Cognition.
+
+---
+
+### Extracted capability — Overheating Onset
+
+Live Elite evidence confirmed that Status provides a factual OverHeating flag.
+
+ARGUS now preserves that factual condition as:
+
+`EliteStatus.OverHeatingActive`
+
+and normalises the beginning of an episode into:
+
+`OverHeatingStarted`
+
+Journal `HeatWarning` also provides thermal evidence.
+
+Current Cognition may interpret valid current overheating evidence as:
+
+`AttentionTarget.ShipCondition`
+
+which currently produces:
+
+    Communicate
+    Behaviour=Crewmate
+    Immediate=False
+
+rather than Guardian interruption.
+
+The intended meaning is:
+
+> This ship condition is worth noticing.
+
+not:
+
+> This is automatically an emergency.
+
+Repeated evidence during the same already-recognised episode does not
+continuously claim attention.
+
+Cooling resets the episode and allows later overheating to re-arm.
+
+---
+
+### Extracted capability — Sustained Thermal Context
+
+Live experimentation showed that repeated `HeatWarning` events are not a
+reliable clock.
+
+Their spacing can vary.
+
+ARGUS therefore does not infer elapsed overheating time from journal-event
+count.
+
+Operation COGNITION introduced explicit temporal Context for an active
+overheating episode.
+
+Current path:
+
+    factual OverHeating active
+        ↓
+    ThermalConditionContext
+        ↓
+    elapsed time supplied by orchestration
+        ↓
+    current ARGUS sustained threshold reached
+        ↓
+    newly significant sustained ShipCondition
+        ↓
+    one renewed Crewmate communication judgement
+
+Current contextual threshold:
+
+**10 seconds**
+
+This is an ARGUS contextual threshold.
+
+It is not an Elite Dangerous danger threshold.
+
+It must not be documented or expressed as:
+
+> ten seconds above 100% means emergency.
+
+Live validation confirmed:
+
+- one ShipCondition judgement at overheating onset;
+- one renewed ShipCondition judgement approximately 10 seconds later while
+  overheating remained active;
+- no continued autonomous spam while the same sustained condition remained
+  unresolved;
+- cooling reset the temporal episode;
+- a later overheating episode re-armed both onset and sustained recognition.
+
+Observed live example:
+
+    23:45:44  initial ShipCondition
+    23:45:54  sustained ShipCondition
+
+    cooling / reset
+
+    23:47:59  new initial ShipCondition
+    23:48:09  new sustained ShipCondition
+
+This is evidence of temporal Context, not event-frequency counting.
+
+---
+
+### Thermal Action Boundary
+
+Overheating does not automatically authorize countermeasure use.
+
+A future ARGUS recommendation or delegated heatsink procedure must separately
+establish facts such as:
+
+- whether a heatsink launcher is fitted;
+- whether it is functional;
+- whether ammunition remains;
+- current operational circumstances;
+- whether deploying one is actually desirable;
+- whether the Commander has granted the required authority.
+
+A Commander may intentionally tolerate high heat during operations such as fuel
+scooping.
+
+Capability does not grant authority.
+
+---
+
+### Additional Live Research Evidence
+
+Live B8 investigation has also produced real journal evidence including:
 
 - `HeatWarning`;
 - `HeatDamage`;
@@ -890,30 +1067,58 @@ The same live validation session produced real journal evidence including:
 - `FSDTarget`;
 - `StartJump`;
 - `FSDJump`;
-- `ModuleInfo`.
+- `ModuleInfo`;
+- `RebootRepair`;
+- docking, repair and refuel lifecycle evidence.
 
 Observed `HullDamage` values included approximately:
 
 - `0.795176`;
 - `0.594539`.
 
-The journal also showed rapid fuel depletion through repeated
+The journal showed rapid fuel depletion through repeated
 `ReservoirReplenished` events and later explicit `FuelScoop` recovery.
 
-`ModuleInfo` was observed, but the journal event alone did not identify which
-module had failed.
+`ModuleInfo` was observed, but the journal event alone did not establish all
+desired module-failure semantics.
 
-Do not infer module-failure semantics without additional authoritative evidence.
+`RebootRepair` represents an attempted recovery procedure.
 
-### Cognitive implication
+It must not be treated as proof that the affected capability became
+operational again.
+
+Future recovery cognition should distinguish:
+
+    recovery attempted
+
+from:
+
+    recovery reported successful
+
+and ultimately:
+
+    required function operational again
+
+Do not infer success merely because an action was attempted.
+
+---
+
+### Current Cognitive Implication
 
 Several simultaneous warnings may represent one deteriorating operational
 situation.
 
-ARGUS should eventually judge the meaningful situation rather than narrating
-each telemetry warning independently.
+ARGUS should judge the meaningful situation rather than narrating each
+telemetry warning independently.
 
-Additional B8 extraction must remain scenario-driven.
+Temporal persistence may also change the significance of an unresolved
+condition without automatically changing it into an emergency.
+
+B8 therefore remains deliberately partial.
+
+ARGUS does not yet possess a general ship-danger or severity model.
+
+Future extraction remains scenario-driven.
 
 Research evidence is not an implementation command.
 

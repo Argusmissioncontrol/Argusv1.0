@@ -178,21 +178,19 @@ contextual understanding.
 
 ---
 
-
----
-
 # Operation COGNITION — ACTIVE
 
 Goal:
 
 Deepen ARGUS Judgement so autonomous behaviour is driven by understood
-significance, timing, relevance and competing concerns rather than direct
-telemetry-to-speech rules.
+significance, timing, relevance and changing operational circumstances rather
+than direct telemetry-to-speech rules.
 
 Current proven capability:
 
-ARGUS now has live-proven autonomous communication restraint and a first
-autonomous Guardian safety path.
+ARGUS now has live-proven autonomous communication restraint, Guardian safety
+judgement, bounded deteriorating-condition recognition and temporal
+ship-condition understanding.
 
 Current proven paths include:
 
@@ -202,8 +200,6 @@ Current proven paths include:
         ↓
     Defer or Communicate
 
-and:
-
     verified LowFuelWarning
         ↓
     Safety attention
@@ -211,6 +207,32 @@ and:
     Judgement
         ↓
     Interrupt / Guardian
+
+    active low fuel
+        +
+    first new HeatDamage
+        ↓
+    worsening operational condition
+        ↓
+    Safety attention
+        ↓
+    Interrupt / Guardian
+
+and:
+
+    overheating begins
+        ↓
+    ShipCondition attention
+        ↓
+    Communicate / Crewmate
+
+    overheating remains unresolved for 10 seconds
+        ↓
+    sustained thermal Context
+        ↓
+    renewed ShipCondition attention once
+        ↓
+    Communicate / Crewmate
 
 Completed:
 
@@ -225,54 +247,146 @@ Completed:
 - Added low-fuel warning transition perception.
 - Added first-snapshot active-warning handling.
 - Added warning de-duplication and re-arm behaviour.
-- Wired the proven autonomous safety path into the live Mission Control polling
-  integration without giving Mission Control ownership of Judgement.
 - Hardened `EliteStatusReader` against transient file locks, empty writes and
   incomplete JSON.
-- Reproduced the live Status-file sharing failure and verified the hardened
-  reader against subsequent live Elite operation.
-- Live verified low-fuel Safety → Interrupt → Guardian judgement.
-- Live verified no repeated warning while the condition remained active.
-- Live verified clear → re-trigger lifecycle.
-- Verified regression checkpoint:
-  - 87 total tests;
-  - 87 passed;
-  - 0 failed.
+- Live verified LowFuelWarning → Safety → Interrupt → Guardian.
+- Added bounded deteriorating-condition recognition:
+  active low fuel + first new `HeatDamage` produces renewed Safety attention.
+- Proved repeated `HeatDamage` during the same unresolved low-fuel episode does
+  not repeatedly claim Safety attention.
+- Preserved the deliberate rule that `HeatDamage` alone is not automatically
+  promoted to autonomous Safety.
+- Added factual Status recognition for Elite's OverHeating flag.
+- Added `OverHeatingStarted` Status transition perception.
+- Added `AttentionTarget.ShipCondition`.
+- Added bounded thermal-onset cognition:
+  overheating may claim ordinary Crewmate attention without becoming Guardian
+  safety judgement.
+- Added thermal episode de-duplication and cooling/re-arm behaviour.
+- Added `ThermalConditionContext` and
+  `ThermalConditionContextResolver`.
+- Added caller-supplied temporal Context so sustained overheating can be
+  recognised without hiding wall-clock ownership inside Core.
+- Established the current ARGUS contextual persistence threshold at 10 seconds.
+- Added one-shot significance when an overheating episode first becomes
+  sustained.
+- Preserved Safety precedence when a stronger accepted safety condition occurs
+  in the same cycle.
+- Prevented stale `HeatWarning` evidence from claiming thermal attention when
+  current Status already reports that overheating has cleared.
+- Wired temporal thermal Context into the live Mission Control polling path
+  without giving Mission Control ownership of its interpretation.
+- Live verified:
+  - overheating onset produces one ShipCondition / Crewmate judgement;
+  - continuous overheating produces one renewed judgement at approximately
+    the 10-second threshold;
+  - continued overheating does not spam;
+  - cooling resets the thermal episode;
+  - later overheating re-arms the concern.
+- Verified implementation checkpoint:
+  - 110 total Core tests;
+  - 110 passed;
+  - 0 failed;
+  - authoritative solution build GIG.
 
-Established boundaries:
+Current boundaries:
 
 - Perception reports factual evidence.
-- Context/Understanding converts evidence into judgement-relevant meaning.
-- Availability represents non-critical communication suitability.
-- Attention identifies the primary concern.
-- Judgement decides behavioural response.
-- Mission Control exposes diagnostics but does not own cognition.
+- Context may establish that a condition has persisted or changed meaning over
+  time.
+- Context does not decide whether ARGUS should communicate.
+- Attention identifies the concern currently claiming cognitive focus.
+- Judgement owns behavioural significance.
+- `AttentionTarget.Safety` currently represents a bounded accepted safety
+  concern, not a general danger score.
+- `AttentionTarget.ShipCondition` represents a noteworthy operational condition
+  without automatically making it an emergency.
+- Mission Control orchestrates live inputs and exposes diagnostics but does not
+  own cognition.
 - Communication and future Voice remain downstream.
-- Safety significance does not justify bypassing Brain First / Model Last.
+- Silence remains valid.
+- Brain First / Model Last remains mandatory.
 
-Current limitation:
+Important interpretation limits:
 
-`AttentionTarget.Safety` is currently a bounded accepted safety concern.
+The 10-second overheating threshold is an ARGUS contextual threshold.
 
-ARGUS does not yet model:
+It is not an Elite Dangerous danger threshold and must not be presented as one.
 
-- safety severity;
-- several competing safety concerns;
-- deteriorating ship condition as one combined situation;
-- duplicate-warning suppression against existing Elite UI/COVAS output;
-- richer operational workload beyond current Activity-derived availability.
+Repeated `HeatWarning` journal events are not a reliable clock.
 
-Next:
+Event count must not be used as elapsed-time evidence.
 
-- Define the smallest accepted scenario for autonomous significance/arbitration
-  during a deteriorating ship condition.
-- Use scenario need to decide whether heat, hull, module, fuel-rate or other
-  evidence earns implementation.
-- Do not add warning telemetry merely because Elite exposes it.
-- Prefer one meaningful ARGUS judgement over several independent warning
-  narrations.
-- Keep Voice deferred until ARGUS-owned Judgement determines whether and what
-  should be communicated.
+Overheating does not automatically justify Guardian behaviour.
+
+Overheating does not grant authority to deploy a heatsink.
+
+Future heatsink recommendation or execution must consider actual capability,
+remaining resources, operational circumstances and Commander authority.
+
+ARGUS still does not possess a general ship-danger model.
+
+Current unresolved limitations include:
+
+- several simultaneous independent ship-condition concerns are not yet
+  generally arbitrated;
+- hull, module, oxygen, shields and other condition evidence have not earned a
+  general autonomous significance model;
+- Commander availability remains primarily Activity-derived;
+- autonomous communication currently reaches developer diagnostics rather than
+  completed Commander-facing autonomous Expression / Voice;
+- the semantic reason for two judgements sharing the same attention target is
+  not yet carried far enough downstream for future Expression to distinguish,
+  for example, initial overheating from sustained overheating;
+- a transient missing `Status.json` snapshot still requires an explicit
+  regression scenario at the orchestration/context boundary.
+
+Immediate next engineering work:
+
+First define and regression-test the semantics of a transient missing Status
+snapshot.
+
+A failed Status read means:
+
+    current fact unavailable
+
+It must not silently mean:
+
+    low fuel cleared
+    overheating cleared
+    thermal episode definitely ended
+
+The implementation choice must follow the accepted scenario rather than
+inventing a convenient assumption.
+
+In particular, review the interaction between:
+
+- `_previousEliteStatus`;
+- `AutonomousAttentionResolver`;
+- thermal episode state;
+- a `null` result from `EliteStatusReader`.
+
+Do not refactor this path until the regression scenario states the required
+behaviour.
+
+After that reliability boundary is secured, review the autonomous semantic
+handoff into Judgement.
+
+Thermal onset and sustained thermal persistence may both currently resolve to:
+
+`AttentionTarget.ShipCondition`
+
+but future Expression must not be forced to invent why ARGUS decided the
+condition mattered.
+
+Preserve semantic cause through ARGUS-owned cognition before expanding
+Commander-facing autonomous Expression.
+
+Do not begin broad Voice work yet.
+
+Do not add another telemetry source merely because Elite exposes it.
+
+Do not implement NavRoute merely because research exists.
 
 ---
 
