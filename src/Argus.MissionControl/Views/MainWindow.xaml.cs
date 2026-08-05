@@ -740,8 +740,10 @@ _eliteStatusReader.ReadCurrent();
             }
         }
 
-        ThermalConditionContext? thermalContext =
-            null;
+        ThermalConditionContext? thermalContext;
+
+        DateTimeOffset statusContextTime =
+            DateTimeOffset.UtcNow;
 
         if (currentEliteStatus is not null)
         {
@@ -772,7 +774,15 @@ _eliteStatusReader.ReadCurrent();
                     overHeatingActive:
                         currentEliteStatus.OverHeatingActive,
                     now:
-                        DateTimeOffset.UtcNow);
+                        statusContextTime);
+        }
+        else
+        {
+            thermalContext =
+                _thermalConditionContextResolver.Resolve(
+                    overHeatingActive: (bool?)null,
+                    now:
+                        statusContextTime);
         }
         CommanderActivity previousStatusActivity =
     _previousEliteStatus is not null
@@ -780,8 +790,11 @@ _eliteStatusReader.ReadCurrent();
             _previousEliteStatus)
         : CommanderActivity.Unknown;
 
-        _previousEliteStatus =
-            currentEliteStatus;
+        if (currentEliteStatus is not null)
+        {
+            _previousEliteStatus =
+                currentEliteStatus;
+        }
 
         CommanderActivity observedActivity =
 CommanderActivity.Unknown;
@@ -832,9 +845,13 @@ _judgementEngine.Evaluate(
     _autonomousAttentionResolver.Resolve(
         observations,
         lowFuelActive:
-            currentEliteStatus?.LowFuelWarningActive == true,
+            currentEliteStatus is null
+                ? null
+                : currentEliteStatus.LowFuelWarningActive,
         overHeatingActive:
-            currentEliteStatus?.OverHeatingActive == true,
+            currentEliteStatus is null
+                ? null
+                : currentEliteStatus.OverHeatingActive,
         thermalContext:
             thermalContext);
 

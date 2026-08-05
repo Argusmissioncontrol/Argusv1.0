@@ -26,7 +26,8 @@ namespace Argus.Core.Cognition.Context;
 // -> ShipCondition attention.
 //
 // Sustained thermal-condition scenario:
-// continuous overheating crosses ARGUS's contextual persistence threshold
+// continuous positively observed overheating crosses ARGUS's contextual
+// persistence threshold
 // -> ShipCondition attention once again because the unresolved condition has
 //    become newly significant.
 //
@@ -36,7 +37,14 @@ namespace Argus.Core.Cognition.Context;
 // Repeated HeatWarning evidence during the same unresolved overheating episode
 // does not repeatedly claim attention.
 //
-// Once overheating clears, the bounded thermal concern resets.
+// A factual false condition resets the corresponding bounded concern.
+//
+// An unavailable condition is different:
+//
+// null means current factual status is unknown.
+//
+// Unknown does not prove recovery and therefore must not re-arm an already
+// recognised concern.
 //
 // Safety attention takes precedence over ordinary ShipCondition attention when
 // both are present in the same cognitive cycle.
@@ -56,8 +64,8 @@ public sealed class AutonomousAttentionResolver
 
     public AttentionTarget Resolve(
         IReadOnlyList<Observation> observations,
-        bool lowFuelActive = false,
-        bool overHeatingActive = false,
+        bool? lowFuelActive = false,
+        bool? overHeatingActive = false,
         ThermalConditionContext? thermalContext = null)
     {
         ArgumentNullException.ThrowIfNull(
@@ -102,13 +110,21 @@ public sealed class AutonomousAttentionResolver
             }
         }
 
-        if (!lowFuelActive)
+        // Only positive factual evidence of recovery may reset the bounded
+        // low-fuel deterioration episode.
+        //
+        // null means the current Status fact is unavailable, not false.
+        if (lowFuelActive == false)
         {
             _heatDamageEscalationRecognizedDuringLowFuel =
                 false;
         }
 
-        if (!overHeatingActive)
+        // Only positive factual evidence that overheating has cleared may
+        // re-arm the thermal concern.
+        //
+        // null preserves the existing recognition state.
+        if (overHeatingActive == false)
         {
             _overHeatingConcernRecognized =
                 false;
@@ -141,7 +157,7 @@ public sealed class AutonomousAttentionResolver
             return AttentionTarget.Safety;
         }
 
-        if (lowFuelActive &&
+        if (lowFuelActive == true &&
             heatDamageObserved &&
             !_heatDamageEscalationRecognizedDuringLowFuel)
         {
@@ -157,12 +173,12 @@ public sealed class AutonomousAttentionResolver
             return AttentionTarget.Safety;
         }
 
-        if (overHeatingActive &&
+        if (overHeatingActive == true &&
             thermalContext?.BecameSustained == true)
         {
             // Context has established a new fact:
-            // this same uninterrupted overheating episode has persisted long
-            // enough to cross ARGUS's configured contextual threshold.
+            // this same positively observed overheating interval has persisted
+            // long enough to cross ARGUS's configured contextual threshold.
             //
             // This remains ShipCondition attention. Persistence is evidence,
             // not an automatic declaration of greater danger.
@@ -172,9 +188,9 @@ public sealed class AutonomousAttentionResolver
             return AttentionTarget.ShipCondition;
         }
 
-        if (overHeatingActive &&
-    overHeatingEvidenceObserved &&
-    !_overHeatingConcernRecognized)
+        if (overHeatingActive == true &&
+            overHeatingEvidenceObserved &&
+            !_overHeatingConcernRecognized)
         {
             _overHeatingConcernRecognized =
                 true;

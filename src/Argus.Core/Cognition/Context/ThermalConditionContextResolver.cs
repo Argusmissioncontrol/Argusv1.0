@@ -3,8 +3,8 @@ namespace Argus.Core.Cognition.Context;
 // -----------------------------------------------------------------------------
 // Operation COGNITION
 //
-// Tracks one uninterrupted overheating episode and resolves its temporal
-// context.
+// Tracks one uninterrupted, positively observed overheating interval and
+// resolves its temporal context.
 //
 // Time is supplied by the caller.
 //
@@ -12,11 +12,26 @@ namespace Argus.Core.Cognition.Context;
 // DateTimeOffset.UtcNow internally. This keeps temporal understanding
 // deterministic and testable.
 //
-// Cooling ends the episode and resets all temporal escalation state.
+// A factual cooling observation ends the thermal episode and resets all
+// temporal significance state.
 //
-// Remaining overheated after the configured duration establishes a
-// "sustained" contextual fact. It does NOT by itself establish increased
-// danger or require communication. Those decisions belong to Judgement.
+// A missing Status snapshot is different.
+//
+// null means that the current condition is unknown:
+//
+// - it does not prove cooling;
+// - it does not reset already-recognised significance;
+// - it breaks proof of uninterrupted temporal continuity.
+//
+// When positive overheating evidence returns after an unknown interval,
+// duration therefore restarts from zero while already-recognised sustained
+// significance remains preserved.
+//
+// Remaining positively observed as overheated for the configured duration
+// establishes a "sustained" contextual fact.
+//
+// It does NOT by itself establish increased danger or require communication.
+// Those decisions belong to Judgement.
 // -----------------------------------------------------------------------------
 
 public sealed class ThermalConditionContextResolver
@@ -45,8 +60,33 @@ public sealed class ThermalConditionContextResolver
         bool overHeatingActive,
         DateTimeOffset now)
     {
-        if (!overHeatingActive)
+        return Resolve(
+            (bool?)overHeatingActive,
+            now)!;
+    }
+
+    public ThermalConditionContext? Resolve(
+        bool? overHeatingActive,
+        DateTimeOffset now)
+    {
+        if (overHeatingActive is null)
         {
+            // We no longer have evidence that the condition remained
+            // continuously active.
+            //
+            // Break the duration clock, but preserve whether sustained
+            // significance had already been recognised. Sensor absence is
+            // not factual recovery.
+            _episodeStartedAt =
+                null;
+
+            return null;
+        }
+
+        if (overHeatingActive == false)
+        {
+            // Unlike an unavailable reading, this is positive factual
+            // evidence that overheating has cleared.
             _episodeStartedAt =
                 null;
 
@@ -62,11 +102,13 @@ public sealed class ThermalConditionContextResolver
 
         if (_episodeStartedAt is null)
         {
+            // This may be either the beginning of a new factual episode or
+            // the first positive reading after an unknown interval.
+            //
+            // Do not clear _sustainedRecognized here. Only factual cooling
+            // earns that reset.
             _episodeStartedAt =
                 now;
-
-            _sustainedRecognized =
-                false;
 
             return new ThermalConditionContext(
                 OverHeating: true,
