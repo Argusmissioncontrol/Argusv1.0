@@ -169,7 +169,7 @@ public sealed class LowFuelCognitionTests
         var attentionResolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget attention =
+        AutonomousAttentionResolution attention =
             attentionResolver.Resolve(
                 new List<Observation>
                 {
@@ -178,7 +178,7 @@ public sealed class LowFuelCognitionTests
 
         Assert.Equal(
             AttentionTarget.Safety,
-            attention);
+            attention.Attention);
 
         var availabilityResolver =
             new CommanderAvailabilityResolver();

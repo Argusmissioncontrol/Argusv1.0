@@ -11,14 +11,16 @@ namespace Argus.Core.Cognition.Judgement;
 // Represents situations noticed by ARGUS itself rather than requested by the
 // Commander.
 //
-// Initial scope:
-// - communication restraint;
-// - relevance judgement;
-// - defer vs communicate decisions.
+// Attention identifies what currently owns cognitive focus.
 //
-// Additional inputs must only be added when accepted scenarios require them.
+// AttentionReason preserves why that focus was claimed.
+//
+// Availability describes suitability for ordinary non-critical communication.
+//
+// Judgement remains responsible for deciding behavioural significance.
 // -----------------------------------------------------------------------------
 
 public sealed record AutonomousJudgementContext(
     AttentionTarget Attention,
+    AutonomousAttentionReason AttentionReason,
     CommanderAvailability Availability);

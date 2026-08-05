@@ -169,7 +169,7 @@ public sealed class ThermalWarningCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget first =
+        AutonomousAttentionResolution first =
             resolver.Resolve(
                 new[]
                 {
@@ -179,7 +179,7 @@ public sealed class ThermalWarningCognitionTests
                 lowFuelActive: false,
                 overHeatingActive: true);
 
-        AttentionTarget repeated =
+        AutonomousAttentionResolution repeated =
             resolver.Resolve(
                 new[]
                 {
@@ -191,11 +191,11 @@ public sealed class ThermalWarningCognitionTests
 
         Assert.Equal(
             AttentionTarget.ShipCondition,
-            first);
+            first.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            repeated);
+            repeated.Attention);
     }
 
     [Fact]
@@ -204,7 +204,7 @@ public sealed class ThermalWarningCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget first =
+        AutonomousAttentionResolution first =
             resolver.Resolve(
                 new[]
                 {
@@ -214,13 +214,13 @@ public sealed class ThermalWarningCognitionTests
                 lowFuelActive: false,
                 overHeatingActive: true);
 
-        AttentionTarget cooled =
+        AutonomousAttentionResolution cooled =
             resolver.Resolve(
                 Array.Empty<Observation>(),
                 lowFuelActive: false,
                 overHeatingActive: false);
 
-        AttentionTarget later =
+        AutonomousAttentionResolution later =
             resolver.Resolve(
                 new[]
                 {
@@ -232,15 +232,15 @@ public sealed class ThermalWarningCognitionTests
 
         Assert.Equal(
             AttentionTarget.ShipCondition,
-            first);
+            first.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            cooled);
+            cooled.Attention);
 
         Assert.Equal(
             AttentionTarget.ShipCondition,
-            later);
+            later.Attention);
     }
 
     [Fact]
@@ -249,7 +249,7 @@ public sealed class ThermalWarningCognitionTests
         var attentionResolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget attention =
+        AutonomousAttentionResolution attention =
             attentionResolver.Resolve(
                 new[]
                 {
@@ -261,7 +261,7 @@ public sealed class ThermalWarningCognitionTests
 
         Assert.Equal(
             AttentionTarget.ShipCondition,
-            attention);
+            attention.Attention);
 
         var contextBuilder =
             new AutonomousJudgementContextBuilder();
@@ -298,7 +298,7 @@ public sealed class ThermalWarningCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget initial =
+        AutonomousAttentionResolution initial =
             resolver.Resolve(
                 new[]
                 {
@@ -316,7 +316,7 @@ public sealed class ThermalWarningCognitionTests
                 IsSustained: true,
                 BecameSustained: true);
 
-        AttentionTarget sustained =
+        AutonomousAttentionResolution sustained =
             resolver.Resolve(
                 Array.Empty<Observation>(),
                 lowFuelActive: false,
@@ -325,11 +325,11 @@ public sealed class ThermalWarningCognitionTests
 
         Assert.Equal(
             AttentionTarget.ShipCondition,
-            initial);
+            initial.Attention);
 
         Assert.Equal(
             AttentionTarget.ShipCondition,
-            sustained);
+            sustained.Attention);
     }
 
     [Fact]
@@ -354,14 +354,14 @@ public sealed class ThermalWarningCognitionTests
                 IsSustained: true,
                 BecameSustained: false);
 
-        AttentionTarget first =
+        AutonomousAttentionResolution first =
             resolver.Resolve(
                 Array.Empty<Observation>(),
                 lowFuelActive: false,
                 overHeatingActive: true,
                 thermalContext: firstSustained);
 
-        AttentionTarget later =
+        AutonomousAttentionResolution later =
             resolver.Resolve(
                 Array.Empty<Observation>(),
                 lowFuelActive: false,
@@ -370,11 +370,11 @@ public sealed class ThermalWarningCognitionTests
 
         Assert.Equal(
             AttentionTarget.ShipCondition,
-            first);
+            first.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            later);
+            later.Attention);
     }
 
     [Fact]
@@ -404,7 +404,7 @@ public sealed class ThermalWarningCognitionTests
                 }
                 """);
 
-        AttentionTarget result =
+        AutonomousAttentionResolution result =
             resolver.Resolve(
                 new[]
                 {
@@ -416,7 +416,7 @@ public sealed class ThermalWarningCognitionTests
 
         Assert.Equal(
             AttentionTarget.Safety,
-            result);
+            result.Attention);
     }
     [Fact]
     public void HeatWarning_WhenCurrentStatusHasAlreadyCooled_DoesNotClaimAttention()
@@ -424,7 +424,7 @@ public sealed class ThermalWarningCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget result =
+        AutonomousAttentionResolution result =
             resolver.Resolve(
                 new[]
                 {
@@ -436,6 +436,6 @@ public sealed class ThermalWarningCognitionTests
 
         Assert.Equal(
             AttentionTarget.None,
-            result);
+            result.Attention);
     }
 }

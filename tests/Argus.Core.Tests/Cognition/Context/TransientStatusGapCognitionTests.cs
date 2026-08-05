@@ -59,7 +59,7 @@ public sealed class TransientStatusGapCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget initial =
+        AutonomousAttentionResolution initial =
             resolver.Resolve(
                 new[]
                 {
@@ -69,13 +69,13 @@ public sealed class TransientStatusGapCognitionTests
                 lowFuelActive: false,
                 overHeatingActive: true);
 
-        AttentionTarget unavailable =
+        AutonomousAttentionResolution unavailable =
             resolver.Resolve(
                 Array.Empty<Observation>(),
                 lowFuelActive: null,
                 overHeatingActive: null);
 
-        AttentionTarget resumed =
+        AutonomousAttentionResolution resumed =
             resolver.Resolve(
                 new[]
                 {
@@ -87,15 +87,15 @@ public sealed class TransientStatusGapCognitionTests
 
         Assert.Equal(
             AttentionTarget.ShipCondition,
-            initial);
+            initial.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            unavailable);
+            unavailable.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            resumed);
+            resumed.Attention);
     }
 
     [Fact]
@@ -104,7 +104,7 @@ public sealed class TransientStatusGapCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget firstDamage =
+        AutonomousAttentionResolution firstDamage =
             resolver.Resolve(
                 new[]
                 {
@@ -114,13 +114,13 @@ public sealed class TransientStatusGapCognitionTests
                 lowFuelActive: true,
                 overHeatingActive: false);
 
-        AttentionTarget unavailable =
+        AutonomousAttentionResolution unavailable =
             resolver.Resolve(
                 Array.Empty<Observation>(),
                 lowFuelActive: null,
                 overHeatingActive: null);
 
-        AttentionTarget repeatedDamage =
+        AutonomousAttentionResolution repeatedDamage =
             resolver.Resolve(
                 new[]
                 {
@@ -132,15 +132,15 @@ public sealed class TransientStatusGapCognitionTests
 
         Assert.Equal(
             AttentionTarget.Safety,
-            firstDamage);
+            firstDamage.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            unavailable);
+            unavailable.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            repeatedDamage);
+            repeatedDamage.Attention);
     }
 
     [Fact]

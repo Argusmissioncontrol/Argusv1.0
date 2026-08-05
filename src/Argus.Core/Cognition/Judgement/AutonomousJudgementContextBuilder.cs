@@ -1,5 +1,6 @@
 using Argus.Core.Cognition.Concepts;
 using Argus.Core.Cognition.Context;
+
 namespace Argus.Core.Cognition.Judgement;
 
 // -----------------------------------------------------------------------------
@@ -11,22 +12,27 @@ namespace Argus.Core.Cognition.Judgement;
 // This class does not perform judgement.
 // This class does not decide communication.
 //
-// It only composes the context that the Judgement Engine evaluates.
+// It preserves the resolved attention target and semantic reason while adding
+// Commander communication availability.
 //
-// Interpretation belongs to dedicated context resolvers.
 // Behaviour belongs exclusively to JudgementEngine.
-//
 // -----------------------------------------------------------------------------
 
 public sealed class AutonomousJudgementContextBuilder
 {
     public AutonomousJudgementContext Build(
-        AttentionTarget attention,
+        AutonomousAttentionResolution attentionResolution,
         CommanderAvailability availability)
     {
+        ArgumentNullException.ThrowIfNull(
+            attentionResolution);
 
         return new AutonomousJudgementContext(
-            attention,
-            availability);
+            Attention:
+                attentionResolution.Attention,
+            AttentionReason:
+                attentionResolution.Reason,
+            Availability:
+                availability);
     }
 }

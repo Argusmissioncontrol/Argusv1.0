@@ -65,7 +65,7 @@ public sealed class DeterioratingShipConditionCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget result =
+        AutonomousAttentionResolution result =
             resolver.Resolve(
                 new[]
                 {
@@ -76,7 +76,7 @@ public sealed class DeterioratingShipConditionCognitionTests
 
         Assert.Equal(
             AttentionTarget.None,
-            result);
+            result.Attention);
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public sealed class DeterioratingShipConditionCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget result =
+        AutonomousAttentionResolution result =
             resolver.Resolve(
                 new[]
                 {
@@ -96,7 +96,7 @@ public sealed class DeterioratingShipConditionCognitionTests
 
         Assert.Equal(
             AttentionTarget.Safety,
-            result);
+            result.Attention);
     }
 
     [Fact]
@@ -105,7 +105,7 @@ public sealed class DeterioratingShipConditionCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget first =
+        AutonomousAttentionResolution first =
             resolver.Resolve(
                 new[]
                 {
@@ -114,7 +114,7 @@ public sealed class DeterioratingShipConditionCognitionTests
                 },
                 lowFuelActive: true);
 
-        AttentionTarget repeated =
+        AutonomousAttentionResolution repeated =
             resolver.Resolve(
                 new[]
                 {
@@ -125,11 +125,11 @@ public sealed class DeterioratingShipConditionCognitionTests
 
         Assert.Equal(
             AttentionTarget.Safety,
-            first);
+            first.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            repeated);
+            repeated.Attention);
     }
 
     [Fact]
@@ -138,7 +138,7 @@ public sealed class DeterioratingShipConditionCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget first =
+        AutonomousAttentionResolution first =
             resolver.Resolve(
                 new[]
                 {
@@ -147,12 +147,12 @@ public sealed class DeterioratingShipConditionCognitionTests
                 },
                 lowFuelActive: true);
 
-        AttentionTarget cleared =
+        AutonomousAttentionResolution cleared =
             resolver.Resolve(
                 Array.Empty<Observation>(),
                 lowFuelActive: false);
 
-        AttentionTarget later =
+        AutonomousAttentionResolution later =
             resolver.Resolve(
                 new[]
                 {
@@ -163,15 +163,15 @@ public sealed class DeterioratingShipConditionCognitionTests
 
         Assert.Equal(
             AttentionTarget.Safety,
-            first);
+            first.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            cleared);
+            cleared.Attention);
 
         Assert.Equal(
             AttentionTarget.Safety,
-            later);
+            later.Attention);
     }
 
     [Fact]
@@ -180,7 +180,7 @@ public sealed class DeterioratingShipConditionCognitionTests
         var resolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget initial =
+        AutonomousAttentionResolution initial =
             resolver.Resolve(
                 new Observation[]
                 {
@@ -192,7 +192,7 @@ public sealed class DeterioratingShipConditionCognitionTests
                 },
                 lowFuelActive: true);
 
-        AttentionTarget repeatedHeatDamage =
+        AutonomousAttentionResolution repeatedHeatDamage =
             resolver.Resolve(
                 new[]
                 {
@@ -203,11 +203,11 @@ public sealed class DeterioratingShipConditionCognitionTests
 
         Assert.Equal(
             AttentionTarget.Safety,
-            initial);
+            initial.Attention);
 
         Assert.Equal(
             AttentionTarget.None,
-            repeatedHeatDamage);
+            repeatedHeatDamage.Attention);
     }
 
     [Fact]
@@ -216,7 +216,7 @@ public sealed class DeterioratingShipConditionCognitionTests
         var attentionResolver =
             new AutonomousAttentionResolver();
 
-        AttentionTarget attention =
+        AutonomousAttentionResolution attention =
             attentionResolver.Resolve(
                 new[]
                 {
@@ -227,7 +227,7 @@ public sealed class DeterioratingShipConditionCognitionTests
 
         Assert.Equal(
             AttentionTarget.Safety,
-            attention);
+            attention.Attention);
 
         var contextBuilder =
             new AutonomousJudgementContextBuilder();

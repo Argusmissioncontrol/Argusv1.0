@@ -841,7 +841,7 @@ _judgementEngine.Evaluate(
                 "JUDGE",
                 $"{judgement.Outcome} | Communicate={judgement.ShouldCommunicate}");
         }
-        AttentionTarget autonomousAttention =
+        AutonomousAttentionResolution autonomousAttention =
     _autonomousAttentionResolver.Resolve(
         observations,
         lowFuelActive:
@@ -855,7 +855,7 @@ _judgementEngine.Evaluate(
         thermalContext:
             thermalContext);
 
-        if (autonomousAttention != AttentionTarget.None)
+        if (autonomousAttention.Attention != AttentionTarget.None)
         {
             CommanderAvailability commanderAvailability =
                 _commanderAvailabilityResolver.Resolve(
@@ -871,14 +871,15 @@ _judgementEngine.Evaluate(
                     autonomousContext);
 
             AddDevDiagnostic(
-    "AUTO",
-    $"{autonomousAttention} | " +
-    $"Activity={context.RelevantActivity} | " +
-    $"Availability={commanderAvailability} | " +
-    $"{autonomousJudgement.Outcome} | " +
-    $"Behaviour={autonomousJudgement.Behaviour} | " +
-    $"Communicate={autonomousJudgement.ShouldCommunicate} | " +
-    $"Immediate={autonomousJudgement.RequiresImmediateAttention}");
+                "AUTO",
+                $"{autonomousAttention.Attention} | " +
+                $"Reason={autonomousAttention.Reason} | " +
+                $"Activity={context.RelevantActivity} | " +
+                $"Availability={commanderAvailability} | " +
+                $"{autonomousJudgement.Outcome} | " +
+                $"Behaviour={autonomousJudgement.Behaviour} | " +
+                $"Communicate={autonomousJudgement.ShouldCommunicate} | " +
+                $"Immediate={autonomousJudgement.RequiresImmediateAttention}");
         }
 
         var mergedBriefing =

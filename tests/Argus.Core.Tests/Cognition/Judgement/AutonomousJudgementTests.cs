@@ -28,6 +28,23 @@ namespace Argus.Core.Tests.Cognition;
 
 public sealed class AutonomousJudgementTests
 {
+    private static AutonomousAttentionResolution CommanderAttention()
+    {
+        return new AutonomousAttentionResolution(
+            Attention:
+                AttentionTarget.Commander,
+            Reason:
+                AutonomousAttentionReason.CommanderObservation);
+    }
+
+    private static AutonomousAttentionResolution SafetyAttention()
+    {
+        return new AutonomousAttentionResolution(
+            Attention:
+                AttentionTarget.Safety,
+            Reason:
+                AutonomousAttentionReason.LowFuel);
+    }
     [Fact]
     public void InterestingObservation_WhenCommanderIsBiologicallySampling_ShouldDeferCommunication()
     {
@@ -45,7 +62,7 @@ new AutonomousJudgementContextBuilder();
 
         var context =
      builder.Build(
-         AttentionTarget.Commander,
+    CommanderAttention(),
          availability);
 
         JudgementResult result =
@@ -74,7 +91,7 @@ result.Outcome);
 
         var context =
             builder.Build(
-                AttentionTarget.Commander,
+    CommanderAttention(),
                 CommanderAvailability.Unavailable);
 
         JudgementResult result =
@@ -104,7 +121,7 @@ result.Outcome);
 
         var context =
             builder.Build(
-                AttentionTarget.Safety,
+    SafetyAttention(),
                 CommanderAvailability.Unavailable);
 
         JudgementResult result =
@@ -142,7 +159,7 @@ new AutonomousJudgementContextBuilder();
 
         var context =
     builder.Build(
-        AttentionTarget.Commander,
+    CommanderAttention(),
         availability);
 
         JudgementResult result =
