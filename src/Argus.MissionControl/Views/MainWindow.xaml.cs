@@ -82,13 +82,25 @@ new(
 
     private const uint SwpNoSize = 0x0001;
 
-    private const double CollapsedWindowHeight =
-    432.0;
-
-    private const double ExpandedWindowHeight =
-        624.0;
-
     private bool _isDevConsoleOpen;
+    private DevConsoleWindow? _devConsoleWindow;
+
+    private const double DevConsolePreferredWidth =
+    460.0;
+
+    private const double DevConsoleMinimumWidth =
+        360.0;
+
+    private const double DevConsoleGap =
+        2.0;
+
+    private static readonly string DevDiagnosticLogPath =
+        System.IO.Path.Combine(
+            System.Environment.GetFolderPath(
+                System.Environment.SpecialFolder.LocalApplicationData),
+            "ARGUS",
+            "Logs",
+            "argus-dev.log");
     private const uint SwpNoMove = 0x0002;
     private const uint SwpNoZOrder = 0x0004;
     private const uint SwpFrameChanged = 0x0020;
@@ -246,7 +258,6 @@ new(
         if (PrototypeMode)
         {
             JournalPathText.Visibility = Visibility.Collapsed;
-            StatusText.Visibility = Visibility.Collapsed;
             CommanderBriefingPanel.Visibility = Visibility.Collapsed;
         }
 
@@ -289,19 +300,23 @@ new(
         _isConversationMode =
             !_isConversationMode;
         if (_isConversationMode &&
-    _isDevConsoleOpen)
+     _isDevConsoleOpen)
         {
             _isDevConsoleOpen =
                 false;
 
-            DevConsolePanel.Visibility =
-                Visibility.Collapsed;
+            LocationChanged -=
+                MainWindow_LocationChanged;
 
-            Height =
-                CollapsedWindowHeight;
+            _devConsoleWindow?.Hide();
         }
 
         ArgusEye.Visibility =
+    _isConversationMode
+        ? Visibility.Collapsed
+        : Visibility.Visible;
+
+        IdentityPlate.Visibility =
             _isConversationMode
                 ? Visibility.Collapsed
                 : Visibility.Visible;
@@ -341,128 +356,202 @@ new(
         {
             return;
         }
+
         _isDevConsoleOpen =
             !_isDevConsoleOpen;
 
-        DevConsolePanel.Visibility =
-            _isDevConsoleOpen
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-
-        Height =
-            _isDevConsoleOpen
-                ? ExpandedWindowHeight
-                : CollapsedWindowHeight;
-
         if (_isDevConsoleOpen)
         {
-            Dispatcher.BeginInvoke(
-                DevConsoleScrollViewer.ScrollToEnd,
-                DispatcherPriority.Background);
+            DevConsoleWindow devConsole =
+                EnsureDevConsoleWindow();
+
+            PositionDevConsoleWindow();
+
+            LocationChanged -=
+                MainWindow_LocationChanged;
+
+            LocationChanged +=
+                MainWindow_LocationChanged;
+
+            devConsole.Show();
+        }
+        else
+        {
+            LocationChanged -=
+                MainWindow_LocationChanged;
+
+            _devConsoleWindow?.Hide();
+        }
+    }
+
+    private DevConsoleWindow EnsureDevConsoleWindow()
+    {
+        if (_devConsoleWindow is not null)
+        {
+            return _devConsoleWindow;
+        }
+
+        _devConsoleWindow =
+            new DevConsoleWindow();
+
+        if (IsLoaded)
+        {
+            _devConsoleWindow.Owner =
+                this;
+        }
+
+        return _devConsoleWindow;
+    }
+
+    private void PositionDevConsoleWindow()
+    {
+        if (_devConsoleWindow is null)
+        {
+            return;
+        }
+
+        Rect workArea =
+            SystemParameters.WorkArea;
+
+        Point mainShellTopRight =
+     MainShell.TranslatePoint(
+         new Point(
+             MainShell.ActualWidth,
+             0.0),
+         this);
+
+        double mainShellRight =
+            Left +
+            mainShellTopRight.X;
+
+        double availableWidthToRight =
+            workArea.Right -
+            mainShellRight -
+            DevConsoleGap;
+
+        double targetWidth =
+            Math.Min(
+                DevConsolePreferredWidth,
+                Math.Max(
+                    DevConsoleMinimumWidth,
+                    availableWidthToRight));
+
+        double targetHeight =
+            ActualHeight > 0.0
+                ? ActualHeight
+                : Height;
+
+        double targetLeft =
+            mainShellRight +
+            DevConsoleGap;
+
+        double targetTop =
+            Top;
+
+        targetLeft =
+            Math.Max(
+                workArea.Left,
+                Math.Min(
+                    targetLeft,
+                    workArea.Right -
+                    targetWidth));
+
+        targetTop =
+            Math.Max(
+                workArea.Top,
+                Math.Min(
+                    targetTop,
+                    workArea.Bottom -
+                    targetHeight));
+
+        _devConsoleWindow.Width =
+            targetWidth;
+
+        _devConsoleWindow.Height =
+            targetHeight;
+
+        _devConsoleWindow.Left =
+            targetLeft;
+
+        _devConsoleWindow.Top =
+            targetTop;
+    }
+
+    private void MainWindow_LocationChanged(
+        object? sender,
+        EventArgs e)
+    {
+        if (_isDevConsoleOpen)
+        {
+            PositionDevConsoleWindow();
         }
     }
 
     public void AddDevDiagnostic(
-        string category,
-        string message)
+    string category,
+    string message)
     {
-        var diagnosticRow =
-            new Grid
-            {
-                Margin =
-                    new Thickness(
-                        0,
-                        1,
-                        0,
-                        1)
-            };
+        DateTimeOffset timestamp =
+            DateTimeOffset.Now;
 
-        diagnosticRow.ColumnDefinitions.Add(
-            new ColumnDefinition
-            {
-                Width =
-                    new GridLength(58)
-            });
+        AppendDevDiagnosticLog(
+            timestamp,
+            category,
+            message);
 
-        diagnosticRow.ColumnDefinitions.Add(
-            new ColumnDefinition
-            {
-                Width =
-                    new GridLength(
-                        1,
-                        GridUnitType.Star)
-            });
+        DevConsoleWindow devConsole =
+            EnsureDevConsoleWindow();
 
-        var categoryText =
-            new TextBlock
-            {
-                Text =
-                    $"{category} >",
-
-                Foreground =
-                    new System.Windows.Media.BrushConverter()
-                        .ConvertFromString("#8CA3B5")
-                        as System.Windows.Media.Brush
-                    ?? System.Windows.Media.Brushes.White,
-
-                FontFamily =
-                    new System.Windows.Media.FontFamily(
-                        "Consolas"),
-
-                FontSize = 10,
-                FontWeight =
-                    FontWeights.SemiBold,
-
-                VerticalAlignment =
-                    VerticalAlignment.Top
-            };
-
-        var diagnosticText =
-            new TextBlock
-            {
-                Text =
-                    $"{DateTime.Now:HH:mm:ss}  {message}",
-
-                Foreground =
-                    new System.Windows.Media.BrushConverter()
-                        .ConvertFromString("#D7E8F0")
-                        as System.Windows.Media.Brush
-                    ?? System.Windows.Media.Brushes.White,
-
-                FontFamily =
-                    new System.Windows.Media.FontFamily(
-                        "Consolas"),
-
-                FontSize = 10,
-                TextWrapping =
-                    TextWrapping.Wrap
-            };
-
-        Grid.SetColumn(
-            categoryText,
-            0);
-
-        Grid.SetColumn(
-            diagnosticText,
-            1);
-
-        diagnosticRow.Children.Add(
-            categoryText);
-
-        diagnosticRow.Children.Add(
-            diagnosticText);
-
-        DevConsoleHistory.Children.Add(
-            diagnosticRow);
-
-        Dispatcher.BeginInvoke(
-            DevConsoleScrollViewer.ScrollToEnd,
-            DispatcherPriority.Background);
+        devConsole.AddDiagnostic(
+            timestamp,
+            category,
+            message);
     }
 
+    private static void AppendDevDiagnosticLog(
+    DateTimeOffset timestamp,
+    string category,
+    string message)
+    {
+        try
+        {
+            string? directory =
+                System.IO.Path.GetDirectoryName(
+                    DevDiagnosticLogPath);
+
+            if (string.IsNullOrWhiteSpace(
+                    directory))
+            {
+                return;
+            }
+
+            System.IO.Directory.CreateDirectory(
+                directory);
+
+            string line =
+                $"{timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} | " +
+                $"{category,-6} | " +
+                $"{message}" +
+                System.Environment.NewLine;
+
+            System.IO.File.AppendAllText(
+                DevDiagnosticLogPath,
+                line);
+        }
+        catch (System.IO.IOException exception)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                $"ARGUS developer diagnostic log unavailable: {exception.Message}");
+        }
+        catch (UnauthorizedAccessException exception)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                $"ARGUS developer diagnostic log unavailable: {exception.Message}");
+        }
+    }
     public void ClearDevDiagnostics()
     {
-        DevConsoleHistory.Children.Clear();
+        _devConsoleWindow?.ClearDiagnostics();
     }
     private void AddInitialConversationOpening()
     {
@@ -889,14 +978,14 @@ _judgementEngine.Evaluate(
                             $"Behaviour={autonomousJudgement.Behaviour} | " +
                             $"Communicate={autonomousJudgement.ShouldCommunicate} | " +
                             $"Immediate={autonomousJudgement.RequiresImmediateAttention}");
-        if (!string.IsNullOrWhiteSpace(
-        autonomousExpression))
-        {
-            AddDevDiagnostic(
-                "EXPR",
-                autonomousExpression);
+            if (!string.IsNullOrWhiteSpace(
+            autonomousExpression))
+            {
+                AddDevDiagnostic(
+                    "EXPR",
+                    autonomousExpression);
+            }
         }
-}
 
         var mergedBriefing =
             MergeBriefings(

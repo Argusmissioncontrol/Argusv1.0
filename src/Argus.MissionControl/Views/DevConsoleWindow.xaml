@@ -1,0 +1,82 @@
+<Window x:Class="Argus.MissionControl.Views.DevConsoleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ARGUS Dev Console"
+        Width="440"
+        Height="432"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Foreground="White"
+        WindowStartupLocation="Manual"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Topmost="True"
+        ShowActivated="False"
+        ShowInTaskbar="False">
+
+    <!--
+    Operation MAINTENANCE HATCH
+
+    Developer-only diagnostic sidecar.
+
+    This window displays cognition and orchestration diagnostics but owns
+    no authoritative ARGUS state, context, judgement, or game truth.
+
+    MainWindow remains the normal ARGUS presentation surface.
+    -->
+
+    <Grid Margin="0,14,0,14">
+
+        <Border Background="#D9080808"
+                BorderBrush="#28FFFFFF"
+                BorderThickness="1"
+                CornerRadius="12"
+                Padding="12,10">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0"
+                      Margin="0,0,0,8">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0"
+                               Text="DEV CONSOLE"
+                               FontFamily="Consolas"
+                               FontSize="10"
+                               FontWeight="SemiBold"
+                               Foreground="#8CA3B5"/>
+
+                    <TextBlock Grid.Column="1"
+                               Text="LIVE COGNITION"
+                               FontFamily="Consolas"
+                               FontSize="9"
+                               Foreground="#587080"/>
+
+                </Grid>
+
+                <ScrollViewer x:Name="DevConsoleScrollViewer"
+                              Grid.Row="1"
+                              VerticalScrollBarVisibility="Hidden"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsHitTestVisible="False">
+
+                    <StackPanel x:Name="DevConsoleHistory"/>
+
+                </ScrollViewer>
+
+            </Grid>
+
+        </Border>
+
+    </Grid>
+
+</Window>

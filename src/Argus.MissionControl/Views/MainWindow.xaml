@@ -47,8 +47,6 @@
             <Grid Margin="18,14,18,16">
 
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -56,98 +54,112 @@
 
 
 
-                <!-- Identity -->
+                <!--
+    ARGUS identity surface.
 
-                <TextBlock
-                    x:Name="ArgusTitle"
-                    Grid.Row="0"
-                    Text="A.R.G.U.S"
-                    FontSize="40"
-                    FontWeight="Regular"
-                    FontFamily="Mandioca"
-                    Foreground="#D7F3FF"
-                    Margin="0,-10,0,0"
-                    HorizontalAlignment="Center">
+    The Eye is the primary visual identity.
+    The name and full system designation form the temporary
+    startup identity plate beneath it.
 
-                    <TextBlock.Effect>
-                        <DropShadowEffect
-                            Color="#47CFFF"
-                            BlurRadius="10"
-                            ShadowDepth="0"
-                            Opacity="0.45"/>
-                    </TextBlock.Effect>
-
-                </TextBlock>
-
-                <TextBlock
-                    Grid.Row="1"
-                    x:Name="StatusText"
-                    Text="Autonomous Reconnaissance Guidance Utility System"
-                    FontSize="11"
-                    Opacity="0.5"
-                    TextAlignment="Center"
-                    TextWrapping="Wrap"
-                    HorizontalAlignment="Center"
-                    MaxWidth="300"
-                    Margin="0,2,0,10"/>
-
-                <!-- Core -->
-
-                <controls:EyeControl
-                    x:Name="ArgusEye"
-                    Grid.Row="2"
-                    Width="320"
-                    Height="320"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center"
-                    Margin="0,-10,0,12"/>
-
-                <!-- Operation FIRST CONTACT:
-     Prototype text-conversation presentation surface.
-
-     This panel intentionally occupies the Eye's existing footprint.
-     Conversation mode temporarily makes MainWindow interactive so the
-Commander can type directly into this surface.
-
-     Future work will replace the static transcript with a bound
-     conversation model without changing this presentation boundary. -->
-                <!-- Operation FIRST CONTACT:
-     Prototype text-conversation presentation surface.
-
-     This panel intentionally occupies the Eye's existing footprint.
-
-     MainWindow remains click-through and displays only the
-     conversation transcript.
-
-     Typed input is owned by ConversationInputOverlay. -->
-                <Grid x:Name="ConversationPanel"
-                      Grid.Row="2"
-                      Width="320"
-                      Height="320"
-                      Visibility="Collapsed"
+    Keeping these elements in one composition prevents the Eye
+    from being squeezed or clipped by independent Grid rows.
+-->
+                <Grid Grid.Row="0"
                       HorizontalAlignment="Center"
-                      VerticalAlignment="Center"
-                      Margin="0,-10,0,12">
+                      VerticalAlignment="Center">
 
-                    <ScrollViewer x:Name="ConversationScrollViewer"
-                                  VerticalScrollBarVisibility="Hidden"
-                                  HorizontalScrollBarVisibility="Disabled"
-                                  IsHitTestVisible="False"
-                                  Margin="0,0,0,52">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="326"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
 
-                        <StackPanel x:Name="ConversationHistory"/>
+                    <!-- Core -->
 
-                    </ScrollViewer>
+                    <controls:EyeControl
+                        x:Name="ArgusEye"
+                        Grid.Row="0"
+                        Width="316"
+                        Height="316"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        Margin="0,10,0,0"/>
 
+                    <!-- Conversation occupies the Eye's visual footprint. -->
 
+                    <Grid x:Name="ConversationPanel"
+                          Grid.Row="0"
+                          Width="316"
+                          Height="316"
+                          Visibility="Collapsed"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Top"
+                          Margin="0,10,0,0">
 
+                        <ScrollViewer x:Name="ConversationScrollViewer"
+                                      VerticalScrollBarVisibility="Hidden"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      IsHitTestVisible="False"
+                                      Margin="0,0,0,52">
+
+                            <StackPanel x:Name="ConversationHistory"/>
+
+                        </ScrollViewer>
+
+                    </Grid>
+
+                    <!--
+    Startup identity plate.
+
+    This is presentation only. It may be hidden during conversation
+    and later faded after the ARGUS awakening sequence.
+-->
+                    <StackPanel
+                        x:Name="IdentityPlate"
+                        Grid.Row="1"
+                        HorizontalAlignment="Center">
+
+                        <StackPanel.RenderTransform>
+                            <TranslateTransform Y="8"/>
+                        </StackPanel.RenderTransform>
+
+                        <TextBlock
+                            x:Name="ArgusTitle"
+                            Text="A.R.G.U.S"
+                            FontSize="28"
+                            FontWeight="Regular"
+                            FontFamily="Mandioca"
+                            Foreground="#D7F3FF"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,0">
+
+                            <TextBlock.Effect>
+                                <DropShadowEffect
+                                    Color="#47CFFF"
+                                    BlurRadius="10"
+                                    ShadowDepth="0"
+                                    Opacity="0.45"/>
+                            </TextBlock.Effect>
+
+                        </TextBlock>
+
+                        <TextBlock
+                            x:Name="StatusText"
+                            Text="Autonomous Reconnaissance Guidance Utility System"
+                            FontSize="7"
+                            Opacity="0.40"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            HorizontalAlignment="Center"
+                            MaxWidth="330"
+                            Margin="0,1,0,0"/>
+
+                    </StackPanel>
 
                 </Grid>
 
                 <!-- System message -->
-
                 <TextBlock
-                    Grid.Row="3"
+                    Grid.Row="1"
                     x:Name="JournalPathText"
                     FontSize="11"
                     Opacity="0.48"
@@ -159,7 +171,7 @@ Commander can type directly into this surface.
 
 
                 <controls:CommanderBriefingControl
-                    Grid.Row="4"
+                    Grid.Row="2"
                     x:Name="CommanderBriefingPanel"/>
 
 
@@ -167,56 +179,6 @@ Commander can type directly into this surface.
 
         </Border>
 
-        <!-- Operation MAINTENANCE HATCH:
-     Developer-only diagnostic surface.
-
-     The console is a sibling of the normal ARGUS surface so opening it
-     cannot resize or reflow Sensor/Conversation presentation.
-
-     MainShell remains fixed in its original footprint while this drawer
-     expands downward beneath it.
-
-     This surface is presentation-only. Cognition must not depend on WPF. -->
-
-        <Border x:Name="DevConsolePanel"
-                Grid.Row="1"
-                Height="180"
-                Margin="0,4,0,0"
-                Padding="10,8"
-                Visibility="Collapsed"
-                Background="#D9080808"
-                BorderBrush="#28FFFFFF"
-                BorderThickness="1"
-                CornerRadius="12">
-
-            <Grid>
-
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <TextBlock Grid.Row="0"
-                           Text="DEV CONSOLE"
-                           FontFamily="Consolas"
-                           FontSize="10"
-                           FontWeight="SemiBold"
-                           Foreground="#8CA3B5"
-                           Margin="0,0,0,6"/>
-
-                <ScrollViewer x:Name="DevConsoleScrollViewer"
-                              Grid.Row="1"
-                              VerticalScrollBarVisibility="Hidden"
-                              HorizontalScrollBarVisibility="Disabled"
-                              IsHitTestVisible="False">
-
-                    <StackPanel x:Name="DevConsoleHistory"/>
-
-                </ScrollViewer>
-
-            </Grid>
-
-        </Border>
 
     </Grid>
 
