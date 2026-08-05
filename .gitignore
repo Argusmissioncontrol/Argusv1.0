@@ -20,3 +20,5 @@ obj/
 
 # Logs
 *.log
+
+*_wpftmp.csproj
