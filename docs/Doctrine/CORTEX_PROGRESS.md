@@ -43,18 +43,17 @@ The proven judgement is:
 The competency is operationally validated against live Elite Dangerous
 telemetry.
 
-Live validation also proved:
+Live validation proved:
 
 - the condition does not repeatedly trigger while continuously active;
-- the condition can clear and re-arm;
+- factual recovery clears the episode;
 - a later recurrence produces a new autonomous Guardian judgement.
 
-The competency has since been deepened with one bounded worsening-condition
-scenario:
+The competency has been deepened with one bounded worsening-condition scenario:
 
 - while low fuel remains active, the first new `HeatDamage` observation may
   renew Safety significance and produce a new Guardian interruption;
-- repeated `HeatDamage` during that same unresolved low-fuel episode does not
+- repeated `HeatDamage` during the same unresolved low-fuel episode does not
   repeatedly interrupt;
 - `HeatDamage` by itself is not automatically promoted to Safety;
 - factual low-fuel recovery resets the bounded deterioration episode and allows
@@ -66,19 +65,8 @@ establishing a general danger-combination or severity model.
 This competency does not imply that ARGUS already understands every danger,
 severity level or deteriorating ship condition.
 
-- while low fuel remains active, the first new `HeatDamage` observation may
-  renew Safety significance and produce a new Guardian interruption;
-- repeated `HeatDamage` during that same unresolved low-fuel episode does not
-  repeatedly interrupt;
-- `HeatDamage` by itself is not automatically promoted to Safety.
-
-This extends the proven safety-interruption capability without establishing a
-general danger-combination or severity model.
-
-This competency does not imply that ARGUS already understands every danger,
-severity level or deteriorating ship condition.
-
-It proves the first bounded autonomous safety-interruption behaviour.
+It proves bounded autonomous safety significance, interruption discipline and
+re-arm behaviour from real operational evidence.
 
 ---
 
@@ -92,6 +80,8 @@ The proven thermal behaviour is:
 
     overheating begins
         ↓
+    OverHeatingStarted
+        ↓
     ShipCondition significance
         ↓
     Communicate / Crewmate
@@ -101,6 +91,8 @@ The proven thermal behaviour is:
     contextual duration accumulates
 
     current ARGUS sustained-condition threshold is crossed
+        ↓
+    SustainedOverHeating
         ↓
     renewed ShipCondition significance once
 
@@ -139,20 +131,28 @@ of overheating constitutes an emergency.
 
 Operational validation against live Elite Dangerous telemetry demonstrated:
 
-- one ShipCondition / Crewmate judgement when overheating began;
-- one renewed ShipCondition judgement approximately 10 seconds later while the
-  condition remained active;
+- one `OverHeatingStarted` autonomous reason when overheating began;
+- deterministic semantic Expression: `We're overheating.`;
+- one `SustainedOverHeating` autonomous reason approximately 10 seconds later;
+- deterministic semantic Expression: `We're still overheating.`;
 - silence while the already-recognised sustained condition continued;
 - cooling resetting the episode;
-- a later overheating episode re-arming the same cognition.
+- a later overheating episode re-arming both meanings.
+
+ARGUS therefore preserves not merely that a ship condition deserves attention,
+but the bounded semantic reason why the current thermal condition became
+significant.
+
+That meaning reaches deterministic Expression without requiring Expression to
+reconstruct the telemetry or invent the cause.
 
 This competency does not grant autonomous control authority.
 
 It does not imply that ARGUS should deploy a heatsink, interrupt the Commander,
 or treat sustained overheating as Guardian-level danger.
 
-It demonstrates temporal contextual understanding of a bounded live ship
-condition.
+It demonstrates temporal contextual understanding and preserved autonomous
+semantic meaning for a bounded live ship condition.
 
-Commander-facing autonomous Expression and Voice remain downstream and are not
-part of this competency.
+Natural Voice and broad model-based conversational realization remain
+downstream future capability.

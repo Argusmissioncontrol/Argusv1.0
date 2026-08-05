@@ -7,7 +7,15 @@ Operation SCAVENGER examined mature open-source Elite Dangerous projects for sol
 Primary reference projects examined:
 
 - EDDiscovery
+- EliteDangerousCore
 - COVAS:NEXT
+- ObservatoryCore
+
+This manifest is cumulative.
+
+Later SCAVENGER passes should develop, correct or strengthen existing findings
+where possible rather than creating parallel research documents that rediscover
+the same mine.
 
 The purpose of this operation was not to copy another assistant.
 
@@ -70,43 +78,111 @@ Research findings are not architectural commitments.
 
 Future items must be re-evaluated against current ARGUS doctrine before implementation.
 
+### Track provenance when source material is actually reused.
+
+Learning a pattern or engineering principle does not make ARGUS a derivative of
+the reference architecture.
+
+However, when ARGUS directly adapts code, structured data, or another
+copyrightable implementation artifact, record:
+
+- originating project;
+- repository / source path;
+- applicable license;
+- what ARGUS adapted or changed;
+- any attribution, notice or redistribution requirement that applies.
+
+Current researched source licenses include:
+
+- EliteDangerousCore — Apache License 2.0;
+- COVAS:NEXT — MIT License;
+- ObservatoryCore — MIT License.
+
+The applicable source repository must still be checked again at extraction time.
+
+Research provenance is part of engineering hygiene.
+
 ---
 
 # Source Findings
 
 ## EDDiscovery
 
-EDDiscovery proved especially valuable as a mature reference for:
+EDDiscovery remains valuable as a mature reference for:
 
-- exobiology value data
-- organic sampling lifecycle semantics
-- Status.json field knowledge
-- selected hand-item mappings
-- NavRoute.json
-- Elite sidecar schemas
+- exobiology value data;
+- organic sampling lifecycle semantics;
+- Status.json field knowledge;
+- selected hand-item mappings;
+- NavRoute.json;
+- Elite sidecar schemas;
+- long-lived Elite domain knowledge.
 
-Its maturity makes it valuable when ARGUS needs authoritative knowledge of established Elite telemetry structures.
+Its maturity makes it valuable when ARGUS needs established Elite telemetry or
+data knowledge rather than another implementation invented from scratch.
 
-ARGUS does not need EDDiscovery's large UI, generic application architecture, exploration/history system, mining/geological systems, or cognition-equivalent decisions.
+ARGUS does not need EDDiscovery's large UI, generic application architecture,
+exploration/history application structure, mining/geological functionality, or
+cognition-equivalent decisions.
+
+---
+
+## EliteDangerousCore
+
+EliteDangerousCore is the dedicated Elite telemetry/domain library used by the
+EDDiscovery ecosystem and is a particularly useful SCAVENGER mine for:
+
+- journal event schemas;
+- Status.json decoding;
+- module/loadout semantics;
+- Frontier naming normalization;
+- sidecar handling;
+- deterministic Elite domain mappings.
+
+It is preferable to searching the EDDiscovery presentation layer when the
+research question is specifically:
+
+> What does Elite expose, and how is that evidence represented?
+
+The module research produced an important concrete distinction:
+
+`Loadout` carries module snapshot evidence including:
+
+- enabled state;
+- priority;
+- ammunition in clip;
+- ammunition in hopper;
+- health;
+- value;
+- engineering.
+
+By contrast, `ModuleInfo` / `ModulesInfo.json` provides useful module identity,
+power and priority evidence but does not provide equivalent live module health,
+ammunition, value, engineering or enabled-state evidence.
+
+This distinction is now part of the ARGUS evidence model research.
+
+EliteDangerousCore remains a telemetry/domain mine, not an ARGUS architecture.
 
 ---
 
 ## COVAS:NEXT
 
-COVAS:NEXT proved especially valuable as a reference for:
+COVAS:NEXT remains especially valuable as a reference for:
 
-- Status.json delta observations
-- selected weapon changes
-- sidecar augmentation
-- resilient real-time readers
-- journal schema tooling
-- deterministic telemetry projections
-- locally observed system memory
-- dynamic Elite keybindings
-- voice infrastructure
-- provider abstraction
+- Status.json delta observations;
+- selected weapon changes;
+- event-triggered sidecar augmentation;
+- resilient real-time readers;
+- journal schema tooling;
+- deterministic telemetry projections;
+- locally observed system memory;
+- dynamic Elite keybindings;
+- action/effect confirmation;
+- voice infrastructure;
+- provider abstraction.
 
-Its Status handling is particularly close to the desired ARGUS Perception boundary:
+Its Status handling remains close to the desired ARGUS Perception boundary:
 
     raw Status.json
         ↓
@@ -116,19 +192,57 @@ Its Status handling is particularly close to the desired ARGUS Perception bounda
 
 Examples include concepts such as:
 
-- WeaponSelected
-- LowFuelWarning
-- InDanger
-- FuelScoopStarted
-- FsdCharging
-- LowHealthWarning
-- HighGravityWarning
+- WeaponSelected;
+- LowFuelWarning;
+- InDanger;
+- FuelScoopStarted;
+- FsdCharging;
+- LowHealthWarning;
+- HighGravityWarning.
 
-ARGUS should adapt the pattern when useful, not automatically adopt every interpretation.
+COVAS:NEXT also demonstrates useful execution plumbing where a requested route
+is not considered successfully plotted merely because control input was sent.
+Its navigation state is observed afterward and the final route destination is
+checked.
 
-COVAS:NEXT's assistant brain, prompting architecture, event-importance decisions, application-specific conversation memory, UI, quest framework, and generic tool architecture remain outside the salvage boundary.
+ARGUS should adapt useful mechanics when earned.
+
+COVAS:NEXT's assistant brain, prompting architecture, event-importance
+decisions, application-specific conversation memory, UI, quest framework and
+generic assistant tool architecture remain outside the salvage boundary.
 
 ---
+
+## ObservatoryCore
+
+ObservatoryCore is a useful additional C#/.NET reference mine focused on
+processing Elite Dangerous journals and Status.json.
+
+High-value findings include:
+
+- resilient journal/status monitoring;
+- explicit live-versus-historical sidecar treatment;
+- ancillary-file race handling;
+- forward-compatible journal event handling;
+- preservation of unknown fields/events;
+- exobiology sampling-distance mechanics;
+- deterministic planetary surface-distance calculation.
+
+ObservatoryCore deliberately avoids augmenting historical/batch journal replay
+with current ancillary files because those files may belong to a different
+moment.
+
+It also degrades unknown or newly changed journal schemas into generic,
+inspectable evidence rather than requiring every future Frontier field/event to
+already have a perfect typed model.
+
+Its Botanist functionality provides a useful deterministic reference for
+tracking exobiology sample positions and calculating current surface distance
+from previous samples.
+
+ObservatoryCore's general plugin ecosystem, UI, and product-specific
+"interesting object" judgement rules are not automatically useful ARGUS
+architecture.
 
 # Extracted Salvage
 
@@ -347,19 +461,106 @@ They must not directly decide dialogue.
 
 Potential sources include:
 
-- Cargo
-- Backpack
-- ShipLocker
-- Modules
-- Market
-- ModuleInfo
-- other authoritative Elite sidecars
+- Cargo;
+- Backpack;
+- ShipLocker;
+- Modules / ModuleInfo;
+- Market;
+- NavRoute;
+- other authoritative Elite sidecars.
 
 ### Rule
 
-Do not build a giant generic Elite telemetry subsystem merely because these files exist.
+Do not build a giant generic Elite telemetry subsystem merely because these
+files exist.
 
-When an accepted ARGUS capability requires one, reuse/adapt mature schema knowledge instead of implementing it blind.
+When an accepted ARGUS capability requires one, reuse/adapt mature schema
+knowledge instead of implementing it blind.
+
+### Module / capability evidence map
+
+The latest SCAVENGER pass clarified an important module-state boundary.
+
+`Loadout` is capable of providing snapshot evidence including:
+
+    module identity
+    enabled state
+    priority
+    ammunition
+    health
+    value
+    engineering
+
+`ModuleInfo` / `ModulesInfo.json` instead provides evidence such as:
+
+    module identity
+    power
+    priority
+
+and does not provide equivalent current health, enabled-state or ammunition
+evidence.
+
+The Commander's live `ModulesInfo.json` experiment independently matched this
+shape.
+
+Therefore:
+
+> A module appearing in ModulesInfo.json does not prove that ARGUS currently
+> knows its health or ammunition.
+
+### Module-malfunction observability gap
+
+The SCAVENGER survey examined the legitimate journal / Status / sidecar
+plumbing used by:
+
+- EliteDangerousCore;
+- COVAS:NEXT;
+- ObservatoryCore.
+
+No generic public live `ModuleMalfunction` telemetry signal was identified in
+the surveyed surfaces.
+
+This is not proof that no legitimate signal could ever exist.
+
+It is sufficient evidence to stop assuming that an obvious public malfunction
+sensor has merely been overlooked.
+
+Elite itself clearly possesses richer internal module simulation state than the
+public telemetry necessarily exports.
+
+ARGUS must not fill that gap by inventing state.
+
+### Snapshot truth and freshness
+
+Future capability knowledge must distinguish:
+
+    fact observed
+        ↓
+    source
+        ↓
+    observed-at time
+        ↓
+    current freshness / confidence
+        ↓
+    what may still truthfully be asserted
+
+A future bounded ship-capability projection may therefore preserve facts such
+as:
+
+    heatsink fitted
+    last-known enabled state
+    last-known health
+    last-known ammunition
+    evidence source
+    observed-at timestamp
+    freshness
+
+This is a candidate projection use case.
+
+It is not authorization to create a giant Ship Capability subsystem before a
+real ARGUS capability earns one.
+
+A historical Loadout value must not silently become permanent current truth.
 
 ### Status
 
@@ -367,21 +568,135 @@ When an accepted ARGUS capability requires one, reuse/adapt mature schema knowle
 
 ---
 
-# Additional COVAS:NEXT Salvage
+## A7 — Exobiology Colony Separation / Surface Distance
 
-## Sidecar Event Augmentation
+**Reference**
 
-COVAS:NEXT demonstrates a useful deterministic rule:
+ObservatoryCore:
+
+`ObservatoryBotanist/Botanist.cs`
+
+### Solved mechanic
+
+Observatory Botanist records the latitude / longitude associated with organic
+samples, reads current surface position and body radius from Status evidence,
+and derives great-circle distance across the body's surface.
+
+Conceptually:
+
+    previous organic sample location
+        +
+    current latitude / longitude
+        +
+    body radius
+        ↓
+    deterministic surface distance
+
+This can support a future ARGUS fact such as:
+
+> We have cleared the required sampling separation.
+
+without using image recognition, guesswork or a generative model.
+
+### Reference colony-distance catalogue
+
+The examined Observatory implementation currently contains genus-level values
+including:
+
+    Aleoida       150 m
+    Bacterium     500 m
+    Cactoida      300 m
+    Clypeus       150 m
+    Concha        150 m
+    Electricae   1000 m
+    Fonticulua    500 m
+    Frutexa       150 m
+    Fumerola      100 m
+    Fungoida      300 m
+    Osseus        800 m
+    Recepta       150 m
+    Stratum       500 m
+    Tubus         800 m
+    Tussock       200 m
+
+These values are useful research evidence.
+
+Before ARGUS promotes the catalogue into authoritative deterministic knowledge,
+the values should be independently validated against current Elite behavior or
+a sufficiently authoritative current reference.
+
+The important salvage today is both the candidate dataset and the solved
+surface-distance mechanic.
+
+### Architectural fit
+
+This capability would naturally separate into:
+
+    Perception
+        authoritative position/body facts
+
+    Knowledge
+        verified colony-distance rule
+
+    Context / Understanding
+        current sampling sequence
+        previous sample location
+        derived separation distance
+
+    Judgement
+        whether saying anything is useful
+
+The calculation does not decide communication.
+
+### Status
+
+**TAGGED — NOT IMPLEMENTED**
+
+---
+
+# Additional Salvage Patterns
+
+## Sidecar Event Augmentation and Temporal Coherence
+
+COVAS:NEXT demonstrates:
 
     authoritative journal event announces sidecar change
         ↓
     read corresponding sidecar
         ↓
-    validate appropriate freshness/timestamp relationship
+    retry transient incomplete JSON if needed
         ↓
-    combine the evidence
+    require matching timestamp
+        ↓
+    combine evidence
 
-This is preferable to blindly polling every Elite sidecar continuously.
+Its implementation only merges sidecar content when the sidecar timestamp
+matches the triggering journal event.
+
+ObservatoryCore strengthens the same lesson from another direction.
+
+It deliberately avoids loading current ancillary files during historical/batch
+journal reconstruction because those files may describe the present rather than
+the historical event being replayed.
+
+ARGUS rule:
+
+> Evidence from two authoritative files is not automatically evidence from the
+> same moment.
+
+Future sidecar integration must establish temporal coherence before combining
+facts.
+
+In particular:
+
+    old historical journal event
+        +
+    today's current sidecar
+        ↓
+    DO NOT COMBINE merely because their filenames/types correspond
+
+This is preferable to blindly polling every Elite sidecar continuously or
+silently fusing stale state.
 
 **TAGGED FOR FUTURE USE**
 
@@ -389,10 +704,14 @@ This is preferable to blindly polling every Elite sidecar continuously.
 
 ## Real-Time Reader Resilience
 
-COVAS:NEXT demonstrated retry/recovery behaviour around partial JSON writes and
-ingestion failures.
+COVAS:NEXT and ObservatoryCore both reinforce retry/recovery behavior around
+partial writes, file timing races and temporarily inaccessible telemetry.
 
-ARGUS adopted the governing principle:
+Observatory's ancillary-file reader, for example, retries short-lived failures
+rather than assuming a journal event guarantees the companion file is already
+readable.
+
+ARGUS already adopted the governing principle:
 
 > Frontier writing malformed, incomplete or temporarily inaccessible live
 > telemetry must not kill ARGUS.
@@ -419,14 +738,70 @@ Current handled transient conditions include:
 - incomplete / temporarily invalid JSON.
 
 Dedicated regression coverage verifies locked-file and incomplete-JSON
-behaviour.
+behavior.
 
 Subsequent live Elite validation completed without recurrence of the crash.
+
+A later ARGUS status-uncertainty slice also established that a missed snapshot
+means:
+
+`unknown`
+
+not:
+
+`false / recovered`
+
+This is important whenever a contextual episode spans a telemetry gap.
+
+Observatory's particular watcher/retry timings are reference mechanics.
+
+They are not a reason to replace ARGUS's already proven polling implementation
+without an earned capability or reliability gain.
 
 ### Status
 
 **IMPLEMENTED, REGRESSION TESTED AND LIVE VERIFIED**
 
+---
+
+## Forward-Compatible Journal Ingestion
+
+ObservatoryCore demonstrates a useful future-proofing pattern.
+
+Unknown JSON fields can survive in an additional-properties collection.
+
+Unknown journal event types can still be represented generically.
+
+If a known typed event fails deserialization because its schema changed, the
+reader can fall back to generic journal evidence instead of dropping the
+entire event or killing ingestion.
+
+Potential ARGUS principle:
+
+    known event / known schema
+        ↓
+    typed evidence
+
+    known event / new Frontier field
+        ↓
+    preserve known evidence
+    preserve unknown payload
+
+    new event type
+        ↓
+    generic inspectable evidence
+
+ARGUS already preserves raw journal data at its current Observation boundary.
+
+If broader typed journal models are introduced later, they should not make
+ARGUS less tolerant of Frontier adding or changing telemetry.
+
+Unknown telemetry is not automatically understood truth.
+
+But it should remain inspectable evidence rather than disappearing merely
+because the parser was written earlier.
+
+**TAGGED FOR FUTURE READER / SCHEMA WORK**
 
 ---
 
@@ -434,19 +809,40 @@ Subsequent live Elite validation completed without recurrence of the crash.
 
 COVAS:NEXT maintains bounded specialist projections for concerns such as:
 
-- location
-- cargo
-- current status
-- docking
-- missions
+- location;
+- cargo;
+- current status;
+- docking;
+- missions.
 
 ARGUS should not copy that architecture wholesale.
 
-The useful principle is:
+The useful principle remains:
 
-> One bounded telemetry concern may own a deterministic projection of the evidence relevant to that concern.
+> One bounded telemetry concern may own a deterministic projection of the
+> evidence relevant to that concern.
 
-Such projections remain subordinate to ARGUS State, Context and Judgement.
+SCAVENGER 2.0 adds an important refinement:
+
+> A projection that preserves changing capability facts should also preserve
+> enough provenance and freshness information to distinguish last-known truth
+> from verified current truth.
+
+Candidate future example:
+
+    heatsink launcher
+        fitted: known
+        enabled: last known
+        health: last known
+        ammunition: last known
+        source: Loadout
+        observed-at: timestamp
+        freshness: snapshot / potentially stale
+
+Such a projection remains subordinate to authoritative State, Context and
+Judgement.
+
+It must not manufacture certainty merely because it has retained a value.
 
 **TAGGED FOR FUTURE USE**
 
@@ -457,13 +853,16 @@ Such projections remain subordinate to ARGUS State, Context and Judgement.
 **Reference**
 
 COVAS:NEXT:
+
 `src/lib/EDKeys.py`
 
-The project discovers the player's active `.binds` file, parses primary/secondary mappings, detects changes, and reloads mappings.
+The project discovers the player's active `.binds` file, parses primary and
+secondary mappings, detects changes and reloads mappings.
 
 ### ARGUS relevance
 
-If ARGUS eventually performs Commander-authorized controls, hardcoded keyboard bindings are unacceptable.
+If ARGUS eventually performs Commander-authorized controls, hardcoded keyboard
+bindings are unacceptable.
 
 ARGUS should understand the Commander's actual Elite bindings.
 
@@ -475,23 +874,48 @@ ARGUS should understand the Commander's actual Elite bindings.
 
 ## Journal Schema Auditing
 
-**Reference**
+**References**
 
 COVAS:NEXT:
+
 `src/BuildEventModels.py`
 
-The project can inspect real journal corpora and derive event model shapes from observed data.
+ObservatoryCore:
 
-This is valuable as development/audit tooling rather than runtime Cognition.
+- `ObservatoryFramework/Interfaces.cs`;
+- `ObservatoryCore/Utils/LogMonitor.cs`.
 
-A future ARGUS-native schema auditor could detect evidence such as:
+COVAS:NEXT demonstrates development-time inspection of real journal corpora to
+derive event shapes from observed data.
 
-    Body observed as string
-    Body observed as number
+This can expose assumptions such as:
 
-or other field/type variations before parser assumptions reach production.
+    expected:
+    Body is always string
 
-This directly addresses the class of telemetry failure encountered during development where real Elite journal data violated an assumed field type.
+    observed corpus:
+    Body appeared as string
+    Body also appeared as number
+
+before a narrow parser assumption reaches production.
+
+ObservatoryCore contributes the runtime complement:
+
+- preserve unknown fields;
+- preserve unknown event types;
+- fall back to generic evidence when a typed schema no longer fits.
+
+A future ARGUS-native telemetry audit tool could therefore answer:
+
+    What event types have we actually observed?
+    Which fields have changed shape?
+    Which fields are unknown to our typed models?
+    Which events could not be interpreted?
+    Where is the raw evidence?
+
+This belongs in developer/audit tooling.
+
+It must not create semantic meaning merely because a field exists.
 
 **DOCUMENT / EXPERIMENT**
 
@@ -1053,6 +1477,22 @@ scooping.
 
 Capability does not grant authority.
 
+Capability evidence also has a freshness problem.
+
+For example, a `Loadout` snapshot proving that a heatsink launcher was fitted,
+healthy, enabled and loaded at one moment does not prove that ammunition or
+function remain unchanged forever.
+
+A future recommendation such as:
+
+> Want me to deploy a heatsink?
+
+must therefore use sufficiently trustworthy current or explicitly last-known
+capability evidence.
+
+Recommendation, authorization, attempted execution and observed success remain
+separate concerns.
+
 ---
 
 ### Additional Live Research Evidence
@@ -1081,6 +1521,117 @@ The journal showed rapid fuel depletion through repeated
 
 `ModuleInfo` was observed, but the journal event alone did not establish all
 desired module-failure semantics.
+
+#### Module / Capability Observability Research
+
+The later SCAVENGER telemetry survey made this limitation more precise.
+
+EliteDangerousCore models `Loadout` as capable of supplying snapshot module
+facts including enabled state, priority, ammunition, health, value and
+engineering.
+
+Its `ModuleInfo` handling deliberately leaves enabled state, ammunition,
+health, value and engineering unknown while preserving the power / priority
+evidence that ModulesInfo.json actually supplies.
+
+The Commander's live `ModulesInfo.json` captured after thermal damage contained
+the same limited shape:
+
+    Slot
+    Item
+    Power
+    Priority
+
+It did not expose live module health or malfunction state.
+
+A cross-project survey of EliteDangerousCore, COVAS:NEXT and ObservatoryCore
+also did not identify a generic public live module-malfunction event or Status
+flag.
+
+This is a documented observability gap, not permission to infer the missing
+state.
+
+Elite's cockpit simulation may know that a module has malfunctioned while the
+public telemetry available to ARGUS still lacks an equivalent generic signal.
+
+#### Extended Thermal Experiment — 2026-08-05
+
+A deliberate live overheating experiment produced a useful factual sequence:
+
+    21:57:44Z  HeatWarning
+        ↓
+    prolonged unresolved overheating
+        ↓
+    21:59:29Z  HeatDamage
+
+Elapsed journal time:
+
+**105 seconds**
+
+The Commander independently measured approximately 1 minute 46 seconds to the
+later severe visual heat region, closely matching that event interval in this
+specific experiment.
+
+The Commander also observed visible module degradation and module-malfunction
+warnings before the later `HeatDamage` event.
+
+This demonstrates a useful practical telemetry gap:
+
+    overheating known
+        ↓
+    module deterioration may already be occurring internally
+        ↓
+    no generic public malfunction evidence identified
+        ↓
+    later HeatDamage provides new factual deterioration evidence
+
+Do not convert the observed cockpit percentages from this experiment into
+universal Elite thresholds.
+
+The result depended on a particular ship, build and heating scenario.
+
+The session-start `Loadout` also showed some pre-existing module damage, so the
+final module-health display must not be treated as though every lost percentage
+was caused by this one experiment.
+
+#### Candidate Future Thermal Extension — NOT IMPLEMENTED
+
+The new evidence supports researching one further temporal milestone without
+claiming hidden temperature severity.
+
+Candidate:
+
+    OverHeatingStarted
+        ↓
+    10 seconds
+    SustainedOverHeating
+        ↓
+    approximately 30 seconds total
+    PersistentOverHeating
+        ↓
+    one stronger unresolved-condition judgement
+        ↓
+    silence unless factual circumstances change
+
+The approximately 30-second value would be an ARGUS behavioral/contextual
+threshold only.
+
+Its meaning would be:
+
+> continuous overheating has remained unresolved for this long
+
+not:
+
+> the ship has reached a known Elite thermal percentage or emergency threshold.
+
+A later actual `HeatDamage` event may also earn a thermal-specific
+deterioration reason.
+
+That has not yet been implemented.
+
+The existing `HeatDamage` safety escalation remains deliberately bounded to the
+proven low-fuel deterioration scenario until a new accepted scenario changes
+it.
 
 `RebootRepair` represents an attempted recovery procedure.
 
@@ -1196,11 +1747,25 @@ Future pattern:
 
     Judgement authorizes action
         ↓
-    Execution sends control
+    Execution validates preconditions
+        ↓
+    Execution attempts control
         ↓
     Perception observes result
         ↓
-    authoritative state confirms success/failure
+    authoritative state verifies outcome
+
+Future ARGUS should distinguish at least:
+
+    action attempted
+
+from:
+
+    system / game reported a successful transition
+
+and where operationally important:
+
+    required capability is observably working
 
 Example:
 
@@ -1210,13 +1775,48 @@ does not equal:
 
 > Docking request succeeded.
 
+Likewise:
+
+> Issued RebootRepair
+
+does not equal:
+
+> The failed module is operational again.
+
+### COVAS:NEXT solved-mechanic reference
+
+COVAS:NEXT's route plotting implementation demonstrates the useful peripheral
+pattern.
+
+After manipulating the galaxy-map controls it waits for navigation state and
+checks whether `NavRoute` actually contains the requested final system.
+
+A timeout is treated as failure rather than silently converting keypresses into
+claimed success.
+
+ARGUS should adapt that confirmation principle when Execution is eventually
+earned.
+
+Judgement still owns whether the action was appropriate and authorized.
+
 ---
 
 ## Route Plotting / Control Infrastructure
 
-COVAS:NEXT contains solved mechanics around galaxy/system map interaction, route state, destination matching, and confirmation.
+COVAS:NEXT contains solved mechanics around:
+
+- galaxy/system map interaction;
+- dynamic keybindings;
+- route state;
+- destination matching;
+- state-confirmed success/failure.
 
 Potentially valuable if ARGUS eventually receives authority to plot routes.
+
+This remains control plumbing.
+
+It does not grant ARGUS autonomous authority to choose destinations or perform
+procedures.
 
 **BACK BURNER UNTIL EXECUTION EXISTS**
 
@@ -1248,27 +1848,41 @@ It represents shared experience between ARGUS and the Commander.
 
 Operation SCAVENGER intentionally rejected wholesale adoption of:
 
-- EDDiscovery UI
-- EDDiscovery's giant exploration/history architecture
-- mining/geological functionality unrelated to ARGUS
-- generic application architecture
-- COVAS:NEXT assistant cognition
-- foreign event-importance logic
-- foreign prompting architecture as ARGUS reasoning
-- application-specific conversation/memory architecture
-- giant generic tool layers
-- quest systems
-- provider-specific intelligence assumptions
-- paid-API dependency
-- model-owned authoritative State
-- model-owned authoritative memory
-- model-owned Judgement
+- EDDiscovery UI and giant exploration/history application architecture;
+- mining/geological functionality unrelated to ARGUS;
+- generic application architecture merely because another project has one;
+- COVAS:NEXT assistant cognition;
+- foreign event-importance logic;
+- foreign prompting architecture as ARGUS reasoning;
+- application-specific conversation/memory architecture;
+- giant generic assistant tool layers;
+- quest systems;
+- provider-specific intelligence assumptions;
+- paid-API dependency as a cognitive requirement;
+- ObservatoryCore's generic plugin architecture before ARGUS earns a plugin need;
+- Observatory Explorer/Lua "interesting object" rules as ARGUS Judgement;
+- screen/HUD OCR as authoritative game truth when stronger permitted telemetry exists;
+- model-owned authoritative State;
+- model-owned authoritative memory;
+- model-owned Judgement;
+- memory scraping, process injection or other game-internal reverse-engineering
+  as a substitute for legitimate telemetry.
+
+Screen understanding may someday be useful for a bounded, non-authoritative UI
+interaction problem.
+
+It must not quietly become a competing game-truth system.
 
 ARGUS is not an EDDiscovery fork.
 
+ARGUS is not an EliteDangerousCore wrapper.
+
 ARGUS is not a COVAS:NEXT fork.
 
-They are mines from which solved engineering knowledge may be responsibly salvaged.
+ARGUS is not an ObservatoryCore fork.
+
+They are mines from which solved engineering knowledge may be responsibly
+salvaged.
 
 ---
 

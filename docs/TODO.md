@@ -186,207 +186,151 @@ Deepen ARGUS Judgement so autonomous behaviour is driven by understood
 significance, timing, relevance and changing operational circumstances rather
 than direct telemetry-to-speech rules.
 
-Current proven capability:
+## Current proven capability
 
-ARGUS now has live-proven autonomous communication restraint, Guardian safety
-judgement, bounded deteriorating-condition recognition and temporal
-ship-condition understanding.
+The autonomous path now supports:
 
-Current proven paths include:
-
-    non-critical observation
-        +
-    Commander availability
+    factual evidence
         ↓
-    Defer or Communicate
-
-    verified LowFuelWarning
+    Context / understood condition
         ↓
-    Safety attention
+    autonomous attention + semantic reason
         ↓
     Judgement
         ↓
-    Interrupt / Guardian
+    deterministic semantic Expression
+        ↓
+    Mission Control developer diagnostics
 
-    active low fuel
-        +
-    first new HeatDamage
-        ↓
-    worsening operational condition
-        ↓
-    Safety attention
-        ↓
-    Interrupt / Guardian
+Current proven reasons include:
 
-and:
+- `LowFuel`;
+- `WorseningLowFuelHeatDamage`;
+- `OverHeatingStarted`;
+- `SustainedOverHeating`.
 
-    overheating begins
-        ↓
-    ShipCondition attention
-        ↓
-    Communicate / Crewmate
+Current deterministic autonomous Expression includes:
 
-    overheating remains unresolved for 10 seconds
-        ↓
-    sustained thermal Context
-        ↓
-    renewed ShipCondition attention once
-        ↓
-    Communicate / Crewmate
+- "Fuel is low.";
+- "Fuel is low, and we're taking heat damage.";
+- "We're overheating.";
+- "We're still overheating."
+
+Expression is downstream of Judgement.
+
+Expression does not inspect raw telemetry, infer its own reason, decide whether
+ARGUS should speak, grant authority, or replace future Voice.
+
+## Completed reliability and semantic work
 
 Completed:
 
-- Reviewed `AutonomousJudgementContext` after the availability-model
-  introduction.
-- Added regression coverage proving `Unavailable` defers non-critical
-  autonomous communication.
-- Added safety arbitration proving Safety attention overrides ordinary
-  communication availability.
-- Added `AutonomousAttentionResolver`.
-- Extended Status perception to preserve Elite `Flags`.
-- Added low-fuel warning transition perception.
-- Added first-snapshot active-warning handling.
-- Added warning de-duplication and re-arm behaviour.
-- Hardened `EliteStatusReader` against transient file locks, empty writes and
-  incomplete JSON.
-- Live verified LowFuelWarning → Safety → Interrupt → Guardian.
-- Added bounded deteriorating-condition recognition:
-  active low fuel + first new `HeatDamage` produces renewed Safety attention.
-- Proved repeated `HeatDamage` during the same unresolved low-fuel episode does
-  not repeatedly claim Safety attention.
-- Preserved the deliberate rule that `HeatDamage` alone is not automatically
-  promoted to autonomous Safety.
-- Added factual Status recognition for Elite's OverHeating flag.
-- Added `OverHeatingStarted` Status transition perception.
-- Added `AttentionTarget.ShipCondition`.
-- Added bounded thermal-onset cognition:
-  overheating may claim ordinary Crewmate attention without becoming Guardian
-  safety judgement.
-- Added thermal episode de-duplication and cooling/re-arm behaviour.
-- Added `ThermalConditionContext` and
-  `ThermalConditionContextResolver`.
-- Added caller-supplied temporal Context so sustained overheating can be
-  recognised without hiding wall-clock ownership inside Core.
-- Established the current ARGUS contextual persistence threshold at 10 seconds.
-- Added one-shot significance when an overheating episode first becomes
-  sustained.
-- Preserved Safety precedence when a stronger accepted safety condition occurs
-  in the same cycle.
-- Prevented stale `HeatWarning` evidence from claiming thermal attention when
-  current Status already reports that overheating has cleared.
-- Wired temporal thermal Context into the live Mission Control polling path
-  without giving Mission Control ownership of its interpretation.
-- Live verified:
-  - overheating onset produces one ShipCondition / Crewmate judgement;
-  - continuous overheating produces one renewed judgement at approximately
-    the 10-second threshold;
-  - continued overheating does not spam;
-  - cooling resets the thermal episode;
-  - later overheating re-arms the concern.
-- Verified implementation checkpoint:
-  - 110 total Core tests;
-  - 110 passed;
-  - 0 failed;
-  - authoritative solution build GIG.
+- transient missing `Status.json` snapshots now mean unknown, not factual
+  recovery;
+- low-fuel and thermal episode recognition survive polling gaps without false
+  clear/re-arm behaviour;
+- an unknown gap breaks proof of uninterrupted thermal duration rather than
+  inventing continuous evidence;
+- autonomous attention now preserves the semantic reason that caused the
+  concern to matter;
+- Judgement context carries that semantic reason downstream;
+- deterministic autonomous Expression consumes established ARGUS meaning;
+- Mission Control exposes autonomous reason and Expression only as developer
+  diagnostics;
+- live Elite validation proved distinct overheating-onset and sustained
+  overheating reasons and expressions;
+- continued unchanged overheating remained silent;
+- cooling reset the episode;
+- later overheating re-armed the onset and sustained sequence.
 
-Current boundaries:
+Current Core regression checkpoint before this documentation reconciliation:
 
-- Perception reports factual evidence.
-- Context may establish that a condition has persisted or changed meaning over
-  time.
-- Context does not decide whether ARGUS should communicate.
-- Attention identifies the concern currently claiming cognitive focus.
-- Judgement owns behavioural significance.
-- `AttentionTarget.Safety` currently represents a bounded accepted safety
-  concern, not a general danger score.
-- `AttentionTarget.ShipCondition` represents a noteworthy operational condition
-  without automatically making it an emergency.
-- Mission Control orchestrates live inputs and exposes diagnostics but does not
-  own cognition.
-- Communication and future Voice remain downstream.
-- Silence remains valid.
-- Brain First / Model Last remains mandatory.
+**128 / 128 GIG**
 
-Important interpretation limits:
+## Accepted next slice — Persistent Thermal Significance
 
-The 10-second overheating threshold is an ARGUS contextual threshold.
+The next bounded engineering slice remains inside Operation COGNITION.
 
-It is not an Elite Dangerous danger threshold and must not be presented as one.
+Accepted scenario:
 
-Repeated `HeatWarning` journal events are not a reliable clock.
+    overheating begins
+        ↓
+    OverHeatingStarted
 
-Event count must not be used as elapsed-time evidence.
+    continuous unresolved overheating reaches 10 seconds
+        ↓
+    SustainedOverHeating
 
-Overheating does not automatically justify Guardian behaviour.
+    continuous unresolved overheating persists substantially longer
+        ↓
+    approximately 30 seconds total
+        ↓
+    PersistentOverHeating
+        ↓
+    one stronger unresolved-condition judgement
+        ↓
+    silence unless circumstances materially change
 
-Overheating does not grant authority to deploy a heatsink.
+The approximately 30-second value is an ARGUS behavioural / contextual
+threshold.
 
-Future heatsink recommendation or execution must consider actual capability,
-remaining resources, operational circumstances and Commander authority.
+It must mean only:
 
-ARGUS still does not possess a general ship-danger model.
+> The factual overheating condition has remained continuously unresolved for
+> this long.
 
-Current unresolved limitations include:
+It must not mean:
 
-- several simultaneous independent ship-condition concerns are not yet
-  generally arbitrated;
-- hull, module, oxygen, shields and other condition evidence have not earned a
-  general autonomous significance model;
-- Commander availability remains primarily Activity-derived;
-- autonomous communication currently reaches developer diagnostics rather than
-  completed Commander-facing autonomous Expression / Voice;
-- the semantic reason for two judgements sharing the same attention target is
-  not yet carried far enough downstream for future Expression to distinguish,
-  for example, initial overheating from sustained overheating;
-- a transient missing `Status.json` snapshot still requires an explicit
-  regression scenario at the orchestration/context boundary.
+- Elite reported a particular heat percentage;
+- module damage is definitely occurring;
+- a universal danger threshold has been crossed;
+- Guardian behaviour is automatically required.
 
-Immediate next engineering work:
+The implementation should preserve the current caller-owned clock and current
+unknown-gap truth semantics.
 
-First define and regression-test the semantics of a transient missing Status
-snapshot.
+Cooling must reset and re-arm the temporal episode.
 
-A failed Status read means:
+## Accepted next slice — Factual Thermal Deterioration
 
-    current fact unavailable
+The same bounded slice should evaluate actual journal `HeatDamage` as new
+thermal deterioration evidence when current thermal circumstances justify that
+interpretation.
 
-It must not silently mean:
+The implementation must not create a generic danger-combination engine.
 
-    low fuel cleared
-    overheating cleared
-    thermal episode definitely ended
+Required regression boundaries include:
 
-The implementation choice must follow the accepted scenario rather than
-inventing a convenient assumption.
+- one-shot thermal deterioration significance;
+- no repeated spam from repeated `HeatDamage`;
+- cooling / new-episode re-arm semantics where appropriate;
+- correct behaviour across an unknown Status snapshot;
+- precedence with the already-proven low-fuel + `HeatDamage` Safety scenario;
+- no duplicate/conflicting autonomous communication when one observation could
+  participate in more than one accepted concern;
+- deterministic Expression for any newly accepted semantic reasons;
+- silence whenever Judgement says not to communicate.
 
-In particular, review the interaction between:
+Live verification of the persistent-duration path may use ordinary controlled
+overheating.
 
-- `_previousEliteStatus`;
-- `AutonomousAttentionResolver`;
-- thermal episode state;
-- a `null` result from `EliteStatusReader`.
+Do not deliberately inflict another destructive `HeatDamage` event merely to
+repeat evidence already captured during the 2026-08-05 live experiment.
 
-Do not refactor this path until the regression scenario states the required
-behaviour.
-
-After that reliability boundary is secured, review the autonomous semantic
-handoff into Judgement.
-
-Thermal onset and sustained thermal persistence may both currently resolve to:
-
-`AttentionTarget.ShipCondition`
-
-but future Expression must not be forced to invent why ARGUS decided the
-condition mattered.
-
-Preserve semantic cause through ARGUS-owned cognition before expanding
-Commander-facing autonomous Expression.
+## Boundaries
 
 Do not begin broad Voice work yet.
 
 Do not add another telemetry source merely because Elite exposes it.
 
 Do not implement NavRoute merely because research exists.
+
+Do not introduce a general severity model until real accepted scenarios earn
+one.
+
+SCAVENGER findings are available to answer capability questions.
+
+They do not choose the capability roadmap.
 
 ---
 
@@ -431,31 +375,144 @@ ownership, interpretation and regression boundary can be stated clearly.
 
 # Operation VOICE — DEFERRED
 
-Connect speech to ARGUS understanding rather than directly to journal events.
+Goal:
 
-Targets include:
+Give ARGUS a natural spoken presence without creating a parallel assistant or
+transferring cognitive ownership to a model or voice provider.
 
-- Meaningful greetings.
-- Contextual travel chatter.
-- Exobiology sample callouts such as "One of three."
-- Natural state announcements.
+Voice is not the current engineering priority.
 
-Reason for deferral:
+It is nevertheless a first-class experience requirement because it will
+eventually be one of the Commander's most persistent interfaces to ARGUS.
 
-The first CONSTRUCTION and CONTEXT foundations now exist.
+## Provider-neutral framework
 
-The remaining gate is not basic plumbing.
+Initial architecture should keep three replaceable boundaries distinct:
 
-ARGUS must deepen Judgement before Voice becomes another communication channel.
+    Commander speech
+        ↓
+    ISpeechToText
+        ↓
+    ARGUS Understanding / Cognition
 
-Voice should consume an ARGUS-owned semantic decision about whether and what to
-communicate. It must not create a parallel assistant or give the
-personality-bearing generative model authority to determine ARGUS's answer.
+    ARGUS semantic communication
+        ↓
+    ILanguageModel
+        ↓
+    natural in-character phrasing
 
-Reconsider when:
+    final utterance
+        ↓
+    ITextToSpeech
+        ↓
+    audio presentation
 
-Roadmap step 3 — Deepen Judgement — has established a sufficiently useful and
-tested decision boundary for natural spoken communication to consume.
+Initial deployment should prefer free/local-capable implementations where they
+are good enough to produce the required experience.
+
+Candidate implementation families may include:
+
+- Ollama;
+- llama.cpp-compatible servers;
+- LM Studio / OpenAI-compatible local endpoints;
+- suitable Llama-family or other local models;
+- suitable free hosted APIs;
+- future providers that satisfy the same ARGUS-owned contracts.
+
+No paid, proprietary or provider-specific capability may become an architectural
+requirement for ARGUS cognition.
+
+A provider/model should be replaceable without rewriting State, Context,
+Judgement, Memory or semantic Communication.
+
+## Brain First / Model Last
+
+For operational communication, ARGUS establishes:
+
+- truth;
+- context;
+- significance;
+- whether communication is appropriate;
+- semantic meaning;
+- authority.
+
+A generative language model may then phrase that meaning naturally.
+
+Generative freedom may increase for invited casual/social conversation where
+authoritative consequences are low, but ARGUS identity, known context and truth
+boundaries remain in force.
+
+The model must not become the hidden owner of ARGUS.
+
+Deterministic Expression should remain available as a fallback when a language
+model or provider is unavailable.
+
+## Voice quality target
+
+The desired quality bar is highly natural conversational speech in the class of
+the Sesame conversational-voice experience rather than conventional synthetic
+announcement TTS.
+
+The engineering target is not a particular permanent provider.
+
+The target is:
+
+- natural conversational cadence;
+- restrained emotional prosody;
+- believable pauses and timing;
+- consistent vocal identity;
+- good short and long utterances;
+- low enough latency for conversation;
+- multi-hour listening comfort.
+
+A voice that is impressive for thirty seconds but exhausting after two hours
+fails the ARGUS experience requirement.
+
+ARGUS should be pleasant to share a cockpit with for long sessions.
+
+## Environmental presentation
+
+ARGUS should have one recognisable vocal identity.
+
+Environmental audio treatment may then represent the transmission medium:
+
+- ship speakers;
+- SRV communications;
+- helmet communications.
+
+The treatment should be subtle.
+
+Changing environment must not sound like ARGUS became a different character.
+
+## Open-microphone boundary
+
+Open microphone access is a sensor.
+
+It is not an invitation to answer everything that is heard.
+
+Future Voice/Understanding should distinguish at least:
+
+- direct address to ARGUS;
+- contextual conversational opportunity strongly related to shared gameplay;
+- ambient/self-directed speech;
+- speech apparently directed at another human;
+- background media / unrelated voices.
+
+Ambient speech should default toward silence.
+
+A future addressedness / conversational-opportunity interpretation must occur
+before broad generative response.
+
+The LLM must not receive every transcript with permission to decide whether
+ARGUS should insert himself into the conversation.
+
+Judgement retains the right to remain silent.
+
+## Reconsider when
+
+Operation COGNITION has established a sufficiently useful decision boundary for
+spoken communication to consume and a focused Voice provider/audition slice is
+ready to be accepted.
 
 ---
 

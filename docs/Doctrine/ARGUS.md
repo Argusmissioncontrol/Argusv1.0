@@ -1,5 +1,7 @@
 # ARGUS
 
+**A.R.G.U.S. — Autonomous Reconnaissance Guidance Utility System**
+
 ---
 
 ## Document Purpose
