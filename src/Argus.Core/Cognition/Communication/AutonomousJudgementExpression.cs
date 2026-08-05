@@ -1,0 +1,67 @@
+using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Judgement;
+
+namespace Argus.Core.Cognition.Communication;
+
+/// <summary>
+/// Operation COMMUNICATION:
+///
+/// Produces deterministic expression for accepted autonomous Judgement.
+///
+/// This layer receives meaning that ARGUS Cognition has already established.
+///
+/// It does not:
+///
+/// - inspect telemetry;
+/// - infer why ARGUS cared;
+/// - decide whether communication is appropriate;
+/// - change Judgement;
+/// - perform speech synthesis;
+/// - grant operational authority.
+///
+/// Judgement owns whether ARGUS should communicate.
+///
+/// AttentionReason preserves why the concern became significant.
+///
+/// Expression owns only the wording used to communicate that established
+/// meaning.
+///
+/// Future generative expression may vary wording while remaining constrained by
+/// the same ARGUS-owned semantic inputs.
+/// </summary>
+public sealed class AutonomousJudgementExpression
+{
+    public string? Express(
+        AutonomousJudgementContext context,
+        JudgementResult judgement)
+    {
+        ArgumentNullException.ThrowIfNull(
+            context);
+
+        ArgumentNullException.ThrowIfNull(
+            judgement);
+
+        if (!judgement.ShouldCommunicate)
+        {
+            return null;
+        }
+
+        return context.AttentionReason switch
+        {
+            AutonomousAttentionReason.LowFuel =>
+                "Fuel is low.",
+
+            AutonomousAttentionReason.WorseningLowFuelHeatDamage =>
+                "Fuel is low, and we're taking heat damage.",
+
+            AutonomousAttentionReason.OverHeatingStarted =>
+                "We're overheating.",
+
+            AutonomousAttentionReason.SustainedOverHeating =>
+                "We're still overheating.",
+
+            _ =>
+                null
+        };
+    }
+}

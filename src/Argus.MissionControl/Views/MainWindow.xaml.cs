@@ -17,6 +17,7 @@ using Argus.Core.Cognition.Context;
 using Argus.Core.Cognition.Perception;
 using Argus.Core.Cognition.Understanding;
 using Argus.Core.Telemetry;
+using Argus.Core.Cognition.Communication;
 
 
 namespace Argus.MissionControl.Views;
@@ -38,6 +39,8 @@ public partial class MainWindow : Window
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
     private readonly DispatcherTimer _journalTimer = new();
+    private readonly AutonomousJudgementExpression _autonomousJudgementExpression =
+    new();
 
     private readonly JournalObservationReader _journalObservationReader;
     private readonly JournalPerception _journalPerception =
@@ -860,7 +863,6 @@ _judgementEngine.Evaluate(
             CommanderAvailability commanderAvailability =
                 _commanderAvailabilityResolver.Resolve(
                     context.RelevantActivity);
-
             AutonomousJudgementContext autonomousContext =
                 _autonomousJudgementContextBuilder.Build(
                     autonomousAttention,
@@ -870,17 +872,31 @@ _judgementEngine.Evaluate(
                 _judgementEngine.Evaluate(
                     autonomousContext);
 
+            string? autonomousExpression =
+                _autonomousJudgementExpression.Express(
+                    autonomousContext,
+                    autonomousJudgement);
+
             AddDevDiagnostic(
                 "AUTO",
-                $"{autonomousAttention.Attention} | " +
-                $"Reason={autonomousAttention.Reason} | " +
-                $"Activity={context.RelevantActivity} | " +
-                $"Availability={commanderAvailability} | " +
-                $"{autonomousJudgement.Outcome} | " +
-                $"Behaviour={autonomousJudgement.Behaviour} | " +
-                $"Communicate={autonomousJudgement.ShouldCommunicate} | " +
-                $"Immediate={autonomousJudgement.RequiresImmediateAttention}");
+
+
+                            $"{autonomousAttention.Attention} | " +
+                            $"Reason={autonomousAttention.Reason} | " +
+                            $"Activity={context.RelevantActivity} | " +
+                            $"Availability={commanderAvailability} | " +
+                            $"{autonomousJudgement.Outcome} | " +
+                            $"Behaviour={autonomousJudgement.Behaviour} | " +
+                            $"Communicate={autonomousJudgement.ShouldCommunicate} | " +
+                            $"Immediate={autonomousJudgement.RequiresImmediateAttention}");
+        if (!string.IsNullOrWhiteSpace(
+        autonomousExpression))
+        {
+            AddDevDiagnostic(
+                "EXPR",
+                autonomousExpression);
         }
+}
 
         var mergedBriefing =
             MergeBriefings(
