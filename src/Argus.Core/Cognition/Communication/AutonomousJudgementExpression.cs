@@ -62,6 +62,9 @@ public sealed class AutonomousJudgementExpression
             AutonomousAttentionReason.OverHeatingCausingDamage =>
                 "We're taking heat damage.",
 
+            AutonomousAttentionReason.CanopyBreached =>
+                "Canopy breach.",
+
             _ =>
                 null
         };

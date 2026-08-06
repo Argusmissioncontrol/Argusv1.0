@@ -34,5 +34,7 @@ public enum AutonomousAttentionReason
 
     PersistentOverHeating,
 
-    OverHeatingCausingDamage
+    OverHeatingCausingDamage,
+
+    CanopyBreached
 }

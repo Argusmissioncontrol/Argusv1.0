@@ -14,6 +14,22 @@ namespace Argus.Core.Cognition.Context;
 //
 // Accepted bounded scenarios:
 //
+// Canopy breach:
+// new authoritative CockpitBreached observation -> Safety.
+//
+// This first canopy slice treats CockpitBreached as an authoritative occurrence.
+//
+// It deliberately does not invent:
+//
+// - remaining ship oxygen;
+// - persistent canopy state;
+// - a recovery condition;
+// - repair success from RebootRepair or docking.
+//
+// A newly reported canopy breach takes primary attention over the currently
+// bounded low-fuel and thermal concerns when they occur in the same cognitive
+// cycle.
+//
 // Low fuel:
 // verified LowFuelWarning -> Safety.
 //
@@ -45,7 +61,8 @@ namespace Argus.Core.Cognition.Context;
 // - null Status preserves recognition because unknown is not recovery;
 // - Safety takes precedence over ordinary ShipCondition significance;
 // - the existing combined low-fuel + HeatDamage reason takes precedence when
-//   that accepted scenario also applies.
+//   that accepted scenario also applies, unless a new CockpitBreached
+//   occurrence claims the acute primary focus.
 //
 // This is session-lifetime contextual state only.
 // It is not persistent Memory or communication history.
@@ -68,6 +85,9 @@ public sealed class AutonomousAttentionResolver
         ArgumentNullException.ThrowIfNull(
             observations);
 
+        bool canopyBreachedObserved =
+            false;
+
         bool lowFuelWarningObserved =
             false;
 
@@ -79,6 +99,14 @@ public sealed class AutonomousAttentionResolver
 
         foreach (Observation observation in observations)
         {
+            if (observation.EventName.Equals(
+                    "CockpitBreached",
+                    StringComparison.Ordinal))
+            {
+                canopyBreachedObserved =
+                    true;
+            }
+
             if (observation.EventName.Equals(
                     "LowFuelWarning",
                     StringComparison.Ordinal))
@@ -125,6 +153,24 @@ public sealed class AutonomousAttentionResolver
 
             _thermalHeatDamageRecognized =
                 false;
+        }
+
+        // -----------------------------------------------------------------
+        // Acute Safety precedence: newly reported canopy breach.
+        //
+        // No persistent canopy state is created here.
+        //
+        // The journal observation itself is the authoritative fact this
+        // bounded scenario reacts to.
+        // -----------------------------------------------------------------
+
+        if (canopyBreachedObserved)
+        {
+            return new AutonomousAttentionResolution(
+                Attention:
+                    AttentionTarget.Safety,
+                Reason:
+                    AutonomousAttentionReason.CanopyBreached);
         }
 
         // -----------------------------------------------------------------
