@@ -9,41 +9,45 @@ namespace Argus.Core.Cognition.Context;
 // Time is supplied by the caller.
 //
 // The resolver deliberately does not read DateTime.Now or
-// DateTimeOffset.UtcNow internally. This keeps temporal understanding
-// deterministic and testable.
+// DateTimeOffset.UtcNow internally.
 //
 // A factual cooling observation ends the thermal episode and resets all
 // temporal significance state.
 //
 // A missing Status snapshot is different.
 //
-// null means that the current condition is unknown:
+// null means current thermal status is unknown:
 //
 // - it does not prove cooling;
-// - it does not reset already-recognised significance;
+// - it does not re-arm already-recognised significance;
 // - it breaks proof of uninterrupted temporal continuity.
 //
 // When positive overheating evidence returns after an unknown interval,
-// duration therefore restarts from zero while already-recognised sustained
-// significance remains preserved.
+// duration restarts from zero.
 //
-// Remaining positively observed as overheated for the configured duration
-// establishes a "sustained" contextual fact.
+// Previously recognised significance remains recognised until factual cooling.
 //
-// It does NOT by itself establish increased danger or require communication.
-// Those decisions belong to Judgement.
+// Sustained and persistent thresholds describe elapsed unresolved context.
+//
+// They do NOT independently establish danger, emergency, communication,
+// mitigation, or operational authority.
 // -----------------------------------------------------------------------------
 
 public sealed class ThermalConditionContextResolver
 {
     private readonly TimeSpan _sustainedThreshold;
 
+    private readonly TimeSpan? _persistentThreshold;
+
     private DateTimeOffset? _episodeStartedAt;
 
     private bool _sustainedRecognized;
 
+    private bool _persistentRecognized;
+
     public ThermalConditionContextResolver(
-        TimeSpan sustainedThreshold)
+        TimeSpan sustainedThreshold,
+        TimeSpan? persistentThreshold = null)
     {
         if (sustainedThreshold <= TimeSpan.Zero)
         {
@@ -52,8 +56,28 @@ public sealed class ThermalConditionContextResolver
                 "Sustained overheating threshold must be greater than zero.");
         }
 
+        if (persistentThreshold is not null)
+        {
+            if (persistentThreshold <= TimeSpan.Zero)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(persistentThreshold),
+                    "Persistent overheating threshold must be greater than zero.");
+            }
+
+            if (persistentThreshold <= sustainedThreshold)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(persistentThreshold),
+                    "Persistent overheating threshold must be greater than the sustained threshold.");
+            }
+        }
+
         _sustainedThreshold =
             sustainedThreshold;
+
+        _persistentThreshold =
+            persistentThreshold;
     }
 
     public ThermalConditionContext Resolve(
@@ -71,12 +95,12 @@ public sealed class ThermalConditionContextResolver
     {
         if (overHeatingActive is null)
         {
-            // We no longer have evidence that the condition remained
-            // continuously active.
+            // Sensor absence does not prove recovery.
             //
-            // Break the duration clock, but preserve whether sustained
-            // significance had already been recognised. Sensor absence is
-            // not factual recovery.
+            // We can no longer prove that the condition remained continuously
+            // active, so the duration clock must be broken.
+            //
+            // Recognition flags remain preserved until factual cooling.
             _episodeStartedAt =
                 null;
 
@@ -85,28 +109,30 @@ public sealed class ThermalConditionContextResolver
 
         if (overHeatingActive == false)
         {
-            // Unlike an unavailable reading, this is positive factual
-            // evidence that overheating has cleared.
             _episodeStartedAt =
                 null;
 
             _sustainedRecognized =
                 false;
 
+            _persistentRecognized =
+                false;
+
             return new ThermalConditionContext(
                 OverHeating: false,
                 Duration: TimeSpan.Zero,
                 IsSustained: false,
-                BecameSustained: false);
+                BecameSustained: false,
+                IsPersistent: false,
+                BecamePersistent: false);
         }
 
         if (_episodeStartedAt is null)
         {
-            // This may be either the beginning of a new factual episode or
-            // the first positive reading after an unknown interval.
+            // Either a genuinely new episode or the first positive reading
+            // after an unknown interval.
             //
-            // Do not clear _sustainedRecognized here. Only factual cooling
-            // earns that reset.
+            // Only factual cooling may clear recognition flags.
             _episodeStartedAt =
                 now;
 
@@ -114,14 +140,14 @@ public sealed class ThermalConditionContextResolver
                 OverHeating: true,
                 Duration: TimeSpan.Zero,
                 IsSustained: false,
-                BecameSustained: false);
+                BecameSustained: false,
+                IsPersistent: false,
+                BecamePersistent: false);
         }
 
         TimeSpan duration =
             now - _episodeStartedAt.Value;
 
-        // Defensive protection against a caller supplying an earlier time.
-        // Temporal Context must never report a negative episode duration.
         if (duration < TimeSpan.Zero)
         {
             duration =
@@ -141,10 +167,26 @@ public sealed class ThermalConditionContextResolver
                 true;
         }
 
+        bool isPersistent =
+            _persistentThreshold is not null &&
+            duration >= _persistentThreshold.Value;
+
+        bool becamePersistent =
+            isPersistent &&
+            !_persistentRecognized;
+
+        if (becamePersistent)
+        {
+            _persistentRecognized =
+                true;
+        }
+
         return new ThermalConditionContext(
             OverHeating: true,
             Duration: duration,
             IsSustained: isSustained,
-            BecameSustained: becameSustained);
+            BecameSustained: becameSustained,
+            IsPersistent: isPersistent,
+            BecamePersistent: becamePersistent);
     }
 }

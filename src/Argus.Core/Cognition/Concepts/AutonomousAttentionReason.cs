@@ -30,5 +30,9 @@ public enum AutonomousAttentionReason
 
     OverHeatingStarted,
 
-    SustainedOverHeating
+    SustainedOverHeating,
+
+    PersistentOverHeating,
+
+    OverHeatingCausingDamage
 }

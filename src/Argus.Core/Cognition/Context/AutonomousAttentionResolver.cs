@@ -12,50 +12,43 @@ namespace Argus.Core.Cognition.Context;
 // It identifies which concern currently deserves primary cognitive attention
 // and preserves why that attention was claimed.
 //
-// Judgement remains responsible for deciding what ARGUS should do about it.
+// Accepted bounded scenarios:
 //
-// Accepted scenarios:
+// Low fuel:
+// verified LowFuelWarning -> Safety.
 //
-// FM-013:
-// verified low-fuel warning -> Safety attention.
+// Low-fuel deterioration:
+// active low fuel + first new HeatDamage -> renewed Safety.
 //
-// Deteriorating-condition scenario:
-// low fuel remains active + first new HeatDamage evidence
-// -> Safety attention again because the operational situation has worsened.
+// Thermal onset:
+// current overheating + first valid thermal evidence -> ShipCondition.
 //
-// Thermal-condition scenario:
-// first recognised overheating evidence
-// -> ShipCondition attention.
+// Sustained thermal context:
+// current overheating + newly crossed sustained threshold -> ShipCondition.
 //
-// Sustained thermal-condition scenario:
-// continuous positively observed overheating crosses ARGUS's contextual
-// persistence threshold
-// -> ShipCondition attention once again because the unresolved condition has
-//    become newly significant.
+// Persistent thermal context:
+// current overheating + newly crossed persistent threshold -> ShipCondition.
 //
-// Persistence alone does NOT establish a higher danger level.
-// It does NOT automatically become Guardian attention.
+// Thermal deterioration:
+// current overheating + first new HeatDamage during that thermal episode
+// -> Safety because actual overheating is now factually causing damage.
 //
-// Repeated HeatWarning evidence during the same unresolved overheating episode
-// does not repeatedly claim attention.
+// Important boundaries:
 //
-// A factual false condition resets the corresponding bounded concern.
-//
-// An unavailable condition is different:
-//
-// null means current factual status is unknown.
-//
-// Unknown does not prove recovery and therefore must not re-arm an already
-// recognised concern.
-//
-// Safety attention takes precedence over ordinary ShipCondition attention when
-// both are present in the same cognitive cycle.
-//
-// HeatDamage alone is deliberately NOT promoted to Safety by the thermal
-// scenario. The existing low-fuel deterioration scenario remains bounded.
+// - persistence does not itself become Guardian;
+// - HeatDamage without current thermal evidence is not promoted by the thermal
+//   rule;
+// - repeated HeatDamage during one unresolved thermal episode does not spam;
+// - a recognised factual thermal-damage condition suppresses later lower-level
+//   sustained/persistent reminders in the same unresolved thermal episode;
+// - factual cooling resets thermal recognition;
+// - null Status preserves recognition because unknown is not recovery;
+// - Safety takes precedence over ordinary ShipCondition significance;
+// - the existing combined low-fuel + HeatDamage reason takes precedence when
+//   that accepted scenario also applies.
 //
 // This is session-lifetime contextual state only.
-// It is not persistent Memory and it is not communication history.
+// It is not persistent Memory or communication history.
 // -----------------------------------------------------------------------------
 
 public sealed class AutonomousAttentionResolver
@@ -63,6 +56,8 @@ public sealed class AutonomousAttentionResolver
     private bool _heatDamageEscalationRecognizedDuringLowFuel;
 
     private bool _overHeatingConcernRecognized;
+
+    private bool _thermalHeatDamageRecognized;
 
     public AutonomousAttentionResolution Resolve(
         IReadOnlyList<Observation> observations,
@@ -112,49 +107,52 @@ public sealed class AutonomousAttentionResolver
             }
         }
 
-        // Only factual recovery may reset the bounded low-fuel deterioration
-        // episode.
-        //
-        // null means current Status is unavailable, not false.
+        // Only factual low-fuel recovery resets the bounded low-fuel
+        // deterioration episode.
         if (lowFuelActive == false)
         {
             _heatDamageEscalationRecognizedDuringLowFuel =
                 false;
         }
 
-        // Only factual cooling may re-arm the thermal concern.
+        // Only factual cooling resets thermal episode recognition.
         //
-        // null preserves recognition state because sensor absence does not
-        // prove recovery.
+        // null means unknown, not cooled.
         if (overHeatingActive == false)
         {
             _overHeatingConcernRecognized =
                 false;
+
+            _thermalHeatDamageRecognized =
+                false;
         }
+
+        // -----------------------------------------------------------------
+        // Safety precedence: initial low fuel.
+        // -----------------------------------------------------------------
 
         if (lowFuelWarningObserved)
         {
-            // Safety owns primary attention when low fuel and thermal evidence
-            // arrive together.
-            //
-            // Record thermal onset so the same condition is not narrated again
-            // as a lower-priority concern next cycle.
-            if (overHeatingEvidenceObserved)
+            if (overHeatingActive == true &&
+                overHeatingEvidenceObserved)
             {
                 _overHeatingConcernRecognized =
                     true;
             }
 
-            // If HeatDamage arrived in the same polling cycle as the initial
-            // low-fuel warning, that first Guardian judgement already covers
-            // the deteriorated condition.
             _heatDamageEscalationRecognizedDuringLowFuel =
                 heatDamageObserved;
 
             if (heatDamageObserved)
             {
-                _overHeatingConcernRecognized =
-                    true;
+                if (overHeatingActive == true)
+                {
+                    _overHeatingConcernRecognized =
+                        true;
+
+                    _thermalHeatDamageRecognized =
+                        true;
+                }
 
                 return new AutonomousAttentionResolution(
                     Attention:
@@ -170,6 +168,10 @@ public sealed class AutonomousAttentionResolver
                     AutonomousAttentionReason.LowFuel);
         }
 
+        // -----------------------------------------------------------------
+        // Safety precedence: worsening existing low-fuel condition.
+        // -----------------------------------------------------------------
+
         if (lowFuelActive == true &&
             heatDamageObserved &&
             !_heatDamageEscalationRecognizedDuringLowFuel)
@@ -177,10 +179,14 @@ public sealed class AutonomousAttentionResolver
             _heatDamageEscalationRecognizedDuringLowFuel =
                 true;
 
-            // Actual heat damage has progressed beyond the ordinary thermal
-            // concern in this accepted low-fuel deterioration scenario.
-            _overHeatingConcernRecognized =
-                true;
+            if (overHeatingActive == true)
+            {
+                _overHeatingConcernRecognized =
+                    true;
+
+                _thermalHeatDamageRecognized =
+                    true;
+            }
 
             return new AutonomousAttentionResolution(
                 Attention:
@@ -189,7 +195,54 @@ public sealed class AutonomousAttentionResolver
                     AutonomousAttentionReason.WorseningLowFuelHeatDamage);
         }
 
+        // -----------------------------------------------------------------
+        // Thermal deterioration.
+        //
+        // This rule requires BOTH:
+        //
+        // - a new factual HeatDamage observation; and
+        // - current positive Status evidence that overheating remains active.
+        //
+        // HeatDamage without current thermal evidence does not enter this
+        // branch.
+        // -----------------------------------------------------------------
+
         if (overHeatingActive == true &&
+            heatDamageObserved &&
+            !_thermalHeatDamageRecognized)
+        {
+            _thermalHeatDamageRecognized =
+                true;
+
+            _overHeatingConcernRecognized =
+                true;
+
+            return new AutonomousAttentionResolution(
+                Attention:
+                    AttentionTarget.Safety,
+                Reason:
+                    AutonomousAttentionReason.OverHeatingCausingDamage);
+        }
+
+        // Once factual thermal damage has been recognised, do not later
+        // downgrade the same unresolved episode into lower-significance
+        // persistence narration.
+        if (overHeatingActive == true &&
+            !_thermalHeatDamageRecognized &&
+            thermalContext?.BecamePersistent == true)
+        {
+            _overHeatingConcernRecognized =
+                true;
+
+            return new AutonomousAttentionResolution(
+                Attention:
+                    AttentionTarget.ShipCondition,
+                Reason:
+                    AutonomousAttentionReason.PersistentOverHeating);
+        }
+
+        if (overHeatingActive == true &&
+            !_thermalHeatDamageRecognized &&
             thermalContext?.BecameSustained == true)
         {
             _overHeatingConcernRecognized =

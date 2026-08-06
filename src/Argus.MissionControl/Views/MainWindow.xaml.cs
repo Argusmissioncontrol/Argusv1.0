@@ -57,8 +57,11 @@ public partial class MainWindow : Window
     private readonly AutonomousAttentionResolver _autonomousAttentionResolver =
         new();
     private readonly ThermalConditionContextResolver _thermalConditionContextResolver =
-new(
-    TimeSpan.FromSeconds(10));
+        new(
+            sustainedThreshold:
+                TimeSpan.FromSeconds(10),
+            persistentThreshold:
+                TimeSpan.FromSeconds(30));
 
     private readonly CommanderAvailabilityResolver _commanderAvailabilityResolver =
         new();

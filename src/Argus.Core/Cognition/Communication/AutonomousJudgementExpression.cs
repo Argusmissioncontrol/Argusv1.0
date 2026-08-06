@@ -23,11 +23,7 @@ namespace Argus.Core.Cognition.Communication;
 ///
 /// AttentionReason preserves why the concern became significant.
 ///
-/// Expression owns only the wording used to communicate that established
-/// meaning.
-///
-/// Future generative expression may vary wording while remaining constrained by
-/// the same ARGUS-owned semantic inputs.
+/// Expression owns only wording for that established meaning.
 /// </summary>
 public sealed class AutonomousJudgementExpression
 {
@@ -59,6 +55,12 @@ public sealed class AutonomousJudgementExpression
 
             AutonomousAttentionReason.SustainedOverHeating =>
                 "We're still overheating.",
+
+            AutonomousAttentionReason.PersistentOverHeating =>
+                "Overheating is persisting.",
+
+            AutonomousAttentionReason.OverHeatingCausingDamage =>
+                "We're taking heat damage.",
 
             _ =>
                 null
