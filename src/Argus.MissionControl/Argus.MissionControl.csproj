@@ -14,4 +14,7 @@
 <ItemGroup>
     <ProjectReference Include="..\Argus.Core\Argus.Core.csproj" />
 </ItemGroup>
+<ItemGroup>
+  <PackageReference Include="System.Speech" Version="10.0.10" />
+</ItemGroup>
 </Project>

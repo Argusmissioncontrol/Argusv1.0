@@ -18,6 +18,7 @@ using Argus.Core.Cognition.Perception;
 using Argus.Core.Cognition.Understanding;
 using Argus.Core.Telemetry;
 using Argus.Core.Cognition.Communication;
+using Argus.MissionControl.Speech;
 
 
 namespace Argus.MissionControl.Views;
@@ -40,7 +41,14 @@ public partial class MainWindow : Window
     private readonly JournalReader _journalReader = new();
     private readonly DispatcherTimer _journalTimer = new();
     private readonly AutonomousJudgementExpression _autonomousJudgementExpression =
-    new();
+        new();
+
+    // Development Voice:
+    //
+    // Downstream presentation machinery only.
+    //
+    // ARGUS Cognition must never depend on speech availability.
+    private readonly ISpeechOutput _speechOutput;
 
     private readonly JournalObservationReader _journalObservationReader;
     private readonly JournalPerception _journalPerception =
@@ -166,6 +174,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+
+        _speechOutput =
+            new WindowsSpeechOutput();
         _journalHistoryReader =
     new JournalHistoryReader(
         _journalLocator,
@@ -233,6 +244,7 @@ public partial class MainWindow : Window
             _conversationInputOverlay.Close();
             _conversationInputOverlay = null;
         }
+        _speechOutput.Dispose();
 
         base.OnClosed(e);
     }
@@ -385,6 +397,20 @@ public partial class MainWindow : Window
 
             _devConsoleWindow?.Hide();
         }
+    }
+
+    public bool ToggleDevelopmentVoice()
+    {
+        _speechOutput.IsEnabled =
+            !_speechOutput.IsEnabled;
+
+        AddDevDiagnostic(
+            "VOICE",
+            _speechOutput.IsEnabled
+                ? "Development voice enabled."
+                : "Development voice disabled.");
+
+        return _speechOutput.IsEnabled;
     }
 
     private DevConsoleWindow EnsureDevConsoleWindow()
@@ -986,6 +1012,19 @@ _judgementEngine.Evaluate(
             {
                 AddDevDiagnostic(
                     "EXPR",
+                    autonomousExpression);
+
+                // Development Voice receives only text whose meaning
+                // has already been established by ARGUS Cognition
+                // and accepted by Judgement.
+                //
+                // "Requested" deliberately does not claim that an
+                // external audio device successfully rendered it.
+                AddDevDiagnostic(
+                    "VOICE",
+                    $"Requested | {autonomousExpression}");
+
+                _speechOutput.Speak(
                     autonomousExpression);
             }
         }

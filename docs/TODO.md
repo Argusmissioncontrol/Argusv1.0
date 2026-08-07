@@ -9,14 +9,14 @@ Deferred work must have a reason and a condition for reconsideration.
 
 ---
 
-# CLEANUP GATE Ã¢â‚¬â€ Current Priority
+# CLEANUP GATE ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Current Priority
 
 ARGUS has reached the point where architectural coherence takes priority over
 adding new capability.
 
 No new journal/event capability should be added until this gate is complete.
 
-## 1. Operation PERSISTENCE II Ã¢â‚¬â€ COMPLETE
+## 1. Operation PERSISTENCE II ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â COMPLETE
 
 Persistent exobiology reconstruction must not depend on an arbitrary number of
 recent Elite journal files.
@@ -35,7 +35,7 @@ Completed:
 Persistence and transient-state reconstruction remain separate architectural
 concerns and should become more explicit during Operation CONSTRUCTION.
 
-## 2. Repository hygiene Ã¢â‚¬â€ IN PROGRESS
+## 2. Repository hygiene ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â IN PROGRESS
 
 Remove investigation/build artifacts that do not belong to the product.
 
@@ -52,7 +52,7 @@ Remaining:
 - Ensure repository documentation describes the authoritative build/test
   workflow.
 
-## 3. Documentation reconciliation Ã¢â‚¬â€ Completed
+## 3. Documentation reconciliation ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Completed
 
 Bring project documentation into agreement with the actual implementation.
 
@@ -71,7 +71,7 @@ Completed:
 
 ---
 
-# Operation CONSTRUCTION Ã¢â‚¬â€ FIRST OBJECTIVE COMPLETE
+# Operation CONSTRUCTION ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â FIRST OBJECTIVE COMPLETE
 
 Goal:
 
@@ -103,7 +103,7 @@ class size or architectural symmetry.
 
 ---
 
-# Operation CONTEXT Ã¢â‚¬â€ ACTIVE
+# Operation CONTEXT ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ACTIVE
 
 Goal:
 
@@ -136,7 +136,7 @@ Established rules:
 - Context provides semantic understanding.
 - Judgement owns behavioural decisions.
 
-The Context Ã¢â€ â€™ Judgement boundary is implemented and regression tested.
+The Context ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Judgement boundary is implemented and regression tested.
 
 Current evolution:
 
@@ -148,11 +148,11 @@ understood activity/context can be transformed into judgement-relevant meaning.
 Example:
 
 CommanderActivity
-    Ã¢â€ â€œ
+    ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“
 CommanderAvailabilityResolver
-    Ã¢â€ â€œ
+    ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“
 CommanderAvailability
-    Ã¢â€ â€œ
+    ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“
 Judgement
 
 CommanderAvailability is not a replacement for Context.
@@ -187,17 +187,16 @@ understood significance rather than telemetry-to-speech rules.
 
 ## Current checkpoint
 
-Implemented and verified cognition now includes:
+Implemented and verified cognition includes:
 
 - autonomous low-fuel Safety / Guardian significance;
 - bounded low-fuel + HeatDamage deterioration;
-- transient Status uncertainty semantics where missing evidence means unknown,
-  not recovery;
+- transient Status uncertainty semantics;
 - overheating onset understanding;
 - approximately 10-second sustained thermal significance;
 - approximately 30-second persistent thermal significance;
-- one-shot thermal deterioration significance when a new `HeatDamage`
-  observation is supported by current overheating evidence;
+- one-shot thermal deterioration significance when supported by current
+  overheating evidence;
 - semantic autonomous attention reasons;
 - deterministic autonomous Expression downstream of Judgement;
 - silence during unchanged unresolved conditions;
@@ -208,75 +207,113 @@ Current Core regression checkpoint:
 
 **151 / 151 GIG**
 
-Persistent thermal onset / sustained / persistent / silence / cooling / re-arm
-behaviour has been validated against live Elite telemetry.
+Persistent thermal behaviour is live verified.
 
-Canopy breach cognition is regression proven but its destructive live scenario
-is deliberately deferred until a natural or acceptably safe opportunity exists.
+Canopy breach cognition is regression proven with destructive live validation
+deliberately deferred.
 
-Do not invent canopy oxygen, recovery or repair semantics meanwhile.
+## Development Voice
 
-## Accepted supporting slice — Development Voice
-
-**Status: NEXT**
+**Status: IMPLEMENTED / LIVE PROVEN**
 
 Purpose:
 
-Give ARGUS a simple development mouth so live cognition can be evaluated by ear
-without turning Voice into a parallel assistant.
+Give established ARGUS Expression an audible development output without creating
+a second assistant or granting presentation machinery cognitive authority.
 
-Principle:
+Implemented bounded scope:
 
-> Temporary voice provider, permanent voice boundary.
+- provider-neutral `ISpeechOutput` boundary;
+- temporary Windows speech-synthesis provider;
+- non-blocking speech delivery;
+- serialized provider speech queue;
+- provider failure contained downstream of Cognition;
+- developer-console `VOICE` diagnostics;
+- runtime enable / disable seam;
+- only already-established autonomous ARGUS Expression enters speech.
 
-First bounded scope:
+Live operational proof:
 
-- provider-neutral speech-output interface;
-- simple local / Windows-capable development provider;
-- enable / disable control;
-- non-blocking serialized playback;
-- provider failures remain non-fatal;
-- developer-console diagnostics;
-- only accepted ARGUS Expression may enter speech.
+A real overheating episode produced:
 
-Explicitly out of scope for this slice:
+    OverHeatingStarted
+        ↓
+    Judgement: communicate
+        ↓
+    Expression: We're overheating.
+        ↓
+    VOICE requested
+        ↓
+    audible headset output
+
+Approximately 10 seconds later the same live episode produced:
+
+    SustainedOverHeating
+        ↓
+    Expression: We're still overheating.
+        ↓
+    VOICE requested
+        ↓
+    audible headset output
+
+Both lines were heard through the Commander's headset.
+
+This proves the current delivery chain:
+
+    Elite evidence
+        ↓
+    ARGUS Cognition
+        ↓
+    Judgement
+        ↓
+    Expression
+        ↓
+    Mission Control speech boundary
+        ↓
+    development TTS
+        ↓
+    audio device
+
+The temporary Microsoft voice is not ARGUS's final vocal identity.
+
+Broad Voice remains deferred.
+
+Still out of scope:
 
 - STT;
 - wake word;
 - open microphone;
 - final vocal identity;
 - LLM rewriting;
-- model-owned communication decisions;
-- broad Voice architecture.
+- model-owned communication decisions.
 
-The existing developer console remains.
+The developer console remains permanent forensic evidence.
 
 Voice is an experiential testing instrument.
 
-The console is forensic evidence.
-
 ## Accepted next cognition direction — Exobiology Expedition Understanding
 
-**Status: AFTER DEVELOPMENT VOICE**
+**Status: NEXT**
 
-Survey existing ARGUS implementation and SCAVENGER findings before adding new
-abstractions.
+Perform a source survey before adding abstractions.
 
-Trace the real evidence path through:
+Trace what ARGUS already possesses across:
 
-    FSS
+    exploration discovery
         ↓
-    biological body interest
+    FSS evidence
         ↓
-    DSS / SAASignalsFound
+    body biological interest
         ↓
-    retained body / system Knowledge
+    DSS / SAASignalsFound evidence
         ↓
-    existing exobiology catalogue knowledge
+    persistent system / body Knowledge
         ↓
-    validated specialist mechanics such as colony spacing / value
+    existing exobiology catalogue
         ↓
-    ScanOrganic 1/3 → 2/3 → 3/3
+    ScanOrganic lifecycle
+        ↓
+    1 / 3 → 2 / 3 → 3 / 3
         ↓
     Judgement
         ↓
@@ -284,22 +321,28 @@ Trace the real evidence path through:
         ↓
     Eye presentation
 
-First visual proof candidate:
+The survey must answer:
 
-- sample one: first primary Eye ring becomes green;
-- sample two: first two primary rings become green;
-- sample three: all three primary rings become green with a bounded completion
-  acknowledgement.
+1. What FSS / exploration evidence is already ingested?
+2. What `SAASignalsFound` or DSS evidence is already available?
+3. What biological information is factual versus inferred?
+4. What exobiology state is already persisted?
+5. What species / genus / variant data does `ScanOrganic` already retain?
+6. What value catalogue knowledge already exists?
+7. What colony-distance / planetary-distance mechanics have already been
+   researched?
+8. What semantic Eye presentation machinery already exists?
+9. What smallest vertical slice adds real expedition capability without
+   rebuilding solved telemetry plumbing?
+
+First visual proof candidate remains the three biological sample stages mapped
+to the three primary Eye energy rings.
 
 The Eye must consume established semantic progress.
 
-It must not inspect raw `ScanOrganic` telemetry and create gameplay meaning for
-itself.
+It must not create gameplay meaning directly from raw journal telemetry.
 
 Speech remains independently controlled by Judgement.
-
-Do not claim exact species, genus, variant, value, spacing or surface knowledge
-unless authoritative or validated evidence actually supports that claim.
 
 ## Development method
 
@@ -327,15 +370,15 @@ observability experiment.
 
 Do not implement Rhino / Surface Mining from announcement information.
 
-Do not repeat a destructive canopy-breach or HeatDamage experiment merely to
-satisfy curiosity.
+Do not repeat destructive canopy or HeatDamage experiments merely for
+curiosity.
 
 Do not introduce a generic danger/severity model until accepted scenarios earn
 one.
 
 Do not broaden Development Voice into an LLM-owned assistant path.
 
-# Foundational Journal Coverage Ã¢â‚¬â€ DEFERRED
+# Foundational Journal Coverage ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â DEFERRED
 
 Candidate future coverage includes:
 
@@ -374,7 +417,7 @@ ownership, interpretation and regression boundary can be stated clearly.
 
 ---
 
-# Operation VOICE Ã¢â‚¬â€ DEFERRED
+# Operation VOICE ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â DEFERRED
 
 Goal:
 
@@ -391,21 +434,21 @@ eventually be one of the Commander's most persistent interfaces to ARGUS.
 Initial architecture should keep three replaceable boundaries distinct:
 
     Commander speech
-        Ã¢â€ â€œ
+        ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“
     ISpeechToText
-        Ã¢â€ â€œ
+        ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“
     ARGUS Understanding / Cognition
 
     ARGUS semantic communication
-        Ã¢â€ â€œ
+        ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“
     ILanguageModel
-        Ã¢â€ â€œ
+        ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“
     natural in-character phrasing
 
     final utterance
-        Ã¢â€ â€œ
+        ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“
     ITextToSpeech
-        Ã¢â€ â€œ
+        ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“
     audio presentation
 
 Initial deployment should prefer free/local-capable implementations where they
@@ -517,7 +560,7 @@ ready to be accepted.
 
 ---
 
-# Operation OVERLAY Ã¢â‚¬â€ PARTLY DELIVERED
+# Operation OVERLAY ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â PARTLY DELIVERED
 
 ARGUS already has Mission Control, the Eye and an interactive conversation
 surface.
@@ -538,7 +581,7 @@ is large. Significant Eye identity and choreography are intentional.
 
 ---
 
-# Operation PERSONALITY Ã¢â‚¬â€ DEFERRED
+# Operation PERSONALITY ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â DEFERRED
 
 Desired qualities:
 
@@ -558,7 +601,7 @@ naturally.
 
 ---
 
-# Future Capability Ã¢â‚¬â€ ARGUS Session Launcher
+# Future Capability ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ARGUS Session Launcher
 
 ARGUS should eventually become the natural entry point into an Elite Dangerous
 session.
@@ -589,9 +632,9 @@ The cleanup gate and core architectural work are complete.
 
 # Research Pins
 
-## Elite Dangerous Operations â€” observability research
+## Elite Dangerous Operations Ã¢â‚¬â€ observability research
 
-**Status:** PINNED â€” do not implement automatically.
+**Status:** PINNED Ã¢â‚¬â€ do not implement automatically.
 
 Operations may represent a strong ARGUS-specific niche: a context-aware crew member
 that understands and accompanies the Commander through multi-stage Operations rather
@@ -615,9 +658,9 @@ Research question:
 Do not promote this research into architecture or active engineering until evidence
 shows a concrete capability.
 
-## Rhino / Surface Mining â€” telemetry watch
+## Rhino / Surface Mining Ã¢â‚¬â€ telemetry watch
 
-**Status:** PINNED â€” await feature details/release.
+**Status:** PINNED Ã¢â‚¬â€ await feature details/release.
 
 Frontier revealed the Rhino SRV on 2026-08-06 and indicated that more information about
 a new planetary Surface Mining system will follow.

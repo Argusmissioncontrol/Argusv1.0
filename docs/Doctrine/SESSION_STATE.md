@@ -34,11 +34,11 @@ Branch:
 Latest functional implementation checkpoint before this documentation
 reconciliation:
 
-`da78b19` — `feat: add canopy breach guardian cognition`
+`da78b19` â€” `feat: add canopy breach guardian cognition`
 
 Immediately preceding major cognition checkpoint:
 
-`4d74d8c` — `feat: deepen autonomous thermal cognition`
+`4d74d8c` â€” `feat: deepen autonomous thermal cognition`
 
 The source-bundle checkpoint used for this reconciliation showed local and
 remote HEAD synchronized at `da78b19`.
@@ -74,15 +74,15 @@ Desired handover repository condition:
 ARGUS remains strategically focused on:
 
     Perception
-        ↓
+        â†“
     authoritative State / Knowledge
-        ↓
+        â†“
     Understanding / Context
-        ↓
+        â†“
     Judgement
-        ↓
+        â†“
     semantic Expression
-        ↓
+        â†“
     replaceable presentation / Voice
 
 Brain First / Model Last remains unchanged.
@@ -101,15 +101,15 @@ Mission Control remains presentation and development orchestration.
 The current bounded autonomous path can preserve:
 
     factual evidence
-        ↓
+        â†“
     understood condition
-        ↓
+        â†“
     autonomous attention + semantic reason
-        ↓
+        â†“
     Judgement
-        ↓
+        â†“
     deterministic semantic Expression
-        ↓
+        â†“
     developer diagnostics / future Voice
 
 Current established reasons include:
@@ -138,27 +138,27 @@ Status:
 The temporal thermal lifecycle now distinguishes:
 
     overheating onset
-        ↓
+        â†“
     OverHeatingStarted
 
     approximately 10 seconds continuously proven unresolved overheating
-        ↓
+        â†“
     SustainedOverHeating
 
     approximately 30 seconds continuously proven unresolved overheating
-        ↓
+        â†“
     PersistentOverHeating
 
     unchanged unresolved overheating
-        ↓
+        â†“
     silence
 
     factual cooling
-        ↓
+        â†“
     episode reset
 
     later overheating
-        ↓
+        â†“
     new episode / re-arm
 
 The 10-second and approximately 30-second values are ARGUS contextual
@@ -208,13 +208,13 @@ Status:
 A newly observed authoritative journal `CockpitBreached` event now establishes:
 
     CockpitBreached
-        ↓
+        â†“
     Safety attention
-        ↓
+        â†“
     Interrupt
-        ↓
+        â†“
     Guardian
-        ↓
+        â†“
     immediate communication
 
 Deterministic semantic Expression:
@@ -296,95 +296,168 @@ Capability does not automatically grant authority.
 
 ---
 
-# Accepted Engineering Continuation
+# Development Voice
 
-The next supporting slice is:
+Status:
 
-**Development Voice**
+**IMPLEMENTED / BUILD VERIFIED / LIVE AUDIO VERIFIED**
 
-This is not broad Operation VOICE.
+Development Voice now provides a permanent provider-neutral delivery boundary
+with a deliberately temporary Windows speech provider.
 
-It is a testing multiplier that allows accepted ARGUS Expression to be heard
-during live cognition experiments.
+The important architectural relationship is:
 
-Principle:
-
-> Temporary voice provider, permanent voice boundary.
-
-The first slice should establish only:
-
-- one provider-neutral speech-output boundary;
-- one simple local / Windows-capable development speech provider;
-- enable / disable control;
-- non-blocking playback;
-- serialized or queued speech so overlapping messages do not create a chorus;
-- non-fatal provider failure;
-- developer diagnostics showing requested speech;
-- a hard rule that only already-established ARGUS Expression may enter speech.
-
-Do not add yet:
-
-- STT;
-- wake words;
-- open-microphone behaviour;
-- LLM rewriting;
-- a second cognition path;
-- personality-through-provider tricks;
-- final production voice-selection machinery.
-
-The Gigachad developer console remains a permanent forensic instrument.
-
-Voice and the developer console solve different testing problems.
-
----
-
-# Next Cognition Direction
-
-After the minimal Development Voice boundary is established, deepen:
-
-**Exobiology Expedition Understanding**
-
-Start with a repository / SCAVENGER survey before inventing new abstractions.
-
-Trace the legitimate evidence and existing implementation across:
-
-    FSS discovery
-        ↓
-    body biological interest
-        ↓
-    DSS / SAASignalsFound evidence
-        ↓
-    retained system / body Knowledge
-        ↓
-    existing exobiology catalogue knowledge
-        ↓
-    validated colony-spacing / value knowledge where appropriate
-        ↓
-    ScanOrganic lifecycle
-        ↓
-    1 / 3
-    2 / 3
-    3 / 3
+    ARGUS Cognition
         ↓
     Judgement
         ↓
-    semantic Expression where warranted
+    established Expression
+        ↓
+    Mission Control speech-output boundary
+        ↓
+    replaceable speech provider
+        ↓
+    audio device
+
+The speech provider does not:
+
+- inspect telemetry;
+- infer meaning;
+- decide whether to communicate;
+- alter Expression;
+- own personality;
+- own State;
+- own Judgement;
+- grant authority.
+
+A provider failure is a presentation failure.
+
+It must not redefine ARGUS Cognition.
+
+The existing developer console remains the forensic development instrument.
+
+Speech is an additional experiential instrument.
+
+Live operational validation was completed using a real thermal episode.
+
+Observed sequence:
+
+    OverHeatingStarted
+        ↓
+    AUTO Guardian / communicate / immediate
+        ↓
+    EXPR We're overheating.
+        ↓
+    VOICE Requested | We're overheating.
+        ↓
+    audible headset speech
+
+Approximately 10 seconds later:
+
+    SustainedOverHeating
+        ↓
+    AUTO Crewmate / communicate
+        ↓
+    EXPR We're still overheating.
+        ↓
+    VOICE Requested | We're still overheating.
+        ↓
+    audible headset speech
+
+Both lines were heard through the Commander's actual headset.
+
+The temporary Microsoft speech voice is explicitly not the final ARGUS vocal
+identity.
+
+This implementation proves the boundary and accelerates live cognition testing.
+
+It does not promote broad Operation VOICE.
+
+Still deferred:
+
+- speech-to-text;
+- wake-word handling;
+- open-microphone addressedness;
+- final vocal identity;
+- generative phrasing;
+- model-owned dialogue;
+- broad provider orchestration.
+
+# Accepted Engineering Continuation
+
+The exact next engineering activity is:
+
+**Exobiology Expedition Understanding — source survey**
+
+Do not begin by creating models, services or telemetry readers.
+
+First trace the implementation and research already present across:
+
+    FSS / exploration discovery
+        ↓
+    biological body interest
+        ↓
+    DSS / SAASignalsFound
+        ↓
+    retained system / body Knowledge
+        ↓
+    exobiology catalogue knowledge
+        ↓
+    validated specialist mechanics
+        ↓
+    ScanOrganic sample lifecycle
+        ↓
+    Judgement
+        ↓
+    Expression
         ↓
     Eye presentation
 
-Do not claim species/genus/variant certainty unless the available evidence
-actually establishes it.
+The survey should explicitly distinguish:
 
-Do not duplicate the game's surface heatmap.
+- observed biological signal count;
+- established genus;
+- predicted candidate species;
+- confirmed species;
+- confirmed variant;
+- current sample stage;
+- completed versus unresolved biological work;
+- factual value knowledge versus estimates;
+- authoritative telemetry versus specialist derived knowledge.
 
-ARGUS should add retained understanding, specialist knowledge, judgement and
-continuity.
+Search SCAVENGER before implementing commodity plumbing.
 
-A strong first presentation proof remains progressive Eye-ring completion for
-the three biological samples, with speech independently controlled by
-Judgement.
+Candidate warehouse mines include the already-researched EliteDangerousCore and
+ObservatoryCore material.
 
----
+`SAASignalsFound` remains a particularly important exploration-to-exobiology
+bridge.
+
+The first implementation should be chosen only after the survey identifies the
+smallest coherent vertical slice with real Commander-facing gain.
+
+A strong candidate remains:
+
+    authoritative ScanOrganic progress
+        ↓
+    semantic 1 / 3, 2 / 3, 3 / 3 progress
+        ↓
+    Mission Control visual request
+        ↓
+    three primary Eye energy rings
+
+Judgement remains independently responsible for whether completion or progress
+deserves speech.
+
+Do not duplicate Elite's heatmap.
+
+Do not claim species-level certainty from genus-level evidence.
+
+Do not build route/exploration plumbing merely because those concepts are
+interesting.
+
+ARGUS should add understanding, continuity, memory, judgement and expedition
+competence.
 
 # Research Pins
 
@@ -438,15 +511,15 @@ First establish the boundary.
 A new Mission Control must be able to determine from this file:
 
     where ARGUS is
-        ↓
+        â†“
     what has actually been implemented
-        ↓
+        â†“
     what has actually been proven
-        ↓
+        â†“
     what remains deliberately unproven or deferred
-        ↓
+        â†“
     exactly what happens next
-        ↓
+        â†“
     where deeper evidence lives
 
 Do not make the Commander reconstruct the present from conversation history.
