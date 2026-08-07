@@ -18,7 +18,7 @@ Do not add speculative or planned competencies.
 
 ---
 
-# Competency 001 — Bounded Procedure Delegation
+# Competency 001 â€” Bounded Procedure Delegation
 
 ARGUS can determine when it is appropriate to accept or decline a delegated
 procedural task based on interpreted Commander intent and validated operational
@@ -26,7 +26,7 @@ reality.
 
 ---
 
-# Competency 002 — Autonomous Safety Interruption
+# Competency 002 â€” Autonomous Safety Interruption
 
 ARGUS can independently recognise a verified low-fuel safety condition and
 allow that safety significance to override ordinary non-critical communication
@@ -73,10 +73,10 @@ re-arm behaviour from real operational evidence.
 # Competency 003 — Temporal Ship-Condition Understanding
 
 ARGUS can recognise that the significance of a live operational condition may
-change through persistence and resolution rather than treating each telemetry
-event as an independent reason to react.
+change through persistence, factual deterioration and resolution rather than
+treating every telemetry event as an independent reason to react.
 
-The proven thermal behaviour is:
+The live-proven temporal thermal behaviour is:
 
     overheating begins
         ↓
@@ -86,17 +86,23 @@ The proven thermal behaviour is:
         ↓
     Communicate / Crewmate
 
-    overheating remains continuously active
+    overheating remains continuously proven active
         ↓
-    contextual duration accumulates
-
-    current ARGUS sustained-condition threshold is crossed
+    approximately 10 seconds
         ↓
     SustainedOverHeating
         ↓
     renewed ShipCondition significance once
 
-    overheating remains active
+    overheating remains continuously proven active
+        ↓
+    approximately 30 seconds total
+        ↓
+    PersistentOverHeating
+        ↓
+    renewed ShipCondition significance once
+
+    overheating remains unchanged
         ↓
     no repeated autonomous narration
 
@@ -106,13 +112,14 @@ The proven thermal behaviour is:
 
     later overheating
         ↓
-    a new episode may become significant again
+    a genuinely new episode may become significant again
 
 ARGUS therefore distinguishes:
 
 - condition onset;
 - continuing unresolved condition;
-- newly meaningful persistence;
+- newly meaningful sustained persistence;
+- newly meaningful longer persistence;
 - unchanged persistence;
 - factual resolution;
 - a genuinely new episode.
@@ -122,37 +129,49 @@ Core model.
 
 Repeated journal `HeatWarning` events are not used as a clock.
 
-The currently validated sustained-overheating threshold is 10 seconds.
+The currently validated temporal milestones are:
 
-That value is an ARGUS contextual threshold.
+- approximately 10 seconds for `SustainedOverHeating`;
+- approximately 30 seconds total for `PersistentOverHeating`.
 
-It is not an Elite Dangerous danger threshold and does not mean that 10 seconds
-of overheating constitutes an emergency.
+Both values are ARGUS contextual thresholds.
+
+They are not Elite Dangerous danger thresholds.
+
+They do not establish hidden heat percentages, guaranteed damage or universal
+emergency severity.
 
 Operational validation against live Elite Dangerous telemetry demonstrated:
 
 - one `OverHeatingStarted` autonomous reason when overheating began;
 - deterministic semantic Expression: `We're overheating.`;
-- one `SustainedOverHeating` autonomous reason approximately 10 seconds later;
+- one `SustainedOverHeating` reason approximately 10 seconds later;
 - deterministic semantic Expression: `We're still overheating.`;
-- silence while the already-recognised sustained condition continued;
-- cooling resetting the episode;
-- a later overheating episode re-arming both meanings.
+- one `PersistentOverHeating` reason approximately 30 seconds after onset;
+- deterministic semantic Expression: `Overheating is persisting.`;
+- continued silence while the already-recognised persistent condition remained
+  unchanged;
+- factual cooling resetting the temporal episode;
+- a later overheating episode re-arming thermal significance.
 
-ARGUS therefore preserves not merely that a ship condition deserves attention,
-but the bounded semantic reason why the current thermal condition became
-significant.
+Transient missing Status evidence does not establish recovery.
 
-That meaning reaches deterministic Expression without requiring Expression to
-reconstruct the telemetry or invent the cause.
+An unknown polling gap may break proof of uninterrupted duration without
+inventing factual cooling.
 
 This competency does not grant autonomous control authority.
 
-It does not imply that ARGUS should deploy a heatsink, interrupt the Commander,
-or treat sustained overheating as Guardian-level danger.
+It does not mean that ARGUS may deploy a heatsink merely because overheating is
+persistent.
 
-It demonstrates temporal contextual understanding and preserved autonomous
-semantic meaning for a bounded live ship condition.
+Recommendation, authority, execution and observed success remain separate
+responsibilities.
 
-Natural Voice and broad model-based conversational realization remain
-downstream future capability.
+The separately implemented thermal `HeatDamage` rule and canopy-breach Guardian
+rule do not broaden this competency into a generic severity model.
+
+Canopy-breach cognition is not promoted as a CORTEX competency here because its
+destructive live operational validation remains deliberately deferred.
+
+This competency demonstrates bounded temporal understanding and communication
+discipline from real operational evidence.

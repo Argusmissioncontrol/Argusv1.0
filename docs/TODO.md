@@ -9,14 +9,14 @@ Deferred work must have a reason and a condition for reconsideration.
 
 ---
 
-# CLEANUP GATE — Current Priority
+# CLEANUP GATE Ã¢â‚¬â€ Current Priority
 
 ARGUS has reached the point where architectural coherence takes priority over
 adding new capability.
 
 No new journal/event capability should be added until this gate is complete.
 
-## 1. Operation PERSISTENCE II — COMPLETE
+## 1. Operation PERSISTENCE II Ã¢â‚¬â€ COMPLETE
 
 Persistent exobiology reconstruction must not depend on an arbitrary number of
 recent Elite journal files.
@@ -35,7 +35,7 @@ Completed:
 Persistence and transient-state reconstruction remain separate architectural
 concerns and should become more explicit during Operation CONSTRUCTION.
 
-## 2. Repository hygiene — IN PROGRESS
+## 2. Repository hygiene Ã¢â‚¬â€ IN PROGRESS
 
 Remove investigation/build artifacts that do not belong to the product.
 
@@ -52,7 +52,7 @@ Remaining:
 - Ensure repository documentation describes the authoritative build/test
   workflow.
 
-## 3. Documentation reconciliation — Completed
+## 3. Documentation reconciliation Ã¢â‚¬â€ Completed
 
 Bring project documentation into agreement with the actual implementation.
 
@@ -71,7 +71,7 @@ Completed:
 
 ---
 
-# Operation CONSTRUCTION — FIRST OBJECTIVE COMPLETE
+# Operation CONSTRUCTION Ã¢â‚¬â€ FIRST OBJECTIVE COMPLETE
 
 Goal:
 
@@ -103,7 +103,7 @@ class size or architectural symmetry.
 
 ---
 
-# Operation CONTEXT — ACTIVE
+# Operation CONTEXT Ã¢â‚¬â€ ACTIVE
 
 Goal:
 
@@ -136,7 +136,7 @@ Established rules:
 - Context provides semantic understanding.
 - Judgement owns behavioural decisions.
 
-The Context → Judgement boundary is implemented and regression tested.
+The Context Ã¢â€ â€™ Judgement boundary is implemented and regression tested.
 
 Current evolution:
 
@@ -148,11 +148,11 @@ understood activity/context can be transformed into judgement-relevant meaning.
 Example:
 
 CommanderActivity
-    ↓
+    Ã¢â€ â€œ
 CommanderAvailabilityResolver
-    ↓
+    Ã¢â€ â€œ
 CommanderAvailability
-    ↓
+    Ã¢â€ â€œ
 Judgement
 
 CommanderAvailability is not a replacement for Context.
@@ -182,159 +182,160 @@ contextual understanding.
 
 Goal:
 
-Deepen ARGUS Judgement so autonomous behaviour is driven by understood
-significance, timing, relevance and changing operational circumstances rather
-than direct telemetry-to-speech rules.
+Deepen ARGUS into a context-aware crew member whose autonomous behaviour follows
+understood significance rather than telemetry-to-speech rules.
 
-## Current proven capability
+## Current checkpoint
 
-The autonomous path now supports:
+Implemented and verified cognition now includes:
 
-    factual evidence
+- autonomous low-fuel Safety / Guardian significance;
+- bounded low-fuel + HeatDamage deterioration;
+- transient Status uncertainty semantics where missing evidence means unknown,
+  not recovery;
+- overheating onset understanding;
+- approximately 10-second sustained thermal significance;
+- approximately 30-second persistent thermal significance;
+- one-shot thermal deterioration significance when a new `HeatDamage`
+  observation is supported by current overheating evidence;
+- semantic autonomous attention reasons;
+- deterministic autonomous Expression downstream of Judgement;
+- silence during unchanged unresolved conditions;
+- factual reset / re-arm behaviour;
+- canopy-breach Safety / Guardian cognition.
+
+Current Core regression checkpoint:
+
+**151 / 151 GIG**
+
+Persistent thermal onset / sustained / persistent / silence / cooling / re-arm
+behaviour has been validated against live Elite telemetry.
+
+Canopy breach cognition is regression proven but its destructive live scenario
+is deliberately deferred until a natural or acceptably safe opportunity exists.
+
+Do not invent canopy oxygen, recovery or repair semantics meanwhile.
+
+## Accepted supporting slice — Development Voice
+
+**Status: NEXT**
+
+Purpose:
+
+Give ARGUS a simple development mouth so live cognition can be evaluated by ear
+without turning Voice into a parallel assistant.
+
+Principle:
+
+> Temporary voice provider, permanent voice boundary.
+
+First bounded scope:
+
+- provider-neutral speech-output interface;
+- simple local / Windows-capable development provider;
+- enable / disable control;
+- non-blocking serialized playback;
+- provider failures remain non-fatal;
+- developer-console diagnostics;
+- only accepted ARGUS Expression may enter speech.
+
+Explicitly out of scope for this slice:
+
+- STT;
+- wake word;
+- open microphone;
+- final vocal identity;
+- LLM rewriting;
+- model-owned communication decisions;
+- broad Voice architecture.
+
+The existing developer console remains.
+
+Voice is an experiential testing instrument.
+
+The console is forensic evidence.
+
+## Accepted next cognition direction — Exobiology Expedition Understanding
+
+**Status: AFTER DEVELOPMENT VOICE**
+
+Survey existing ARGUS implementation and SCAVENGER findings before adding new
+abstractions.
+
+Trace the real evidence path through:
+
+    FSS
         ↓
-    Context / understood condition
+    biological body interest
         ↓
-    autonomous attention + semantic reason
+    DSS / SAASignalsFound
+        ↓
+    retained body / system Knowledge
+        ↓
+    existing exobiology catalogue knowledge
+        ↓
+    validated specialist mechanics such as colony spacing / value
+        ↓
+    ScanOrganic 1/3 → 2/3 → 3/3
         ↓
     Judgement
         ↓
-    deterministic semantic Expression
+    Expression where warranted
         ↓
-    Mission Control developer diagnostics
+    Eye presentation
 
-Current proven reasons include:
+First visual proof candidate:
 
-- `LowFuel`;
-- `WorseningLowFuelHeatDamage`;
-- `OverHeatingStarted`;
-- `SustainedOverHeating`.
+- sample one: first primary Eye ring becomes green;
+- sample two: first two primary rings become green;
+- sample three: all three primary rings become green with a bounded completion
+  acknowledgement.
 
-Current deterministic autonomous Expression includes:
+The Eye must consume established semantic progress.
 
-- "Fuel is low.";
-- "Fuel is low, and we're taking heat damage.";
-- "We're overheating.";
-- "We're still overheating."
+It must not inspect raw `ScanOrganic` telemetry and create gameplay meaning for
+itself.
 
-Expression is downstream of Judgement.
+Speech remains independently controlled by Judgement.
 
-Expression does not inspect raw telemetry, infer its own reason, decide whether
-ARGUS should speak, grant authority, or replace future Voice.
+Do not claim exact species, genus, variant, value, spacing or surface knowledge
+unless authoritative or validated evidence actually supports that claim.
 
-## Completed reliability and semantic work
+## Development method
 
-Completed:
+Before building commodity Elite plumbing:
 
-- transient missing `Status.json` snapshots now mean unknown, not factual
-  recovery;
-- low-fuel and thermal episode recognition survive polling gaps without false
-  clear/re-arm behaviour;
-- an unknown gap breaks proof of uninterrupted thermal duration rather than
-  inventing continuous evidence;
-- autonomous attention now preserves the semantic reason that caused the
-  concern to matter;
-- Judgement context carries that semantic reason downstream;
-- deterministic autonomous Expression consumes established ARGUS meaning;
-- Mission Control exposes autonomous reason and Expression only as developer
-  diagnostics;
-- live Elite validation proved distinct overheating-onset and sustained
-  overheating reasons and expressions;
-- continued unchanged overheating remained silent;
-- cooling reset the episode;
-- later overheating re-armed the onset and sustained sequence.
+> Search the warehouse.
 
-Current Core regression checkpoint before this documentation reconciliation:
+Use mature projects as reference mines for solved sensors, schemas, datasets,
+readers, audio infrastructure and deterministic mechanics.
 
-**128 / 128 GIG**
+Verify behaviour, licence and provenance.
 
-## Accepted next slice — Persistent Thermal Significance
+Adapt behind ARGUS-owned boundaries.
 
-The next bounded engineering slice remains inside Operation COGNITION.
+Do not import foreign cognition.
 
-Accepted scenario:
+ARGUS owns the mind.
 
-    overheating begins
-        ↓
-    OverHeatingStarted
-
-    continuous unresolved overheating reaches 10 seconds
-        ↓
-    SustainedOverHeating
-
-    continuous unresolved overheating persists substantially longer
-        ↓
-    approximately 30 seconds total
-        ↓
-    PersistentOverHeating
-        ↓
-    one stronger unresolved-condition judgement
-        ↓
-    silence unless circumstances materially change
-
-The approximately 30-second value is an ARGUS behavioural / contextual
-threshold.
-
-It must mean only:
-
-> The factual overheating condition has remained continuously unresolved for
-> this long.
-
-It must not mean:
-
-- Elite reported a particular heat percentage;
-- module damage is definitely occurring;
-- a universal danger threshold has been crossed;
-- Guardian behaviour is automatically required.
-
-The implementation should preserve the current caller-owned clock and current
-unknown-gap truth semantics.
-
-Cooling must reset and re-arm the temporal episode.
-
-## Accepted next slice — Factual Thermal Deterioration
-
-The same bounded slice should evaluate actual journal `HeatDamage` as new
-thermal deterioration evidence when current thermal circumstances justify that
-interpretation.
-
-The implementation must not create a generic danger-combination engine.
-
-Required regression boundaries include:
-
-- one-shot thermal deterioration significance;
-- no repeated spam from repeated `HeatDamage`;
-- cooling / new-episode re-arm semantics where appropriate;
-- correct behaviour across an unknown Status snapshot;
-- precedence with the already-proven low-fuel + `HeatDamage` Safety scenario;
-- no duplicate/conflicting autonomous communication when one observation could
-  participate in more than one accepted concern;
-- deterministic Expression for any newly accepted semantic reasons;
-- silence whenever Judgement says not to communicate.
-
-Live verification of the persistent-duration path may use ordinary controlled
-overheating.
-
-Do not deliberately inflict another destructive `HeatDamage` event merely to
-repeat evidence already captured during the 2026-08-05 live experiment.
-
-## Boundaries
-
-Do not begin broad Voice work yet.
-
-Do not add another telemetry source merely because Elite exposes it.
+## Boundaries / deferrals
 
 Do not implement NavRoute merely because research exists.
 
-Do not introduce a general severity model until real accepted scenarios earn
+Do not promote Operations from research pin to architecture before an
+observability experiment.
+
+Do not implement Rhino / Surface Mining from announcement information.
+
+Do not repeat a destructive canopy-breach or HeatDamage experiment merely to
+satisfy curiosity.
+
+Do not introduce a generic danger/severity model until accepted scenarios earn
 one.
 
-SCAVENGER findings are available to answer capability questions.
+Do not broaden Development Voice into an LLM-owned assistant path.
 
-They do not choose the capability roadmap.
-
----
-
-# Foundational Journal Coverage — DEFERRED
+# Foundational Journal Coverage Ã¢â‚¬â€ DEFERRED
 
 Candidate future coverage includes:
 
@@ -373,7 +374,7 @@ ownership, interpretation and regression boundary can be stated clearly.
 
 ---
 
-# Operation VOICE — DEFERRED
+# Operation VOICE Ã¢â‚¬â€ DEFERRED
 
 Goal:
 
@@ -390,21 +391,21 @@ eventually be one of the Commander's most persistent interfaces to ARGUS.
 Initial architecture should keep three replaceable boundaries distinct:
 
     Commander speech
-        ↓
+        Ã¢â€ â€œ
     ISpeechToText
-        ↓
+        Ã¢â€ â€œ
     ARGUS Understanding / Cognition
 
     ARGUS semantic communication
-        ↓
+        Ã¢â€ â€œ
     ILanguageModel
-        ↓
+        Ã¢â€ â€œ
     natural in-character phrasing
 
     final utterance
-        ↓
+        Ã¢â€ â€œ
     ITextToSpeech
-        ↓
+        Ã¢â€ â€œ
     audio presentation
 
 Initial deployment should prefer free/local-capable implementations where they
@@ -516,7 +517,7 @@ ready to be accepted.
 
 ---
 
-# Operation OVERLAY — PARTLY DELIVERED
+# Operation OVERLAY Ã¢â‚¬â€ PARTLY DELIVERED
 
 ARGUS already has Mission Control, the Eye and an interactive conversation
 surface.
@@ -537,7 +538,7 @@ is large. Significant Eye identity and choreography are intentional.
 
 ---
 
-# Operation PERSONALITY — DEFERRED
+# Operation PERSONALITY Ã¢â‚¬â€ DEFERRED
 
 Desired qualities:
 
@@ -557,7 +558,7 @@ naturally.
 
 ---
 
-# Future Capability — ARGUS Session Launcher
+# Future Capability Ã¢â‚¬â€ ARGUS Session Launcher
 
 ARGUS should eventually become the natural entry point into an Elite Dangerous
 session.
@@ -585,3 +586,52 @@ persistence or UI architecture.
 Reconsider when:
 
 The cleanup gate and core architectural work are complete.
+
+# Research Pins
+
+## Elite Dangerous Operations â€” observability research
+
+**Status:** PINNED â€” do not implement automatically.
+
+Operations may represent a strong ARGUS-specific niche: a context-aware crew member
+that understands and accompanies the Commander through multi-stage Operations rather
+than merely recording completion/rewards.
+
+Before implementation, perform an observability experiment against one real Operation:
+
+- capture the complete Journal;
+- capture relevant `Status.json` snapshots and sidecars;
+- timestamp visible objective/stage transitions;
+- determine which stages, objectives, timers, rewards and transitions are authoritative
+  telemetry;
+- separate directly observed facts from derived understanding;
+- investigate whether layouts/routes are stable enough for legitimate learned Knowledge;
+- do not use memory reading, hidden game state or fabricated tactical knowledge.
+
+Research question:
+
+> What can ARGUS legitimately know while an Operation is in progress?
+
+Do not promote this research into architecture or active engineering until evidence
+shows a concrete capability.
+
+## Rhino / Surface Mining â€” telemetry watch
+
+**Status:** PINNED â€” await feature details/release.
+
+Frontier revealed the Rhino SRV on 2026-08-06 and indicated that more information about
+a new planetary Surface Mining system will follow.
+
+When Surface Mining becomes testable:
+
+- capture clean Journal / `Status.json` / sidecar evidence;
+- identify new events, fields, flags, materials and progress semantics;
+- compare before/after telemetry rather than assuming existing mining mechanics;
+- inspect mature community implementations only after ARGUS establishes the telemetry
+  questions it needs answered;
+- treat new telemetry as evidence first, capability second.
+
+Potential ARGUS value includes contextual mining assistance, learned site knowledge,
+resource/progress awareness and future delegated crew support.
+
+Do not implement from concept-reveal information alone.
