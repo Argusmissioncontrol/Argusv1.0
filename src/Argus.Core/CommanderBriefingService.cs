@@ -11,6 +11,7 @@ public class CommanderBriefingService
     private readonly CommanderStateReconstructor _reconstructor =
         new();
 
+
     /// <summary>
     /// Operation STATE OWNERSHIP:
     ///
@@ -24,7 +25,9 @@ public class CommanderBriefingService
     /// than reverse-engineering presentation values from
     /// CommanderBriefing.
     /// </summary>
-    public CommanderState State => _state;
+    public CommanderState State =>
+        _state;
+
 
     public CommanderBriefing Build(
         IEnumerable<string> journalLines)
@@ -33,13 +36,33 @@ public class CommanderBriefingService
             _reconstructor.Reconstruct(
                 journalLines);
 
+
+        // Operation SECOND CHANCE:
+        //
+        // Reconstruction owns the temporal truth that a Died event separates
+        // current Commander-held biology from older journal history.
+        //
+        // Knowledge must therefore forget that volatile state before it gets
+        // an opportunity to restore stale pre-death sampling progress.
+
+        if (_reconstructor.VolatileExobiologyInvalidated)
+        {
+            _knowledge.InvalidateVolatileExobiology();
+        }
+
+
         var projector =
             new CommanderBriefingProjector();
 
-        var briefing =
-            projector.Project(_state);
 
-        _knowledge.PreserveAndRestore(_state);
+        var briefing =
+            projector.Project(
+                _state);
+
+
+        _knowledge.PreserveAndRestore(
+            _state);
+
 
         return briefing;
     }

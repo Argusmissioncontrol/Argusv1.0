@@ -128,7 +128,7 @@ Current maturity at a glance:
 | Observation | **Established and expanding** | Add new sensors only when a real capability requires them |
 | Understanding | **Proven and actively growing** | Broaden Context, Activity, Intent and semantic relationships |
 | Memory | **First bounded proof** | Grow from exobiology persistence toward useful cross-session continuity |
-| Conversation | **Text foundation** | Natural voice, listening, interruption and richer contextual dialogue |
+| Conversation | **Text + development speech output** | Natural listening, interruption, final voice and richer contextual dialogue |
 | Judgement | **Early bounded proof** | Attention, recommendation, risk, prioritisation and arbitration |
 | Initiative | **Embryonic** | Preparation and anticipation first; bounded execution when justified |
 | Companionship | **Foundations present** | Emerges as continuity, voice, judgement, personality and initiative mature together |
@@ -151,17 +151,17 @@ within that larger journey.
 Current arc:
 
     Observation
-        ↓
+        â†“
     Understanding and Context
-        ↓
+        â†“
     Judgement
-        ↓
+        â†“
     Conversation and Voice
-        ↓
+        â†“
     Memory expansion
-        ↓
+        â†“
     Initiative
-        ↓
+        â†“
     Companionship
 
 Current strategic priority:
@@ -245,17 +245,17 @@ inventing new architectural layers.
 The broad direction is:
 
     richer evidence
-        ↓
+        â†“
     deeper Understanding and Context
-        ↓
+        â†“
     stronger useful Knowledge and Memory
-        ↓
+        â†“
     better Judgement
-        ↓
+        â†“
     natural Conversation
-        ↓
+        â†“
     trustworthy Initiative
-        ↓
+        â†“
     emergent Companionship
 
 This is not a rigid implementation sequence.
@@ -280,7 +280,7 @@ That belongs to the active handover and backlog.
 
 ---
 
-# Capability I — Observation
+# Capability I â€” Observation
 
 ## Mission
 
@@ -334,7 +334,7 @@ available datum.
 
 ---
 
-# Capability II — Understanding
+# Capability II â€” Understanding
 
 ## Mission
 
@@ -396,7 +396,7 @@ doing, and what available evidence does and does not justify concluding.
 
 ---
 
-# Capability III — Memory
+# Capability III â€” Memory
 
 ## Mission
 
@@ -454,7 +454,7 @@ member rather than an assistant with amnesia.
 
 ---
 
-# Capability IV — Conversation
+# Capability IV â€” Conversation
 
 ## Mission
 
@@ -514,7 +514,7 @@ moment does not require words at all.
 
 ---
 
-# Capability V — Judgement
+# Capability V â€” Judgement
 
 ## Mission
 
@@ -574,7 +574,7 @@ The Commander trusts both ARGUS's interventions and his restraint.
 
 ---
 
-# Capability VI — Initiative
+# Capability VI â€” Initiative
 
 ## Mission
 
@@ -628,7 +628,7 @@ capable without taking ownership of the Commander's journey.
 
 ---
 
-# Capability VII — Companionship
+# Capability VII â€” Companionship
 
 ## Mission
 
@@ -701,21 +701,21 @@ The seven capabilities should reinforce one another.
 Examples:
 
     Better Observation
-        ↓
+        â†“
     Better Understanding
-        ↓
+        â†“
     Better Judgement
 
     Better Memory
-        ↓
+        â†“
     Better Context
-        ↓
+        â†“
     Better Conversation
 
     Better Judgement
-        ↓
+        â†“
     Safer Initiative
-        ↓
+        â†“
     Greater Trust
 
     Shared Memory
@@ -723,7 +723,7 @@ Examples:
     Consistent Personality
         +
     Natural Conversation
-        ↓
+        â†“
     Companionship
 
 When a future capability exposes a weakness in an earlier one, strengthening
@@ -742,7 +742,7 @@ period of growth.
 It is deliberately more specific than the long-term Roadmap but less volatile
 than the engineering backlog.
 
-## 1 — Deepen Understanding and Context
+## 1 â€” Deepen Understanding and Context
 
 ARGUS has proven the basic semantic architecture.
 
@@ -762,7 +762,7 @@ Grow from real gameplay needs.
 
 ---
 
-## 2 — Expand Useful Knowledge and Evidence
+## 2 â€” Expand Useful Knowledge and Evidence
 
 ARGUS now has multiple established evidence paths.
 
@@ -784,7 +784,7 @@ Not every tagged source should be implemented.
 
 ---
 
-## 3 — Deepen Judgement
+## 3 â€” Deepen Judgement
 
 As Understanding becomes richer, ARGUS must become better at deciding what
 deserves attention.
@@ -807,7 +807,7 @@ This is necessary before broad autonomous initiative can become trustworthy.
 
 ---
 
-## 4 — Establish Natural Voice
+## 4 â€” Establish Natural Voice
 
 ARGUS already has a text conversation path.
 
@@ -832,7 +832,7 @@ It must not create a parallel assistant.
 
 ---
 
-## 5 — Grow Continuity into Memory
+## 5 â€” Grow Continuity into Memory
 
 Current exobiology persistence proves that meaningful knowledge can survive
 restarts.
@@ -854,7 +854,7 @@ have experienced together.
 
 ---
 
-## 6 — Earn Initiative
+## 6 â€” Earn Initiative
 
 Initiative follows stronger Understanding, Judgement and authority boundaries.
 

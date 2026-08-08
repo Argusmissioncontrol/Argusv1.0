@@ -134,7 +134,7 @@ public partial class EyeControl : UserControl
             return;
         }
 
-        RenderVisualResponse(response);
+        RenderSemanticVisualResponse(response);
     }
     private void BuildGeneratedRings()
     {

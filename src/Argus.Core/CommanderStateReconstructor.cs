@@ -7,10 +7,26 @@ public class CommanderStateReconstructor
     public CommanderState State { get; private set; } =
         new CommanderState();
 
+
+    /// <summary>
+    /// True when reconstruction encountered a Died boundary before finding
+    /// any newer ScanOrganic state.
+    ///
+    /// CommanderKnowledge uses this to prevent stale pre-death samples from
+    /// being restored after reconstruction correctly discarded them.
+    /// </summary>
+    public bool VolatileExobiologyInvalidated { get; private set; }
+
+
     public CommanderState BeginReconstruction()
     {
         State =
             new CommanderState();
+
+
+        VolatileExobiologyInvalidated =
+            false;
+
 
         return State;
     }
@@ -20,7 +36,15 @@ public class CommanderStateReconstructor
     {
         BeginReconstruction();
 
-        var activityResolved = false;
+        var activityResolved =
+            false;
+
+        var exobiologyResolved =
+            false;
+
+        var exobiologyBoundaryReached =
+            false;
+
 
         foreach (var line in journalLines.Reverse())
         {
@@ -59,7 +83,9 @@ public class CommanderStateReconstructor
                 DispatchEvent(
                     eventName,
                     root,
-                    ref activityResolved);
+                    ref activityResolved,
+                    ref exobiologyResolved,
+                    ref exobiologyBoundaryReached);
 
                 if (ReconstructionComplete())
                 {
@@ -85,21 +111,62 @@ public class CommanderStateReconstructor
     private void DispatchEvent(
         string eventName,
         JsonElement root,
-        ref bool activityResolved)
+        ref bool activityResolved,
+        ref bool exobiologyResolved,
+        ref bool exobiologyBoundaryReached)
     {
-        // Species and progress are mission context. Recover them from the
-        // newest organic scan even when a newer event has already resolved
-        // the commander's current activity.
-        if (eventName == "ScanOrganic")
+        // Operation SECOND CHANCE:
+        //
+        // Reverse replay walks newest -> oldest.
+        //
+        // If Died is reached before any newer ScanOrganic state, all older
+        // Commander-held organic sampling belongs to the previous life and
+        // must not be reconstructed.
+        //
+        // If a newer post-resurrection ScanOrganic was already recovered,
+        // the older Died event cannot invalidate that newer state.
+
+        if (
+            eventName == "Died" &&
+            !exobiologyResolved)
+        {
+            exobiologyBoundaryReached =
+                true;
+
+            VolatileExobiologyInvalidated =
+                true;
+        }
+
+
+        // Rich organic identity and progress are mission context.
+        //
+        // Recover them from the newest valid ScanOrganic event even when a
+        // newer unrelated event has already resolved current activity.
+
+        if (
+            eventName == "ScanOrganic" &&
+            !exobiologyBoundaryReached)
         {
             ProcessScanOrganic(
                 root,
                 !activityResolved);
 
-            if (!activityResolved &&
+
+            if (
+                State.SampleProgress.IsKnown ||
+                State.Species != CommanderBriefing.Unknown)
+            {
+                exobiologyResolved =
+                    true;
+            }
+
+
+            if (
+                !activityResolved &&
                 State.Activity != CommanderActivity.Unknown)
             {
-                activityResolved = true;
+                activityResolved =
+                    true;
             }
         }
 
@@ -612,14 +679,45 @@ public class CommanderStateReconstructor
 
         SetSurfaceLocationIfUnknown(root);
 
-        if (State.Species == CommanderBriefing.Unknown &&
+        if (
+            State.Genus == CommanderBriefing.Unknown &&
+            TryGetString(
+                root,
+                "Genus_Localised",
+                out var genus))
+        {
+            State.SetGenus(
+                genus);
+
+            State.SetGenusType(
+                ExobiologyGenusResolver.Resolve(
+                    genus));
+        }
+
+
+        if (
+            State.Species == CommanderBriefing.Unknown &&
             TryGetString(
                 root,
                 "Species_Localised",
                 out var species))
         {
-            State.SetSpecies(species);
+            State.SetSpecies(
+                species);
         }
+
+
+        if (
+            State.Variant == CommanderBriefing.Unknown &&
+            TryGetString(
+                root,
+                "Variant_Localised",
+                out var variant))
+        {
+            State.SetVariant(
+                variant);
+        }
+
 
         if (!State.SampleProgress.IsKnown &&
             TryGetString(

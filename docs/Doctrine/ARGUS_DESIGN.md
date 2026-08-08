@@ -757,35 +757,35 @@ The canonical sequence is:
 
 Offline
 
-↓
+â†“
 
 ARGUS establishes visual presence
 
-↓
+â†“
 
 Major structural rings rotate from deliberately misaligned positions
 
-↓
+â†“
 
 Mechanical assemblies index and lock into alignment
 
-↓
+â†“
 
 Calibration instrumentation resolves
 
-↓
+â†“
 
 Energy propagates inward through the instrument
 
-↓
+â†“
 
 A temporary centre bloom confirms successful activation
 
-↓
+â†“
 
 The centre returns to rest
 
-↓
+â†“
 
 ARGUS enters quiet readiness
 
@@ -846,23 +846,23 @@ Each completed sample should energize and retain one ring.
 
 Sample One
 
-↓
+â†“
 
 First ring retained
 
 Sample Two
 
-↓
+â†“
 
 Second ring retained
 
 Sample Three
 
-↓
+â†“
 
 Third ring retained
 
-↓
+â†“
 
 Completion bloom
 
@@ -959,3 +959,84 @@ Presentation must consume ARGUS-owned semantic or behavioural visual intent.
 
 It must not infer combat, danger or significance independently from raw
 telemetry merely to trigger a more dramatic effect.
+
+---
+
+# Renderer Independence and Motion Performance
+
+The ARGUS Eye is a visual identity.
+
+It is not a WPF identity.
+
+Canonical characteristics such as:
+
+- ring hierarchy;
+- E2 identity;
+- colour language;
+- motion rhythm;
+- biological process choreography;
+- restraint;
+- semantic visual meaning;
+- accepted proportions;
+
+belong to ARGUS Presentation design rather than to one rendering framework.
+
+The renderer is replaceable.
+
+## Smoothness Is Functional
+
+ARGUS presence depends on continuous, calm motion.
+
+Visible sustained stutter is not merely cosmetic.
+
+If Elite Dangerous remains smooth while ARGUS visibly freezes or judders, the
+Eye stops reading as a continuous intelligent presence.
+
+Stable live motion is therefore an acceptance requirement.
+
+## Renderer Boundary
+
+A dedicated Eye renderer may coexist with a different technology used for:
+
+- Mission Control;
+- settings;
+- conversation;
+- diagnostics;
+- ordinary application controls.
+
+Replacing the Eye renderer does not automatically require replacing Mission
+Control.
+
+The relationship remains:
+
+    established ARGUS meaning
+        ↓
+    semantic visual request
+        ↓
+    renderer
+        ↓
+    Commander experience
+
+The renderer must not obtain authority by directly interpreting raw telemetry.
+
+## Migration Rule
+
+Do not port old renderer mechanics simply because the previous implementation
+used them.
+
+Preserve:
+
+- visual identity;
+- semantic ownership;
+- timing character;
+- behavioural meaning.
+
+A replacement Eye should first prove a bounded accepted slice.
+
+The current WPF implementation remains the canonical visual reference until the
+replacement proves both:
+
+1. visual / semantic parity;
+2. materially superior live smoothness.
+
+A renderer migration succeeds only if the Commander still recognises ARGUS.

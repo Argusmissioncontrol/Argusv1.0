@@ -228,7 +228,32 @@ public partial class MainWindow : Window
 
     protected override void OnClosed(EventArgs e)
     {
+        // Operation CLEAN KILL:
+        //
+        // MainWindow owns ARGUS application lifetime.
+        //
+        // Auxiliary presentation windows are explicitly released here so
+        // closing ARGUS means terminating ARGUS rather than merely hiding
+        // its primary surface while a sidecar keeps the process alive.
+
         _journalTimer.Stop();
+
+        LocationChanged -=
+            MainWindow_LocationChanged;
+
+        _isDevConsoleOpen =
+            false;
+
+        if (_devConsoleWindow is not null)
+        {
+            if (_devConsoleWindow.IsLoaded)
+            {
+                _devConsoleWindow.Close();
+            }
+
+            _devConsoleWindow =
+                null;
+        }
 
         if (_overlayControls is not null)
         {
@@ -244,6 +269,7 @@ public partial class MainWindow : Window
             _conversationInputOverlay.Close();
             _conversationInputOverlay = null;
         }
+
         _speechOutput.Dispose();
 
         base.OnClosed(e);
@@ -1028,6 +1054,10 @@ _judgementEngine.Evaluate(
                     autonomousExpression);
             }
         }
+
+        PresentExobiologyProgress(
+            observations,
+            currentState);
 
         var mergedBriefing =
             MergeBriefings(

@@ -15,7 +15,8 @@ namespace Argus.MissionControl.Presentation;
 public sealed record VisualResponse(
     VisualResponseKind Kind,
     VisualImportance Importance,
-    double Progress = 0.0)
+    double Progress = 0.0,
+    VisualSymbol Symbol = VisualSymbol.None)
 {
     public static VisualResponse None { get; } =
         new(

@@ -64,13 +64,15 @@ public static class VisualStateResolver
                 new VisualResponse(
                     VisualResponseKind.ProgressUpdate,
                     request.Importance,
-                    progress),
+                    progress,
+                    request.Symbol),
 
             VisualIntent.Completion =>
                 new VisualResponse(
                     VisualResponseKind.CompletionPulse,
                     request.Importance,
-                    1.0),
+                    1.0,
+                    request.Symbol),
 
             VisualIntent.Warning =>
                 new VisualResponse(
