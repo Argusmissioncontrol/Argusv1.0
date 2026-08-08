@@ -167,7 +167,7 @@ public partial class MainWindow
                 currentState.GenusType);
 
 
-        ArgusEye.ApplyVisualRequest(
+        _compositionEye.ApplyVisualRequest(
             new VisualRequest(
                 intent,
                 importance,
@@ -310,7 +310,7 @@ public partial class MainWindow
                 : 0.0;
 
 
-        ArgusEye.SetRetainedBiologicalProgress(
+        _compositionEye.SetRetainedBiologicalProgress(
             normalized);
 
 

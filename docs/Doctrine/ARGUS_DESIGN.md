@@ -757,35 +757,35 @@ The canonical sequence is:
 
 Offline
 
-â†“
+Ã¢â€ â€œ
 
 ARGUS establishes visual presence
 
-â†“
+Ã¢â€ â€œ
 
 Major structural rings rotate from deliberately misaligned positions
 
-â†“
+Ã¢â€ â€œ
 
 Mechanical assemblies index and lock into alignment
 
-â†“
+Ã¢â€ â€œ
 
 Calibration instrumentation resolves
 
-â†“
+Ã¢â€ â€œ
 
 Energy propagates inward through the instrument
 
-â†“
+Ã¢â€ â€œ
 
 A temporary centre bloom confirms successful activation
 
-â†“
+Ã¢â€ â€œ
 
 The centre returns to rest
 
-â†“
+Ã¢â€ â€œ
 
 ARGUS enters quiet readiness
 
@@ -846,23 +846,23 @@ Each completed sample should energize and retain one ring.
 
 Sample One
 
-â†“
+Ã¢â€ â€œ
 
 First ring retained
 
 Sample Two
 
-â†“
+Ã¢â€ â€œ
 
 Second ring retained
 
 Sample Three
 
-â†“
+Ã¢â€ â€œ
 
 Third ring retained
 
-â†“
+Ã¢â€ â€œ
 
 Completion bloom
 
@@ -1010,11 +1010,11 @@ Control.
 The relationship remains:
 
     established ARGUS meaning
-        ↓
+        â†“
     semantic visual request
-        ↓
+        â†“
     renderer
-        ↓
+        â†“
     Commander experience
 
 The renderer must not obtain authority by directly interpreting raw telemetry.
@@ -1040,3 +1040,84 @@ replacement proves both:
 2. materially superior live smoothness.
 
 A renderer migration succeeds only if the Commander still recognises ARGUS.
+
+<!-- CANONICAL_COMPOSITION_EYE -->
+
+---
+
+# Canonical Eye Rendering
+
+The active ARGUS Eye renderer is now the Microsoft Composition implementation.
+
+This is a rendering decision, not an identity change.
+
+The Eye remains ARGUS's visual identity.
+
+Mission Control remains a separate presentation/orchestration surface.
+
+The renderer must continue to consume established semantic meaning rather than
+inventing game truth.
+
+The legacy WPF Eye may remain temporarily as visual/reference evidence but is no
+longer the active Mission Control Eye.
+
+## Current hosting model
+
+The canonical Eye is presented through:
+
+- a native transparent Win32 host;
+- Windows App SDK `ContentIsland`;
+- `DesktopChildSiteBridge`;
+- `Microsoft.UI.Composition`.
+
+The host is an implementation mechanism.
+
+It carries no cognitive authority.
+
+## FIELD GUIDE visual law
+
+For biological sampling:
+
+> **Rings = process.**
+>
+> **Emitter = meaning.**
+
+Progress resolves inward:
+
+- 1 / 3 — outer ring;
+- 2 / 3 — outer + middle;
+- 3 / 3 — all three, then semantic resolution inward.
+
+Semantic biological green is distinct from cyan mechanical presence.
+
+The biological meaning rides the established Eye machinery rather than creating
+a second instrument.
+
+This relationship is known as:
+
+> **RIDING SHOTGUN**
+
+Remembered sample progress remains quiet.
+
+Fresh `ScanOrganic` evidence earns transient process animation.
+
+Persistent Knowledge is not fake current Activity.
+
+## Current accepted geometry note
+
+The innermost secondary mechanical assembly sits at radius `47`.
+
+Its companion fine hairline sits at radius `44`.
+
+The relationship is deliberate.
+
+Do not reintroduce the previous orphan guide at the old radius.
+
+## Readability
+
+The final Composition visual hierarchy was tuned to remain legible against both
+dark and light backgrounds while preserving restraint.
+
+Do not equalise every cyan line.
+
+Structural hierarchy and semantic dominance are intentional.

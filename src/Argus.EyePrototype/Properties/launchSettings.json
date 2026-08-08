@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Argus.EyePrototype (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Argus.EyePrototype (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

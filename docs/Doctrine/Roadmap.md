@@ -151,17 +151,17 @@ within that larger journey.
 Current arc:
 
     Observation
-        â†“
+        Ã¢â€ â€œ
     Understanding and Context
-        â†“
+        Ã¢â€ â€œ
     Judgement
-        â†“
+        Ã¢â€ â€œ
     Conversation and Voice
-        â†“
+        Ã¢â€ â€œ
     Memory expansion
-        â†“
+        Ã¢â€ â€œ
     Initiative
-        â†“
+        Ã¢â€ â€œ
     Companionship
 
 Current strategic priority:
@@ -245,17 +245,17 @@ inventing new architectural layers.
 The broad direction is:
 
     richer evidence
-        â†“
+        Ã¢â€ â€œ
     deeper Understanding and Context
-        â†“
+        Ã¢â€ â€œ
     stronger useful Knowledge and Memory
-        â†“
+        Ã¢â€ â€œ
     better Judgement
-        â†“
+        Ã¢â€ â€œ
     natural Conversation
-        â†“
+        Ã¢â€ â€œ
     trustworthy Initiative
-        â†“
+        Ã¢â€ â€œ
     emergent Companionship
 
 This is not a rigid implementation sequence.
@@ -280,7 +280,7 @@ That belongs to the active handover and backlog.
 
 ---
 
-# Capability I â€” Observation
+# Capability I Ã¢â‚¬â€ Observation
 
 ## Mission
 
@@ -334,7 +334,7 @@ available datum.
 
 ---
 
-# Capability II â€” Understanding
+# Capability II Ã¢â‚¬â€ Understanding
 
 ## Mission
 
@@ -396,7 +396,7 @@ doing, and what available evidence does and does not justify concluding.
 
 ---
 
-# Capability III â€” Memory
+# Capability III Ã¢â‚¬â€ Memory
 
 ## Mission
 
@@ -454,7 +454,7 @@ member rather than an assistant with amnesia.
 
 ---
 
-# Capability IV â€” Conversation
+# Capability IV Ã¢â‚¬â€ Conversation
 
 ## Mission
 
@@ -514,7 +514,7 @@ moment does not require words at all.
 
 ---
 
-# Capability V â€” Judgement
+# Capability V Ã¢â‚¬â€ Judgement
 
 ## Mission
 
@@ -574,7 +574,7 @@ The Commander trusts both ARGUS's interventions and his restraint.
 
 ---
 
-# Capability VI â€” Initiative
+# Capability VI Ã¢â‚¬â€ Initiative
 
 ## Mission
 
@@ -628,7 +628,7 @@ capable without taking ownership of the Commander's journey.
 
 ---
 
-# Capability VII â€” Companionship
+# Capability VII Ã¢â‚¬â€ Companionship
 
 ## Mission
 
@@ -701,21 +701,21 @@ The seven capabilities should reinforce one another.
 Examples:
 
     Better Observation
-        â†“
+        Ã¢â€ â€œ
     Better Understanding
-        â†“
+        Ã¢â€ â€œ
     Better Judgement
 
     Better Memory
-        â†“
+        Ã¢â€ â€œ
     Better Context
-        â†“
+        Ã¢â€ â€œ
     Better Conversation
 
     Better Judgement
-        â†“
+        Ã¢â€ â€œ
     Safer Initiative
-        â†“
+        Ã¢â€ â€œ
     Greater Trust
 
     Shared Memory
@@ -723,7 +723,7 @@ Examples:
     Consistent Personality
         +
     Natural Conversation
-        â†“
+        Ã¢â€ â€œ
     Companionship
 
 When a future capability exposes a weakness in an earlier one, strengthening
@@ -742,7 +742,7 @@ period of growth.
 It is deliberately more specific than the long-term Roadmap but less volatile
 than the engineering backlog.
 
-## 1 â€” Deepen Understanding and Context
+## 1 Ã¢â‚¬â€ Deepen Understanding and Context
 
 ARGUS has proven the basic semantic architecture.
 
@@ -762,7 +762,7 @@ Grow from real gameplay needs.
 
 ---
 
-## 2 â€” Expand Useful Knowledge and Evidence
+## 2 Ã¢â‚¬â€ Expand Useful Knowledge and Evidence
 
 ARGUS now has multiple established evidence paths.
 
@@ -784,7 +784,7 @@ Not every tagged source should be implemented.
 
 ---
 
-## 3 â€” Deepen Judgement
+## 3 Ã¢â‚¬â€ Deepen Judgement
 
 As Understanding becomes richer, ARGUS must become better at deciding what
 deserves attention.
@@ -807,7 +807,7 @@ This is necessary before broad autonomous initiative can become trustworthy.
 
 ---
 
-## 4 â€” Establish Natural Voice
+## 4 Ã¢â‚¬â€ Establish Natural Voice
 
 ARGUS already has a text conversation path.
 
@@ -832,7 +832,7 @@ It must not create a parallel assistant.
 
 ---
 
-## 5 â€” Grow Continuity into Memory
+## 5 Ã¢â‚¬â€ Grow Continuity into Memory
 
 Current exobiology persistence proves that meaningful knowledge can survive
 restarts.
@@ -854,7 +854,7 @@ have experienced together.
 
 ---
 
-## 6 â€” Earn Initiative
+## 6 Ã¢â‚¬â€ Earn Initiative
 
 Initiative follows stronger Understanding, Judgement and authority boundaries.
 
@@ -1105,3 +1105,75 @@ The Roadmap should always make three things obvious:
 The destination remains:
 
 > There is someone competent sitting beside the Commander.
+
+<!-- WAREHOUSE_FIRST_AND_CODEX_DIRECTION -->
+
+---
+
+# Established Development Method — Warehouse First
+
+Operation SCAVENGER has proven a productive implementation strategy:
+
+> **Do not reinvent solved peripheral engineering when mature, trustworthy
+> Elite Dangerous projects already demonstrate it.**
+
+ARGUS should actively mine mature projects for:
+
+- telemetry plumbing;
+- resilient acquisition patterns;
+- deterministic mechanics;
+- schemas;
+- datasets;
+- specialist domain knowledge;
+- audio/device handling;
+- execution infrastructure;
+- developer tooling.
+
+The useful material is adapted behind ARGUS-owned boundaries.
+
+The foreign application's cognition is not adopted.
+
+This distinction lets development effort concentrate on the thing that defines
+ARGUS:
+
+- Understanding;
+- Context;
+- Judgement;
+- Memory;
+- personality-bearing Expression;
+- bounded Initiative;
+- companionship.
+
+The practical rule is:
+
+> **Reuse solved plumbing. Spend invention on ARGUS.**
+
+---
+
+# Near Horizon — Operation CODEX
+
+The next near-horizon work is deeper Exobiology Understanding through:
+
+> **Operation CODEX / Exobiology Knowledge Audit**
+
+FIELD GUIDE proved confirmed sample identity, persistence and semantic
+presentation.
+
+The next maturity step is environmental and expedition understanding while
+preserving certainty.
+
+CODEX should establish provenance-backed biological specialist knowledge before
+additional taxonomy-dependent implementation proceeds.
+
+This continues the current strategic route:
+
+    deeper Knowledge
+        +
+    richer Context
+        ↓
+    better Understanding
+        ↓
+    better Judgement
+
+It does not replace the broader strategic priority of deepening Understanding
+and Judgement before broad Voice expansion.

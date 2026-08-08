@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Window
+    x:Class="Argus_EyePrototype.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="ARGUS Eye">
+
+    <!--
+        Operation TAKE THE SEAT
+
+        Production Eye surface.
+
+        No telemetry.
+        No cognition.
+        No test controls.
+        No status label.
+        No automatic semantic movie.
+
+        Mission Control owns orchestration.
+        Composition owns rendering.
+    -->
+
+    <Grid
+        x:Name="Root"
+        Background="Transparent">
+
+        <Grid
+            x:Name="EyeHost"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="Transparent"
+            Loaded="EyeHost_Loaded" />
+
+    </Grid>
+
+</Window>

@@ -83,6 +83,14 @@ public partial class MainWindow : Window
     private readonly JournalHistoryReader _journalHistoryReader;
 
     private CommanderBriefing? _lastBriefing;
+
+    // Operation TAKE THE SEAT:
+    //
+    // Mission Control owns the external Composition Eye lifecycle and sends
+    // it already-established semantic presentation meaning.
+    private readonly CompositionEyeBridge _compositionEye =
+        new();
+
     private OverlayControls? _overlayControls;
 
     private ConversationInputOverlay? _conversationInputOverlay;
@@ -199,15 +207,17 @@ public partial class MainWindow : Window
 
         Loaded += MainWindow_Loaded;
         LocationChanged += (_, _) =>
-{
-    PositionOverlayControls();
-    PositionConversationInputOverlay();
-};
+        {
+            PositionOverlayControls();
+            PositionConversationInputOverlay();
+            PositionCompositionEye();
+        };
 
         SizeChanged += (_, _) =>
         {
             PositionOverlayControls();
             PositionConversationInputOverlay();
+            PositionCompositionEye();
         };
 
         _journalTimer.Interval = TimeSpan.FromSeconds(2);
@@ -270,6 +280,12 @@ public partial class MainWindow : Window
             _conversationInputOverlay = null;
         }
 
+        // Composition Eye is a Mission Control-owned presentation sidecar.
+        // Closing ARGUS closes the Eye.
+
+        _compositionEye.Dispose();
+
+
         _speechOutput.Dispose();
 
         base.OnClosed(e);
@@ -306,33 +322,38 @@ public partial class MainWindow : Window
     }
     private async Task RunStartupEyeSequenceAsync()
     {
-        // Operation AWAKENING:
+        // Operation TAKE THE SEAT:
         //
-        // 1. Start mechanical initialization.
-        // 2. Allow all ring assemblies to align and lock.
-        // 3. Enter quiet Idle.
+        // Mission Control starts the external Composition renderer.
         //
-        // The startup containment bloom will be rebuilt separately.
-        // The preserved two-stage bloom now belongs to Operation DORMANCY.
+        // The Composition Eye owns its accepted one-shot boot choreography.
+        // Mission Control owns only process lifecycle, placement, visibility,
+        // and semantic presentation requests.
 
-        ArgusEye.ApplyVisualRequest(
-            new VisualRequest(
-                VisualIntent.Boot,
-                VisualImportance.Normal));
-
-        await Task.Delay(TimeSpan.FromSeconds(0.95));
-
-        await ArgusEye.PlayBootContainmentBloomAsync();
-
-        if (!IsLoaded)
+        try
         {
-            return;
-        }
+            await _compositionEye
+                .StartAsync(
+                    _windowHandle);
 
-        ArgusEye.ApplyVisualRequest(
-            new VisualRequest(
-                VisualIntent.Idle,
-                VisualImportance.Normal));
+
+            PositionCompositionEye();
+
+
+            _compositionEye.SetVisible(
+                !_isConversationMode);
+
+
+            AddDevDiagnostic(
+                "EYE",
+                "Composition renderer connected.");
+        }
+        catch (Exception exception)
+        {
+            AddDevDiagnostic(
+                "EYE",
+                $"Composition renderer failed to connect: {exception.Message}");
+        }
     }
 
 
@@ -340,56 +361,97 @@ public partial class MainWindow : Window
     {
         _isConversationMode =
             !_isConversationMode;
-        if (_isConversationMode &&
-     _isDevConsoleOpen)
+
+
+        if (
+            _isConversationMode &&
+            _isDevConsoleOpen)
         {
             _isDevConsoleOpen =
                 false;
 
+
             LocationChanged -=
                 MainWindow_LocationChanged;
+
 
             _devConsoleWindow?.Hide();
         }
 
-        ArgusEye.Visibility =
-    _isConversationMode
-        ? Visibility.Collapsed
-        : Visibility.Visible;
+
+        // -------------------------------------------------------------
+        // ENTERING CONVERSATION
+        //
+        // Hide the external Eye before changing the WPF presentation.
+        // -------------------------------------------------------------
+
+        if (_isConversationMode)
+        {
+            _compositionEye.SetVisible(
+                false);
+        }
+
+
+        // -------------------------------------------------------------
+        // ESTABLISH THE FINAL WPF LAYOUT FIRST
+        //
+        // EyeAnchor screen coordinates are meaningful only after these
+        // visibility changes have participated in layout.
+        // -------------------------------------------------------------
 
         IdentityPlate.Visibility =
             _isConversationMode
                 ? Visibility.Collapsed
                 : Visibility.Visible;
 
+
         ConversationPanel.Visibility =
             _isConversationMode
                 ? Visibility.Visible
                 : Visibility.Collapsed;
 
+
+        UpdateLayout();
+
+        EyeAnchor.UpdateLayout();
+
+
         if (_isConversationMode)
         {
             AddInitialConversationOpening();
 
-            // Operation FIRST CONTACT:
-            //
-            // Complete the MainWindow layout before positioning the hidden
-            // input overlay. This prevents Windows from painting one frame
-            // at the overlay's default location before it snaps into place.
 
-            UpdateLayout();
             ConversationPanel.UpdateLayout();
 
+
             PositionConversationInputOverlay();
+
 
             _conversationInputOverlay?.ShowInput();
         }
         else
         {
             _conversationInputOverlay?.HideInput();
-        }
 
+
+            // ---------------------------------------------------------
+            // RETURNING TO EYE
+            //
+            // Measure only AFTER Eye-mode layout is final, then reveal.
+            //
+            // This removes the stale chat-layout coordinate that
+            // previously shifted NEW EYES downward until the window was
+            // dragged.
+            // ---------------------------------------------------------
+
+            PositionCompositionEye();
+
+
+            _compositionEye.SetVisible(
+                true);
+        }
     }
+
 
     public void ToggleDevConsole()
     {
@@ -744,6 +806,64 @@ public partial class MainWindow : Window
                 DispatcherPriority.Background);
         }
     }
+    private void PositionCompositionEye()
+    {
+        if (
+            !IsLoaded ||
+            EyeAnchor.ActualWidth <= 0.0 ||
+            EyeAnchor.ActualHeight <= 0.0)
+        {
+            return;
+        }
+
+
+        Point topLeft =
+            EyeAnchor.PointToScreen(
+                new Point(
+                    0.0,
+                    0.0));
+
+
+        Point bottomRight =
+            EyeAnchor.PointToScreen(
+                new Point(
+                    EyeAnchor.ActualWidth,
+                    EyeAnchor.ActualHeight));
+
+
+        int x =
+            (int)Math.Round(
+                topLeft.X);
+
+
+        int y =
+            (int)Math.Round(
+                topLeft.Y);
+
+
+        int width =
+            Math.Max(
+                1,
+                (int)Math.Round(
+                    bottomRight.X -
+                    topLeft.X));
+
+
+        int height =
+            Math.Max(
+                1,
+                (int)Math.Round(
+                    bottomRight.Y -
+                    topLeft.Y));
+
+
+        _compositionEye.SetBounds(
+            x,
+            y,
+            width,
+            height);
+    }
+
     private void PositionOverlayControls()
     {
         if (_overlayControls is null)

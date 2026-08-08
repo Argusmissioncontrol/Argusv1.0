@@ -155,7 +155,7 @@ What matters is that each responsibility has a clear owner.
 
 ---
 
-# Room I — Perception
+# Room I â€” Perception
 
 Question:
 
@@ -366,7 +366,7 @@ Current live-proven contextual example:
     Observation: Embark
     +
     current State: InShip
-    ↓
+    â†“
     Situation: ReturnedToShip
 
 Context establishes circumstance.
@@ -416,7 +416,7 @@ mistaken for current BiologicalSampling activity.
 
 ---
 
-# Room II — Understanding
+# Room II â€” Understanding
 
 Question:
 
@@ -485,7 +485,7 @@ Intent remains subject to uncertainty.
 
 ---
 
-# Room III — Judgement
+# Room III â€” Judgement
 
 Question:
 
@@ -565,11 +565,11 @@ Sending an input is not proof that the intended action succeeded.
 Where possible:
 
     Judgement authorizes
-        ↓
+        â†“
     Execution performs
-        ↓
+        â†“
     Perception observes
-        ↓
+        â†“
     State confirms success or failure
 
 ARGUS should observe the result rather than assume that pressing a control
@@ -581,7 +581,7 @@ Do not create a large action framework prematurely.
 
 ---
 
-# Room IV — Expression
+# Room IV â€” Expression
 
 Question:
 
@@ -636,7 +636,7 @@ It is not authoritative game State.
 
 ---
 
-# Room V — Presentation
+# Room V â€” Presentation
 
 Question:
 
@@ -746,11 +746,11 @@ model and returned as though the model's answer were ARGUS's answer.
 The governing relationship is:
 
     ARGUS cognition
-        ↓
+        â†“
     established meaning and Judgement
-        ↓
+        â†“
     generative Expression
-        ↓
+        â†“
     Presentation
 
 A specialised model may assist another bounded responsibility when deliberately
@@ -804,19 +804,19 @@ Voice is a future communication/input capability.
 Its architectural direction is:
 
     Microphone
-        ↓
+        â†“
     Speech recognition
-        ↓
+        â†“
     Commander utterance
-        ↓
+        â†“
     ARGUS Understanding
-        ↓
+        â†“
     Judgement
-        ↓
+        â†“
     Expression / Communication
-        ↓
+        â†“
     Speech synthesis
-        ↓
+        â†“
     Speakers
 
 Speech recognition does not own Commander intent.
@@ -1002,7 +1002,7 @@ its meaning.
 For example:
 
     raw telemetry
-        ↓
+        â†“
     "Speak immediately"
 
 is invalid when no semantic interpretation or Judgement established that
@@ -1011,7 +1011,7 @@ communication was warranted.
 Likewise:
 
     language model output
-        ↓
+        â†“
     authoritative State mutation
 
 is invalid merely because the generated result sounds plausible.
@@ -1079,19 +1079,19 @@ be automated.
 ARGUS currently contains working pieces of the following broader loop:
 
     Elite Dangerous reality
-        ↓
+        â†“
     Journal / Status acquisition
-        ↓
+        â†“
     Perception / Observation
-        ↓
+        â†“
     authoritative State and persistent Knowledge
-        ↓
+        â†“
     Context / Understanding
-        ↓
+        â†“
     Judgement where applicable
-        ↓
+        â†“
     Communication
-        ↓
+        â†“
     Mission Control presentation
 
 This diagram describes current capability at a high level.
@@ -1177,3 +1177,66 @@ If the architecture disagrees with proven reality, examine the architecture.
 ARGUS exists to become one coherent crew member.
 
 The architecture exists to make that possible.
+
+<!-- NEW_EYES_CONTENT_ISLAND_ARCHITECTURE -->
+
+---
+
+# Composition Eye Presentation Boundary
+
+Operation NEW EYES established a concrete Presentation architecture.
+
+Mission Control remains the primary presentation/orchestration process for:
+
+- conversation;
+- diagnostics;
+- settings/controls;
+- Commander interaction;
+- semantic visual orchestration;
+- lifecycle ownership.
+
+The active Eye renderer now lives in the external `Argus.EyePrototype`
+presentation sidecar.
+
+Current responsibility path:
+
+    ARGUS-established semantic meaning
+        ↓
+    VisualRequest / retained process state
+        ↓
+    Mission Control
+        ↓
+    CompositionEyeBridge
+        ↓
+    presentation-only IPC
+        ↓
+    native ContentIsland host
+        ↓
+    Microsoft.UI.Composition Eye renderer
+
+The Eye sidecar owns:
+
+- rendering;
+- compositor animations;
+- transparent native hosting;
+- renderer-local visual choreography.
+
+It does not own:
+
+- Elite telemetry;
+- authoritative Commander State;
+- persistent Knowledge;
+- Understanding;
+- Context;
+- Judgement;
+- semantic Expression.
+
+Mission Control provides screen-space bounds and visibility.
+
+The sidecar does not derive gameplay meaning from those values.
+
+The legacy WPF Eye remains source/reference during the renderer transition but
+is not the active Mission Control Eye.
+
+This implementation proves the architectural principle that Presentation is
+replaceable without moving ARGUS cognition into the replacement technology.

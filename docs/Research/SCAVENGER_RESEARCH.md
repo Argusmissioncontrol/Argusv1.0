@@ -1,4 +1,4 @@
-# Operation SCAVENGER â€” Research & Salvage Manifest
+# Operation SCAVENGER Ã¢â‚¬â€ Research & Salvage Manifest
 
 ## Purpose
 
@@ -94,9 +94,9 @@ copyrightable implementation artifact, record:
 
 Current researched source licenses include:
 
-- EliteDangerousCore â€” Apache License 2.0;
-- COVAS:NEXT â€” MIT License;
-- ObservatoryCore â€” MIT License.
+- EliteDangerousCore Ã¢â‚¬â€ Apache License 2.0;
+- COVAS:NEXT Ã¢â‚¬â€ MIT License;
+- ObservatoryCore Ã¢â‚¬â€ MIT License.
 
 The applicable source repository must still be checked again at extraction time.
 
@@ -185,9 +185,9 @@ COVAS:NEXT remains especially valuable as a reference for:
 Its Status handling remains close to the desired ARGUS Perception boundary:
 
     raw Status.json
-        â†“
+        Ã¢â€ â€œ
     changed factual evidence
-        â†“
+        Ã¢â€ â€œ
     discrete observations
 
 Examples include concepts such as:
@@ -246,7 +246,7 @@ architecture.
 
 # Extracted Salvage
 
-## A1 â€” Exobiology Value Catalogue
+## A1 Ã¢â‚¬â€ Exobiology Value Catalogue
 
 **Original reference**
 
@@ -255,7 +255,7 @@ EDDiscovery:
 
 ### ARGUS use
 
-Adapt the proven Frontier species identifier â†’ base value dataset into an ARGUS-owned read-only catalogue.
+Adapt the proven Frontier species identifier Ã¢â€ â€™ base value dataset into an ARGUS-owned read-only catalogue.
 
 This provides deterministic exobiology valuation without requiring an external service.
 
@@ -269,7 +269,7 @@ ARGUS now owns an exobiology value catalogue behind its own boundary.
 
 ---
 
-## A2 â€” Organic Sampling Lifecycle Semantics
+## A2 Ã¢â‚¬â€ Organic Sampling Lifecycle Semantics
 
 **Original references**
 
@@ -283,9 +283,9 @@ COVAS:NEXT also provided useful reference behavior around transient organic scan
 Relevant organic sampling semantics include:
 
     Log
-        â†“
+        Ã¢â€ â€œ
     Sample
-        â†“
+        Ã¢â€ â€œ
     Analyse
 
 with explicit consideration for incomplete, abandoned, interrupted, or completed sequences.
@@ -312,7 +312,7 @@ ARGUS can preserve/reconstruct unfinished exobiology progress while avoiding the
 
 ---
 
-## A3 â€” Status.json Perception
+## A3 Ã¢â‚¬â€ Status.json Perception
 
 **Original references**
 
@@ -329,13 +329,13 @@ Status.json provides authoritative live telemetry that complements the journal.
 The COVAS:NEXT delta pattern aligned particularly well with ARGUS:
 
     Status.json snapshot
-        â†“
+        Ã¢â€ â€œ
     compare factual state
-        â†“
+        Ã¢â€ â€œ
     meaningful change
-        â†“
+        Ã¢â€ â€œ
     Observation
-        â†“
+        Ã¢â€ â€œ
     Understanding / Context
 
 Raw Status telemetry must not make Judgement decisions.
@@ -352,7 +352,7 @@ Status acquisition remains separate from Cognition.
 
 ---
 
-## A4 â€” Selected Hand-Item / Genetic Sampler Evidence
+## A4 Ã¢â‚¬â€ Selected Hand-Item / Genetic Sampler Evidence
 
 **Original references**
 
@@ -399,21 +399,21 @@ Unarmed does not independently prove another specialized activity.
 Verified scenarios include:
 
     ARGUS running
-    Unarmed â†’ Genetic Sampler â†’ Embark
-        â†“
+    Unarmed Ã¢â€ â€™ Genetic Sampler Ã¢â€ â€™ Embark
+        Ã¢â€ â€œ
     ReturnedToShip | Activity=BiologicalSampling
 
 and:
 
     ARGUS starts while already OnFoot
     Genetic Sampler already selected
-        â†“
+        Ã¢â€ â€œ
     ReturnedToShip | Activity=BiologicalSampling
 
 and:
 
-    OnFoot + Unarmed â†’ Embark
-        â†“
+    OnFoot + Unarmed Ã¢â€ â€™ Embark
+        Ã¢â€ â€œ
     ReturnedToShip | Activity=Idle
 
 This provides a substantially cleaner activity signal than inferring current activity from persistent unfinished ScanOrganic history.
@@ -424,9 +424,9 @@ This provides a substantially cleaner activity signal than inferring current act
 
 ---
 
-# Tagged Salvage â€” Available When Earned
+# Tagged Salvage Ã¢â‚¬â€ Available When Earned
 
-## A5 â€” NavRoute Parsing / Model Knowledge
+## A5 Ã¢â‚¬â€ NavRoute Parsing / Model Knowledge
 
 **Reference**
 
@@ -453,11 +453,11 @@ They must not directly decide dialogue.
 
 ### Status
 
-**TAGGED â€” NOT IMPLEMENTED**
+**TAGGED Ã¢â‚¬â€ NOT IMPLEMENTED**
 
 ---
 
-## A6 â€” Additional Elite Sidecars
+## A6 Ã¢â‚¬â€ Additional Elite Sidecars
 
 Potential sources include:
 
@@ -535,13 +535,13 @@ ARGUS must not fill that gap by inventing state.
 Future capability knowledge must distinguish:
 
     fact observed
-        â†“
+        Ã¢â€ â€œ
     source
-        â†“
+        Ã¢â€ â€œ
     observed-at time
-        â†“
+        Ã¢â€ â€œ
     current freshness / confidence
-        â†“
+        Ã¢â€ â€œ
     what may still truthfully be asserted
 
 A future bounded ship-capability projection may therefore preserve facts such
@@ -564,11 +564,11 @@ A historical Loadout value must not silently become permanent current truth.
 
 ### Status
 
-**TAGGED â€” IMPLEMENT ONLY WHEN EARNED**
+**TAGGED Ã¢â‚¬â€ IMPLEMENT ONLY WHEN EARNED**
 
 ---
 
-## A7 â€” Exobiology Colony Separation / Surface Distance
+## A7 Ã¢â‚¬â€ Exobiology Colony Separation / Surface Distance
 
 **Reference**
 
@@ -589,7 +589,7 @@ Conceptually:
     current latitude / longitude
         +
     body radius
-        â†“
+        Ã¢â€ â€œ
     deterministic surface distance
 
 This can support a future ARGUS fact such as:
@@ -650,7 +650,7 @@ The calculation does not decide communication.
 
 ### Status
 
-**TAGGED â€” NOT IMPLEMENTED**
+**TAGGED Ã¢â‚¬â€ NOT IMPLEMENTED**
 
 ---
 
@@ -661,13 +661,13 @@ The calculation does not decide communication.
 COVAS:NEXT demonstrates:
 
     authoritative journal event announces sidecar change
-        â†“
+        Ã¢â€ â€œ
     read corresponding sidecar
-        â†“
+        Ã¢â€ â€œ
     retry transient incomplete JSON if needed
-        â†“
+        Ã¢â€ â€œ
     require matching timestamp
-        â†“
+        Ã¢â€ â€œ
     combine evidence
 
 Its implementation only merges sidecar content when the sidecar timestamp
@@ -692,7 +692,7 @@ In particular:
     old historical journal event
         +
     today's current sidecar
-        â†“
+        Ã¢â€ â€œ
     DO NOT COMBINE merely because their filenames/types correspond
 
 This is preferable to blindly polling every Elite sidecar continuously or
@@ -779,16 +779,16 @@ entire event or killing ingestion.
 Potential ARGUS principle:
 
     known event / known schema
-        â†“
+        Ã¢â€ â€œ
     typed evidence
 
     known event / new Frontier field
-        â†“
+        Ã¢â€ â€œ
     preserve known evidence
     preserve unknown payload
 
     new event type
-        â†“
+        Ã¢â€ â€œ
     generic inspectable evidence
 
 ARGUS already preserves raw journal data at its current Observation boundary.
@@ -930,19 +930,19 @@ Voice plumbing is considered high-value future salvage because it can save subst
 Target architecture:
 
     Microphone
-        â†“
+        Ã¢â€ â€œ
     ISpeechToText
-        â†“
+        Ã¢â€ â€œ
     Commander utterance
-        â†“
+        Ã¢â€ â€œ
     ARGUS Understanding
-        â†“
+        Ã¢â€ â€œ
     State / Context / Judgement
-        â†“
+        Ã¢â€ â€œ
     ARGUS Communication
-        â†“
+        Ã¢â€ â€œ
     ITextToSpeech
-        â†“
+        Ã¢â€ â€œ
     Speakers
 
 Language-model assistance, where used, sits behind an ARGUS-owned replaceable boundary.
@@ -950,9 +950,9 @@ Language-model assistance, where used, sits behind an ARGUS-owned replaceable bo
 Conceptually:
 
     ARGUS
-      â†“
+      Ã¢â€ â€œ
     ILanguageModel
-      â†“
+      Ã¢â€ â€œ
     local or optional provider adapter
 
 Possible implementations may eventually include:
@@ -1039,9 +1039,9 @@ Desired behavior:
     ARGUS speaking
         +
     Commander begins speaking
-        â†“
+        Ã¢â€ â€œ
     stop/interrupt ARGUS speech
-        â†“
+        Ã¢â€ â€œ
     listen to Commander
 
 This is strongly aligned with ARGUS behaving like a crew member rather than a prerecorded announcement system.
@@ -1055,17 +1055,17 @@ This is strongly aligned with ARGUS behaving like a crew member rather than a pr
 Useful speech lifecycle:
 
     Queued
-        â†“
+        Ã¢â€ â€œ
     Speaking
-        â†“
+        Ã¢â€ â€œ
     Completed
 
 This can eventually drive actual ARGUS presentation state, including Eye behavior:
 
     Ready
-        â†“
+        Ã¢â€ â€œ
     Speaking
-        â†“
+        Ã¢â€ â€œ
     Ready
 
 The visual state should follow real playback state rather than merely the existence of generated text.
@@ -1158,7 +1158,7 @@ The following capabilities were discovered during SCAVENGER but have not earned 
 
 They are breadcrumbs, not commitments.
 
-## B1 â€” Body Exobiology Knowledge
+## B1 Ã¢â‚¬â€ Body Exobiology Knowledge
 
 Combine:
 
@@ -1172,16 +1172,16 @@ Potential question:
 
 ---
 
-## B2 â€” Unsold Exobiology Manifest
+## B2 Ã¢â‚¬â€ Unsold Exobiology Manifest
 
 Potential evidence model:
 
     ScanOrganic:Analyse
-        â†“
+        Ã¢â€ â€œ
     add analysed biological evidence
 
     SellOrganicData
-        â†“
+        Ã¢â€ â€œ
     reconcile sold records
 
 Verified future death/loss semantics must determine when vulnerable records are invalidated.
@@ -1192,25 +1192,25 @@ Potential question:
 
 ---
 
-## B3 â€” Exobiology Objective Continuity
+## B3 Ã¢â‚¬â€ Exobiology Objective Continuity
 
 Current sampling activity may stop while a broader exobiology objective survives transitions such as:
 
     walking
-        â†“
+        Ã¢â€ â€œ
     SRV
-        â†“
+        Ã¢â€ â€œ
     ship
-        â†“
+        Ã¢â€ â€œ
     relocation
-        â†“
+        Ã¢â€ â€œ
     landing
 
 This may eventually require an Objective concept distinct from CommanderActivity.
 
 ---
 
-## B4 â€” Exobiology Risk Judgement
+## B4 Ã¢â‚¬â€ Exobiology Risk Judgement
 
 Potential evidence:
 
@@ -1229,7 +1229,7 @@ ARGUS does.
 
 ---
 
-## B5 â€” Career / Lifetime Awareness
+## B5 Ã¢â‚¬â€ Career / Lifetime Awareness
 
 Potential facts include:
 
@@ -1244,7 +1244,7 @@ This may contribute to long-term crew awareness.
 
 ---
 
-## B6 â€” Financial Journey Ledger
+## B6 Ã¢â‚¬â€ Financial Journey Ledger
 
 Reconstruct expedition income/expenditure to support questions such as:
 
@@ -1254,7 +1254,7 @@ and eventual profitability awareness.
 
 ---
 
-## B7 â€” Destination / Route Understanding
+## B7 Ã¢â‚¬â€ Destination / Route Understanding
 
 Combine destination and NavRoute evidence for:
 
@@ -1265,11 +1265,11 @@ Combine destination and NavRoute evidence for:
 - contextual travel behavior
 
 ---
-## B8 â€” Danger / Condition Understanding
+## B8 Ã¢â‚¬â€ Danger / Condition Understanding
 
 ### Status
 
-**PARTIALLY EXTRACTED â€” MULTIPLE LIVE-PROVEN SLICES**
+**PARTIALLY EXTRACTED Ã¢â‚¬â€ MULTIPLE LIVE-PROVEN SLICES**
 
 Potential evidence includes:
 
@@ -1291,7 +1291,7 @@ act or remain silent.
 
 ---
 
-### Extracted capability â€” Low Fuel
+### Extracted capability Ã¢â‚¬â€ Low Fuel
 
 Operation COGNITION earned the first B8 extraction through an accepted safety
 judgement need.
@@ -1299,17 +1299,17 @@ judgement need.
 Current proven path:
 
     Status.json Low Fuel flag
-        â†“
+        Ã¢â€ â€œ
     StatusPerception
-        â†“
+        Ã¢â€ â€œ
     LowFuelWarning Observation
-        â†“
+        Ã¢â€ â€œ
     AutonomousAttentionResolver
-        â†“
+        Ã¢â€ â€œ
     Safety
-        â†“
+        Ã¢â€ â€œ
     Judgement
-        â†“
+        Ã¢â€ â€œ
     Interrupt / Guardian
 
 This path is regression tested and live verified.
@@ -1323,7 +1323,7 @@ Live validation confirmed:
 
 ---
 
-### Extracted capability â€” Bounded Deteriorating Condition
+### Extracted capability Ã¢â‚¬â€ Bounded Deteriorating Condition
 
 Live journal evidence established `HeatDamage` as a real operational event.
 
@@ -1332,11 +1332,11 @@ ARGUS subsequently earned one deliberately narrow deterioration rule:
     low fuel already active
         +
     first new HeatDamage
-        â†“
+        Ã¢â€ â€œ
     worsening operational situation
-        â†“
+        Ã¢â€ â€œ
     Safety
-        â†“
+        Ã¢â€ â€œ
     Interrupt / Guardian
 
 Current proven boundaries:
@@ -1354,7 +1354,7 @@ It is one scenario-driven relationship earned by Cognition.
 
 ---
 
-### Extracted capability â€” Overheating Onset
+### Extracted capability Ã¢â‚¬â€ Overheating Onset
 
 Live Elite evidence confirmed that Status provides a factual OverHeating flag.
 
@@ -1395,7 +1395,7 @@ Cooling resets the episode and allows later overheating to re-arm.
 
 ---
 
-### Extracted capability â€” Sustained Thermal Context
+### Extracted capability Ã¢â‚¬â€ Sustained Thermal Context
 
 Live experimentation showed that repeated `HeatWarning` events are not a
 reliable clock.
@@ -1411,15 +1411,15 @@ overheating episode.
 Current path:
 
     factual OverHeating active
-        â†“
+        Ã¢â€ â€œ
     ThermalConditionContext
-        â†“
+        Ã¢â€ â€œ
     elapsed time supplied by orchestration
-        â†“
+        Ã¢â€ â€œ
     current ARGUS sustained threshold reached
-        â†“
+        Ã¢â€ â€œ
     newly significant sustained ShipCondition
-        â†“
+        Ã¢â€ â€œ
     one renewed Crewmate communication judgement
 
 Current contextual threshold:
@@ -1554,14 +1554,14 @@ state.
 Elite's cockpit simulation may know that a module has malfunctioned while the
 public telemetry available to ARGUS still lacks an equivalent generic signal.
 
-#### Extended Thermal Experiment â€” 2026-08-05
+#### Extended Thermal Experiment Ã¢â‚¬â€ 2026-08-05
 
 A deliberate live overheating experiment produced a useful factual sequence:
 
     21:57:44Z  HeatWarning
-        â†“
+        Ã¢â€ â€œ
     prolonged unresolved overheating
-        â†“
+        Ã¢â€ â€œ
     21:59:29Z  HeatDamage
 
 Elapsed journal time:
@@ -1578,11 +1578,11 @@ warnings before the later `HeatDamage` event.
 This demonstrates a useful practical telemetry gap:
 
     overheating known
-        â†“
+        Ã¢â€ â€œ
     module deterioration may already be occurring internally
-        â†“
+        Ã¢â€ â€œ
     no generic public malfunction evidence identified
-        â†“
+        Ã¢â€ â€œ
     later HeatDamage provides new factual deterioration evidence
 
 Do not convert the observed cockpit percentages from this experiment into
@@ -1594,7 +1594,7 @@ The session-start `Loadout` also showed some pre-existing module damage, so the
 final module-health display must not be treated as though every lost percentage
 was caused by this one experiment.
 
-#### Candidate Future Thermal Extension â€” NOT IMPLEMENTED
+#### Candidate Future Thermal Extension Ã¢â‚¬â€ NOT IMPLEMENTED
 
 The new evidence supports researching one further temporal milestone without
 claiming hidden temperature severity.
@@ -1602,15 +1602,15 @@ claiming hidden temperature severity.
 Candidate:
 
     OverHeatingStarted
-        â†“
+        Ã¢â€ â€œ
     10 seconds
     SustainedOverHeating
-        â†“
+        Ã¢â€ â€œ
     approximately 30 seconds total
     PersistentOverHeating
-        â†“
+        Ã¢â€ â€œ
     one stronger unresolved-condition judgement
-        â†“
+        Ã¢â€ â€œ
     silence unless factual circumstances change
 
 The approximately 30-second value would be an ARGUS behavioral/contextual
@@ -1675,7 +1675,7 @@ Research evidence is not an implementation command.
 
 ---
 
-## B9 â€” Artemis Readiness Clue
+## B9 Ã¢â‚¬â€ Artemis Readiness Clue
 
 An Artemis suit may provide evidence of exobiology readiness or intention.
 
@@ -1687,7 +1687,7 @@ Readiness is not activity.
 
 ---
 
-## B10 â€” Smartwatch-Style Milestones
+## B10 Ã¢â‚¬â€ Smartwatch-Style Milestones
 
 Lifetime counters could support occasional earned observations such as:
 
@@ -1700,7 +1700,7 @@ These should remain restrained and context-sensitive.
 
 ---
 
-## B11 â€” Elite Sidecar Expansion
+## B11 Ã¢â‚¬â€ Elite Sidecar Expansion
 
 Status.json, NavRoute.json, Cargo, Backpack, ShipLocker, Modules and related sidecars form a possible broader ARGUS sensory system.
 
@@ -1708,7 +1708,7 @@ Add individual senses only when an accepted capability requires them.
 
 ---
 
-## B12 â€” Contextual Audio Presentation
+## B12 Ã¢â‚¬â€ Contextual Audio Presentation
 
 ARGUS may eventually alter subtle audio presentation according to communication medium or environment.
 
@@ -1746,13 +1746,13 @@ Sending an input is not proof that the intended action succeeded.
 Future pattern:
 
     Judgement authorizes action
-        â†“
+        Ã¢â€ â€œ
     Execution validates preconditions
-        â†“
+        Ã¢â€ â€œ
     Execution attempts control
-        â†“
+        Ã¢â€ â€œ
     Perception observes result
-        â†“
+        Ã¢â€ â€œ
     authoritative state verifies outcome
 
 Future ARGUS should distinguish at least:
@@ -1840,7 +1840,7 @@ This is conceptually different from querying an external universal knowledge ser
 
 It represents shared experience between ARGUS and the Commander.
 
-**PROMINENT FUTURE BREADCRUMB â€” NOT IMPLEMENTED**
+**PROMINENT FUTURE BREADCRUMB Ã¢â‚¬â€ NOT IMPLEMENTED**
 
 ---
 
@@ -1953,11 +1953,11 @@ Elite Dangerous problems.
 The governing distinction remains:
 
     authoritative live observation
-        ≠
+        â‰ 
     trusted specialist knowledge
-        ≠
+        â‰ 
     inference
-        ≠
+        â‰ 
     Judgement
 
 ARGUS owns the mind.
@@ -2002,13 +2002,13 @@ requirements.
 
 Current field knowledge supports genus-level search tendencies including:
 
-- Bacterium — flat lowlands, plains and smooth crater floors;
-- Aleoida — plains, shallow basins and low-gradient terrain;
-- Frutexa — rougher elevated, mountainous or rocky terrain;
-- Fungoida — elevated slopes and mountain terrain;
-- Osseus — rocky ridges, bumps and broken upthrust terrain;
-- Clypeus / Concha — crevices, cracks, trenches or mesa-associated terrain;
-- Tussock — broad distribution with species-specific environmental variation.
+- Bacterium â€” flat lowlands, plains and smooth crater floors;
+- Aleoida â€” plains, shallow basins and low-gradient terrain;
+- Frutexa â€” rougher elevated, mountainous or rocky terrain;
+- Fungoida â€” elevated slopes and mountain terrain;
+- Osseus â€” rocky ridges, bumps and broken upthrust terrain;
+- Clypeus / Concha â€” crevices, cracks, trenches or mesa-associated terrain;
+- Tussock â€” broad distribution with species-specific environmental variation.
 
 The Commander has personally encountered and field-validated the listed
 tendencies except Clypeus and Fungoida at this checkpoint.
@@ -2059,19 +2059,19 @@ Until then:
 Future Understanding should preserve biological certainty explicitly:
 
     possible
-        ↓
+        â†“
     predicted
-        ↓
+        â†“
     genus confirmed
-        ↓
+        â†“
     species confirmed
-        ↓
+        â†“
     variant confirmed
-        ↓
+        â†“
     sample complete
-        ↓
+        â†“
     sold
-        ↓
+        â†“
     shared history
 
 FSS / body evidence may establish biological interest.
@@ -2094,7 +2094,7 @@ Observatory Botanist remains a strong reference mine for the solved shape:
     current surface position
         +
     body radius
-        ↓
+        â†“
     deterministic surface distance
 
 Future ARGUS use can answer questions such as:
@@ -2119,23 +2119,23 @@ The existing exobiology value catalogue is specialist pre-sale knowledge.
 A future `SellOrganicData` capability should preserve the distinction between:
 
     expected / catalogue value
-        ≠
+        â‰ 
     actual authoritative sale evidence
 
 Useful future model:
 
     ScanOrganic:Analyse
-        ↓
+        â†“
     completed unsold finding
 
     SellOrganicData
-        ↓
+        â†“
     actual sold records
-        ↓
+        â†“
     actual value / bonus where Elite supplies it
-        ↓
+        â†“
     holdings reconciled
-        ↓
+        â†“
     Judgement
 
 The desired behaviour is not a transaction narrator.
@@ -2163,9 +2163,9 @@ Potential facts include:
 Future Memory should distinguish:
 
     Commander lifetime history
-        ≠
+        â‰ 
     current expedition
-        ≠
+        â‰ 
     ARGUS shared history
 
 A lifetime snapshot may seed ARGUS knowledge without replaying a decade of
@@ -2231,3 +2231,222 @@ Preserve:
 - restraint.
 
 The renderer must not acquire telemetry or Cognition ownership.
+
+<!-- SCAVENGER_A8_CODEX -->
+
+---
+
+# Established Salvage Method — Warehouse First
+
+Operation SCAVENGER has moved beyond being merely a research exercise.
+
+It has demonstrated a winning engineering method for ARGUS:
+
+> When another mature Elite Dangerous project has already solved commodity
+> plumbing or deterministic mechanics that ARGUS legitimately needs, inspect
+> it, verify it and adapt it rather than rediscovering the same engineering
+> from scratch.
+
+This applies especially to:
+
+- telemetry acquisition;
+- readers;
+- parsers;
+- Frontier schemas;
+- sidecars;
+- resilient file handling;
+- stable datasets;
+- deterministic calculations;
+- specialist Elite domain knowledge;
+- audio/device plumbing;
+- keybindings;
+- action/execution mechanics;
+- developer tooling.
+
+ARGUS does not prove ownership by rewriting solved plumbing unnecessarily.
+
+ARGUS proves ownership by preserving its own semantic and cognitive boundaries.
+
+Before adapting material:
+
+1. establish the ARGUS capability;
+2. establish legitimate evidence requirements;
+3. inspect mature implementations;
+4. verify actual source behaviour;
+5. verify freshness;
+6. verify licence/provenance;
+7. adapt behind an ARGUS-owned boundary;
+8. test;
+9. live validate assumptions that depend on Elite.
+
+Always preserve:
+
+    authoritative live evidence
+        ≠
+    trusted specialist knowledge
+        ≠
+    inference
+        ≠
+    Judgement
+
+Do not salvage foreign cognition.
+
+---
+
+# A8 — Exobiology Occurrence Conditions / Environmental Eligibility
+
+Status:
+
+**ACTIVE RESEARCH DIRECTION — NOT IMPLEMENTED**
+
+This item feeds:
+
+> **Operation CODEX / Exobiology Knowledge Audit**
+
+FIELD GUIDE established confirmed `ScanOrganic` identity and sampling progress.
+
+It did not establish the environmental occurrence catalogue required for richer
+exobiology Understanding.
+
+## Commander-supplied research seed
+
+`https://elite-dangerous.fandom.com/wiki/Category:Species`
+
+This source is a research lead.
+
+It is not automatically authoritative.
+
+## Research instructions
+
+Mine relevant biological pages for structured occurrence knowledge such as:
+
+- genus;
+- species;
+- required atmosphere;
+- body class;
+- gravity limits;
+- temperature limits/bands;
+- volcanism conditions;
+- star conditions;
+- nebula/regional requirements;
+- other occurrence restrictions;
+- genetic colony separation;
+- base value;
+- colour/variant conditions.
+
+Cross-reference findings against:
+
+- ARGUS's existing exobiology catalogue;
+- current journal / Frontier evidence;
+- EDDiscovery;
+- EliteDangerousCore;
+- Observatory / BioInsights-related specialist material where provenance and
+  licensing are sufficiently clear;
+- other mature maintained structured specialist data where appropriate.
+
+Where a newer maintained structured source and an older wiki summary disagree,
+do not silently choose.
+
+Record:
+
+- each source;
+- date/version when available;
+- exact disagreement;
+- confidence;
+- which evidence is preferred and why.
+
+Authoritative live game evidence outranks external derived sources.
+
+## Taxonomy warning
+
+Do not blindly promote a source's category count into ARGUS semantic taxonomy.
+
+For example:
+
+a list that appears to contain 21 biological categories does not itself prove
+that the Artemis Genetic Sampler has 21 distinct genus identities that belong
+in `ExobiologyGenus`.
+
+Determine whether entries represent:
+
+- sampler genera;
+- broader biological categories;
+- legacy Horizons biology;
+- Codex classification;
+- another grouping.
+
+Only then change ARGUS semantic vocabulary.
+
+## Certainty boundary
+
+Environmental eligibility is prediction evidence.
+
+It is not presence evidence.
+
+Valid future statement:
+
+> Conditions match Electricae.
+
+Invalid without stronger evidence:
+
+> Electricae is here.
+
+Preserve the ladder:
+
+    possible
+        ↓
+    predicted
+        ↓
+    genus confirmed
+        ↓
+    species confirmed
+        ↓
+    variant confirmed
+        ↓
+    sample complete
+        ↓
+    sold
+        ↓
+    shared history
+
+## CODEX output objective
+
+The desired result is not a giant prompt document.
+
+The desired result is structured, provenance-backed specialist Knowledge that
+ARGUS can consume deterministically or through bounded reasoning.
+
+Candidate record fields:
+
+    Genus
+    Species
+    Atmosphere
+    BodyType
+    GravityMin
+    GravityMax
+    TemperatureMin
+    TemperatureMax
+    Volcanism
+    StellarConditions
+    RegionalConditions
+    GeneticSeparation
+    BaseValue
+    VariantRules
+    Source
+    SourceVersionOrDate
+    Confidence
+    Notes
+
+No storage model is mandated yet.
+
+The research audit must earn the implementation shape.
+
+## Specific current research question
+
+Occurrence claims discussed during FIELD GUIDE included Electricae conditions
+such as atmosphere composition/body type/gravity restrictions.
+
+Treat these as research claims until cross-source validation establishes their
+reliability.
+
+Do not turn a plausible wiki condition into authoritative game truth.

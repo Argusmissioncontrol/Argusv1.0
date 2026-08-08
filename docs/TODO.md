@@ -2,366 +2,384 @@
 
 This document tracks accepted actionable engineering work.
 
-Completed historical phases belong in Git history, Session State and specialist
+Completed historical work belongs in Git history, Session State and specialist
 records rather than remaining forever in the active backlog.
 
-Deferred work must preserve both the reason for deferral and the condition for
-reconsideration.
+Deferred work must preserve:
+
+- why it is deferred;
+- what would cause reconsideration.
+
+Repository truth belongs in `SESSION_STATE.md`.
 
 ---
 
-# Current Checkpoint
+# PRIORITY 0 — OPERATION CODEX / BIO AUDIT
+Goal:
 
-Authoritative solution build:
+Turn exobiology specialist research into provenance-backed ARGUS knowledge
+without inventing certainty.
 
-**PASS / GIG**
+FIELD GUIDE is an implemented foundation.
 
-Authoritative Core regression suite:
+It is not the complete exobiology chapter.
 
-**172 / 172 GIG**
+Research seed:
 
-Current journal polling configuration:
+`https://elite-dangerous.fandom.com/wiki/Category:Species`
 
-**2 seconds**
+Audit the wiki/category pages for useful structured occurrence claims, then
+cross-reference them with:
 
-The current checkpoint contains:
+- current ARGUS code/data;
+- Frontier / live journal evidence where available;
+- EDDiscovery;
+- EliteDangerousCore;
+- Observatory / BioInsights-related material where provenance and licence are
+  sufficiently clear;
+- newer maintained specialist structured datasets where justified.
 
-- established autonomous cognition;
-- live-proven Development Voice;
-- FIELD GUIDE biological identity;
-- volatile exobiology death invalidation;
-- semantic biological process visuals;
-- genus-aware biological glyph vocabulary.
+Do not copy prose into prompts.
 
-The current FIELD GUIDE live test exposed a serious WPF Eye smoothness defect.
+Do not silently choose one source when sources conflict.
 
-That renderer defect prevents clean acceptance of the current live latency and
-3 / 3 genus-glyph experiment.
+Prefer:
 
----
+1. authoritative live/current game evidence;
+2. current well-maintained structured specialist evidence;
+3. older summaries / wiki material as research leads requiring validation.
 
-# Operation NEW EYES — NEXT
+Target structured fields:
 
-## Goal
+- genus;
+- species;
+- atmosphere;
+- body type;
+- gravity min/max;
+- temperature;
+- volcanism;
+- star / nebula / regional conditions;
+- other occurrence restrictions;
+- genetic separation;
+- base value;
+- colour / variant conditions;
+- provenance;
+- date/version;
+- confidence;
+- discrepancy notes.
 
-Give the canonical ARGUS Eye a rendering engine appropriate for long-running
-real-time animated presence beside Elite Dangerous.
+Required certainty separation:
 
-The Eye is ARGUS's visual identity.
+    possible
+        â†“
+    predicted
+        â†“
+    genus confirmed
+        â†“
+    species confirmed
+        â†“
+    variant confirmed
+        â†“
+    sample complete
+        â†“
+    sold
+        â†“
+    shared history
 
-WPF is an implementation detail.
+Environmental eligibility does not establish biological presence.
 
-## First bounded proof
-
-Reproduce only the accepted visual slice:
-
-- Ready / idle presence;
-- canonical ring geometry;
-- canonical accommodation motion;
-- canonical E2;
-- biological 1 / 3;
-- biological 2 / 3;
-- biological 3 / 3;
-- genus-aware completion glyph.
-
-Preferred candidate direction:
-
-- Windows App SDK / WinUI 3;
-- Microsoft Composition;
-- Win2D where custom accelerated 2D rendering earns its use.
-
-## Acceptance conditions
-
-The replacement proof must:
-
-1. remain smooth during real Elite gameplay;
-2. preserve accepted Eye identity;
-3. consume semantic `VisualRequest` / `VisualResponse`;
-4. contain no raw telemetry interpretation;
-5. contain no authoritative gameplay State;
-6. contain no Judgement;
-7. materially outperform the current live WPF Eye.
-
-Mission Control does not automatically require replacement.
-
-The current WPF Eye remains the visual reference until parity is proven.
-
----
-
-# Operation FIELD GUIDE — IMPLEMENTED / LIVE ACCEPTANCE PARTIAL
-
-Implemented:
-
-- confirmed genus State;
-- semantic `ExobiologyGenus`;
-- confirmed species;
-- confirmed variant;
-- authoritative 1 / 3, 2 / 3, 3 / 3 progress;
-- persistence of valid unfinished progress;
-- death invalidation of older volatile sampling;
-- post-resurrection newer ScanOrganic precedence;
-- semantic genus → visual glyph mapping;
-- generic biological fallback.
-
-Current live acceptance:
-
-- 1 / 3 observed;
-- 2 / 3 observed;
-- progression semantics functioned;
-- visible Eye stutter discovered;
-- current latency result contaminated;
-- clean genus-specific 3 / 3 live confirmation remains outstanding.
-
-Do not continue tuning WPF animation behaviour unless a specific small change is
-required to preserve the reference implementation.
+Do not implement a predicted organism as confirmed State.
 
 ---
 
-# Exobiology Expedition Understanding — AFTER NEW EYES
+# PRIORITY 1 — EXOBIOLOGY EXPEDITION UNDERSTANDING
+After the CODEX audit establishes trustworthy knowledge, select the smallest
+useful vertical slice.
 
-Continue vertically from established evidence.
+Unimplemented expedition layers include:
 
-Priority questions:
-
-1. What FSS evidence should ARGUS retain?
-2. What `SAASignalsFound` / DSS evidence establishes body biological knowledge?
-3. What is predicted versus confirmed?
-4. What body-level biological Knowledge should survive Activity transitions?
-5. How should unsold completed organics be represented?
-6. How should `SellOrganicData` reconcile the actual transaction?
-7. When is a sale worth autonomous acknowledgement?
-8. How should specialist terrain knowledge assist without inventing current
-   terrain?
-9. How should colony separation become useful contextual guidance?
-10. What belongs to expedition history versus lifetime Commander history?
+- FSS biological-interest evidence;
+- DSS / `SAASignalsFound`;
+- body-level biological Knowledge;
+- predicted candidate biology;
+- confirmed versus predicted identity;
+- unsold completed organics;
+- `SellOrganicData` transaction reconciliation;
+- expedition biological Memory;
+- useful biological Judgement;
+- restrained contextual Expression.
 
 Do not duplicate Elite's heatmap.
 
-Do not collapse genus certainty into species certainty.
-
-Do not add every exploration event merely because it exists.
+Do not create a universal exploration subsystem merely because events exist.
 
 ---
 
-# SCAVENGER — ACTIVE METHOD
+# BIOLOGICAL GLYPH CATALOGUE â€” DEFERRED PENDING CODEX
+
+Reason:
+
+Current external taxonomy/category claims are not yet sufficiently reconciled to
+justify blindly expanding ARGUS's semantic genus vocabulary.
+
+Reconsider when:
+
+CODEX has established the sampler taxonomy and provenance.
+
+Until then:
+
+- keep confirmed known mappings;
+- use generic biological fallback for unknown/unvalidated identities;
+- do not manufacture glyphs for questionable categories.
+
+Accepted visual examples include:
+
+- Bacterium;
+- Aleoida;
+- Cactoida;
+- Clypeus;
+- Electricae;
+- Fonticulua;
+- generic fallback.
+
+Possible later polish:
+
+increase biological resolution peak dwell to roughly 0.8â€“1.2 seconds if live
+experience still benefits.
+
+Not current priority.
+
+---
+
+# SCAVENGER â€” PERMANENT DEVELOPMENT METHOD
 
 Before rebuilding commodity Elite engineering:
 
-> **Search the warehouse.**
+> **SEARCH THE WAREHOUSE.**
 
-Useful salvage includes:
+Winning formula:
 
-- telemetry schemas;
-- parsers;
-- Status handling;
+1. ARGUS determines the capability it needs.
+2. Inspect legitimate Elite evidence.
+3. Search mature implementations and specialist data for solved plumbing.
+4. Verify behaviour, freshness, licence and provenance.
+5. Adapt only the useful mechanism behind an ARGUS-owned boundary.
+6. Keep foreign cognition out.
+7. Regression test.
+8. Live validate assumptions that depend on Elite.
+
+Good salvage:
+
+- telemetry readers;
+- schemas;
 - sidecars;
-- resilient file readers;
-- deterministic datasets;
-- mature domain knowledge;
-- colony-distance mechanics;
-- prediction mechanics;
-- voice / audio infrastructure;
-- dynamic keybindings;
-- action-confirmation patterns;
-- developer tools.
+- parsers;
+- deterministic mechanics;
+- stable datasets;
+- specialist Elite domain knowledge;
+- audio/device plumbing;
+- keybindings;
+- execution mechanics;
+- developer tooling.
 
-Distinguish:
+Do not reinvent known plumbing merely to make it "ours."
 
-    authoritative live evidence
-        ≠
-    trusted specialist knowledge
-        ≠
-    inference
-        ≠
-    Judgement
-
-When code or structured data is actually adapted:
-
-- verify source behaviour;
-- verify licence;
-- preserve provenance;
-- adapt behind ARGUS-owned boundaries.
-
-ARGUS owns the mind.
+ARGUS ownership comes from semantic responsibility and boundaries, not from
+rewriting every solved algorithm from scratch.
 
 ---
 
-# SCAVENGER Research Pins
+# SCAVENGER A8 â€” EXOBIOLOGY OCCURRENCE CONDITIONS
 
-## BioInsights
+Status:
 
-Research the mature exobiology intelligence associated with Observatory.
+**RESEARCH NEXT / NOT IMPLEMENTED**
 
-Potential value:
+Purpose:
 
-- body-condition predictions;
-- genus/species narrowing;
-- variant possibilities;
-- value ranges;
-- seen/sampled continuity.
+Establish environmental eligibility and occurrence knowledge suitable for CODEX.
 
-Do not copy datasets or implementation until source provenance and licensing are
-clear.
+Investigate:
 
-## Terrain Search Knowledge
+- atmosphere requirements;
+- body classes;
+- gravity limits;
+- temperature bands;
+- volcanism;
+- stellar / nebular / regional requirements;
+- genetic separation;
+- species and variant narrowing;
+- value data;
+- terrain-search heuristics.
 
-Trusted specialist field knowledge can improve exobiology search guidance.
+Important rule:
 
-Current useful genus-level tendencies include:
+    environment matches
+        â‰ 
+    organism confirmed present
 
-- Bacterium — flatter plains / lowlands;
-- Aleoida — flatter plains / shallow basins;
-- Frutexa — rough, elevated or mountainous terrain;
-- Fungoida — elevated / mountainous slopes;
-- Osseus — rocky ridges and broken ground;
-- Clypeus / Concha — crevices, trenches and mesa-associated terrain;
-- Tussock — broad distribution with species-dependent environmental variation.
-
-These are search heuristics.
-
-They do not prove an organism is present at the Commander's current position.
-
-Current-terrain observability remains a separate capability question.
-
-## Colony Separation
-
-Use mature Observatory / community research as a reference mine.
-
-Implement an ARGUS-owned deterministic surface-distance mechanic when the
-capability is earned.
-
-Validate the catalogue and mathematics independently before extraction.
+Preserve source provenance and certainty.
 
 ---
 
-# Career and Shared History — ACCEPTED FUTURE MEMORY DIRECTION
+# BODY-LEVEL BIOLOGICAL MEMORY â€” FUTURE
 
-Elite `Statistics` can seed or reconcile lifetime Commander totals.
+Potential questions:
 
-Potential useful facts include:
+- Have we visited this body before?
+- What biological signals did we observe?
+- What did we confirm?
+- What remains unresolved?
+- Did we sell those findings?
+- Did ARGUS and the Commander discover this together?
 
-- systems visited;
-- hyperspace jumps;
-- distance travelled;
-- planets scanned;
-- first footfalls;
-- walking distance;
-- exploration profit;
-- exobiology totals.
+Reconsider when CODEX and expedition Knowledge provide a stable semantic model.
 
-Do not build a vocal spreadsheet.
+---
 
-Use lifetime totals as context for restrained milestones and continuity.
+# COMMANDER / SHARED MEMORY â€” FUTURE
 
 Keep separate:
 
     Commander lifetime
-        ≠
+        â‰ 
     current expedition
-        ≠
-    ARGUS shared experience
+        â‰ 
+    ARGUS shared history
 
-ARGUS should only say "we" when the history actually belongs to both.
+Potential source:
+
+Elite `Statistics`.
+
+Do not turn Memory into a vocal spreadsheet.
+
+Reconsider when retained history improves Context, Judgement or companionship.
 
 ---
 
-# Elite Dangerous Operations — RESEARCH PIN
+# ELITE DANGEROUS OPERATIONS â€” RESEARCH PIN
 
-Treat Operations as an observability problem first.
+Status:
 
-Capture one real Operation and inspect legitimate Journal / Status / sidecar
-evidence around:
+**NOT IMPLEMENTED**
 
-- acceptance;
+First action must be an observability survey of a real Operation.
+
+Questions include:
+
+- acceptance evidence;
 - Runner / instance lifecycle;
-- stage changes;
-- objective changes;
+- stage/objective changes;
 - deployment;
-- death / redeployment;
-- completion / failure;
-- rewards.
+- death/redeployment;
+- success/failure;
+- reward evidence;
+- interaction with existing death/reconstruction assumptions.
 
-Special attention:
-
-> Does Operation defeat/redeployment affect current `Died` / `Resurrect`
-> assumptions?
-
-Target capability:
+Target:
 
 contextual operational awareness.
 
-Do not build an objective narrator or walkthrough bot.
+Do not build an objective walkthrough bot.
 
 ---
 
-# Development Voice — BROAD EXPANSION DEFERRED
+# RHINO / SURFACE MINING â€” RESEARCH PIN
 
-Current speech output is implemented and live proven.
+Status:
 
-Still deferred:
+**NOT IMPLEMENTED**
+
+Await testable gameplay evidence.
+
+Capture legitimate telemetry before designing architecture.
+
+Do not infer a mining model from assumptions.
+
+---
+
+# NAVROUTE â€” DEFERRED
+
+Status:
+
+**RESEARCH EXISTS / NOT IMPLEMENTED**
+
+Reason:
+
+Availability of plumbing does not itself create an ARGUS capability need.
+
+Reconsider when:
+
+route awareness provides a concrete gain to Understanding, Judgement, Memory or
+Commander experience.
+
+When earned, adapt mature NavRoute schema handling rather than rediscovering the
+format.
+
+---
+
+# BROAD VOICE â€” DEFERRED
+
+Development speech output is already proven.
+
+Deferred:
 
 - STT;
 - VAD;
 - wake word;
 - addressedness;
 - natural final TTS;
-- interruption / barge-in;
-- full speech lifecycle;
-- natural generative Expression;
-- broad conversational integration.
+- interruption;
+- barge-in;
+- broader conversation;
+- generative natural Expression.
 
-When Voice expands, the microphone is a sensor.
+Reason:
 
-It is not permission for a general-purpose chatbot fallback.
+deeper Understanding and Judgement remain the strategic priority.
 
----
-
-# General-Purpose Assistant Fallback — PROHIBITED
-
-ARGUS should eventually support broad natural conversation while remaining
-functionally ARGUS.
-
-Requests unrelated to:
-
-- Elite;
-- the shared journey;
-- ARGUS himself;
-- legitimate crew relationship conversation;
-
-must not silently fall through to a generic model answer.
-
-Example:
-
-> Give me a lasagna recipe.
-
-ARGUS may decline naturally and in character.
-
-The underlying language model must not appear through the character boundary.
-
-Brain first.
-
-Model last.
+Voice must not become a parallel generic assistant.
 
 ---
 
-# Ordering
+# NEW EYES FOLLOW-ONS â€” DEFERRED
 
-Current accepted order:
+Current Composition sidecar is accepted.
 
-    checkpoint
-        ↓
-    Operation NEW EYES
-        ↓
-    live renderer proof
-        ↓
-    clean FIELD GUIDE completion proof
-        ↓
-    Exobiology Expedition Understanding
-        ↓
-    deeper Context / Knowledge / Judgement
-        ↓
-    natural Voice as cognition earns it
-        ↓
-    broader Memory / Initiative
+Do not immediately build:
 
-No capability receives authority merely because implementation becomes possible.
+- two-way acknowledgement protocol;
+- renderer service abstraction;
+- elaborate packaging launcher;
+- global topmost behaviour;
+- another rendering framework;
+- Mission Control rewrite.
+
+Reconsider only when distribution, reliability or new presentation capability
+provides a concrete Gain Test result.
+
+The legacy WPF Eye may remain as reference/rollback source during the transition.
+
+Remove it only when that reference no longer provides practical value.
+
+---
+
+# ARCHITECTURAL DISCIPLINE
+
+For every proposed capability ask:
+
+1. What does the Commander gain?
+2. What evidence exists?
+3. Who owns the truth?
+4. Is this State, Knowledge, Context, Understanding, Judgement, Expression or
+   Presentation?
+5. Has somebody already solved the plumbing?
+6. Does a new abstraction actually earn its complexity?
+
+Truth outranks fluency.
+
+Unknown outranks invention.
+
+Capability never automatically grants authority.
+
+The Commander remains the protagonist.
