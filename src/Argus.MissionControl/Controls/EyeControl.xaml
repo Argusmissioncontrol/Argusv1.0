@@ -8,8 +8,8 @@
         ARGUS EYE — STRUCTURAL BASELINE
 
         The Eye is an instrument, not an animation.
-        Its centre remains intentionally empty while idle.
-        Future centre blooms are behaviour and must only appear when ARGUS
+        Its centre retains a faint operational emitter while online.
+        High-energy centre blooms are behaviour and must only appear when ARGUS
         is actively communicating, processing, or acknowledging an event.
     -->
 
@@ -57,15 +57,16 @@
 
     This is emitted light, not a physical object.
 
-    It remains completely invisible during Idle and may only be revealed
+    It remains separate from the faint operational emitter and is revealed
     by meaningful behaviour such as startup completion, listening,
     thinking, speaking, acknowledgement, completion, or alert states.
 
-    Do not convert this into a permanent bead, sphere, lens, or nucleus.
+    Do not convert this transient layer into the permanent operational core.
 -->
-            <Grid x:Name="CenterBloom"
-                  Width="28"
-                  Height="28"
+
+<Grid x:Name="CenterBloom"
+                  Width="34"
+                  Height="34"
                   HorizontalAlignment="Center"
                   VerticalAlignment="Center"
                   Opacity="0"
@@ -78,50 +79,446 @@
                                     ScaleY="0.65"/>
                 </Grid.RenderTransform>
 
-                <Grid.Background>
-                    <RadialGradientBrush
-                        Center="0.50,0.50"
-                        GradientOrigin="0.47,0.44"
-                        RadiusX="0.82"
-                        RadiusY="0.82">
 
-                        <!-- Optical saturation, not a visible white dot. -->
-                        <GradientStop Offset="0.00"
-                                      Color="#C8FFFFFF"/>
+                <!--
+                    EMITTER #849 - OPTICAL DIFFRACTION KERNEL
 
-                        <GradientStop Offset="0.10"
-                                      Color="#A8EFFFFF"/>
+                    This is not a ball.
 
-                        <GradientStop Offset="0.28"
-                                      Color="#7068E4FF"/>
+                    The broad halo is only emitted optical energy.
 
-                        <GradientStop Offset="0.50"
-                                      Color="#284ED4F2"/>
+                    The visible identity comes from two independent diffraction
+                    fields crossing at a tiny high-energy focal point.
+                -->
 
-                        <GradientStop Offset="0.72"
-                                      Color="#0848CBEA"/>
 
-                        <GradientStop Offset="1.00"
-                                      Color="#0048CBEA"/>
+                <!--
+                    Soft boot / energy backdrop.
 
-                    </RadialGradientBrush>
-                </Grid.Background>
+                    This keeps the visual family of the established boot bloom
+                    while avoiding a strong circular silhouette during Ready.
+                -->
+                <Ellipse x:Name="EmitterAmbientHalo"
+                         Width="28"
+                         Height="28"
+                         HorizontalAlignment="Center"
+                         VerticalAlignment="Center"
+                         Opacity="0.58">
 
-                <Grid.Effect>
-                    <DropShadowEffect
-                        Color="#73E9FF"
-                        BlurRadius="20"
-                        ShadowDepth="0"
-                        Opacity="0.88"/>
-                </Grid.Effect>
+                    <Ellipse.Fill>
+                        <RadialGradientBrush
+                            Center="0.50,0.50"
+                            GradientOrigin="0.47,0.44"
+                            RadiusX="0.84"
+                            RadiusY="0.84">
+
+                            <GradientStop Offset="0.00"
+                                          Color="#A8FFFFFF"/>
+
+                            <GradientStop Offset="0.10"
+                                          Color="#787DEBFF"/>
+
+                            <GradientStop Offset="0.26"
+                                          Color="#3859D7F4"/>
+
+                            <GradientStop Offset="0.54"
+                                          Color="#1049CBE8"/>
+
+                            <GradientStop Offset="1.00"
+                                          Color="#0049CBE8"/>
+
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+
+                    <Ellipse.Effect>
+                        <DropShadowEffect
+                            Color="#73E9FF"
+                            BlurRadius="15"
+                            ShadowDepth="0"
+                            Opacity="0.64"/>
+                    </Ellipse.Effect>
+
+                </Ellipse>
+
+
+                <!--
+                    Primary diffraction field.
+
+                    Long horizontal / vertical caustics.
+                    No closed silhouette.
+                -->
+                <Canvas x:Name="EmitterPlasmaFieldA"
+                        Width="34"
+                        Height="34"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Opacity="0"
+                        RenderTransformOrigin="0.5,0.5">
+
+                    <Canvas.CacheMode>
+                        <BitmapCache RenderAtScale="2"/>
+                    </Canvas.CacheMode>
+
+                    <Canvas.RenderTransform>
+                        <RotateTransform x:Name="EmitterPlasmaRotationA"
+                                         Angle="0"/>
+                    </Canvas.RenderTransform>
+
+
+                    <!-- Horizontal diffraction spike -->
+                    <Rectangle Canvas.Left="3.0"
+                               Canvas.Top="16.35"
+                               Width="28"
+                               Height="1.30"
+                               RadiusX="0.65"
+                               RadiusY="0.65">
+
+                        <Rectangle.Fill>
+                            <LinearGradientBrush
+                                StartPoint="0,0.5"
+                                EndPoint="1,0.5">
+
+                                <GradientStop Offset="0.00"
+                                              Color="#0073E9FF"/>
+
+                                <GradientStop Offset="0.28"
+                                              Color="#2673E9FF"/>
+
+                                <GradientStop Offset="0.44"
+                                              Color="#907DEEFF"/>
+
+                                <GradientStop Offset="0.50"
+                                              Color="#FFFFFFFF"/>
+
+                                <GradientStop Offset="0.56"
+                                              Color="#907DEEFF"/>
+
+                                <GradientStop Offset="0.72"
+                                              Color="#2673E9FF"/>
+
+                                <GradientStop Offset="1.00"
+                                              Color="#0073E9FF"/>
+
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+
+                    </Rectangle>
+
+
+                    <!-- Vertical diffraction spike -->
+                    <Rectangle Canvas.Left="16.35"
+                               Canvas.Top="5.0"
+                               Width="1.30"
+                               Height="24"
+                               RadiusX="0.65"
+                               RadiusY="0.65">
+
+                        <Rectangle.Fill>
+                            <LinearGradientBrush
+                                StartPoint="0.5,0"
+                                EndPoint="0.5,1">
+
+                                <GradientStop Offset="0.00"
+                                              Color="#0068E5FF"/>
+
+                                <GradientStop Offset="0.30"
+                                              Color="#2068E5FF"/>
+
+                                <GradientStop Offset="0.45"
+                                              Color="#806FEAFF"/>
+
+                                <GradientStop Offset="0.50"
+                                              Color="#E8FFFFFF"/>
+
+                                <GradientStop Offset="0.55"
+                                              Color="#806FEAFF"/>
+
+                                <GradientStop Offset="0.70"
+                                              Color="#2068E5FF"/>
+
+                                <GradientStop Offset="1.00"
+                                              Color="#0068E5FF"/>
+
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+
+                    </Rectangle>
+
+                </Canvas>
+
+
+                <!--
+                    Secondary diffraction field.
+
+                    Shorter diagonal caustics.
+
+                    It shifts against the primary field instead of spinning
+                    continuously around it.
+                -->
+                <Canvas x:Name="EmitterPlasmaFieldB"
+                        Width="34"
+                        Height="34"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Opacity="0"
+                        RenderTransformOrigin="0.5,0.5">
+
+                    <Canvas.CacheMode>
+                        <BitmapCache RenderAtScale="2"/>
+                    </Canvas.CacheMode>
+
+                    <Canvas.RenderTransform>
+                        <RotateTransform x:Name="EmitterPlasmaRotationB"
+                                         Angle="45"/>
+                    </Canvas.RenderTransform>
+
+
+                    <Rectangle Canvas.Left="7.0"
+                               Canvas.Top="16.55"
+                               Width="20"
+                               Height="0.90"
+                               RadiusX="0.45"
+                               RadiusY="0.45">
+
+                        <Rectangle.Fill>
+                            <LinearGradientBrush
+                                StartPoint="0,0.5"
+                                EndPoint="1,0.5">
+
+                                <GradientStop Offset="0.00"
+                                              Color="#006CE7FF"/>
+
+                                <GradientStop Offset="0.32"
+                                              Color="#286CE7FF"/>
+
+                                <GradientStop Offset="0.50"
+                                              Color="#B8E6FFFF"/>
+
+                                <GradientStop Offset="0.68"
+                                              Color="#286CE7FF"/>
+
+                                <GradientStop Offset="1.00"
+                                              Color="#006CE7FF"/>
+
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+
+                    </Rectangle>
+
+
+                    <Rectangle Canvas.Left="16.55"
+                               Canvas.Top="8.0"
+                               Width="0.90"
+                               Height="18"
+                               RadiusX="0.45"
+                               RadiusY="0.45">
+
+                        <Rectangle.Fill>
+                            <LinearGradientBrush
+                                StartPoint="0.5,0"
+                                EndPoint="0.5,1">
+
+                                <GradientStop Offset="0.00"
+                                              Color="#006CE7FF"/>
+
+                                <GradientStop Offset="0.32"
+                                              Color="#286CE7FF"/>
+
+                                <GradientStop Offset="0.50"
+                                              Color="#A8E6FFFF"/>
+
+                                <GradientStop Offset="0.68"
+                                              Color="#286CE7FF"/>
+
+                                <GradientStop Offset="1.00"
+                                              Color="#006CE7FF"/>
+
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+
+                    </Rectangle>
+
+                </Canvas>
+
+
+                <!--
+                    Idle acquisition glint.
+
+                    Normally invisible.
+
+                    During occasional operational accommodation it flashes
+                    briefly around the existing optical kernel.
+
+                    This is presentation-only activity and does not imply
+                    cognition, attention or an Elite event.
+                -->
+                <Grid x:Name="EmitterAcquisitionGlint"
+                      Width="30"
+                      Height="30"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Opacity="0"
+                      IsHitTestVisible="False"
+                      RenderTransformOrigin="0.5,0.5">
+
+                    <Grid.RenderTransform>
+                        <ScaleTransform x:Name="EmitterAcquisitionGlintScale"
+                                        ScaleX="0.84"
+                                        ScaleY="0.84"/>
+                    </Grid.RenderTransform>
+
+
+                    <!-- Top -->
+                    <Rectangle Width="1.0"
+                               Height="7.0"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Top"
+                               Margin="0,1.5,0,0"
+                               RadiusX="0.5"
+                               RadiusY="0.5">
+
+                        <Rectangle.Fill>
+                            <LinearGradientBrush
+                                StartPoint="0.5,1"
+                                EndPoint="0.5,0">
+
+                                <GradientStop Offset="0.00"
+                                              Color="#F0FFFFFF"/>
+
+                                <GradientStop Offset="0.35"
+                                              Color="#A873E9FF"/>
+
+                                <GradientStop Offset="1.00"
+                                              Color="#0073E9FF"/>
+
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+
+                    </Rectangle>
+
+
+                    <!-- Bottom -->
+                    <Rectangle Width="1.0"
+                               Height="7.0"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Bottom"
+                               Margin="0,0,0,1.5"
+                               RadiusX="0.5"
+                               RadiusY="0.5">
+
+                        <Rectangle.Fill>
+                            <LinearGradientBrush
+                                StartPoint="0.5,0"
+                                EndPoint="0.5,1">
+
+                                <GradientStop Offset="0.00"
+                                              Color="#E8FFFFFF"/>
+
+                                <GradientStop Offset="0.35"
+                                              Color="#9873E9FF"/>
+
+                                <GradientStop Offset="1.00"
+                                              Color="#0073E9FF"/>
+
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+
+                    </Rectangle>
+
+
+                    <!-- Left -->
+                    <Rectangle Width="7.0"
+                               Height="1.0"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               Margin="1.5,0,0,0"
+                               RadiusX="0.5"
+                               RadiusY="0.5">
+
+                        <Rectangle.Fill>
+                            <LinearGradientBrush
+                                StartPoint="1,0.5"
+                                EndPoint="0,0.5">
+
+                                <GradientStop Offset="0.00"
+                                              Color="#DFFFFFFF"/>
+
+                                <GradientStop Offset="0.35"
+                                              Color="#8C73E9FF"/>
+
+                                <GradientStop Offset="1.00"
+                                              Color="#0073E9FF"/>
+
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+
+                    </Rectangle>
+
+
+                    <!-- Right -->
+                    <Rectangle Width="7.0"
+                               Height="1.0"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Margin="0,0,1.5,0"
+                               RadiusX="0.5"
+                               RadiusY="0.5">
+
+                        <Rectangle.Fill>
+                            <LinearGradientBrush
+                                StartPoint="0,0.5"
+                                EndPoint="1,0.5">
+
+                                <GradientStop Offset="0.00"
+                                              Color="#F0FFFFFF"/>
+
+                                <GradientStop Offset="0.35"
+                                              Color="#A873E9FF"/>
+
+                                <GradientStop Offset="1.00"
+                                              Color="#0073E9FF"/>
+
+                            </LinearGradientBrush>
+                        </Rectangle.Fill>
+
+                    </Rectangle>
+
+                </Grid>
+
+                <!--
+                    Tiny saturated focal point.
+
+                    Deliberately diamond-shaped rather than another tiny ball.
+                -->
+                <Rectangle Width="2.1"
+                           Height="2.1"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Fill="#F4FFFFFF"
+                           Opacity="0.94"
+                           RenderTransformOrigin="0.5,0.5">
+
+                    <Rectangle.RenderTransform>
+                        <RotateTransform Angle="45"/>
+                    </Rectangle.RenderTransform>
+
+                    <Rectangle.Effect>
+                        <DropShadowEffect
+                            Color="#A0EFFFFF"
+                            BlurRadius="5"
+                            ShadowDepth="0"
+                            Opacity="0.82"/>
+                    </Rectangle.Effect>
+
+                </Rectangle>
 
             </Grid>
 
             <!--
-                The centre is deliberately blank.
+                The centre remains quietly energized while ARGUS is operational.
 
-                Do not add a permanent bead, sphere, nucleus, plasma body,
-                containment circle, or decorative glow here.
+                Do not turn the emitter into a permanent solid bead, sphere,
+                or decorative notification object.
 
                 Future centre light belongs to the behaviour layer and will be
                 created or revealed only for listening, thinking, speaking,

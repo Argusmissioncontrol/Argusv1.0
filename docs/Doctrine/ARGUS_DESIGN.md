@@ -894,3 +894,68 @@ In Idle:
 Every temporary behaviour must depart from Idle and return cleanly to it.
 
 Stillness communicates confidence.
+---
+
+# Canonical Eye Presence
+
+The ARGUS Eye has an established operational visual grammar.
+
+The Eye should appear continuously powered but not continuously expressive.
+
+## Mechanical Structure
+
+The surrounding ring assemblies represent machinery.
+
+They move as slow optical gimbals and accommodation systems.
+
+Stable does not mean static.
+
+Their motion should remain calm, asynchronous and mechanically precise rather
+than reading as a loading spinner.
+
+The dashed calibration ring represents a stabilised reference instrument.
+
+It may perform small tracking corrections and occasional servo re-indexing.
+
+It is not another continuously rotating gimbal.
+
+## Canonical Emitter
+
+The canonical central emitter is the E2 radial energy kernel.
+
+Its visual language remains circular and concentric so it belongs naturally
+inside the surrounding Eye architecture.
+
+The emitter contains visible luminous energy rather than presenting an empty
+ring, hard icon, star, cross or sprite-like silhouette.
+
+The same physical emitter persists across visual states.
+
+Boot does not introduce a separate emitter.
+
+Boot shows E2 igniting, forming its energy body, acquiring radial interference
+and containment, then settling into Ready.
+
+Ready shows restrained continuous power with occasional small energy
+accommodation.
+
+Speaking increases the energy of the same emitter rather than replacing it with
+a separate talking graphic.
+
+Future real speech cadence should be driven by the actual speech-output
+lifecycle rather than arbitrary fake timing.
+
+## Operational Pressure
+
+Future high-threat or combat presentation may make the emitter substantially
+more aggressive and internally turbulent.
+
+That future regime should preserve the recognisable E2 radial identity.
+
+Mechanical containment should remain precise while contained energy may become
+less stable as operational pressure rises.
+
+Presentation must consume ARGUS-owned semantic or behavioural visual intent.
+
+It must not infer combat, danger or significance independently from raw
+telemetry merely to trigger a more dramatic effect.

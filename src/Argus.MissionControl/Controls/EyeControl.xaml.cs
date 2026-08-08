@@ -123,24 +123,19 @@ public partial class EyeControl : UserControl
     }
     private void ApplyVisualResponse(VisualResponse response)
     {
-        // -------------------------------------------------------------------------
-        // Operation SEMANTICS
+        // Operation PRESENCE:
         //
-        // This method is the future entry point for temporary Eye reactions.
+        // Semantic meaning has already been established upstream.
         //
-        // Persistent state is handled through the State dependency property.
-        // Transient responses will eventually overlay that state without replacing
-        // it, then return control to the persistent presentation mode.
-        //
-        // No visual behaviour is implemented here yet.
-        // -------------------------------------------------------------------------
+        // EyeControl owns only how that accepted visual meaning appears.
 
         if (response.Kind == VisualResponseKind.None)
         {
             return;
         }
-    }
 
+        RenderVisualResponse(response);
+    }
     private void BuildGeneratedRings()
     {
         GeneratedRingLayer.Children.Clear();
@@ -170,9 +165,9 @@ public partial class EyeControl : UserControl
             energyScale: 3.00,
             segments:
             [
-                (18d, 82d),
-        (112d, 170d),
-        (212d, 330d)
+                (14.72d, 85.28d),
+        (109.03d, 172.97d),
+        (205.96d, 336.04d)
             ]);
 
         // Outer fragmented companion structure
@@ -182,9 +177,9 @@ public partial class EyeControl : UserControl
             brush: secondaryBrush,
             segments:
             [
-                (18d, 82d),
-        (112d, 170d),
-        (212d, 330d)
+                (14.72d, 85.28d),
+        (109.03d, 172.97d),
+        (205.96d, 336.04d)
             ]);
 
         // Outer companion ring
@@ -214,9 +209,9 @@ public partial class EyeControl : UserControl
     brush: primaryBrush,
     segments:
     [
-        (18d, 110d),
-        (145d, 198d),
-        (228d, 338d)
+        (13.29d, 114.71d),
+        (142.29d, 200.71d),
+        (222.37d, 343.63d)
     ]);
 
 
@@ -237,8 +232,8 @@ public partial class EyeControl : UserControl
             energyScale: 3.0,
             segments:
             [
-                (42d, 148d),
-        (188d, 320d)
+                (36.57d, 153.43d),
+        (181.24d, 326.76d)
             ]);
 
         // Secondary fragmented ring
@@ -248,8 +243,8 @@ public partial class EyeControl : UserControl
             brush: secondaryBrush,
             segments:
             [
-                (42d, 148d),
-            (188d, 320d)
+                (36.57d, 153.43d),
+            (181.24d, 326.76d)
             ]);
 
         // Hairline guide ring
@@ -1016,6 +1011,7 @@ alpha: 105);
         ToolTip = $"ARGUS Eye: {state}";
         ApplyRingHierarchy();
 
+        ApplyOperationalPresence(state);
         // Ensure the idle pulse is removed before applying the new state.
 
         switch (state)
@@ -1074,7 +1070,8 @@ alpha: 105);
                 SetScale(1.00);
                 break;
         }
-    }
+
+        ApplyCanonicalE2EmitterState(state);}
     private static void SetRingOpacity(
     IEnumerable<Path> ring,
     double opacity)
@@ -1472,6 +1469,17 @@ durationSeconds: 0.90);
         double beginSeconds,
         double durationSeconds)
     {
+        // CalibrationTickLayer is a 74 x 74 local instrument.
+        //
+        // Its one physical pivot is therefore 37,37.
+        //
+        // Keep RenderTransformOrigin neutral so we do not accidentally apply
+        // a second pivot and launch the calibration ring into low orbit.
+        CalibrationTickLayer.RenderTransformOrigin =
+            new Point(
+                0.0,
+                0.0);
+
         var rotation = new RotateTransform
         {
             CenterX = 37,
