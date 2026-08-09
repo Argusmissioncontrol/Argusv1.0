@@ -18,10 +18,10 @@ Repository truth belongs in `SESSION_STATE.md`.
 
 Goal:
 
-Turn exobiology specialist research into provenance-backed ARGUS Knowledge
-without inventing certainty.
+Turn exobiology specialist research and Frontier evidence into provenance-backed
+ARGUS Knowledge without inventing certainty.
 
-FIELD GUIDE is an implemented foundation.
+FIELD GUIDE remains an implemented foundation.
 
 It is not the complete exobiology chapter.
 
@@ -37,72 +37,78 @@ ARGUS preserves:
 - `SpeciesId`;
 - `VariantId`.
 
-LONG MEMORY carries valid unfinished biological identity.
-
-SECOND CHANCE invalidates volatile Commander-held unfinished identity.
-
-### CODEX II — Locale-independent semantic genus
+### CODEX II — locale-independent semantic genus
 
 **IMPLEMENTED / CHECKPOINTED**
 
-Known raw Frontier Odyssey genus identifiers now drive ARGUS semantic
-`ExobiologyGenus`.
+Known raw Odyssey genus identifiers drive `ExobiologyGenus`.
 
-Localized genus labels remain a narrow fallback.
+Localized genus labels are fallback evidence.
 
-Raw evidence outranks conflicting localized text.
+Legacy/xeno biology remains outside the Odyssey genus enum.
 
-Frontier's historical Clypeus identifier irregularity is handled explicitly.
+Newest specimen identity owns the reconstructed sampling snapshot.
 
-Radicoida raw identity remains Unknown until verified.
+### CODEX III — body biological survey Knowledge
 
-Legacy and xeno sampleable biology are not forced into the Odyssey genus enum.
+**IMPLEMENTED / CHECKPOINTED**
 
-Reverse reconstruction now prevents identity correlation failure:
+ARGUS now owns accumulated body-level biological survey Knowledge separately
+from Commander sample State.
 
-- newest valid `ScanOrganic` owns the biological snapshot;
-- older scans cannot donate unrelated missing identity fields.
+Body key:
 
-Unknown remains preferable to mixed historical truth.
+`SystemAddress + BodyID`
+
+`FSSBodySignals` may establish:
+
+- biological signal count.
+
+`SAASignalsFound` may establish:
+
+- biological signal count;
+- raw surveyed genus identifiers;
+- localized genus labels;
+- semantic Odyssey genus where CODEX II knows the mapping.
+
+Fact-level timestamps prevent stale replay from downgrading newer survey truth.
+
+World survey Knowledge is not invalidated by Commander death.
+
+Durable recovery across process restart remains unresolved.
 
 ## Remaining Priority 0 work
 
 Continue the provenance-backed biological dossier.
 
-Investigate and reconcile:
+Research / reconcile:
 
-- current sampleable biological identity catalogue;
-- legacy sampler semantics;
+- restart/lifetime recovery for body survey Knowledge;
 - Radicoida raw Frontier identity;
-- xeno / Thargoid sampler journal semantics;
-- atmosphere requirements;
-- body restrictions;
-- gravity / temperature;
-- volcanism;
-- stellar / nebular / regional conditions;
-- genetic colony separation;
-- species / variant constraints;
+- legacy sample hierarchy;
+- xeno / Thargoid sampler semantics;
+- body/environment occurrence constraints;
+- colony separation;
+- species/variant conditions;
 - current valuation;
+- `SellOrganicData` transaction reconciliation;
 - source provenance;
-- source freshness;
+- freshness;
 - confidence;
 - discrepancies.
 
-Current valuation data is not yet sufficiently reconciled for confident
-financial Judgement.
+FSS/DSS certainty must remain explicit:
 
-Environmental eligibility does not establish biological presence.
+- FSS signal count is biological interest;
+- DSS genus evidence is survey confirmation;
+- environmental compatibility is prediction;
+- `ScanOrganic` is specimen confirmation.
+
+Current valuation data is not sufficiently reconciled for confident autonomous
+financial Judgement.
 
 Biological glyph expansion remains downstream of morphology and identity
 reconciliation.
-
-Primary Commander-supplied research seed:
-
-`https://elite-dangerous.fandom.com/wiki/Category:Species`
-
-Continue cross-referencing mature warehouse and specialist sources.
-
-Do not copy prose into prompts.
 
 Do not silently reconcile conflicting sources.
 

@@ -2536,6 +2536,171 @@ This checkpoint does not authorize a universal exobiology database.
 
 ---
 
+# CODEX III Research Checkpoint - 2026-08-09
+
+CODEX III extracted the first body-level biological World Knowledge capability
+from FSS/DSS journal evidence.
+
+## Frontier evidence roles
+
+Research and live journal evidence support distinct responsibilities.
+
+### FSSBodySignals
+
+Provides body-level signal evidence.
+
+When a biological signal entry is present it can establish:
+
+- body identity;
+- biological signal count.
+
+This is authoritative evidence that the body has biological interest.
+
+It does not identify the biological genus.
+
+### SAASignalsFound
+
+Provides authoritative body-level surface-signal facts.
+
+For biological signals it may additionally provide:
+
+- raw genus identifiers;
+- localized genus names.
+
+This can establish survey-confirmed genus presence.
+
+It must not be interpreted as environmental prediction.
+
+It must also not automatically be interpreted as proof that a DSS mapping action
+occurred at that exact moment.
+
+### SAAScanComplete
+
+Represents the DSS mapping action.
+
+Keep this distinct from the world facts reported by `SAASignalsFound`.
+
+### ScanOrganic
+
+Represents specimen-level biological confirmation and Genetic Sampler progress.
+
+It remains Commander operational State rather than the body survey record.
+
+### SellOrganicData
+
+Represents transaction truth after biological data sale.
+
+Future valuation reconciliation should preserve `Value` and `Bonus` separately.
+
+## Stable body identity
+
+The journal consistently correlates body survey evidence using:
+
+`SystemAddress + BodyID`
+
+Body name remains useful human-facing context but is not the primary identity
+key.
+
+## CODEX III extraction
+
+ARGUS now owns a narrow body biological survey Knowledge component.
+
+It records:
+
+- body key;
+- body name;
+- biological signal count;
+- surveyed raw genus identities;
+- localized genus labels;
+- known semantic Odyssey genus;
+- independent observation timestamps for signal and genus facts.
+
+Unknown and legacy identities remain preserved without forced semantic coercion.
+
+## Freshness rule
+
+Review exposed a stale-replay hazard.
+
+Therefore CODEX III uses fact-level evidence freshness.
+
+Accepted rule:
+
+> Newer authoritative evidence may replace older evidence.
+>
+> Older evidence may not downgrade newer timestamped truth.
+>
+> Untimestamped evidence may establish a missing fact but may not overwrite an
+> already timestamped fact.
+
+FSS signal evidence and DSS genus evidence maintain independent observation
+times.
+
+Do not permanently union genus snapshots merely to avoid information loss.
+
+A genuinely newer authoritative survey snapshot may replace an older snapshot.
+
+## Persistence boundary
+
+The CODEX III implementation accumulates biological World Knowledge in the
+running service.
+
+It survives Commander death because death invalidates Commander-held sample
+state, not planetary facts.
+
+However:
+
+> durable recovery across ARGUS process restart is not yet implemented.
+
+Do not call the current in-memory capability durable lifetime Knowledge.
+
+The existing journal-history flow was built around recovering current operational
+state and latest organic context, not reconstructing every planetary survey ever
+observed.
+
+A broader journal or persistence solution must earn itself separately.
+
+## Evidence ladder
+
+Current working model:
+
+    biological interest
+        ↓
+    candidate predicted
+        ↓
+    genus survey-confirmed
+        ↓
+    specimen confirmed
+        ↓
+    species confirmed
+        ↓
+    variant confirmed
+        ↓
+    sample complete
+        ↓
+    sold
+        ↓
+    shared history
+
+Environmental suitability is weaker evidence than Frontier survey confirmation.
+
+## Open research
+
+Continue:
+
+- durable survey-Knowledge recovery;
+- Radicoida raw identifier verification;
+- legacy sampler semantics;
+- xeno / Thargoid sampler evidence;
+- environmental occurrence rules;
+- colony separation;
+- current valuation;
+- live `SellOrganicData` calibration;
+- morphology review and remaining glyph dossier work.
+
+This checkpoint does not authorize a universal exobiology database.
+
+---
+
 <!-- SCAVENGER_A8_CODEX -->
 
 ---

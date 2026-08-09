@@ -11,6 +11,9 @@ public class CommanderBriefingService
     private readonly CommanderStateReconstructor _reconstructor =
         new();
 
+    private readonly BiologicalSurveyKnowledge _biologicalSurveyKnowledge =
+        new();
+
 
     /// <summary>
     /// Operation STATE OWNERSHIP:
@@ -29,12 +32,44 @@ public class CommanderBriefingService
         _state;
 
 
+    /// <summary>
+    /// Operation CODEX III:
+    ///
+    /// Accumulated body-level biological survey Knowledge.
+    ///
+    /// This is deliberately separate from CommanderState because surveyed
+    /// world facts are not current Commander-held sampling state.
+    ///
+    /// Durable recovery across process restart remains a separate persistence
+    /// concern.
+    /// </summary>
+    public BiologicalSurveyKnowledge BiologicalSurvey =>
+        _biologicalSurveyKnowledge;
+
+
     public CommanderBriefing Build(
         IEnumerable<string> journalLines)
     {
+        IReadOnlyList<string> history =
+            journalLines as IReadOnlyList<string> ??
+            new List<string>(
+                journalLines);
+
+
+        // Operation CODEX III:
+        //
+        // World biological survey evidence is observed independently of
+        // Commander-held State reconstruction.
+        //
+        // Replaying overlapping history is safe and idempotent.
+
+        _biologicalSurveyKnowledge.Observe(
+            history);
+
+
         _state =
             _reconstructor.Reconstruct(
-                journalLines);
+                history);
 
 
         // Operation SECOND CHANCE:

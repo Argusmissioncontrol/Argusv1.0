@@ -31,72 +31,95 @@ Branch:
 
 Previous checkpoint:
 
-`d2a5367` - `feat: preserve Frontier biological identifiers`
+`0f60953` - `feat: resolve exobiology genus from Frontier identifiers`
 
 Current checkpoint:
 
-**OPERATION CODEX II — LOCALE-INDEPENDENT BIOLOGICAL IDENTITY**
+**OPERATION CODEX III — BODY BIOLOGICAL SURVEY KNOWLEDGE**
 
 Tracked repository state represented by this document:
 
-**CLEAN AFTER CODEX II CHECKPOINT COMMIT**
+**CLEAN AFTER CODEX III CHECKPOINT COMMIT**
 
-The exact commit hash is intentionally obtained from Git:
+The exact commit hash is obtained from Git:
 
 `git log -1 --oneline --decorate`
 
-CODEX II builds directly on CODEX I.
+CODEX III adds ARGUS-owned body-level biological World Knowledge.
 
-CODEX I preserved Frontier's raw biological identifiers:
+The authoritative body correlation key is:
 
-- `GenusId`;
-- `SpeciesId`;
-- `VariantId`.
+`SystemAddress + BodyID`
 
-CODEX II now uses known raw Frontier genus identifiers as the preferred
-authoritative evidence for ARGUS-owned semantic `ExobiologyGenus` resolution.
+Body names remain human-facing labels rather than the primary key.
 
-Localized genus text remains:
+Supported journal evidence:
 
-- Commander-facing evidence;
-- a narrow compatibility fallback when the raw identifier is unknown or absent.
+### `FSSBodySignals`
 
-Raw Frontier evidence outranks conflicting localized text.
+When Frontier explicitly reports a biological signal entry, ARGUS records:
 
-The known classic Odyssey genus identifiers are resolved without depending on
-English localization.
+- body identity;
+- body name when supplied;
+- biological signal count;
+- observation timestamp when supplied.
 
-The historical Frontier Clypeus identifier irregularity is deliberately
-supported alongside the corrected identifier.
+This establishes:
 
-Radicoida remains deliberately unresolved at the raw-ID mapping layer until
-CODEX verifies its actual Frontier machine identifier.
+**authoritative biological interest**
 
-Legacy sampleable biology and xeno / Thargoid biology are not coerced into the
-Odyssey `ExobiologyGenus` vocabulary.
+It does not establish genus identity.
 
-CODEX II also hardened reverse journal reconstruction.
+### `SAASignalsFound`
 
-The newest valid `ScanOrganic` event now owns the biological identity snapshot.
+ARGUS records:
 
-Older `ScanOrganic` events may not donate missing biological fields from a
-different organism.
+- body identity;
+- biological signal count when supplied;
+- raw Frontier genus identifiers;
+- localized genus labels;
+- known semantic `ExobiologyGenus` through CODEX II;
+- observation timestamp.
 
-Therefore:
+This establishes:
 
-    missing field
-        =
-    Unknown
+**survey-confirmed genus presence**
 
-not:
+It does not mean ARGUS inferred the biology from environment.
 
-    missing field
-        =
-    borrow unrelated historical truth
+It also does not by itself mean the Commander completed a DSS action at that
+moment.
 
-This prevents mixed / Franken-organism State.
+`SAAScanComplete` remains an action/event fact distinct from the world facts in
+`SAASignalsFound`.
 
-Presentation and the Composition Eye were not changed.
+CODEX III World Knowledge remains separate from:
+
+- `CommanderState`;
+- current Genetic Sampler progress;
+- current Commander Activity;
+- environmental prediction;
+- Presentation.
+
+Commander death does not erase observed planetary biological survey facts.
+
+Fact freshness is tracked independently.
+
+Newer FSS signal evidence may replace older FSS signal evidence.
+
+Newer DSS genus evidence may replace older DSS genus evidence.
+
+Older replay cannot downgrade newer timestamped knowledge.
+
+Untimestamped evidence may establish a missing fact but cannot overwrite newer
+timestamped truth.
+
+Durable recovery of all body survey Knowledge after ARGUS process restart is
+**not yet implemented**.
+
+The current CODEX III owner accumulates Knowledge within the running service.
+
+Restart/lifetime recovery remains a separate earned persistence problem.
 
 The intentional untracked audit artifact remains:
 
@@ -112,7 +135,7 @@ Current journal polling configuration:
 
 # Authoritative Validation
 
-Current CODEX II checkpoint validation:
+Current CODEX III checkpoint validation:
 
 **2026-08-09**
 
@@ -122,8 +145,8 @@ Solution build:
 
 Core regression suite:
 
-**197 total**
-**197 passed**
+**207 total**
+**207 passed**
 **0 failed**
 **0 skipped**
 
@@ -131,21 +154,25 @@ Core regression suite:
 
 **PASS**
 
-Validated CODEX foundations include:
+Validated CODEX III behaviour includes:
 
-- CODEX I raw `GenusId` / `SpeciesId` / `VariantId` preservation;
-- LONG MEMORY restoration;
-- SECOND CHANCE invalidation;
-- CODEX II raw genus-ID semantic resolution;
-- raw-ID precedence over localized genus text;
-- localization compatibility fallback;
-- historical Clypeus identifier compatibility;
-- unresolved Radicoida raw-ID restraint;
-- legacy/xeno exclusion from Odyssey semantic genus;
-- newest-event biological identity correlation;
-- prevention of older-scan Franken-organism back-fill.
+- FSS biological signal count acquisition;
+- DSS survey-confirmed genus acquisition;
+- `SystemAddress + BodyID` body correlation;
+- raw genus identity preservation;
+- CODEX II semantic genus resolution;
+- legacy identity preservation without Odyssey coercion;
+- repeated survey replay idempotence;
+- World Knowledge / CommanderState separation;
+- survival of body survey Knowledge across Commander death;
+- independent fact-level freshness;
+- stale FSS replay rejection;
+- stale DSS replay rejection;
+- newer authoritative survey replacement;
+- untimestamped evidence restraint.
 
-No Presentation or renderer implementation changed in CODEX II.
+CODEX III does not yet claim durable body-survey recovery across ARGUS process
+restart.
 
 ---
 
@@ -589,84 +616,75 @@ Prediction and confirmation must remain separate.
 
 Status:
 
-**CODEX I AND CODEX II IMPLEMENTED**
+**CODEX I, CODEX II AND CODEX III IMPLEMENTED**
 
 Operation CODEX remains Priority 0.
 
 It is not complete.
 
-## CODEX I
+## CODEX I — raw specimen identity
 
-Completed capability:
-
-> Preserve Frontier biological machine identity.
-
-ARGUS retains:
+ARGUS preserves Frontier:
 
 - `GenusId`;
 - `SpeciesId`;
 - `VariantId`.
 
-Those identifiers survive the existing valid unfinished-sampling LONG MEMORY
-boundary and are invalidated by SECOND CHANCE with volatile Commander-held
-sampling state.
+LONG MEMORY carries valid unfinished Commander-held biological sampling state.
 
-## CODEX II
+SECOND CHANCE invalidates that volatile state after death.
 
-Completed capability:
+## CODEX II — locale-independent semantic genus
 
-> Resolve known Odyssey semantic genus identity from locale-independent
-> Frontier evidence.
+Known Frontier raw Odyssey genus IDs drive semantic `ExobiologyGenus`.
 
-Known raw Frontier genus identifiers now drive `ExobiologyGenus`.
+Localized names remain narrow compatibility fallback / display evidence.
 
-Localized labels are fallback / display evidence rather than the preferred
-identity key.
+Raw identity outranks conflicting localized text.
 
-The resolver deliberately preserves Frontier identifier irregularities when
-real evidence demonstrates them.
+Legacy and xeno biology are not coerced into the Odyssey genus vocabulary.
 
-The resolver deliberately does not manufacture mappings for unresolved newer
-biology.
+The newest valid `ScanOrganic` owns its biological snapshot.
 
-Legacy and xeno biology remain outside `ExobiologyGenus` until their actual
-semantic model is earned.
+Older scans cannot donate mismatched missing fields.
 
-Reverse reconstruction also now preserves biological correlation:
+## CODEX III — body biological survey Knowledge
 
-> the newest biological event owns its snapshot.
+ARGUS now owns accumulated body-level biological survey facts separately from
+Commander sample State.
 
-Older scans cannot back-fill missing fields from another organism.
+`FSSBodySignals` can establish:
 
-## Current CODEX research boundary
+- biological signal count.
 
-Still unresolved or insufficiently reconciled:
+`SAASignalsFound` can establish:
 
-- the raw Frontier genus identifier for Radicoida;
-- complete current legacy sampler identity semantics;
-- actual `ScanOrganic` journal shapes for relevant xeno / Thargoid biology;
-- current base-value authority;
-- newer/changed valuations;
-- colony separation for unresolved newer biology;
-- full environmental occurrence rules;
-- fact-level provenance, freshness and discrepancy representation;
-- the smallest specialist-Knowledge model that should consume the reconciled
-  dossier.
+- biological signal count;
+- raw surveyed genus identities;
+- localized genus names;
+- known semantic genus identities.
 
-Environmental eligibility remains prediction evidence.
+Bodies are keyed by:
 
-It is not biological confirmation.
+`SystemAddress + BodyID`
 
-Current value data must not yet drive confident autonomous financial Judgement
-as though it were guaranteed current truth.
+World Knowledge survives Commander death.
 
-Preserve the certainty ladder:
+Fact-level timestamps protect Knowledge against stale journal replay.
 
-    possible
+The current service does not yet claim durable cross-process persistence.
+
+## Evidence ladder
+
+The working biological certainty model is now:
+
+    biological interest
         ↓
-    predicted
+    candidate predicted
         ↓
-    genus confirmed
+    genus survey-confirmed
+        ↓
+    specimen confirmed
         ↓
     species confirmed
         ↓
@@ -677,6 +695,28 @@ Preserve the certainty ladder:
     sold
         ↓
     shared history
+
+Environmental CODEX rules may later create candidate predictions.
+
+They must not overwrite or compete with stronger Frontier survey evidence.
+
+## Remaining CODEX work
+
+Continue research and reconciliation around:
+
+- verified Radicoida raw Frontier identity;
+- legacy sampleable biological hierarchy;
+- xeno / Thargoid `ScanOrganic` semantics;
+- full body/environment occurrence rules;
+- genetic colony separation;
+- current valuation;
+- actual `SellOrganicData` reconciliation;
+- fact-level provenance and freshness;
+- durable cross-restart survey Knowledge;
+- morphology validation before the broad glyph batch.
+
+Current value data must not yet drive confident autonomous financial Judgement
+as though it were guaranteed transaction truth.
 
 ---
 
@@ -834,34 +874,40 @@ Continue:
 
 > **Operation CODEX / BIO AUDIT — PHASE 2**
 
-CODEX I and CODEX II are checkpointed foundations.
+CODEX I through III are checkpointed foundations.
 
-The next action is research, not another speculative framework.
+The next work should deepen biological Knowledge without prematurely building a
+universal database.
 
-Continue the provenance-backed biological dossier with emphasis on the
-unresolved edges:
+Immediate research / design priorities:
 
-1. verify Radicoida's real raw Frontier identity if available;
-2. obtain or locate real journal evidence for legacy and xeno biological
-   sampling semantics;
-3. reconcile current colony-separation knowledge;
-4. audit valuation freshness against maintained sources and actual future
-   `SellOrganicData` evidence;
-5. continue environment / occurrence provenance;
-6. finish morphology validation before the broad glyph batch.
+1. determine the smallest correct recovery path for body biological survey
+   Knowledge across an ARGUS restart;
+2. verify Radicoida's exact raw Frontier journal identity;
+3. obtain real legacy and xeno biological sampling journal evidence;
+4. continue colony-separation and environmental occurrence reconciliation;
+5. reconcile exobiology valuation against maintained sources;
+6. use the Commander's eventual `SellOrganicData` event as live transaction
+   calibration;
+7. continue morphology validation before the remaining glyph batch.
+
+Keep FSS/DSS evidence distinct:
+
+- `FSSBodySignals` = body biological interest;
+- `SAASignalsFound` = body survey facts;
+- `SAAScanComplete` = mapping action;
+- `ScanOrganic` = specimen/sample confirmation;
+- `SellOrganicData` = transaction truth.
 
 Do not expand `ExobiologyGenus` merely because something is sampleable.
 
 Do not invent unresolved raw identifiers.
 
-Do not begin the occurrence database until the dossier earns its smallest useful
-Knowledge representation.
-
 Do not begin broad Voice.
 
 Do not implement NavRoute.
 
-Do not reopen NEW EYES unless a concrete presentation defect is discovered.
+Do not reopen NEW EYES without a concrete presentation defect.
 
 ---
 
