@@ -3775,3 +3775,168 @@ transient active process animation.
 These field results validate the current deterministic RANGE mechanism.
 
 They do not automatically create biological Judgement or dialogue.
+
+
+<!-- SCAVENGER_SURVEY_FIELD_2026_08_09 -->
+
+---
+
+# Survey / Sampler Field Evidence Addendum - 2026-08-09
+
+This addendum records direct Commander field evidence obtained during the live
+biological-survey Understanding continuation.
+
+It is evidence/provenance.
+
+It does not grant Judgement or communication authority.
+
+## Live FSS biological survey Understanding
+
+Live:
+
+`FSSBodySignals`
+
+for:
+
+`Wregoe YZ-J b52-1 2 a`
+
+established:
+
+- SystemAddress `2870784632257`
+- BodyID `25`
+- Biological count `1`
+
+A later fresh system produced multiple independent live biological FSS updates
+including bodies with different BodyIDs and counts.
+
+The strongest repeated live example included:
+
+`Wregoe NX-E c26-5 1 f`
+
+with:
+
+`BiologicalSignals=4`
+
+ARGUS emitted fresh survey Understanding immediately while
+CurrentBodyId remained unknown.
+
+Therefore:
+
+remote biological survey target
+    !=
+Commander current body
+
+This boundary is live validated.
+
+## Live DSS genus Understanding
+
+For the same live survey sequence:
+
+`SAAScanComplete`
+
+and:
+
+`SAASignalsFound`
+
+were observed as distinct Frontier events.
+
+`SAAScanComplete` established the DSS mapping action and supplied:
+
+- BodyID
+- ProbesUsed
+- EfficiencyTarget
+
+`SAASignalsFound` established the resulting surface-signal/genus World facts.
+
+For:
+
+`Wregoe NX-E c26-5 1 f`
+
+live DSS confirmation supplied four genera:
+
+- Bacterium
+- Stratum
+- Tubus
+- Tussock
+
+ARGUS produced fresh survey Understanding before orbit break.
+
+Later body-local evidence / SupercruiseExit established the Commander current
+body, after which CurrentBodyBiologyUnderstanding correctly joined that State
+with the earlier survey Knowledge.
+
+Evidence rule reinforced:
+
+DSS mapping action
+    !=
+survey-confirmed world facts
+    !=
+Commander physical locality
+
+## Manual Genetic Sampler burn/discard observability
+
+A dedicated live experiment was performed while an unfinished sample was
+retained.
+
+The Commander manually burned/discarded the cartridge and deliberately did not
+scan a replacement organism.
+
+Observed burn window:
+
+- no journal event;
+- no meaningful `Status.json` sampler-content/reset field;
+- Status retained selected Genetic Sampler identity;
+- ordinary changing fields such as timestamp/temperature did not establish a
+  cartridge transition;
+- no other standard Elite sidecar update supplied authoritative empty-cartridge
+  evidence.
+
+Follow-up community/project research did not identify a reliable authoritative
+burn/reset signal.
+
+Current evidence conclusion:
+
+ARGUS cannot authoritatively observe manual sampler discard through the known
+legitimate telemetry path.
+
+Do not infer empty state from elapsed time or input alone.
+
+A later fresh `ScanOrganic:Log` remains authoritative evidence of a new sampling
+cycle.
+
+## Broader survey research roster
+
+The successful biological bridge demonstrates the need to preserve additional
+explicit Elite survey truth when a concrete capability earns it.
+
+Research/implementation candidates include:
+
+- system survey progress / body and non-body counts;
+- body FSS signal categories including geological evidence;
+- non-body FSS signal discoveries / USS / distress-type evidence;
+- NavBeacon/system survey evidence;
+- normal star/planet/moon/ring scan facts;
+- DSS mapping action facts;
+- DSS body/ring signal facts;
+- human/surface signal categories where supplied;
+- mining/ring signal results where supplied;
+- asteroid/ring/body survey semantics.
+
+Do not collapse these into one universal survey bucket merely because they are
+all discovered while exploring.
+
+Preserve the scope of the evidence Frontier actually supplies.
+
+## Morphology research aid
+
+The Commander-supplied Species research seed:
+
+`https://elite-dangerous.fandom.com/wiki/Category:Species`
+
+is also useful as a visual morphology reference for the remaining FIELD GUIDE
+glyph catalogue.
+
+Use it as research inspiration/cross-reference.
+
+Do not treat the page artwork as ARGUS-owned artwork or live authoritative
+telemetry.

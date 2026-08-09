@@ -175,3 +175,61 @@ destructive live operational validation remains deliberately deferred.
 
 This competency demonstrates bounded temporal understanding and communication
 discipline from real operational evidence.
+
+
+<!-- CORTEX_SURVEY_UNDERSTANDING_2026_08_09 -->
+
+---
+
+# Biological Survey Understanding Field Checkpoint - 2026-08-09
+
+Status:
+
+**IMPLEMENTED / REGRESSION TESTED / LIVE RUNTIME ACCEPTED**
+
+ARGUS now possesses a fresh biological-survey Understanding path.
+
+The established pattern is:
+
+fresh journal Observation
+    +
+already accepted BiologicalSurveyKnowledge
+    ->
+BiologicalSurveyUpdateUnderstanding
+
+Freshness and truth remain separate responsibilities.
+
+Observation establishes:
+
+> this survey event just happened
+
+BiologicalSurveyKnowledge establishes:
+
+> these are the accepted body biological facts
+
+The resolver does not require or mutate CurrentBodyId.
+
+Accepted live FSS meaning:
+
+`FSSBodySignals`
+    ->
+body has N biological signals
+
+Accepted live DSS meaning:
+
+`SAASignalsFound`
+    ->
+survey-confirmed genus identities for that body
+
+Mission Control currently exposes this through developer diagnostics for field
+acceptance.
+
+Presentation does not own the meaning.
+
+Judgement is not yet connected.
+
+The next cognitive maturation step after the bounded presentation-freshness
+closure is to determine when survey discoveries deserve attention,
+recommendation, prioritisation or silence.
+
+Do not route raw FSS/DSS events directly to Expression or an LLM.

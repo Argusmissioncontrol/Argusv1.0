@@ -12,14 +12,57 @@ reconsideration.
 
 ---
 
-# PRIORITY 0 - RETURN TO UNDERSTANDING / JUDGEMENT
+# PRIORITY 0 - RETAINED EXOBIOLOGY PRESENTATION FRESHNESS
 
-Goal:
+Status:
 
-Resume the strategic cognition arc now that the foundational CODEX/exobiology
-chapter is closed.
+**ACCEPTED NEXT ENGINEERING SLICE**
 
-First action:
+Problem:
+
+Manual Genetic Sampler burn/discard is not observable through known legitimate
+Elite journal / Status evidence.
+
+ARGUS may therefore retain last-authoritatively-known unfinished progress after
+the real cartridge has been manually emptied.
+
+The existing sampling sequence itself remains safe:
+
+a fresh `ScanOrganic:Log` starts a new 1 / 3 cycle rather than incorrectly
+advancing the previous organism.
+
+Accepted solution:
+
+Introduce a presentation/context freshness lease for remembered unfinished
+sample progress.
+
+Do NOT clear authoritative sample State/Knowledge when a timer expires.
+
+Intended behaviour:
+
+- fresh unfinished `ScanOrganic` evidence -> retained rings are fresh / green;
+- after a deliberately generous inactivity period -> retained rings become
+  visually dormant / cyan-biased;
+- authoritative remembered progress remains preserved internally;
+- later valid `ScanOrganic:Sample` immediately resumes progression;
+- later `ScanOrganic:Log` establishes a new 1 / 3 cycle;
+- death remains authoritative invalidation through SECOND CHANCE;
+- timer expiry must never manufacture an empty Genetic Sampler state.
+
+Exact timeout and dormant visual treatment require field tuning.
+
+Reconsider stronger sensing only if:
+
+- stale retained presentation becomes a meaningful Commander problem;
+- future automation requires exact cartridge-empty truth;
+- or a reliable legitimate discard signal is discovered.
+
+---
+
+# PRIORITY 0B - CONNECT PROVEN UNDERSTANDING TO JUDGEMENT
+
+After the bounded retained-progress freshness slice is complete, return to the
+strategic cognition arc.
 
 Review:
 
@@ -33,24 +76,52 @@ Then review:
 - `JudgementEngine.cs`;
 - relevant cognition tests.
 
-Determine whether the current Judgement input contract contains the right
-understood circumstances after the availability-model introduction.
+New input now available upstream:
 
-Do not begin by adding a new event notification.
+fresh biological survey Understanding can establish:
 
-Do not automatically make RANGE communicate.
+- a newly discovered biological body;
+- biological signal count;
+- later DSS-confirmed genera;
+- current-body relationship when authoritative locality is established.
 
-Context may know:
-
-> genetic separation is cleared
-
-without Judgement deciding that ARGUS should speak.
+Do not make the FSS/DSS resolver speak directly.
 
 Target:
 
-deeper situational Judgement, not a larger notification system.
+Understanding
+    ->
+Judgement significance / silence / prioritisation
+    ->
+Expression
+
+Only later should a replaceable model phrase already-decided ARGUS meaning.
 
 ---
+
+# STARTUP BODY RESTORATION - LIVE RETEST PENDING
+
+Status:
+
+**IMPLEMENTED / REGRESSION TESTED / POST-FIX LIVE ACCEPTANCE PENDING**
+
+Commit:
+
+`94b2449 - fix: restore current body identity from startup location`
+
+Regression coverage protects fresh Odyssey `Location` events with:
+
+- `OnFoot=true`;
+- stable `SystemAddress`;
+- stable `BodyID`;
+- no latitude / longitude requirement merely to establish body identity.
+
+Next convenient live surface startup should verify ARGUS resolves the current
+body before a later SRV/Embark/body-local event is needed.
+
+Do not rebuild the fix.
+
+Only complete the live acceptance.
 
 # RANGE AUTONOMOUS COMMUNICATION - DEFERRED PENDING JUDGEMENT REVIEW
 
@@ -151,6 +222,51 @@ renderer Apply
 before changing animation timings.
 
 ---
+# GENERAL SURVEY WORLD KNOWLEDGE - ACCEPTED FOLLOW-UP
+
+Status:
+
+**BIOLOGICAL BRIDGE COMPLETE / BROADER SURVEY KNOWLEDGE NOT IMPLEMENTED**
+
+The biological FSS/DSS bridge is implemented, regression tested and live
+accepted.
+
+Do not reopen that plumbing merely to add unrelated signal categories.
+
+Future survey Knowledge should preserve additional explicit Frontier evidence
+such as:
+
+- geological body signals;
+- other body/surface signal categories;
+- human/surface signal evidence;
+- ring/mining survey results;
+- non-body FSS signals including USS/distress-type observations;
+- NavBeacon/system survey evidence;
+- broader planet/ring/asteroid facts;
+- DSS mapping-action/performance facts including `ProbesUsed` and
+  `EfficiencyTarget`.
+
+Architectural constraints:
+
+- do not put geological truth inside `BiologicalSurveyKnowledge`;
+- preserve `SystemAddress + BodyID` where body identity is established;
+- keep system-level, body/ring-level and non-body-signal facts distinct;
+- Knowledge existence does not automatically earn speech;
+- use Warehouse research before inventing telemetry plumbing;
+- reuse Frontier event/sidecar semantics already solved by mature Elite
+  projects when provenance and fit are established.
+
+DSS efficiency commentary is specifically NOT implemented.
+
+Before ARGUS judges:
+
+> efficiency bonus achieved
+
+verify the exact Elite rule from authoritative or sufficiently strong
+Warehouse evidence.
+
+---
+
 # PRIORITY 1 - CODEX OCCURRENCE / ENVIRONMENT KNOWLEDGE
 
 Continue provenance-backed biological specialist research when it provides a
@@ -188,11 +304,12 @@ Do not invent a value.
 
 ---
 
-# BIOLOGICAL GLYPH CATALOGUE - DEFERRED
+# BIOLOGICAL GLYPH CATALOGUE - ACCEPTED FOLLOW-UP
 
-FIELD GUIDE foundation exists.
+FIELD GUIDE foundation exists and stable upstream biological identity now makes
+completion of the visual catalogue a concrete presentation gain.
 
-Accepted dedicated Composition glyphs include:
+Accepted dedicated active Composition glyphs currently include:
 
 - Bacterium;
 - Aleoida;
@@ -201,13 +318,35 @@ Accepted dedicated Composition glyphs include:
 - Electricae;
 - Fonticulua.
 
-Generic fallback remains deliberate for unimplemented or unvalidated glyph
-identity.
+Dedicated morphology remains outstanding for:
 
-Do not begin a broad glyph batch merely because taxonomy exists.
+- Concha;
+- Frutexa;
+- Fumerola;
+- Fungoida;
+- Osseus;
+- Recepta;
+- Stratum;
+- Tubus;
+- Tussock;
+- Radicoida.
 
-Reconsider when a concrete presentation gain and reliable biological
-architecture earn the work.
+Generic fallback remains valid until a dedicated glyph is accepted.
+
+Commander-supplied morphology research aid:
+
+`https://elite-dangerous.fandom.com/wiki/Category:Species`
+
+The page/images are a design research reference.
+
+They are not automatically authoritative telemetry or permission to copy
+copyrighted artwork.
+
+Design abstract ARGUS instrument glyphs from stable organism morphology rather
+than reproducing source imagery.
+
+Reconsider/order this work during the next earned FIELD GUIDE / Presentation
+closure pass.
 
 ---
 
