@@ -70,7 +70,7 @@ public sealed class ExobiologySeparationResolverTests
 
         Assert.Equal(
             0.0,
-            result.TravelledDistanceMeters);
+            result.SeparationDistanceMeters);
 
         Assert.False(
             result.RequiredSeparationReached);
@@ -101,7 +101,7 @@ public sealed class ExobiologySeparationResolverTests
             result.IsAvailable);
 
         Assert.True(
-            result.TravelledDistanceMeters <
+            result.SeparationDistanceMeters <
             500.0);
 
         Assert.False(
@@ -211,7 +211,7 @@ public sealed class ExobiologySeparationResolverTests
             afterMoving.IsAvailable);
 
         Assert.True(
-            afterMoving.TravelledDistanceMeters <
+            afterMoving.SeparationDistanceMeters <
             500.0);
 
         Assert.False(
@@ -248,7 +248,7 @@ public sealed class ExobiologySeparationResolverTests
             result.IsAvailable);
 
         Assert.Null(
-            result.TravelledDistanceMeters);
+            result.SeparationDistanceMeters);
     }
 
 
@@ -318,7 +318,7 @@ public sealed class ExobiologySeparationResolverTests
             result.IsAvailable);
 
         Assert.Null(
-            result.TravelledDistanceMeters);
+            result.SeparationDistanceMeters);
     }
 
 
@@ -346,7 +346,7 @@ public sealed class ExobiologySeparationResolverTests
             result.IsAvailable);
 
         Assert.Null(
-            result.TravelledDistanceMeters);
+            result.SeparationDistanceMeters);
     }
 
 

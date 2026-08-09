@@ -12,108 +12,146 @@ reconsideration.
 
 ---
 
-# PRIORITY 0 - CLOSE CODEX VII / RANGE
+# PRIORITY 0 - RETURN TO UNDERSTANDING / JUDGEMENT
 
-Status:
+Goal:
 
-**IMPLEMENTED / AUTOMATED GREEN / PARTIALLY LIVE ACCEPTED**
+Resume the strategic cognition arc now that the foundational CODEX/exobiology
+chapter is closed.
 
-RANGE already has live proof for:
+First action:
 
-- fresh sample anchor creation;
-- 500 m Bacterium rule;
-- one-shot threshold transition at 503 m;
-- sample-2 anchor replacement;
-- second one-shot threshold transition at 510 m;
-- no fabricated coordinate anchor from reconstructed historical 2/3 progress.
-
-Remaining acceptance:
-
-Perform one fresh post-fix biological 3/3 completion.
-
-Required result:
-
-Mission Control reaches biological resolution, the Composition Eye selects the
-genus glyph, remains alive, completes the animation, and clears retained
-progress.
-
-Do not claim the FIELD GUIDE resolution defect closed before this live check.
-
----
-
-# PRIORITY 0A - RANGE TERMINOLOGY CLEANUP
-
-Accepted change:
-
-Rename the misleading internal:
-
-`TravelledDistanceMeters`
-
-to:
-
-`SeparationDistanceMeters`
-
-ARGUS currently measures deterministic surface separation from the last accepted
-sample anchor.
-
-It does not measure the physical route travelled by the Commander.
-
-Do this after the post-fix 3/3 acceptance so the current checkpoint remains easy
-to diagnose.
-
----
-
-# PRIORITY 0B - COMPOSITION EYE SHUTDOWN RELIABILITY
-
-Confirmed defect:
-
-`CompositionEyeBridge.Dispose()` can throw:
-
-`System.IO.IOException: Pipe is broken`
-
-when disposing the writer after the Eye has already closed its end of the named
-pipe during normal shutdown.
-
-Required behaviour:
-
-normal peer closure during shutdown must not crash ARGUS.
-
-Keep this fix separate from RANGE cognition and separate from FIELD GUIDE glyph
-initialization.
-
-Add regression coverage where practical.
-
----
-
-# PRIORITY 1 - RANGE JUDGEMENT, ONLY AFTER CONTEXT ACCEPTANCE
-
-After RANGE is fully live accepted, review:
+Review:
 
 `src/Argus.Core/Cognition/Judgement/AutonomousJudgementContext.cs`
 
-before adding autonomous communication.
+Then review:
 
-Potential understood fact:
+- `AutonomousJudgementContextBuilder.cs`;
+- Commander availability Context;
+- current autonomous-attention inputs;
+- `JudgementEngine.cs`;
+- relevant cognition tests.
 
-genetic separation requirement has been cleared
+Determine whether the current Judgement input contract contains the right
+understood circumstances after the availability-model introduction.
 
-This does not automatically authorize speech.
+Do not begin by adding a new event notification.
 
-Required architectural boundary:
+Do not automatically make RANGE communicate.
 
-Context identifies circumstance.
+Context may know:
 
-Judgement decides significance.
+> genetic separation is cleared
 
-Expression communicates only an ARGUS-owned decision.
+without Judgement deciding that ARGUS should speak.
 
-Silence remains valid.
+Target:
 
-Do not wire RANGE diagnostics directly into Voice.
+deeper situational Judgement, not a larger notification system.
 
 ---
 
-# PRIORITY 2 - CODEX OCCURRENCE / ENVIRONMENT KNOWLEDGE
+# RANGE AUTONOMOUS COMMUNICATION - DEFERRED PENDING JUDGEMENT REVIEW
+
+Status:
+
+**CONTEXT IMPLEMENTED / COMMUNICATION NOT IMPLEMENTED**
+
+RANGE can establish deterministic sample-separation Context.
+
+That capability does not automatically earn speech.
+
+Reconsider when the autonomous Judgement review establishes:
+
+- what biological situation currently owns attention;
+- Commander communication availability;
+- significance/relevance;
+- suppression/re-arm behaviour;
+- whether silence is preferable.
+
+Do not put communication policy in the RANGE resolver.
+
+---
+
+# COMPOSITION EYE CLICK-THROUGH - DEFERRED / UNRESOLVED
+
+Status:
+
+**REAL TEMPORARY SUCCESS OBSERVED / NO REPRODUCIBLE PRODUCTION FIX**
+
+Reason for deferral:
+
+A dedicated investigation produced one or more successful live runtime states,
+but attempts to promote the behaviour into a clean production implementation
+were not reproducible.
+
+Important retained evidence:
+
+- visible `DesktopChildSiteBridge` participated in hit testing;
+- mouse capture was not the cause;
+- `RootVisual.IsHitTestVisible = false` did not solve it;
+- `WM_SETCURSOR` did not solve it;
+- `DesktopAttachedSiteBridge` caused the Eye to disappear;
+- runtime mutation of an already-alive Eye produced genuine click-through;
+- a later state where `_siteBridge.Disable()` executed before a failing native
+  style mutation also produced a live session with:
+    - visible animated Eye;
+    - working Elite click-through;
+    - hidden Elite cursor preserved;
+    - Chat / Eye working;
+    - Dev Console working;
+- `SetWindowLongPtr` later failed with Win32 error 87;
+- a clean `_siteBridge.Disable()`-only candidate did not reproduce the success;
+- restoring the previous experimental source also did not reliably reproduce it.
+
+Current production source is back on the accepted Eye-host baseline.
+
+Reconsider when:
+
+a dedicated presentation-host investigation can reproduce the issue and record
+the exact HWND/style/input transition one variable at a time.
+
+Do not reopen opportunistically during cognition work.
+
+---
+
+# BIOLOGICAL PRESENTATION RESPONSIVENESS - DEFERRED / UNPROVEN
+
+Observation:
+
+The Commander felt that ScanOrganic process-ring updates and final biological
+resolution may be slower than previously.
+
+Evidence:
+
+- `CompositionEyeRenderer.cs` was unchanged from checkpoint `4227643`;
+- existing process pulse is approximately 1430 ms;
+- existing biological resolution choreography is approximately 2100 ms;
+- no request-delivery regression has been demonstrated.
+
+Reason for deferral:
+
+No proven defect.
+
+Reconsider when:
+
+a natural presentation/performance pass occurs.
+
+First instrument:
+
+journal observation
+    ->
+VisualRequest send
+    ->
+Eye pipe receive
+    ->
+renderer Apply
+
+before changing animation timings.
+
+---
+# PRIORITY 1 - CODEX OCCURRENCE / ENVIRONMENT KNOWLEDGE
 
 Continue provenance-backed biological specialist research when it provides a
 concrete Commander capability.

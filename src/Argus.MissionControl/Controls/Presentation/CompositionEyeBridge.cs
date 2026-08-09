@@ -494,15 +494,50 @@ public sealed class CompositionEyeBridge :
         }
 
 
-        _writer?.Dispose();
+        try
+        {
+            _writer?.Dispose();
+        }
+        catch (
+            IOException)
+        {
+            // The Eye may close its pipe immediately after receiving the
+            // coordinated Shutdown command.
+            //
+            // StreamWriter.Dispose performs a final flush. A broken pipe at
+            // this point is therefore normal peer closure, not an ARGUS
+            // application failure.
+        }
+        catch (
+            ObjectDisposedException)
+        {
+            // Normal if presentation cleanup already closed the writer.
+        }
+        finally
+        {
+            _writer =
+                null;
+        }
 
-        _writer =
-            null;
 
-
-        _pipe?.Dispose();
-
-        _pipe =
-            null;
+        try
+        {
+            _pipe?.Dispose();
+        }
+        catch (
+            IOException)
+        {
+            // Final presentation-channel cleanup is best effort.
+        }
+        catch (
+            ObjectDisposedException)
+        {
+            // Normal during coordinated shutdown.
+        }
+        finally
+        {
+            _pipe =
+                null;
+        }
     }
 }

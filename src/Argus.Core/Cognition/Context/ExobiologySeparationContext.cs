@@ -21,7 +21,7 @@ public sealed record ExobiologySeparationContext(
     ExobiologyGenus Genus,
     int CompletedSamples,
     int? RequiredDistanceMeters,
-    double? TravelledDistanceMeters,
+    double? SeparationDistanceMeters,
     double? RemainingDistanceMeters,
     bool? RequiredSeparationReached,
     bool TrackingStarted,
@@ -41,7 +41,7 @@ public sealed record ExobiologySeparationContext(
                 completedSamples,
             RequiredDistanceMeters:
                 null,
-            TravelledDistanceMeters:
+            SeparationDistanceMeters:
                 null,
             RemainingDistanceMeters:
                 null,

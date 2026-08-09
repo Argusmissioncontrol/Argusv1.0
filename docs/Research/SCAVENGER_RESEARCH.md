@@ -3449,3 +3449,329 @@ application-fatal error.
 This is an earned presentation transport reliability fix.
 
 Do not confuse it with the FIELD GUIDE 3/3 defect.
+---
+
+# CODEX / EXOBIOLOGY EVIDENCE BOUNDARY INDEX
+
+Status:
+
+**ESTABLISHED ENGINEERING EVIDENCE LAW**
+
+CODEX repeatedly demonstrated that related Elite data is not interchangeable
+data.
+
+A source establishes only the semantic facts it actually proves.
+
+This index preserves the currently established exobiology boundaries.
+
+## Body environmental temperature
+
+Source:
+
+journal `Scan` event `SurfaceTemperature`.
+
+Proves:
+
+the Frontier journal body surface-temperature fact supplied for that body.
+
+Does NOT prove:
+
+the exact temperature number currently displayed by the cockpit/HUD at the
+Commander's immediate location.
+
+Field example:
+
+On `Wregoe QH-G c25-8 1 c`, journal `Scan` evidence supplied approximately:
+
+`165.052689 K`
+
+while the cockpit/HUD presentation was observed around:
+
+`210 K`
+
+during field use.
+
+These are related temperature presentations.
+
+They are not interchangeable evidence.
+
+Future environmental eligibility must name/use the source whose semantics match
+the rule being evaluated.
+
+## Biological signal presence/count
+
+Sources:
+
+- `FSSBodySignals`;
+- `SAASignalsFound` signal counts.
+
+Can establish:
+
+- biological interest;
+- biological signal count for a body.
+
+Do NOT automatically establish:
+
+- exact species;
+- exact variant;
+- current Genetic Sampler progress.
+
+## Survey-confirmed genus
+
+Source:
+
+`SAASignalsFound.Genuses[]` when Frontier supplies genus evidence.
+
+Can establish:
+
+survey-confirmed genus presence on the body.
+
+Does NOT automatically establish:
+
+- species;
+- variant;
+- Commander sample progress;
+- realized sale.
+
+## Confirmed sampled organism
+
+Source:
+
+fresh `ScanOrganic`.
+
+Can establish:
+
+- confirmed genus identity;
+- confirmed species;
+- confirmed variant;
+- current three-stage sample event/progress;
+- the fresh surface position associated with the active sampling process when
+  correlated with current legitimate position evidence.
+
+Does NOT by itself establish:
+
+- sale;
+- first-log bonus;
+- shared historical Memory.
+
+## Genetic colony separation
+
+Sources required together:
+
+- fresh process-local ScanOrganic anchor;
+- current Status latitude;
+- current Status longitude;
+- current planetary radius;
+- verified ARGUS colony-separation catalogue.
+
+Derivation:
+
+great-circle surface separation.
+
+Can establish:
+
+whether the Commander has currently cleared the known genetic separation
+requirement from the fresh sample anchor.
+
+Does NOT establish:
+
+- travelled path/odometer distance;
+- historical coordinates for remembered sample progress;
+- whether ARGUS should speak.
+
+Historical unfinished progress may be remembered.
+
+Historical coordinates must not be invented if ARGUS did not retain legitimate
+coordinate evidence.
+
+## Colony-separation catalogue
+
+Current verified genus-level values:
+
+    Fumerola      100 m
+
+    Aleoida       150 m
+    Clypeus       150 m
+    Concha        150 m
+    Frutexa       150 m
+    Recepta       150 m
+
+    Tussock       200 m
+
+    Cactoida      300 m
+    Fungoida      300 m
+
+    Bacterium     500 m
+    Fonticulua    500 m
+    Stratum       500 m
+
+    Osseus        800 m
+    Tubus         800 m
+
+    Electricae   1000 m
+
+Radicoida:
+
+**Unknown**
+
+Do not invent a Radicoida value.
+
+## Biological sale truth
+
+Source:
+
+`SellOrganicData`.
+
+Can establish:
+
+- sold biological identity;
+- realized base/value amount supplied by Frontier;
+- realized bonus supplied by Frontier;
+- MarketID;
+- sale timestamp.
+
+Important limitation:
+
+`SellOrganicData` does not provide originating `BodyID`.
+
+Therefore duplicate or matching sale rows must not be used to reconstruct a
+body of origin without separate evidence.
+
+Pre-sale catalogue value
+    !=
+realized sale truth.
+
+Prediction
+    !=
+transaction.
+
+## Body First Logged / attribution
+
+A body's First Logged status requires body-associated Frontier/Codex evidence
+where available.
+
+A realized organic sale row without BodyID does not establish which body earned
+that attribution.
+
+Do not infer body-level history from transaction similarity alone.
+
+## Environmental eligibility / biological prediction
+
+Specialist occurrence knowledge may establish:
+
+> conditions match this organism
+
+or a bounded predicted candidate.
+
+It does NOT establish:
+
+> this organism is confirmed here
+
+without stronger Frontier evidence.
+
+Preserve:
+
+possible
+    ->
+predicted
+    ->
+genus confirmed
+    ->
+species confirmed
+    ->
+variant confirmed
+    ->
+sample complete
+    ->
+sold
+    ->
+shared history
+
+## Capability evidence
+
+A source establishing that a capability exists does not automatically prove:
+
+- that it is currently usable;
+- that it remains healthy;
+- that ammunition remains;
+- that the Commander wants it used;
+- that ARGUS has authority to use it.
+
+For example:
+
+historical fitted module
+    !=
+currently functional module
+    !=
+authorized action.
+
+## Execution evidence
+
+command requested
+    !=
+command sent
+    !=
+procedure succeeded.
+
+Where delegated procedures are eventually implemented, success requires
+observable effect evidence appropriate to the action.
+
+## State / Knowledge / Context / Judgement boundary
+
+State or Knowledge may establish:
+
+> this is true
+
+Context may establish:
+
+> this is meaningfully happening now
+
+Neither automatically establishes:
+
+> ARGUS should communicate or act
+
+Judgement owns behavioural significance.
+
+Silence remains a valid result.
+
+## Presentation boundary
+
+Mission Control, the Eye and Voice may present already-established meaning.
+
+Presentation saying something does not make that statement authoritative.
+
+Authoritative truth must already exist upstream.
+
+---
+
+# CODEX VII FIELD VALIDATION NOTES
+
+Live RANGE validation now includes:
+
+- Bacterium;
+- Fonticulua;
+- Cactoida;
+- Tussock.
+
+Cactoida provided especially strong threshold evidence:
+
+- required separation: 300 m;
+- first observed cleared leg approximately 318 / 300 m;
+- second observed cleared leg approximately 305 / 300 m;
+- final 3 / 3 biological resolution completed.
+
+Tussock additionally reinforced the difference between:
+
+remembered 2 / 3 progress
+    ->
+quiet retained rings
+
+and:
+
+fresh sample evidence
+    ->
+transient active process animation.
+
+These field results validate the current deterministic RANGE mechanism.
+
+They do not automatically create biological Judgement or dialogue.

@@ -15,49 +15,133 @@ For accepted work read `TODO.md`.
 
 # Repository
 
+Repository root:
+
+`C:\Users\any4t\argus`
+
 Branch:
 
 `feature/argus-core`
 
-Pre-wrap base checkpoint:
+Base committed checkpoint entering this closeout:
 
-`1e55b0f13658c19b5ac68bcf9437f9fb76f56c6b`
+`4227643af2d9655de8dab89600a1f78c6e42ef45`
 
-Checkpoint subject created by this session wrap:
+`4227643 - feat: add exobiology separation context`
 
-`feat: add exobiology separation context`
+At the CODEX VII checkpoint:
 
-The wrap script pushes the resulting checkpoint and verifies local HEAD against
-`origin/feature/argus-core`.
+- local HEAD matched `origin/feature/argus-core`;
+- the Core regression suite passed 246 / 246;
+- `git diff --check` passed;
+- the only intentional untracked file was
+  `ARGUS_SOURCE_BUNDLE_CURRENT.txt`.
 
-`ARGUS_SOURCE_BUNDLE_CURRENT.txt` remains intentionally untracked.
+Closeout work performed on top of that checkpoint:
 
-It is an audit/context bundle, not unfinished engineering work.
+- corrected RANGE terminology from `TravelledDistanceMeters` to
+  `SeparationDistanceMeters`;
+- fixed normal Composition Eye pipe shutdown so peer closure does not crash
+  Mission Control;
+- reconciled continuity and evidence documentation.
+
+The final handover condition must be verified again after commit/push.
+
+Repository evidence outranks this document if development has continued.
 
 ---
-
 # Current Strategic Position
 
-The active strategic direction remains:
+The foundational CODEX / exobiology chapter has reached closeout.
 
-Understanding / Context
-    ->
-Judgement
-    ->
-Memory and Initiative as earned
+The completed progression is:
 
-Broad Voice remains downstream.
+CODEX I
+    preserve raw Frontier biological identifiers
 
-Brain first. Model last.
+CODEX II
+    resolve confirmed genus semantics from Frontier identifiers
 
-Operation CODEX has materially advanced exobiology Knowledge and Context.
+CODEX III
+    establish body-level biological survey Knowledge
 
-The current unfinished slice is:
+CODEX IV
+    reconstruct biological survey Knowledge from journal history
 
-**CODEX VII / RANGE - live genetic-separation understanding**
+CODEX V
+    preserve realized `SellOrganicData` sale truth separately from estimates
+
+CODEX VI
+    establish the verified colony-separation catalogue and Radicoida identity
+
+CODEX VII / RANGE
+    derive current genetic-sample separation from:
+        fresh ScanOrganic anchor
+        +
+        Status surface position
+        +
+        planetary radius
+        +
+        verified genus separation requirement
+
+Relevant milestone commits include:
+
+- `d2a5367` - preserve Frontier biological identifiers;
+- `0f60953` - resolve exobiology genus from Frontier identifiers;
+- `41dad07` - add biological survey world knowledge;
+- `61b1c7f` - recover biological survey knowledge from journals;
+- `ac5f9bd` - preserve realized exobiology sale truth;
+- `1e55b0f13658c19b5ac68bcf9437f9fb76f56c6b` -
+  resolve verified Radicoida genus identity;
+- `4227643af2d9655de8dab89600a1f78c6e42ef45` -
+  add exobiology separation context.
+
+The important result is not merely more exobiology data.
+
+ARGUS now preserves several evidence levels without collapsing them:
+
+    biological possibility / specialist knowledge
+        !=
+    body survey evidence
+        !=
+    confirmed ScanOrganic identity
+        !=
+    current sample progress
+        !=
+    cleared genetic separation
+        !=
+    realized sale
+        !=
+    shared Memory
+
+The exobiology foundation is therefore deep enough to stop expanding it merely
+because more biological mechanics exist.
+
+The strategic focus now returns to the project Roadmap:
+
+    Understanding / Context
+        ->
+    Judgement
+        ->
+    Expression
+
+The documented cognition continuation point is to review:
+
+`src/Argus.Core/Cognition/Judgement/AutonomousJudgementContext.cs`
+
+after the Commander-availability model introduction, then inspect the associated
+builder and Judgement path before extending autonomous cognition.
+
+Do not automatically make RANGE speak merely because Context can now establish
+that genetic separation has been cleared.
+
+Context knows circumstances.
+
+Judgement decides behavioural significance.
+
+Silence remains valid.
 
 ---
-
 # CODEX VII / RANGE
 
 ## Implemented
@@ -142,92 +226,179 @@ Legacy and xeno biology remain separate specialist territory.
 
 # CODEX VII Automated Validation
 
-Build:
+The committed `4227643` CODEX VII checkpoint passed:
 
-**PASS**
+- authoritative solution build;
+- Core regression suite: 246 / 246;
+- `git diff --check`.
 
-Core tests:
+The RANGE terminology cleanup was then applied:
 
-**Passed=246, Failed=0, Skipped=0, Total=246**
+`TravelledDistanceMeters`
+    ->
+`SeparationDistanceMeters`
+
+This was a semantic rename only.
+
+It did not change:
+
+- the great-circle calculation;
+- sample-anchor ownership;
+- colony-separation thresholds;
+- Context behaviour.
+
+The rename build passed.
+
+The Core regression suite passed.
+
+The separate `CompositionEyeBridge.Dispose()` shutdown reliability fix also:
+
+- built successfully;
+- passed the Core regression suite;
+- preserved normal Eye startup and Chat / Eye behaviour.
+
+Final whole-repository build/test/diff verification must still be performed
+immediately before the closeout commit.
 
 ---
-
 # CODEX VII Live Validation
 
-Live testing on Bacterium established the following real sequence.
+RANGE has live Elite Dangerous evidence across several real organisms.
 
-Fresh Bacterium sample 1:
+## Bacterium
 
-`sample 1/3 | separation tracking started | required=500 m`
+Live sampling demonstrated that ARGUS could:
 
-ARGUS crossed the first threshold at:
+- preserve a fresh ScanOrganic position anchor;
+- compute current surface separation;
+- compare against the 500 m Bacterium requirement;
+- update RANGE while the Commander moved;
+- preserve the distinction between current fresh position evidence and
+  remembered historical sampling progress.
 
-`503 m / 500 m`
+## Fonticulua
 
-The threshold transition fired once.
+A later live Fonticulua cycle provided additional evidence that the same RANGE
+mechanism survives a different 500 m genus and a dedicated biological glyph.
 
-Continuing to move did not repeatedly retrigger it.
+The Eye remained alive through the biological resolution/reset sequence.
 
-Fresh Bacterium sample 2:
+## Cactoida
 
-`sample 2/3 | separation tracking started | required=500 m`
+A complete live Cactoida sampling cycle demonstrated:
 
-This proved the sample anchor was replaced.
+- 1 / 3 sample established;
+- Cactoida requirement = 300 m;
+- observed separation reached approximately 318 / 300 m;
+- 2 / 3 sample established;
+- next observed separation reached approximately 305 / 300 m;
+- 3 / 3 completed;
+- Mission Control reached `BIOLOGICAL RESOLUTION`;
+- Composition selected `BiologicalCactoida`;
+- Eye remained alive through resolution.
 
-ARGUS crossed the second independent threshold at:
+This is strong end-to-end RANGE evidence because both required movement legs
+were observed around the known 300 m threshold.
 
-`510 m / 500 m`
+## Tussock
 
-The second threshold transition also fired once.
+The same field session also demonstrated:
 
-A prior ARGUS restart while the Commander held reconstructed 2/3 Tussock
-progress produced quiet retained rings but no RANGE anchor.
+- remembered Tussock 2 / 3 progress presented as quiet retained rings;
+- fresh Tussock sample evidence resumed transient process behaviour;
+- Tussock requirement = 200 m;
+- final 3 / 3 completed;
+- biological resolution completed using the deliberate generic
+  `BiologicalTussock` presentation fallback.
 
-This is a live PASS for the rule:
+This reinforced the established FIELD GUIDE rule:
 
-historical progress must not fabricate surface coordinates.
+    remembered unfinished progress
+        !=
+    fresh active sampling
+
+and:
+
+    RINGS = PROCESS
+    EMITTER = MEANING
+
+## RANGE semantic meaning
+
+RANGE computes great-circle surface separation between:
+
+- the fresh process-local ScanOrganic anchor;
+- the current Status latitude / longitude;
+- the current planetary radius.
+
+It does NOT compute:
+
+- travelled path length;
+- odometer distance;
+- historical coordinates reconstructed from old sample progress.
+
+Therefore the final public field name is:
+
+`SeparationDistanceMeters`
+
+not:
+
+`TravelledDistanceMeters`.
+
+## Composition Eye shutdown live acceptance
+
+The separate shutdown reliability change received a clean live lifecycle pass:
+
+- Eye booted normally;
+- Chat / Eye transition remained normal;
+- Mission Control closed normally;
+- Eye sidecar exited;
+- no ARGUS process remained;
+- no crash dialog or shutdown error appeared.
+
+This closes the previously confirmed normal-shutdown broken-pipe defect.
 
 ---
+# FIELD GUIDE / RANGE Presentation Acceptance
 
-# Biological Resolution Defect Found During RANGE Acceptance
+During RANGE acceptance a real presentation defect was discovered.
 
-Two live 3/3 completions reached Mission Control biological resolution and then
-the Composition Eye sidecar disappeared.
+The FIELD GUIDE proof-glyph initializer was calling the wrong proof-building
+path.
 
-The reproduced genera were:
+That defect was corrected before checkpoint `4227643`.
 
-- Tussock;
-- Bacterium.
+Post-fix live testing demonstrated that:
 
-Source inspection established a concrete FIELD GUIDE initialization defect.
+- Fonticulua resolution survives its dedicated glyph;
+- Bacterium resolution survives its dedicated glyph;
+- Cactoida completes the full RANGE + biological resolution path;
+- Tussock completes using the deliberate generic fallback;
+- retained progress clears correctly after completed sampling;
+- the Eye survives the reset lifecycle.
 
-`BuildFieldGuideProofGlyphs()` existed but had no invocation.
+The accepted dedicated Composition biological glyph set currently includes:
 
-1/3 and 2/3 rendering did not require genus-glyph selection.
+- Bacterium;
+- Aleoida;
+- Cactoida;
+- Clypeus;
+- Electricae;
+- Fonticulua.
 
-3/3 resolution entered `SelectBiologicalGlyph()`, which touches the FIELD GUIDE
-glyph visuals.
+Other genera may deliberately use the generic biological fallback.
 
-The constructor has now been repaired to call:
+Do not expand the glyph catalogue merely because semantic genus identities
+exist.
 
-`BuildFieldGuideProofGlyphs();`
+Clypeus remains specifically accepted as an asymmetric organic half-shell /
+open-cavity form, not a shield.
 
-after `BuildBiologicalGlyph()` and before the optical upgrade.
+Bacterium remains the least convincing accepted/questionable dedicated glyph
+and may receive future visual review if a real presentation pass earns it.
 
-Static verification now finds exactly:
-
-- one invocation;
-- one definition.
-
-Automated build and tests are green.
-
-**Important: the repaired 3/3 path has NOT YET received a post-fix live
-biological completion.**
-
-Do not claim the presentation defect closed until that live acceptance occurs.
+No broad glyph batch is currently justified.
 
 ---
-
 # CODEX V Live Sale Calibration
 
 The same field session produced unusually strong live evidence for organic-sale
@@ -342,62 +513,298 @@ It does not own ARGUS cognition.
 
 ---
 
-# Known Accepted Defects / Cleanup
+# Closeout Results and Deferred Presentation Issues
 
-## 1. Post-fix 3/3 FIELD GUIDE acceptance
+## 1. RANGE terminology - COMPLETE
 
-Still required.
+The misleading field:
 
-One fresh biological completion must prove:
+`TravelledDistanceMeters`
 
-fresh Analyse
-    ->
-Mission Control biological resolution
-    ->
-Composition genus glyph selection
-    ->
-Eye remains alive
-    ->
-resolution completes
-    ->
-retained progress clears
+was renamed to:
 
-This is the exact immediate next action.
+`SeparationDistanceMeters`.
 
-## 2. Separation terminology
+Reason:
 
-The current internal name `TravelledDistanceMeters` is semantically misleading.
+RANGE measures deterministic great-circle separation from the current fresh
+sample anchor.
 
-ARGUS measures displacement / surface separation from the sample anchor.
+It does not measure the Commander's travelled path.
 
-It does not measure physical path length.
+Build and tests passed after the rename.
 
-Rename to:
+## 2. CompositionEyeBridge shutdown broken pipe - COMPLETE / LIVE PASS
 
-`SeparationDistanceMeters`
-
-after the live 3/3 acceptance, unless repository evidence shows a better
-boundary.
-
-## 3. CompositionEyeBridge shutdown broken pipe
-
-A separate confirmed shutdown defect remains.
-
-Windows Application evidence showed:
+Windows Application evidence had shown:
 
 `System.IO.IOException: Pipe is broken`
 
-during `CompositionEyeBridge.Dispose()` when `StreamWriter.Dispose()` attempted a
-final flush after the Eye had already closed its end of the pipe.
+during `CompositionEyeBridge.Dispose()`.
 
-This is a normal lifecycle condition that must not terminate ARGUS.
+Cause:
 
-Fix it as a separate reliability change.
+Mission Control sends the coordinated Shutdown message.
 
-Do not conflate it with the biological-resolution defect.
+The Eye legitimately closes its end of the pipe.
+
+`StreamWriter.Dispose()` then performs a final flush and could throw after the
+peer was already gone.
+
+Normal peer closure during coordinated presentation shutdown is not an ARGUS
+application failure.
+
+The final writer/pipe cleanup is now tolerant of normal peer closure.
+
+Automated build/tests passed.
+
+Live shutdown acceptance passed:
+
+- normal Eye boot;
+- normal Chat / Eye behaviour;
+- normal Mission Control close;
+- no remaining ARGUS processes;
+- no crash/error.
+
+## 3. Composition Eye click-through - UNRESOLVED / DEFERRED
+
+This investigation produced useful evidence but did NOT produce a reproducible
+production fix.
+
+Do not document click-through as solved.
+
+### Original symptom
+
+The visible Composition Eye interfered with the intended Elite overlay mouse
+experience.
+
+During Elite use, the Windows arrow could appear when the pointer crossed the
+Eye region even though Elite itself normally hides that cursor.
+
+A separate approximately 150 x 60 invisible OverlayControls landing area is
+intentional.
+
+It exists so the Commander can find the maintenance buttons.
+
+Do not confuse that intentional control region with the Composition Eye input
+problem.
+
+### Native architecture observed
+
+The accepted Eye still uses:
+
+    native ARGUS host HWND
+        ->
+    Microsoft.UI.Content.DesktopChildSiteBridge
+        ->
+    Composition content
+
+The native parent already carried input-related extended styles including
+`WS_EX_TRANSPARENT`.
+
+That alone did not establish reliable pointer transparency because the visible
+Composition child HWND could still participate in hit testing.
+
+A live hit-test investigation observed:
+
+native parent:
+    class `ARGUS.NativeEyeHost`
+
+visible child:
+    class `Microsoft.UI.Content.DesktopChildSiteBridge`
+
+hidden supporting child:
+    class `InputSiteWindowClass`
+
+The visible DesktopChildSiteBridge was directly returned by hit testing in the
+normal presenting state.
+
+Mouse-capture investigation while Elite was foreground showed no active mouse
+capture.
+
+Therefore persistent mouse capture was rejected as the explanation.
+
+### Experiments that did NOT solve it
+
+1. `RootVisual.IsHitTestVisible = false`
+
+   Built successfully.
+
+   Did not change the observed problem.
+
+   Rejected.
+
+2. `DesktopAttachedSiteBridge`
+
+   API availability was successfully proven against the installed Windows App
+   SDK.
+
+   A production conversion built, but the Eye disappeared completely.
+
+   Rejected.
+
+   The accepted architecture remains `DesktopChildSiteBridge`.
+
+3. `WM_SETCURSOR` / `SetCursor(NULL)`
+
+   Did not change the symptom.
+
+   Rejected.
+
+4. Startup native layered-window conversion
+
+   Attempted to remove `WS_EX_NOREDIRECTIONBITMAP`, add layered/transparency
+   behaviour and establish alpha presentation during construction.
+
+   Eye disappeared.
+
+   Rejected.
+
+5. Delayed post-boot layered-window conversion
+
+   Eye initially booted.
+
+   At the transition to the ready/idle presentation state the Eye disappeared.
+
+   Investigation showed the sidecar process was terminating.
+
+### The important states that DID work temporarily
+
+A runtime-only experiment was applied to an ALREADY ALIVE Eye.
+
+The experiment:
+
+- disabled the visible `DesktopChildSiteBridge` HWND;
+- removed `WS_EX_NOREDIRECTIONBITMAP` from the native parent;
+- added layered / transparent native presentation state;
+- applied full alpha;
+- refreshed the native frame.
+
+During that runtime experiment the Commander reported:
+
+- Eye remained visible;
+- Eye remained animated;
+- click-through behaved as intended.
+
+This was a genuine successful field observation.
+
+It was not yet a production-safe startup mechanism.
+
+A later post-boot implementation attempted to reproduce that runtime state.
+
+Diagnostic logging exposed:
+
+`System.InvalidOperationException`
+
+with:
+
+`SetWindowLongPtr failed while enabling Eye pointer pass-through. Win32 error: 87`
+
+Critically:
+
+`_siteBridge.Disable()`
+
+had already executed BEFORE the failing native style mutation.
+
+When the diagnostic experiment was changed so that this exception no longer
+shut down the sidecar, another live Elite session produced the best observed
+behaviour of the entire investigation.
+
+The Commander reported:
+
+- Eye visible;
+- Eye animated;
+- Elite click-through working as intended;
+- Windows arrow no longer appearing across the visible Eye;
+- Chat -> Eye and Eye -> Chat working;
+- Dev Console working.
+
+This strongly suggested that disabling the bridge after the Eye was already
+alive/presenting might have been the important ingredient in that runtime
+state.
+
+However:
+
+a cleaned production candidate retaining only the post-boot bridge-disable
+mechanism did NOT reproduce the behaviour.
+
+Restoring the pre-cleanup experimental source also did NOT reliably restore the
+previous live result.
+
+Therefore:
+
+the successful state was real,
+but the exact necessary runtime conditions were not isolated.
+
+### Current click-through conclusion
+
+Status:
+
+**UNRESOLVED / DEFERRED**
+
+Current source has been returned to the accepted `4227643` Eye host baseline.
+
+Do NOT claim:
+
+- generic Windows desktop click-through is solved;
+- Composition child input ownership is fully understood;
+- `_siteBridge.Disable()` alone is a proven fix.
+
+Reconsider only during a dedicated Eye-host investigation.
+
+When reconsidered:
+
+- start from the accepted Eye baseline;
+- reproduce the symptom first;
+- record the exact HWND tree and styles before mutation;
+- mutate one runtime property at a time;
+- record the exact state immediately after the first successful click-through;
+- distinguish Elite overlay behaviour from generic desktop behaviour;
+- do not mix the investigation with cognition/exobiology capability work.
+
+This rabbit hole is deliberately NOT a blocker for the next ARGUS cognition
+chapter.
+
+## 4. Biological presentation responsiveness - OBSERVED / UNPROVEN / DEFERRED
+
+During live sampling the Commander felt that biological process-ring updates and
+especially final biological resolution may have become slower.
+
+No renderer regression was established.
+
+Repository comparison showed:
+
+`CompositionEyeRenderer.cs`
+
+was unchanged from checkpoint `4227643` during the click-through work.
+
+Existing programmed choreography includes approximately:
+
+- 1430 ms biological process pulse;
+- 2100 ms biological resolution choreography.
+
+The temporary 250 ms click-through scheduling delay existed only around Eye
+presentation readiness.
+
+It was not on every `ScanOrganic` / VisualRequest path.
+
+Therefore no animation timing should be changed speculatively.
+
+Reconsider when a natural Eye/presentation performance pass occurs.
+
+First instrument elapsed time across:
+
+    Frontier ScanOrganic observation
+        ->
+    Mission Control VisualRequest creation/send
+        ->
+    Eye pipe receive
+        ->
+    CompositionEyeRenderer.Apply()
+
+Only after measuring those boundaries should animation choreography be tuned.
 
 ---
-
 # Deferred / Not Automatically Implemented
 
 Do not implement NavRoute merely because research exists.
@@ -417,44 +824,57 @@ Do not turn Mission Control into authoritative biological Knowledge.
 
 # Exact Immediate Next Action
 
-The next development session begins with:
+After this CODEX closeout is committed and pushed, the next Mission Control
+begins by returning to the strategic Understanding / Judgement arc.
 
-> **LIVE 3/3 BIOLOGICAL RESOLUTION ACCEPTANCE**
+First inspect:
 
-Use the next convenient fresh biological organism.
+`src/Argus.Core/Cognition/Judgement/AutonomousJudgementContext.cs`
 
-The Commander is now using a Mandalay configured for local exploration and
-exobiology, so a new biological system is the natural field-test environment.
+Then inspect its immediate neighbours:
 
-Acceptance requires:
+- `AutonomousJudgementContextBuilder.cs`;
+- the current Commander availability model/resolver;
+- `JudgementEngine.cs`;
+- current autonomous-attention inputs and tests.
 
-1. a fresh 1/3 -> 2/3 -> 3/3 sequence as necessary;
-2. Mission Control reaches `BIOLOGICAL RESOLUTION`;
-3. the Composition Eye remains alive after genus-glyph selection;
-4. the resolution animation completes;
-5. retained sampling progress clears.
+The purpose is NOT to immediately add RANGE speech.
 
-Do not redo the full Bacterium RANGE proof merely for repetition.
+The purpose is to understand the current autonomous Judgement contract after the
+availability-model introduction and decide the smallest next cognition gain.
 
-RANGE threshold and anchor replacement already have live evidence.
+Questions for the next chapter include:
 
-After the 3/3 presentation acceptance:
+- Is `AutonomousJudgementContext` carrying the right understood circumstances
+  into Judgement?
+- Is Commander availability represented at the correct responsibility boundary?
+- What additional Context would materially improve autonomous Judgement?
+- Which established facts deserve behavioural significance?
+- Which established facts should remain silent?
+- Does the next capability strengthen Understanding/Judgement, or merely add
+  another notification?
 
-- rename `TravelledDistanceMeters` to `SeparationDistanceMeters`;
-- fix the separate shutdown broken-pipe defect;
-- build;
-- test;
-- review current Judgement architecture before allowing RANGE Context to cause
-  autonomous communication.
+RANGE now supplies Context that genetic sample separation has been cleared.
 
-Context may know that genetic separation has been cleared.
+That fact may later support Judgement.
 
-Judgement must decide whether that deserves speech.
+It does not automatically earn dialogue.
 
-Silence remains valid.
+CODEX occurrence/environment research remains available in SCAVENGER.
+
+Do not automatically implement more exobiology simply because the research
+exists.
+
+Do not begin broad Voice expansion.
+
+Do not implement NavRoute merely because mature plumbing exists.
+
+Do not reopen Eye click-through while beginning the cognition chapter.
+
+The Eye issue is preserved as an explicit deferred investigation with the known
+successful and failed experimental states recorded above.
 
 ---
-
 # Handover Rule
 
 A future Mission Control should not need this chat transcript.

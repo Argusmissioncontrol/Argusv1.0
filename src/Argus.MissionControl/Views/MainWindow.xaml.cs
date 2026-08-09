@@ -1140,8 +1140,8 @@ _eliteStatusReader.ReadCurrent();
 
         if (
             separationContext.BecameReady &&
-            separationContext.TravelledDistanceMeters
-                is double travelledDistance &&
+            separationContext.SeparationDistanceMeters
+                is double separationDistance &&
             separationContext.RequiredDistanceMeters
                 is int readyDistance
         )
@@ -1150,7 +1150,7 @@ _eliteStatusReader.ReadCurrent();
                 "BIO",
                 $"{separationContext.Genus} | " +
                 $"genetic separation reached | " +
-                $"{travelledDistance:F0} m / {readyDistance} m");
+                $"{separationDistance:F0} m / {readyDistance} m");
         }
 
 

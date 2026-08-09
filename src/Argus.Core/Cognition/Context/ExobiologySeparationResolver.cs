@@ -295,7 +295,7 @@ public sealed class ExobiologySeparationResolver
         }
 
 
-        double travelledDistance =
+        double separationDistance =
             PlanetarySurfaceDistance.Calculate(
                 latitudeA:
                     _anchor.Latitude,
@@ -313,11 +313,11 @@ public sealed class ExobiologySeparationResolver
             Math.Max(
                 0.0,
                 _anchor.RequiredDistanceMeters -
-                travelledDistance);
+                separationDistance);
 
 
         bool reached =
-            travelledDistance >=
+            separationDistance >=
             _anchor.RequiredDistanceMeters;
 
 
@@ -343,8 +343,8 @@ public sealed class ExobiologySeparationResolver
                     _anchor.CompletedSamples,
                 RequiredDistanceMeters:
                     _anchor.RequiredDistanceMeters,
-                TravelledDistanceMeters:
-                    travelledDistance,
+                SeparationDistanceMeters:
+                    separationDistance,
                 RemainingDistanceMeters:
                     remainingDistance,
                 RequiredSeparationReached:
