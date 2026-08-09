@@ -2811,6 +2811,126 @@ experience, or capabilities make journal reconstruction inadequate.
 
 ---
 
+# CODEX V Research Checkpoint - 2026-08-09
+
+CODEX V establishes realized biological transaction truth.
+
+## Frontier event semantics
+
+`SellOrganicData` records a sale of organic data.
+
+The event carries:
+
+- `MarketID`;
+- `BioData[]`.
+
+Each biological sale record may include:
+
+- raw genus;
+- localized genus;
+- raw species;
+- localized species;
+- raw variant;
+- localized variant;
+- `Value`;
+- `Bonus`.
+
+`Value` and `Bonus` are separate Frontier transaction facts.
+
+They must not be collapsed into a catalogue base value.
+
+## Local primary evidence
+
+Available Commander journals contained:
+
+- 3 `SellOrganicData` events;
+- 11 BioData records;
+- 11 unique species;
+- 3 MarketIDs;
+- zero malformed relevant records.
+
+Observed totals:
+
+- Frontier base Value: 40,715,200 Cr;
+- Frontier Bonus: 14,812,800 Cr;
+- realized payout: 55,528,000 Cr.
+
+This matches the available lifetime organic profit Statistics evidence.
+
+The 11 locally sold species also matched the corresponding current ARGUS
+catalogue base values during CODEX research.
+
+This corroborates those specific entries only.
+
+It does not prove all catalogue entries are current.
+
+## Knowledge model
+
+CODEX V preserves realized transactions independently from the specialist value
+catalogue.
+
+Conceptual distinction:
+
+    specialist catalogue value
+        = estimate / external Knowledge
+
+    SellOrganicData.Value
+        = realized Frontier base transaction fact
+
+    SellOrganicData.Bonus
+        = realized Frontier bonus fact
+
+    Value + Bonus
+        = realized payout
+
+Frontier transaction truth outranks an external estimate when the two disagree.
+
+## State boundary correction
+
+The previous reconstruction wrote:
+
+`Species = "Completed"`
+
+after `SellOrganicData`.
+
+This was semantically invalid because completion is not biological identity.
+
+CODEX V removes that sentinel.
+
+`SellOrganicData` is used as a conservative reconstruction evidence boundary.
+
+Important nuance:
+
+The Frontier journal event proves that completed biological data was sold.
+
+It does not report whether an unfinished physical Genetic Sampler sample was
+cleared.
+
+Therefore ARGUS does not claim that sale physically empties the sampler.
+
+Instead:
+
+> after a sale, older pre-sale ScanOrganic evidence is insufficient to prove
+> current held sampling state.
+
+Unknown is preferred over resurrecting stale context.
+
+## Research direction
+
+Infrastructure is sufficient for the moment.
+
+Return to:
+
+- Radicoida primary evidence;
+- legacy sampler hierarchy;
+- xeno sampler evidence;
+- colony separation;
+- environmental occurrence rules;
+- remaining value provenance;
+- morphology.
+
+---
+
 <!-- SCAVENGER_A8_CODEX -->
 
 ---

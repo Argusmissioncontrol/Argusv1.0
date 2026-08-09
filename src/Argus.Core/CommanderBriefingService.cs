@@ -14,6 +14,9 @@ public class CommanderBriefingService
     private readonly BiologicalSurveyKnowledge _biologicalSurveyKnowledge =
         new();
 
+    private readonly OrganicSaleKnowledge _organicSaleKnowledge =
+        new();
+
 
     /// <summary>
     /// Operation STATE OWNERSHIP:
@@ -48,6 +51,17 @@ public class CommanderBriefingService
 
 
     /// <summary>
+    /// Operation CODEX V:
+    ///
+    /// Realized Vista Genomics transaction Knowledge.
+    ///
+    /// Frontier Value and Bonus remain separate transaction facts.
+    /// </summary>
+    public OrganicSaleKnowledge OrganicSales =>
+        _organicSaleKnowledge;
+
+
+    /// <summary>
     /// Operation CODEX IV:
     ///
     /// Recover body-level biological World Knowledge from historical journal
@@ -61,6 +75,22 @@ public class CommanderBriefingService
         IEnumerable<string> journalLines)
     {
         _biologicalSurveyKnowledge.Observe(
+            journalLines);
+    }
+
+
+    /// <summary>
+    /// Operation CODEX V:
+    ///
+    /// Recover realized biological transaction Knowledge from available
+    /// historical Frontier journal evidence.
+    ///
+    /// This does not mutate current CommanderState.
+    /// </summary>
+    public void RecoverOrganicSales(
+        IEnumerable<string> journalLines)
+    {
+        _organicSaleKnowledge.Observe(
             journalLines);
     }
 
@@ -82,6 +112,9 @@ public class CommanderBriefingService
         // Replaying overlapping history is safe and idempotent.
 
         _biologicalSurveyKnowledge.Observe(
+            history);
+
+        _organicSaleKnowledge.Observe(
             history);
 
 

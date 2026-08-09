@@ -18,22 +18,21 @@ Repository truth belongs in `SESSION_STATE.md`.
 
 Goal:
 
-Turn exobiology specialist research and Frontier evidence into provenance-backed
-ARGUS Knowledge without inventing certainty.
+Build provenance-backed exobiology Knowledge without inventing certainty.
 
-## Completed CODEX foundations
+## Completed foundations
 
 ### CODEX I
 
 **IMPLEMENTED / CHECKPOINTED**
 
-Preserve raw Frontier genus/species/variant identifiers.
+Preserve raw Frontier biological specimen identity.
 
 ### CODEX II
 
 **IMPLEMENTED / CHECKPOINTED**
 
-Resolve known Odyssey semantic genus from raw Frontier identity first.
+Resolve known semantic Odyssey genus from raw Frontier identity first.
 
 ### CODEX III
 
@@ -45,46 +44,49 @@ Own body-level biological survey Knowledge from FSS/DSS evidence.
 
 **IMPLEMENTED / CHECKPOINTED**
 
-Recover available body biological survey Knowledge once at ARGUS startup from
-chronologically aggregated Frontier journals.
+Recover available historical biological survey Knowledge from Frontier journals
+once at startup.
 
-Normal 2-second operational reconstruction remains bounded.
+### CODEX V
 
-Historical recovery does not mutate CommanderState.
+**IMPLEMENTED / CHECKPOINTED**
 
-No database or generic persistence layer was added.
+Own realized biological sale transaction Knowledge from `SellOrganicData`.
 
-Measured corpus evidence showed a one-time all-journal survey replay was cheap
-enough to pass the Gain Test:
+Preserve:
 
-- 71 files;
-- 14.96 MB;
-- 235 ms.
+- raw biological identity;
+- localized labels;
+- `Value`;
+- `Bonus`;
+- realized payout;
+- market;
+- timestamp.
 
-Recovery completeness remains bounded by journal files available on disk.
+Catalogue estimates remain separate from realized transaction truth.
+
+Historical transaction recovery does not mutate CommanderState.
+
+`SellOrganicData` acts as a conservative reconstruction evidence boundary for
+older sampling state.
+
+It does not assert that Frontier physically clears the Genetic Sampler.
+
+The obsolete `"Completed"` species sentinel is removed.
 
 ## Remaining Priority 0 work
 
 Research / reconcile:
 
-- Radicoida raw Frontier identity;
+- exact Radicoida raw identity;
 - legacy sampler hierarchy;
 - xeno / Thargoid sampler semantics;
-- body/environment occurrence constraints;
+- environmental occurrence conditions;
 - colony separation;
-- current valuation;
-- `SellOrganicData` transaction reconciliation;
-- fact provenance and confidence;
-- remaining morphology dossier.
+- value provenance/freshness beyond observed sales;
+- morphology dossier.
 
-Environmental compatibility remains prediction.
-
-DSS genus evidence remains survey confirmation.
-
-ScanOrganic remains specimen confirmation.
-
-Current valuation data is not sufficiently reconciled for confident autonomous
-financial Judgement.
+Do not broaden infrastructure without a concrete capability gain.
 
 Do not silently reconcile conflicting sources.
 

@@ -31,62 +31,72 @@ Branch:
 
 Previous checkpoint:
 
-`41dad07` - `feat: add biological survey world knowledge`
+CODEX IV - `feat: recover biological survey knowledge from journals`
 
 Current checkpoint:
 
-**OPERATION CODEX IV — JOURNAL-BACKED BIOLOGICAL SURVEY RECOVERY**
+**OPERATION CODEX V — REALIZED BIOLOGICAL TRANSACTION TRUTH**
 
 Tracked repository state represented by this document:
 
-**CLEAN AFTER CODEX IV CHECKPOINT COMMIT**
+**CLEAN AFTER CODEX V CHECKPOINT COMMIT**
 
 The exact commit hash is obtained from Git:
 
 `git log -1 --oneline --decorate`
 
-CODEX IV adds bounded restart recovery for CODEX III biological survey
-World Knowledge.
+CODEX V adds ARGUS-owned realized Vista Genomics transaction Knowledge from
+Frontier `SellOrganicData` journal evidence.
 
-The available Frontier journal corpus remains the durable evidence source.
+A sale transaction preserves:
 
-ARGUS does not introduce a biological survey database, generic persistence
-framework, or duplicate authority.
+- observation timestamp when supplied;
+- MarketID when supplied;
+- raw Frontier genus identity;
+- localized genus label;
+- semantic Odyssey genus where known;
+- raw species identity;
+- localized species label;
+- raw variant identity;
+- localized variant label;
+- Frontier `Value`;
+- Frontier `Bonus`.
 
-At Mission Control startup:
+`Value` and `Bonus` remain separate facts.
 
-1. available Elite journal files are aggregated chronologically once;
-2. historical `FSSBodySignals` and `SAASignalsFound` evidence is replayed into
-   `BiologicalSurveyKnowledge`;
-3. this replay does not reconstruct or mutate `CommanderState`;
-4. normal 2-second journal polling then continues using the existing bounded
-   operational history path.
+`RealizedPayout` is derived only when both transaction components are known.
 
-The full-history recovery replay occurs once per ARGUS process.
+CODEX catalogue values remain specialist estimated Knowledge.
 
-CODEX III fact-level freshness makes subsequent overlapping journal evidence
-safe.
+They are not silently replaced by sale transactions.
 
-Measured local corpus at design time:
+Available local journal evidence used during CODEX V research contained:
 
-- 71 journal files;
-- 14.96 MB;
-- 227 `FSSBodySignals` events;
-- 100 `SAASignalsFound` events;
-- 71 genus-bearing `SAASignalsFound` events;
-- 200 unique body keys;
-- 10 unique raw genus identifiers;
-- 235 ms measured one-time scan;
-- zero malformed relevant lines.
+- 3 `SellOrganicData` events;
+- 11 biological sale records;
+- 11 unique species sold;
+- Frontier base Value total: 40,715,200 Cr;
+- Frontier Bonus total: 14,812,800 Cr;
+- realized payout total: 55,528,000 Cr.
 
-This measurement justified journal-backed recovery over a new persisted cache or
-database.
+Those historical transaction facts are recoverable from available Frontier
+journals at ARGUS startup.
 
-Recovery truth is bounded by the Frontier journal files actually available on
-disk.
+CODEX V also removes the old sentinel:
 
-ARGUS does not claim knowledge for deleted, unavailable, or pre-journal
-Commander history.
+`Species = "Completed"`
+
+"Completed" is not a biological species.
+
+`SellOrganicData` is treated as an exobiology reconstruction evidence boundary.
+
+This does **not** claim that Frontier physically empties an unfinished Genetic
+Sampler.
+
+It means older pre-sale `ScanOrganic` evidence is insufficient to prove current
+held sampling state after a sale.
+
+Unknown outranks stale reconstruction.
 
 The intentional untracked audit artifact remains:
 
@@ -102,7 +112,7 @@ Current journal polling configuration:
 
 # Authoritative Validation
 
-Current CODEX IV checkpoint validation:
+Current CODEX V checkpoint validation:
 
 **2026-08-09**
 
@@ -112,8 +122,8 @@ Solution build:
 
 Core regression suite:
 
-**210 total**
-**210 passed**
+**215 total**
+**215 passed**
 **0 failed**
 **0 skipped**
 
@@ -121,23 +131,26 @@ Core regression suite:
 
 **PASS**
 
-Validated CODEX IV behaviour includes:
+Validated CODEX V behaviour includes:
 
-- chronological all-journal aggregation;
-- one-time historical survey recovery entry point;
-- historical recovery without CommanderState mutation;
-- recovered World Knowledge surviving subsequent bounded Build calls;
-- candidate-line filtering before JSON parsing;
-- continued CODEX III freshness semantics;
-- normal bounded operational polling remaining separate.
+- realized SellOrganicData transaction acquisition;
+- raw biological identity preservation;
+- known semantic genus resolution;
+- Frontier Value preservation;
+- Frontier Bonus preservation;
+- realized payout derivation;
+- overlapping sale replay idempotence;
+- historical sale recovery without CommanderState mutation;
+- sale reconstruction boundary behaviour;
+- removal of the "Completed" species sentinel;
+- preservation of catalogue estimates as a separate Knowledge source.
 
-Measured recovery design evidence:
+The sale boundary is epistemic:
 
-- 71 journal files;
-- 14.96 MB corpus;
-- 235 ms one-time survey scan.
+older pre-sale ScanOrganic evidence is insufficient to prove current held sample
+state after the sale.
 
-No biological persistence database or cache was added.
+It is not a claim that Frontier physically empties the Genetic Sampler.
 
 ---
 
@@ -581,7 +594,7 @@ Prediction and confirmation must remain separate.
 
 Status:
 
-**CODEX I THROUGH CODEX IV IMPLEMENTED**
+**CODEX I THROUGH CODEX V IMPLEMENTED**
 
 Operation CODEX remains Priority 0.
 
@@ -589,73 +602,89 @@ It is not complete.
 
 ## CODEX I — raw specimen identity
 
-ARGUS preserves Frontier:
-
-- `GenusId`;
-- `SpeciesId`;
-- `VariantId`.
+ARGUS preserves Frontier genus/species/variant identifiers from `ScanOrganic`.
 
 ## CODEX II — locale-independent semantic genus
 
-Known Frontier raw Odyssey genus IDs drive semantic `ExobiologyGenus`.
+Known raw Odyssey genus identifiers drive semantic `ExobiologyGenus`.
 
-Raw identity outranks conflicting localized presentation text.
-
-Legacy and xeno identities remain outside the Odyssey genus vocabulary unless a
-future model deliberately earns them.
+Raw identity outranks localized presentation text.
 
 ## CODEX III — body biological survey Knowledge
 
-ARGUS owns accumulated body-level FSS/DSS biological facts separately from
-Commander sample State.
+FSS/DSS biological body facts are owned separately from Commander sample State.
 
-Bodies are keyed by:
+Bodies use:
 
 `SystemAddress + BodyID`
 
-Fact-level timestamps protect newer survey truth against stale replay.
+Fact timestamps prevent stale survey replay from downgrading newer truth.
 
-## CODEX IV — journal-backed restart recovery
+## CODEX IV — journal-backed recovery
 
-At startup, Mission Control performs one chronological replay of the available
-Elite journal corpus into biological survey World Knowledge.
+Available historical survey evidence is replayed once at startup from Frontier
+journals.
 
-Historical recovery:
+No biological database or duplicate journal authority was introduced.
 
-- does not mutate `CommanderState`;
-- does not run every 2-second polling cycle;
-- does not create a duplicate biological database;
-- treats Frontier journals as evidence authority;
-- naturally inherits CODEX III freshness rules.
+## CODEX V — realized biological transaction truth
 
-The normal bounded operational journal path remains unchanged.
+`SellOrganicData` now becomes persistent/recoverable transaction Knowledge.
 
-The design was justified by measurement of the current corpus:
+Frontier:
 
-- 14.96 MB;
-- 71 journals;
-- 235 ms full survey scan.
+- `Value`;
+- `Bonus`;
 
-Therefore a database or persisted biological cache does not currently pass the
-Gain Test.
+remain separate.
 
-Recovery completeness is limited to journal evidence actually available on
-disk.
+Realized payout is derived from those actual transaction facts.
+
+Historical sale recovery does not mutate current CommanderState.
+
+The sale event is also an epistemic reconstruction boundary for older biological
+sampling evidence.
+
+It does not assert physical Genetic Sampler mechanics that the journal does not
+report.
+
+The stale `"Completed"` species sentinel has been removed.
+
+## Evidence ladder
+
+    biological interest
+        ↓
+    candidate predicted
+        ↓
+    genus survey-confirmed
+        ↓
+    specimen confirmed
+        ↓
+    species confirmed
+        ↓
+    variant confirmed
+        ↓
+    sample complete
+        ↓
+    sold
+        ↓
+    transaction reconciled
+        ↓
+    shared history
 
 ## Remaining CODEX work
 
-Continue research and reconciliation around:
+Return to unresolved biology rather than broad infrastructure:
 
-- Radicoida raw Frontier identity;
-- legacy sampleable biological hierarchy;
-- xeno / Thargoid `ScanOrganic` semantics;
+- exact Radicoida raw Frontier identity;
+- legacy biological sampler hierarchy;
+- xeno / Thargoid `ScanOrganic` evidence;
+- colony-separation evidence;
 - environmental occurrence rules;
-- genetic colony separation;
-- valuation authority and freshness;
-- actual `SellOrganicData` transaction reconciliation;
-- morphology validation before broad glyph expansion.
+- catalogue provenance/freshness beyond locally validated examples;
+- morphology validation and remaining glyph dossier.
 
-Do not invent unresolved biological truth.
+Do not invent biological truth.
 
 ---
 
@@ -813,34 +842,34 @@ Continue:
 
 > **Operation CODEX / BIO AUDIT — PHASE 2**
 
-CODEX I through IV are checkpointed foundations.
+CODEX I through V are checkpointed foundations.
 
-Restart recovery for body biological survey Knowledge is now solved cheaply from
-available journal evidence.
+Infrastructure is currently sufficient.
 
-Do not add a database unless future measured scale or capability requires it.
+Return to biological evidence acquisition.
 
 Immediate priorities:
 
-1. verify the exact Frontier Radicoida raw identity from primary journal
-   evidence;
-2. obtain real legacy sampleable biology `ScanOrganic` evidence;
-3. obtain real xeno / Thargoid `ScanOrganic` evidence;
-4. reconcile colony-separation data and confidence;
-5. reconcile current exobiology valuation;
-6. use future `SellOrganicData` journal evidence to distinguish estimated
-   Knowledge from realized transaction truth;
-7. continue morphology validation before implementing the remaining glyph set.
+1. obtain primary journal evidence for the exact Radicoida raw genus/species
+   identity;
+2. obtain real legacy sampleable biology `ScanOrganic` events;
+3. obtain real xeno / Thargoid `ScanOrganic` events;
+4. reconcile colony-separation evidence;
+5. deepen environmental occurrence rules without turning prediction into
+   confirmation;
+6. continue value provenance/freshness work where Frontier transaction evidence
+   is available;
+7. continue morphology validation before the remaining glyph batch.
 
-Keep evidence roles distinct:
+Maintain the authority ladder:
 
+- environmental compatibility = prediction;
 - FSS = biological interest;
-- DSS / `SAASignalsFound` = body survey confirmation;
-- CODEX environmental rules = prediction;
+- DSS / `SAASignalsFound` = survey confirmation;
 - `ScanOrganic` = specimen/sample confirmation;
 - `SellOrganicData` = realized transaction truth.
 
-Do not expand `ExobiologyGenus` merely because something is sampleable.
+Do not add a database unless measured capability requires it.
 
 Do not implement NavRoute.
 

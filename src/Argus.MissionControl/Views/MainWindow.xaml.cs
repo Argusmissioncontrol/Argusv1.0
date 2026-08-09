@@ -987,6 +987,10 @@ public partial class MainWindow : Window
                 .RecoverBiologicalSurvey(
                     surveyHistory);
 
+            _briefingService
+                .RecoverOrganicSales(
+                    surveyHistory);
+
             _biologicalSurveyHistoryRecovered =
                 true;
         }

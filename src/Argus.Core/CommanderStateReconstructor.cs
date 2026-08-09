@@ -9,11 +9,20 @@ public class CommanderStateReconstructor
 
 
     /// <summary>
-    /// True when reconstruction encountered a Died boundary before finding
-    /// any newer ScanOrganic state.
+    /// True when reconstruction encountered an exobiology evidence boundary
+    /// before finding any newer ScanOrganic state.
     ///
-    /// CommanderKnowledge uses this to prevent stale pre-death samples from
-    /// being restored after reconstruction correctly discarded them.
+    /// Current boundaries include:
+    ///
+    /// - Died, which invalidates volatile Commander-held sampling state;
+    /// - SellOrganicData, after which older pre-sale ScanOrganic evidence is
+    ///   insufficient to prove the Commander's current held sample state.
+    ///
+    /// SellOrganicData is therefore a reconstruction boundary, not a claim
+    /// that Frontier physically empties the Genetic Sampler.
+    ///
+    /// CommanderKnowledge uses this flag to avoid resurrecting stale
+    /// pre-boundary sampling state.
     /// </summary>
     public bool VolatileExobiologyInvalidated { get; private set; }
 
@@ -127,7 +136,10 @@ public class CommanderStateReconstructor
         // the older Died event cannot invalidate that newer state.
 
         if (
-            eventName == "Died" &&
+            (
+                eventName == "Died" ||
+                eventName == "SellOrganicData"
+            ) &&
             !exobiologyResolved)
         {
             exobiologyBoundaryReached =
@@ -135,6 +147,8 @@ public class CommanderStateReconstructor
 
             VolatileExobiologyInvalidated =
                 true;
+
+            State.ClearVolatileExobiology();
         }
 
 
@@ -381,13 +395,24 @@ public class CommanderStateReconstructor
     }
     public void ProcessSellOrganicData()
     {
+        // Operation CODEX V:
+        //
+        // SellOrganicData proves that completed biological data was sold.
+        //
+        // It does not report the physical contents of the Genetic Sampler.
+        //
+        // During reconstruction, however, older pre-sale ScanOrganic evidence
+        // is no longer sufficient to prove current held sampling state.
+        //
+        // Unknown is safer than resurrecting stale biological context.
+        //
+        // "Completed" is not a biological species and therefore does not
+        // belong in authoritative State.
+
         SetActivity(
             CommanderActivity.Idle);
 
-        State.SetSpecies("Completed");
-
-        State.SetSampleProgress(
-            ExobiologySampleProgress.Unknown);
+        State.ClearVolatileExobiology();
     }
 
     public void ProcessStartJump(
