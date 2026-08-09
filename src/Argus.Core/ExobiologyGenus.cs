@@ -157,13 +157,13 @@ public static class ExobiologyGenusResolver
             "$Codex_Ent_Tussocks_Genus_Name;" =>
                 ExobiologyGenus.Tussock,
 
-            // Radicoida intentionally absent here.
+            // Operation CODEX VI:
             //
-            // Its raw Frontier genus identifier has not yet been independently
-            // verified by CODEX.
-            //
-            // The established localized semantic fallback remains below until
-            // real evidence earns a machine-ID mapping.
+            // Frontier journal evidence independently corroborated through a
+            // real emitted identifier and external journal/tool evidence.
+
+            "$Codex_Ent_Ingensradices_Genus_Name;" =>
+                ExobiologyGenus.Radicoida,
 
             _ =>
                 ExobiologyGenus.Unknown

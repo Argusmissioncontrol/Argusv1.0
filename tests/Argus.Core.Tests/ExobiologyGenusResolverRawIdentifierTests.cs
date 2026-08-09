@@ -106,12 +106,40 @@ public sealed class ExobiologyGenusResolverRawIdentifierTests
 
 
     [Fact]
-    public void Resolve_RadicoidaUsesEstablishedLocalizedFallbackUntilRawIdIsVerified()
+    public void Resolve_VerifiedRawRadicoidaIdentifier_ReturnsRadicoida()
     {
         ExobiologyGenus result =
             ExobiologyGenusResolver.Resolve(
-                "$Codex_Ent_Currently_Unverified_Radicoida_Id;",
-                "Radicoida");
+                "$Codex_Ent_Ingensradices_Genus_Name;",
+                localizedGenus: null);
+
+        Assert.Equal(
+            ExobiologyGenus.Radicoida,
+            result);
+    }
+
+
+    [Fact]
+    public void Resolve_VerifiedRawRadicoidaIdentifier_OutranksConflictingLocalizedLabel()
+    {
+        ExobiologyGenus result =
+            ExobiologyGenusResolver.Resolve(
+                "$Codex_Ent_Ingensradices_Genus_Name;",
+                "Bacterium");
+
+        Assert.Equal(
+            ExobiologyGenus.Radicoida,
+            result);
+    }
+
+
+    [Fact]
+    public void Resolve_RadicoidaLocalizedFallback_RemainsCompatible()
+    {
+        ExobiologyGenus result =
+            ExobiologyGenusResolver.Resolve(
+                genusIdentifier: null,
+                localizedGenus: "Radicoida");
 
         Assert.Equal(
             ExobiologyGenus.Radicoida,

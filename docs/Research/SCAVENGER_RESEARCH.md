@@ -2931,6 +2931,75 @@ Return to:
 
 ---
 
+# CODEX VI Research Checkpoint - 2026-08-09
+
+CODEX VI resolves the previously deferred Radicoida raw Frontier genus
+identifier.
+
+## Verified raw identity
+
+Observed identifier:
+
+`$Codex_Ent_Ingensradices_Genus_Name;`
+
+Semantic genus:
+
+`Radicoida`
+
+Supporting evidence included multiple independent evidence paths:
+
+1. public Frontier journal payload evidence containing the emitted identifier;
+2. a SrvSurvey runtime report failing on the same previously unknown raw
+   identifier;
+3. maintained specialist parser support identifying `ingensradices` as
+   Radicoida.
+
+This is sufficient to promote the raw genus identifier into ARGUS semantic
+resolution.
+
+## Species evidence
+
+Available evidence also strongly supports:
+
+`$Codex_Ent_Ingensradices_Unicus_Name;`
+
+as:
+
+`Radicoida Unica`
+
+However CODEX VI does not add a new species semantic model merely to encode one
+species literal.
+
+Raw species preservation already exists through CODEX I.
+
+## Explicit unresolved facts
+
+Do not infer the following from the verified genus mapping:
+
+- genetic-diversity / colony separation distance;
+- numeric Codex genus ID;
+- environmental occurrence rules;
+- authoritative current base value.
+
+Available specialist sources have conflicting or provisional distance data.
+
+Therefore Radicoida distance remains Unknown.
+
+## Architectural result
+
+No new abstraction was necessary.
+
+The existing `ExobiologyGenusResolver` already owned this semantic decision.
+
+CODEX VI therefore remains a narrow resolver correction with regression
+coverage.
+
+Gain Test:
+
+PASS.
+
+---
+
 <!-- SCAVENGER_A8_CODEX -->
 
 ---

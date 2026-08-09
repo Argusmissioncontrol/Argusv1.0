@@ -32,63 +32,55 @@ Preserve raw Frontier biological specimen identity.
 
 **IMPLEMENTED / CHECKPOINTED**
 
-Resolve known semantic Odyssey genus from raw Frontier identity first.
+Resolve known Odyssey genus semantics from raw Frontier identity first.
 
 ### CODEX III
 
 **IMPLEMENTED / CHECKPOINTED**
 
-Own body-level biological survey Knowledge from FSS/DSS evidence.
+Own body-level biological survey Knowledge.
 
 ### CODEX IV
 
 **IMPLEMENTED / CHECKPOINTED**
 
-Recover available historical biological survey Knowledge from Frontier journals
-once at startup.
+Recover available biological survey Knowledge from Frontier journals at
+startup.
 
 ### CODEX V
 
 **IMPLEMENTED / CHECKPOINTED**
 
-Own realized biological sale transaction Knowledge from `SellOrganicData`.
+Preserve realized `SellOrganicData` transaction truth independently from
+estimated catalogue value.
 
-Preserve:
+### CODEX VI
 
-- raw biological identity;
-- localized labels;
-- `Value`;
-- `Bonus`;
-- realized payout;
-- market;
-- timestamp.
+**IMPLEMENTED / CHECKPOINTED**
 
-Catalogue estimates remain separate from realized transaction truth.
+Resolve verified raw Frontier Radicoida genus identity:
 
-Historical transaction recovery does not mutate CommanderState.
+`$Codex_Ent_Ingensradices_Genus_Name;`
 
-`SellOrganicData` acts as a conservative reconstruction evidence boundary for
-older sampling state.
+to:
 
-It does not assert that Frontier physically clears the Genetic Sampler.
+`ExobiologyGenus.Radicoida`
 
-The obsolete `"Completed"` species sentinel is removed.
+Keep localized fallback compatibility.
 
-## Remaining Priority 0 work
+Do not infer unresolved Radicoida colony distance or numeric Codex genus ID.
 
-Research / reconcile:
+## Active research
 
-- exact Radicoida raw identity;
-- legacy sampler hierarchy;
-- xeno / Thargoid sampler semantics;
-- environmental occurrence conditions;
-- colony separation;
-- value provenance/freshness beyond observed sales;
+- legacy sampleable biological `ScanOrganic` events;
+- xeno / Thargoid `ScanOrganic` events;
+- whether a broader sampleable-biological semantic model is actually required;
+- colony separation and provenance/confidence;
+- environmental occurrence rules;
+- value freshness beyond observed Frontier transaction corroboration;
 - morphology dossier.
 
-Do not broaden infrastructure without a concrete capability gain.
-
-Do not silently reconcile conflicting sources.
+Do not broaden architecture until evidence earns it.
 
 ---
 

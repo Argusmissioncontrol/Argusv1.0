@@ -31,72 +31,53 @@ Branch:
 
 Previous checkpoint:
 
-CODEX IV - `feat: recover biological survey knowledge from journals`
+CODEX V - `feat: preserve realized exobiology sale truth`
 
 Current checkpoint:
 
-**OPERATION CODEX V — REALIZED BIOLOGICAL TRANSACTION TRUTH**
+**OPERATION CODEX VI — VERIFIED RADICOIDA RAW IDENTITY**
 
 Tracked repository state represented by this document:
 
-**CLEAN AFTER CODEX V CHECKPOINT COMMIT**
+**CLEAN AFTER CODEX VI CHECKPOINT COMMIT**
 
 The exact commit hash is obtained from Git:
 
 `git log -1 --oneline --decorate`
 
-CODEX V adds ARGUS-owned realized Vista Genomics transaction Knowledge from
-Frontier `SellOrganicData` journal evidence.
+CODEX VI promotes Radicoida from localized-fallback-only semantic resolution to
+verified raw Frontier genus identity.
 
-A sale transaction preserves:
+Verified raw genus identifier:
 
-- observation timestamp when supplied;
-- MarketID when supplied;
-- raw Frontier genus identity;
-- localized genus label;
-- semantic Odyssey genus where known;
-- raw species identity;
-- localized species label;
-- raw variant identity;
-- localized variant label;
-- Frontier `Value`;
-- Frontier `Bonus`.
+`$Codex_Ent_Ingensradices_Genus_Name;`
 
-`Value` and `Bonus` remain separate facts.
+Semantic result:
 
-`RealizedPayout` is derived only when both transaction components are known.
+`ExobiologyGenus.Radicoida`
 
-CODEX catalogue values remain specialist estimated Knowledge.
+The raw Frontier identifier outranks conflicting localized presentation text,
+consistent with CODEX II identity rules.
 
-They are not silently replaced by sale transactions.
+The existing localized `"Radicoida"` fallback remains for compatibility where
+raw identity is unavailable.
 
-Available local journal evidence used during CODEX V research contained:
+Supporting evidence included:
 
-- 3 `SellOrganicData` events;
-- 11 biological sale records;
-- 11 unique species sold;
-- Frontier base Value total: 40,715,200 Cr;
-- Frontier Bonus total: 14,812,800 Cr;
-- realized payout total: 55,528,000 Cr.
+- an emitted Frontier journal identifier observed in public journal evidence;
+- an independent SrvSurvey runtime issue showing the same raw genus identifier;
+- specialist parser evidence mapping the internal `ingensradices` identity to
+  Radicoida.
 
-Those historical transaction facts are recoverable from available Frontier
-journals at ARGUS startup.
+CODEX VI deliberately does not promote unresolved Radicoida facts.
 
-CODEX V also removes the old sentinel:
+Still unresolved:
 
-`Species = "Completed"`
+- authoritative genetic-diversity / colony separation distance;
+- numeric Codex genus ID;
+- whether specialist value data is sufficiently current for general authority.
 
-"Completed" is not a biological species.
-
-`SellOrganicData` is treated as an exobiology reconstruction evidence boundary.
-
-This does **not** claim that Frontier physically empties an unfinished Genetic
-Sampler.
-
-It means older pre-sale `ScanOrganic` evidence is insufficient to prove current
-held sampling state after a sale.
-
-Unknown outranks stale reconstruction.
+No new biological model or persistence layer was introduced.
 
 The intentional untracked audit artifact remains:
 
@@ -104,15 +85,11 @@ The intentional untracked audit artifact remains:
 
 It is not part of the Git checkpoint.
 
-Current journal polling configuration:
-
-**2 seconds**
-
 ---
 
 # Authoritative Validation
 
-Current CODEX V checkpoint validation:
+Current CODEX VI checkpoint validation:
 
 **2026-08-09**
 
@@ -122,8 +99,8 @@ Solution build:
 
 Core regression suite:
 
-**215 total**
-**215 passed**
+**217 total**
+**217 passed**
 **0 failed**
 **0 skipped**
 
@@ -131,26 +108,21 @@ Core regression suite:
 
 **PASS**
 
-Validated CODEX V behaviour includes:
+Validated CODEX VI behaviour includes:
 
-- realized SellOrganicData transaction acquisition;
-- raw biological identity preservation;
-- known semantic genus resolution;
-- Frontier Value preservation;
-- Frontier Bonus preservation;
-- realized payout derivation;
-- overlapping sale replay idempotence;
-- historical sale recovery without CommanderState mutation;
-- sale reconstruction boundary behaviour;
-- removal of the "Completed" species sentinel;
-- preservation of catalogue estimates as a separate Knowledge source.
+- verified raw Frontier Radicoida genus resolution;
+- raw identity taking precedence over conflicting localized presentation text;
+- continued localized Radicoida fallback compatibility;
+- no unrelated taxonomy expansion;
+- no colony-distance assumption.
 
-The sale boundary is epistemic:
+Verified raw identifier:
 
-older pre-sale ScanOrganic evidence is insufficient to prove current held sample
-state after the sale.
+`;`
 
-It is not a claim that Frontier physically empties the Genetic Sampler.
+Semantic result:
+
+`ExobiologyGenus.Radicoida`
 
 ---
 
@@ -594,7 +566,7 @@ Prediction and confirmation must remain separate.
 
 Status:
 
-**CODEX I THROUGH CODEX V IMPLEMENTED**
+**CODEX I THROUGH CODEX VI IMPLEMENTED**
 
 Operation CODEX remains Priority 0.
 
@@ -602,89 +574,70 @@ It is not complete.
 
 ## CODEX I — raw specimen identity
 
-ARGUS preserves Frontier genus/species/variant identifiers from `ScanOrganic`.
+Preserve Frontier genus/species/variant identity from `ScanOrganic`.
 
-## CODEX II — locale-independent semantic genus
+## CODEX II — semantic Odyssey genus
 
-Known raw Odyssey genus identifiers drive semantic `ExobiologyGenus`.
+Known raw Frontier genus identifiers drive semantic `ExobiologyGenus`.
 
 Raw identity outranks localized presentation text.
 
 ## CODEX III — body biological survey Knowledge
 
-FSS/DSS biological body facts are owned separately from Commander sample State.
+Own body-level FSS/DSS biological evidence separately from current Commander
+sampling State.
 
-Bodies use:
+## CODEX IV — restart recovery
 
-`SystemAddress + BodyID`
+Recover available biological survey World Knowledge from Frontier journals once
+at startup.
 
-Fact timestamps prevent stale survey replay from downgrading newer truth.
+## CODEX V — realized transaction truth
 
-## CODEX IV — journal-backed recovery
+Own `SellOrganicData` transactions separately from estimated catalogue values.
 
-Available historical survey evidence is replayed once at startup from Frontier
-journals.
+Preserve Frontier `Value` and `Bonus` independently.
 
-No biological database or duplicate journal authority was introduced.
+## CODEX VI — verified Radicoida raw identity
 
-## CODEX V — realized biological transaction truth
+Verified Frontier raw genus identifier:
 
-`SellOrganicData` now becomes persistent/recoverable transaction Knowledge.
+`$Codex_Ent_Ingensradices_Genus_Name;`
 
-Frontier:
+now resolves directly to:
 
-- `Value`;
-- `Bonus`;
+`ExobiologyGenus.Radicoida`
 
-remain separate.
+Localized fallback remains supported.
 
-Realized payout is derived from those actual transaction facts.
+No colony-separation value has been promoted because the available evidence
+remains conflicting or weak.
 
-Historical sale recovery does not mutate current CommanderState.
+## Evidence discipline
 
-The sale event is also an epistemic reconstruction boundary for older biological
-sampling evidence.
+A useful parser mapping may justify research.
 
-It does not assert physical Genetic Sampler mechanics that the journal does not
-report.
+It does not automatically become ARGUS truth.
 
-The stale `"Completed"` species sentinel has been removed.
+A newly observed machine identifier may justify semantic identity.
 
-## Evidence ladder
-
-    biological interest
-        ↓
-    candidate predicted
-        ↓
-    genus survey-confirmed
-        ↓
-    specimen confirmed
-        ↓
-    species confirmed
-        ↓
-    variant confirmed
-        ↓
-    sample complete
-        ↓
-    sold
-        ↓
-    transaction reconciled
-        ↓
-    shared history
+It does not automatically justify unrelated facts such as value, environmental
+rules, distance, taxonomy depth, or numeric Codex IDs.
 
 ## Remaining CODEX work
 
-Return to unresolved biology rather than broad infrastructure:
+Primary research targets:
 
-- exact Radicoida raw Frontier identity;
-- legacy biological sampler hierarchy;
-- xeno / Thargoid `ScanOrganic` evidence;
-- colony-separation evidence;
-- environmental occurrence rules;
-- catalogue provenance/freshness beyond locally validated examples;
-- morphology validation and remaining glyph dossier.
+- legacy sampleable biological `ScanOrganic` hierarchy;
+- Thargoid / xeno `ScanOrganic` evidence;
+- colony-separation evidence and confidence;
+- environmental occurrence conditions;
+- unresolved valuation freshness;
+- morphology validation before broad glyph expansion.
 
-Do not invent biological truth.
+Do not create a broader taxonomy abstraction until actual evidence demonstrates
+that the current Odyssey genus model is insufficient for a concrete ARGUS
+capability.
 
 ---
 
@@ -840,36 +793,32 @@ renderer service unless reliability or distribution needs earn the complexity.
 
 Continue:
 
-> **Operation CODEX / BIO AUDIT — PHASE 2**
+> **Operation CODEX / BIO AUDIT — LEGACY + XENO EVIDENCE HUNT**
 
-CODEX I through V are checkpointed foundations.
+CODEX I through VI are checkpointed foundations.
 
-Infrastructure is currently sufficient.
+Radicoida raw genus identity is solved.
 
-Return to biological evidence acquisition.
+Do not continue infrastructure work merely because a CODEX number is available.
 
 Immediate priorities:
 
-1. obtain primary journal evidence for the exact Radicoida raw genus/species
-   identity;
-2. obtain real legacy sampleable biology `ScanOrganic` events;
-3. obtain real xeno / Thargoid `ScanOrganic` events;
-4. reconcile colony-separation evidence;
-5. deepen environmental occurrence rules without turning prediction into
+1. acquire genuine legacy biology `ScanOrganic` events beyond the already
+   evidenced Crystalline Shard example;
+2. acquire genuine Thargoid / xeno `ScanOrganic` events;
+3. determine whether legacy and xeno evidence requires a broader semantic
+   concept than `ExobiologyGenus`;
+4. reconcile genetic-diversity / colony-separation evidence by provenance;
+5. deepen environmental occurrence Knowledge without turning prediction into
    confirmation;
-6. continue value provenance/freshness work where Frontier transaction evidence
-   is available;
-7. continue morphology validation before the remaining glyph batch.
+6. continue morphology research for remaining biological glyphs.
 
-Maintain the authority ladder:
+Known Radicoida facts must remain separated:
 
-- environmental compatibility = prediction;
-- FSS = biological interest;
-- DSS / `SAASignalsFound` = survey confirmation;
-- `ScanOrganic` = specimen/sample confirmation;
-- `SellOrganicData` = realized transaction truth.
-
-Do not add a database unless measured capability requires it.
+- raw genus identity: verified;
+- Radicoida Unica identity: strongly evidenced;
+- colony distance: unresolved;
+- numeric Codex genus ID: unresolved.
 
 Do not implement NavRoute.
 
