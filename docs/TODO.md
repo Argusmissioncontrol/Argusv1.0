@@ -15,6 +15,7 @@ Repository truth belongs in `SESSION_STATE.md`.
 ---
 
 # PRIORITY 0 — OPERATION CODEX / BIO AUDIT
+
 Goal:
 
 Turn exobiology specialist research into provenance-backed ARGUS knowledge
@@ -24,71 +25,88 @@ FIELD GUIDE is an implemented foundation.
 
 It is not the complete exobiology chapter.
 
-Research seed:
+## Current checkpoint
 
-`https://elite-dangerous.fandom.com/wiki/Category:Species`
+CODEX Phase 1 research is complete enough to have earned the first bounded
+implementation slice.
 
-Audit the wiki/category pages for useful structured occurrence claims, then
-cross-reference them with:
+### CODEX I — Frontier biological identifiers
 
-- current ARGUS code/data;
-- Frontier / live journal evidence where available;
-- EDDiscovery;
-- EliteDangerousCore;
-- Observatory / BioInsights-related material where provenance and licence are
-  sufficiently clear;
-- newer maintained specialist structured datasets where justified.
+**IMPLEMENTED / HARDENED / PENDING CHECKPOINT COMMIT**
 
-Do not copy prose into prompts.
+ARGUS now preserves the authoritative raw Frontier identifiers supplied by
+`ScanOrganic`:
 
-Do not silently choose one source when sources conflict.
+- `GenusId`;
+- `SpeciesId`;
+- `VariantId`.
 
-Prefer:
+They are stored alongside localized labels and the existing ARGUS semantic genus
+interpretation.
 
-1. authoritative live/current game evidence;
-2. current well-maintained structured specialist evidence;
-3. older summaries / wiki material as research leads requiring validation.
+They are evidence.
 
-Target structured fields:
+They are not prediction.
 
-- genus;
-- species;
-- atmosphere;
-- body type;
-- gravity min/max;
-- temperature;
-- volcanism;
-- star / nebula / regional conditions;
-- other occurrence restrictions;
-- genetic separation;
-- base value;
-- colour / variant conditions;
+They are not presentation.
+
+LONG MEMORY preserves them with unfinished biological sampling Knowledge.
+
+SECOND CHANCE invalidates them with volatile Commander-held unfinished sampling
+state.
+
+Regression coverage protects:
+
+- acquisition from `ScanOrganic`;
+- persistence;
+- death invalidation;
+- newest-over-older reconstruction precedence.
+
+## Remaining Priority 0 work
+
+CODEX remains active.
+
+Do not treat `ExobiologyGenus` as a universal taxonomy for every sampleable
+biological identity.
+
+Continue the provenance-backed biological ledger covering:
+
+- Odyssey genera;
+- legacy sampleable biology;
+- newer biology such as Radicoida;
+- separately classified xeno / Thargoid biology where legitimate evidence
+  establishes sampler relevance.
+
+Continue validating:
+
+- raw Frontier identifiers;
+- biological classification;
+- morphology;
+- environment / occurrence rules;
+- colony separation;
+- species / variant conditions;
+- current valuation;
 - provenance;
-- date/version;
+- freshness;
 - confidence;
-- discrepancy notes.
+- discrepancies.
 
-Required certainty separation:
-
-    possible
-        â†“
-    predicted
-        â†“
-    genus confirmed
-        â†“
-    species confirmed
-        â†“
-    variant confirmed
-        â†“
-    sample complete
-        â†“
-    sold
-        â†“
-    shared history
+Current exobiology valuation data requires freshness reconciliation before it
+may support confident financial Judgement.
 
 Environmental eligibility does not establish biological presence.
 
-Do not implement a predicted organism as confirmed State.
+Biological glyph expansion remains downstream of the morphology/taxonomy audit.
+
+Primary Commander-supplied research seed:
+
+`https://elite-dangerous.fandom.com/wiki/Category:Species`
+
+Continue cross-referencing against mature warehouse and specialist sources.
+
+Do not copy prose into prompts.
+
+Do not silently reconcile conflicting sources.
 
 ---
 

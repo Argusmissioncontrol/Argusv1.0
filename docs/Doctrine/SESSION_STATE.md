@@ -29,32 +29,65 @@ Branch:
 
 `feature/argus-core`
 
-Current checkpoint:
+Base checkpoint:
 
-`feat: adopt Composition as the ARGUS Eye renderer`
+`9597478` - `feat: adopt Composition as the ARGUS Eye renderer`
 
 Current working tree:
 
-**CLEAN AFTER CHECKPOINT COMMIT**
+**MODIFIED - CODEX I IMPLEMENTED AND HARDENED, NOT YET COMMITTED**
 
-The Composition Eye renderer, ContentIsland host, Mission Control integration,
-FIELD GUIDE presentation work and continuity reconciliation are checkpointed
-together in the NEW EYES milestone.
+Operation NEW EYES remains safely closed at the base checkpoint.
 
-The checkpoint has been pushed to:
+CODEX I now preserves Frontier's locale-independent biological identifiers
+through authoritative State and existing unfinished exobiology Knowledge.
 
-`origin/feature/argus-core`
+Implemented raw identifiers:
 
-Use `git log -1 --oneline` for the exact commit hash.
+- `GenusId`;
+- `SpeciesId`;
+- `VariantId`.
+
+They are acquired from authoritative `ScanOrganic` journal evidence.
+
+They remain distinct from:
+
+- localized biological labels;
+- ARGUS-owned semantic genus interpretation;
+- external specialist taxonomy;
+- prediction;
+- presentation.
+
+LONG MEMORY preserves the raw identifiers with valid unfinished biological
+sampling Knowledge.
+
+SECOND CHANCE invalidates those volatile Commander-held identifiers with the
+existing unfinished sampling state after death.
+
+Regression coverage now protects:
+
+- raw identifier acquisition from `ScanOrganic`;
+- LONG MEMORY restoration;
+- SECOND CHANCE invalidation;
+- newest-over-older raw identifier precedence during reverse reconstruction.
+
+Presentation and the Composition Eye were not changed.
+
+The intentional untracked audit artifact remains:
+
+`ARGUS_SOURCE_BUNDLE_CURRENT.txt`
+
+It is not product source and is not part of the CODEX I checkpoint.
 
 Current journal polling configuration:
 
 **2 seconds**
 
 ---
+
 # Authoritative Validation
 
-End-of-session black-box survey:
+Current CODEX I validation:
 
 **2026-08-09**
 
@@ -62,39 +95,26 @@ Solution build:
 
 **PASS / GIG**
 
-Warnings:
-
-**0**
-
-Errors:
-
-**0**
-
 Core regression suite:
 
-**172 total**
-**172 passed**
+**173 total**
+**173 passed**
 **0 failed**
+**0 skipped**
 
 `git diff --check`:
 
 **PASS**
 
-The survey also established:
+CODEX I validation covers:
 
-- no active old WPF `ArgusEye` reference remains in Mission Control Views;
-- the NEW EYES project exists in the solution;
-- `NativeEyeHost.cs` exists;
-- `CompositionEyeBridge.cs` exists;
-- `EyeWireMessage.cs` exists;
-- no `Argus.EyePrototype` process was left running before the validation build.
+- preservation of Frontier `GenusId` / `SpeciesId` / `VariantId`;
+- LONG MEMORY restoration;
+- SECOND CHANCE invalidation;
+- newest-over-older raw identifier reconstruction precedence;
+- the existing Core regression suite.
 
-Current ContentIsland diagnostic probe sources remain in the Eye project as
-development evidence / diagnostic machinery.
-
-They are not part of the production semantic path.
-
-Do not mistake their existence for a second renderer architecture.
+No Presentation or renderer implementation was changed by CODEX I.
 
 ---
 
@@ -534,80 +554,114 @@ Prediction and confirmation must remain separate.
 
 ---
 
-# Operation CODEX / BIO AUDIT â€” NEXT
+# Operation CODEX / BIO AUDIT — ACTIVE
 
-The next engineering chapter is:
+Status:
 
-> **Operation CODEX / Exobiology Knowledge Audit**
+**PHASE 1 RESEARCH COMPLETE ENOUGH TO SUPPORT THE FIRST BOUNDED IMPLEMENTATION**
 
-This is a research-and-modeling audit first.
+CODEX remains Priority 0.
 
-Do not start by writing a giant database, new telemetry subsystem or another
-batch of biological glyphs.
+It is not complete.
 
-Primary research seed supplied by the Commander:
+Phase 1 established that ARGUS's current `ExobiologyGenus` vocabulary is not a
+universal taxonomy for everything compatible with biological sampling.
 
-`https://elite-dangerous.fandom.com/wiki/Category:Species`
+The wider research catalogue includes:
 
-The purpose is not to copy wiki prose.
+- established Odyssey genera;
+- legacy sampleable biological identities that do not all fit the same
+  genus -> species -> variant hierarchy;
+- newer biology such as Radicoida;
+- separate xeno / Thargoid biological material requiring its own evidence
+  boundary.
 
-Mine structured exobiology facts and cross-reference them against:
+Do not expand `ExobiologyGenus` merely to force all sampleable biology into one
+enum.
 
-- current ARGUS source/catalogues;
-- current Frontier / journal evidence where available;
-- EDDiscovery;
-- EliteDangerousCore;
-- Observatory / BioInsights-related specialist knowledge where provenance and
-  licence are sufficiently clear;
-- other mature maintained specialist data when justified.
+Frontier's raw biological identifiers are valuable authoritative evidence and
+must survive localization.
 
-Prefer current maintained structured specialist data over an older summary when
-freshness and provenance support that preference.
+That finding earned CODEX I.
 
-Authoritative live game evidence always outranks external derived knowledge.
+CODEX I preserves:
 
-Do not silently reconcile disagreements.
+    raw Frontier identity
+        +
+    localized biological labels
+        +
+    ARGUS semantic interpretation
 
-Record the disagreement and source provenance.
+without collapsing those responsibilities.
 
-The audit must investigate claims such as genus counts rather than blindly
-accepting a category list.
+## Current provenance findings
 
-A source claiming 21 biological categories must not automatically cause ARGUS
-to create 21 sampler genera.
+ObservatoryCore is especially useful for real journal identifier handling and
+deterministic colony-separation mechanics.
 
-Establish what the categories actually represent first.
+EliteDangerousCore / EDDiscovery remain mature telemetry and historical
+specialist-data mines, but some exobiology valuation data appears stale at the
+newest edge of the game.
 
-Target structured knowledge fields include:
+Newer specialist/community datasets are useful freshness checks but their
+application-specific normalization must not automatically become ARGUS
+taxonomy.
 
-- genus;
-- species;
-- atmosphere requirements;
-- body type;
-- gravity minimum / maximum where established;
-- temperature conditions;
-- volcanism conditions;
-- star / nebula / regional conditions where relevant;
-- other occurrence constraints;
-- genetic colony separation;
-- base value;
-- colour / variant conditions;
-- source;
-- source date/version where available;
+The Elite community wiki remains a high-value research source for morphology,
+environmental claims, imagery and newer discoveries.
+
+It remains external specialist/community knowledge rather than authoritative
+live game truth.
+
+## Remaining CODEX work
+
+Continue the provenance-backed biological ledger before broad environmental
+prediction.
+
+Establish, per biological fact where practical:
+
+- authoritative / raw identity;
+- classification;
+- morphology;
+- atmosphere and body restrictions;
+- gravity / temperature limits;
+- volcanism;
+- stellar / nebular / regional constraints;
+- colony separation;
+- current valuation;
+- variant rules;
+- provenance;
+- freshness;
 - confidence;
-- notes / discrepancy record.
+- discrepancy notes.
 
-A specific research question raised during the current session was whether
-published environmental occurrence rules such as Electricae atmosphere/body/
-gravity conditions are sufficiently trustworthy to become ARGUS specialist
-knowledge.
+Current value data must not yet drive autonomous financial Judgement as though
+it were guaranteed current truth.
 
-Validate such rules before implementation.
+Future `SellOrganicData` evidence can provide authoritative transaction
+reconciliation.
 
-The output of CODEX should be provenance-backed structured knowledge usable by
-ARGUS cognition.
+Environmental eligibility is prediction evidence.
 
-It should not be a prose dump pasted into a language-model prompt.
+It is not confirmed biological presence.
+
+Preserve:
+
+    possible
+        ↓
+    predicted
+        ↓
+    genus confirmed
+        ↓
+    species confirmed
+        ↓
+    variant confirmed
+        ↓
+    sample complete
+        ↓
+    sold
+        ↓
+    shared history
 
 ---
 
@@ -761,76 +815,42 @@ renderer service unless reliability or distribution needs earn the complexity.
 
 # Exact Immediate Next Action
 
-The next development session begins with:
+Complete the CODEX I repository checkpoint.
 
-> **Operation CODEX / BIO AUDIT**
+Before new capability work:
 
-NEW EYES is closed.
+1. review the complete CODEX I implementation and continuity diff;
+2. deliberately stage the five CODEX I source/test files and the three
+   continuity files;
+3. do not stage `ARGUS_SOURCE_BUNDLE_CURRENT.txt`;
+4. commit descriptively;
+5. push;
+6. verify clean/synchronized repository state.
 
-Do not reopen renderer tuning unless a concrete visual defect is discovered.
+After CODEX I is safely checkpointed:
 
-Do not begin with another biological glyph batch.
+> **Continue Operation CODEX / BIO AUDIT.**
 
-Do not implement NavRoute merely because research exists.
+The next research focus is the provenance-backed biological dossier:
 
-Do not begin broad Voice expansion.
+- finish taxonomy/classification reconciliation;
+- verify unresolved raw identities, especially newer biology;
+- continue morphology validation for future glyph work;
+- reconcile colony separation and occurrence constraints;
+- audit current exobiology valuation freshness;
+- preserve genuine disagreements instead of manufacturing certainty.
 
-The first CODEX action is a source, taxonomy and provenance audit.
+Do not begin the broad glyph batch yet.
 
-Primary Commander-supplied research seed:
+Do not begin broad Voice.
 
-`https://elite-dangerous.fandom.com/wiki/Category:Species`
+Do not implement NavRoute.
 
-Cross-reference that research against:
-
-- current ARGUS exobiology code and catalogues;
-- Frontier / live journal evidence where available;
-- EDDiscovery;
-- EliteDangerousCore;
-- Observatory / BioInsights-related specialist sources where provenance and
-  licence are sufficiently clear;
-- other mature maintained structured specialist data where justified.
-
-Apply the established development method:
-
-> **Reuse solved plumbing. Preserve ARGUS's mind.**
-
-The CODEX audit must establish:
-
-- what the Artemis genetic-sampler taxonomy actually contains;
-- whether external category lists represent sampler genera or broader biology;
-- what environmental occurrence knowledge exists;
-- which sources are current and trustworthy;
-- where sources disagree;
-- provenance and confidence for each accepted fact;
-- what conditions support prediction;
-- what evidence supports confirmation;
-- the smallest useful ARGUS capability that should consume CODEX knowledge
-  first.
-
-Preserve the certainty ladder:
-
-    possible
-        ↓
-    predicted
-        ↓
-    genus confirmed
-        ↓
-    species confirmed
-        ↓
-    variant confirmed
-        ↓
-    sample complete
-        ↓
-    sold
-        ↓
-    shared history
-
-Environmental eligibility is not confirmed presence.
-
-The audit comes before implementation.
+Do not build an occurrence database until CODEX earns the smallest useful
+implementation shape.
 
 ---
+
 # Handover Rule
 
 A new Mission Control must be able to determine from this file:

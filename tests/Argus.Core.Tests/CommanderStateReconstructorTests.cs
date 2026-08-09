@@ -38,6 +38,18 @@ public class CommanderStateReconstructorTests
         Assert.Equal(
             CommanderActivity.BiologicalSampling,
             state.Activity);
+
+        Assert.Equal(
+            "$Codex_Ent_Bacterial_Genus_Name;",
+            state.GenusId);
+
+        Assert.Equal(
+            "$Codex_Ent_Bacterial_01_Name;",
+            state.SpeciesId);
+
+        Assert.Equal(
+            "$Codex_Ent_Bacterial_01_G_Name;",
+            state.VariantId);
     }
     [Fact]
     public void Reconstruct_OlderUnfinishedOrganicScan_DoesNotOverrideNewerEmbarkActivity()
@@ -132,4 +144,55 @@ public void Reconstruct_FreshLoginAfterHistoricalUnfinishedScan_DoesNotResumeSam
         3,
         state.SampleProgress.Required);
 }
+
+    [Fact]
+    public void Reconstruct_NewerScanOrganicRawIdentifiersWinOverOlderScan()
+    {
+        string[] journalLines =
+        {
+            """
+            {
+                "event":"ScanOrganic",
+                "ScanType":"Sample",
+                "Genus":"$Codex_Test_Old_Genus;",
+                "Genus_Localised":"Old Genus",
+                "Species":"$Codex_Test_Old_Species;",
+                "Species_Localised":"Old Species",
+                "Variant":"$Codex_Test_Old_Variant;",
+                "Variant_Localised":"Old Variant"
+            }
+            """,
+            """
+            {
+                "event":"ScanOrganic",
+                "ScanType":"Log",
+                "Genus":"$Codex_Test_New_Genus;",
+                "Genus_Localised":"New Genus",
+                "Species":"$Codex_Test_New_Species;",
+                "Species_Localised":"New Species",
+                "Variant":"$Codex_Test_New_Variant;",
+                "Variant_Localised":"New Variant"
+            }
+            """
+        };
+
+        var reconstructor =
+            new CommanderStateReconstructor();
+
+        CommanderState state =
+            reconstructor.Reconstruct(
+                journalLines);
+
+        Assert.Equal(
+            "$Codex_Test_New_Genus;",
+            state.GenusId);
+
+        Assert.Equal(
+            "$Codex_Test_New_Species;",
+            state.SpeciesId);
+
+        Assert.Equal(
+            "$Codex_Test_New_Variant;",
+            state.VariantId);
+    }
 }

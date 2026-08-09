@@ -2232,6 +2232,185 @@ Preserve:
 
 The renderer must not acquire telemetry or Cognition ownership.
 
+# CODEX Phase 1 Research Checkpoint - 2026-08-09
+
+This checkpoint records research developed during the first Operation CODEX
+audit.
+
+It is research/provenance evidence.
+
+Current implementation truth remains owned by `SESSION_STATE.md`.
+
+## Primary reference mines
+
+Research cross-referenced:
+
+- EliteDangerousCore;
+- EDDiscovery;
+- COVAS:NEXT / Elite-Dangerous-AI-Integration;
+- ObservatoryCore;
+- Elite Dangerous community biological documentation supplied by the Commander.
+
+The community wiki is especially useful for morphology, imagery, environmental
+claims and newer discoveries.
+
+It remains community/specialist evidence rather than authoritative live game
+truth.
+
+Licence and provenance must be checked whenever structured source material is
+directly adapted.
+
+## Taxonomy finding
+
+The current ARGUS `ExobiologyGenus` vocabulary must not be interpreted as the
+complete universe of Genetic-Sampler-compatible biology.
+
+Research distinguishes:
+
+- established Odyssey genera;
+- legacy sampleable biology;
+- newer additions such as Radicoida;
+- separate xeno / Thargoid biological material requiring its own evidence
+  boundary.
+
+Some legacy biological identities do not naturally fit the Odyssey
+genus -> species -> variant hierarchy.
+
+Therefore:
+
+> Do not expand one enum merely to force every biological identity into the
+> same taxonomy.
+
+## Frontier machine identity
+
+`ScanOrganic` supplies raw Frontier identity fields alongside localized labels:
+
+    Genus
+    Species
+    Variant
+
+and:
+
+    Genus_Localised
+    Species_Localised
+    Variant_Localised
+
+The raw identifiers are valuable locale-independent evidence.
+
+### CODEX I extraction
+
+ARGUS now preserves:
+
+- `GenusId`;
+- `SpeciesId`;
+- `VariantId`.
+
+This is an ARGUS-owned State / Knowledge change.
+
+No foreign cognition or presentation behaviour was imported.
+
+## Source roles
+
+### ObservatoryCore
+
+Strong reference for:
+
+- journal biological identifier handling;
+- colony-separation lookup/mechanics;
+- deterministic surface-distance behaviour.
+
+### EliteDangerousCore / EDDiscovery
+
+Strong mature references for:
+
+- Frontier telemetry/domain representation;
+- historical exobiology valuation knowledge;
+- established Elite data plumbing.
+
+Some valuation data appears stale relative to newer biological/value changes.
+
+Do not automatically replace ARGUS values until current values are reconciled.
+
+### Newer specialist/community data
+
+Useful for:
+
+- freshness checks;
+- newer biology;
+- valuation discrepancies;
+- newly introduced biological content.
+
+Application-specific normalization must not automatically become canonical ARGUS
+taxonomy.
+
+## Valuation finding
+
+ARGUS's current exobiology value catalogue remains useful specialist knowledge
+with provenance.
+
+It is not currently proven to be a complete 2026 valuation authority.
+
+Cross-source discrepancies exist.
+
+Therefore:
+
+- do not silently overwrite disputed values;
+- preserve source/freshness information;
+- distinguish estimated pre-sale value from actual sale evidence;
+- use future `SellOrganicData` evidence for authoritative transaction
+  reconciliation where appropriate.
+
+## Colony-separation finding
+
+Colony separation is a strong specialist-knowledge candidate.
+
+However:
+
+- source discrepancies must be preserved;
+- contradictory community claims must not become false precision;
+- unknown newer biology must remain Unknown rather than receive guessed values.
+
+## Morphology / glyph finding
+
+Biological glyphs must be morphology-led.
+
+Do not derive symbols from names alone.
+
+Current active Composition review:
+
+- Clypeus — strong PASS; the current shell/cavity + internal-growth design
+  correctly replaces the obsolete shield interpretation;
+- Cactoida — PASS;
+- Fonticulua — strong PASS;
+- Aleoida — retain unless carousel/live review exposes a genuine mismatch;
+- Electricae — retain unless live review exposes a genuine mismatch;
+- Bacterium — retain for now, but scrutinise in the future morphology carousel
+  because the current microorganism abstraction differs from the flat surface
+  colony encountered in-game.
+
+The obsolete shield-like Clypeus reference is historical evidence only.
+
+Do not resurrect Captain America.
+
+The remaining glyph catalogue should be designed from stable biological
+morphology after taxonomy reconciliation.
+
+## Open research
+
+Still unresolved or insufficiently proven:
+
+- complete current sampler-compatible biological catalogue;
+- raw Frontier identities for all newer biology;
+- Radicoida value / separation where not established;
+- complete xeno / Thargoid sampling semantics;
+- current reconciled base-value authority;
+- complete occurrence/environment rules with provenance;
+- final specialist Knowledge implementation shape.
+
+Environmental eligibility does not establish presence.
+
+---
+
 <!-- SCAVENGER_A8_CODEX -->
 
 ---

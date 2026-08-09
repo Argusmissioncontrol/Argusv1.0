@@ -19,13 +19,30 @@ public class CommanderState
     public string Genus { get; set; } =
         CommanderBriefing.Unknown;
 
+    // Operation CODEX:
+    //
+    // Preserve Frontier's locale-independent biological identifiers
+    // alongside their Commander-facing localized labels.
+    //
+    // These identifiers are authoritative ScanOrganic evidence.
+    // They are not taxonomy inference or presentation values.
+
+    public string GenusId { get; set; } =
+        CommanderBriefing.Unknown;
+
     public ExobiologyGenus GenusType { get; set; } =
         ExobiologyGenus.Unknown;
 
     public string Species { get; set; } =
         CommanderBriefing.Unknown;
 
+    public string SpeciesId { get; set; } =
+        CommanderBriefing.Unknown;
+
     public string Variant { get; set; } =
+        CommanderBriefing.Unknown;
+
+    public string VariantId { get; set; } =
         CommanderBriefing.Unknown;
 
 
@@ -62,6 +79,17 @@ public class CommanderState
     }
 
 
+    public void SetGenusId(
+        string genusId)
+    {
+        GenusId =
+            string.IsNullOrWhiteSpace(
+                genusId)
+                ? CommanderBriefing.Unknown
+                : genusId;
+    }
+
+
     public void SetGenusType(
         ExobiologyGenus genusType)
     {
@@ -81,6 +109,17 @@ public class CommanderState
     }
 
 
+    public void SetSpeciesId(
+        string speciesId)
+    {
+        SpeciesId =
+            string.IsNullOrWhiteSpace(
+                speciesId)
+                ? CommanderBriefing.Unknown
+                : speciesId;
+    }
+
+
     public void SetVariant(
         string variant)
     {
@@ -89,6 +128,17 @@ public class CommanderState
                 variant)
                 ? CommanderBriefing.Unknown
                 : variant;
+    }
+
+
+    public void SetVariantId(
+        string variantId)
+    {
+        VariantId =
+            string.IsNullOrWhiteSpace(
+                variantId)
+                ? CommanderBriefing.Unknown
+                : variantId;
     }
 
 
@@ -106,13 +156,22 @@ public class CommanderState
         Genus =
             CommanderBriefing.Unknown;
 
+        GenusId =
+            CommanderBriefing.Unknown;
+
         GenusType =
             ExobiologyGenus.Unknown;
 
         Species =
             CommanderBriefing.Unknown;
 
+        SpeciesId =
+            CommanderBriefing.Unknown;
+
         Variant =
+            CommanderBriefing.Unknown;
+
+        VariantId =
             CommanderBriefing.Unknown;
 
         SampleProgress =

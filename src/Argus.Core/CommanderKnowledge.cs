@@ -5,13 +5,22 @@ public class CommanderKnowledge
     private string _rememberedGenus =
         CommanderBriefing.Unknown;
 
+    private string _rememberedGenusId =
+        CommanderBriefing.Unknown;
+
     private ExobiologyGenus _rememberedGenusType =
         ExobiologyGenus.Unknown;
 
     private string _rememberedSpecies =
         CommanderBriefing.Unknown;
 
+    private string _rememberedSpeciesId =
+        CommanderBriefing.Unknown;
+
     private string _rememberedVariant =
+        CommanderBriefing.Unknown;
+
+    private string _rememberedVariantId =
         CommanderBriefing.Unknown;
 
     private ExobiologySampleProgress _rememberedSampleProgress =
@@ -32,6 +41,20 @@ public class CommanderKnowledge
         {
             state.SetGenus(
                 _rememberedGenus);
+        }
+
+
+        if (state.GenusId !=
+            CommanderBriefing.Unknown)
+        {
+            _rememberedGenusId =
+                state.GenusId;
+        }
+        else if (_rememberedGenusId !=
+                 CommanderBriefing.Unknown)
+        {
+            state.SetGenusId(
+                _rememberedGenusId);
         }
 
 
@@ -63,6 +86,20 @@ public class CommanderKnowledge
         }
 
 
+        if (state.SpeciesId !=
+            CommanderBriefing.Unknown)
+        {
+            _rememberedSpeciesId =
+                state.SpeciesId;
+        }
+        else if (_rememberedSpeciesId !=
+                 CommanderBriefing.Unknown)
+        {
+            state.SetSpeciesId(
+                _rememberedSpeciesId);
+        }
+
+
         if (state.Variant !=
             CommanderBriefing.Unknown)
         {
@@ -74,6 +111,20 @@ public class CommanderKnowledge
         {
             state.SetVariant(
                 _rememberedVariant);
+        }
+
+
+        if (state.VariantId !=
+            CommanderBriefing.Unknown)
+        {
+            _rememberedVariantId =
+                state.VariantId;
+        }
+        else if (_rememberedVariantId !=
+                 CommanderBriefing.Unknown)
+        {
+            state.SetVariantId(
+                _rememberedVariantId);
         }
 
 
@@ -103,13 +154,22 @@ public class CommanderKnowledge
         _rememberedGenus =
             CommanderBriefing.Unknown;
 
+        _rememberedGenusId =
+            CommanderBriefing.Unknown;
+
         _rememberedGenusType =
             ExobiologyGenus.Unknown;
 
         _rememberedSpecies =
             CommanderBriefing.Unknown;
 
+        _rememberedSpeciesId =
+            CommanderBriefing.Unknown;
+
         _rememberedVariant =
+            CommanderBriefing.Unknown;
+
+        _rememberedVariantId =
             CommanderBriefing.Unknown;
 
         _rememberedSampleProgress =

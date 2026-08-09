@@ -679,6 +679,26 @@ public class CommanderStateReconstructor
 
         SetSurfaceLocationIfUnknown(root);
 
+
+        // Operation CODEX:
+        //
+        // Frontier supplies stable locale-independent identifiers alongside
+        // localized labels. Preserve both.
+        //
+        // The raw identifiers are evidence, not ARGUS taxonomy inference.
+
+        if (
+            State.GenusId == CommanderBriefing.Unknown &&
+            TryGetString(
+                root,
+                "Genus",
+                out var genusId))
+        {
+            State.SetGenusId(
+                genusId);
+        }
+
+
         if (
             State.Genus == CommanderBriefing.Unknown &&
             TryGetString(
@@ -696,6 +716,18 @@ public class CommanderStateReconstructor
 
 
         if (
+            State.SpeciesId == CommanderBriefing.Unknown &&
+            TryGetString(
+                root,
+                "Species",
+                out var speciesId))
+        {
+            State.SetSpeciesId(
+                speciesId);
+        }
+
+
+        if (
             State.Species == CommanderBriefing.Unknown &&
             TryGetString(
                 root,
@@ -704,6 +736,18 @@ public class CommanderStateReconstructor
         {
             State.SetSpecies(
                 species);
+        }
+
+
+        if (
+            State.VariantId == CommanderBriefing.Unknown &&
+            TryGetString(
+                root,
+                "Variant",
+                out var variantId))
+        {
+            State.SetVariantId(
+                variantId);
         }
 
 
