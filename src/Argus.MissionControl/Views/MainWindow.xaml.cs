@@ -1049,6 +1049,9 @@ _eliteStatusReader.ReadCurrent();
                     observation);
             }
         }
+        DiagnoseFreshBiologicalSurvey(
+            observations);
+
         if (_previousEliteStatus is not null &&
      currentEliteStatus is not null)
         {
