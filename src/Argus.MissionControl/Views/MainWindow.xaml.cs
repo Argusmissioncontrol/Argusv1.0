@@ -1025,6 +1025,15 @@ _eliteStatusReader.ReadCurrent();
         CommanderState currentState =
             _briefingService.State;
 
+        // Operation CURRENT BODY BIOLOGY:
+        //
+        // Project ARGUS-owned Understanding into the developer console.
+        // This is diagnostic presentation only and must not affect
+        // State, Knowledge, Judgement or communication.
+
+        DiagnoseCurrentBodyBiology(
+            currentState);
+
         var observations =
             new List<Observation>();
 
