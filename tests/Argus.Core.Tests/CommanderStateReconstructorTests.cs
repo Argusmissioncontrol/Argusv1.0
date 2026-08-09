@@ -232,6 +232,64 @@ public void Reconstruct_FreshLoginAfterHistoricalUnfinishedScan_DoesNotResumeSam
 }
 
     [Fact]
+    public void Reconstruct_FreshLoginOnFootWithoutCoordinates_PreservesCurrentBodyIdentity()
+    {
+        string[] journalLines =
+        {
+            """
+            {
+                "timestamp":"2026-08-09T21:40:02Z",
+                "event":"LoadGame",
+                "Ship":"ExplorationSuit_Class1",
+                "Ship_Localised":"Artemis Suit"
+            }
+            """,
+
+            """
+            {
+                "timestamp":"2026-08-09T21:40:10Z",
+                "event":"Location",
+                "Docked":false,
+                "OnFoot":true,
+                "StarSystem":"HIP 63141",
+                "SystemAddress":10494249331,
+                "Body":"HIP 63141 BC 1 h",
+                "BodyID":52,
+                "BodyType":"Planet"
+            }
+            """
+        };
+
+        var reconstructor =
+            new CommanderStateReconstructor();
+
+        CommanderState state =
+            reconstructor.Reconstruct(
+                journalLines);
+
+        Assert.Equal(
+            CommanderStatus.OnFoot,
+            state.Status);
+
+        Assert.Equal(
+            "HIP 63141",
+            state.CurrentSystem);
+
+        Assert.Equal(
+            "Surface of HIP 63141 BC 1 h",
+            state.Location);
+
+        Assert.Equal(
+            10494249331,
+            state.CurrentSystemAddress);
+
+        Assert.Equal(
+            52,
+            state.CurrentBodyId);
+    }
+
+
+    [Fact]
     public void Reconstruct_NewerScanOrganicRawIdentifiersWinOverOlderScan()
     {
         string[] journalLines =

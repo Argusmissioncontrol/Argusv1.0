@@ -887,6 +887,14 @@ public class CommanderStateReconstructor
     {
         SetSystemIfUnknown(root);
 
+        bool onFoot =
+            TryGetBoolean(
+                root,
+                "OnFoot",
+                out bool reportedOnFoot) &&
+            reportedOnFoot;
+
+
         if (State.Location == CommanderBriefing.Unknown)
         {
             if (TryGetString(
@@ -896,8 +904,18 @@ public class CommanderStateReconstructor
             {
                 State.SetLocation(station);
             }
-            else if (HasSurfaceCoordinates(root))
+            else if (
+                onFoot ||
+                HasSurfaceCoordinates(root))
             {
+                // Frontier may omit Latitude/Longitude from the startup
+                // Location event while still explicitly reporting OnFoot
+                // together with Body, SystemAddress and BodyID.
+                //
+                // OnFoot is therefore authoritative body-local evidence;
+                // coordinates are not required merely to establish which
+                // body the Commander is currently standing on.
+
                 SetSurfaceLocationIfUnknown(root);
             }
             else
@@ -907,15 +925,24 @@ public class CommanderStateReconstructor
             }
         }
 
-        if (State.Status == CommanderStatus.Unknown &&
-            TryGetBoolean(
-                root,
-                "Docked",
-                out var docked) &&
-            docked)
+
+        if (State.Status == CommanderStatus.Unknown)
         {
-            SetStatus(
-                CommanderStatus.Docked);
+            if (onFoot)
+            {
+                SetStatus(
+                    CommanderStatus.OnFoot);
+            }
+            else if (
+                TryGetBoolean(
+                    root,
+                    "Docked",
+                    out bool docked) &&
+                docked)
+            {
+                SetStatus(
+                    CommanderStatus.Docked);
+            }
         }
     }
 
