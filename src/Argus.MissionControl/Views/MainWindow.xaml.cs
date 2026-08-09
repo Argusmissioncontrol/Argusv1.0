@@ -59,6 +59,15 @@ public partial class MainWindow : Window
 
     private EliteStatus? _previousEliteStatus;
 
+    // Operation CODEX VII / RANGE:
+    //
+    // Core owns the separation Context.
+    //
+    // Mission Control merely supplies coherent live observations/status and
+    // exposes development diagnostics.
+    private readonly ExobiologySeparationResolver _exobiologySeparationResolver =
+        new();
+
     private readonly ContextResolver _contextResolver =
      new();
 
@@ -1095,6 +1104,55 @@ _eliteStatusReader.ReadCurrent();
         ? _activityInterpreter.Interpret(
             _previousEliteStatus)
         : CommanderActivity.Unknown;
+
+
+        // Operation CODEX VII / RANGE:
+        //
+        // The fresh journal observations and the adjacent live Status
+        // snapshots are supplied together before _previousEliteStatus moves
+        // forward.
+        //
+        // Historical journal reconstruction is deliberately not used to
+        // manufacture a surface coordinate anchor.
+
+        ExobiologySeparationContext separationContext =
+            _exobiologySeparationResolver.Resolve(
+                observations,
+                currentState,
+                _previousEliteStatus,
+                currentEliteStatus);
+
+
+        if (
+            separationContext.TrackingStarted &&
+            separationContext.RequiredDistanceMeters
+                is int requiredDistance
+        )
+        {
+            AddDevDiagnostic(
+                "BIO",
+                $"{separationContext.Genus} | " +
+                $"sample {separationContext.CompletedSamples}/3 | " +
+                $"separation tracking started | " +
+                $"required={requiredDistance} m");
+        }
+
+
+        if (
+            separationContext.BecameReady &&
+            separationContext.TravelledDistanceMeters
+                is double travelledDistance &&
+            separationContext.RequiredDistanceMeters
+                is int readyDistance
+        )
+        {
+            AddDevDiagnostic(
+                "BIO",
+                $"{separationContext.Genus} | " +
+                $"genetic separation reached | " +
+                $"{travelledDistance:F0} m / {readyDistance} m");
+        }
+
 
         if (currentEliteStatus is not null)
         {

@@ -2,295 +2,281 @@
 
 This document tracks accepted actionable engineering work.
 
-Completed historical work belongs in Git history, Session State and specialist
-records rather than remaining forever in the active backlog.
+Repository truth belongs in `docs/Doctrine/SESSION_STATE.md`.
 
-Deferred work must preserve:
+Completed historical work belongs in Git history and specialist records rather
+than remaining forever in the active backlog.
 
-- why it is deferred;
-- what would cause reconsideration.
-
-Repository truth belongs in `SESSION_STATE.md`.
+Deferred work must preserve why it is deferred and what would justify
+reconsideration.
 
 ---
 
-# PRIORITY 0 — OPERATION CODEX / BIO AUDIT
+# PRIORITY 0 - CLOSE CODEX VII / RANGE
 
-Goal:
+Status:
 
-Build provenance-backed exobiology Knowledge without inventing certainty.
+**IMPLEMENTED / AUTOMATED GREEN / PARTIALLY LIVE ACCEPTED**
 
-## Completed foundations
+RANGE already has live proof for:
 
-### CODEX I
+- fresh sample anchor creation;
+- 500 m Bacterium rule;
+- one-shot threshold transition at 503 m;
+- sample-2 anchor replacement;
+- second one-shot threshold transition at 510 m;
+- no fabricated coordinate anchor from reconstructed historical 2/3 progress.
 
-**IMPLEMENTED / CHECKPOINTED**
+Remaining acceptance:
 
-Preserve raw Frontier biological specimen identity.
+Perform one fresh post-fix biological 3/3 completion.
 
-### CODEX II
+Required result:
 
-**IMPLEMENTED / CHECKPOINTED**
+Mission Control reaches biological resolution, the Composition Eye selects the
+genus glyph, remains alive, completes the animation, and clears retained
+progress.
 
-Resolve known Odyssey genus semantics from raw Frontier identity first.
+Do not claim the FIELD GUIDE resolution defect closed before this live check.
 
-### CODEX III
+---
 
-**IMPLEMENTED / CHECKPOINTED**
+# PRIORITY 0A - RANGE TERMINOLOGY CLEANUP
 
-Own body-level biological survey Knowledge.
+Accepted change:
 
-### CODEX IV
+Rename the misleading internal:
 
-**IMPLEMENTED / CHECKPOINTED**
-
-Recover available biological survey Knowledge from Frontier journals at
-startup.
-
-### CODEX V
-
-**IMPLEMENTED / CHECKPOINTED**
-
-Preserve realized `SellOrganicData` transaction truth independently from
-estimated catalogue value.
-
-### CODEX VI
-
-**IMPLEMENTED / CHECKPOINTED**
-
-Resolve verified raw Frontier Radicoida genus identity:
-
-`$Codex_Ent_Ingensradices_Genus_Name;`
+`TravelledDistanceMeters`
 
 to:
 
-`ExobiologyGenus.Radicoida`
+`SeparationDistanceMeters`
 
-Keep localized fallback compatibility.
+ARGUS currently measures deterministic surface separation from the last accepted
+sample anchor.
 
-Do not infer unresolved Radicoida colony distance or numeric Codex genus ID.
+It does not measure the physical route travelled by the Commander.
 
-## Active research
-
-- legacy sampleable biological `ScanOrganic` events;
-- xeno / Thargoid `ScanOrganic` events;
-- whether a broader sampleable-biological semantic model is actually required;
-- colony separation and provenance/confidence;
-- environmental occurrence rules;
-- value freshness beyond observed Frontier transaction corroboration;
-- morphology dossier.
-
-Do not broaden architecture until evidence earns it.
+Do this after the post-fix 3/3 acceptance so the current checkpoint remains easy
+to diagnose.
 
 ---
 
-# PRIORITY 1 — EXOBIOLOGY EXPEDITION UNDERSTANDING
-After the CODEX audit establishes trustworthy knowledge, select the smallest
-useful vertical slice.
+# PRIORITY 0B - COMPOSITION EYE SHUTDOWN RELIABILITY
 
-Unimplemented expedition layers include:
+Confirmed defect:
 
-- FSS biological-interest evidence;
-- DSS / `SAASignalsFound`;
-- body-level biological Knowledge;
-- predicted candidate biology;
-- confirmed versus predicted identity;
-- unsold completed organics;
-- `SellOrganicData` transaction reconciliation;
-- expedition biological Memory;
-- useful biological Judgement;
-- restrained contextual Expression.
+`CompositionEyeBridge.Dispose()` can throw:
 
-Do not duplicate Elite's heatmap.
+`System.IO.IOException: Pipe is broken`
 
-Do not create a universal exploration subsystem merely because events exist.
+when disposing the writer after the Eye has already closed its end of the named
+pipe during normal shutdown.
+
+Required behaviour:
+
+normal peer closure during shutdown must not crash ARGUS.
+
+Keep this fix separate from RANGE cognition and separate from FIELD GUIDE glyph
+initialization.
+
+Add regression coverage where practical.
 
 ---
 
-# BIOLOGICAL GLYPH CATALOGUE â€” DEFERRED PENDING CODEX
+# PRIORITY 1 - RANGE JUDGEMENT, ONLY AFTER CONTEXT ACCEPTANCE
 
-Reason:
+After RANGE is fully live accepted, review:
 
-Current external taxonomy/category claims are not yet sufficiently reconciled to
-justify blindly expanding ARGUS's semantic genus vocabulary.
+`src/Argus.Core/Cognition/Judgement/AutonomousJudgementContext.cs`
 
-Reconsider when:
+before adding autonomous communication.
 
-CODEX has established the sampler taxonomy and provenance.
+Potential understood fact:
 
-Until then:
+genetic separation requirement has been cleared
 
-- keep confirmed known mappings;
-- use generic biological fallback for unknown/unvalidated identities;
-- do not manufacture glyphs for questionable categories.
+This does not automatically authorize speech.
 
-Accepted visual examples include:
+Required architectural boundary:
+
+Context identifies circumstance.
+
+Judgement decides significance.
+
+Expression communicates only an ARGUS-owned decision.
+
+Silence remains valid.
+
+Do not wire RANGE diagnostics directly into Voice.
+
+---
+
+# PRIORITY 2 - CODEX OCCURRENCE / ENVIRONMENT KNOWLEDGE
+
+Continue provenance-backed biological specialist research when it provides a
+concrete Commander capability.
+
+Research topics include:
+
+- atmosphere requirements;
+- body class;
+- gravity;
+- body SurfaceTemperature;
+- volcanism;
+- stellar / nebular / regional restrictions;
+- species narrowing;
+- variant narrowing;
+- colony separation discrepancies;
+- values;
+- terrain-search heuristics;
+- provenance;
+- confidence;
+- disagreement notes.
+
+Required rule:
+
+environment matches
+    !=
+organism confirmed present
+
+Fresh field evidence shows HUD temperature and journal body
+`SurfaceTemperature` must not be treated as interchangeable without evidence.
+
+Radicoida colony separation remains Unknown.
+
+Do not invent a value.
+
+---
+
+# BIOLOGICAL GLYPH CATALOGUE - DEFERRED
+
+FIELD GUIDE foundation exists.
+
+Accepted dedicated Composition glyphs include:
 
 - Bacterium;
 - Aleoida;
 - Cactoida;
 - Clypeus;
 - Electricae;
-- Fonticulua;
-- generic fallback.
+- Fonticulua.
 
-Possible later polish:
+Generic fallback remains deliberate for unimplemented or unvalidated glyph
+identity.
 
-increase biological resolution peak dwell to roughly 0.8â€“1.2 seconds if live
-experience still benefits.
+Do not begin a broad glyph batch merely because taxonomy exists.
 
-Not current priority.
-
----
-
-# SCAVENGER â€” PERMANENT DEVELOPMENT METHOD
-
-Before rebuilding commodity Elite engineering:
-
-> **SEARCH THE WAREHOUSE.**
-
-Winning formula:
-
-1. ARGUS determines the capability it needs.
-2. Inspect legitimate Elite evidence.
-3. Search mature implementations and specialist data for solved plumbing.
-4. Verify behaviour, freshness, licence and provenance.
-5. Adapt only the useful mechanism behind an ARGUS-owned boundary.
-6. Keep foreign cognition out.
-7. Regression test.
-8. Live validate assumptions that depend on Elite.
-
-Good salvage:
-
-- telemetry readers;
-- schemas;
-- sidecars;
-- parsers;
-- deterministic mechanics;
-- stable datasets;
-- specialist Elite domain knowledge;
-- audio/device plumbing;
-- keybindings;
-- execution mechanics;
-- developer tooling.
-
-Do not reinvent known plumbing merely to make it "ours."
-
-ARGUS ownership comes from semantic responsibility and boundaries, not from
-rewriting every solved algorithm from scratch.
+Reconsider when a concrete presentation gain and reliable biological
+architecture earn the work.
 
 ---
 
-# SCAVENGER A8 â€” EXOBIOLOGY OCCURRENCE CONDITIONS
+# EXOBIOLOGY EXPEDITION MEMORY - FUTURE
 
-Status:
+Potential future capability:
 
-**RESEARCH NEXT / NOT IMPLEMENTED**
-
-Purpose:
-
-Establish environmental eligibility and occurrence knowledge suitable for CODEX.
-
-Investigate:
-
-- atmosphere requirements;
-- body classes;
-- gravity limits;
-- temperature bands;
-- volcanism;
-- stellar / nebular / regional requirements;
-- genetic separation;
-- species and variant narrowing;
-- value data;
-- terrain-search heuristics.
-
-Important rule:
-
-    environment matches
-        â‰ 
-    organism confirmed present
-
-Preserve source provenance and certainty.
-
----
-
-# BODY-LEVEL BIOLOGICAL MEMORY â€” FUTURE
-
-Potential questions:
-
-- Have we visited this body before?
-- What biological signals did we observe?
-- What did we confirm?
-- What remains unresolved?
-- Did we sell those findings?
-- Did ARGUS and the Commander discover this together?
-
-Reconsider when CODEX and expedition Knowledge provide a stable semantic model.
-
----
-
-# COMMANDER / SHARED MEMORY â€” FUTURE
+- what bodies have been surveyed;
+- what biological genera were confirmed;
+- what was completed;
+- what was sold;
+- what remains unresolved;
+- what ARGUS and the Commander actually discovered together.
 
 Keep separate:
 
-    Commander lifetime
-        â‰ 
-    current expedition
-        â‰ 
-    ARGUS shared history
+Commander lifetime history
+    !=
+current expedition
+    !=
+ARGUS shared history
 
-Potential source:
-
-Elite `Statistics`.
-
-Do not turn Memory into a vocal spreadsheet.
+Do not create generic Memory merely because historical journals exist.
 
 Reconsider when retained history improves Context, Judgement or companionship.
 
 ---
 
-# ELITE DANGEROUS OPERATIONS â€” RESEARCH PIN
+# CAPABILITY-AWARE SHIP GUIDANCE - FUTURE BREADCRUMB
+
+The current field session exposed a useful future Commander-facing capability:
+
+ARGUS may eventually compare the Commander's actual activity style, ship,
+loadout, credits and known constraints and judge whether an upgrade provides a
+real capability gain.
+
+Example distinction:
+
+long-range transit explorer
+    !=
+dense local survey / exobiology explorer
+
+Potential evidence includes legitimate `Loadout` snapshots and other
+authoritative Commander State.
+
+Do not implement this as a generic ship-tier chatbot.
+
+Reconsider when ARGUS has a bounded trustworthy ship-capability projection and
+Judgement can explain why a recommendation fits the Commander's actual activity.
+
+---
+
+# COMMANDER / SHARED MEMORY - FUTURE
+
+Elite `Statistics` remains a potential authoritative lifetime snapshot source.
+
+ARGUS must not pretend that events before ARGUS existed were shared experiences.
+
+Reconsider when Memory improves lived continuity rather than creating a vocal
+spreadsheet.
+
+---
+
+# ELITE DANGEROUS OPERATIONS - RESEARCH PIN
 
 Status:
 
 **NOT IMPLEMENTED**
 
-First action must be an observability survey of a real Operation.
+First action remains an observability survey of a real Operation.
 
-Questions include:
+Determine legitimate evidence for:
 
-- acceptance evidence;
+- acceptance;
 - Runner / instance lifecycle;
-- stage/objective changes;
+- stages;
+- objectives;
 - deployment;
-- death/redeployment;
-- success/failure;
-- reward evidence;
-- interaction with existing death/reconstruction assumptions.
+- death / redeployment;
+- completion / failure;
+- rewards.
 
-Target:
+Also determine whether Operation death / redeployment changes assumptions around
+existing `Died` / `Resurrect` handling.
 
-contextual operational awareness.
+Target contextual operational awareness and Judgement.
 
-Do not build an objective walkthrough bot.
+Do not build a walkthrough narrator.
 
 ---
 
-# RHINO / SURFACE MINING â€” RESEARCH PIN
+# RHINO / SURFACE MINING - RESEARCH PIN
 
 Status:
 
 **NOT IMPLEMENTED**
 
-Await testable gameplay evidence.
+Await reproducible gameplay evidence.
 
-Capture legitimate telemetry before designing architecture.
+Capture legitimate journal / Status / sidecar telemetry before designing the
+capability.
 
-Do not infer a mining model from assumptions.
+Do not infer a mining architecture from assumptions.
 
 ---
 
-# NAVROUTE â€” DEFERRED
+# NAVROUTE - DEFERRED
 
 Status:
 
@@ -298,61 +284,55 @@ Status:
 
 Reason:
 
-Availability of plumbing does not itself create an ARGUS capability need.
+Availability of mature plumbing does not itself create an ARGUS capability.
 
-Reconsider when:
+Reconsider when route awareness produces a concrete gain to Understanding,
+Judgement, Memory or Commander experience.
 
-route awareness provides a concrete gain to Understanding, Judgement, Memory or
-Commander experience.
-
-When earned, adapt mature NavRoute schema handling rather than rediscovering the
-format.
+When earned, adapt mature NavRoute schema knowledge instead of rediscovering it.
 
 ---
 
-# BROAD VOICE â€” DEFERRED
+# BROAD VOICE - DEFERRED
 
-Development speech output is already proven.
+Development speech output is live proven.
 
-Deferred:
+Still deferred:
 
 - STT;
 - VAD;
 - wake word;
 - addressedness;
-- natural final TTS;
+- final natural TTS;
 - interruption;
 - barge-in;
-- broader conversation;
+- broad conversation;
 - generative natural Expression.
 
 Reason:
 
 deeper Understanding and Judgement remain the strategic priority.
 
-Voice must not become a parallel generic assistant.
+Voice must stay downstream of ARGUS-owned cognition.
 
 ---
 
-# NEW EYES FOLLOW-ONS â€” DEFERRED
+# NEW EYES FOLLOW-ONS - DEFERRED
 
-Current Composition sidecar is accepted.
+The Composition sidecar remains the accepted presentation renderer.
 
-Do not immediately build:
+Do not add without an earned need:
 
+- universal renderer abstraction;
 - two-way acknowledgement protocol;
-- renderer service abstraction;
-- elaborate packaging launcher;
+- elaborate packaging;
 - global topmost behaviour;
 - another rendering framework;
-- Mission Control rewrite.
+- Mission Control cognition ownership.
 
-Reconsider only when distribution, reliability or new presentation capability
-provides a concrete Gain Test result.
+The confirmed broken-pipe shutdown defect is not speculative architecture.
 
-The legacy WPF Eye may remain as reference/rollback source during the transition.
-
-Remove it only when that reference no longer provides practical value.
+It is an earned bounded reliability fix and is therefore Priority 0B.
 
 ---
 
@@ -366,7 +346,7 @@ For every proposed capability ask:
 4. Is this State, Knowledge, Context, Understanding, Judgement, Expression or
    Presentation?
 5. Has somebody already solved the plumbing?
-6. Does a new abstraction actually earn its complexity?
+6. Does new complexity pass the Gain Test?
 
 Truth outranks fluency.
 

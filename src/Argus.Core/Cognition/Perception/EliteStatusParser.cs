@@ -56,13 +56,66 @@ public sealed class EliteStatusParser
                 ? parsedFlags
                 : 0;
 
+
+        // Operation CODEX VII / RANGE:
+        //
+        // These are factual Status.json surface-position values.
+        //
+        // Perception retains them because live exobiology separation
+        // Understanding now has a concrete need for them.
+        //
+        // No distance, sampling meaning, or judgement is derived here.
+
+        double? latitude =
+            TryGetDouble(
+                root,
+                "Latitude");
+
+        double? longitude =
+            TryGetDouble(
+                root,
+                "Longitude");
+
+        double? planetRadius =
+            TryGetDouble(
+                root,
+                "PlanetRadius");
+
+        string? bodyName =
+            TryGetString(
+                root,
+                "BodyName");
+
+
         return new EliteStatus(
             Timestamp: timestamp,
             SelectedWeapon: selectedWeapon,
             SelectedWeaponLocalised:
                 selectedWeaponLocalised,
-            Flags: flags);
+            Flags: flags,
+            Latitude: latitude,
+            Longitude: longitude,
+            PlanetRadius: planetRadius,
+            BodyName: bodyName);
     }
+
+    private static double? TryGetDouble(
+        JsonElement root,
+        string propertyName)
+    {
+        if (
+            root.TryGetProperty(
+                propertyName,
+                out JsonElement element) &&
+            element.TryGetDouble(
+                out double value))
+        {
+            return value;
+        }
+
+        return null;
+    }
+
 
     private static string? TryGetString(
         JsonElement root,

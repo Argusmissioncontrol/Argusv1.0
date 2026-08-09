@@ -1,849 +1,473 @@
-# ARGUS Session State
+# ARGUS Current Session State
+
+This document owns the volatile current engineering checkpoint.
+
+It records what is implemented, what has been verified, what remains unresolved,
+and the exact continuation point.
+
+For enduring identity and doctrine read `ARGUS.md`.
+
+For whole-system ownership boundaries read `Architecture.md`.
+
+For accepted work read `TODO.md`.
 
 ---
 
-## Document Purpose
-
-This document records one current engineering reality.
-
-It is deliberately volatile.
-
-It should allow a new Mission Control to determine:
-
-- where the repository is;
-- what has actually been implemented;
-- what has actually been verified;
-- what remains incomplete;
-- what the exact continuation point is;
-- where deeper evidence lives.
-
-Do not append another competing current state beneath this one.
-
-Repository evidence, tests and live validation outrank stale session prose.
-
----
-
-# Repository Checkpoint
+# Repository
 
 Branch:
 
 `feature/argus-core`
 
-Previous checkpoint:
+Pre-wrap base checkpoint:
 
-CODEX V - `feat: preserve realized exobiology sale truth`
+`1e55b0f13658c19b5ac68bcf9437f9fb76f56c6b`
 
-Current checkpoint:
+Checkpoint subject created by this session wrap:
 
-**OPERATION CODEX VI — VERIFIED RADICOIDA RAW IDENTITY**
+`feat: add exobiology separation context`
 
-Tracked repository state represented by this document:
+The wrap script pushes the resulting checkpoint and verifies local HEAD against
+`origin/feature/argus-core`.
 
-**CLEAN AFTER CODEX VI CHECKPOINT COMMIT**
+`ARGUS_SOURCE_BUNDLE_CURRENT.txt` remains intentionally untracked.
 
-The exact commit hash is obtained from Git:
-
-`git log -1 --oneline --decorate`
-
-CODEX VI promotes Radicoida from localized-fallback-only semantic resolution to
-verified raw Frontier genus identity.
-
-Verified raw genus identifier:
-
-`$Codex_Ent_Ingensradices_Genus_Name;`
-
-Semantic result:
-
-`ExobiologyGenus.Radicoida`
-
-The raw Frontier identifier outranks conflicting localized presentation text,
-consistent with CODEX II identity rules.
-
-The existing localized `"Radicoida"` fallback remains for compatibility where
-raw identity is unavailable.
-
-Supporting evidence included:
-
-- an emitted Frontier journal identifier observed in public journal evidence;
-- an independent SrvSurvey runtime issue showing the same raw genus identifier;
-- specialist parser evidence mapping the internal `ingensradices` identity to
-  Radicoida.
-
-CODEX VI deliberately does not promote unresolved Radicoida facts.
-
-Still unresolved:
-
-- authoritative genetic-diversity / colony separation distance;
-- numeric Codex genus ID;
-- whether specialist value data is sufficiently current for general authority.
-
-No new biological model or persistence layer was introduced.
-
-The intentional untracked audit artifact remains:
-
-`ARGUS_SOURCE_BUNDLE_CURRENT.txt`
-
-It is not part of the Git checkpoint.
+It is an audit/context bundle, not unfinished engineering work.
 
 ---
 
-# Authoritative Validation
+# Current Strategic Position
 
-Current CODEX VI checkpoint validation:
+The active strategic direction remains:
 
-**2026-08-09**
+Understanding / Context
+    ->
+Judgement
+    ->
+Memory and Initiative as earned
 
-Solution build:
+Broad Voice remains downstream.
 
-**PASS / GIG**
+Brain first. Model last.
 
-Core regression suite:
+Operation CODEX has materially advanced exobiology Knowledge and Context.
 
-**217 total**
-**217 passed**
-**0 failed**
-**0 skipped**
+The current unfinished slice is:
 
-`git diff --check`:
+**CODEX VII / RANGE - live genetic-separation understanding**
+
+---
+
+# CODEX VII / RANGE
+
+## Implemented
+
+ARGUS now has a bounded Context capability for live genetic-sampler separation.
+
+Perception retains the Status.json surface facts required by the capability:
+
+- Latitude;
+- Longitude;
+- PlanetRadius;
+- BodyName;
+- raw Flags;
+- the documented HasLatLong flag.
+
+These are factual telemetry only.
+
+They do not decide behaviour.
+
+Core now contains:
+
+- `PlanetarySurfaceDistance`;
+- `ExobiologySeparationContext`;
+- `ExobiologySeparationResolver`;
+- `ExobiologyColonySeparationCatalogue`.
+
+The resolver uses a process-local volatile sample anchor.
+
+A coordinate anchor is created only from a fresh live accepted `ScanOrganic`
+sample when usable surface-position evidence exists.
+
+Historical reconstructed sample progress does not fabricate a coordinate anchor.
+
+The active body must remain compatible with the anchor.
+
+Missing or unusable current Status position produces Unknown rather than invented
+distance.
+
+A newer accepted sample replaces the previous sample anchor.
+
+`Analyse` clears the active separation context.
+
+The deterministic distance calculation is great-circle surface separation.
+
+This is separation from the last accepted sample position.
+
+It is not an odometer and does not know the path physically travelled.
+
+Mission Control currently exposes development diagnostics only.
+
+Context does not directly own Judgement or speech.
+
+---
+
+# Colony Separation Knowledge
+
+Current implemented classic Odyssey genus distances are:
+
+- Fumerola: 100 m
+- Aleoida: 150 m
+- Clypeus: 150 m
+- Concha: 150 m
+- Frutexa: 150 m
+- Recepta: 150 m
+- Tussock: 200 m
+- Cactoida: 300 m
+- Fungoida: 300 m
+- Bacterium: 500 m
+- Fonticulua: 500 m
+- Stratum: 500 m
+- Osseus: 800 m
+- Tubus: 800 m
+- Electricae: 1000 m
+
+Radicoida remains Unknown.
+
+No Radicoida distance has been invented.
+
+Legacy and xeno biology remain separate specialist territory.
+
+---
+
+# CODEX VII Automated Validation
+
+Build:
 
 **PASS**
 
-Validated CODEX VI behaviour includes:
+Core tests:
 
-- verified raw Frontier Radicoida genus resolution;
-- raw identity taking precedence over conflicting localized presentation text;
-- continued localized Radicoida fallback compatibility;
-- no unrelated taxonomy expansion;
-- no colony-distance assumption.
-
-Verified raw identifier:
-
-`;`
-
-Semantic result:
-
-`ExobiologyGenus.Radicoida`
+**Passed=246, Failed=0, Skipped=0, Total=246**
 
 ---
 
-# Current Engineering Position
+# CODEX VII Live Validation
 
-ARGUS remains governed by:
+Live testing on Bacterium established the following real sequence.
 
-> **Brain first. Model last.**
+Fresh Bacterium sample 1:
 
-The authoritative responsibility chain remains:
+`sample 1/3 | separation tracking started | required=500 m`
 
-    Elite reality
-        â†“
-    Perception / Observation
-        â†“
-    authoritative State and persistent Knowledge
-        â†“
-    Understanding / Context
-        â†“
-    Judgement
-        â†“
-    semantic Expression
-        â†“
-    replaceable Presentation / Voice
+ARGUS crossed the first threshold at:
 
-ARGUS owns the mind.
+`503 m / 500 m`
 
-The model is downstream expression machinery.
+The threshold transition fired once.
 
-Mission Control remains presentation and orchestration.
+Continuing to move did not repeatedly retrigger it.
 
-The Eye remains Presentation.
+Fresh Bacterium sample 2:
 
-Voice remains downstream delivery machinery.
+`sample 2/3 | separation tracking started | required=500 m`
 
-None of those layers may invent game truth or quietly become the owner of
-Understanding or Judgement.
+This proved the sample anchor was replaced.
 
----
+ARGUS crossed the second independent threshold at:
 
-# Established Development Method â€” WAREHOUSE FIRST
+`510 m / 500 m`
 
-Operation SCAVENGER has now established a practical winning development method.
+The second threshold transition also fired once.
 
-When an accepted ARGUS capability requires commodity engineering that mature
-Elite Dangerous projects have already solved, Mission Control should search the
-warehouse before reinventing it.
+A prior ARGUS restart while the Commander held reconstructed 2/3 Tussock
+progress produced quiet retained rings but no RANGE anchor.
 
-Good salvage includes:
+This is a live PASS for the rule:
 
-- telemetry schemas;
-- resilient readers;
-- sidecar handling;
-- deterministic mechanics;
-- stable datasets;
-- mature specialist Elite knowledge;
-- audio and device plumbing;
-- execution mechanics;
-- dynamic keybindings;
-- action-confirmation patterns;
-- developer tooling.
-
-The preferred route is:
-
-    identify ARGUS capability
-        â†“
-    inspect authoritative evidence
-        â†“
-    search mature implementations / datasets
-        â†“
-    verify behaviour, freshness, provenance and licence
-        â†“
-    adapt the useful plumbing behind an ARGUS-owned boundary
-        â†“
-    regression test
-        â†“
-    live validate where Elite behaviour matters
-
-This is not permission to become a fork of another assistant.
-
-Do not import:
-
-- foreign cognition;
-- foreign Judgement;
-- foreign event-importance policy;
-- model-owned State or Memory;
-- prompting architecture as ARGUS reasoning;
-- giant generic application architecture simply because another project has it.
-
-The governing rule is:
-
-> **Reuse solved plumbing. Preserve ARGUS's mind.**
+historical progress must not fabricate surface coordinates.
 
 ---
 
-# Proven Cognition
+# Biological Resolution Defect Found During RANGE Acceptance
 
-ARGUS already possesses bounded autonomous cognition for established operational
-situations including:
+Two live 3/3 completions reached Mission Control biological resolution and then
+the Composition Eye sidecar disappeared.
 
-- low fuel;
-- bounded low-fuel plus HeatDamage deterioration;
-- overheating onset;
-- sustained overheating;
-- persistent overheating;
-- overheating with deterioration where evidence supports it;
-- canopy breach;
-- silence while unchanged unresolved conditions remain active;
-- factual reset and re-arm behaviour.
+The reproduced genera were:
 
-Context may identify circumstances without deciding to speak.
-
-Judgement owns behavioural significance.
-
-Silence remains valid.
-
----
-
-# Development Voice
-
-Development Voice is implemented and live proven.
-
-Established semantic Expression can pass through the provider-neutral speech
-boundary to the temporary Windows development TTS provider.
-
-The temporary Windows voice is not ARGUS's final vocal identity.
-
-Broad Voice remains deferred.
-
-Still not implemented as a finished Voice system:
-
-- speech-to-text;
-- VAD;
-- wake word;
-- addressedness;
-- open-microphone conversation;
-- final natural TTS;
-- interruption / barge-in;
-- complete asynchronous speech lifecycle;
-- generative phrasing;
-- broad provider orchestration.
-
-Voice must remain downstream of ARGUS-owned cognition.
-
----
-
-# Operation FIELD GUIDE
-
-Status:
-
-**IMPLEMENTED FOUNDATION / EXOBIOLOGY CHAPTER NOT COMPLETE**
-
-FIELD GUIDE established authoritative and semantic exobiology identity from
-`ScanOrganic`.
-
-Current Core knowledge preserves:
-
-- genus;
-- ARGUS-owned semantic genus identity;
-- species;
-- variant;
-- authoritative three-stage sample progress.
-
-Current known genus vocabulary contains:
-
-- Aleoida;
-- Bacterium;
-- Cactoida;
-- Clypeus;
-- Concha;
-- Electricae;
-- Fonticulua;
-- Frutexa;
-- Fumerola;
-- Fungoida;
-- Osseus;
-- Recepta;
-- Stratum;
-- Tubus;
 - Tussock;
-- Radicoida.
+- Bacterium.
 
-Unknown identity remains Unknown.
+Source inspection established a concrete FIELD GUIDE initialization defect.
 
-Presentation may select a biological glyph only from established semantic
-identity.
+`BuildFieldGuideProofGlyphs()` existed but had no invocation.
 
-Presentation does not predict the organism.
+1/3 and 2/3 rendering did not require genus-glyph selection.
 
----
+3/3 resolution entered `SelectBiologicalGlyph()`, which touches the FIELD GUIDE
+glyph visuals.
 
-# Operation LONG MEMORY
+The constructor has now been repaired to call:
 
-Valid unfinished biological sample progress may survive ARGUS restart and
-reconstruction.
+`BuildFieldGuideProofGlyphs();`
 
-Remembered unfinished progress does not mean the Commander is currently
-sampling.
+after `BuildBiologicalGlyph()` and before the optical upgrade.
 
-Established visual rule:
+Static verification now finds exactly:
 
-    remembered progress
-        â†“
-    quiet retained process rings
+- one invocation;
+- one definition.
 
-while:
+Automated build and tests are green.
 
-    fresh ScanOrganic
-        â†“
-    transient process animation
+**Important: the repaired 3/3 path has NOT YET received a post-fix live
+biological completion.**
 
-Persistent Knowledge and current Activity remain separate responsibilities.
+Do not claim the presentation defect closed until that live acceptance occurs.
 
 ---
 
-# Operation SECOND CHANCE
+# CODEX V Live Sale Calibration
 
-Death is an invalidation boundary for volatile Commander-held unfinished
-sampling state.
+The same field session produced unusually strong live evidence for organic-sale
+Knowledge.
 
-Reverse reconstruction must not resurrect a pre-death unfinished sampling cycle.
+A naive post-sale-history reconstruction found:
 
-A newer valid post-resurrection `ScanOrganic` event wins over the older death
+13 Analyse records
+44,847,200 Cr base value
+
+There were two `Died` events after the previous sale.
+
+Applying the most recent death as a current-holdings reconstruction boundary
+reduced the candidate carried data to:
+
+6 Analyse records
+6 mapped
+0 unmapped
+21,247,400 Cr predicted base value
+
+Vista Genomics then displayed exactly those six records and exactly:
+
+21,247,400 Cr base value
+
+The subsequent authoritative Frontier journal event was:
+
+Timestamp:
+`2026-08-09T04:15:35Z`
+
+Event:
+`SellOrganicData`
+
+MarketID:
+`4373741059`
+
+Rows:
+
+- Tussock Ignis - Lime: Value 1,849,000; Bonus 0
+- Frutexa Acus - Emerald: Value 7,774,700; Bonus 31,098,800
+- Bacterium Aurasus - Emerald: Value 1,000,000; Bonus 4,000,000
+- Tussock Ignis - Lime: Value 1,849,000; Bonus 0
+- Frutexa Acus - Emerald: Value 7,774,700; Bonus 0
+- Bacterium Aurasus - Emerald: Value 1,000,000; Bonus 0
+
+Authoritative totals from the records:
+
+Base:
+21,247,400 Cr
+
+Bonus:
+35,098,800 Cr
+
+Realized:
+56,346,200 Cr
+
+The pre-sale ARGUS catalogue base prediction therefore matched Frontier with a
+difference of exactly 0 Cr.
+
+The observed First Logged rows had a bonus component equal to four times base,
+making those observed realized rows five times base.
+
+Do not generalize a body association from `SellOrganicData` alone.
+
+The sale rows do not carry BodyID.
+
+The live Vista/Codex UI supplied additional body-specific attribution during the
+field session.
+
+---
+
+# Environmental Field Evidence
+
+The current expedition also supplied direct Commander journal evidence for:
+
+`Wregoe QH-G c25-8 1 c`
+
+Body facts from journal `Scan` evidence:
+
+- Rocky body
+- thin carbon dioxide atmosphere
+- SurfaceTemperature 165.052689 K
+- SurfaceGravity 1.332191 m/s^2
+- approximately 0.136 g
+- no reported volcanism in the extracted record
+
+Tussock Ignis was directly sampled on this body.
+
+The live HUD displayed approximately 210 K while the journal body
+`SurfaceTemperature` was approximately 165 K.
+
+Therefore ARGUS must not silently treat HUD temperature and journal body
+`SurfaceTemperature` as interchangeable occurrence facts.
+
+The journal value is the body-level fact used by current specialist occurrence
+research.
+
+---
+
+# Existing Cognition Regression
+
+Existing autonomous operational cognition remained alive during the session.
+
+Live overheating produced established Judgement / Expression / Voice flow:
+
+- overheating onset;
+- sustained overheating follow-up;
+- development Windows TTS output.
+
+The temporary development voice remains presentation/output machinery.
+
+It does not own ARGUS cognition.
+
+---
+
+# Known Accepted Defects / Cleanup
+
+## 1. Post-fix 3/3 FIELD GUIDE acceptance
+
+Still required.
+
+One fresh biological completion must prove:
+
+fresh Analyse
+    ->
+Mission Control biological resolution
+    ->
+Composition genus glyph selection
+    ->
+Eye remains alive
+    ->
+resolution completes
+    ->
+retained progress clears
+
+This is the exact immediate next action.
+
+## 2. Separation terminology
+
+The current internal name `TravelledDistanceMeters` is semantically misleading.
+
+ARGUS measures displacement / surface separation from the sample anchor.
+
+It does not measure physical path length.
+
+Rename to:
+
+`SeparationDistanceMeters`
+
+after the live 3/3 acceptance, unless repository evidence shows a better
 boundary.
 
-This rule applies to Commander-held operational sampling state.
+## 3. CompositionEyeBridge shutdown broken pipe
 
-Future world/body biological knowledge is a different responsibility and may
-remain true after Commander death.
+A separate confirmed shutdown defect remains.
 
----
+Windows Application evidence showed:
 
-# Operation NEW EYES
+`System.IO.IOException: Pipe is broken`
 
-Status:
+during `CompositionEyeBridge.Dispose()` when `StreamWriter.Dispose()` attempted a
+final flush after the Eye had already closed its end of the pipe.
 
-**IMPLEMENTED / LIVE ACCEPTED / CHECKPOINTED**
+This is a normal lifecycle condition that must not terminate ARGUS.
 
-The old active WPF Eye has been replaced in Mission Control by the Composition
-renderer.
+Fix it as a separate reliability change.
 
-Current presentation arrangement:
-
-    ARGUS semantic VisualRequest
-        â†“
-    Mission Control presentation/orchestration
-        â†“
-    CompositionEyeBridge
-        â†“
-    one-way semantic named-pipe messages
-        â†“
-    Argus.EyePrototype sidecar
-        â†“
-    native transparent Win32 host
-        â†“
-    ContentIsland / DesktopChildSiteBridge
-        â†“
-    Microsoft.UI.Composition renderer
-
-The Eye sidecar does not read Elite telemetry.
-
-It does not own authoritative State.
-
-It does not perform Understanding.
-
-It does not perform Judgement.
-
-It renders established presentation meaning.
-
-Mission Control still owns:
-
-- lifecycle/orchestration;
-- chat mode;
-- semantic presentation requests;
-- Eye bounds and visibility;
-- sidecar ownership.
-
-The legacy WPF Eye implementation remains in source as reference/rollback
-evidence but is not instantiated by Mission Control.
+Do not conflate it with the biological-resolution defect.
 
 ---
 
-# NEW EYES Live Acceptance
+# Deferred / Not Automatically Implemented
 
-The accepted renderer preserves:
+Do not implement NavRoute merely because research exists.
 
-- canonical ARGUS Eye identity;
-- E2 emitter identity;
-- mechanical ring structure;
-- semantic visual requests;
-- biological process rings;
-- genus-aware resolution capability;
-- one-shot boot choreography;
-- smooth Composition animation.
+Do not begin broad Voice expansion.
 
-The current production shell is transparent.
+Do not expand the entire biological glyph catalogue merely because FIELD GUIDE
+exists.
 
-The previous opaque WinUI shell problem is resolved.
+Do not invent Radicoida colony separation.
 
-Mission Control can:
+Do not collapse environmental eligibility into confirmed biological presence.
 
-- launch the Eye sidecar;
-- position it over the Eye anchor;
-- move it with Mission Control;
-- hide it when entering Chat;
-- restore it at the correct position when returning to Eye mode;
-- close without intentionally leaving a sidecar process behind.
-
-Development startup was reduced from approximately nine seconds to approximately
-two seconds by launching the already-built Eye executable directly instead of
-invoking a redundant `dotnet run` build path.
-
-The Commander accepted approximately two seconds as satisfactory for the current
-development workflow.
-
----
-
-# NEW EYES Final Visual Acceptance
-
-Final polish corrected the perceived weakness of the Composition cyan structure
-when viewed against light backgrounds.
-
-The visual hierarchy now intentionally preserves:
-
-- stronger but still restrained outer structural readability;
-- slightly quieter middle ghost structure;
-- cyan mechanical presence;
-- semantic green dominance;
-- E2 identity.
-
-The final orphaned hairline guide left behind when the secondary mechanism moved
-inward was returned to its matching innermost assembly.
-
-Final accepted relationship:
-
-    secondary mechanism radius 47
-    companion hairline radius 44
-
-The Commander explicitly accepted the final result as clean.
-
-Do not reopen renderer tuning casually.
-
-Future visual change must be justified by a concrete presentation problem.
-
----
-
-# FIELD GUIDE Visual Law
-
-The current biological presentation law remains:
-
-> **Rings = process.**
->
-> **Emitter = meaning.**
-
-Biological process uses semantic green distinct from cyan machinery.
-
-Process progression resolves inward:
-
-    1 / 3
-        outer
-
-    2 / 3
-        outer + middle
-
-    3 / 3
-        all three
-        then resolution inward
-
-The current mechanical assembly is shared:
-
-> **RIDING SHOTGUN**
-
-Semantic green rides the same mechanical ring system rather than creating a
-second unrelated instrument.
-
----
-
-# Exobiology Expedition Understanding
-
-This chapter is **NOT FINISHED**.
-
-FIELD GUIDE established confirmed sample identity and visual semantics.
-
-The larger expedition intelligence still requires work spanning:
-
-    FSS / exploration evidence
-        â†“
-    biological body interest
-        â†“
-    DSS / SAASignalsFound
-        â†“
-    environmental eligibility / prediction
-        â†“
-    explicit biological certainty
-        â†“
-    ScanOrganic confirmation
-        â†“
-    unsold biological findings
-        â†“
-    SellOrganicData reconciliation
-        â†“
-    expedition Memory
-        â†“
-    Judgement
-        â†“
-    useful Expression
-
-Important certainty ladder:
-
-    possible
-        â†“
-    predicted
-        â†“
-    genus confirmed
-        â†“
-    species confirmed
-        â†“
-    variant confirmed
-        â†“
-    sample complete
-        â†“
-    sold
-        â†“
-    shared history
-
-Environmental conditions do not prove presence.
-
-ARGUS may eventually say:
-
-> Conditions match Electricae.
-
-That does not mean ARGUS may say:
-
-> Electricae is here.
-
-Prediction and confirmation must remain separate.
-
----
-
-# Operation CODEX / BIO AUDIT — ACTIVE
-
-Status:
-
-**CODEX I THROUGH CODEX VI IMPLEMENTED**
-
-Operation CODEX remains Priority 0.
-
-It is not complete.
-
-## CODEX I — raw specimen identity
-
-Preserve Frontier genus/species/variant identity from `ScanOrganic`.
-
-## CODEX II — semantic Odyssey genus
-
-Known raw Frontier genus identifiers drive semantic `ExobiologyGenus`.
-
-Raw identity outranks localized presentation text.
-
-## CODEX III — body biological survey Knowledge
-
-Own body-level FSS/DSS biological evidence separately from current Commander
-sampling State.
-
-## CODEX IV — restart recovery
-
-Recover available biological survey World Knowledge from Frontier journals once
-at startup.
-
-## CODEX V — realized transaction truth
-
-Own `SellOrganicData` transactions separately from estimated catalogue values.
-
-Preserve Frontier `Value` and `Bonus` independently.
-
-## CODEX VI — verified Radicoida raw identity
-
-Verified Frontier raw genus identifier:
-
-`$Codex_Ent_Ingensradices_Genus_Name;`
-
-now resolves directly to:
-
-`ExobiologyGenus.Radicoida`
-
-Localized fallback remains supported.
-
-No colony-separation value has been promoted because the available evidence
-remains conflicting or weak.
-
-## Evidence discipline
-
-A useful parser mapping may justify research.
-
-It does not automatically become ARGUS truth.
-
-A newly observed machine identifier may justify semantic identity.
-
-It does not automatically justify unrelated facts such as value, environmental
-rules, distance, taxonomy depth, or numeric Codex IDs.
-
-## Remaining CODEX work
-
-Primary research targets:
-
-- legacy sampleable biological `ScanOrganic` hierarchy;
-- Thargoid / xeno `ScanOrganic` evidence;
-- colony-separation evidence and confidence;
-- environmental occurrence conditions;
-- unresolved valuation freshness;
-- morphology validation before broad glyph expansion.
-
-Do not create a broader taxonomy abstraction until actual evidence demonstrates
-that the current Odyssey genus model is insufficient for a concrete ARGUS
-capability.
-
----
-
-# Biological Glyph Direction
-
-Do not continue the full genus glyph catalogue before CODEX resolves taxonomy.
-
-Current reviewed/accepted visual work includes examples such as:
-
-- Bacterium;
-- Aleoida;
-- Cactoida;
-- Clypeus;
-- Electricae;
-- Fonticulua;
-- generic biological fallback.
-
-Unknown or unvalidated biological identity should continue to use the generic
-fallback.
-
-A future glyph-development harness may use a stable carousel:
-
-- genus name visible;
-- approximately 2 to 2.5 seconds per glyph;
-- no need to replay the full 1/3 â†’ 2/3 â†’ 3/3 process movie for every glyph.
-
-A possible future polish is slightly longer biological resolution dwell.
-
-That is not the next priority.
-
----
-
-# SCAVENGER Direction
-
-SCAVENGER remains an active engineering method.
-
-It is a warehouse, not an architecture.
-
-Search it before rebuilding solved Elite engineering.
-
-Current relevant research directions include:
-
-- exobiology occurrence conditions;
-- environmental eligibility;
-- BioInsights / specialist biological narrowing;
-- colony separation;
-- terrain search knowledge;
-- value data;
-- body-level biological memory;
-- Elite sidecars when earned;
-- Voice plumbing when Voice returns;
-- execution mechanics when delegated procedures earn them.
-
-Preserve:
-
-    authoritative live evidence
-        â‰ 
-    trusted specialist knowledge
-        â‰ 
-    inference
-        â‰ 
-    Judgement
-
----
-
-# Memory Direction
-
-Future Memory should distinguish:
-
-    Commander lifetime history
-        â‰ 
-    current expedition
-        â‰ 
-    ARGUS shared history
-
-Elite `Statistics` may provide authoritative lifetime snapshots.
-
-ARGUS must not pretend that events predating ARGUS were shared experiences.
-
-Shared Memory should eventually support continuity such as:
-
-- places visited together;
-- biological discoveries;
-- expedition milestones;
-- meaningful sales/profits;
-- close calls;
-- repeated destinations;
-- repeated activities.
-
-The goal is lived continuity, not a statistics dashboard.
-
----
-
-# Research Pins â€” NOT AUTOMATIC IMPLEMENTATION
-
-## Elite Dangerous Operations
-
-Perform an observability survey before architecture.
-
-Determine what legitimate telemetry exposes around:
-
-- acceptance;
-- Runner / instance lifecycle;
-- stages;
-- objectives;
-- deployment;
-- death / redeployment;
-- completion / failure;
-- rewards.
-
-Also establish whether Operations death/redeployment affects current
-`Died` / `Resurrect` assumptions.
-
-Target:
-
-contextual operational awareness and Judgement.
-
-Do not build a walkthrough narrator.
-
-## Rhino / Surface Mining
-
-Await reproducible game evidence.
-
-Capture legitimate journal / Status / sidecar telemetry before designing the
-capability.
-
-## NavRoute
-
-Research and mature plumbing exist.
-
-Do not implement NavRoute merely because it is available.
-
-Reconsider only when an accepted ARGUS capability genuinely needs route
-awareness.
-
-## Broad Voice
-
-Development output is proven.
-
-Broad Voice expansion remains deferred until deeper Understanding and Judgement
-justify it.
-
-## Renderer Packaging / Protocol Expansion
-
-Current direct development executable launch is acceptable.
-
-Do not add packaging abstractions, acknowledgements, two-way IPC or a universal
-renderer service unless reliability or distribution needs earn the complexity.
+Do not turn Mission Control into authoritative biological Knowledge.
 
 ---
 
 # Exact Immediate Next Action
 
-Continue:
+The next development session begins with:
 
-> **Operation CODEX / BIO AUDIT — LEGACY + XENO EVIDENCE HUNT**
+> **LIVE 3/3 BIOLOGICAL RESOLUTION ACCEPTANCE**
 
-CODEX I through VI are checkpointed foundations.
+Use the next convenient fresh biological organism.
 
-Radicoida raw genus identity is solved.
+The Commander is now using a Mandalay configured for local exploration and
+exobiology, so a new biological system is the natural field-test environment.
 
-Do not continue infrastructure work merely because a CODEX number is available.
+Acceptance requires:
 
-Immediate priorities:
+1. a fresh 1/3 -> 2/3 -> 3/3 sequence as necessary;
+2. Mission Control reaches `BIOLOGICAL RESOLUTION`;
+3. the Composition Eye remains alive after genus-glyph selection;
+4. the resolution animation completes;
+5. retained sampling progress clears.
 
-1. acquire genuine legacy biology `ScanOrganic` events beyond the already
-   evidenced Crystalline Shard example;
-2. acquire genuine Thargoid / xeno `ScanOrganic` events;
-3. determine whether legacy and xeno evidence requires a broader semantic
-   concept than `ExobiologyGenus`;
-4. reconcile genetic-diversity / colony-separation evidence by provenance;
-5. deepen environmental occurrence Knowledge without turning prediction into
-   confirmation;
-6. continue morphology research for remaining biological glyphs.
+Do not redo the full Bacterium RANGE proof merely for repetition.
 
-Known Radicoida facts must remain separated:
+RANGE threshold and anchor replacement already have live evidence.
 
-- raw genus identity: verified;
-- Radicoida Unica identity: strongly evidenced;
-- colony distance: unresolved;
-- numeric Codex genus ID: unresolved.
+After the 3/3 presentation acceptance:
 
-Do not implement NavRoute.
+- rename `TravelledDistanceMeters` to `SeparationDistanceMeters`;
+- fix the separate shutdown broken-pipe defect;
+- build;
+- test;
+- review current Judgement architecture before allowing RANGE Context to cause
+  autonomous communication.
 
-Do not broaden Voice.
+Context may know that genetic separation has been cleared.
 
-Do not reopen NEW EYES without a concrete defect.
+Judgement must decide whether that deserves speech.
+
+Silence remains valid.
 
 ---
 
 # Handover Rule
 
-A new Mission Control must be able to determine from this file:
+A future Mission Control should not need this chat transcript.
 
-    what ARGUS is
-        â†“
-    what is implemented
-        â†“
-    what is verified
-        â†“
-    what was discussed but not implemented
-        â†“
-    what happens next
-        â†“
-    why
-        â†“
-    where evidence lives
+This file, TODO, SCAVENGER research and Git history must be sufficient to
+determine:
 
-Do not make the Commander reconstruct current reality from chat history.
+where ARGUS is
+    ->
+what is proven
+    ->
+what is not yet proven
+    ->
+what happens next
+    ->
+why

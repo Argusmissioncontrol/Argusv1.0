@@ -19,13 +19,46 @@ public sealed record EliteStatus(
     DateTimeOffset Timestamp,
     string? SelectedWeapon,
     string? SelectedWeaponLocalised,
-    long Flags = 0)
+    long Flags = 0,
+    double? Latitude = null,
+    double? Longitude = null,
+    double? PlanetRadius = null,
+    string? BodyName = null)
 {
     private const long LowFuelFlag =
         1L << 19;
 
     private const long OverHeatingFlag =
         1L << 20;
+
+    private const long HasLatitudeLongitudeFlag =
+        1L << 21;
+
+    /// <summary>
+    /// True when Elite reports that latitude/longitude are currently valid.
+    ///
+    /// This is Frontier Status.json Flags bit 21.
+    /// </summary>
+    public bool HasLatitudeLongitude =>
+        (Flags & HasLatitudeLongitudeFlag) != 0;
+
+
+    /// <summary>
+    /// True when the current Status.json snapshot contains enough factual
+    /// planetary position information for ARGUS to perform a deterministic
+    /// surface-distance calculation.
+    ///
+    /// This does not infer activity, destination, sampling intent, or
+    /// biological significance.
+    /// </summary>
+    public bool HasUsableSurfacePosition =>
+        HasLatitudeLongitude &&
+        Latitude is >= -90.0 and <= 90.0 &&
+        Longitude is >= -180.0 and <= 180.0 &&
+        PlanetRadius > 0.0 &&
+        !string.IsNullOrWhiteSpace(
+            BodyName);
+
 
     /// <summary>
     /// True when Elite's authoritative low-fuel warning flag

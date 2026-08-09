@@ -150,6 +150,13 @@ public sealed partial class CompositionEyeRenderer
 
         BuildBiologicalGlyph();
 
+        // FIELD GUIDE:
+        //
+        // Build the genus-aware Composition glyph vocabulary after the
+        // canonical biological glyph exists and before any semantic
+        // CompletionPulse can select from it.
+        BuildFieldGuideProofGlyphs();
+
         BuildOpticalUpgrade();
 
         BuildContainmentBootVisuals();

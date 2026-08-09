@@ -3218,3 +3218,234 @@ Treat these as research claims until cross-source validation establishes their
 reliability.
 
 Do not turn a plausible wiki condition into authoritative game truth.
+
+---
+
+<!-- SCAVENGER_CODEX_VII_FIELD_2026_08_09 -->
+
+# CODEX Field Evidence Addendum - 2026-08-09
+
+This addendum records direct Commander field evidence developed during CODEX
+continuation.
+
+It is specialist evidence and implementation provenance.
+
+It is not permission to collapse Knowledge, Context and Judgement.
+
+---
+
+## A7 Colony Separation - Implemented and Partially Live Accepted
+
+The previously researched great-circle surface-distance mechanic has now earned
+an ARGUS capability.
+
+ARGUS uses:
+
+fresh accepted ScanOrganic sample
+    +
+usable Status latitude / longitude
+    +
+body radius
+    +
+known genus colony separation
+    ->
+deterministic surface separation context
+
+Implementation remains Context.
+
+It does not directly decide dialogue.
+
+Live Bacterium evidence:
+
+- sample 1 created a 500 m anchor;
+- first threshold transitioned at 503 m;
+- continued movement did not retrigger the edge;
+- sample 2 replaced the anchor;
+- second threshold transitioned at 510 m;
+- continued movement did not retrigger the edge.
+
+A restart with reconstructed 2/3 Tussock progress produced no fabricated RANGE
+anchor.
+
+This directly supports the architectural rule that historical sampling progress
+does not establish historical surface coordinates.
+
+Current terminology cleanup remains accepted:
+
+`TravelledDistanceMeters` should become `SeparationDistanceMeters`.
+
+The calculation measures displacement from the sample anchor, not route length.
+
+---
+
+## Surface Environment Field Evidence
+
+Direct journal evidence for:
+
+`Wregoe QH-G c25-8 1 c`
+
+included:
+
+- PlanetClass: Rocky body
+- Atmosphere: thin carbon dioxide atmosphere
+- AtmosphereType: CarbonDioxide
+- SurfaceTemperature: 165.052689 K
+- SurfaceGravity: 1.332191 m/s^2
+- approximately 0.136 g
+
+Tussock Ignis was directly sampled on this body.
+
+The in-game HUD displayed approximately 210 K during the same field session.
+
+Therefore:
+
+HUD temperature
+    !=
+journal body SurfaceTemperature
+
+unless a future evidence model explicitly establishes how the two should be
+related.
+
+Do not use the HUD value as a silent substitute for body-level occurrence
+temperature.
+
+---
+
+## CODEX V - Live Holdings and Sale Calibration
+
+The current field session supplied a clean pre-sale and post-sale evidence pair.
+
+Initial naive post-sale-history candidate:
+
+- 13 completed Analyse records
+- 44,847,200 Cr catalogue base total
+
+There were two Died events after the previous sale.
+
+Using the most recent death as a current-holdings reconstruction boundary
+produced:
+
+- 6 candidate Analyse records
+- 6 catalogue mappings
+- 0 unmapped
+- 21,247,400 Cr predicted Frontier base total
+
+Vista Genomics displayed exactly the same six records and exactly the same
+21,247,400 Cr base total.
+
+Authoritative Frontier journal sale event:
+
+Timestamp:
+`2026-08-09T04:15:35Z`
+
+MarketID:
+`4373741059`
+
+Rows:
+
+1. Tussock Ignis - Lime
+   Value 1,849,000
+   Bonus 0
+
+2. Frutexa Acus - Emerald
+   Value 7,774,700
+   Bonus 31,098,800
+
+3. Bacterium Aurasus - Emerald
+   Value 1,000,000
+   Bonus 4,000,000
+
+4. Tussock Ignis - Lime
+   Value 1,849,000
+   Bonus 0
+
+5. Frutexa Acus - Emerald
+   Value 7,774,700
+   Bonus 0
+
+6. Bacterium Aurasus - Emerald
+   Value 1,000,000
+   Bonus 0
+
+Observed totals:
+
+Base:
+21,247,400 Cr
+
+Bonus:
+35,098,800 Cr
+
+Realized:
+56,346,200 Cr
+
+The catalogue base prediction error for this transaction was exactly:
+
+0 Cr
+
+Observed First Logged bonus rows used:
+
+Bonus = 4 x Base
+
+and therefore:
+
+realized row = 5 x Base
+
+This is direct Frontier evidence for the observed rows.
+
+Do not silently generalize unsupported catalogue entries from it.
+
+The `SellOrganicData` rows preserve exact genus, species, variant, Value, Bonus,
+MarketID and timestamp.
+
+They do not preserve originating BodyID.
+
+Do not manufacture body provenance from duplicate sale rows.
+
+The live Vista/Codex UI supplied additional body-specific first-log evidence
+during this session, but that association is not encoded by the sale event
+itself.
+
+---
+
+## FIELD GUIDE Resolution Reliability Finding
+
+Live 3/3 Tussock and Bacterium completion both reached Mission Control biological
+resolution before the Composition Eye disappeared.
+
+Source audit found:
+
+`BuildFieldGuideProofGlyphs()`
+
+had a definition but no constructor invocation.
+
+The FIELD GUIDE glyph objects therefore remained uninitialized until 3/3
+resolution attempted genus-glyph selection.
+
+The constructor has been repaired to build FIELD GUIDE glyphs after the
+canonical biological glyph.
+
+This is a presentation reliability finding.
+
+It does not alter exobiology truth or cognition.
+
+Post-fix live 3/3 acceptance remains required.
+
+---
+
+## Shutdown Pipe Reliability Finding
+
+A separate Windows Application event established:
+
+`System.IO.IOException: Pipe is broken`
+
+during `CompositionEyeBridge.Dispose()`.
+
+The Eye may legitimately close its named-pipe end during shutdown before Mission
+Control disposes its StreamWriter.
+
+Normal peer closure must be treated as a lifecycle condition rather than an
+application-fatal error.
+
+This is an earned presentation transport reliability fix.
+
+Do not confuse it with the FIELD GUIDE 3/3 defect.
