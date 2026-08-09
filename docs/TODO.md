@@ -18,91 +18,89 @@ Repository truth belongs in `SESSION_STATE.md`.
 
 Goal:
 
-Turn exobiology specialist research into provenance-backed ARGUS knowledge
+Turn exobiology specialist research into provenance-backed ARGUS Knowledge
 without inventing certainty.
 
 FIELD GUIDE is an implemented foundation.
 
 It is not the complete exobiology chapter.
 
-## Current checkpoint
-
-CODEX Phase 1 research is complete enough to have earned the first bounded
-implementation slice.
+## Completed CODEX foundations
 
 ### CODEX I — Frontier biological identifiers
 
-**IMPLEMENTED / HARDENED / PENDING CHECKPOINT COMMIT**
+**IMPLEMENTED / CHECKPOINTED**
 
-ARGUS now preserves the authoritative raw Frontier identifiers supplied by
-`ScanOrganic`:
+ARGUS preserves:
 
 - `GenusId`;
 - `SpeciesId`;
 - `VariantId`.
 
-They are stored alongside localized labels and the existing ARGUS semantic genus
-interpretation.
+LONG MEMORY carries valid unfinished biological identity.
 
-They are evidence.
+SECOND CHANCE invalidates volatile Commander-held unfinished identity.
 
-They are not prediction.
+### CODEX II — Locale-independent semantic genus
 
-They are not presentation.
+**IMPLEMENTED / CHECKPOINTED**
 
-LONG MEMORY preserves them with unfinished biological sampling Knowledge.
+Known raw Frontier Odyssey genus identifiers now drive ARGUS semantic
+`ExobiologyGenus`.
 
-SECOND CHANCE invalidates them with volatile Commander-held unfinished sampling
-state.
+Localized genus labels remain a narrow fallback.
 
-Regression coverage protects:
+Raw evidence outranks conflicting localized text.
 
-- acquisition from `ScanOrganic`;
-- persistence;
-- death invalidation;
-- newest-over-older reconstruction precedence.
+Frontier's historical Clypeus identifier irregularity is handled explicitly.
+
+Radicoida raw identity remains Unknown until verified.
+
+Legacy and xeno sampleable biology are not forced into the Odyssey genus enum.
+
+Reverse reconstruction now prevents identity correlation failure:
+
+- newest valid `ScanOrganic` owns the biological snapshot;
+- older scans cannot donate unrelated missing identity fields.
+
+Unknown remains preferable to mixed historical truth.
 
 ## Remaining Priority 0 work
 
-CODEX remains active.
+Continue the provenance-backed biological dossier.
 
-Do not treat `ExobiologyGenus` as a universal taxonomy for every sampleable
-biological identity.
+Investigate and reconcile:
 
-Continue the provenance-backed biological ledger covering:
-
-- Odyssey genera;
-- legacy sampleable biology;
-- newer biology such as Radicoida;
-- separately classified xeno / Thargoid biology where legitimate evidence
-  establishes sampler relevance.
-
-Continue validating:
-
-- raw Frontier identifiers;
-- biological classification;
-- morphology;
-- environment / occurrence rules;
-- colony separation;
-- species / variant conditions;
+- current sampleable biological identity catalogue;
+- legacy sampler semantics;
+- Radicoida raw Frontier identity;
+- xeno / Thargoid sampler journal semantics;
+- atmosphere requirements;
+- body restrictions;
+- gravity / temperature;
+- volcanism;
+- stellar / nebular / regional conditions;
+- genetic colony separation;
+- species / variant constraints;
 - current valuation;
-- provenance;
-- freshness;
+- source provenance;
+- source freshness;
 - confidence;
 - discrepancies.
 
-Current exobiology valuation data requires freshness reconciliation before it
-may support confident financial Judgement.
+Current valuation data is not yet sufficiently reconciled for confident
+financial Judgement.
 
 Environmental eligibility does not establish biological presence.
 
-Biological glyph expansion remains downstream of the morphology/taxonomy audit.
+Biological glyph expansion remains downstream of morphology and identity
+reconciliation.
 
 Primary Commander-supplied research seed:
 
 `https://elite-dangerous.fandom.com/wiki/Category:Species`
 
-Continue cross-referencing against mature warehouse and specialist sources.
+Continue cross-referencing mature warehouse and specialist sources.
 
 Do not copy prose into prompts.
 

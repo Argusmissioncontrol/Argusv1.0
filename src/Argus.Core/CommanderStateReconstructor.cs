@@ -145,7 +145,8 @@ public class CommanderStateReconstructor
 
         if (
             eventName == "ScanOrganic" &&
-            !exobiologyBoundaryReached)
+            !exobiologyBoundaryReached &&
+            !exobiologyResolved)
         {
             ProcessScanOrganic(
                 root,
@@ -696,6 +697,15 @@ public class CommanderStateReconstructor
         {
             State.SetGenusId(
                 genusId);
+
+            if (State.GenusType ==
+                ExobiologyGenus.Unknown)
+            {
+                State.SetGenusType(
+                    ExobiologyGenusResolver.Resolve(
+                        genusId,
+                        localizedGenus: null));
+            }
         }
 
 
@@ -709,9 +719,14 @@ public class CommanderStateReconstructor
             State.SetGenus(
                 genus);
 
-            State.SetGenusType(
-                ExobiologyGenusResolver.Resolve(
-                    genus));
+            if (State.GenusType ==
+                ExobiologyGenus.Unknown)
+            {
+                State.SetGenusType(
+                    ExobiologyGenusResolver.Resolve(
+                        State.GenusId,
+                        genus));
+            }
         }
 
 

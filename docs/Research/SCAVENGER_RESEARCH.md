@@ -2411,6 +2411,131 @@ Environmental eligibility does not establish presence.
 
 ---
 
+# CODEX II Research Checkpoint - 2026-08-09
+
+CODEX II converted one additional research finding into bounded ARGUS
+capability.
+
+## Finding — machine identity should drive semantic genus
+
+CODEX I preserved raw Frontier biological identifiers but semantic genus
+resolution still depended on localized English genus labels.
+
+That left ARGUS cognition unnecessarily localization-dependent.
+
+Warehouse research, especially ObservatoryCore biological journal handling,
+supports use of raw Frontier genus identifiers as locale-independent evidence.
+
+Reference mine:
+
+`https://github.com/Xjph/ObservatoryCore`
+
+The adapted capability is intentionally small:
+
+    raw Frontier genus ID
+        ↓
+    deterministic ARGUS semantic genus
+
+Localized labels remain available as presentation / compatibility evidence.
+
+No foreign cognition was imported.
+
+## Frontier identifier irregularity
+
+Real-world source handling demonstrates historical irregularity around Clypeus
+identifiers.
+
+CODEX therefore preserves supported irregular evidence rather than normalizing
+history away.
+
+This is an example of the broader rule:
+
+> machine-readable does not mean perfectly clean.
+
+Deterministic parsing should tolerate proven Frontier irregularity without
+inventing new ones.
+
+## Radicoida boundary
+
+Radicoida is established biological content.
+
+However, CODEX has not yet independently verified its raw Frontier genus
+identifier.
+
+Therefore the raw-ID mapping remains absent.
+
+The existing recognized localized semantic fallback may continue to resolve
+Radicoida while research remains incomplete.
+
+Unknown at one evidence layer does not invalidate known facts at another layer.
+
+## Legacy / xeno taxonomy boundary
+
+Legacy sampleable biology and xeno / Thargoid biological material must not be
+coerced into the Odyssey `ExobiologyGenus` vocabulary merely because a sampler
+can interact with them.
+
+Their actual journal and taxonomy semantics require their own evidence.
+
+## Reconstruction correlation finding
+
+CODEX II review exposed an important reverse-reconstruction hazard.
+
+A newest biological journal event may legitimately omit a localized or raw
+field.
+
+Older journal events must not be allowed to fill those missing values from a
+different organism.
+
+Bad reconstruction example:
+
+    newest raw identity = Tubus
+    older localized identity = Cactoida
+
+must never become:
+
+    GenusId   = Tubus
+    GenusType = Tubus
+    Genus     = Cactoida
+
+The accepted invariant is:
+
+> one newest valid biological event owns the biological snapshot.
+
+Missing fields remain Unknown.
+
+Unknown is preferable to a correlated historical lie.
+
+## Implementation extraction
+
+CODEX II adapted:
+
+- deterministic raw genus-ID mapping for known classic Odyssey genera;
+- raw-ID precedence over localized labels;
+- compatibility fallback to known localized genus;
+- explicit refusal to coerce legacy/xeno identities;
+- reverse-replay correlation hardening;
+- regression coverage for raw mapping, conflict precedence, unresolved
+  Radicoida fallback and no Franken-organisms.
+
+No Presentation changes were required.
+
+## Still open
+
+Continue research on:
+
+- verified Radicoida machine identity;
+- legacy sampler journal semantics;
+- real xeno `ScanOrganic` evidence;
+- current valuation authority;
+- colony-separation freshness;
+- environmental occurrence provenance;
+- morphology validation for the remaining glyph catalogue.
+
+This checkpoint does not authorize a universal exobiology database.
+
+---
+
 <!-- SCAVENGER_A8_CODEX -->
 
 ---
