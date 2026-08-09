@@ -86,6 +86,30 @@ public sealed class BiologicalSurveyKnowledge
     {
         foreach (string line in journalLines)
         {
+            // Operation CODEX IV:
+            //
+            // Startup recovery may receive the complete available Elite
+            // journal corpus.
+            //
+            // Survey Knowledge supports only these two event families, so
+            // reject obviously irrelevant lines before paying the JSON parse
+            // cost.
+            //
+            // This is only a performance gate. The parsed event name remains
+            // authoritative below.
+
+            if (
+                line.IndexOf(
+                    "FSSBodySignals",
+                    StringComparison.Ordinal) < 0 &&
+                line.IndexOf(
+                    "SAASignalsFound",
+                    StringComparison.Ordinal) < 0)
+            {
+                continue;
+            }
+
+
             JsonDocument document;
 
 

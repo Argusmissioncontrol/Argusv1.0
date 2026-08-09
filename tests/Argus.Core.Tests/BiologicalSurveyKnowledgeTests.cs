@@ -722,4 +722,126 @@ public sealed class BiologicalSurveyKnowledgeTests
                 genus.GenusType ==
                 ExobiologyGenus.Tubus);
     }
+
+    [Fact]
+    public void RecoverBiologicalSurvey_HistoricalEvidenceDoesNotMutateCommanderState()
+    {
+        var service =
+            new CommanderBriefingService();
+
+
+        service.RecoverBiologicalSurvey(
+            new[]
+            {
+                """
+                {
+                    "timestamp":"2026-07-21T20:29:28Z",
+                    "event":"SAASignalsFound",
+                    "BodyName":"Recovered World",
+                    "SystemAddress":555555555,
+                    "BodyID":8,
+                    "Signals":[
+                        {
+                            "Type":"$SAA_SignalType_Biological;",
+                            "Count":2
+                        }
+                    ],
+                    "Genuses":[
+                        {
+                            "Genus":"$Codex_Ent_Bacterial_Genus_Name;",
+                            "Genus_Localised":"Bacterium"
+                        },
+                        {
+                            "Genus":"$Codex_Ent_Tubus_Genus_Name;",
+                            "Genus_Localised":"Tubus"
+                        }
+                    ]
+                }
+                """
+            });
+
+
+        BodyBiologyKnowledge? body =
+            service.BiologicalSurvey.Find(
+                555555555,
+                8);
+
+
+        Assert.NotNull(
+            body);
+
+        Assert.Equal(
+            2,
+            body.SurveyedGenuses.Count);
+
+
+        // Historical World Knowledge recovery is deliberately not current
+        // Commander operational State.
+
+        Assert.Equal(
+            CommanderStatus.Unknown,
+            service.State.Status);
+
+        Assert.Equal(
+            ExobiologyGenus.Unknown,
+            service.State.GenusType);
+
+        Assert.False(
+            service.State.SampleProgress.IsKnown);
+    }
+
+
+    [Fact]
+    public void RecoverBiologicalSurvey_NormalBuildPreservesRecoveredWorldKnowledge()
+    {
+        var service =
+            new CommanderBriefingService();
+
+
+        service.RecoverBiologicalSurvey(
+            new[]
+            {
+                """
+                {
+                    "timestamp":"2026-07-21T20:29:28Z",
+                    "event":"FSSBodySignals",
+                    "BodyName":"Recovered World",
+                    "SystemAddress":666666666,
+                    "BodyID":9,
+                    "Signals":[
+                        {
+                            "Type":"$SAA_SignalType_Biological;",
+                            "Count":4
+                        }
+                    ]
+                }
+                """
+            });
+
+
+        service.Build(
+            new[]
+            {
+                """
+                {
+                    "timestamp":"2026-08-09T03:00:00Z",
+                    "event":"LoadGame"
+                }
+                """
+            });
+
+
+        BodyBiologyKnowledge? body =
+            service.BiologicalSurvey.Find(
+                666666666,
+                9);
+
+
+        Assert.NotNull(
+            body);
+
+        Assert.Equal(
+            4,
+            body.BiologicalSignalCount);
+    }
 }

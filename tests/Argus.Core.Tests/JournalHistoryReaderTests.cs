@@ -492,4 +492,99 @@ public sealed class JournalHistoryReaderTests
                 recursive: true);
         }
     }
+
+    [Fact]
+    public void ReadAllHistory_ReturnsEveryAvailableJournalInChronologicalOrder()
+    {
+        string directory =
+            Path.Combine(
+                Path.GetTempPath(),
+                Guid.NewGuid().ToString());
+
+        Directory.CreateDirectory(
+            directory);
+
+
+        try
+        {
+            string oldestJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.oldest.log");
+
+            string middleJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.middle.log");
+
+            string newestJournal =
+                Path.Combine(
+                    directory,
+                    "Journal.newest.log");
+
+
+            File.WriteAllText(
+                oldestJournal,
+                "oldest-event");
+
+            File.WriteAllText(
+                middleJournal,
+                "middle-event");
+
+            File.WriteAllText(
+                newestJournal,
+                "newest-event");
+
+
+            DateTime now =
+                DateTime.UtcNow;
+
+
+            File.SetLastWriteTimeUtc(
+                oldestJournal,
+                now.AddMinutes(-3));
+
+            File.SetLastWriteTimeUtc(
+                middleJournal,
+                now.AddMinutes(-2));
+
+            File.SetLastWriteTimeUtc(
+                newestJournal,
+                now.AddMinutes(-1));
+
+
+            var historyReader =
+                new JournalHistoryReader(
+                    new JournalLocator(
+                        directory),
+                    new JournalReader());
+
+
+            IReadOnlyList<string> history =
+                historyReader.ReadAllHistory();
+
+
+            Assert.Equal(
+                3,
+                history.Count);
+
+            Assert.Equal(
+                "oldest-event",
+                history[0]);
+
+            Assert.Equal(
+                "middle-event",
+                history[1]);
+
+            Assert.Equal(
+                "newest-event",
+                history[2]);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive: true);
+        }
+    }
 }

@@ -82,6 +82,14 @@ public partial class MainWindow : Window
 
     private readonly JournalHistoryReader _journalHistoryReader;
 
+    // Operation CODEX IV:
+    //
+    // Available historical body-survey Knowledge is recovered once when
+    // Mission Control first sees the Elite journal directory.
+    //
+    // Normal two-second polling remains bounded operational reconstruction.
+    private bool _biologicalSurveyHistoryRecovered;
+
     private CommanderBriefing? _lastBriefing;
 
     // Operation TAKE THE SEAT:
@@ -956,6 +964,33 @@ public partial class MainWindow : Window
 
         StatusText.Text =
             "Autonomous Reconnaissance Guidance Utility System";
+
+
+        // Operation CODEX IV:
+        //
+        // Recover available body-level survey history exactly once per ARGUS
+        // process.
+        //
+        // This does not reconstruct CommanderState and does not run every
+        // two-second polling cycle.
+        //
+        // Subsequent live/bounded Build calls continue feeding overlapping
+        // survey evidence safely through CODEX III freshness rules.
+
+        if (!_biologicalSurveyHistoryRecovered)
+        {
+            IReadOnlyList<string> surveyHistory =
+                _journalHistoryReader
+                    .ReadAllHistory();
+
+            _briefingService
+                .RecoverBiologicalSurvey(
+                    surveyHistory);
+
+            _biologicalSurveyHistoryRecovered =
+                true;
+        }
+
 
         CommanderState previousState =
             _briefingService.State;

@@ -21,94 +21,70 @@ Goal:
 Turn exobiology specialist research and Frontier evidence into provenance-backed
 ARGUS Knowledge without inventing certainty.
 
-FIELD GUIDE remains an implemented foundation.
-
-It is not the complete exobiology chapter.
-
 ## Completed CODEX foundations
 
-### CODEX I — Frontier biological identifiers
+### CODEX I
 
 **IMPLEMENTED / CHECKPOINTED**
 
-ARGUS preserves:
+Preserve raw Frontier genus/species/variant identifiers.
 
-- `GenusId`;
-- `SpeciesId`;
-- `VariantId`.
-
-### CODEX II — locale-independent semantic genus
+### CODEX II
 
 **IMPLEMENTED / CHECKPOINTED**
 
-Known raw Odyssey genus identifiers drive `ExobiologyGenus`.
+Resolve known Odyssey semantic genus from raw Frontier identity first.
 
-Localized genus labels are fallback evidence.
-
-Legacy/xeno biology remains outside the Odyssey genus enum.
-
-Newest specimen identity owns the reconstructed sampling snapshot.
-
-### CODEX III — body biological survey Knowledge
+### CODEX III
 
 **IMPLEMENTED / CHECKPOINTED**
 
-ARGUS now owns accumulated body-level biological survey Knowledge separately
-from Commander sample State.
+Own body-level biological survey Knowledge from FSS/DSS evidence.
 
-Body key:
+### CODEX IV
 
-`SystemAddress + BodyID`
+**IMPLEMENTED / CHECKPOINTED**
 
-`FSSBodySignals` may establish:
+Recover available body biological survey Knowledge once at ARGUS startup from
+chronologically aggregated Frontier journals.
 
-- biological signal count.
+Normal 2-second operational reconstruction remains bounded.
 
-`SAASignalsFound` may establish:
+Historical recovery does not mutate CommanderState.
 
-- biological signal count;
-- raw surveyed genus identifiers;
-- localized genus labels;
-- semantic Odyssey genus where CODEX II knows the mapping.
+No database or generic persistence layer was added.
 
-Fact-level timestamps prevent stale replay from downgrading newer survey truth.
+Measured corpus evidence showed a one-time all-journal survey replay was cheap
+enough to pass the Gain Test:
 
-World survey Knowledge is not invalidated by Commander death.
+- 71 files;
+- 14.96 MB;
+- 235 ms.
 
-Durable recovery across process restart remains unresolved.
+Recovery completeness remains bounded by journal files available on disk.
 
 ## Remaining Priority 0 work
 
-Continue the provenance-backed biological dossier.
-
 Research / reconcile:
 
-- restart/lifetime recovery for body survey Knowledge;
 - Radicoida raw Frontier identity;
-- legacy sample hierarchy;
+- legacy sampler hierarchy;
 - xeno / Thargoid sampler semantics;
 - body/environment occurrence constraints;
 - colony separation;
-- species/variant conditions;
 - current valuation;
 - `SellOrganicData` transaction reconciliation;
-- source provenance;
-- freshness;
-- confidence;
-- discrepancies.
+- fact provenance and confidence;
+- remaining morphology dossier.
 
-FSS/DSS certainty must remain explicit:
+Environmental compatibility remains prediction.
 
-- FSS signal count is biological interest;
-- DSS genus evidence is survey confirmation;
-- environmental compatibility is prediction;
-- `ScanOrganic` is specimen confirmation.
+DSS genus evidence remains survey confirmation.
+
+ScanOrganic remains specimen confirmation.
 
 Current valuation data is not sufficiently reconciled for confident autonomous
 financial Judgement.
-
-Biological glyph expansion remains downstream of morphology and identity
-reconciliation.
 
 Do not silently reconcile conflicting sources.
 

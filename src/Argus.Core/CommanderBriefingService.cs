@@ -47,6 +47,24 @@ public class CommanderBriefingService
         _biologicalSurveyKnowledge;
 
 
+    /// <summary>
+    /// Operation CODEX IV:
+    ///
+    /// Recover body-level biological World Knowledge from historical journal
+    /// evidence without reconstructing or mutating current CommanderState.
+    ///
+    /// Available Elite journals remain the source of truth.
+    ///
+    /// This is restart recovery, not a separate database authority.
+    /// </summary>
+    public void RecoverBiologicalSurvey(
+        IEnumerable<string> journalLines)
+    {
+        _biologicalSurveyKnowledge.Observe(
+            journalLines);
+    }
+
+
     public CommanderBriefing Build(
         IEnumerable<string> journalLines)
     {

@@ -46,6 +46,36 @@ public sealed class JournalHistoryReader
 
         return lines;
     }
+    /// <summary>
+    /// Returns all currently available Elite journal lines in chronological
+    /// journal order.
+    ///
+    /// Operation CODEX IV:
+    ///
+    /// This method owns aggregation only.
+    ///
+    /// It does not decide which persistent Knowledge domain should consume
+    /// the resulting history.
+    /// </summary>
+    public IReadOnlyList<string> ReadAllHistory()
+    {
+        IReadOnlyList<string> journals =
+            _journalLocator.FindJournalsNewestFirst();
+
+        var history =
+            new List<string>();
+
+        foreach (string journal in journals.Reverse())
+        {
+            history.AddRange(
+                _journalReader.ReadAllLines(
+                    journal));
+        }
+
+        return history;
+    }
+
+
     public IReadOnlyList<string> ReadHistoryThroughLatestOrganicEvent()
     {
         IReadOnlyList<string> journals =

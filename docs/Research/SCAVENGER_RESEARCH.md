@@ -2701,6 +2701,116 @@ This checkpoint does not authorize a universal exobiology database.
 
 ---
 
+# CODEX IV Research Checkpoint - 2026-08-09
+
+CODEX IV resolves restart recovery for CODEX III body-level biological survey
+Knowledge without introducing a new persistence authority.
+
+## Gain Test measurement
+
+The current available Elite journal corpus was measured before implementation.
+
+Observed:
+
+- 71 journal files;
+- 15,684,286 bytes;
+- 14.96 MB;
+- 227 `FSSBodySignals` events;
+- 100 `SAASignalsFound` events;
+- 71 `SAASignalsFound` events containing genus evidence;
+- 200 unique body keys;
+- 10 unique raw genus identifiers;
+- zero malformed relevant lines;
+- 235 ms full one-time scan;
+- approximately 63.66 MB/s measured throughput.
+
+Relevant available evidence ranged from:
+
+`2026-07-21T20:29:28Z`
+
+through:
+
+`2026-08-08T18:26:04Z`
+
+At this measured scale a biological database or persisted cache would add
+complexity without providing a meaningful capability or reliability gain.
+
+## Recovery design
+
+Available Frontier journals remain the durable evidence source.
+
+`JournalHistoryReader.ReadAllHistory()` provides chronological aggregation only.
+
+Persistent-knowledge policy remains above the journal aggregator.
+
+At Mission Control startup, one recovery pass supplies available historical
+journal lines to `BiologicalSurveyKnowledge`.
+
+The survey owner cheaply rejects irrelevant lines before JSON parsing.
+
+Normal live operation continues using the existing bounded
+`ReadHistoryThroughLatestOrganicEvent()` path.
+
+Therefore full-history replay does not occur every 2 seconds.
+
+## Authority boundary
+
+Historical biological survey recovery does not mutate `CommanderState`.
+
+Recovered survey facts remain World Knowledge.
+
+Current Genetic Sampler state remains operational Commander State.
+
+CODEX III timestamp rules continue to protect against stale overlapping replay.
+
+## Completeness boundary
+
+Journal-backed recovery means:
+
+> recover everything the available Frontier journal evidence can prove.
+
+It does not mean:
+
+> reconstruct the Commander's entire lifetime regardless of surviving evidence.
+
+Deleted, unavailable, or pre-existing historical data cannot be invented.
+
+## Radicoida result
+
+The measured current journal corpus contained ten raw genus identifiers:
+
+- Aleoida;
+- Bacterium;
+- Concha;
+- Fonticulua;
+- Fungoida;
+- Osseus;
+- Frutexa;
+- Stratum;
+- Tubus;
+- Tussock.
+
+No Radicoida raw genus identifier was present.
+
+Therefore the existing CODEX II decision remains correct:
+
+> do not add a raw Radicoida mapping until primary evidence verifies it.
+
+## Architecture decision
+
+No database.
+
+No generic Memory service.
+
+No biological cache file.
+
+No duplicate journal authority.
+
+Reconsider storage only if future measured scale, journal availability, startup
+experience, or capabilities make journal reconstruction inadequate.
+
+---
+
 <!-- SCAVENGER_A8_CODEX -->
 
 ---
