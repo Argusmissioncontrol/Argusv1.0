@@ -40,6 +40,14 @@ public class CommanderStateReconstructorTests
             state.Activity);
 
         Assert.Equal(
+            2283211657946,
+            state.CurrentSystemAddress);
+
+        Assert.Equal(
+            10,
+            state.CurrentBodyId);
+
+        Assert.Equal(
             "$Codex_Ent_Bacterial_Genus_Name;",
             state.GenusId);
 
@@ -51,6 +59,84 @@ public class CommanderStateReconstructorTests
             "$Codex_Ent_Bacterial_01_G_Name;",
             state.VariantId);
     }
+    [Fact]
+    public void Reconstruct_SupercruiseExit_PreservesCurrentBodyIdentity()
+    {
+        string[] journalLines =
+        {
+            """
+            {
+                "timestamp":"2026-08-09T12:00:00Z",
+                "event":"SupercruiseExit",
+                "StarSystem":"Test System",
+                "SystemAddress":123456789,
+                "Body":"Test System 2 a",
+                "BodyID":7
+            }
+            """
+        };
+
+        var reconstructor =
+            new CommanderStateReconstructor();
+
+        CommanderState state =
+            reconstructor.Reconstruct(
+                journalLines);
+
+        Assert.Equal(
+            123456789,
+            state.CurrentSystemAddress);
+
+        Assert.Equal(
+            7,
+            state.CurrentBodyId);
+    }
+
+
+    [Fact]
+    public void Reconstruct_NewerSupercruiseEntry_DoesNotResurrectOlderBodyIdentity()
+    {
+        string[] journalLines =
+        {
+            """
+            {
+                "timestamp":"2026-08-09T11:00:00Z",
+                "event":"ScanOrganic",
+                "ScanType":"Sample",
+                "Species_Localised":"Test Species",
+                "SystemAddress":123456789,
+                "Body":7
+            }
+            """,
+
+            """
+            {
+                "timestamp":"2026-08-09T12:00:00Z",
+                "event":"SupercruiseEntry",
+                "StarSystem":"Test System"
+            }
+            """
+        };
+
+        var reconstructor =
+            new CommanderStateReconstructor();
+
+        CommanderState state =
+            reconstructor.Reconstruct(
+                journalLines);
+
+        Assert.Equal(
+            "In system",
+            state.Location);
+
+        Assert.Null(
+            state.CurrentSystemAddress);
+
+        Assert.Null(
+            state.CurrentBodyId);
+    }
+
+
     [Fact]
     public void Reconstruct_OlderUnfinishedOrganicScan_DoesNotOverrideNewerEmbarkActivity()
     {

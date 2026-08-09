@@ -9,6 +9,19 @@ public class CommanderState
         CommanderBriefing.Unknown;
 
 
+    // Operation CURRENT BODY IDENTITY:
+    //
+    // Stable Frontier identity for the body currently established by
+    // authoritative body-local journal evidence.
+    //
+    // Null means that current body identity has not been established.
+    // These are factual State values, not biological inference.
+
+    public long? CurrentSystemAddress { get; set; }
+
+    public int? CurrentBodyId { get; set; }
+
+
     // Operation FIELD GUIDE:
     //
     // These values are confirmed ScanOrganic identity.
@@ -65,6 +78,18 @@ public class CommanderState
                 location)
                 ? CommanderBriefing.Unknown
                 : location;
+    }
+
+
+    public void SetCurrentBodyIdentity(
+        long systemAddress,
+        int bodyId)
+    {
+        CurrentSystemAddress =
+            systemAddress;
+
+        CurrentBodyId =
+            bodyId;
     }
 
 

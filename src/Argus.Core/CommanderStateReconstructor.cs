@@ -471,6 +471,42 @@ public class CommanderStateReconstructor
         State.SetLocation(
             $"Surface of {body}");
 
+        SetCurrentBodyIdentityIfUnknown(
+            root,
+            "BodyID");
+
+        return true;
+    }
+
+
+    public bool SetCurrentBodyIdentityIfUnknown(
+        JsonElement root,
+        string bodyIdPropertyName)
+    {
+        if (State.CurrentSystemAddress.HasValue ||
+            State.CurrentBodyId.HasValue)
+        {
+            return false;
+        }
+
+        if (!root.TryGetProperty(
+                "SystemAddress",
+                out JsonElement systemAddressProperty) ||
+            !systemAddressProperty.TryGetInt64(
+                out long systemAddress) ||
+            !root.TryGetProperty(
+                bodyIdPropertyName,
+                out JsonElement bodyIdProperty) ||
+            !bodyIdProperty.TryGetInt32(
+                out int bodyId))
+        {
+            return false;
+        }
+
+        State.SetCurrentBodyIdentity(
+            systemAddress,
+            bodyId);
+
         return true;
     }
 
@@ -702,6 +738,17 @@ public class CommanderStateReconstructor
 
         SetStatusIfUnknown(
             CommanderStatus.OnFoot);
+
+        // ScanOrganic uses numeric "Body" rather than "BodyID".
+        // Only accept it while newer reconstruction evidence has not already
+        // established a different non-surface location.
+
+        if (State.Location == CommanderBriefing.Unknown)
+        {
+            SetCurrentBodyIdentityIfUnknown(
+                root,
+                "Body");
+        }
 
         SetSurfaceLocationIfUnknown(root);
 
