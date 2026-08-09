@@ -8,6 +8,16 @@
     <RootNamespace>Argus_EyePrototype</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x86;x64;ARM64</Platforms>
+
+    <!--
+      Restore all processor architectures supported by this project.
+
+      The solution currently builds the development Eye as x86, but project
+      or IDE background restore may occur without that solution Platform
+      context. Keeping every supported RID in the restore graph prevents a
+      later restore from removing the win-x86 assets required by the build.
+    -->
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
     <!--
       EyePrototype is deliberately built per processor architecture.
       The solution currently maps the development Eye to x86.
