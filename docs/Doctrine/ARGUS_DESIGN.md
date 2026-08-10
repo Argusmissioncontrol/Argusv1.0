@@ -1159,3 +1159,45 @@ dark and light backgrounds while preserving restraint.
 Do not equalise every cyan line.
 
 Structural hierarchy and semantic dominance are intentional.
+
+<!-- RETAINED_EXOBIOLOGY_FIELD_TUNING_2026_08_10 -->
+
+---
+
+# Retained Exobiology / FIELD GUIDE Field Tuning — 2026-08-10
+
+Later live Elite comparison refined the accepted Fresh / Dormant presentation
+finding.
+
+Dormant 1 / 3 remains reasonably legible.
+
+Dormant 2 / 3 is less successful.
+
+Two retained dormant rings visually blend too closely with the Eye's cyan
+mechanical structure and can read as generally cyan rather than immediately
+communicating remembered biological progress.
+
+Therefore:
+
+- the Fresh / Dormant semantic distinction remains accepted
+- retained stage geometry remains accepted
+- freshness remains Context / presentation tuning
+- authoritative progress must not change
+- Dormant 2 / 3 visual separation requires a future presentation-only tuning
+  pass
+
+The goal is stronger at-a-glance distinction without making Dormant appear
+Fresh.
+
+Live use also showed that the current Stratum visual treatment needs additional
+tuning before it should be regarded as final accepted dedicated morphology.
+
+Stratum should be revisited during the next earned FIELD GUIDE / biological
+glyph pass.
+
+Do not copy organism artwork literally.
+
+Preserve ARGUS's abstract instrument language.
+
+Generic biological fallback remains valid until dedicated morphology is
+accepted.

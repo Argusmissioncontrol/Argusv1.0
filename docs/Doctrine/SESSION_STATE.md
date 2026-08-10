@@ -23,38 +23,33 @@ Repository root:
 Branch:
 
 `feature/argus-core`
+
 Current repository checkpoint:
 
-`797beca - docs: define biological survey evaluation theory`
+`0f19383 - feat: connect system biological understanding to judgement`
 
-Latest accepted documentation checkpoints also include:
+Immediately preceding cognition checkpoints include:
 
-- `bd44a8c - docs: define commander experience ledger`
-- `797beca - docs: define biological survey evaluation theory`
-
-Latest functional code checkpoint at this handover:
-
-`f0ea758 - feat: add retained exobiology freshness presentation`
-
-Immediately preceding important session checkpoints include:
-
-- `fc4891d - docs: reconcile biological survey session handover`
-- `a1719c9 - feat: understand live biological survey updates`
-- `94b2449 - fix: restore current body identity from startup location`
-- `f69abf0 - feat: expose current body biology understanding diagnostics`
-- `482f8d0 - feat: preserve authoritative current body identity`
-- `580ee62 - fix: align Eye runtime identifier with build platform`
-
-The Eye restore path was also hardened so ordinary restore preserves the
-win-x86 / win-x64 / win-arm64 runtime targets required by the solution.
+- `a719a44 - feat: add biological survey significance judgement`
+- `9e8eefc - feat: add autonomous attention significance judgement`
+- `044fb24 - docs: define biological curiosity judgement scenarios`
+- `c6adbca - feat: expose system biological survey understanding diagnostics`
+- `e734285 - feat: recover system survey knowledge at startup`
+- `526d81f - feat: add system biological survey understanding`
+- `ae90c43 - feat: add system survey completion knowledge`
+- `57b8fc5 - fix: suppress duplicate biological survey understanding`
 
 Current validation:
 
-- Core regression suite: 266 / 266;
-- Mission Control Windows-targeted cross-build from Linux Codespaces: GREEN;
-- full WinUI Eye build/runtime is not available in the Linux Codespace;
-- retained exobiology freshness Windows/Eye live acceptance remains pending;
-- biological FSS/DSS survey Understanding remains live accepted.
+- Core regression suite: **293 / 293**
+- full Windows solution build: **GREEN**
+- completed-system biological Understanding -> significance -> arbitration ->
+  Judgement -> deterministic Expression is runtime connected
+- live acceptance has confirmed the deliberate-silence branches
+- live 12+ biological-signal communication acceptance remains pending
+- local `feature/argus-core` matched `origin/feature/argus-core` at `0f19383`
+
+Repository evidence and tests outrank this document if development continues.
 
 ---
 
@@ -150,8 +145,12 @@ Live Windows / Elite testing confirmed:
   Dormant;
 - the same retained stage geometry remained visible after expiry;
 - a later valid `ScanOrganic:Sample` reactivated Dormant 1 / 3 to Fresh 2 / 3;
-- the Fresh / Dormant visual distinction was clearly readable in live use;
-- current dormant visual tuning is accepted and does not require adjustment.
+- the Fresh / Dormant distinction is functionally established;
+- later field comparison refined the visual finding:
+  - Dormant 1 / 3 remains reasonably readable;
+  - Dormant 2 / 3 blends too closely into the Eye's cyan mechanical language;
+  - multi-ring dormant readability therefore remains a presentation-tuning
+    follow-up rather than a State, Knowledge or freshness-semantics defect.
 
 The live presentation therefore demonstrated the intended rule:
 
@@ -401,7 +400,7 @@ Exact timeout and dormant visual treatment require field tuning.
 
 Status:
 
-**PRACTICALLY CONFIRMED / IMPLEMENTATION NOT YET STARTED**
+**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED / PARTIALLY LIVE ACCEPTED**
 
 Live Elite testing on 2026-08-10 confirmed the telemetry assumptions behind the
 accepted System Biological Survey Evaluation theory.
@@ -475,8 +474,7 @@ A separate no-biology full-system case was also observed in:
 where `FSSAllBodiesFound` reported 10 bodies and no biological body evidence had
 been observed.
 
-Future biological system evaluation should therefore produce silence when the
-completed system contains no known biological interest.
+Current biological system evaluation produces a valid Routine / Observe / silent outcome when the completed system contains no known biological interest.
 
 ## Event novelty is not semantic novelty
 
@@ -498,7 +496,7 @@ fresh journal event
     !=
 newly learned survey meaning
 
-Future survey cognition must compare incoming evidence with existing Knowledge.
+Current survey cognition compares incoming evidence with accepted Knowledge before allowing new Understanding or significance.
 
 Unchanged body signal count, unchanged genus identities or an already-known
 system-complete fact must not independently retrigger:
@@ -601,7 +599,7 @@ future capability:
 - broader expedition/shared Memory;
 - survey-value Judgement and body prioritisation;
 - DSS efficiency Judgement;
-- autonomous FSS/DSS communication;
+- broad autonomous FSS/DSS commentary beyond the bounded completed-system biological path;
 - final LLM/Voice expression.
 
 The certainty ladder remains:
@@ -647,89 +645,21 @@ evidence explicitly establishes otherwise.
 
 # Exact Immediate Continuation Point
 
-Retained exobiology presentation freshness has completed its practical acceptance
-gate.
+Current functional checkpoint:
 
-Status:
+`0f19383 - feat: connect system biological understanding to judgement`
 
-**IMPLEMENTED / REGRESSION TESTED / CROSS-BUILD VERIFIED / LIVE FIELD ACCEPTED**
+Current automated evidence:
 
-The 2026-08-10 Elite field session confirmed:
+- Core regression suite: **293 / 293**
+- full Windows solution build: **GREEN**
+- repository feature checkpoint committed and pushed
 
-- remembered unfinished 1 / 3 progress begins Dormant after ARGUS restart;
-- Dormant progress remains visible without pretending sampling is active;
-- a later valid `ScanOrganic:Sample` restores Fresh presentation and progresses
-  correctly to 2 / 3;
-- valid `ScanOrganic:Analyse` completes 3 / 3 and clears retained unfinished
-  presentation;
-- a fresh new-organism `ScanOrganic:Log` establishes a new Fresh 1 / 3 cycle;
-- the 10-minute freshness lease expires to Dormant without changing
-  authoritative State or Knowledge;
-- a later valid sample reactivates Dormant progress to Fresh;
-- the accepted Fresh / Dormant visual distinction is readable in live use.
-
-Live destructive death testing remains intentionally deferred because the
-Commander was carrying unsold deep-space exobiology data.
-
-The existing death invalidation path remains regression-covered.
-
-Do not manufacture a destructive live scenario merely to satisfy that checkbox.
-
-The separate startup-on-surface body restoration retest also remains pending
-because Elite restored the Commander in orbit after the observed crash rather
-than restoring the on-foot surface state.
-
-Neither item blocks the next cognitive implementation path.
-
----
-
-## Current cognitive continuation
-
-The next accepted engineering direction is:
-
-existing biological survey Knowledge
-    +
-newly established whole-system completion evidence
-    ->
-system-level biological survey Understanding
-    ->
-later Judgement significance
-
-Live Elite testing on 2026-08-10 established the required telemetry model:
-
-- `FSSBodySignals` may establish biological body knowledge before the system FSS
-  is complete;
-- body-level cognition therefore must not depend on `FSSAllBodiesFound`;
-- `FSSAllBodiesFound` provides a suitable whole-system evaluation boundary;
-- completed systems with no known biological interest must remain valid silent
-  outcomes;
-- Frontier may re-emit unchanged `SAASignalsFound`;
-- Frontier may also duplicate `FSSAllBodiesFound`;
-- therefore event novelty is not semantic novelty.
-
-The exact next engineering action is:
-
-1. inspect the current repository paths that own:
-   - `FSSBodySignals`;
-   - `BiologicalSurveyKnowledge`;
-   - `BiologicalSurveyUpdateUnderstanding`;
-   - journal observation ingestion;
-2. verify whether any current `FSSAllBodiesFound` handling already exists;
-3. identify the smallest Core-owned change required to represent semantically
-   new whole-system survey completion;
-4. add regression coverage before connecting the new understanding to
-   autonomous Judgement.
-
-The first implementation slice should stop at Understanding.
-
-Do not add biological speech, autonomous recommendation or model phrasing in
-the same slice.
-
-Expected behavioural architecture:
+The completed bounded cognition path is now:
 
 body survey evidence
     ->
-persistent biological Knowledge
+BiologicalSurveyKnowledge
     ->
 body-level Understanding
 
@@ -737,29 +667,161 @@ independently:
 
 semantically new `FSSAllBodiesFound`
     +
-existing system survey Knowledge
-    ->
-system-level biological survey Understanding
-
-later:
-
-system-level biological survey Understanding
+SystemSurveyKnowledge
     +
-current scoped Commander intent
+accepted BiologicalSurveyKnowledge
+    ->
+SystemBiologicalSurveyUnderstanding
+    ->
+biological significance
+    ->
+Core autonomous-attention arbitration
     ->
 Judgement
     ->
-optional Expression
+optional deterministic Expression
+    ->
+existing development Voice path
 
-Semantic novelty must be established before curiosity, clarification,
-recommendation or communication can be triggered.
+Mission Control orchestrates this path.
 
-Safety remains higher priority than biological curiosity.
+It does not own biological truth or Judgement.
 
-Do not connect raw telemetry directly to Judgement, Expression or the LLM.
+## Current significance proof
+
+The currently implemented biological-richness rule is deliberately small:
+
+single-body biological signal count below 12
+    ->
+Routine
+
+single-body biological signal count 12 or above
+    ->
+Noteworthy
+
+The value `12` is ARGUS behavioural tuning.
+
+It is not canonical Elite Dangerous game truth, a claimed biological maximum,
+a value estimate, a strategic recommendation or proof of Commander intent.
+
+The current binary split proved the architecture.
+
+It is not intended to be the final richness / curiosity model.
+
+## Live field acceptance - 2026-08-10
+
+Live Windows / Elite testing after `0f19383` confirmed:
+
+- two independent completed systems with no known biological bodies produced:
+  - `Attention=Environment`
+  - `Reason=SystemSurveyCompleted`
+  - `Significance=Routine`
+  - `Outcome=Observe`
+  - `Behaviour=Observer`
+  - `Communicate=False`
+  - no `EXPR`
+  - no `VOICE`
+- Commander availability was Available during those tests, proving the silence
+  came from Judgement rather than workload suppression
+- body-level biological Understanding still occurred before whole-system
+  completion
+- a completed biological system containing known bodies with biological signal
+  counts of 6 and 4 produced system-level Understanding, then:
+  - `Reason=SystemSurveyCompleted`
+  - `Significance=Routine`
+  - `Outcome=Observe`
+  - `Communicate=False`
+  - no `EXPR`
+  - no `VOICE`
+- this proves that known biological presence does not automatically become
+  autonomous narration
+- in previously resolved `Wregoe KC-F c26-4`, Frontier emitted
+  `FSSDiscoveryScan` with `Progress=1.000000` and `BodyCount=16` but no fresh
+  `FSSAllBodiesFound`
+- ARGUS produced no new system-completion Understanding or autonomous reaction
+  in that case
+- this supports the evidence law that related data is not interchangeable data:
+  `FSSDiscoveryScan Progress=1` is not silently promoted into the specific
+  completion evidence owned by `FSSAllBodiesFound`
+
+The live 12+ branch remains:
+
+**IMPLEMENTED / REGRESSION TESTED / LIVE RUNTIME ACCEPTANCE PENDING**
+
+Do not send the Commander thousands of light-years merely to satisfy that
+checkbox.
+
+A natural 12+ encounter or a later controlled acceptance method may close it.
+
+## Presentation field notes
+
+Retained-progress freshness remains functionally accepted.
+
+Later live comparison refined presentation tuning:
+
+- Dormant 1 / 3 reads adequately
+- Dormant 2 / 3 loses too much distinction against cyan mechanical structure
+- tune presentation only; do not alter retained progress or freshness semantics
+- the current Stratum FIELD GUIDE treatment also needs visual tuning before it
+  should be regarded as final accepted morphology
+
+The separate startup-on-surface body restoration retest remains pending.
+
+Canopy-breach autonomous cognition remains regression protected.
+
+A convenient safe live canopy-breach acceptance may be performed later if a
+safe enough in-game test method is confirmed.
+
+Neither item blocks current cognition work.
+
+## Exact next engineering action
+
+The next Priority 0 cognition task is to deepen biological curiosity without
+turning ARGUS into a survey narrator.
+
+The current binary `Routine / Noteworthy` model should be treated as the
+architectural proof.
+
+Next determine the smallest earned model that can distinguish richer degrees of
+biological interest while preserving:
+
+- semantic novelty
+- safety precedence
+- Commander availability
+- silence
+- biological richness as distinct from strategic relevance
+- Commander intent as distinct from biological richness
+- no recommendation from signal count alone
+
+Field experience already shows why this matters:
+
+a body with six biological signals can be interesting enough for a competent
+crew member to notice,
+
+while:
+
+biology exists
+    !=
+ARGUS must speak
+
+and:
+
+low biological signal count
+    !=
+worthless body
+
+The next implementation should begin with accepted behavioural scenarios and
+Core regression tests.
+
+Do not begin broad Voice expansion.
+
+Do not route raw telemetry directly to Expression or a model.
+
+Brain first.
+
+Model last.
 
 ---
-
 
 # Handover Rule
 

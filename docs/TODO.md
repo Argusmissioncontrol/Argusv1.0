@@ -12,43 +12,113 @@ reconsideration.
 
 ---
 
-# PRIORITY 0 - CONNECT PROVEN UNDERSTANDING TO JUDGEMENT
+# PRIORITY 0 - DEEPEN BIOLOGICAL CURIOSITY WITHOUT BECOMING A NARRATOR
 
-After retained-progress freshness completes Windows / Elite live acceptance,
-return to the strategic cognition arc.
+Status:
 
-Review:
+**BASELINE UNDERSTANDING -> JUDGEMENT PATH COMPLETE / NEXT REFINEMENT ACCEPTED**
 
-`src/Argus.Core/Cognition/Judgement/AutonomousJudgementContext.cs`
+The previously required Judgement review has been completed.
 
-Then review:
+ARGUS now has:
 
-- `AutonomousJudgementContextBuilder.cs`;
-- Commander availability Context;
-- current autonomous-attention inputs;
-- `JudgementEngine.cs`;
-- relevant cognition tests.
+- `AutonomousAttentionSignificance`
+- Routine / Noteworthy significance
+- Commander availability handling
+- ordinary autonomous defer / silence
+- safety precedence
+- Core-owned primary-attention arbitration
+- completed-system biological Understanding
+- bounded biological richness evaluation
+- deterministic Expression only after Judgement permits communication
+- runtime wiring through Mission Control without giving Mission Control
+  cognitive authority
 
-New input now available upstream:
+Current functional checkpoint:
 
-fresh biological survey Understanding can establish:
+`0f19383 - feat: connect system biological understanding to judgement`
 
-- a newly discovered biological body;
-- biological signal count;
-- later DSS-confirmed genera;
-- current-body relationship when authoritative locality is established.
+Current Core regression suite:
 
-Do not make the FSS/DSS resolver speak directly.
+**293 / 293**
 
-Target:
+Current proof tuning:
 
-Understanding
+biological signal count below 12 on every known biological body
     ->
-Judgement significance / silence / prioritisation
-    ->
-Expression
+Routine
 
-Only later should a replaceable model phrase already-decided ARGUS meaning.
+any single body with biological signal count 12 or above
+    ->
+Noteworthy
+
+This proved the cognition seam.
+
+It is not the final curiosity model.
+
+## Next capability
+
+Deepen biological richness / curiosity so ARGUS may naturally distinguish
+between:
+
+- sparse biological evidence
+- ordinary biological evidence
+- interesting biological richness
+- strongly noteworthy richness
+- exceptional richness
+
+Do not lock final names or thresholds merely because these conceptual bands are
+useful.
+
+The implementation must be earned through behavioural scenarios and regression
+tests.
+
+A low signal count may support a factual or dry observation about biological
+sparsity.
+
+It must not become:
+
+> this body is worthless
+
+Signal count alone does not establish value, rarity, genus, species, strategic
+priority or Commander intent.
+
+Likewise, a rich body may justify spontaneous curiosity without becoming:
+
+> Commander, you should land there.
+
+Keep separate:
+
+biological richness
+    !=
+curiosity significance
+    !=
+strategic relevance
+    !=
+Commander intent
+
+## Restraint requirements
+
+The next refinement must preserve:
+
+- semantic novelty before significance
+- repeated evidence does not create repeated chatter
+- Safety outranks curiosity
+- Commander availability affects ordinary autonomous communication
+- silence remains valid
+- body-level Understanding remains available before whole-system completion
+- system completion is an evaluation boundary, not a prerequisite for local
+  cognition
+- Expression phrases already-decided meaning only
+- no raw FSS / DSS event may speak directly
+
+## Live acceptance still pending
+
+The 12+ Noteworthy branch is implemented and regression tested.
+
+A natural or controlled live 12+ runtime acceptance remains pending.
+
+Do not manufacture a long-distance expedition merely to close it.
 
 ---
 
@@ -76,25 +146,40 @@ Do not rebuild the fix.
 
 Only complete the live acceptance.
 
-# RANGE AUTONOMOUS COMMUNICATION - DEFERRED PENDING JUDGEMENT REVIEW
+# RANGE AUTONOMOUS COMMUNICATION - DEFERRED / NEEDS BOUNDED SCENARIO
 
 Status:
 
-**CONTEXT IMPLEMENTED / COMMUNICATION NOT IMPLEMENTED**
+**CONTEXT IMPLEMENTED / GENERIC JUDGEMENT FOUNDATION EXISTS / RANGE COMMUNICATION NOT IMPLEMENTED**
 
 RANGE can establish deterministic sample-separation Context.
 
-That capability does not automatically earn speech.
+The completed autonomous Judgement review has established generic machinery
+for:
 
-Reconsider when the autonomous Judgement review establishes:
+- primary autonomous attention
+- significance
+- Commander availability
+- ordinary defer / silence
+- safety precedence
+- Core-owned arbitration
 
-- what biological situation currently owns attention;
-- Commander communication availability;
-- significance/relevance;
-- suppression/re-arm behaviour;
-- whether silence is preferable.
+That does not automatically make RANGE speech correct.
 
-Do not put communication policy in the RANGE resolver.
+Reconsider RANGE communication only when an accepted bounded scenario proves:
+
+- what newly cleared genetic separation means behaviourally
+- whether that meaning deserves attention
+- whether it deserves communication or only visual acknowledgement
+- how repeat suppression / re-arm should work
+- whether the Commander is actively sampling
+- whether silence would be better
+
+Do not put communication policy in `ExobiologySeparationResolver`.
+
+Context establishes the circumstance.
+
+Judgement owns behavioural significance.
 
 ---
 
@@ -175,8 +260,37 @@ renderer Apply
 before changing animation timings.
 
 ---
-# GENERAL SURVEY WORLD KNOWLEDGE - ACCEPTED FOLLOW-UP
+# RETAINED EXOBIOLOGY / FIELD GUIDE PRESENTATION TUNING - ACCEPTED FOLLOW-UP
 
+Status:
+
+**FUNCTIONALLY ACCEPTED / VISUAL TUNING EARNED BY LIVE FIELD USE**
+
+Live Windows / Elite use on 2026-08-10 established:
+
+- Dormant 1 / 3 retained progress remains reasonably readable
+- Dormant 2 / 3 blends too closely into cyan mechanical structure
+- the retained-progress geometry and freshness semantics are correct
+- only presentation contrast / energy treatment should be reconsidered
+- the current Stratum FIELD GUIDE treatment also needs visual tuning
+
+Do not change State, Knowledge, sample progression or freshness semantics to fix
+these presentation findings.
+
+For Dormant 2 / 3, seek stronger at-a-glance separation between remembered
+biological progress and cyan mechanical Eye structure without making dormant
+progress look freshly active.
+
+For Stratum, tune or create dedicated morphology only during an earned FIELD
+GUIDE presentation pass.
+
+Generic fallback remains valid until dedicated morphology is accepted.
+
+This is not Priority 0 cognition work.
+
+---
+
+# GENERAL SURVEY WORLD KNOWLEDGE - ACCEPTED FOLLOW-UP
 Status:
 
 **BIOLOGICAL BRIDGE COMPLETE / BROADER SURVEY KNOWLEDGE NOT IMPLEMENTED**
@@ -351,306 +465,59 @@ Reconsider when ARGUS has a bounded trustworthy ship-capability projection and
 Judgement can explain why a recommendation fits the Commander's actual activity.
 
 ---
-# SYSTEM BIOLOGICAL SURVEY EVALUATION - READY FOR IMPLEMENTATION
+# SYSTEM BIOLOGICAL SURVEY EVALUATION - BASELINE COMPLETE / FOLLOW-UP ACTIVE
 
 Status:
 
-**PRACTICALLY CONFIRMED / READY FOR IMPLEMENTATION**
+**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED / PARTIALLY LIVE ACCEPTED**
 
-Purpose:
+Completed baseline:
 
-Allow ARGUS to understand biological survey information at both body and system
-level without requiring a complete system FSS before useful cognition can occur,
-while preserving Commander strategic authority and allowing bounded autonomous
-curiosity.
+- semantic novelty for body survey evidence
+- system completion Knowledge from `FSSAllBodiesFound`
+- startup recovery of system survey Knowledge
+- system-level biological survey Understanding
+- duplicate completion suppression
+- Routine / Noteworthy autonomous significance
+- Commander availability handling
+- Core-owned attention arbitration
+- Safety / ShipCondition precedence over environmental curiosity
+- deterministic bounded biological Expression
+- Mission Control runtime wiring
 
-## Body-level understanding
+Current functional checkpoint:
 
-`FSSBodySignals` establishes biological survey facts for an individual body.
+`0f19383 - feat: connect system biological understanding to judgement`
 
-Each fresh result may update existing `BiologicalSurveyKnowledge` and
-body-level Understanding.
+Current Core regression suite:
 
-A body-level survey result does not automatically:
+**293 / 293**
 
-- establish Commander intent;
-- establish strategic priority;
-- recommend visiting that body;
-- require communication.
+Live accepted:
 
-## Bounded curiosity
+- repeated zero-biological completed systems -> Routine / Observe / silence
+- ordinary completed biological system with bodies at 6 and 4 signals ->
+  Routine / Observe / silence
+- no `EXPR` or `VOICE` for those silent outcomes
+- body-level biological Understanding before whole-system completion
+- already-resolved honk with `FSSDiscoveryScan Progress=1` but no fresh
+  `FSSAllBodiesFound` -> no fabricated completion cognition
 
-Some objectively unusual or rich biological survey results may independently
-earn Curiosity Relevance.
+Still active:
 
-Example:
+- live 12+ Noteworthy -> Communicate acceptance
+- graded biological curiosity beyond the current binary proof
+- future Commander-intent relevance
+- future recommendation / body prioritisation only when evidence and intent earn
+  them
 
-a body with a notably high biological signal count may justify a brief
-acknowledgement when Commander availability and higher-priority concerns permit.
+Do not reopen completed telemetry plumbing merely to deepen Judgement.
 
-This means:
+Do not treat biological richness as Commander strategy.
 
-high biological signal count
-    ->
-possible curiosity significance
+Do not canonize a theoretical maximum biological signal count without stronger
+evidence.
 
-It does NOT mean:
-
-high biological signal count
-    ->
-Commander should visit the body
-
-The initial threshold is ARGUS behavioural tuning, not Elite Dangerous game
-truth, and must remain adjustable following practical experience.
-
-Repeated evidence for the same already-acknowledged fact should not produce
-repeated commentary.
-
-Safety and higher operational concerns retain precedence over curiosity.
-
-## System-level evaluation
-
-`FSSAllBodiesFound` is the candidate authoritative boundary indicating that all
-celestial bodies in the current system have been identified.
-
-When observed, ARGUS may construct system-level biological survey Understanding
-from the accumulated World Knowledge for that `SystemAddress`.
-
-`FSSAllBodiesFound` triggers evaluation.
-
-It does not automatically trigger communication.
-
-## Partial-system fail-safe
-
-ARGUS must not require `FSSAllBodiesFound` before reasoning about an already
-known biological body.
-
-If the Commander leaves FSS early, selects, approaches or otherwise makes a
-known biological body operationally relevant, body-level Understanding remains
-available to Context and Judgement immediately.
-
-System completion enables whole-system evaluation.
-
-It is not a prerequisite for local cognition.
-
-## Commander intent
-
-Biological richness does not establish Commander strategy.
-
-For example:
-
-one biological signal
-    !=
-unimportant to the Commander
-
-many biological signals
-    !=
-Commander priority
-
-Current Commander intent may instead be:
-
-- survey everything;
-- pursue a particular genus;
-- prioritise value;
-- ignore exobiology;
-- another explicitly established temporary objective.
-
-Explicit current intent must take precedence over older or broader inferred
-preferences.
-
-A temporary answer must not silently become a permanent Commander preference.
-
-## Clarification
-
-When current intent is genuinely unknown, ARGUS may clarify only when resolving
-that ambiguity would materially change recommendation, prioritisation,
-preparation or other behaviour.
-
-Unknown intent alone is not sufficient reason to interrupt.
-
-## Intended cognitive path
-
-body survey evidence
-    ->
-BiologicalSurveyKnowledge
-    ->
-body-level Understanding
-    ->
-optional bounded Curiosity Relevance
-
-and independently:
-
-FSSAllBodiesFound
-    ->
-system-level survey Understanding
-    ->
-current Commander intent relevance
-    ->
-Judgement
-
-If the system survey is incomplete but Commander behaviour makes a known body
-relevant, local evaluation may proceed without waiting for system completion.
-
----
-
-## Semantic novelty and repeat suppression
-
-Live Elite evidence established that a newly emitted journal event does not
-necessarily represent newly learned survey meaning.
-
-Frontier was observed re-emitting:
-
-- identical `SAASignalsFound` knowledge for an already-known body;
-- `SAASignalsFound` again while approaching a previously surveyed body;
-- `SAASignalsFound` during autonomous ship movement where
-  `PlayerControlled=false`;
-- duplicate `FSSAllBodiesFound` for an already-complete system.
-
-Therefore:
-
-fresh journal event
-    !=
-new semantic knowledge
-
-Future survey cognition must compare incoming survey evidence with existing
-Knowledge before allowing curiosity, clarification, recommendation or other
-Judgement significance.
-
-Examples:
-
-same body
-+
-same biological signal count
-+
-same confirmed genera
-    ->
-no new survey significance
-
-already-known system completion
-+
-repeated `FSSAllBodiesFound`
-    ->
-no second whole-system evaluation
-
-`PlayerControlled=false` is useful supporting context for autonomous ship
-movement.
-
-It must not become a rule that blindly ignores survey evidence.
-
-Semantic novelty is the gate.
-
-## Curiosity strength
-
-Biological richness may support graded Curiosity Relevance.
-
-Conceptually:
-
-routine
-    ->
-usually silence
-
-noteworthy
-    ->
-brief acknowledgement may be appropriate
-
-exceptional
-    ->
-stronger spontaneous acknowledgement may be appropriate
-
-This remains behavioural tuning.
-
-A high biological signal count may justify an:
-
-> oh, look at that
-
-or even an exceptional reaction without establishing:
-
-- strategic priority;
-- recommendation;
-- Commander intent;
-- an obligation to visit the body.
-
-No theoretical maximum biological signal count is currently canonical ARGUS
-game truth.
-
-External claims such as a possible maximum of 14 remain research leads unless
-stronger evidence establishes them.
-
-### Practical confirmation - LIVE EVIDENCE ESTABLISHED
-
-Live Elite testing on 2026-08-10 confirmed the required telemetry boundaries.
-
-### Partial-system case
-
-In `Wregoe HX-M b51-0`:
-
-`FSSBodySignals`
-
-established:
-
-- body `Wregoe HX-M b51-0 7 a`;
-- `SystemAddress = 671493334457`;
-- `BodyID = 12`;
-- Biological signal count = 2.
-
-The system FSS was deliberately stopped before completion.
-
-No `FSSAllBodiesFound` had yet occurred.
-
-This proves body-level biological Knowledge is available without full-system
-completion.
-
-### Later whole-system completion
-
-The same system later emitted:
-
-`FSSAllBodiesFound`
-
-with:
-
-- `SystemAddress = 671493334457`;
-- body count = 19.
-
-The biological body had therefore been known more than five minutes before the
-whole-system completion event.
-
-This confirms:
-
-body-level cognition
-    does not require
-`FSSAllBodiesFound`
-
-while:
-
-`FSSAllBodiesFound`
-    may anchor
-whole-system evaluation
-
-### No-biology completion case
-
-A completed FSS of `Wregoe WE-K b52-0` produced `FSSAllBodiesFound` for 10
-bodies without biological body evidence.
-
-A completed system with no known biological interest must not manufacture an
-exobiology clarification or acknowledgement.
-
-### Implementation gate
-
-The practical telemetry gate is now satisfied.
-
-Implementation may proceed through the smallest earned path:
-
-`FSSAllBodiesFound`
-    +
-existing `BiologicalSurveyKnowledge`
-    ->
-system-level biological survey Understanding
-
-Body-level Understanding must remain independently available before system
-completion.
-
-Semantic novelty / repeat suppression must be preserved before this capability
-is connected to autonomous Judgement.
 ---
 
 # COMMANDER EXPERIENCE LEDGER / PATTERN MEMORY - FUTURE

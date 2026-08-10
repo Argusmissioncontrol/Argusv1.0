@@ -226,10 +226,149 @@ acceptance.
 
 Presentation does not own the meaning.
 
-Judgement is not yet connected.
+Judgement is now connected for the bounded completed-system biological survey
+path.
+
+Routine understood biology may reach Judgement and deliberately end in silence.
+
+A semantically new completed-system Understanding may now continue through:
+
+biological significance
+    ->
+Core autonomous-attention arbitration
+    ->
+Judgement
+    ->
+optional deterministic Expression
 
 The next cognitive maturation step after the bounded presentation-freshness
 closure is to determine when survey discoveries deserve attention,
 recommendation, prioritisation or silence.
 
 Do not route raw FSS/DSS events directly to Expression or an LLM.
+
+<!-- CORTEX_ENVIRONMENTAL_SURVEY_JUDGEMENT_2026_08_10 -->
+
+---
+
+# Competency 004 — Environmental Survey Significance and Deliberate Silence
+
+Status:
+
+**IMPLEMENTED / REGRESSION TESTED / PARTIALLY LIVE RUNTIME ACCEPTED**
+
+Checkpoint:
+
+`0f19383 - feat: connect system biological understanding to judgement`
+
+Core regression suite:
+
+**293 / 293**
+
+ARGUS can now take freshly established completed-system biological Understanding
+and evaluate whether it is merely Routine or sufficiently Noteworthy to become
+eligible for ordinary autonomous communication.
+
+The bounded path is:
+
+semantically new system completion
+    +
+accepted system and biological Knowledge
+    ->
+SystemBiologicalSurveyUnderstanding
+    ->
+biological significance
+    ->
+Core autonomous-attention arbitration
+    ->
+JudgementEngine
+
+Current outcomes include:
+
+Routine
+    ->
+Observe / Observer / silence
+
+Noteworthy
+    +
+Commander available
+    ->
+Communicate / Crewmate
+
+Noteworthy
+    +
+Commander not ordinarily available
+    ->
+Defer / Observer / silence
+
+Safety or already-established ship-condition attention retains primary focus
+over biological curiosity in the same cognitive cycle.
+
+This arbitration belongs to Core.
+
+Mission Control does not decide cognitive precedence.
+
+## Current biological tuning
+
+The initial proof treats:
+
+- any known single-body biological signal count of 12 or more as Noteworthy
+- lower counts as Routine
+
+This threshold is ARGUS behavioural tuning.
+
+It is not Elite Dangerous game truth and does not establish:
+
+- a theoretical maximum
+- rarity
+- value
+- strategic priority
+- Commander intent
+- an obligation to investigate
+
+## Live operational evidence — 2026-08-10
+
+Live Elite testing confirmed:
+
+- two completed systems with no known biological bodies reached Routine
+  environmental Judgement and remained silent
+- Commander availability was Available, proving silence came from Judgement
+- an ordinary completed biological system with known body counts of 6 and 4
+  reached Routine / Observe / silence
+- no Expression or Voice request followed those silent Judgements
+- body-level biological Understanding remained available before system
+  completion
+- a previously resolved system emitted `FSSDiscoveryScan Progress=1` without a
+  fresh `FSSAllBodiesFound` and produced no fabricated system-completion
+  cognition
+
+This is the first live environmental cognition path demonstrating:
+
+> ARGUS may understand a meaningful environmental fact, evaluate it, and
+> deliberately decide not to speak.
+
+## Remaining acceptance and maturation
+
+Live 12+ Noteworthy communication remains pending.
+
+Regression coverage already protects that semantic path.
+
+The next maturation step is graded biological curiosity.
+
+Preserve:
+
+biological richness
+    !=
+strategic relevance
+    !=
+Commander intent
+
+and:
+
+understanding
+    !=
+obligation to communicate
+
+Brain first.
+
+Model last.
