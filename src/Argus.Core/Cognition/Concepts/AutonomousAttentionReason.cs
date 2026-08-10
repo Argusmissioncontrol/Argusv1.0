@@ -11,11 +11,16 @@ namespace Argus.Core.Cognition.Concepts;
 //
 // AutonomousAttentionReason answers:
 //
-//     Why did that attention become significant?
+//     Why did that attention arise?
 //
 // This is semantic cognition.
 //
 // It is not dialogue, presentation, telemetry, or final Judgement.
+//
+// Biological richness reasons preserve bounded ARGUS-owned interpretation of
+// already-understood biological signal counts.
+//
+// They do not establish value, rarity, Commander intent or strategic priority.
 // -----------------------------------------------------------------------------
 
 public enum AutonomousAttentionReason
@@ -39,6 +44,12 @@ public enum AutonomousAttentionReason
     CanopyBreached,
 
     SystemSurveyCompleted,
+
+    SparseBiologicalSignalCount,
+
+    InterestingBiologicalSignalCount,
+
+    StrongBiologicalSignalCount,
 
     NoteworthyBiologicalSignalCount
 }

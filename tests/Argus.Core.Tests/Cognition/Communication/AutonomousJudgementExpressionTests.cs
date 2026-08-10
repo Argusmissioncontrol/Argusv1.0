@@ -153,6 +153,68 @@ public sealed class AutonomousJudgementExpressionTests
     }
 
     [Fact]
+    public void InterestingBiologicalSignalCount_ExpressesEstablishedMeaning()
+    {
+        var expression =
+            new AutonomousJudgementExpression();
+
+
+        string? result =
+            expression.Express(
+                Context(
+                    AttentionTarget.Environment,
+                    AutonomousAttentionReason.InterestingBiologicalSignalCount),
+                Communicate());
+
+
+        Assert.Equal(
+            "That's a decent biological signal count.",
+            result);
+    }
+
+
+    [Fact]
+    public void StrongBiologicalSignalCount_ExpressesEstablishedMeaning()
+    {
+        var expression =
+            new AutonomousJudgementExpression();
+
+
+        string? result =
+            expression.Express(
+                Context(
+                    AttentionTarget.Environment,
+                    AutonomousAttentionReason.StrongBiologicalSignalCount),
+                Communicate());
+
+
+        Assert.Equal(
+            "That's a strong biological signal count.",
+            result);
+    }
+
+
+    [Fact]
+    public void SparseBiologicalSignalCount_HasNoAutonomousExpressionYet()
+    {
+        var expression =
+            new AutonomousJudgementExpression();
+
+
+        string? result =
+            expression.Express(
+                Context(
+                    AttentionTarget.Environment,
+                    AutonomousAttentionReason.SparseBiologicalSignalCount),
+                Communicate());
+
+
+        Assert.Null(
+            result);
+    }
+
+
+    [Fact]
     public void ShouldCommunicateFalse_ReturnsNoExpression()
     {
         var expression =

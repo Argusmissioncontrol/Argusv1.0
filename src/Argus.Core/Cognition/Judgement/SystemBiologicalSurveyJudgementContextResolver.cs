@@ -10,35 +10,55 @@ namespace Argus.Core.Cognition.Judgement;
 // Converts completed-system biological Understanding into validated autonomous
 // Judgement input.
 //
-// This resolver owns a deliberately small piece of domain significance:
+// This resolver owns a deliberately bounded piece of domain significance:
 //
-//     Is the understood completed-system biology routine,
-//     or noteworthy enough to become eligible for ordinary communication?
+//     How biologically rich is the strongest known single body in the completed
+//     system, and is that richness sufficient to become eligible for ordinary
+//     communication?
 //
 // It does not:
 //
 // - read raw journal telemetry;
 // - alter Knowledge;
+// - sum unrelated body counts into one fictional body;
 // - infer Commander intent;
+// - infer biological value or rarity;
 // - recommend landing or investigation;
 // - decide whether ARGUS finally communicates;
 // - generate dialogue.
 //
 // The final behavioural decision remains JudgementEngine's responsibility.
 //
-// Current biological richness threshold:
+// Current ARGUS behavioural tuning:
 //
-// A Frontier-reported FSS biological signal count of 12 or more on any single
-// body is treated as Noteworthy.
+//     no known count  -> routine system completion
+//     1 - 2           -> sparse, but still Routine
+//     3 - 5           -> interesting, Noteworthy
+//     6 - 11          -> strong, Noteworthy
+//     12+             -> noteworthy high count, Noteworthy
 //
-// This is ARGUS behavioural tuning.
+// These boundaries are behavioural tuning.
 //
-// It is NOT a claim that 12 is a canonical Elite Dangerous maximum,
-// value boundary, rarity classification, or strategic recommendation.
+// They are NOT canonical Elite Dangerous biological classifications, value
+// boundaries, rarity claims, theoretical maxima, or strategic recommendations.
+//
+// Generic autonomous significance remains deliberately binary:
+//
+//     Routine
+//     Noteworthy
+//
+// Domain-specific richness is preserved by AttentionReason rather than forcing
+// biological grading into every autonomous cognition domain.
 // -----------------------------------------------------------------------------
 
 public sealed class SystemBiologicalSurveyJudgementContextResolver
 {
+    private const int InterestingBiologicalSignalCount =
+        3;
+
+    private const int StrongBiologicalSignalCount =
+        6;
+
     private const int NoteworthyBiologicalSignalCount =
         12;
 
@@ -51,26 +71,44 @@ public sealed class SystemBiologicalSurveyJudgementContextResolver
             understanding);
 
 
-        bool noteworthyBiologicalRichness =
+        int highestKnownBiologicalSignalCount =
             understanding
                 .BiologicalBodies
-                .Any(
+                .Where(
                     body =>
-                        body.BiologicalSignalCount.HasValue &&
-                        body.BiologicalSignalCount.Value >=
-                            NoteworthyBiologicalSignalCount);
-
-
-        AutonomousAttentionSignificance significance =
-            noteworthyBiologicalRichness
-                ? AutonomousAttentionSignificance.Noteworthy
-                : AutonomousAttentionSignificance.Routine;
+                        body.BiologicalSignalCount.HasValue)
+                .Select(
+                    body =>
+                        body.BiologicalSignalCount!.Value)
+                .DefaultIfEmpty(
+                    0)
+                .Max();
 
 
         AutonomousAttentionReason reason =
-            noteworthyBiologicalRichness
+            highestKnownBiologicalSignalCount >=
+                NoteworthyBiologicalSignalCount
                 ? AutonomousAttentionReason.NoteworthyBiologicalSignalCount
-                : AutonomousAttentionReason.SystemSurveyCompleted;
+
+                : highestKnownBiologicalSignalCount >=
+                    StrongBiologicalSignalCount
+                    ? AutonomousAttentionReason.StrongBiologicalSignalCount
+
+                    : highestKnownBiologicalSignalCount >=
+                        InterestingBiologicalSignalCount
+                        ? AutonomousAttentionReason.InterestingBiologicalSignalCount
+
+                        : highestKnownBiologicalSignalCount >= 1
+                            ? AutonomousAttentionReason.SparseBiologicalSignalCount
+
+                            : AutonomousAttentionReason.SystemSurveyCompleted;
+
+
+        AutonomousAttentionSignificance significance =
+            highestKnownBiologicalSignalCount >=
+                InterestingBiologicalSignalCount
+                ? AutonomousAttentionSignificance.Noteworthy
+                : AutonomousAttentionSignificance.Routine;
 
 
         return new AutonomousJudgementContext(

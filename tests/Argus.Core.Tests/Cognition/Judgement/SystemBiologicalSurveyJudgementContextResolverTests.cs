@@ -11,18 +11,20 @@ namespace Argus.Core.Tests.Cognition;
 //
 // Completed-system biological Understanding -> autonomous Judgement input.
 //
-// These tests protect the boundary established by FM-021 and FM-022:
+// These tests protect:
 //
-// - ordinary biological information may be understood without being spoken;
-// - exceptional biological richness may become noteworthy;
-// - noteworthy curiosity still respects Commander availability;
+// - no biology does not manufacture curiosity;
+// - sparse biology may be understood without being spoken;
+// - biological richness may become communication-eligible;
+// - richness grading uses the strongest single body rather than summing bodies;
+// - curiosity still respects Commander availability;
 // - biological richness alone does not grant strategic authority.
 // -----------------------------------------------------------------------------
 
 public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 {
     [Fact]
-    public void Resolve_NoKnownBiologicalBodies_IsRoutineEnvironmentAttention()
+    public void Resolve_NoKnownBiologicalBodies_IsRoutineSystemCompletion()
     {
         var resolver =
             new SystemBiologicalSurveyJudgementContextResolver();
@@ -53,7 +55,7 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
 
     [Fact]
-    public void Resolve_ElevenBiologicalSignals_RemainsRoutine()
+    public void Resolve_OneBiologicalSignal_IsSparseButRoutine()
     {
         var resolver =
             new SystemBiologicalSurveyJudgementContextResolver();
@@ -61,10 +63,14 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
         AutonomousJudgementContext context =
             resolver.Resolve(
-                SurveyWithSignalCount(
-                    11),
+                SurveyWithSignalCounts(
+                    1),
                 CommanderAvailability.Available);
 
+
+        Assert.Equal(
+            AutonomousAttentionReason.SparseBiologicalSignalCount,
+            context.AttentionReason);
 
         Assert.Equal(
             AutonomousAttentionSignificance.Routine,
@@ -73,7 +79,7 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
 
     [Fact]
-    public void Resolve_TwelveBiologicalSignals_BecomesNoteworthy()
+    public void Resolve_TwoBiologicalSignals_IsSparseButRoutine()
     {
         var resolver =
             new SystemBiologicalSurveyJudgementContextResolver();
@@ -81,18 +87,38 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
         AutonomousJudgementContext context =
             resolver.Resolve(
-                SurveyWithSignalCount(
-                    12),
+                SurveyWithSignalCounts(
+                    2),
                 CommanderAvailability.Available);
 
 
         Assert.Equal(
-            AttentionTarget.Environment,
-            context.Attention);
+            AutonomousAttentionReason.SparseBiologicalSignalCount,
+            context.AttentionReason);
 
         Assert.Equal(
-     AutonomousAttentionReason.NoteworthyBiologicalSignalCount,
-     context.AttentionReason);
+            AutonomousAttentionSignificance.Routine,
+            context.Significance);
+    }
+
+
+    [Fact]
+    public void Resolve_ThreeBiologicalSignals_BecomesInteresting()
+    {
+        var resolver =
+            new SystemBiologicalSurveyJudgementContextResolver();
+
+
+        AutonomousJudgementContext context =
+            resolver.Resolve(
+                SurveyWithSignalCounts(
+                    3),
+                CommanderAvailability.Available);
+
+
+        Assert.Equal(
+            AutonomousAttentionReason.InterestingBiologicalSignalCount,
+            context.AttentionReason);
 
         Assert.Equal(
             AutonomousAttentionSignificance.Noteworthy,
@@ -101,7 +127,132 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
 
     [Fact]
-    public void RoutineCompletedSystem_WhenCommanderAvailable_ObservesSilently()
+    public void Resolve_FiveBiologicalSignals_RemainsInteresting()
+    {
+        var resolver =
+            new SystemBiologicalSurveyJudgementContextResolver();
+
+
+        AutonomousJudgementContext context =
+            resolver.Resolve(
+                SurveyWithSignalCounts(
+                    5),
+                CommanderAvailability.Available);
+
+
+        Assert.Equal(
+            AutonomousAttentionReason.InterestingBiologicalSignalCount,
+            context.AttentionReason);
+
+        Assert.Equal(
+            AutonomousAttentionSignificance.Noteworthy,
+            context.Significance);
+    }
+
+
+    [Fact]
+    public void Resolve_SixBiologicalSignals_BecomesStrong()
+    {
+        var resolver =
+            new SystemBiologicalSurveyJudgementContextResolver();
+
+
+        AutonomousJudgementContext context =
+            resolver.Resolve(
+                SurveyWithSignalCounts(
+                    6),
+                CommanderAvailability.Available);
+
+
+        Assert.Equal(
+            AutonomousAttentionReason.StrongBiologicalSignalCount,
+            context.AttentionReason);
+
+        Assert.Equal(
+            AutonomousAttentionSignificance.Noteworthy,
+            context.Significance);
+    }
+
+
+    [Fact]
+    public void Resolve_ElevenBiologicalSignals_RemainsStrong()
+    {
+        var resolver =
+            new SystemBiologicalSurveyJudgementContextResolver();
+
+
+        AutonomousJudgementContext context =
+            resolver.Resolve(
+                SurveyWithSignalCounts(
+                    11),
+                CommanderAvailability.Available);
+
+
+        Assert.Equal(
+            AutonomousAttentionReason.StrongBiologicalSignalCount,
+            context.AttentionReason);
+
+        Assert.Equal(
+            AutonomousAttentionSignificance.Noteworthy,
+            context.Significance);
+    }
+
+
+    [Fact]
+    public void Resolve_TwelveBiologicalSignals_UsesExistingNoteworthyReason()
+    {
+        var resolver =
+            new SystemBiologicalSurveyJudgementContextResolver();
+
+
+        AutonomousJudgementContext context =
+            resolver.Resolve(
+                SurveyWithSignalCounts(
+                    12),
+                CommanderAvailability.Available);
+
+
+        Assert.Equal(
+            AutonomousAttentionReason.NoteworthyBiologicalSignalCount,
+            context.AttentionReason);
+
+        Assert.Equal(
+            AutonomousAttentionSignificance.Noteworthy,
+            context.Significance);
+    }
+
+
+    [Fact]
+    public void Resolve_MultipleBodies_DoesNotSumSignalCounts()
+    {
+        var resolver =
+            new SystemBiologicalSurveyJudgementContextResolver();
+
+
+        AutonomousJudgementContext context =
+            resolver.Resolve(
+                SurveyWithSignalCounts(
+                    2,
+                    4),
+                CommanderAvailability.Available);
+
+
+        // 2 + 4 must NOT become a fictional six-signal body.
+        //
+        // The strongest individual body has four signals.
+
+        Assert.Equal(
+            AutonomousAttentionReason.InterestingBiologicalSignalCount,
+            context.AttentionReason);
+
+        Assert.Equal(
+            AutonomousAttentionSignificance.Noteworthy,
+            context.Significance);
+    }
+
+
+    [Fact]
+    public void SparseCompletedSystem_WhenCommanderAvailable_ObservesSilently()
     {
         var resolver =
             new SystemBiologicalSurveyJudgementContextResolver();
@@ -112,8 +263,8 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
         AutonomousJudgementContext context =
             resolver.Resolve(
-                SurveyWithSignalCount(
-                    11),
+                SurveyWithSignalCounts(
+                    2),
                 CommanderAvailability.Available);
 
 
@@ -139,6 +290,78 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
 
     [Fact]
+    public void InterestingCompletedSystem_WhenCommanderAvailable_Communicates()
+    {
+        var resolver =
+            new SystemBiologicalSurveyJudgementContextResolver();
+
+        var engine =
+            new JudgementEngine();
+
+
+        AutonomousJudgementContext context =
+            resolver.Resolve(
+                SurveyWithSignalCounts(
+                    3),
+                CommanderAvailability.Available);
+
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+
+
+        Assert.Equal(
+            JudgementOutcome.Communicate,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Crewmate,
+            result.Behaviour);
+
+        Assert.True(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
+
+
+    [Fact]
+    public void StrongCompletedSystem_WhenCommanderAvailable_Communicates()
+    {
+        var resolver =
+            new SystemBiologicalSurveyJudgementContextResolver();
+
+        var engine =
+            new JudgementEngine();
+
+
+        AutonomousJudgementContext context =
+            resolver.Resolve(
+                SurveyWithSignalCounts(
+                    6),
+                CommanderAvailability.Available);
+
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+
+
+        Assert.Equal(
+            JudgementOutcome.Communicate,
+            result.Outcome);
+
+        Assert.True(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
+
+
+    [Fact]
     public void NoteworthyCompletedSystem_WhenCommanderAvailable_Communicates()
     {
         var resolver =
@@ -150,7 +373,7 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
         AutonomousJudgementContext context =
             resolver.Resolve(
-                SurveyWithSignalCount(
+                SurveyWithSignalCounts(
                     12),
                 CommanderAvailability.Available);
 
@@ -177,7 +400,7 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
 
     [Fact]
-    public void NoteworthyCompletedSystem_WhenCommanderLimited_Defers()
+    public void InterestingCompletedSystem_WhenCommanderLimited_Defers()
     {
         var resolver =
             new SystemBiologicalSurveyJudgementContextResolver();
@@ -188,8 +411,8 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
         AutonomousJudgementContext context =
             resolver.Resolve(
-                SurveyWithSignalCount(
-                    12),
+                SurveyWithSignalCounts(
+                    3),
                 CommanderAvailability.Limited);
 
 
@@ -231,8 +454,8 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
 
 
     private static SystemBiologicalSurveyUnderstanding
-        SurveyWithSignalCount(
-            int biologicalSignalCount)
+        SurveyWithSignalCounts(
+            params int[] biologicalSignalCounts)
     {
         return new SystemBiologicalSurveyUnderstanding(
             SystemAddress:
@@ -242,20 +465,21 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
             BodyCount:
                 8,
             BiologicalBodies:
-                new[]
-                {
-                    new SystemBiologicalBodyUnderstanding(
-                        BodyKey:
-                            new BodyBiologyKey(
-                                123456789,
-                                4),
-                        BodyName:
-                            "ARGUS Test System 4",
-                        BiologicalSignalCount:
-                            biologicalSignalCount,
-                        SurveyedGenuses:
-                            Array.Empty<
-                                SurveyedBiologicalGenus>())
-                });
+                biologicalSignalCounts
+                    .Select(
+                        (count, index) =>
+                            new SystemBiologicalBodyUnderstanding(
+                                BodyKey:
+                                    new BodyBiologyKey(
+                                        123456789,
+                                        index + 1),
+                                BodyName:
+                                    $"ARGUS Test System {index + 1}",
+                                BiologicalSignalCount:
+                                    count,
+                                SurveyedGenuses:
+                                    Array.Empty<
+                                        SurveyedBiologicalGenus>()))
+                    .ToArray());
     }
 }

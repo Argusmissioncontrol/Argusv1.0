@@ -79,7 +79,7 @@ public sealed class AutonomousJudgementContextResolverTests
 
 
     [Fact]
-    public void NoExistingAttention_RoutineBiologyBecomesRoutineEnvironmentContext()
+    public void NoExistingAttention_SparseBiologyBecomesRoutineEnvironmentContext()
     {
         var resolver =
             new AutonomousJudgementContextResolver();
@@ -92,7 +92,7 @@ public sealed class AutonomousJudgementContextResolverTests
                     new[]
                     {
                         SurveyWithSignalCount(
-                            11)
+                            2)
                     },
                     CommanderAvailability.Available));
 
@@ -102,11 +102,44 @@ public sealed class AutonomousJudgementContextResolverTests
             result.Attention);
 
         Assert.Equal(
-            AutonomousAttentionReason.SystemSurveyCompleted,
+            AutonomousAttentionReason.SparseBiologicalSignalCount,
             result.AttentionReason);
 
         Assert.Equal(
             AutonomousAttentionSignificance.Routine,
+            result.Significance);
+    }
+
+
+    [Fact]
+    public void NoExistingAttention_InterestingBiologyBecomesNoteworthyEnvironmentContext()
+    {
+        var resolver =
+            new AutonomousJudgementContextResolver();
+
+
+        AutonomousJudgementContext result =
+            Assert.IsType<AutonomousJudgementContext>(
+                resolver.Resolve(
+                    AutonomousAttentionResolution.None,
+                    new[]
+                    {
+                        SurveyWithSignalCount(
+                            3)
+                    },
+                    CommanderAvailability.Available));
+
+
+        Assert.Equal(
+            AttentionTarget.Environment,
+            result.Attention);
+
+        Assert.Equal(
+            AutonomousAttentionReason.InterestingBiologicalSignalCount,
+            result.AttentionReason);
+
+        Assert.Equal(
+            AutonomousAttentionSignificance.Noteworthy,
             result.Significance);
     }
 

@@ -67,8 +67,21 @@ public sealed class AutonomousJudgementExpression
             AutonomousAttentionReason.CanopyBreached =>
                 "Canopy breach.",
 
+            AutonomousAttentionReason.InterestingBiologicalSignalCount =>
+                "That's a decent biological signal count.",
+
+            AutonomousAttentionReason.StrongBiologicalSignalCount =>
+                "That's a strong biological signal count.",
+
             AutonomousAttentionReason.NoteworthyBiologicalSignalCount =>
                 "That's an unusually high biological signal count.",
+
+            // Sparse biological richness is deliberately understood but has
+            // no autonomous phrase yet.
+            //
+            // It remains Routine under current Judgement tuning. Occasional
+            // dry commentary requires a future accepted restraint /
+            // habituation scenario rather than automatic sparse-body chatter.
 
             _ =>
                 null
