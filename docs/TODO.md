@@ -446,6 +446,162 @@ Reconsider when ARGUS has a bounded trustworthy ship-capability projection and
 Judgement can explain why a recommendation fits the Commander's actual activity.
 
 ---
+# SYSTEM BIOLOGICAL SURVEY EVALUATION - THEORY
+
+Status:
+
+**ACCEPTED COGNITION THEORY / IMPLEMENTATION PENDING PRACTICAL ELITE CONFIRMATION**
+
+Purpose:
+
+Allow ARGUS to understand biological survey information at both body and system
+level without requiring a complete system FSS before useful cognition can occur,
+while preserving Commander strategic authority and allowing bounded autonomous
+curiosity.
+
+## Body-level understanding
+
+`FSSBodySignals` establishes biological survey facts for an individual body.
+
+Each fresh result may update existing `BiologicalSurveyKnowledge` and
+body-level Understanding.
+
+A body-level survey result does not automatically:
+
+- establish Commander intent;
+- establish strategic priority;
+- recommend visiting that body;
+- require communication.
+
+## Bounded curiosity
+
+Some objectively unusual or rich biological survey results may independently
+earn Curiosity Relevance.
+
+Example:
+
+a body with a notably high biological signal count may justify a brief
+acknowledgement when Commander availability and higher-priority concerns permit.
+
+This means:
+
+high biological signal count
+    ->
+possible curiosity significance
+
+It does NOT mean:
+
+high biological signal count
+    ->
+Commander should visit the body
+
+The initial threshold is ARGUS behavioural tuning, not Elite Dangerous game
+truth, and must remain adjustable following practical experience.
+
+Repeated evidence for the same already-acknowledged fact should not produce
+repeated commentary.
+
+Safety and higher operational concerns retain precedence over curiosity.
+
+## System-level evaluation
+
+`FSSAllBodiesFound` is the candidate authoritative boundary indicating that all
+celestial bodies in the current system have been identified.
+
+When observed, ARGUS may construct system-level biological survey Understanding
+from the accumulated World Knowledge for that `SystemAddress`.
+
+`FSSAllBodiesFound` triggers evaluation.
+
+It does not automatically trigger communication.
+
+## Partial-system fail-safe
+
+ARGUS must not require `FSSAllBodiesFound` before reasoning about an already
+known biological body.
+
+If the Commander leaves FSS early, selects, approaches or otherwise makes a
+known biological body operationally relevant, body-level Understanding remains
+available to Context and Judgement immediately.
+
+System completion enables whole-system evaluation.
+
+It is not a prerequisite for local cognition.
+
+## Commander intent
+
+Biological richness does not establish Commander strategy.
+
+For example:
+
+one biological signal
+    !=
+unimportant to the Commander
+
+many biological signals
+    !=
+Commander priority
+
+Current Commander intent may instead be:
+
+- survey everything;
+- pursue a particular genus;
+- prioritise value;
+- ignore exobiology;
+- another explicitly established temporary objective.
+
+Explicit current intent must take precedence over older or broader inferred
+preferences.
+
+A temporary answer must not silently become a permanent Commander preference.
+
+## Clarification
+
+When current intent is genuinely unknown, ARGUS may clarify only when resolving
+that ambiguity would materially change recommendation, prioritisation,
+preparation or other behaviour.
+
+Unknown intent alone is not sufficient reason to interrupt.
+
+## Intended cognitive path
+
+body survey evidence
+    ->
+BiologicalSurveyKnowledge
+    ->
+body-level Understanding
+    ->
+optional bounded Curiosity Relevance
+
+and independently:
+
+FSSAllBodiesFound
+    ->
+system-level survey Understanding
+    ->
+current Commander intent relevance
+    ->
+Judgement
+
+If the system survey is incomplete but Commander behaviour makes a known body
+relevant, local evaluation may proceed without waiting for system completion.
+
+## Practical confirmation required
+
+Before promoting this theory to implemented capability, confirm live Elite
+behaviour around:
+
+- `FSSAllBodiesFound`;
+- its timing relative to final relevant `FSSBodySignals` observations;
+- partial FSS abandonment;
+- high biological signal-count examples;
+- Commander immediately pursuing a body before system completion.
+
+Code and tests may be designed against this model, but production capability
+must remain labelled pending until practical evidence confirms the required
+event behaviour.
+
+---
 
 # COMMANDER EXPERIENCE LEDGER / PATTERN MEMORY - FUTURE
 
