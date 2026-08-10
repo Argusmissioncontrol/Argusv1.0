@@ -37,10 +37,12 @@ public sealed class AutonomousJudgementExpression
         ArgumentNullException.ThrowIfNull(
             judgement);
 
+
         if (!judgement.ShouldCommunicate)
         {
             return null;
         }
+
 
         return context.AttentionReason switch
         {
@@ -64,6 +66,9 @@ public sealed class AutonomousJudgementExpression
 
             AutonomousAttentionReason.CanopyBreached =>
                 "Canopy breach.",
+
+            AutonomousAttentionReason.NoteworthyBiologicalSignalCount =>
+                "That's an unusually high biological signal count.",
 
             _ =>
                 null

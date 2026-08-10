@@ -67,11 +67,17 @@ public sealed class SystemBiologicalSurveyJudgementContextResolver
                 : AutonomousAttentionSignificance.Routine;
 
 
+        AutonomousAttentionReason reason =
+            noteworthyBiologicalRichness
+                ? AutonomousAttentionReason.NoteworthyBiologicalSignalCount
+                : AutonomousAttentionReason.SystemSurveyCompleted;
+
+
         return new AutonomousJudgementContext(
             Attention:
                 AttentionTarget.Environment,
             AttentionReason:
-                AutonomousAttentionReason.SystemSurveyCompleted,
+                reason,
             Availability:
                 availability,
             Significance:

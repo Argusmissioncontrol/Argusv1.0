@@ -91,10 +91,15 @@ public partial class MainWindow : Window
                 TimeSpan.FromSeconds(30));
 
     private readonly CommanderAvailabilityResolver _commanderAvailabilityResolver =
-        new();
+     new();
 
-    private readonly AutonomousJudgementContextBuilder _autonomousJudgementContextBuilder =
-        new();
+    private readonly AutonomousJudgementContextResolver
+        _autonomousJudgementContextResolver =
+            new();
+
+    private readonly SystemBiologicalSurveyResolver
+        _systemBiologicalSurveyResolver =
+            new();
 
     private readonly JudgementEngine _judgementEngine =
         new();
@@ -1064,9 +1069,19 @@ _eliteStatusReader.ReadCurrent();
             }
         }
         DiagnoseFreshBiologicalSurvey(
-            observations);
+    observations);
+
+
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates =
+                _systemBiologicalSurveyResolver.Resolve(
+                    observations,
+                    _briefingService.SystemSurvey,
+                    _briefingService.BiologicalSurvey);
+
+
         DiagnoseSystemBiologicalSurvey(
-observations);
+            systemBiologicalSurveyUpdates);
 
         if (_previousEliteStatus is not null &&
      currentEliteStatus is not null)
@@ -1234,56 +1249,65 @@ _judgementEngine.Evaluate(
                 $"{judgement.Outcome} | Communicate={judgement.ShouldCommunicate}");
         }
         AutonomousAttentionResolution autonomousAttention =
-    _autonomousAttentionResolver.Resolve(
-        observations,
-        lowFuelActive:
-            currentEliteStatus is null
-                ? null
-                : currentEliteStatus.LowFuelWarningActive,
-        overHeatingActive:
-            currentEliteStatus is null
-                ? null
-                : currentEliteStatus.OverHeatingActive,
-        thermalContext:
-            thermalContext);
+      _autonomousAttentionResolver.Resolve(
+          observations,
+          lowFuelActive:
+              currentEliteStatus is null
+                  ? null
+                  : currentEliteStatus.LowFuelWarningActive,
+          overHeatingActive:
+              currentEliteStatus is null
+                  ? null
+                  : currentEliteStatus.OverHeatingActive,
+          thermalContext:
+              thermalContext);
 
-        if (autonomousAttention.Attention != AttentionTarget.None)
+
+        CommanderAvailability commanderAvailability =
+            _commanderAvailabilityResolver.Resolve(
+                context.RelevantActivity);
+
+
+        AutonomousJudgementContext? autonomousContext =
+            _autonomousJudgementContextResolver.Resolve(
+                autonomousAttention,
+                systemBiologicalSurveyUpdates,
+                commanderAvailability);
+
+
+        if (autonomousContext is not null)
         {
-            CommanderAvailability commanderAvailability =
-                _commanderAvailabilityResolver.Resolve(
-                    context.RelevantActivity);
-            AutonomousJudgementContext autonomousContext =
-                _autonomousJudgementContextBuilder.Build(
-                    autonomousAttention,
-                    commanderAvailability);
-
             JudgementResult autonomousJudgement =
                 _judgementEngine.Evaluate(
                     autonomousContext);
+
 
             string? autonomousExpression =
                 _autonomousJudgementExpression.Express(
                     autonomousContext,
                     autonomousJudgement);
 
+
             AddDevDiagnostic(
                 "AUTO",
+                $"{autonomousContext.Attention} | " +
+                $"Reason={autonomousContext.AttentionReason} | " +
+                $"Significance={autonomousContext.Significance} | " +
+                $"Activity={context.RelevantActivity} | " +
+                $"Availability={autonomousContext.Availability} | " +
+                $"{autonomousJudgement.Outcome} | " +
+                $"Behaviour={autonomousJudgement.Behaviour} | " +
+                $"Communicate={autonomousJudgement.ShouldCommunicate} | " +
+                $"Immediate={autonomousJudgement.RequiresImmediateAttention}");
 
 
-                            $"{autonomousAttention.Attention} | " +
-                            $"Reason={autonomousAttention.Reason} | " +
-                            $"Activity={context.RelevantActivity} | " +
-                            $"Availability={commanderAvailability} | " +
-                            $"{autonomousJudgement.Outcome} | " +
-                            $"Behaviour={autonomousJudgement.Behaviour} | " +
-                            $"Communicate={autonomousJudgement.ShouldCommunicate} | " +
-                            $"Immediate={autonomousJudgement.RequiresImmediateAttention}");
             if (!string.IsNullOrWhiteSpace(
-            autonomousExpression))
+                    autonomousExpression))
             {
                 AddDevDiagnostic(
                     "EXPR",
                     autonomousExpression);
+
 
                 // Development Voice receives only text whose meaning
                 // has already been established by ARGUS Cognition
@@ -1291,9 +1315,11 @@ _judgementEngine.Evaluate(
                 //
                 // "Requested" deliberately does not claim that an
                 // external audio device successfully rendered it.
+
                 AddDevDiagnostic(
                     "VOICE",
                     $"Requested | {autonomousExpression}");
+
 
                 _speechOutput.Speak(
                     autonomousExpression);

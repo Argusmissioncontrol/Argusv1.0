@@ -1,5 +1,4 @@
 using Argus.Core;
-using Argus.Core.Cognition.Concepts;
 using Argus.Core.Cognition.Understanding;
 
 namespace Argus.MissionControl.Views;
@@ -8,29 +7,18 @@ namespace Argus.MissionControl.Views;
 /// Developer-only projection of freshly understood completed-system
 /// biological survey context.
 ///
-/// SystemSurveyKnowledge supplies accepted system-completion truth.
+/// The Understanding is resolved elsewhere and supplied here.
 ///
-/// BiologicalSurveyKnowledge supplies accepted body-level biological truth.
-///
-/// SystemBiologicalSurveyResolver supplies semantic Understanding.
-///
-/// Mission Control does not decide significance, Judgement or communication.
+/// Mission Control diagnostics do not establish State, Knowledge,
+/// significance, Judgement or communication.
 /// </summary>
 public partial class MainWindow
 {
-    private readonly SystemBiologicalSurveyResolver
-        _systemBiologicalSurveyResolver =
-            new();
-
-
     private void DiagnoseSystemBiologicalSurvey(
-        IReadOnlyList<Observation> observations)
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding> updates)
     {
-        IReadOnlyList<SystemBiologicalSurveyUnderstanding> updates =
-            _systemBiologicalSurveyResolver.Resolve(
-                observations,
-                _briefingService.SystemSurvey,
-                _briefingService.BiologicalSurvey);
+        ArgumentNullException.ThrowIfNull(
+            updates);
 
 
         foreach (SystemBiologicalSurveyUnderstanding update in updates)

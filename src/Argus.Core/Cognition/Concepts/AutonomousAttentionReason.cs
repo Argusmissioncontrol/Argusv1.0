@@ -38,5 +38,7 @@ public enum AutonomousAttentionReason
 
     CanopyBreached,
 
-    SystemSurveyCompleted
+    SystemSurveyCompleted,
+
+    NoteworthyBiologicalSignalCount
 }

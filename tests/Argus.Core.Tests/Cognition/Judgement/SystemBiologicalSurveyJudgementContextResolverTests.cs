@@ -91,8 +91,8 @@ public sealed class SystemBiologicalSurveyJudgementContextResolverTests
             context.Attention);
 
         Assert.Equal(
-            AutonomousAttentionReason.SystemSurveyCompleted,
-            context.AttentionReason);
+     AutonomousAttentionReason.NoteworthyBiologicalSignalCount,
+     context.AttentionReason);
 
         Assert.Equal(
             AutonomousAttentionSignificance.Noteworthy,
