@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Argus.Core;
 using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Context;
 using Argus.MissionControl.Presentation;
 
 namespace Argus.MissionControl.Views;
@@ -15,6 +16,8 @@ public partial class MainWindow
         int.MinValue;
 
     private bool _lastRetainedExobiologyVisible;
+
+    private bool _lastRetainedExobiologyDormant;
 
 
     // -------------------------------------------------------------------------
@@ -44,7 +47,8 @@ public partial class MainWindow
 
     private void PresentExobiologyProgress(
         IReadOnlyList<Observation> observations,
-        CommanderState currentState)
+        CommanderState currentState,
+        DateTimeOffset nowUtc)
     {
         bool hasFreshOrganicScan =
             HasFreshOrganicScan(
@@ -53,6 +57,25 @@ public partial class MainWindow
 
         ExobiologySampleProgress progress =
             currentState.SampleProgress;
+
+
+        bool hasUnfinishedProgress =
+            progress.IsKnown &&
+            progress.Required > 0 &&
+            progress.Completed <
+                progress.Required;
+
+
+        ExobiologyRetainedProgressFreshnessContext freshness =
+            _exobiologyRetainedProgressFreshnessResolver.Resolve(
+                hasUnfinishedProgress:
+                    hasUnfinishedProgress,
+
+                observations:
+                    observations,
+
+                nowUtc:
+                    nowUtc);
 
 
         if (
@@ -67,6 +90,9 @@ public partial class MainWindow
                     0,
 
                 visible:
+                    false,
+
+                dormant:
                     false);
 
 
@@ -125,7 +151,10 @@ public partial class MainWindow
                     required,
 
                 visible:
-                    !completedCycle);
+                    !completedCycle,
+
+                dormant:
+                    freshness.IsDormant);
         }
 
 
@@ -266,7 +295,8 @@ public partial class MainWindow
     private void SynchronizeRetainedExobiologyProgress(
         int completed,
         int required,
-        bool visible)
+        bool visible,
+        bool dormant)
     {
         int retainedCompleted =
             visible
@@ -286,7 +316,9 @@ public partial class MainWindow
             _lastRetainedExobiologyRequired ==
                 retainedRequired &&
             _lastRetainedExobiologyVisible ==
-                visible)
+                visible &&
+            _lastRetainedExobiologyDormant ==
+                dormant)
         {
             return;
         }
@@ -301,6 +333,9 @@ public partial class MainWindow
         _lastRetainedExobiologyVisible =
             visible;
 
+        _lastRetainedExobiologyDormant =
+            dormant;
+
 
         double normalized =
             visible &&
@@ -311,14 +346,17 @@ public partial class MainWindow
 
 
         _compositionEye.SetRetainedBiologicalProgress(
-            normalized);
+            normalized,
+            dormant);
 
 
         if (visible)
         {
             AddDevDiagnostic(
                 "EYE",
-                $"Exobiology retained {retainedCompleted}/{retainedRequired} | QUIET PROCESS RINGS");
+                dormant
+                    ? $"Exobiology retained {retainedCompleted}/{retainedRequired} | DORMANT PROCESS MEMORY"
+                    : $"Exobiology retained {retainedCompleted}/{retainedRequired} | FRESH QUIET PROCESS RINGS");
         }
     }
 }

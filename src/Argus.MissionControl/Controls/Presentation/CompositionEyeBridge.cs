@@ -270,7 +270,8 @@ public sealed class CompositionEyeBridge :
 
 
     public void SetRetainedBiologicalProgress(
-        double progress)
+        double progress,
+        bool dormant)
     {
         Send(
             new EyeWireMessage
@@ -282,7 +283,10 @@ public sealed class CompositionEyeBridge :
                     Math.Clamp(
                         progress,
                         0.0,
-                        1.0)
+                        1.0),
+
+                Dormant =
+                    dormant
             });
     }
 

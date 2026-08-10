@@ -39,6 +39,16 @@ public sealed class EyeWireMessage
     public double Progress { get; set; }
 
 
+    // Presentation meaning only.
+    //
+    // For RetainedBiologicalProgress this means ARGUS still has retained
+    // unfinished progress, but its physical sampling process has not been
+    // recently reconfirmed.
+    //
+    // It does NOT mean the sampler is empty.
+    public bool Dormant { get; set; }
+
+
     public VisualSymbol Symbol { get; set; } =
         VisualSymbol.None;
 

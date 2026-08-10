@@ -124,6 +124,8 @@ internal sealed class NativeEyeHost
 
     private double? _pendingRetainedProgress;
 
+    private bool _pendingRetainedProgressDormant;
+
 
     private bool _eyeReady;
 
@@ -433,7 +435,8 @@ internal sealed class NativeEyeHost
                 is double retained)
             {
                 _eye.SetRetainedBiologicalProgress(
-                    retained);
+                    retained,
+                    _pendingRetainedProgressDormant);
             }
 
 
@@ -585,13 +588,17 @@ internal sealed class NativeEyeHost
                 _pendingRetainedProgress =
                     retained;
 
+                _pendingRetainedProgressDormant =
+                    message.Dormant;
+
 
                 if (
                     _eyeReady &&
                     _eye is not null)
                 {
                     _eye.SetRetainedBiologicalProgress(
-                        retained);
+                        retained,
+                        message.Dormant);
                 }
 
 

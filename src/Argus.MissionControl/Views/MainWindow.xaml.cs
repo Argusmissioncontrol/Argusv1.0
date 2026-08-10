@@ -68,6 +68,16 @@ public partial class MainWindow : Window
     private readonly ExobiologySeparationResolver _exobiologySeparationResolver =
         new();
 
+    // Retained exobiology freshness is Context only.
+    //
+    // Ten minutes is an initial presentation lease for field tuning.
+    // It is NOT Elite game truth and it never clears authoritative
+    // sample State or Knowledge.
+    private readonly ExobiologyRetainedProgressFreshnessResolver _exobiologyRetainedProgressFreshnessResolver =
+        new(
+            TimeSpan.FromMinutes(
+                10));
+
     private readonly ContextResolver _contextResolver =
      new();
 
@@ -1286,7 +1296,8 @@ _judgementEngine.Evaluate(
 
         PresentExobiologyProgress(
             observations,
-            currentState);
+            currentState,
+            statusContextTime);
 
         var mergedBriefing =
             MergeBriefings(

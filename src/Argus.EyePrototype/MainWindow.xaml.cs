@@ -83,6 +83,8 @@ public sealed partial class MainWindow :
 
     private double? _pendingRetainedProgress;
 
+    private bool _pendingRetainedProgressDormant;
+
 
     private bool _eyeReady;
 
@@ -211,7 +213,8 @@ public sealed partial class MainWindow :
             is double retained)
         {
             _eye.SetRetainedBiologicalProgress(
-                retained);
+                retained,
+                _pendingRetainedProgressDormant);
         }
 
 
@@ -381,13 +384,17 @@ public sealed partial class MainWindow :
                 _pendingRetainedProgress =
                     retained;
 
+                _pendingRetainedProgressDormant =
+                    message.Dormant;
+
 
                 if (
                     _eyeReady &&
                     _eye is not null)
                 {
                     _eye.SetRetainedBiologicalProgress(
-                        retained);
+                        retained,
+                        message.Dormant);
                 }
 
 

@@ -322,7 +322,8 @@ public sealed partial class CompositionEyeRenderer
     // =========================================================================
 
     public void SetRetainedBiologicalProgress(
-        double progress)
+        double progress,
+        bool dormant)
     {
         double normalized =
             Math.Clamp(
@@ -342,8 +343,27 @@ public sealed partial class CompositionEyeRenderer
                     3);
 
 
+        // Dormant retained progress is still remembered progress.
+        //
+        // Do not remove the stage geometry.
+        //
+        // Instead, lower the biological-green semantic energy enough that
+        // the canonical cyan mechanical ring beneath it becomes visually
+        // dominant.
+        //
+        // This presents:
+        //
+        //     "ARGUS remembers this unfinished process"
+        //
+        // without presenting:
+        //
+        //     "this physical sampling process was freshly confirmed."
+        //
+        // The exact dormant opacity is presentation tuning, not Elite truth.
+
         SetBiologicalStages(
-            stages);
+            stages,
+            dormant);
     }
 
     public void ResetToReady()
@@ -2046,24 +2066,41 @@ public sealed partial class CompositionEyeRenderer
     // =========================================================================
 
     private void SetBiologicalStages(
-        int stages)
+        int stages,
+        bool dormant = false)
     {
+        float outerOpacity =
+            dormant
+                ? 0.24f
+                : 0.76f;
+
+        float middleOpacity =
+            dormant
+                ? 0.22f
+                : 0.74f;
+
+        float innerOpacity =
+            dormant
+                ? 0.20f
+                : 0.72f;
+
+
         SetStageBase(
             _semanticOuter,
             stages >= 1
-                ? 0.76f
+                ? outerOpacity
                 : 0.0f);
 
         SetStageBase(
             _semanticMiddle,
             stages >= 2
-                ? 0.74f
+                ? middleOpacity
                 : 0.0f);
 
         SetStageBase(
             _semanticInner,
             stages >= 3
-                ? 0.72f
+                ? innerOpacity
                 : 0.0f);
     }
 
