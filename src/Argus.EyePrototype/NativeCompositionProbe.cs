@@ -1,75 +1,60 @@
 using System.Numerics;
 using System.Runtime.InteropServices;
-using Microsoft.UI;
-using Microsoft.UI.Composition;
-using Microsoft.UI.Content;
-using Microsoft.UI.Dispatching;
-using Windows.Graphics;
+using WinRT;
 using Windows.UI;
+using Windows.UI.Composition;
+using Windows.UI.Composition.Desktop;
+
 
 namespace Argus_EyePrototype;
 
 
 // =============================================================================
-// ARGUS NEW EYES
-// CONTENT ISLAND RUNTIME PROBE
+// ARGUS EYE
+// DIRECT DESKTOP WINDOW TARGET RUNTIME PROBE
 //
 // Purpose:
 //
-//     Raw transparent Win32 parent
+//     ordinary Win32 top-level HWND
 //             +
-//     supported Windows App SDK ContentIsland
+//     Windows.UI.Composition.Compositor
 //             +
-//     DesktopChildSiteBridge
+//     DesktopWindowTarget
 //             +
-//     Microsoft.UI.Composition visuals
+//     Composition visuals
 //
 // NO:
-//     XAML Window
-//     hand-written ICompositionTarget COM projection
+//     ContentIsland
+//     DesktopChildSiteBridge
+//     XAML host
 //     production Eye renderer
 //
-// This probe auto-closes after 15 seconds.
+// First question:
+//
+//     CAN THIS DIRECT-HWND TOPOLOGY RENDER PIXELS?
+//
+// Transparency and click-through are deliberately NOT tested yet.
 // =============================================================================
 
 internal sealed class NativeCompositionProbe
 {
     private const string WindowClassName =
-        "ARGUS.ContentIslandRuntimeProbe";
+        "ARGUS.DirectDesktopTargetProbe";
 
 
     private const int ProbeSize =
-        316;
+        420;
 
 
-    private const uint WsPopup =
-        0x80000000;
+    private const uint WsOverlappedWindow =
+        0x00CF0000;
 
     private const uint WsVisible =
         0x10000000;
 
 
-    private const uint WsExTopMost =
-        0x00000008;
-
-    private const uint WsExToolWindow =
-        0x00000080;
-
-    private const uint WsExNoActivate =
-        0x08000000;
-
-    private const uint WsExNoRedirectionBitmap =
-        0x00200000;
-
-
     private const uint WmDestroy =
         0x0002;
-
-    private const uint WmEraseBackground =
-        0x0014;
-
-    private const uint WmTimer =
-        0x0113;
 
 
     private static readonly WindowProcedure WindowProcedureInstance =
@@ -89,7 +74,7 @@ internal sealed class NativeCompositionProbe
                     false,
 
                 Name =
-                    "ARGUS ContentIsland Runtime Probe"
+                    "ARGUS Direct Desktop Target Probe"
             };
 
 
@@ -103,300 +88,409 @@ internal sealed class NativeCompositionProbe
 
     private static void Run()
     {
-        // Composition objects and DesktopChildSiteBridge must share
-        // an appropriate DispatcherQueue on their owning thread.
-
-        DispatcherQueueController dispatcherController =
-            DispatcherQueueController
-                .CreateOnCurrentThread();
+        IntPtr dispatcherQueueController =
+            IntPtr.Zero;
 
 
-        RegisterWindowClass();
-
-
-        IntPtr module =
-            GetModuleHandle(
-                null);
-
-
-        IntPtr parentWindow =
-            CreateWindowEx(
-                WsExTopMost |
-                WsExToolWindow |
-                WsExNoActivate |
-                WsExNoRedirectionBitmap,
-
-                WindowClassName,
-                "ARGUS CONTENT ISLAND RUNTIME PROBE",
-
-                WsPopup |
-                WsVisible,
-
-                80,
-                80,
-
-                ProbeSize,
-                ProbeSize,
-
-                IntPtr.Zero,
-                IntPtr.Zero,
-                module,
-                IntPtr.Zero);
-
-
-        if (
-            parentWindow ==
-            IntPtr.Zero)
+        try
         {
-            throw new InvalidOperationException(
-                $"CreateWindowEx failed. Win32 error: {Marshal.GetLastWin32Error()}");
-        }
-
-
-        // ---------------------------------------------------------------------
-        // COMPOSITOR
-        // ---------------------------------------------------------------------
-
-        using Compositor compositor =
-            new();
-
-
-        // ---------------------------------------------------------------------
-        // VISUAL TREE
-        // ---------------------------------------------------------------------
-
-        ContainerVisual root =
-            compositor
-                .CreateContainerVisual();
-
-
-        root.Size =
-            new Vector2(
-                ProbeSize,
-                ProbeSize);
-
-
-        // Big cyan proof plate.
-        //
-        // Deliberately NOT full-window so transparency around it is obvious.
-
-        SpriteVisual cyan =
-            compositor
-                .CreateSpriteVisual();
-
-
-        cyan.Size =
-            new Vector2(
-                180.0f,
-                180.0f);
-
-
-        cyan.Offset =
-            new Vector3(
-                68.0f,
-                68.0f,
-                0.0f);
-
-
-        cyan.Brush =
-            compositor
-                .CreateColorBrush(
-                    Color.FromArgb(
-                        235,
-                        26,
-                        225,
-                        255));
-
-
-        root.Children.InsertAtTop(
-            cyan);
-
-
-        // Purple centre.
-
-        SpriteVisual purple =
-            compositor
-                .CreateSpriteVisual();
-
-
-        purple.Size =
-            new Vector2(
-                64.0f,
-                64.0f);
-
-
-        purple.Offset =
-            new Vector3(
-                126.0f,
-                126.0f,
-                0.0f);
-
-
-        purple.Brush =
-            compositor
-                .CreateColorBrush(
-                    Color.FromArgb(
-                        255,
-                        202,
-                        80,
-                        255));
-
-
-        root.Children.InsertAtTop(
-            purple);
-
-
-        // Small white emitter proof.
-
-        SpriteVisual emitter =
-            compositor
-                .CreateSpriteVisual();
-
-
-        emitter.Size =
-            new Vector2(
-                12.0f,
-                12.0f);
-
-
-        emitter.Offset =
-            new Vector3(
-                152.0f,
-                152.0f,
-                0.0f);
-
-
-        emitter.Brush =
-            compositor
-                .CreateColorBrush(
-                    Color.FromArgb(
-                        255,
-                        245,
-                        253,
-                        255));
-
-
-        root.Children.InsertAtTop(
-            emitter);
-
-
-        // ---------------------------------------------------------------------
-        // SUPPORTED WINDOWS APP SDK HOSTING PATH
-        // ---------------------------------------------------------------------
-
-        Microsoft.UI.WindowId parentWindowId =
-            Win32Interop
-                .GetWindowIdFromWindow(
-                    parentWindow);
-
-
-        using ContentIsland island =
-            ContentIsland
-                .Create(
-                    root);
-
-
-        using DesktopChildSiteBridge bridge =
-            DesktopChildSiteBridge
-                .Create(
-                    compositor,
-                    parentWindowId);
-
-
-        bridge.Connect(
-            island);
-
-
-        island.RequestSize(
-            new Vector2(
-                ProbeSize,
-                ProbeSize));
-
-
-        bridge.MoveAndResize(
-            new RectInt32(
-                0,
-                0,
-                ProbeSize,
-                ProbeSize));
-
-
-        bridge.MoveInZOrderAtTop();
-
-
-        bridge.Show();
-
-
-        ShowWindow(
-            parentWindow,
-            5);
-
-
-        UpdateWindow(
-            parentWindow);
-
-
-        // Auto-close after 15 seconds so Windows Grandpa cannot collect pets.
-
-        SetTimer(
-            parentWindow,
-            new UIntPtr(
-                1),
-
-            15000,
-
-            IntPtr.Zero);
-
-
-        // ---------------------------------------------------------------------
-        // NATIVE MESSAGE LOOP
-        // ---------------------------------------------------------------------
-
-        while (true)
-        {
-            int result =
-                GetMessage(
-                    out NativeMessage message,
-                    IntPtr.Zero,
-                    0,
-                    0);
+            // -------------------------------------------------------------
+            // SYSTEM DISPATCHER QUEUE
+            //
+            // Windows.UI.Composition requires a DispatcherQueue on the
+            // thread that creates and owns the compositor.
+            //
+            // This follows Microsoft's Win32 Composition hosting pattern:
+            //
+            //     current Win32 thread
+            //         -> DispatcherQueue
+            //         -> Compositor
+            //         -> DesktopWindowTarget
+            // -------------------------------------------------------------
+
+            DispatcherQueueOptions queueOptions =
+                new()
+                {
+                    Size =
+                        Marshal.SizeOf<DispatcherQueueOptions>(),
+
+                    ThreadType =
+                        DispatcherQueueThreadType.Current,
+
+                    ApartmentType =
+                        DispatcherQueueApartmentType.Sta
+                };
+
+
+            int queueResult =
+                CreateDispatcherQueueController(
+                    queueOptions,
+                    out dispatcherQueueController);
+
+
+            Marshal.ThrowExceptionForHR(
+                queueResult);
 
 
             if (
-                result == 0)
-            {
-                break;
-            }
-
-
-            if (
-                result == -1)
+                dispatcherQueueController ==
+                IntPtr.Zero)
             {
                 throw new InvalidOperationException(
-                    $"GetMessage failed. Win32 error: {Marshal.GetLastWin32Error()}");
+                    "DispatcherQueueController was not created.");
             }
 
 
-            TranslateMessage(
-                ref message);
+            // -------------------------------------------------------------
+            // ORDINARY WIN32 WINDOW
+            //
+            // Deliberately normal and opaque.
+            //
+            // We first prove direct Composition rendering before adding any
+            // overlay/click-through styles.
+            // -------------------------------------------------------------
+
+            RegisterWindowClass();
 
 
-            DispatchMessage(
-                ref message);
+            IntPtr module =
+                GetModuleHandle(
+                    null);
+
+
+            IntPtr windowHandle =
+                CreateWindowEx(
+                    0,
+
+                    WindowClassName,
+
+                    "ARGUS DIRECT DESKTOP TARGET PROBE",
+
+                    WsOverlappedWindow |
+                    WsVisible,
+
+                    80,
+                    80,
+
+                    ProbeSize,
+                    ProbeSize,
+
+                    IntPtr.Zero,
+                    IntPtr.Zero,
+                    module,
+                    IntPtr.Zero);
+
+
+            if (
+                windowHandle ==
+                IntPtr.Zero)
+            {
+                throw new InvalidOperationException(
+                    $"CreateWindowEx failed. Win32 error: {Marshal.GetLastWin32Error()}");
+            }
+
+
+            // -------------------------------------------------------------
+            // SYSTEM COMPOSITION
+            // -------------------------------------------------------------
+
+            Compositor compositor =
+                new();
+
+
+            ContainerVisual root =
+                compositor
+                    .CreateContainerVisual();
+
+
+            // Fill the complete HWND client area.
+
+            root.RelativeSizeAdjustment =
+                Vector2.One;
+
+
+            // -------------------------------------------------------------
+            // DISTINCTIVE VISUAL PROOF
+            //
+            // If direct desktop hosting is alive, this should be impossible
+            // to mistake for the ordinary white Win32 window background.
+            // -------------------------------------------------------------
+
+            SpriteVisual cyan =
+                compositor
+                    .CreateSpriteVisual();
+
+
+            cyan.Size =
+                new Vector2(
+                    220.0f,
+                    220.0f);
+
+
+            cyan.Offset =
+                new Vector3(
+                    70.0f,
+                    60.0f,
+                    0.0f);
+
+
+            cyan.Brush =
+                compositor
+                    .CreateColorBrush(
+                        Color.FromArgb(
+                            255,
+                            26,
+                            225,
+                            255));
+
+
+            root.Children
+                .InsertAtTop(
+                    cyan);
+
+
+            SpriteVisual purple =
+                compositor
+                    .CreateSpriteVisual();
+
+
+            purple.Size =
+                new Vector2(
+                    90.0f,
+                    90.0f);
+
+
+            purple.Offset =
+                new Vector3(
+                    135.0f,
+                    125.0f,
+                    0.0f);
+
+
+            purple.Brush =
+                compositor
+                    .CreateColorBrush(
+                        Color.FromArgb(
+                            255,
+                            202,
+                            80,
+                            255));
+
+
+            root.Children
+                .InsertAtTop(
+                    purple);
+
+
+            SpriteVisual emitter =
+                compositor
+                    .CreateSpriteVisual();
+
+
+            emitter.Size =
+                new Vector2(
+                    18.0f,
+                    18.0f);
+
+
+            emitter.Offset =
+                new Vector3(
+                    171.0f,
+                    161.0f,
+                    0.0f);
+
+
+            emitter.Brush =
+                compositor
+                    .CreateColorBrush(
+                        Color.FromArgb(
+                            255,
+                            255,
+                            255,
+                            255));
+
+
+            root.Children
+                .InsertAtTop(
+                    emitter);
+
+
+            // Add movement too, so we prove live Composition rather than
+            // accidentally observing a static painted artifact.
+
+            Vector3KeyFrameAnimation movement =
+                compositor
+                    .CreateVector3KeyFrameAnimation();
+
+
+            movement.Duration =
+                TimeSpan.FromSeconds(
+                    1.8);
+
+
+            movement.IterationBehavior =
+                AnimationIterationBehavior.Forever;
+
+
+            movement.Direction =
+                AnimationDirection.Alternate;
+
+
+            movement.InsertKeyFrame(
+                0.0f,
+                new Vector3(
+                    135.0f,
+                    125.0f,
+                    0.0f));
+
+
+            movement.InsertKeyFrame(
+                1.0f,
+                new Vector3(
+                    175.0f,
+                    125.0f,
+                    0.0f));
+
+
+            purple.StartAnimation(
+                "Offset",
+                movement);
+
+
+            // -------------------------------------------------------------
+            // DIRECT HWND TARGET
+            //
+            // This is the entire point of the experiment.
+            //
+            // HWND
+            //   -> DesktopWindowTarget
+            //   -> Composition root
+            //
+            // There is NO ContentIsland.
+            // There is NO DesktopChildSiteBridge.
+            // -------------------------------------------------------------
+
+            ICompositorDesktopInterop desktopInterop =
+                compositor
+                    .As<ICompositorDesktopInterop>();
+
+
+            desktopInterop
+                .CreateDesktopWindowTarget(
+                    windowHandle,
+                    false,
+                    out IntPtr targetAbi);
+
+
+            if (
+                targetAbi ==
+                IntPtr.Zero)
+            {
+                throw new InvalidOperationException(
+                    "CreateDesktopWindowTarget returned a null target.");
+            }
+
+
+            DesktopWindowTarget target;
+
+
+            try
+            {
+                target =
+                    MarshalInspectable<DesktopWindowTarget>
+                        .FromAbi(
+                            targetAbi);
+            }
+            finally
+            {
+                // FromAbi creates the managed projection.
+                // Release the original ABI reference returned by COM.
+
+                Marshal.Release(
+                    targetAbi);
+            }
+
+
+            target.Root =
+                root;
+
+
+            ShowWindow(
+                windowHandle,
+                5);
+
+
+            UpdateWindow(
+                windowHandle);
+
+
+            // -------------------------------------------------------------
+            // NATIVE MESSAGE LOOP
+            //
+            // No timer this time.
+            //
+            // Close the ordinary probe window manually with its X button.
+            // This avoids the strange short lifetime seen in the previous
+            // attached-host experiments.
+            // -------------------------------------------------------------
+
+            while (true)
+            {
+                int result =
+                    GetMessage(
+                        out NativeMessage message,
+                        IntPtr.Zero,
+                        0,
+                        0);
+
+
+                if (
+                    result ==
+                    0)
+                {
+                    break;
+                }
+
+
+                if (
+                    result ==
+                    -1)
+                {
+                    throw new InvalidOperationException(
+                        $"GetMessage failed. Win32 error: {Marshal.GetLastWin32Error()}");
+                }
+
+
+                TranslateMessage(
+                    ref message);
+
+
+                DispatchMessage(
+                    ref message);
+            }
+
+
+            // Keep every Composition object alive until the window is gone.
+
+            GC.KeepAlive(
+                target);
+
+            GC.KeepAlive(
+                root);
+
+            GC.KeepAlive(
+                compositor);
         }
-
-
-        GC.KeepAlive(
-            bridge);
-
-        GC.KeepAlive(
-            island);
-
-        GC.KeepAlive(
-            compositor);
-
-        GC.KeepAlive(
-            dispatcherController);
+        finally
+        {
+            if (
+                dispatcherQueueController !=
+                IntPtr.Zero)
+            {
+                Marshal.Release(
+                    dispatcherQueueController);
+            }
+        }
 
 
         Environment.Exit(
@@ -411,8 +505,8 @@ internal sealed class NativeCompositionProbe
                 null);
 
 
-        var windowClass =
-            new WindowClassEx
+        WindowClassEx windowClass =
+            new()
             {
                 Size =
                     (uint)Marshal.SizeOf<WindowClassEx>(),
@@ -430,9 +524,10 @@ internal sealed class NativeCompositionProbe
                         new IntPtr(
                             32512)),
 
-                // No GDI background.
+                // WHITE_BRUSH
                 BackgroundBrush =
-                    IntPtr.Zero,
+                    GetStockObject(
+                        0),
 
                 ClassName =
                     WindowClassName
@@ -445,20 +540,24 @@ internal sealed class NativeCompositionProbe
 
 
         if (
-            atom == 0)
+            atom !=
+            0)
         {
-            int error =
-                Marshal.GetLastWin32Error();
+            return;
+        }
 
 
-            // ERROR_CLASS_ALREADY_EXISTS
-            if (
-                error !=
-                1410)
-            {
-                throw new InvalidOperationException(
-                    $"RegisterClassEx failed. Win32 error: {error}");
-            }
+        int error =
+            Marshal.GetLastWin32Error();
+
+
+        // ERROR_CLASS_ALREADY_EXISTS
+        if (
+            error !=
+            1410)
+        {
+            throw new InvalidOperationException(
+                $"RegisterClassEx failed. Win32 error: {error}");
         }
     }
 
@@ -466,41 +565,102 @@ internal sealed class NativeCompositionProbe
     private static IntPtr WindowProcedureRouter(
         IntPtr windowHandle,
         uint message,
-        IntPtr wParam,
-        IntPtr lParam)
+        IntPtr wordParameter,
+        IntPtr longParameter)
     {
-        switch (message)
+        if (
+            message ==
+            WmDestroy)
         {
-            case WmEraseBackground:
-
-                // Parent shell itself paints absolutely nothing.
-                return new IntPtr(
-                    1);
+            PostQuitMessage(
+                0);
 
 
-            case WmTimer:
-
-                DestroyWindow(
-                    windowHandle);
-
-                return IntPtr.Zero;
-
-
-            case WmDestroy:
-
-                PostQuitMessage(
-                    0);
-
-                return IntPtr.Zero;
+            return IntPtr.Zero;
         }
 
 
         return DefWindowProc(
             windowHandle,
             message,
-            wParam,
-            lParam);
+            wordParameter,
+            longParameter);
     }
+
+
+    // =========================================================================
+    // COMPOSITION INTEROP
+    // =========================================================================
+
+    [ComImport]
+    [Guid(
+        "29E691FA-4567-4DCA-B319-D0F207EB6807")]
+    [InterfaceType(
+        ComInterfaceType.InterfaceIsIUnknown)]
+    private interface ICompositorDesktopInterop
+    {
+        void CreateDesktopWindowTarget(
+            IntPtr hwndTarget,
+
+            [MarshalAs(
+                UnmanagedType.Bool)]
+            bool isTopmost,
+
+            out IntPtr result);
+    }
+
+
+    // =========================================================================
+    // DISPATCHER QUEUE INTEROP
+    // =========================================================================
+
+    private enum DispatcherQueueThreadType
+    {
+        Dedicated =
+            1,
+
+        Current =
+            2
+    }
+
+
+    private enum DispatcherQueueApartmentType
+    {
+        None =
+            0,
+
+        Asta =
+            1,
+
+        Sta =
+            2
+    }
+
+
+    [StructLayout(
+        LayoutKind.Sequential)]
+    private struct DispatcherQueueOptions
+    {
+        public int Size;
+
+
+        [MarshalAs(
+            UnmanagedType.I4)]
+        public DispatcherQueueThreadType ThreadType;
+
+
+        [MarshalAs(
+            UnmanagedType.I4)]
+        public DispatcherQueueApartmentType ApartmentType;
+    }
+
+
+    [DllImport(
+        "CoreMessaging.dll",
+        EntryPoint = "CreateDispatcherQueueController")]
+    private static extern int CreateDispatcherQueueController(
+        DispatcherQueueOptions options,
+        out IntPtr dispatcherQueueController);
 
 
     // =========================================================================
@@ -512,8 +672,8 @@ internal sealed class NativeCompositionProbe
     private delegate IntPtr WindowProcedure(
         IntPtr windowHandle,
         uint message,
-        IntPtr wParam,
-        IntPtr lParam);
+        IntPtr wordParameter,
+        IntPtr longParameter);
 
 
     [StructLayout(
@@ -534,9 +694,9 @@ internal sealed class NativeCompositionProbe
 
         public uint Message;
 
-        public UIntPtr WParam;
+        public UIntPtr WordParameter;
 
-        public IntPtr LParam;
+        public IntPtr LongParameter;
 
         public uint Time;
 
@@ -557,9 +717,9 @@ internal sealed class NativeCompositionProbe
 
         public IntPtr WindowProcedure;
 
-        public int ClassExtraBytes;
+        public int ClassExtra;
 
-        public int WindowExtraBytes;
+        public int WindowExtra;
 
         public IntPtr Instance;
 
@@ -569,13 +729,9 @@ internal sealed class NativeCompositionProbe
 
         public IntPtr BackgroundBrush;
 
-        [MarshalAs(
-            UnmanagedType.LPWStr)]
         public string? MenuName;
 
-        [MarshalAs(
-            UnmanagedType.LPWStr)]
-        public string ClassName;
+        public string? ClassName;
 
         public IntPtr SmallIcon;
     }
@@ -586,6 +742,12 @@ internal sealed class NativeCompositionProbe
         CharSet = CharSet.Unicode)]
     private static extern IntPtr GetModuleHandle(
         string? moduleName);
+
+
+    [DllImport(
+        "gdi32.dll")]
+    private static extern IntPtr GetStockObject(
+        int objectIndex);
 
 
     [DllImport(
@@ -610,7 +772,7 @@ internal sealed class NativeCompositionProbe
         int y,
         int width,
         int height,
-        IntPtr parent,
+        IntPtr parentWindow,
         IntPtr menu,
         IntPtr instance,
         IntPtr parameter);
@@ -634,21 +796,13 @@ internal sealed class NativeCompositionProbe
 
 
     [DllImport(
-        "user32.dll")]
-    [return: MarshalAs(
-        UnmanagedType.Bool)]
-    private static extern bool DestroyWindow(
-        IntPtr windowHandle);
-
-
-    [DllImport(
         "user32.dll",
         EntryPoint = "DefWindowProcW")]
     private static extern IntPtr DefWindowProc(
         IntPtr windowHandle,
         uint message,
-        IntPtr wParam,
-        IntPtr lParam);
+        IntPtr wordParameter,
+        IntPtr longParameter);
 
 
     [DllImport(
@@ -688,13 +842,4 @@ internal sealed class NativeCompositionProbe
         "user32.dll")]
     private static extern void PostQuitMessage(
         int exitCode);
-
-
-    [DllImport(
-        "user32.dll")]
-    private static extern UIntPtr SetTimer(
-        IntPtr windowHandle,
-        UIntPtr timerId,
-        uint intervalMilliseconds,
-        IntPtr timerProcedure);
 }
