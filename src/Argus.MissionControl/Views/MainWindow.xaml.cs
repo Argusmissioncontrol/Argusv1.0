@@ -1065,6 +1065,8 @@ _eliteStatusReader.ReadCurrent();
         }
         DiagnoseFreshBiologicalSurvey(
             observations);
+        DiagnoseSystemBiologicalSurvey(
+observations);
 
         if (_previousEliteStatus is not null &&
      currentEliteStatus is not null)
