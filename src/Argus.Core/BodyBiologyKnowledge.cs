@@ -48,12 +48,13 @@ public sealed record BodyBiologyKnowledge(
     string BodyName,
     int? BiologicalSignalCount,
     DateTimeOffset? BiologicalSignalObservedAtUtc,
+    DateTimeOffset? BiologicalSignalChangedAtUtc,
     IReadOnlyList<SurveyedBiologicalGenus> SurveyedGenuses,
-    DateTimeOffset? SurveyedGenusesObservedAtUtc)
+    DateTimeOffset? SurveyedGenusesObservedAtUtc,
+    DateTimeOffset? SurveyedGenusesChangedAtUtc)
 {
     public bool HasBiologicalSignalEvidence =>
         BiologicalSignalCount.HasValue;
-
 
     public bool HasSurveyedGenusEvidence =>
         SurveyedGenuses.Count > 0;

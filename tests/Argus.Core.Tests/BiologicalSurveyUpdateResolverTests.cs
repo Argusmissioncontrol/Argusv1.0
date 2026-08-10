@@ -239,6 +239,376 @@ public sealed class BiologicalSurveyUpdateResolverTests
             updates);
     }
 
+    [Fact]
+    public void Resolve_ReemittedIdenticalSaaSignalsProducesNoUpdate()
+    {
+        const string originalEvidence =
+            """
+        {
+            "timestamp":"2026-08-10T12:00:00Z",
+            "event":"SAASignalsFound",
+            "BodyName":"Wregoe NX-E c26-5 1 f",
+            "SystemAddress":1458376676066,
+            "BodyID":15,
+            "Signals":[
+                {
+                    "Type":"$SAA_SignalType_Biological;",
+                    "Count":4
+                }
+            ],
+            "Genuses":[
+                {
+                    "Genus":"$Codex_Ent_Bacterial_Genus_Name;",
+                    "Genus_Localised":"Bacterium"
+                },
+                {
+                    "Genus":"$Codex_Ent_Stratum_Genus_Name;",
+                    "Genus_Localised":"Stratum"
+                },
+                {
+                    "Genus":"$Codex_Ent_Tubus_Genus_Name;",
+                    "Genus_Localised":"Tubus"
+                },
+                {
+                    "Genus":"$Codex_Ent_Tussocks_Genus_Name;",
+                    "Genus_Localised":"Tussock"
+                }
+            ]
+        }
+        """;
+
+        const string repeatedEvidence =
+            """
+        {
+            "timestamp":"2026-08-10T12:10:00Z",
+            "event":"SAASignalsFound",
+            "BodyName":"Wregoe NX-E c26-5 1 f",
+            "SystemAddress":1458376676066,
+            "BodyID":15,
+            "Signals":[
+                {
+                    "Type":"$SAA_SignalType_Biological;",
+                    "Count":4
+                }
+            ],
+            "Genuses":[
+                {
+                    "Genus":"$Codex_Ent_Bacterial_Genus_Name;",
+                    "Genus_Localised":"Bacterium"
+                },
+                {
+                    "Genus":"$Codex_Ent_Stratum_Genus_Name;",
+                    "Genus_Localised":"Stratum"
+                },
+                {
+                    "Genus":"$Codex_Ent_Tubus_Genus_Name;",
+                    "Genus_Localised":"Tubus"
+                },
+                {
+                    "Genus":"$Codex_Ent_Tussocks_Genus_Name;",
+                    "Genus_Localised":"Tussock"
+                }
+            ]
+        }
+        """;
+
+
+        var knowledge =
+            new BiologicalSurveyKnowledge();
+
+        knowledge.Observe(
+            new[]
+            {
+            originalEvidence,
+            repeatedEvidence
+            });
+
+
+        var repeatedObservation =
+            new Observation(
+                EventName:
+                    "SAASignalsFound",
+                Timestamp:
+                    DateTimeOffset.Parse(
+                        "2026-08-10T12:10:00Z"),
+                RawData:
+                    repeatedEvidence);
+
+
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding> updates =
+            new BiologicalSurveyUpdateResolver()
+                .Resolve(
+                    new[]
+                    {
+                    repeatedObservation
+                    },
+                    knowledge);
+
+
+        Assert.Empty(
+            updates);
+    }
+    [Fact]
+    public void Resolve_NewerChangedSaaSignalsProducesUpdate()
+    {
+        const string originalEvidence =
+            """
+        {
+            "timestamp":"2026-08-10T12:00:00Z",
+            "event":"SAASignalsFound",
+            "BodyName":"Test Body",
+            "SystemAddress":1458376676066,
+            "BodyID":15,
+            "Signals":[
+                {
+                    "Type":"$SAA_SignalType_Biological;",
+                    "Count":2
+                }
+            ],
+            "Genuses":[
+                {
+                    "Genus":"$Codex_Ent_Bacterial_Genus_Name;",
+                    "Genus_Localised":"Bacterium"
+                }
+            ]
+        }
+        """;
+
+        const string changedEvidence =
+            """
+        {
+            "timestamp":"2026-08-10T12:10:00Z",
+            "event":"SAASignalsFound",
+            "BodyName":"Test Body",
+            "SystemAddress":1458376676066,
+            "BodyID":15,
+            "Signals":[
+                {
+                    "Type":"$SAA_SignalType_Biological;",
+                    "Count":2
+                }
+            ],
+            "Genuses":[
+                {
+                    "Genus":"$Codex_Ent_Bacterial_Genus_Name;",
+                    "Genus_Localised":"Bacterium"
+                },
+                {
+                    "Genus":"$Codex_Ent_Tubus_Genus_Name;",
+                    "Genus_Localised":"Tubus"
+                }
+            ]
+        }
+        """;
+
+
+        var knowledge =
+            new BiologicalSurveyKnowledge();
+
+        knowledge.Observe(
+            new[]
+            {
+            originalEvidence,
+            changedEvidence
+            });
+
+
+        var changedObservation =
+            new Observation(
+                EventName:
+                    "SAASignalsFound",
+                Timestamp:
+                    DateTimeOffset.Parse(
+                        "2026-08-10T12:10:00Z"),
+                RawData:
+                    changedEvidence);
+
+
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding> updates =
+            new BiologicalSurveyUpdateResolver()
+                .Resolve(
+                    new[]
+                    {
+                    changedObservation
+                    },
+                    knowledge);
+
+
+        BiologicalSurveyUpdateUnderstanding update =
+            Assert.Single(
+                updates);
+
+        Assert.Equal(
+            BiologicalSurveyUpdateKind.SurveyedGenusesConfirmed,
+            update.Kind);
+
+        Assert.Equal(
+            2,
+            update.SurveyedGenuses.Count);
+
+        Assert.Contains(
+            update.SurveyedGenuses,
+            genus =>
+                genus.GenusType ==
+                ExobiologyGenus.Tubus);
+    }
+
+    [Fact]
+    public void Resolve_ReemittedIdenticalFssBodySignalsProducesNoUpdate()
+    {
+        const string originalEvidence =
+            """
+        {
+            "timestamp":"2026-08-10T12:00:00Z",
+            "event":"FSSBodySignals",
+            "BodyName":"Test Body",
+            "BodyID":15,
+            "SystemAddress":1458376676066,
+            "Signals":[
+                {
+                    "Type":"$SAA_SignalType_Biological;",
+                    "Count":4
+                }
+            ]
+        }
+        """;
+
+        const string repeatedEvidence =
+            """
+        {
+            "timestamp":"2026-08-10T12:10:00Z",
+            "event":"FSSBodySignals",
+            "BodyName":"Test Body",
+            "BodyID":15,
+            "SystemAddress":1458376676066,
+            "Signals":[
+                {
+                    "Type":"$SAA_SignalType_Biological;",
+                    "Count":4
+                }
+            ]
+        }
+        """;
+
+
+        var knowledge =
+            new BiologicalSurveyKnowledge();
+
+        knowledge.Observe(
+            new[]
+            {
+            originalEvidence,
+            repeatedEvidence
+            });
+
+
+        var repeatedObservation =
+            new Observation(
+                EventName:
+                    "FSSBodySignals",
+                Timestamp:
+                    DateTimeOffset.Parse(
+                        "2026-08-10T12:10:00Z"),
+                RawData:
+                    repeatedEvidence);
+
+
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding> updates =
+            new BiologicalSurveyUpdateResolver()
+                .Resolve(
+                    new[]
+                    {
+                    repeatedObservation
+                    },
+                    knowledge);
+
+
+        Assert.Empty(
+            updates);
+    }
+
+    [Fact]
+    public void Resolve_NewerChangedFssBodySignalsProducesUpdate()
+    {
+        const string originalEvidence =
+            """
+        {
+            "timestamp":"2026-08-10T12:00:00Z",
+            "event":"FSSBodySignals",
+            "BodyName":"Test Body",
+            "BodyID":15,
+            "SystemAddress":1458376676066,
+            "Signals":[
+                {
+                    "Type":"$SAA_SignalType_Biological;",
+                    "Count":2
+                }
+            ]
+        }
+        """;
+
+        const string changedEvidence =
+            """
+        {
+            "timestamp":"2026-08-10T12:10:00Z",
+            "event":"FSSBodySignals",
+            "BodyName":"Test Body",
+            "BodyID":15,
+            "SystemAddress":1458376676066,
+            "Signals":[
+                {
+                    "Type":"$SAA_SignalType_Biological;",
+                    "Count":4
+                }
+            ]
+        }
+        """;
+
+
+        var knowledge =
+            new BiologicalSurveyKnowledge();
+
+        knowledge.Observe(
+            new[]
+            {
+            originalEvidence,
+            changedEvidence
+            });
+
+
+        var changedObservation =
+            new Observation(
+                EventName:
+                    "FSSBodySignals",
+                Timestamp:
+                    DateTimeOffset.Parse(
+                        "2026-08-10T12:10:00Z"),
+                RawData:
+                    changedEvidence);
+
+
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding> updates =
+            new BiologicalSurveyUpdateResolver()
+                .Resolve(
+                    new[]
+                    {
+                    changedObservation
+                    },
+                    knowledge);
+
+
+        BiologicalSurveyUpdateUnderstanding update =
+            Assert.Single(
+                updates);
+
+        Assert.Equal(
+            BiologicalSurveyUpdateKind.BiologicalSignalsObserved,
+            update.Kind);
+
+        Assert.Equal(
+            4,
+            update.BiologicalSignalCount);
+    }
 
     [Fact]
     public void Resolve_OlderObservationCannotNarrateNewerKnowledgeAsFresh()

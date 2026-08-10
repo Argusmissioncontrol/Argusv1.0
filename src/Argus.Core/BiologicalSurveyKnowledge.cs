@@ -263,14 +263,16 @@ public sealed class BiologicalSurveyKnowledge
                 out BodyBiologyKnowledge? existing))
         {
             existing =
-                new BodyBiologyKnowledge(
-                    key,
-                    CommanderBriefing.Unknown,
-                    BiologicalSignalCount: null,
-                    BiologicalSignalObservedAtUtc: null,
-                    SurveyedGenuses:
-                        Array.Empty<SurveyedBiologicalGenus>(),
-                    SurveyedGenusesObservedAtUtc: null);
+    new BodyBiologyKnowledge(
+        key,
+        CommanderBriefing.Unknown,
+        BiologicalSignalCount: null,
+        BiologicalSignalObservedAtUtc: null,
+        BiologicalSignalChangedAtUtc: null,
+        SurveyedGenuses:
+            Array.Empty<SurveyedBiologicalGenus>(),
+        SurveyedGenusesObservedAtUtc: null,
+        SurveyedGenusesChangedAtUtc: null);
         }
 
 
@@ -289,7 +291,20 @@ public sealed class BiologicalSurveyKnowledge
                 existing.SurveyedGenusesObservedAtUtc,
                 surveyedGenusesObservedAtUtc);
 
+        bool signalMeaningChanged =
+            replaceSignal &&
+            (
+                !existing.BiologicalSignalCount.HasValue ||
+                existing.BiologicalSignalCount.Value !=
+                    biologicalSignalCount!.Value
+            );
 
+
+        bool genusMeaningChanged =
+            replaceGenuses &&
+            !HaveSameGenuses(
+                existing.SurveyedGenuses,
+                surveyedGenuses!);
         int? resolvedSignalCount =
             replaceSignal
                 ? biologicalSignalCount
@@ -301,6 +316,10 @@ public sealed class BiologicalSurveyKnowledge
                 ? biologicalSignalObservedAtUtc
                 : existing.BiologicalSignalObservedAtUtc;
 
+        DateTimeOffset? resolvedSignalChangedAtUtc =
+            signalMeaningChanged
+                ? biologicalSignalObservedAtUtc
+                : existing.BiologicalSignalChangedAtUtc;
 
         IReadOnlyList<SurveyedBiologicalGenus> resolvedGenuses =
             replaceGenuses
@@ -312,6 +331,11 @@ public sealed class BiologicalSurveyKnowledge
             replaceGenuses
                 ? surveyedGenusesObservedAtUtc
                 : existing.SurveyedGenusesObservedAtUtc;
+
+        DateTimeOffset? resolvedGenusesChangedAtUtc =
+genusMeaningChanged
+? surveyedGenusesObservedAtUtc
+: existing.SurveyedGenusesChangedAtUtc;
 
 
         bool incomingEvidenceAccepted =
@@ -336,13 +360,15 @@ public sealed class BiologicalSurveyKnowledge
 
 
         _bodies[key] =
-            new BodyBiologyKnowledge(
-                key,
-                resolvedBodyName,
-                resolvedSignalCount,
-                resolvedSignalObservedAtUtc,
-                resolvedGenuses,
-                resolvedGenusesObservedAtUtc);
+    new BodyBiologyKnowledge(
+        key,
+        resolvedBodyName,
+        resolvedSignalCount,
+        resolvedSignalObservedAtUtc,
+        resolvedSignalChangedAtUtc,
+        resolvedGenuses,
+        resolvedGenusesObservedAtUtc,
+        resolvedGenusesChangedAtUtc);
     }
 
 
@@ -357,6 +383,44 @@ public sealed class BiologicalSurveyKnowledge
     ///
     /// Equal timestamps are safe to replay idempotently.
     /// </summary>
+    private static bool HaveSameGenuses(
+     IReadOnlyList<SurveyedBiologicalGenus> left,
+     IReadOnlyList<SurveyedBiologicalGenus> right)
+    {
+        if (left.Count != right.Count)
+        {
+            return false;
+        }
+
+
+        var leftIdentities =
+            new HashSet<string>(
+                left.Select(
+                    genus =>
+                        genus.GenusId != CommanderBriefing.Unknown
+                            ? "id:" + genus.GenusId
+                            : "name:" + genus.Genus),
+                StringComparer.Ordinal);
+
+
+        foreach (SurveyedBiologicalGenus genus in right)
+        {
+            string identity =
+                genus.GenusId != CommanderBriefing.Unknown
+                    ? "id:" + genus.GenusId
+                    : "name:" + genus.Genus;
+
+
+            if (!leftIdentities.Contains(
+                    identity))
+            {
+                return false;
+            }
+        }
+
+
+        return true;
+    }
     private static bool ShouldAccept(
         bool existingFactPresent,
         DateTimeOffset? existingObservedAtUtc,

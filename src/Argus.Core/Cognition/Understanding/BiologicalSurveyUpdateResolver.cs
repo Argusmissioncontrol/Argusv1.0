@@ -100,6 +100,12 @@ public sealed class BiologicalSurveyUpdateResolver
                         .HasValue ||
                     bodyKnowledge
                         .BiologicalSignalObservedAtUtc
+                        .Value != observedAtUtc ||
+                    !bodyKnowledge
+                        .BiologicalSignalChangedAtUtc
+                        .HasValue ||
+                    bodyKnowledge
+                        .BiologicalSignalChangedAtUtc
                         .Value != observedAtUtc
                 )
                 {
@@ -117,15 +123,24 @@ public sealed class BiologicalSurveyUpdateResolver
             }
 
 
+
+
+
             if (
-                !bodyKnowledge.HasSurveyedGenusEvidence ||
-                !bodyKnowledge
-                    .SurveyedGenusesObservedAtUtc
-                    .HasValue ||
-                bodyKnowledge
-                    .SurveyedGenusesObservedAtUtc
-                    .Value != observedAtUtc
-            )
+         !bodyKnowledge.HasSurveyedGenusEvidence ||
+         !bodyKnowledge
+             .SurveyedGenusesObservedAtUtc
+             .HasValue ||
+         bodyKnowledge
+             .SurveyedGenusesObservedAtUtc
+             .Value != observedAtUtc ||
+         !bodyKnowledge
+             .SurveyedGenusesChangedAtUtc
+             .HasValue ||
+         bodyKnowledge
+             .SurveyedGenusesChangedAtUtc
+             .Value != observedAtUtc
+     )
             {
                 continue;
             }
