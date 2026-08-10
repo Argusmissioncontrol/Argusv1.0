@@ -12,6 +12,9 @@ public class CommanderBriefingService
         new();
 
     private readonly BiologicalSurveyKnowledge _biologicalSurveyKnowledge =
+      new();
+
+    private readonly SystemSurveyKnowledge _systemSurveyKnowledge =
         new();
 
     private readonly OrganicSaleKnowledge _organicSaleKnowledge =
@@ -48,6 +51,16 @@ public class CommanderBriefingService
     /// </summary>
     public BiologicalSurveyKnowledge BiologicalSurvey =>
         _biologicalSurveyKnowledge;
+    /// <summary>
+    /// Accumulated system-level survey completion Knowledge.
+    ///
+    /// FSSAllBodiesFound establishes authoritative system-completion evidence.
+    ///
+    /// This is deliberately separate from biological body Knowledge because
+    /// system completion is not itself a biological fact.
+    /// </summary>
+    public SystemSurveyKnowledge SystemSurvey =>
+        _systemSurveyKnowledge;
 
 
     /// <summary>
@@ -77,7 +90,18 @@ public class CommanderBriefingService
         _biologicalSurveyKnowledge.Observe(
             journalLines);
     }
-
+    /// <summary>
+    /// Recover system-level survey completion Knowledge from available
+    /// historical Frontier journal evidence.
+    ///
+    /// This does not mutate CommanderState.
+    /// </summary>
+    public void RecoverSystemSurvey(
+        IEnumerable<string> journalLines)
+    {
+        _systemSurveyKnowledge.Observe(
+            journalLines);
+    }
 
     /// <summary>
     /// Operation CODEX V:
@@ -112,6 +136,9 @@ public class CommanderBriefingService
         // Replaying overlapping history is safe and idempotent.
 
         _biologicalSurveyKnowledge.Observe(
+    history);
+
+        _systemSurveyKnowledge.Observe(
             history);
 
         _organicSaleKnowledge.Observe(
