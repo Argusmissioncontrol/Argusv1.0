@@ -23,6 +23,14 @@ Repository root:
 Branch:
 
 `feature/argus-core`
+Current repository checkpoint:
+
+`797beca - docs: define biological survey evaluation theory`
+
+Latest accepted documentation checkpoints also include:
+
+- `bd44a8c - docs: define commander experience ledger`
+- `797beca - docs: define biological survey evaluation theory`
 
 Latest functional code checkpoint at this handover:
 
@@ -80,11 +88,7 @@ Model last.
 
 Status:
 
-**IMPLEMENTED / REGRESSION TESTED / CROSS-BUILD VERIFIED**
-
-Windows Eye live acceptance:
-
-**PENDING**
+**IMPLEMENTED / REGRESSION TESTED / CROSS-BUILD VERIFIED / LIVE FIELD ACCEPTED**
 
 ARGUS now distinguishes authoritative remembered unfinished exobiology progress
 from process-local freshness.
@@ -93,22 +97,24 @@ Current initial freshness lease:
 
 **10 minutes**
 
-This is Context/presentation tuning, not Elite Dangerous game truth.
+This remains Context / presentation tuning.
+
+It is not Elite Dangerous game truth.
 
 Established semantics:
 
 - remembered unfinished progress after restart begins Dormant;
 - fresh `ScanOrganic` evidence makes retained progress Fresh;
-- after the lease expires without newer `ScanOrganic` evidence, retained progress
-  becomes Dormant;
-- Dormant retains the same 1 / 3 or 2 / 3 geometry;
-- dormant presentation reduces biological-green semantic energy so the Eye's
-  cyan mechanical geometry becomes dominant;
-- later fresh `ScanOrganic:Sample` reactivates Fresh presentation and preserves
-  valid progression;
+- after the lease expires without newer `ScanOrganic` evidence, retained
+  progress becomes Dormant;
+- Dormant retains the same 1 / 3 or 2 / 3 stage geometry;
+- dormant presentation subdues biological-green semantic energy so cyan
+  mechanical geometry becomes dominant;
+- later fresh `ScanOrganic:Sample` reactivates Fresh presentation while
+  preserving valid progression;
 - later fresh `ScanOrganic:Log` establishes a new 1 / 3 cycle;
 - replayed older evidence cannot rearm the lease;
-- death / completed progress still clear unfinished progress authoritatively;
+- completed progress clears retained unfinished presentation;
 - timer expiry never mutates Commander State or Knowledge and never proves the
   Genetic Sampler is empty.
 
@@ -124,24 +130,51 @@ Eye host
     ->
 Composition renderer
 
-Current automated evidence:
+Automated evidence at the functional checkpoint:
 
-- Core: 266 / 266;
-- Mission Control cross-build: GREEN.
+- Core regression suite: 266 / 266;
+- Mission Control Windows-targeted cross-build from Linux Codespaces: GREEN.
 
-Still required on Windows:
+## Live field acceptance - 2026-08-10
 
-- full solution build;
-- Eye runtime/visual acceptance;
-- fresh 1 / 3;
-- fresh 2 / 3;
-- lease expiry -> dormant retained geometry;
-- dormant -> fresh reactivation;
-- restart -> dormant retained progress;
-- death -> authoritative clear;
-- visual tuning if dormant opacity is too strong or too weak.
+Live Windows / Elite testing confirmed:
 
-Do not begin another implementation path until this acceptance gate is closed.
+- ARGUS startup with remembered unfinished 1 / 3 progress began Dormant;
+- Dormant retained progress remained visibly present rather than being cleared;
+- a valid later `ScanOrganic:Sample` progressed Dormant 1 / 3 to Fresh 2 / 3;
+- a valid later `ScanOrganic:Analyse` completed 3 / 3 normally;
+- completion cleared retained unfinished rings without dormant leftovers;
+- a fresh new `ScanOrganic:Log` established Fresh 1 / 3;
+- more than the 10-minute lease elapsed without newer ScanOrganic evidence;
+- authoritative 1 / 3 progress remained unchanged while presentation became
+  Dormant;
+- the same retained stage geometry remained visible after expiry;
+- a later valid `ScanOrganic:Sample` reactivated Dormant 1 / 3 to Fresh 2 / 3;
+- the Fresh / Dormant visual distinction was clearly readable in live use;
+- current dormant visual tuning is accepted and does not require adjustment.
+
+The live presentation therefore demonstrated the intended rule:
+
+remembered unfinished progress
+    !=
+current active sampling
+
+and:
+
+Dormant
+    !=
+sampler empty
+
+## Death acceptance
+
+The existing SECOND CHANCE death invalidation path remains regression-covered.
+
+Live destructive death testing was intentionally deferred because the Commander
+was carrying unsold deep-space exobiology data.
+
+Do not manufacture a high-risk live test merely to satisfy a checkbox.
+
+Death remains authoritative invalidation when legitimate evidence occurs.
 
 ---
 
@@ -364,6 +397,126 @@ Timer expiry must never manufacture:
 Exact timeout and dormant visual treatment require field tuning.
 
 ---
+# System Biological Survey Evaluation Evidence
+
+Status:
+
+**PRACTICALLY CONFIRMED / IMPLEMENTATION NOT YET STARTED**
+
+Live Elite testing on 2026-08-10 confirmed the telemetry assumptions behind the
+accepted System Biological Survey Evaluation theory.
+
+## Partial-system biological evidence
+
+In:
+
+`Wregoe HX-M b51-0`
+
+Frontier emitted:
+
+`12:15:20Z - FSSBodySignals`
+
+for:
+
+`Wregoe HX-M b51-0 7 a`
+
+with:
+
+- `SystemAddress = 671493334457`
+- `BodyID = 12`
+- Biological signal count = 2
+
+The Commander deliberately stopped the FSS before completing the system.
+
+At that point no `FSSAllBodiesFound` had yet occurred for the system.
+
+This proves:
+
+body-level biological survey knowledge
+    can exist
+without
+whole-system FSS completion
+
+ARGUS must therefore never require `FSSAllBodiesFound` before reasoning about an
+already-known biological body.
+
+## Whole-system completion
+
+The same system was later completed.
+
+Frontier emitted:
+
+`12:20:35Z - FSSAllBodiesFound`
+
+with:
+
+- `SystemAddress = 671493334457`
+- `Count = 19`
+
+The biological body had therefore been known more than five minutes before
+whole-system completion.
+
+This supports:
+
+`FSSAllBodiesFound`
+    ->
+whole-system evaluation boundary
+
+but NOT:
+
+`FSSAllBodiesFound`
+    ->
+prerequisite for body-level cognition
+
+A separate no-biology full-system case was also observed in:
+
+`Wregoe WE-K b52-0`
+
+where `FSSAllBodiesFound` reported 10 bodies and no biological body evidence had
+been observed.
+
+Future biological system evaluation should therefore produce silence when the
+completed system contains no known biological interest.
+
+## Event novelty is not semantic novelty
+
+Live testing also demonstrated that Frontier may re-emit survey information.
+
+Observed examples include:
+
+- identical `SAASignalsFound` knowledge being emitted again for an already-known
+  body;
+- repeated `FSSAllBodiesFound` for the same already-complete system;
+- repeated `SAASignalsFound` during autonomous ship movement where
+  `Liftoff` / `Touchdown` carried `PlayerControlled=false`;
+- repeated `SAASignalsFound` again while approaching a previously surveyed
+  body.
+
+Therefore:
+
+fresh journal event
+    !=
+newly learned survey meaning
+
+Future survey cognition must compare incoming evidence with existing Knowledge.
+
+Unchanged body signal count, unchanged genus identities or an already-known
+system-complete fact must not independently retrigger:
+
+- curiosity;
+- recommendation;
+- clarification;
+- acknowledgement;
+- repeated communication.
+
+`PlayerControlled=false` is useful supporting context for autonomous ship
+movement.
+
+It must not become a rule that blindly ignores survey evidence.
+
+Semantic novelty remains the authoritative gate.
+
+---
 
 # Broader Survey Knowledge
 
@@ -494,163 +647,116 @@ evidence explicitly establishes otherwise.
 
 # Exact Immediate Continuation Point
 
-The retained exobiology presentation freshness feature has now completed every
-engineering gate available in Linux Codespaces.
+Retained exobiology presentation freshness has completed its practical acceptance
+gate.
 
-Current functional checkpoint:
+Status:
 
-`f0ea758 - feat: add retained exobiology freshness presentation`
+**IMPLEMENTED / REGRESSION TESTED / CROSS-BUILD VERIFIED / LIVE FIELD ACCEPTED**
 
-Current automated evidence:
+The 2026-08-10 Elite field session confirmed:
 
-- Core regression suite: 266 / 266;
-- Mission Control Windows-targeted cross-build from Linux Codespaces: GREEN;
-- repository feature checkpoint committed and pushed.
+- remembered unfinished 1 / 3 progress begins Dormant after ARGUS restart;
+- Dormant progress remains visible without pretending sampling is active;
+- a later valid `ScanOrganic:Sample` restores Fresh presentation and progresses
+  correctly to 2 / 3;
+- valid `ScanOrganic:Analyse` completes 3 / 3 and clears retained unfinished
+  presentation;
+- a fresh new-organism `ScanOrganic:Log` establishes a new Fresh 1 / 3 cycle;
+- the 10-minute freshness lease expires to Dormant without changing
+  authoritative State or Knowledge;
+- a later valid sample reactivates Dormant progress to Fresh;
+- the accepted Fresh / Dormant visual distinction is readable in live use.
 
-Do NOT begin another implementation path yet.
+Live destructive death testing remains intentionally deferred because the
+Commander was carrying unsold deep-space exobiology data.
 
-The remaining work is a bounded Windows / Elite acceptance gate.
+The existing death invalidation path remains regression-covered.
 
-On the next home-machine session:
+Do not manufacture a destructive live scenario merely to satisfy that checkbox.
 
-1. synchronize `feature/argus-core`;
-2. build the full Windows solution;
-3. run the Core regression suite and expect 266 / 266;
-4. launch ARGUS / Composition Eye;
-5. complete the retained-progress live acceptance scenarios below.
+The separate startup-on-surface body restoration retest also remains pending
+because Elite restored the Commander in orbit after the observed crash rather
+than restoring the on-foot surface state.
 
-Required acceptance:
+Neither item blocks the next cognitive implementation path.
 
-## Fresh 1 / 3
+---
 
-Create a fresh `ScanOrganic:Log`.
+## Current cognitive continuation
 
-Expected:
+The next accepted engineering direction is:
 
-- authoritative progress is 1 / 3;
-- outer retained process ring is visible;
-- retained presentation is Fresh;
-- biological-green semantic energy is normal.
-
-## Fresh 2 / 3
-
-Create a valid later `ScanOrganic:Sample`.
-
-Expected:
-
-- authoritative progress is 2 / 3;
-- outer + middle retained process rings are visible;
-- retained presentation remains Fresh;
-- freshness lease restarts from the new evidence.
-
-## Completion 3 / 3
-
-Complete the sampling cycle with a valid `ScanOrganic:Analyse`.
-
-Expected:
-
-- authoritative progress completes normally;
-- retained unfinished process rings clear;
-- completion / biological resolution behaviour remains intact;
-- freshness Context resets because no unfinished retained progress remains;
-- no dormant retained geometry survives a completed cycle.
-
-## Lease expiry
-
-Allow more than the current 10-minute freshness lease to pass without newer
-`ScanOrganic` evidence.
-
-Expected:
-
-- authoritative 1 / 3 or 2 / 3 remains unchanged;
-- retained stage geometry remains visible;
-- biological-green semantic energy becomes subdued;
-- cyan mechanical geometry becomes visually dominant;
-- ARGUS does not claim the Genetic Sampler is empty.
-
-The 10-minute duration is Context/presentation tuning.
-
-It is not Elite Dangerous game truth.
-
-## Dormant reactivation
-
-After retained progress becomes Dormant, create a valid fresh
-`ScanOrganic:Sample`.
-
-Expected:
-
-- authoritative progression remains valid;
-- freshness immediately returns;
-- normal biological-green retained presentation returns.
-
-## New cycle
-
-With older remembered unfinished progress present, create a fresh
-`ScanOrganic:Log` for a new organism.
-
-Expected:
-
-- Frontier semantics establish a new 1 / 3 cycle;
-- Fresh presentation returns;
-- older 2 / 3 progress is not incorrectly continued.
-
-## Restart
-
-Restart ARGUS while unfinished progress remains remembered.
-
-Expected:
-
-- authoritative unfinished progress survives;
-- retained presentation begins Dormant because no process-local ScanOrganic has
-  freshly reconfirmed the physical sampling process.
-
-## Death
-
-Exercise the existing SECOND CHANCE invalidation path while unfinished progress
-exists.
-
-Expected:
-
-- authoritative unfinished progress clears;
-- retained presentation clears;
-- freshness Context does not preserve invalidated progress.
-
-## Visual tuning
-
-Current dormant renderer opacity values are initial engineering values only.
-
-If the dormant state is:
-
-- too green;
-- too faint;
-- visually indistinguishable from no retained progress;
-
-adjust presentation values only.
-
-Do not change State, Knowledge or freshness semantics merely to improve the
-appearance.
-
-After successful Windows/live acceptance:
-
-- mark retained exobiology freshness LIVE ACCEPTED;
-- update `SESSION_STATE.md`;
-- mark the corresponding TODO item complete;
-- update `ARGUS_DESIGN.md` only if the dormant visual language is accepted as
-  stable presentation doctrine;
-- commit and push the acceptance reconciliation;
-- only then begin the next engineering path.
-
-After this feature is fully accepted, return to the strategic cognitive arc:
-
-established survey Understanding
+existing biological survey Knowledge
+    +
+newly established whole-system completion evidence
     ->
-Judgement significance / silence / recommendation
+system-level biological survey Understanding
     ->
-Expression
-    ->
-eventual model phrasing and Voice
+later Judgement significance
 
-Do not connect raw telemetry directly to the LLM.
+Live Elite testing on 2026-08-10 established the required telemetry model:
+
+- `FSSBodySignals` may establish biological body knowledge before the system FSS
+  is complete;
+- body-level cognition therefore must not depend on `FSSAllBodiesFound`;
+- `FSSAllBodiesFound` provides a suitable whole-system evaluation boundary;
+- completed systems with no known biological interest must remain valid silent
+  outcomes;
+- Frontier may re-emit unchanged `SAASignalsFound`;
+- Frontier may also duplicate `FSSAllBodiesFound`;
+- therefore event novelty is not semantic novelty.
+
+The exact next engineering action is:
+
+1. inspect the current repository paths that own:
+   - `FSSBodySignals`;
+   - `BiologicalSurveyKnowledge`;
+   - `BiologicalSurveyUpdateUnderstanding`;
+   - journal observation ingestion;
+2. verify whether any current `FSSAllBodiesFound` handling already exists;
+3. identify the smallest Core-owned change required to represent semantically
+   new whole-system survey completion;
+4. add regression coverage before connecting the new understanding to
+   autonomous Judgement.
+
+The first implementation slice should stop at Understanding.
+
+Do not add biological speech, autonomous recommendation or model phrasing in
+the same slice.
+
+Expected behavioural architecture:
+
+body survey evidence
+    ->
+persistent biological Knowledge
+    ->
+body-level Understanding
+
+independently:
+
+semantically new `FSSAllBodiesFound`
+    +
+existing system survey Knowledge
+    ->
+system-level biological survey Understanding
+
+later:
+
+system-level biological survey Understanding
+    +
+current scoped Commander intent
+    ->
+Judgement
+    ->
+optional Expression
+
+Semantic novelty must be established before curiosity, clarification,
+recommendation or communication can be triggered.
+
+Safety remains higher priority than biological curiosity.
+
+Do not connect raw telemetry directly to Judgement, Expression or the LLM.
 
 ---
 

@@ -12,102 +12,7 @@ reconsideration.
 
 ---
 
-# PRIORITY 0 - RETAINED EXOBIOLOGY PRESENTATION FRESHNESS
-
-Status:
-
-**IMPLEMENTED / REGRESSION TESTED / CROSS-BUILD VERIFIED**
-
-Windows / Elite live acceptance:
-
-**PENDING**
-
-Problem:
-
-Manual Genetic Sampler burn/discard is not observable through known legitimate
-Elite journal / Status evidence.
-
-ARGUS may therefore retain last-authoritatively-known unfinished progress after
-the real cartridge has been manually emptied.
-
-Implemented solution:
-
-ARGUS now uses a presentation/context freshness lease for remembered unfinished
-sample progress.
-
-Current initial lease:
-
-**10 minutes**
-
-This duration is Context/presentation tuning.
-
-It is not Elite Dangerous game truth.
-
-Established behaviour:
-
-- fresh unfinished `ScanOrganic` evidence -> retained progress is Fresh;
-- remembered unfinished progress after ARGUS restart begins Dormant;
-- after the lease expires without newer `ScanOrganic` evidence -> retained
-  progress becomes Dormant;
-- Dormant preserves the same retained 1 / 3 or 2 / 3 geometry;
-- dormant presentation reduces biological-green semantic energy so cyan
-  mechanical Eye geometry becomes dominant;
-- authoritative remembered progress remains preserved internally;
-- later valid `ScanOrganic:Sample` refreshes the lease and resumes valid
-  progression;
-- later `ScanOrganic:Log` establishes a new 1 / 3 cycle and refreshes the lease;
-- replayed older `ScanOrganic` evidence cannot rearm an expired lease;
-- completion clears unfinished retained progress normally;
-- death remains authoritative invalidation through SECOND CHANCE;
-- timer expiry never clears authoritative State/Knowledge;
-- timer expiry never manufactures an empty Genetic Sampler state.
-
-Current automated evidence:
-
-- Core regression suite: **266 / 266**
-- Mission Control Windows-targeted cross-build from Linux Codespaces: **GREEN**
-
-Codespaces limitation:
-
-The WinUI Composition Eye cannot be authoritatively built or run in the Linux
-Codespace.
-
-Remaining Windows / Elite acceptance:
-
-1. full Windows solution build;
-2. Core regression suite remains 266 / 266;
-3. fresh `ScanOrganic:Log` -> Fresh 1 / 3;
-4. fresh valid `ScanOrganic:Sample` -> Fresh 2 / 3;
-5. valid `ScanOrganic:Analyse` -> normal 3 / 3 completion and retained rings
-   clear;
-6. lease expiry -> retained progress becomes Dormant without State/Knowledge
-   changing;
-7. Dormant + valid later `ScanOrganic:Sample` -> Fresh presentation resumes;
-8. fresh new-organism `ScanOrganic:Log` -> new Fresh 1 / 3 cycle;
-9. ARGUS restart with remembered unfinished progress -> begins Dormant;
-10. death -> authoritative unfinished progress clears;
-11. field-tune dormant opacity only if the live visual distinction is too weak
-    or too strong.
-
-Do not begin another implementation path until this acceptance gate is closed.
-
-After successful live acceptance:
-
-- mark this item COMPLETE;
-- reconcile `SESSION_STATE.md`;
-- update `ARGUS_DESIGN.md` only if the dormant visual language is accepted as
-  stable presentation doctrine;
-- commit and push the acceptance checkpoint.
-
-Reconsider stronger sensing only if:
-
-- stale retained presentation becomes a meaningful Commander problem;
-- future automation requires exact cartridge-empty truth;
-- or a reliable legitimate discard signal is discovered.
-
----
-
-# PRIORITY 0B - CONNECT PROVEN UNDERSTANDING TO JUDGEMENT
+# PRIORITY 0 - CONNECT PROVEN UNDERSTANDING TO JUDGEMENT
 
 After retained-progress freshness completes Windows / Elite live acceptance,
 return to the strategic cognition arc.
@@ -446,11 +351,11 @@ Reconsider when ARGUS has a bounded trustworthy ship-capability projection and
 Judgement can explain why a recommendation fits the Commander's actual activity.
 
 ---
-# SYSTEM BIOLOGICAL SURVEY EVALUATION - THEORY
+# SYSTEM BIOLOGICAL SURVEY EVALUATION - READY FOR IMPLEMENTATION
 
 Status:
 
-**ACCEPTED COGNITION THEORY / IMPLEMENTATION PENDING PRACTICAL ELITE CONFIRMATION**
+**PRACTICALLY CONFIRMED / READY FOR IMPLEMENTATION**
 
 Purpose:
 
@@ -586,21 +491,166 @@ Judgement
 If the system survey is incomplete but Commander behaviour makes a known body
 relevant, local evaluation may proceed without waiting for system completion.
 
-## Practical confirmation required
+---
 
-Before promoting this theory to implemented capability, confirm live Elite
-behaviour around:
+## Semantic novelty and repeat suppression
 
-- `FSSAllBodiesFound`;
-- its timing relative to final relevant `FSSBodySignals` observations;
-- partial FSS abandonment;
-- high biological signal-count examples;
-- Commander immediately pursuing a body before system completion.
+Live Elite evidence established that a newly emitted journal event does not
+necessarily represent newly learned survey meaning.
 
-Code and tests may be designed against this model, but production capability
-must remain labelled pending until practical evidence confirms the required
-event behaviour.
+Frontier was observed re-emitting:
 
+- identical `SAASignalsFound` knowledge for an already-known body;
+- `SAASignalsFound` again while approaching a previously surveyed body;
+- `SAASignalsFound` during autonomous ship movement where
+  `PlayerControlled=false`;
+- duplicate `FSSAllBodiesFound` for an already-complete system.
+
+Therefore:
+
+fresh journal event
+    !=
+new semantic knowledge
+
+Future survey cognition must compare incoming survey evidence with existing
+Knowledge before allowing curiosity, clarification, recommendation or other
+Judgement significance.
+
+Examples:
+
+same body
++
+same biological signal count
++
+same confirmed genera
+    ->
+no new survey significance
+
+already-known system completion
++
+repeated `FSSAllBodiesFound`
+    ->
+no second whole-system evaluation
+
+`PlayerControlled=false` is useful supporting context for autonomous ship
+movement.
+
+It must not become a rule that blindly ignores survey evidence.
+
+Semantic novelty is the gate.
+
+## Curiosity strength
+
+Biological richness may support graded Curiosity Relevance.
+
+Conceptually:
+
+routine
+    ->
+usually silence
+
+noteworthy
+    ->
+brief acknowledgement may be appropriate
+
+exceptional
+    ->
+stronger spontaneous acknowledgement may be appropriate
+
+This remains behavioural tuning.
+
+A high biological signal count may justify an:
+
+> oh, look at that
+
+or even an exceptional reaction without establishing:
+
+- strategic priority;
+- recommendation;
+- Commander intent;
+- an obligation to visit the body.
+
+No theoretical maximum biological signal count is currently canonical ARGUS
+game truth.
+
+External claims such as a possible maximum of 14 remain research leads unless
+stronger evidence establishes them.
+
+### Practical confirmation - LIVE EVIDENCE ESTABLISHED
+
+Live Elite testing on 2026-08-10 confirmed the required telemetry boundaries.
+
+### Partial-system case
+
+In `Wregoe HX-M b51-0`:
+
+`FSSBodySignals`
+
+established:
+
+- body `Wregoe HX-M b51-0 7 a`;
+- `SystemAddress = 671493334457`;
+- `BodyID = 12`;
+- Biological signal count = 2.
+
+The system FSS was deliberately stopped before completion.
+
+No `FSSAllBodiesFound` had yet occurred.
+
+This proves body-level biological Knowledge is available without full-system
+completion.
+
+### Later whole-system completion
+
+The same system later emitted:
+
+`FSSAllBodiesFound`
+
+with:
+
+- `SystemAddress = 671493334457`;
+- body count = 19.
+
+The biological body had therefore been known more than five minutes before the
+whole-system completion event.
+
+This confirms:
+
+body-level cognition
+    does not require
+`FSSAllBodiesFound`
+
+while:
+
+`FSSAllBodiesFound`
+    may anchor
+whole-system evaluation
+
+### No-biology completion case
+
+A completed FSS of `Wregoe WE-K b52-0` produced `FSSAllBodiesFound` for 10
+bodies without biological body evidence.
+
+A completed system with no known biological interest must not manufacture an
+exobiology clarification or acknowledgement.
+
+### Implementation gate
+
+The practical telemetry gate is now satisfied.
+
+Implementation may proceed through the smallest earned path:
+
+`FSSAllBodiesFound`
+    +
+existing `BiologicalSurveyKnowledge`
+    ->
+system-level biological survey Understanding
+
+Body-level Understanding must remain independently available before system
+completion.
+
+Semantic novelty / repeat suppression must be preserved before this capability
+is connected to autonomous Judgement.
 ---
 
 # COMMANDER EXPERIENCE LEDGER / PATTERN MEMORY - FUTURE

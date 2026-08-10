@@ -545,6 +545,44 @@ The Eye represents what ARGUS already knows.
 
 It does not become a second source of truth.
 
+# Retained Exobiology Freshness
+
+The Eye may distinguish remembered unresolved exobiology progress from freshly
+confirmed sampling activity without changing the underlying retained stage.
+
+Live field acceptance established the visual language:
+
+Fresh retained progress
+    ->
+normal biological-green semantic energy
+
+Dormant retained progress
+    ->
+same retained stage geometry
+    +
+subdued biological-green energy
+    +
+cyan mechanical structure becomes visually dominant
+
+Dormant does not mean:
+
+- Genetic Sampler empty;
+- progress cleared;
+- current Biological Sampling Activity;
+- authoritative exobiology Knowledge changed.
+
+It means the unresolved progress remains remembered while no sufficiently fresh
+process-local `ScanOrganic` evidence confirms active sampling.
+
+A later valid sampling event may restore Fresh presentation immediately.
+
+The stage geometry communicates remembered progress.
+
+Energy intensity communicates freshness.
+
+Presentation must never rewrite State or Knowledge merely to make this
+distinction visually convenient.
+
 ---
 
 # Visual Design Test
