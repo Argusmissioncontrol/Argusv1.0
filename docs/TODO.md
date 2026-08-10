@@ -16,7 +16,11 @@ reconsideration.
 
 Status:
 
-**ACCEPTED NEXT ENGINEERING SLICE**
+**IMPLEMENTED / REGRESSION TESTED / CROSS-BUILD VERIFIED**
+
+Windows / Elite live acceptance:
+
+**PENDING**
 
 Problem:
 
@@ -26,30 +30,74 @@ Elite journal / Status evidence.
 ARGUS may therefore retain last-authoritatively-known unfinished progress after
 the real cartridge has been manually emptied.
 
-The existing sampling sequence itself remains safe:
+Implemented solution:
 
-a fresh `ScanOrganic:Log` starts a new 1 / 3 cycle rather than incorrectly
-advancing the previous organism.
-
-Accepted solution:
-
-Introduce a presentation/context freshness lease for remembered unfinished
+ARGUS now uses a presentation/context freshness lease for remembered unfinished
 sample progress.
 
-Do NOT clear authoritative sample State/Knowledge when a timer expires.
+Current initial lease:
 
-Intended behaviour:
+**10 minutes**
 
-- fresh unfinished `ScanOrganic` evidence -> retained rings are fresh / green;
-- after a deliberately generous inactivity period -> retained rings become
-  visually dormant / cyan-biased;
+This duration is Context/presentation tuning.
+
+It is not Elite Dangerous game truth.
+
+Established behaviour:
+
+- fresh unfinished `ScanOrganic` evidence -> retained progress is Fresh;
+- remembered unfinished progress after ARGUS restart begins Dormant;
+- after the lease expires without newer `ScanOrganic` evidence -> retained
+  progress becomes Dormant;
+- Dormant preserves the same retained 1 / 3 or 2 / 3 geometry;
+- dormant presentation reduces biological-green semantic energy so cyan
+  mechanical Eye geometry becomes dominant;
 - authoritative remembered progress remains preserved internally;
-- later valid `ScanOrganic:Sample` immediately resumes progression;
-- later `ScanOrganic:Log` establishes a new 1 / 3 cycle;
+- later valid `ScanOrganic:Sample` refreshes the lease and resumes valid
+  progression;
+- later `ScanOrganic:Log` establishes a new 1 / 3 cycle and refreshes the lease;
+- replayed older `ScanOrganic` evidence cannot rearm an expired lease;
+- completion clears unfinished retained progress normally;
 - death remains authoritative invalidation through SECOND CHANCE;
-- timer expiry must never manufacture an empty Genetic Sampler state.
+- timer expiry never clears authoritative State/Knowledge;
+- timer expiry never manufactures an empty Genetic Sampler state.
 
-Exact timeout and dormant visual treatment require field tuning.
+Current automated evidence:
+
+- Core regression suite: **266 / 266**
+- Mission Control Windows-targeted cross-build from Linux Codespaces: **GREEN**
+
+Codespaces limitation:
+
+The WinUI Composition Eye cannot be authoritatively built or run in the Linux
+Codespace.
+
+Remaining Windows / Elite acceptance:
+
+1. full Windows solution build;
+2. Core regression suite remains 266 / 266;
+3. fresh `ScanOrganic:Log` -> Fresh 1 / 3;
+4. fresh valid `ScanOrganic:Sample` -> Fresh 2 / 3;
+5. valid `ScanOrganic:Analyse` -> normal 3 / 3 completion and retained rings
+   clear;
+6. lease expiry -> retained progress becomes Dormant without State/Knowledge
+   changing;
+7. Dormant + valid later `ScanOrganic:Sample` -> Fresh presentation resumes;
+8. fresh new-organism `ScanOrganic:Log` -> new Fresh 1 / 3 cycle;
+9. ARGUS restart with remembered unfinished progress -> begins Dormant;
+10. death -> authoritative unfinished progress clears;
+11. field-tune dormant opacity only if the live visual distinction is too weak
+    or too strong.
+
+Do not begin another implementation path until this acceptance gate is closed.
+
+After successful live acceptance:
+
+- mark this item COMPLETE;
+- reconcile `SESSION_STATE.md`;
+- update `ARGUS_DESIGN.md` only if the dormant visual language is accepted as
+  stable presentation doctrine;
+- commit and push the acceptance checkpoint.
 
 Reconsider stronger sensing only if:
 
@@ -61,8 +109,8 @@ Reconsider stronger sensing only if:
 
 # PRIORITY 0B - CONNECT PROVEN UNDERSTANDING TO JUDGEMENT
 
-After the bounded retained-progress freshness slice is complete, return to the
-strategic cognition arc.
+After retained-progress freshness completes Windows / Elite live acceptance,
+return to the strategic cognition arc.
 
 Review:
 

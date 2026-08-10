@@ -26,10 +26,12 @@ Branch:
 
 Latest functional code checkpoint at this handover:
 
-`a1719c9 - feat: understand live biological survey updates`
+`f0ea758 - feat: add retained exobiology freshness presentation`
 
 Immediately preceding important session checkpoints include:
 
+- `fc4891d - docs: reconcile biological survey session handover`
+- `a1719c9 - feat: understand live biological survey updates`
 - `94b2449 - fix: restore current body identity from startup location`
 - `f69abf0 - feat: expose current body biology understanding diagnostics`
 - `482f8d0 - feat: preserve authoritative current body identity`
@@ -38,12 +40,13 @@ Immediately preceding important session checkpoints include:
 The Eye restore path was also hardened so ordinary restore preserves the
 win-x86 / win-x64 / win-arm64 runtime targets required by the solution.
 
-Final session validation:
+Current validation:
 
-- authoritative solution build: GREEN;
-- Core regression suite: 258 / 258;
-- survey Understanding received live Elite acceptance;
-- final repository clean/pushed state is verified by the session-end procedure.
+- Core regression suite: 266 / 266;
+- Mission Control Windows-targeted cross-build from Linux Codespaces: GREEN;
+- full WinUI Eye build/runtime is not available in the Linux Codespace;
+- retained exobiology freshness Windows/Eye live acceptance remains pending;
+- biological FSS/DSS survey Understanding remains live accepted.
 
 ---
 
@@ -70,6 +73,75 @@ adding journal-event notifications directly to dialogue.
 Brain first.
 
 Model last.
+
+---
+
+# Retained Exobiology Progress Freshness
+
+Status:
+
+**IMPLEMENTED / REGRESSION TESTED / CROSS-BUILD VERIFIED**
+
+Windows Eye live acceptance:
+
+**PENDING**
+
+ARGUS now distinguishes authoritative remembered unfinished exobiology progress
+from process-local freshness.
+
+Current initial freshness lease:
+
+**10 minutes**
+
+This is Context/presentation tuning, not Elite Dangerous game truth.
+
+Established semantics:
+
+- remembered unfinished progress after restart begins Dormant;
+- fresh `ScanOrganic` evidence makes retained progress Fresh;
+- after the lease expires without newer `ScanOrganic` evidence, retained progress
+  becomes Dormant;
+- Dormant retains the same 1 / 3 or 2 / 3 geometry;
+- dormant presentation reduces biological-green semantic energy so the Eye's
+  cyan mechanical geometry becomes dominant;
+- later fresh `ScanOrganic:Sample` reactivates Fresh presentation and preserves
+  valid progression;
+- later fresh `ScanOrganic:Log` establishes a new 1 / 3 cycle;
+- replayed older evidence cannot rearm the lease;
+- death / completed progress still clear unfinished progress authoritatively;
+- timer expiry never mutates Commander State or Knowledge and never proves the
+  Genetic Sampler is empty.
+
+Current implementation path:
+
+Core Context
+    ->
+Mission Control presentation
+    ->
+Eye wire Dormant flag
+    ->
+Eye host
+    ->
+Composition renderer
+
+Current automated evidence:
+
+- Core: 266 / 266;
+- Mission Control cross-build: GREEN.
+
+Still required on Windows:
+
+- full solution build;
+- Eye runtime/visual acceptance;
+- fresh 1 / 3;
+- fresh 2 / 3;
+- lease expiry -> dormant retained geometry;
+- dormant -> fresh reactivation;
+- restart -> dormant retained progress;
+- death -> authoritative clear;
+- visual tuning if dormant opacity is too strong or too weak.
+
+Do not begin another implementation path until this acceptance gate is closed.
 
 ---
 
@@ -138,7 +210,7 @@ Status:
 
 **IMPLEMENTED / REGRESSION TESTED / LIVE RUNTIME ACCEPTED**
 
-Core regression suite:
+Regression suite at biological survey live acceptance:
 
 **258 / 258**
 
@@ -251,11 +323,12 @@ rather than incorrectly advancing an old organism to 2/3.
 
 This prevents biological-progress corruption.
 
-## Accepted mitigation
+## Implemented mitigation
 
 Do NOT clear authoritative sample State/Knowledge on a timer.
 
-Instead, implement a presentation/context **freshness lease** for unresolved
+ARGUS now uses a presentation/context freshness lease, current initial lease : 10 minutes
+
 remembered sampling progress.
 
 Intended semantics:
@@ -421,39 +494,153 @@ evidence explicitly establishes otherwise.
 
 # Exact Immediate Continuation Point
 
-Tomorrow begin from a clean synchronized repository.
+The retained exobiology presentation freshness feature has now completed every
+engineering gate available in Linux Codespaces.
 
-First:
+Current functional checkpoint:
 
-1. `git status`
-2. verify `feature/argus-core`
-3. `git pull`
-4. build solution
-5. run Core tests and expect 258 / 258
+`f0ea758 - feat: add retained exobiology freshness presentation`
 
-Then implement the accepted:
+Current automated evidence:
 
-**retained exobiology presentation freshness lease**
+- Core regression suite: 266 / 266;
+- Mission Control Windows-targeted cross-build from Linux Codespaces: GREEN;
+- repository feature checkpoint committed and pushed.
 
-Constraints:
+Do NOT begin another implementation path yet.
 
-- do not clear authoritative sample State/Knowledge because a timer expired;
-- freshness belongs to Context/Presentation;
-- expired freshness produces dormant/cyan-biased retained process presentation;
-- fresh `ScanOrganic:Sample` must resume valid progression;
-- fresh `ScanOrganic:Log` must establish a new 1/3 cycle;
-- death remains authoritative invalidation;
-- exact timeout is a tunable presentation/context value, not Elite game truth.
+The remaining work is a bounded Windows / Elite acceptance gate.
 
-Live acceptance should cover:
+On the next home-machine session:
 
-- normal fresh 1/3 retained progress;
-- inactivity -> dormant visual treatment;
-- delayed legitimate 2/3 -> immediate valid continuation;
-- new organism Log -> new 1/3;
-- death -> authoritative clear.
+1. synchronize `feature/argus-core`;
+2. build the full Windows solution;
+3. run the Core regression suite and expect 266 / 266;
+4. launch ARGUS / Composition Eye;
+5. complete the retained-progress live acceptance scenarios below.
 
-After this bounded presentation closure, return to the strategic cognitive arc:
+Required acceptance:
+
+## Fresh 1 / 3
+
+Create a fresh `ScanOrganic:Log`.
+
+Expected:
+
+- authoritative progress is 1 / 3;
+- outer retained process ring is visible;
+- retained presentation is Fresh;
+- biological-green semantic energy is normal.
+
+## Fresh 2 / 3
+
+Create a valid later `ScanOrganic:Sample`.
+
+Expected:
+
+- authoritative progress is 2 / 3;
+- outer + middle retained process rings are visible;
+- retained presentation remains Fresh;
+- freshness lease restarts from the new evidence.
+
+## Completion 3 / 3
+
+Complete the sampling cycle with a valid `ScanOrganic:Analyse`.
+
+Expected:
+
+- authoritative progress completes normally;
+- retained unfinished process rings clear;
+- completion / biological resolution behaviour remains intact;
+- freshness Context resets because no unfinished retained progress remains;
+- no dormant retained geometry survives a completed cycle.
+
+## Lease expiry
+
+Allow more than the current 10-minute freshness lease to pass without newer
+`ScanOrganic` evidence.
+
+Expected:
+
+- authoritative 1 / 3 or 2 / 3 remains unchanged;
+- retained stage geometry remains visible;
+- biological-green semantic energy becomes subdued;
+- cyan mechanical geometry becomes visually dominant;
+- ARGUS does not claim the Genetic Sampler is empty.
+
+The 10-minute duration is Context/presentation tuning.
+
+It is not Elite Dangerous game truth.
+
+## Dormant reactivation
+
+After retained progress becomes Dormant, create a valid fresh
+`ScanOrganic:Sample`.
+
+Expected:
+
+- authoritative progression remains valid;
+- freshness immediately returns;
+- normal biological-green retained presentation returns.
+
+## New cycle
+
+With older remembered unfinished progress present, create a fresh
+`ScanOrganic:Log` for a new organism.
+
+Expected:
+
+- Frontier semantics establish a new 1 / 3 cycle;
+- Fresh presentation returns;
+- older 2 / 3 progress is not incorrectly continued.
+
+## Restart
+
+Restart ARGUS while unfinished progress remains remembered.
+
+Expected:
+
+- authoritative unfinished progress survives;
+- retained presentation begins Dormant because no process-local ScanOrganic has
+  freshly reconfirmed the physical sampling process.
+
+## Death
+
+Exercise the existing SECOND CHANCE invalidation path while unfinished progress
+exists.
+
+Expected:
+
+- authoritative unfinished progress clears;
+- retained presentation clears;
+- freshness Context does not preserve invalidated progress.
+
+## Visual tuning
+
+Current dormant renderer opacity values are initial engineering values only.
+
+If the dormant state is:
+
+- too green;
+- too faint;
+- visually indistinguishable from no retained progress;
+
+adjust presentation values only.
+
+Do not change State, Knowledge or freshness semantics merely to improve the
+appearance.
+
+After successful Windows/live acceptance:
+
+- mark retained exobiology freshness LIVE ACCEPTED;
+- update `SESSION_STATE.md`;
+- mark the corresponding TODO item complete;
+- update `ARGUS_DESIGN.md` only if the dormant visual language is accepted as
+  stable presentation doctrine;
+- commit and push the acceptance reconciliation;
+- only then begin the next engineering path.
+
+After this feature is fully accepted, return to the strategic cognitive arc:
 
 established survey Understanding
     ->
@@ -466,6 +653,7 @@ eventual model phrasing and Voice
 Do not connect raw telemetry directly to the LLM.
 
 ---
+
 
 # Handover Rule
 
