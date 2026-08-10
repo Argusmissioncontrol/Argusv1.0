@@ -20,35 +20,42 @@ Repository root:
 
 `C:\Users\any4t\argus`
 
-Branch:
+Primary branch:
 
 `feature/argus-core`
 
-Current repository checkpoint:
+Current accepted engineering checkpoint before handover reconciliation:
 
-`1bb5ecd - feat: grade biological survey curiosity`
+`1972d1e - docs: define biological curiosity restraint scenarios`
 
-Immediately preceding checkpoints include:
+Important recent checkpoints:
 
+- `9e10f9b - docs: record graded biological curiosity field evidence`
+- `1bb5ecd - feat: grade biological survey curiosity`
 - `520c03a - docs: reconcile system biological judgement field evidence`
 - `0f19383 - feat: connect system biological understanding to judgement`
-- `a719a44 - feat: add biological survey significance judgement`
-- `9e8eefc - feat: add autonomous attention significance judgement`
-- `044fb24 - docs: define biological curiosity judgement scenarios`
-- `c6adbca - feat: expose system biological survey understanding diagnostics`
 
-Current validation:
+Current validation on Windows:
 
-- Core regression suite: **305 / 305**
-- full Windows solution build: **GREEN**
-- graded biological curiosity implementation committed and pushed
-- live sparse biological cognition accepted against real Elite telemetry
-- live 3+ biological communication branches remain pending natural or
-  controlled runtime acceptance
-- local `feature/argus-core` matched `origin/feature/argus-core` at `1bb5ecd`
+- full solution build: GREEN;
+- Core regression suite: 305 / 305;
+- primary worktree was clean before this documentation reconciliation;
+- `feature/argus-core` synchronized with `origin/feature/argus-core`.
+
+A separate Eye investigation checkpoint exists on:
+
+`experiment/eye-clickthrough-island-input`
+
+at:
+
+`7e535ca - experiment: disable eye content island input`
+
+That experiment is NOT merged into `feature/argus-core`.
+
+The primary branch therefore remains on the accepted production Eye-host
+baseline while preserving the useful experimental state separately.
 
 Repository evidence and tests outrank this document if development continues.
-
 ---
 
 # Current Strategic Position
@@ -624,17 +631,112 @@ Environment matching is not presence proof.
 
 # Other Known Deferred Issues
 
-Composition Eye click-through remains:
+## Composition Eye click-through
 
-**UNRESOLVED / DEFERRED**
+Status:
 
-Do not reopen it opportunistically during cognition work.
+**UNRESOLVED / DEFERRED - NEW PARTIAL SUCCESS PRESERVED**
+
+The 2026-08-10 dedicated investigation followed the required one-variable
+approach.
+
+Experimental checkpoint:
+
+`7e535ca - experiment: disable eye content island input`
+
+Branch:
+
+`experiment/eye-clickthrough-island-input`
+
+The change:
+
+`ContentIsland.IsIslandEnabled = false`
+
+was applied while retaining the accepted:
+
+native ARGUS Eye host
+    ->
+DesktopChildSiteBridge
+    ->
+ContentIsland
+    ->
+Composition renderer
+
+Live result:
+
+- Eye remained visible;
+- Eye remained animated;
+- Chat remained functional;
+- Dev Console remained functional;
+- click-through became possible when another window owned foreground;
+- clicking Elite outside the Eye restored pass-through;
+- clicking the Dev Console could produce the same restoration;
+- dragging / activating ARGUS caused pass-through to become blocked again until
+  another window was activated;
+- the Windows arrow still appeared while crossing the visible Eye.
+
+A dedicated runtime probe confirmed that the visible:
+
+`Microsoft.UI.Content.DesktopChildSiteBridge`
+
+remained the HWND returned by native hit testing while foreground ownership
+changed.
+
+The bridge HWND and observed extended style remained stable across the useful
+foreground transitions.
+
+The parent:
+
+`ARGUS.NativeEyeHost`
+
+also retained its observed style.
+
+This means the new evidence does NOT support a theory that dragging ARGUS fixes
+or breaks pass-through by mutating those native styles.
+
+Further isolated experiments established:
+
+- handling `WM_MOUSEACTIVATE` with `MA_NOACTIVATE` on the parent Eye host did not
+  solve the problem;
+- subclassing the actual DesktopChildSiteBridge HWND and intercepting
+  `WM_MOUSEACTIVATE` there also did not solve it;
+- an isolated `DesktopAttachedSiteBridge` probe again produced no visible Eye.
+
+Therefore do NOT claim:
+
+- click-through is solved;
+- `IsIslandEnabled = false` is a complete production fix;
+- foreground ownership is fully understood;
+- the Windows cursor collision is solved;
+- `DesktopAttachedSiteBridge` is currently a viable replacement.
+
+Important distinction now established:
+
+click delivery
+    !=
+native cursor / hit-test behaviour
+
+The Eye can reach a state where clicks pass while the Windows arrow still
+appears over the Eye.
+
+Long-term presentation intent remains a nearly frameless or visually frameless
+Eye surface, with Chat, Dev Console and future menus allowed to remain separate
+interactive presentation surfaces.
+
+Do not migrate the WPF Mission Control shell merely to chase this issue.
+
+Reconsider click-through only during another dedicated Eye-host investigation.
+
+Preserve the experimental branch until its evidence has been intentionally
+superseded.
+
+## Other deferred work
 
 Broad Voice remains deferred until Understanding/Judgement are sufficiently
 deep.
 
-NavRoute research exists but remains unimplemented until a real ARGUS capability
-earns it.
+NavRoute research exists but remains unimplemented until a concrete ARGUS
+capability earns it.
 
 Radicoida colony-separation distance remains Unknown unless newer repository
 evidence explicitly establishes otherwise.
@@ -643,217 +745,108 @@ evidence explicitly establishes otherwise.
 
 # Exact Immediate Continuation Point
 
-Current functional checkpoint:
+Current accepted engineering checkpoint before this handover reconciliation:
 
-`1bb5ecd - feat: grade biological survey curiosity`
+`1972d1e - docs: define biological curiosity restraint scenarios`
 
-Current automated evidence:
+Branch:
 
-- Core regression suite: **305 / 305**
-- full Windows solution build: **GREEN**
-- feature checkpoint committed and pushed
+`feature/argus-core`
 
-The completed biological cognition path remains:
+Current validation:
 
-accepted biological Knowledge
-    +
-semantically new system completion
-    ->
-SystemBiologicalSurveyUnderstanding
-    ->
-biological richness interpretation
-    ->
-Core autonomous-attention arbitration
-    ->
-Judgement
-    ->
-optional deterministic Expression
-    ->
-existing development Voice path
+- full Windows solution build: GREEN / GIG;
+- Core regression suite: 305 / 305;
+- primary worktree clean before this documentation reconciliation;
+- local and remote primary branch synchronized.
 
-## Current graded biological curiosity
+System-level biological Understanding and initial autonomous biological
+Judgement are implemented.
 
-Current ARGUS behavioural tuning uses the highest known biological signal count
-on any one body.
+Current biological curiosity tuning uses the strongest known biological signal
+count on any ONE body.
 
-It does NOT sum unrelated bodies.
+Do not sum biological signal counts across bodies.
 
 Current bands:
 
-no known positive count
-    ->
-SystemSurveyCompleted
-    ->
-Routine
-    ->
-silence
+- no positive known count -> system completion only / Routine;
+- 1-2 -> Sparse / Routine;
+- 3-5 -> Interesting / Noteworthy;
+- 6-11 -> Strong / Noteworthy;
+- 12+ -> highest current curiosity band / Noteworthy.
 
-1 - 2 signals on the strongest single body
-    ->
-SparseBiologicalSignalCount
-    ->
-Routine
-    ->
-silence
+Live field evidence confirmed:
 
-3 - 5 signals on the strongest single body
-    ->
-InterestingBiologicalSignalCount
-    ->
-Noteworthy
-    ->
-ordinary communication eligible when Commander availability permits
+- one known biological signal resolves Sparse and remains silent;
+- four separate biological bodies with one signal each still resolve Sparse;
+- therefore live runtime behaviour preserves individual-body scope rather than
+  summing signal counts across bodies.
 
-6 - 11 signals on the strongest single body
-    ->
-StrongBiologicalSignalCount
-    ->
-Noteworthy
-    ->
-ordinary communication eligible when Commander availability permits
+Natural live 3-5, 6-11 and 12+ examples remain unobserved during the field
+session but are regression-covered.
 
-12+ signals on the strongest single body
-    ->
-NoteworthyBiologicalSignalCount
-    ->
-Noteworthy
-    ->
-ordinary communication eligible when Commander availability permits
+Flight Manual scenarios FM-023 through FM-027 now define the next restraint
+contract:
 
-These thresholds are ARGUS behavioural tuning.
+- first Interesting richness during quiet travel may communicate;
+- repeated equivalent richness should become silent;
+- stronger richness may re-earn communication;
+- noteworthy curiosity during Commander concentration should defer;
+- at most one strongest unacknowledged deferred candidate should be retained;
+- Sparse remains silent by default.
 
-They are not canonical Elite Dangerous classifications, value boundaries,
-rarity claims, theoretical maxima, strategic recommendations or Commander
-intent.
+These scenarios earn a small process-local Judgement/Cognition behavioural
+state.
 
-## Live graded-curiosity acceptance - 2026-08-10
+Expected minimal state concept:
 
-A later live Windows / Elite field session after `1bb5ecd` confirmed the new
-Sparse path through the real runtime seam.
+- highest biological-curiosity level already acknowledged this ARGUS session;
+- at most one strongest unacknowledged pending curiosity candidate.
 
-Observed completed-system cases included:
+Do NOT add:
 
-- one known biological body with one biological signal;
-- another completed system containing four known biological bodies, each with
-  one biological signal.
+- a database;
+- durable Commander Memory;
+- a chronological survey-comment queue;
+- timer-based re-arming;
+- generic Memory infrastructure.
 
-ARGUS produced:
+Important unresolved implementation question:
 
-`Reason=SparseBiologicalSignalCount`
+the current autonomous resolver receives current-cycle biological survey updates
+plus current Commander availability.
 
-with:
+A deferred candidate therefore needs a legitimate later reconsideration path
+when Commander availability becomes Available even if no new
+`FSSAllBodiesFound` event occurs.
 
-- `Attention=Environment`
-- `Significance=Routine`
-- `Availability=Available`
-- `Outcome=Observe`
-- `Behaviour=Observer`
-- `Communicate=False`
-- `Immediate=False`
-- no autonomous Expression
-- no Voice request
+Do not pretend current `JudgementOutcome.Defer` already provides that behaviour.
 
-The four-body case is especially important.
+Exact next engineering action:
 
-Real field evidence demonstrated:
+1. inspect the current autonomous Judgement resolver and Mission Control
+   invocation cadence;
+2. determine the smallest Core-owned process-local restraint state that can:
+   - suppress already-acknowledged same-band curiosity;
+   - permit escalation;
+   - retain only the strongest deferred unacknowledged candidate;
+   - reconsider that candidate when communication becomes suitable;
+3. add regression coverage for FM-023 through FM-027 before production wiring;
+4. preserve existing safety precedence;
+5. keep Expression downstream of Judgement.
 
-1 + 1 + 1 + 1 across four different bodies
-    !=
-one body with four biological signals
+The separate Commander-request issue remains intentionally outside this slice.
 
-ARGUS correctly evaluated the strongest individual body as one signal.
+FM-006 currently conflicts with the later desired direct-request behaviour
+during danger.
 
-Body scope therefore remained intact through real system-level Understanding
-and Judgement.
+Future revision must explicitly address that scenario and preserve the canonical
+Expression example:
 
-Approximately twenty ordinary exploration jumps did not naturally produce a
-single body in the 3+ bands during this field session.
+`Your timing is the joke. Submit or evade, Commander.`
 
-That is not a failed acceptance.
-
-Do not manufacture a long-distance expedition merely to force the remaining
-runtime cases.
-
-Still pending natural or controlled live acceptance:
-
-- 3 - 5 -> Interesting -> Communicate when available
-- 6 - 11 -> Strong -> Communicate when available
-- 12+ -> Noteworthy high count -> Communicate when available
-
-Those branches remain regression-covered.
-
-## Important current restraint limitation
-
-The current implementation distinguishes semantic richness, but it does not yet
-own a general chatter budget, habituation model or durable deferred-curiosity
-queue.
-
-Therefore:
-
-`Defer`
-    currently means
-do not communicate now
-
-It must NOT yet be described as:
-
-guaranteed later delivery
-
-Likewise, if higher-priority autonomous attention wins the same cognitive cycle,
-biological curiosity does not currently have a proven queued retry mechanism.
-
-Do not claim that it "waits" unless a future capability actually retains it.
-
-## Exact next engineering action
-
-Before adding another cognition abstraction, inspect the current Flight Manual
-and define the smallest accepted biological-curiosity restraint scenarios.
-
-The next review should answer:
-
-1. First interesting biological completion during quiet travel:
-   should one concise observation be permitted?
-
-2. Another similar interesting completion shortly afterwards:
-   should ARGUS usually remain silent?
-
-3. Later escalation from Interesting to Strong or unusually high:
-   does the changed significance re-earn communication?
-
-4. Sparse biology:
-   should it remain silently understood by default while future occasional dry
-   commentary requires a separately earned conversational condition?
-
-5. Noteworthy biology discovered while Commander availability is Limited:
-   is silence-now sufficient, or does a real capability require remembered
-   deferred significance?
-
-6. Biological curiosity displaced by Safety or ShipCondition:
-   is losing the immediate communication opportunity acceptable, or must the
-   meaning be retained for later reconsideration?
-
-Do not introduce persistent Memory merely because these questions exist.
-
-First establish the behavioural scenarios.
-
-Then apply the Gain Test to any proposed retained-state or habituation mechanism.
-
-The objective is:
-
-competent curiosity
-    +
-restraint
-    +
-semantic novelty
-
-not:
-
-FSS Narrator 3000
-
-Do not begin broad Voice expansion.
-
-Brain first.
-
-Model last.
+Do not mix that revision into biological curiosity restraint implementation.
 
 ---
 

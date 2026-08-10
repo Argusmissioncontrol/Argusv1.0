@@ -12,133 +12,68 @@ reconsideration.
 
 ---
 
-# PRIORITY 0 - BIOLOGICAL CURIOSITY COMMUNICATION DISCIPLINE
+# PRIORITY 0 - BIOLOGICAL CURIOSITY RESTRAINT
 
 Status:
 
-**GRADED RICHNESS IMPLEMENTED / SPARSE LIVE ACCEPTED / RESTRAINT SCENARIOS NEXT**
+**BEHAVIOURAL CONTRACT ACCEPTED / IMPLEMENTATION NEXT**
 
-Current functional checkpoint:
+Relevant Flight Manual scenarios:
 
-`1bb5ecd - feat: grade biological survey curiosity`
+- FM-023 - first Interesting richness;
+- FM-024 - repeated similar richness;
+- FM-025 - richness escalation;
+- FM-026 - curiosity during Commander concentration;
+- FM-027 - Sparse richness.
 
-Current Core regression suite:
+Goal:
 
-**305 / 305**
+Add the smallest process-local Judgement/Cognition state required to prevent
+biological curiosity from becoming repetitive narration.
 
-ARGUS now distinguishes the strongest known single-body biological signal count
-into bounded semantic reasons:
+Required behaviour:
 
-- no positive count -> SystemSurveyCompleted
-- 1 - 2 -> SparseBiologicalSignalCount
-- 3 - 5 -> InterestingBiologicalSignalCount
-- 6 - 11 -> StrongBiologicalSignalCount
-- 12+ -> NoteworthyBiologicalSignalCount
-
-Generic autonomous significance remains intentionally small:
-
-- Routine
-- Noteworthy
-
-Biological grading therefore remains domain-specific rather than contaminating
-every autonomous cognition domain.
-
-## Live acceptance
-
-Live Elite testing on 2026-08-10 confirmed:
-
-- one-signal biology -> Sparse -> Routine -> Observe -> silence;
-- four separate one-signal biological bodies in one completed system still
-  resolve as Sparse;
-- signal counts from separate bodies are not summed;
-- Commander availability was Available;
-- no Expression or Voice request followed the sparse Judgement.
-
-This establishes live runtime evidence for:
-
-body scope preservation
-    +
-graded semantic reason
-    +
-deliberate silence
-
-The 3+, 6+ and 12+ communicating branches remain regression-covered but have not
-yet occurred naturally in live field testing.
-
-Do not force an artificial exploration trip to find them.
-
-## Next accepted work
-
-Before implementation, define Flight Manual scenarios for biological curiosity
-communication discipline.
-
-Required behavioural questions:
-
-- first Interesting discovery during quiet travel;
-- repeated similar Interesting discoveries;
-- escalation from Interesting to Strong;
-- escalation to unusually high richness;
-- sparse biology and possible future dry commentary;
-- Commander Limited availability;
-- higher-priority Safety / ShipCondition displacement;
-- whether any deferred curiosity truly needs retained state.
-
-No chatter timer, cooldown, queue, Memory service or persistence mechanism is
-accepted merely by naming these questions.
-
-A mechanism must earn itself through the scenarios.
-
-Important implementation truth:
-
-current `Defer`
-    !=
-guaranteed later communication
-
-and:
-
-higher-priority attention wins now
-    !=
-biology is currently queued for later
-
-Do not describe capabilities the code does not own.
-
-## Behavioural invariant
-
-Keep separate:
-
-biological signal count
+first Interesting
     ->
-richness evidence
+may communicate
 
-richness evidence
+same acknowledged band again
     ->
-possible curiosity significance
+silence
 
-curiosity significance
+stronger band
     ->
-possible communication
+may communicate once
 
-Never collapse this into:
-
-signal count
+noteworthy result while Commander availability is Limited
     ->
-value
-
-or:
-
-signal count
+Defer
     ->
-Commander should land
+retain at most one strongest unacknowledged candidate
 
-or:
-
-signal count
+later suitable availability
     ->
-Commander intent
+reconsider if still relevant
 
-The goal is a crewmate who notices selectively.
+Sparse
+    ->
+silent by default
 
-Not a survey announcer.
+Do not sum biological signal counts across bodies.
+
+Do not add durable Memory, a database, a chronological queue or timer-based
+re-arming.
+
+First engineering action:
+
+inspect the existing autonomous Judgement resolver and Mission Control
+invocation cadence, then design the smallest Core-owned session state that can
+support later reconsideration of one deferred candidate without requiring a new
+system-completion event.
+
+Safety retains precedence.
+
+Expression remains downstream of Judgement.
 
 ---
 
@@ -165,6 +100,8 @@ body before a later SRV/Embark/body-local event is needed.
 Do not rebuild the fix.
 
 Only complete the live acceptance.
+
+---
 
 # RANGE AUTONOMOUS COMMUNICATION - DEFERRED / NEEDS BOUNDED SCENARIO
 
@@ -207,41 +144,72 @@ Judgement owns behavioural significance.
 
 Status:
 
-**REAL TEMPORARY SUCCESS OBSERVED / NO REPRODUCIBLE PRODUCTION FIX**
+**PARTIAL SUCCESS REPRODUCED / PRODUCTION FIX NOT ESTABLISHED**
 
-Reason for deferral:
+Historical evidence remains valid:
 
-A dedicated investigation produced one or more successful live runtime states,
-but attempts to promote the behaviour into a clean production implementation
-were not reproducible.
-
-Important retained evidence:
-
-- visible `DesktopChildSiteBridge` participated in hit testing;
+- visible `DesktopChildSiteBridge` participates in hit testing;
 - mouse capture was not the cause;
 - `RootVisual.IsHitTestVisible = false` did not solve it;
-- `WM_SETCURSOR` did not solve it;
-- `DesktopAttachedSiteBridge` caused the Eye to disappear;
-- runtime mutation of an already-alive Eye produced genuine click-through;
-- a later state where `_siteBridge.Disable()` executed before a failing native
-  style mutation also produced a live session with:
-    - visible animated Eye;
-    - working Elite click-through;
-    - hidden Elite cursor preserved;
-    - Chat / Eye working;
-    - Dev Console working;
-- `SetWindowLongPtr` later failed with Win32 error 87;
-- a clean `_siteBridge.Disable()`-only candidate did not reproduce the success;
-- restoring the previous experimental source also did not reliably reproduce it.
+- earlier `WM_SETCURSOR` handling did not solve it;
+- previous `DesktopAttachedSiteBridge` conversion made the Eye disappear;
+- earlier runtime mutation produced genuine temporary full click-through;
+- `_siteBridge.Disable()` alone was never proven sufficient;
+- previous native style mutation produced Win32 error 87.
 
-Current production source is back on the accepted Eye-host baseline.
+New 2026-08-10 evidence:
 
-Reconsider when:
+Experimental branch:
 
-a dedicated presentation-host investigation can reproduce the issue and record
-the exact HWND/style/input transition one variable at a time.
+`experiment/eye-clickthrough-island-input`
 
-Do not reopen opportunistically during cognition work.
+Checkpoint:
+
+`7e535ca - experiment: disable eye content island input`
+
+`ContentIsland.IsIslandEnabled = false` produced a repeatable partial-success
+state:
+
+- Eye visible and animated;
+- Chat functional;
+- Dev Console functional;
+- clicks can pass through the Eye when another window owns foreground;
+- clicking Elite outside the Eye restores that state;
+- interacting with the Dev Console can also restore it;
+- dragging / activating ARGUS causes the Eye to block again until foreground is
+  moved elsewhere;
+- Windows cursor still appears across the visible Eye.
+
+A native probe established that the visible DesktopChildSiteBridge remains the
+HWND returned by hit testing while foreground ownership changes.
+
+Observed bridge/root styles did not change across those transitions.
+
+Additional one-variable experiments:
+
+- parent `WM_MOUSEACTIVATE -> MA_NOACTIVATE`: no fix;
+- actual bridge HWND subclass with `WM_MOUSEACTIVATE -> MA_NOACTIVATE`: no fix;
+- isolated `DesktopAttachedSiteBridge` probe: Eye not visible.
+
+Current primary branch remains on the accepted production Eye-host baseline.
+
+Do not merge `7e535ca` as a production fix.
+
+Retain the experimental branch as evidence.
+
+Important new distinction:
+
+click pass-through
+    !=
+cursor / native hit-test transparency
+
+Reconsider only during another dedicated Eye-host investigation.
+
+The long-term target is a visually frameless or nearly frameless Composition Eye
+surface, while Chat, Dev Console and future menus may remain separate interactive
+presentation surfaces.
+
+Do not rewrite Mission Control from WPF without a separately demonstrated gain.
 
 ---
 
