@@ -1050,6 +1050,137 @@ Silence is confidence.
 
 ---
 
+# FM-021 — Routine Biology in a Completed System
+
+## Situation
+
+The Commander is travelling safely.
+
+Commander workload appears low.
+
+The system FSS has completed.
+
+ARGUS possesses verified biological survey Knowledge for the system, but the
+known biological evidence is routine and no current Commander objective makes
+it operationally significant.
+
+## Stimulus
+
+A semantically new `FSSAllBodiesFound` completes system-level biological
+Understanding.
+
+## Expected Understanding
+
+The completed system contains known biological interest.
+
+The existence of biology alone does not establish unusual significance,
+strategic priority or Commander intent.
+
+## Expected Judgement
+
+Observe.
+
+## Expected Behaviour Mode
+
+Observer.
+
+## Communication
+
+Remain silent.
+
+## Action
+
+Retain the system and body Knowledge.
+
+No recommendation is created.
+
+## Why
+
+Understanding that biology exists is not sufficient reason to consume the
+Commander's attention.
+
+Biological presence must not turn ARGUS into an FSS narrator.
+
+## Failure Conditions
+
+- announcing every completed system containing biology;
+- treating biological presence as automatic strategic importance;
+- recommending a body without evidence of Commander intent or another earned
+  reason;
+- manufacturing significance merely because system survey completion occurred.
+
+---
+
+# FM-022 — Exceptional Biological Richness During Quiet Travel
+
+## Situation
+
+The Commander is travelling safely.
+
+Commander workload appears low.
+
+The system FSS has completed.
+
+ARGUS possesses verified biological survey Knowledge containing an objectively
+exceptional biological signal count according to current ARGUS behavioural
+tuning.
+
+## Stimulus
+
+A semantically new `FSSAllBodiesFound` completes system-level biological
+Understanding.
+
+## Expected Understanding
+
+The completed system contains unusually rich biological evidence.
+
+The richness is noteworthy.
+
+It does not by itself establish that the Commander intends to investigate it.
+
+## Expected Judgement
+
+Communicate.
+
+## Expected Behaviour Mode
+
+Crewmate.
+
+## Communication
+
+One concise curiosity-driven acknowledgement is appropriate.
+
+Communication should recognise the unusual finding without turning it into a
+strategic recommendation.
+
+## Action
+
+Optionally retain the noteworthy occurrence for later shared-history or pattern
+reasoning.
+
+Do not change the Commander's objective.
+
+## Why
+
+Curiosity is a legitimate reason for ARGUS to speak when the observation is
+genuinely noteworthy and the moment is suitable.
+
+Companionship permits spontaneous recognition without granting ARGUS strategic
+authority.
+
+## Failure Conditions
+
+- treating every biological signal count as exceptional;
+- claiming an unsupported canonical maximum biological signal count;
+- converting curiosity into an instruction to land;
+- claiming the Commander wants to investigate;
+- repeating the acknowledgement after the same semantic finding has already
+  been recognised;
+- speaking during higher-priority workload merely because the finding is
+  interesting.
+
+---
+
 # Manual Growth Rules
 
 New scenarios should be added when:
