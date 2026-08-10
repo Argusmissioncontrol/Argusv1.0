@@ -46,16 +46,39 @@ internal sealed class NativeCompositionProbe
         420;
 
 
-    private const uint WsOverlappedWindow =
-        0x00CF0000;
+    private const uint WsPopup =
+    0x80000000;
 
-    private const uint WsVisible =
-        0x10000000;
+
+    private const uint WsExTopMost =
+        0x00000008;
+
+    private const uint WsExTransparent =
+        0x00000020;
+
+    private const uint WsExToolWindow =
+        0x00000080;
+
+    private const uint WsExLayered =
+        0x00080000;
+
+    private const uint WsExNoActivate =
+        0x08000000;
+
+
+    private const uint LwaAlpha =
+        0x00000002;
+
+
+    private const int SwShowNoActivate =
+        4;
 
 
     private const uint WmDestroy =
         0x0002;
 
+    private const uint WmEraseBackground =
+        0x0014;
 
     private static readonly WindowProcedure WindowProcedureInstance =
         WindowProcedureRouter;
@@ -159,26 +182,40 @@ internal sealed class NativeCompositionProbe
 
 
             IntPtr windowHandle =
-                CreateWindowEx(
-                    0,
+    CreateWindowEx(
+        WsExTopMost |
+        WsExLayered |
+        WsExTransparent |
+        WsExToolWindow |
+        WsExNoActivate,
 
-                    WindowClassName,
+        WindowClassName,
 
-                    "ARGUS DIRECT DESKTOP TARGET PROBE",
+        "ARGUS DIRECT CLICKTHROUGH PROBE",
 
-                    WsOverlappedWindow |
-                    WsVisible,
+        WsPopup,
 
-                    80,
-                    80,
+        80,
+        80,
 
-                    ProbeSize,
-                    ProbeSize,
+        ProbeSize,
+        ProbeSize,
 
-                    IntPtr.Zero,
-                    IntPtr.Zero,
-                    module,
-                    IntPtr.Zero);
+        IntPtr.Zero,
+        IntPtr.Zero,
+        module,
+        IntPtr.Zero);
+
+            if (
+        !SetLayeredWindowAttributes(
+            windowHandle,
+            0,
+            255,
+            LwaAlpha))
+            {
+                throw new InvalidOperationException(
+                    $"SetLayeredWindowAttributes failed. Win32 error: {Marshal.GetLastWin32Error()}");
+            }
 
 
             if (
@@ -417,7 +454,7 @@ internal sealed class NativeCompositionProbe
 
             ShowWindow(
                 windowHandle,
-                5);
+                SwShowNoActivate);
 
 
             UpdateWindow(
@@ -526,8 +563,7 @@ internal sealed class NativeCompositionProbe
 
                 // WHITE_BRUSH
                 BackgroundBrush =
-                    GetStockObject(
-                        0),
+    IntPtr.Zero,
 
                 ClassName =
                     WindowClassName
@@ -568,6 +604,16 @@ internal sealed class NativeCompositionProbe
         IntPtr wordParameter,
         IntPtr longParameter)
     {
+        if (
+    message ==
+    WmEraseBackground)
+        {
+            // The Win32 shell paints nothing.
+            // Composition is the only visible content.
+
+            return new IntPtr(
+                1);
+        }
         if (
             message ==
             WmDestroy)
@@ -757,6 +803,16 @@ internal sealed class NativeCompositionProbe
     private static extern ushort RegisterClassEx(
         ref WindowClassEx windowClass);
 
+    [DllImport(
+        "user32.dll",
+        SetLastError = true)]
+    [return: MarshalAs(
+        UnmanagedType.Bool)]
+    private static extern bool SetLayeredWindowAttributes(
+        IntPtr windowHandle,
+        uint colorKey,
+        byte alpha,
+        uint flags);
 
     [DllImport(
         "user32.dll",
