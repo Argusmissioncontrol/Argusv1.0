@@ -447,14 +447,221 @@ Judgement can explain why a recommendation fits the Commander's actual activity.
 
 ---
 
-# COMMANDER / SHARED MEMORY - FUTURE
+# COMMANDER EXPERIENCE LEDGER / PATTERN MEMORY - FUTURE
 
-Elite `Statistics` remains a potential authoritative lifetime snapshot source.
+Status:
 
-ARGUS must not pretend that events before ARGUS existed were shared experiences.
+**ACCEPTED FUTURE MEMORY CAPABILITY / NOT IMPLEMENTED**
 
-Reconsider when Memory improves lived continuity rather than creating a vocal
-spreadsheet.
+Purpose:
+
+Give ARGUS durable empirical awareness of the Commander's career, shared
+history, habits, recurring patterns and meaningful milestones so future
+Understanding and Judgement can draw on experience accumulated over long
+periods of flying together.
+
+This is not intended to become a vocal statistics dashboard.
+
+The value is:
+
+past experience
+    ->
+better future Understanding
+    ->
+better Judgement
+    ->
+more natural familiarity, restraint, humour and companionship
+
+## Evidence scopes must remain distinct
+
+ARGUS must distinguish:
+
+Frontier authoritative lifetime statistics
+    !=
+events ARGUS has personally observed
+    !=
+shared history accumulated while ARGUS and the Commander flew together
+
+Example:
+
+Frontier may establish a lifetime number of systems visited.
+
+ARGUS may separately know how many systems have been visited since his own
+records began.
+
+Do not silently describe ARGUS-observed history as the Commander's complete
+lifetime career.
+
+## Experience Ledger
+
+Potential durable metrics include facts such as:
+
+- light-years jumped while ARGUS has records;
+- systems visited;
+- Earth-like worlds discovered where authoritative survey evidence supports it;
+- first discoveries / first maps where supported;
+- first footfalls;
+- biological discoveries and completed sampling;
+- heat-warning occurrences;
+- sustained/persistent thermal episodes;
+- hull-damage occurrences;
+- deaths / rebuys where appropriate;
+- DSS efficiency successes once the exact mechanic is verified;
+- other future metrics that pass the Gain Test.
+
+Do not collect metrics merely because they are countable.
+
+A retained metric must improve future Understanding, Judgement, continuity,
+relationship or Commander experience.
+
+## Commander Pattern Memory
+
+Longitudinal evidence may allow ARGUS to recognise recurring behaviour.
+
+Examples:
+
+repeated heat warnings
+    +
+fuel-scooping Context
+    ->
+possible recurring fuel-scoop heat pattern
+
+repeated hull damage
+    ->
+frequent hull-damage pattern
+
+Hull damage alone does NOT prove:
+
+> the Commander crashed
+
+A stronger interpretation such as poor driving / landing requires evidence that
+actually establishes the relevant context.
+
+Related data is not interchangeable data.
+
+## Suggested bounded record shape
+
+Do not create an unlimited raw analytics warehouse by default.
+
+A useful pattern record may preserve concepts such as:
+
+Metric
+TotalObserved
+FirstObservedAt
+LastObservedAt
+RecentOccurrences
+RelevantContextCounts
+NotableMaximumOrStreak
+LastPatternAcknowledgedAt
+RecordingScope / provenance
+
+Keep only enough recent occurrence evidence to recognise meaningful frequency,
+change or recurrence.
+
+Older detail may collapse into durable aggregates when no capability requires
+the individual records.
+
+## Understanding before Judgement
+
+Counters must never directly trigger dialogue.
+
+Required path:
+
+authoritative observations / State / Knowledge
+    ->
+Experience Ledger / Pattern Memory
+    ->
+longitudinal Understanding
+    ->
+Judgement
+    ->
+Expression
+
+Examples of possible Understanding:
+
+- recurring fuel-scoop overheating;
+- unusually frequent recent hull damage;
+- a long period without a previously common thermal mistake;
+- a shared exploration milestone;
+- meaningful improvement or deterioration in an established pattern.
+
+Judgement must still decide whether the pattern deserves:
+
+- silence;
+- acknowledgement;
+- advice;
+- humour;
+- concern;
+- a milestone observation.
+
+## Habituation and conversational freshness
+
+ARGUS should remember that he has already acknowledged a recurring pattern.
+
+The same habit continuing should usually produce silence.
+
+A later acknowledgement should require something meaningfully new, such as:
+
+- escalation;
+- a notable milestone;
+- substantial time since the previous acknowledgement;
+- a changed context;
+- meaningful improvement;
+- recurrence after a long absence.
+
+This allows ARGUS to notice both:
+
+> You keep doing this.
+
+and eventually:
+
+> You haven't done that in a while.
+
+without becoming a repetitive notification system.
+
+## Expression boundary
+
+Pattern Memory and Judgement establish the semantic reason for communication.
+
+A future generative Expression layer may provide fresh wording and personality.
+
+The model must not invent:
+
+- the pattern;
+- its frequency;
+- its context;
+- its significance;
+- the Commander's history.
+
+Brain first.
+
+Model last.
+
+## Relationship to existing research
+
+SCAVENGER career/lifetime-awareness and milestone research are supporting
+breadcrumbs for this capability.
+
+Frontier `Statistics` may provide authoritative lifetime snapshots for selected
+metrics.
+
+ARGUS-owned observations may provide additional lower-level or seemingly
+"unimportant" events that Frontier does not retain but which become valuable to
+shared history and behavioural pattern recognition.
+
+## Reconsider for implementation when
+
+Long-term Memory work becomes an active engineering priority and at least one
+bounded Commander-facing scenario earns the storage model.
+
+Strong first candidates include:
+
+- recurring fuel-scoop heat behaviour;
+- shared exploration milestones;
+- repeated thermal behaviour with improvement recognition.
+
+Do not begin implementation while the retained-exobiology freshness Windows /
+Elite acceptance gate remains open.
 
 ---
 
