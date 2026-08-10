@@ -15,7 +15,7 @@ namespace Argus.Core.Cognition.Concepts;
 //
 // This is semantic cognition.
 //
-// It is not dialogue, presentation, telemetry, or Judgement.
+// It is not dialogue, presentation, telemetry, or final Judgement.
 // -----------------------------------------------------------------------------
 
 public enum AutonomousAttentionReason
@@ -36,5 +36,7 @@ public enum AutonomousAttentionReason
 
     OverHeatingCausingDamage,
 
-    CanopyBreached
+    CanopyBreached,
+
+    SystemSurveyCompleted
 }
