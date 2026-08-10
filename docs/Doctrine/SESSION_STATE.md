@@ -26,28 +26,26 @@ Branch:
 
 Current repository checkpoint:
 
-`0f19383 - feat: connect system biological understanding to judgement`
+`1bb5ecd - feat: grade biological survey curiosity`
 
-Immediately preceding cognition checkpoints include:
+Immediately preceding checkpoints include:
 
+- `520c03a - docs: reconcile system biological judgement field evidence`
+- `0f19383 - feat: connect system biological understanding to judgement`
 - `a719a44 - feat: add biological survey significance judgement`
 - `9e8eefc - feat: add autonomous attention significance judgement`
 - `044fb24 - docs: define biological curiosity judgement scenarios`
 - `c6adbca - feat: expose system biological survey understanding diagnostics`
-- `e734285 - feat: recover system survey knowledge at startup`
-- `526d81f - feat: add system biological survey understanding`
-- `ae90c43 - feat: add system survey completion knowledge`
-- `57b8fc5 - fix: suppress duplicate biological survey understanding`
 
 Current validation:
 
-- Core regression suite: **293 / 293**
+- Core regression suite: **305 / 305**
 - full Windows solution build: **GREEN**
-- completed-system biological Understanding -> significance -> arbitration ->
-  Judgement -> deterministic Expression is runtime connected
-- live acceptance has confirmed the deliberate-silence branches
-- live 12+ biological-signal communication acceptance remains pending
-- local `feature/argus-core` matched `origin/feature/argus-core` at `0f19383`
+- graded biological curiosity implementation committed and pushed
+- live sparse biological cognition accepted against real Elite telemetry
+- live 3+ biological communication branches remain pending natural or
+  controlled runtime acceptance
+- local `feature/argus-core` matched `origin/feature/argus-core` at `1bb5ecd`
 
 Repository evidence and tests outrank this document if development continues.
 
@@ -647,33 +645,23 @@ evidence explicitly establishes otherwise.
 
 Current functional checkpoint:
 
-`0f19383 - feat: connect system biological understanding to judgement`
+`1bb5ecd - feat: grade biological survey curiosity`
 
 Current automated evidence:
 
-- Core regression suite: **293 / 293**
+- Core regression suite: **305 / 305**
 - full Windows solution build: **GREEN**
-- repository feature checkpoint committed and pushed
+- feature checkpoint committed and pushed
 
-The completed bounded cognition path is now:
+The completed biological cognition path remains:
 
-body survey evidence
-    ->
-BiologicalSurveyKnowledge
-    ->
-body-level Understanding
-
-independently:
-
-semantically new `FSSAllBodiesFound`
+accepted biological Knowledge
     +
-SystemSurveyKnowledge
-    +
-accepted BiologicalSurveyKnowledge
+semantically new system completion
     ->
 SystemBiologicalSurveyUnderstanding
     ->
-biological significance
+biological richness interpretation
     ->
 Core autonomous-attention arbitration
     ->
@@ -683,139 +671,185 @@ optional deterministic Expression
     ->
 existing development Voice path
 
-Mission Control orchestrates this path.
+## Current graded biological curiosity
 
-It does not own biological truth or Judgement.
+Current ARGUS behavioural tuning uses the highest known biological signal count
+on any one body.
 
-## Current significance proof
+It does NOT sum unrelated bodies.
 
-The currently implemented biological-richness rule is deliberately small:
+Current bands:
 
-single-body biological signal count below 12
+no known positive count
+    ->
+SystemSurveyCompleted
     ->
 Routine
+    ->
+silence
 
-single-body biological signal count 12 or above
+1 - 2 signals on the strongest single body
+    ->
+SparseBiologicalSignalCount
+    ->
+Routine
+    ->
+silence
+
+3 - 5 signals on the strongest single body
+    ->
+InterestingBiologicalSignalCount
     ->
 Noteworthy
+    ->
+ordinary communication eligible when Commander availability permits
 
-The value `12` is ARGUS behavioural tuning.
+6 - 11 signals on the strongest single body
+    ->
+StrongBiologicalSignalCount
+    ->
+Noteworthy
+    ->
+ordinary communication eligible when Commander availability permits
 
-It is not canonical Elite Dangerous game truth, a claimed biological maximum,
-a value estimate, a strategic recommendation or proof of Commander intent.
+12+ signals on the strongest single body
+    ->
+NoteworthyBiologicalSignalCount
+    ->
+Noteworthy
+    ->
+ordinary communication eligible when Commander availability permits
 
-The current binary split proved the architecture.
+These thresholds are ARGUS behavioural tuning.
 
-It is not intended to be the final richness / curiosity model.
+They are not canonical Elite Dangerous classifications, value boundaries,
+rarity claims, theoretical maxima, strategic recommendations or Commander
+intent.
 
-## Live field acceptance - 2026-08-10
+## Live graded-curiosity acceptance - 2026-08-10
 
-Live Windows / Elite testing after `0f19383` confirmed:
+A later live Windows / Elite field session after `1bb5ecd` confirmed the new
+Sparse path through the real runtime seam.
 
-- two independent completed systems with no known biological bodies produced:
-  - `Attention=Environment`
-  - `Reason=SystemSurveyCompleted`
-  - `Significance=Routine`
-  - `Outcome=Observe`
-  - `Behaviour=Observer`
-  - `Communicate=False`
-  - no `EXPR`
-  - no `VOICE`
-- Commander availability was Available during those tests, proving the silence
-  came from Judgement rather than workload suppression
-- body-level biological Understanding still occurred before whole-system
-  completion
-- a completed biological system containing known bodies with biological signal
-  counts of 6 and 4 produced system-level Understanding, then:
-  - `Reason=SystemSurveyCompleted`
-  - `Significance=Routine`
-  - `Outcome=Observe`
-  - `Communicate=False`
-  - no `EXPR`
-  - no `VOICE`
-- this proves that known biological presence does not automatically become
-  autonomous narration
-- in previously resolved `Wregoe KC-F c26-4`, Frontier emitted
-  `FSSDiscoveryScan` with `Progress=1.000000` and `BodyCount=16` but no fresh
-  `FSSAllBodiesFound`
-- ARGUS produced no new system-completion Understanding or autonomous reaction
-  in that case
-- this supports the evidence law that related data is not interchangeable data:
-  `FSSDiscoveryScan Progress=1` is not silently promoted into the specific
-  completion evidence owned by `FSSAllBodiesFound`
+Observed completed-system cases included:
 
-The live 12+ branch remains:
+- one known biological body with one biological signal;
+- another completed system containing four known biological bodies, each with
+  one biological signal.
 
-**IMPLEMENTED / REGRESSION TESTED / LIVE RUNTIME ACCEPTANCE PENDING**
+ARGUS produced:
 
-Do not send the Commander thousands of light-years merely to satisfy that
-checkbox.
+`Reason=SparseBiologicalSignalCount`
 
-A natural 12+ encounter or a later controlled acceptance method may close it.
+with:
 
-## Presentation field notes
+- `Attention=Environment`
+- `Significance=Routine`
+- `Availability=Available`
+- `Outcome=Observe`
+- `Behaviour=Observer`
+- `Communicate=False`
+- `Immediate=False`
+- no autonomous Expression
+- no Voice request
 
-Retained-progress freshness remains functionally accepted.
+The four-body case is especially important.
 
-Later live comparison refined presentation tuning:
+Real field evidence demonstrated:
 
-- Dormant 1 / 3 reads adequately
-- Dormant 2 / 3 loses too much distinction against cyan mechanical structure
-- tune presentation only; do not alter retained progress or freshness semantics
-- the current Stratum FIELD GUIDE treatment also needs visual tuning before it
-  should be regarded as final accepted morphology
+1 + 1 + 1 + 1 across four different bodies
+    !=
+one body with four biological signals
 
-The separate startup-on-surface body restoration retest remains pending.
+ARGUS correctly evaluated the strongest individual body as one signal.
 
-Canopy-breach autonomous cognition remains regression protected.
+Body scope therefore remained intact through real system-level Understanding
+and Judgement.
 
-A convenient safe live canopy-breach acceptance may be performed later if a
-safe enough in-game test method is confirmed.
+Approximately twenty ordinary exploration jumps did not naturally produce a
+single body in the 3+ bands during this field session.
 
-Neither item blocks current cognition work.
+That is not a failed acceptance.
+
+Do not manufacture a long-distance expedition merely to force the remaining
+runtime cases.
+
+Still pending natural or controlled live acceptance:
+
+- 3 - 5 -> Interesting -> Communicate when available
+- 6 - 11 -> Strong -> Communicate when available
+- 12+ -> Noteworthy high count -> Communicate when available
+
+Those branches remain regression-covered.
+
+## Important current restraint limitation
+
+The current implementation distinguishes semantic richness, but it does not yet
+own a general chatter budget, habituation model or durable deferred-curiosity
+queue.
+
+Therefore:
+
+`Defer`
+    currently means
+do not communicate now
+
+It must NOT yet be described as:
+
+guaranteed later delivery
+
+Likewise, if higher-priority autonomous attention wins the same cognitive cycle,
+biological curiosity does not currently have a proven queued retry mechanism.
+
+Do not claim that it "waits" unless a future capability actually retains it.
 
 ## Exact next engineering action
 
-The next Priority 0 cognition task is to deepen biological curiosity without
-turning ARGUS into a survey narrator.
+Before adding another cognition abstraction, inspect the current Flight Manual
+and define the smallest accepted biological-curiosity restraint scenarios.
 
-The current binary `Routine / Noteworthy` model should be treated as the
-architectural proof.
+The next review should answer:
 
-Next determine the smallest earned model that can distinguish richer degrees of
-biological interest while preserving:
+1. First interesting biological completion during quiet travel:
+   should one concise observation be permitted?
 
-- semantic novelty
-- safety precedence
-- Commander availability
-- silence
-- biological richness as distinct from strategic relevance
-- Commander intent as distinct from biological richness
-- no recommendation from signal count alone
+2. Another similar interesting completion shortly afterwards:
+   should ARGUS usually remain silent?
 
-Field experience already shows why this matters:
+3. Later escalation from Interesting to Strong or unusually high:
+   does the changed significance re-earn communication?
 
-a body with six biological signals can be interesting enough for a competent
-crew member to notice,
+4. Sparse biology:
+   should it remain silently understood by default while future occasional dry
+   commentary requires a separately earned conversational condition?
 
-while:
+5. Noteworthy biology discovered while Commander availability is Limited:
+   is silence-now sufficient, or does a real capability require remembered
+   deferred significance?
 
-biology exists
-    !=
-ARGUS must speak
+6. Biological curiosity displaced by Safety or ShipCondition:
+   is losing the immediate communication opportunity acceptable, or must the
+   meaning be retained for later reconsideration?
 
-and:
+Do not introduce persistent Memory merely because these questions exist.
 
-low biological signal count
-    !=
-worthless body
+First establish the behavioural scenarios.
 
-The next implementation should begin with accepted behavioural scenarios and
-Core regression tests.
+Then apply the Gain Test to any proposed retained-state or habituation mechanism.
+
+The objective is:
+
+competent curiosity
+    +
+restraint
+    +
+semantic novelty
+
+not:
+
+FSS Narrator 3000
 
 Do not begin broad Voice expansion.
-
-Do not route raw telemetry directly to Expression or a model.
 
 Brain first.
 

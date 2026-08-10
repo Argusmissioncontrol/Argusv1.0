@@ -12,113 +12,133 @@ reconsideration.
 
 ---
 
-# PRIORITY 0 - DEEPEN BIOLOGICAL CURIOSITY WITHOUT BECOMING A NARRATOR
+# PRIORITY 0 - BIOLOGICAL CURIOSITY COMMUNICATION DISCIPLINE
 
 Status:
 
-**BASELINE UNDERSTANDING -> JUDGEMENT PATH COMPLETE / NEXT REFINEMENT ACCEPTED**
-
-The previously required Judgement review has been completed.
-
-ARGUS now has:
-
-- `AutonomousAttentionSignificance`
-- Routine / Noteworthy significance
-- Commander availability handling
-- ordinary autonomous defer / silence
-- safety precedence
-- Core-owned primary-attention arbitration
-- completed-system biological Understanding
-- bounded biological richness evaluation
-- deterministic Expression only after Judgement permits communication
-- runtime wiring through Mission Control without giving Mission Control
-  cognitive authority
+**GRADED RICHNESS IMPLEMENTED / SPARSE LIVE ACCEPTED / RESTRAINT SCENARIOS NEXT**
 
 Current functional checkpoint:
 
-`0f19383 - feat: connect system biological understanding to judgement`
+`1bb5ecd - feat: grade biological survey curiosity`
 
 Current Core regression suite:
 
-**293 / 293**
+**305 / 305**
 
-Current proof tuning:
+ARGUS now distinguishes the strongest known single-body biological signal count
+into bounded semantic reasons:
 
-biological signal count below 12 on every known biological body
-    ->
-Routine
+- no positive count -> SystemSurveyCompleted
+- 1 - 2 -> SparseBiologicalSignalCount
+- 3 - 5 -> InterestingBiologicalSignalCount
+- 6 - 11 -> StrongBiologicalSignalCount
+- 12+ -> NoteworthyBiologicalSignalCount
 
-any single body with biological signal count 12 or above
-    ->
-Noteworthy
+Generic autonomous significance remains intentionally small:
 
-This proved the cognition seam.
+- Routine
+- Noteworthy
 
-It is not the final curiosity model.
+Biological grading therefore remains domain-specific rather than contaminating
+every autonomous cognition domain.
 
-## Next capability
+## Live acceptance
 
-Deepen biological richness / curiosity so ARGUS may naturally distinguish
-between:
+Live Elite testing on 2026-08-10 confirmed:
 
-- sparse biological evidence
-- ordinary biological evidence
-- interesting biological richness
-- strongly noteworthy richness
-- exceptional richness
+- one-signal biology -> Sparse -> Routine -> Observe -> silence;
+- four separate one-signal biological bodies in one completed system still
+  resolve as Sparse;
+- signal counts from separate bodies are not summed;
+- Commander availability was Available;
+- no Expression or Voice request followed the sparse Judgement.
 
-Do not lock final names or thresholds merely because these conceptual bands are
-useful.
+This establishes live runtime evidence for:
 
-The implementation must be earned through behavioural scenarios and regression
-tests.
+body scope preservation
+    +
+graded semantic reason
+    +
+deliberate silence
 
-A low signal count may support a factual or dry observation about biological
-sparsity.
+The 3+, 6+ and 12+ communicating branches remain regression-covered but have not
+yet occurred naturally in live field testing.
 
-It must not become:
+Do not force an artificial exploration trip to find them.
 
-> this body is worthless
+## Next accepted work
 
-Signal count alone does not establish value, rarity, genus, species, strategic
-priority or Commander intent.
+Before implementation, define Flight Manual scenarios for biological curiosity
+communication discipline.
 
-Likewise, a rich body may justify spontaneous curiosity without becoming:
+Required behavioural questions:
 
-> Commander, you should land there.
+- first Interesting discovery during quiet travel;
+- repeated similar Interesting discoveries;
+- escalation from Interesting to Strong;
+- escalation to unusually high richness;
+- sparse biology and possible future dry commentary;
+- Commander Limited availability;
+- higher-priority Safety / ShipCondition displacement;
+- whether any deferred curiosity truly needs retained state.
+
+No chatter timer, cooldown, queue, Memory service or persistence mechanism is
+accepted merely by naming these questions.
+
+A mechanism must earn itself through the scenarios.
+
+Important implementation truth:
+
+current `Defer`
+    !=
+guaranteed later communication
+
+and:
+
+higher-priority attention wins now
+    !=
+biology is currently queued for later
+
+Do not describe capabilities the code does not own.
+
+## Behavioural invariant
 
 Keep separate:
 
-biological richness
-    !=
+biological signal count
+    ->
+richness evidence
+
+richness evidence
+    ->
+possible curiosity significance
+
 curiosity significance
-    !=
-strategic relevance
-    !=
+    ->
+possible communication
+
+Never collapse this into:
+
+signal count
+    ->
+value
+
+or:
+
+signal count
+    ->
+Commander should land
+
+or:
+
+signal count
+    ->
 Commander intent
 
-## Restraint requirements
+The goal is a crewmate who notices selectively.
 
-The next refinement must preserve:
-
-- semantic novelty before significance
-- repeated evidence does not create repeated chatter
-- Safety outranks curiosity
-- Commander availability affects ordinary autonomous communication
-- silence remains valid
-- body-level Understanding remains available before whole-system completion
-- system completion is an evaluation boundary, not a prerequisite for local
-  cognition
-- Expression phrases already-decided meaning only
-- no raw FSS / DSS event may speak directly
-
-## Live acceptance still pending
-
-The 12+ Noteworthy branch is implemented and regression tested.
-
-A natural or controlled live 12+ runtime acceptance remains pending.
-
-Do not manufacture a long-distance expedition merely to close it.
+Not a survey announcer.
 
 ---
 
@@ -465,58 +485,74 @@ Reconsider when ARGUS has a bounded trustworthy ship-capability projection and
 Judgement can explain why a recommendation fits the Commander's actual activity.
 
 ---
-# SYSTEM BIOLOGICAL SURVEY EVALUATION - BASELINE COMPLETE / FOLLOW-UP ACTIVE
+# SYSTEM BIOLOGICAL SURVEY EVALUATION - GRADED BASELINE COMPLETE / FOLLOW-UP ACTIVE
 
 Status:
 
-**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED / PARTIALLY LIVE ACCEPTED**
+**IMPLEMENTED / 305 REGRESSION TESTS GREEN / RUNTIME WIRED / SPARSE LIVE ACCEPTED**
 
-Completed baseline:
+Current functional checkpoint:
+
+`1bb5ecd - feat: grade biological survey curiosity`
+
+Completed baseline includes:
 
 - semantic novelty for body survey evidence
 - system completion Knowledge from `FSSAllBodiesFound`
 - startup recovery of system survey Knowledge
 - system-level biological survey Understanding
 - duplicate completion suppression
+- body-scope preservation
+- graded biological richness reasons
 - Routine / Noteworthy autonomous significance
 - Commander availability handling
 - Core-owned attention arbitration
-- Safety / ShipCondition precedence over environmental curiosity
+- Safety / ShipCondition precedence
 - deterministic bounded biological Expression
-- Mission Control runtime wiring
+- Mission Control runtime wiring without cognition ownership
 
-Current functional checkpoint:
+Current graded behavioural tuning:
 
-`0f19383 - feat: connect system biological understanding to judgement`
+- 1 - 2 signals on the strongest body -> Sparse / Routine
+- 3 - 5 -> Interesting / Noteworthy
+- 6 - 11 -> Strong / Noteworthy
+- 12+ -> unusually high / Noteworthy
 
-Current Core regression suite:
+Counts from different bodies are never added together to manufacture richness.
 
-**293 / 293**
+Live field evidence confirmed:
 
-Live accepted:
-
-- repeated zero-biological completed systems -> Routine / Observe / silence
-- ordinary completed biological system with bodies at 6 and 4 signals ->
-  Routine / Observe / silence
-- no `EXPR` or `VOICE` for those silent outcomes
-- body-level biological Understanding before whole-system completion
-- already-resolved honk with `FSSDiscoveryScan Progress=1` but no fresh
-  `FSSAllBodiesFound` -> no fabricated completion cognition
+four bodies with one signal each
+    ->
+highest single-body count = 1
+    ->
+Sparse
+    ->
+Routine
+    ->
+Observe
+    ->
+silence
 
 Still active:
 
-- live 12+ Noteworthy -> Communicate acceptance
-- graded biological curiosity beyond the current binary proof
+- live Interesting communication acceptance
+- live Strong communication acceptance
+- live 12+ communication acceptance
+- biological curiosity repetition / habituation scenarios
 - future Commander-intent relevance
-- future recommendation / body prioritisation only when evidence and intent earn
-  them
+- future recommendation or body prioritisation only when evidence and intent
+  earn them
 
-Do not reopen completed telemetry plumbing merely to deepen Judgement.
+Current `Defer` has no guaranteed later-delivery mechanism.
 
-Do not treat biological richness as Commander strategy.
+Higher-priority attention suppressing biological curiosity in a cycle does not
+currently imply a queued retry.
 
-Do not canonize a theoretical maximum biological signal count without stronger
-evidence.
+Do not invent either capability in documentation or Expression.
+
+Do not reopen completed telemetry plumbing merely to deepen communication
+discipline.
 
 ---
 

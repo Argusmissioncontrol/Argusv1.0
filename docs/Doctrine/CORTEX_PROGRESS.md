@@ -251,25 +251,21 @@ Do not route raw FSS/DSS events directly to Expression or an LLM.
 
 ---
 
-# Competency 004 — Environmental Survey Significance and Deliberate Silence
+# Competency 004 â€” Environmental Survey Significance and Deliberate Silence
 
 Status:
 
-**IMPLEMENTED / REGRESSION TESTED / PARTIALLY LIVE RUNTIME ACCEPTED**
+**IMPLEMENTED / 305 REGRESSION TESTS GREEN / SPARSE LIVE RUNTIME ACCEPTED**
 
-Checkpoint:
+Current checkpoint:
 
-`0f19383 - feat: connect system biological understanding to judgement`
+`1bb5ecd - feat: grade biological survey curiosity`
 
-Core regression suite:
+ARGUS can take freshly established completed-system biological Understanding,
+preserve individual body scope, interpret bounded biological richness and submit
+that meaning to autonomous Judgement.
 
-**293 / 293**
-
-ARGUS can now take freshly established completed-system biological Understanding
-and evaluate whether it is merely Routine or sufficiently Noteworthy to become
-eligible for ordinary autonomous communication.
-
-The bounded path is:
+The path remains:
 
 semantically new system completion
     +
@@ -277,97 +273,135 @@ accepted system and biological Knowledge
     ->
 SystemBiologicalSurveyUnderstanding
     ->
-biological significance
+single-body richness interpretation
     ->
 Core autonomous-attention arbitration
     ->
 JudgementEngine
+    ->
+optional Expression
 
-Current outcomes include:
+Mission Control orchestrates.
 
+It does not own significance.
+
+## Graded richness vocabulary
+
+Current bounded reasons are:
+
+- `SparseBiologicalSignalCount`
+- `InterestingBiologicalSignalCount`
+- `StrongBiologicalSignalCount`
+- `NoteworthyBiologicalSignalCount`
+
+Current tuning:
+
+1 - 2
+    ->
+Sparse
+    ->
 Routine
-    ->
-Observe / Observer / silence
 
+3 - 5
+    ->
+Interesting
+    ->
 Noteworthy
-    +
-Commander available
-    ->
-Communicate / Crewmate
 
+6 - 11
+    ->
+Strong
+    ->
 Noteworthy
-    +
-Commander not ordinarily available
+
+12+
     ->
-Defer / Observer / silence
+unusually high
+    ->
+Noteworthy
 
-Safety or already-established ship-condition attention retains primary focus
-over biological curiosity in the same cognitive cycle.
+No positive biological count remains an ordinary system-completion reason.
 
-This arbitration belongs to Core.
+These bands are ARGUS behavioural tuning.
 
-Mission Control does not decide cognitive precedence.
+They do not establish Elite rarity, value, a theoretical maximum, strategic
+priority or Commander intent.
 
-## Current biological tuning
+## Body-scope law
 
-The initial proof treats:
+Biological richness is evaluated using the strongest known individual body.
 
-- any known single-body biological signal count of 12 or more as Noteworthy
-- lower counts as Routine
+Different bodies are not summed.
 
-This threshold is ARGUS behavioural tuning.
+Therefore:
 
-It is not Elite Dangerous game truth and does not establish:
+body A = 1
+body B = 1
+body C = 1
+body D = 1
 
-- a theoretical maximum
-- rarity
-- value
-- strategic priority
-- Commander intent
-- an obligation to investigate
+does NOT become:
 
-## Live operational evidence — 2026-08-10
+one four-signal biological body
 
-Live Elite testing confirmed:
+## Live operational evidence â€” 2026-08-10
 
-- two completed systems with no known biological bodies reached Routine
-  environmental Judgement and remained silent
-- Commander availability was Available, proving silence came from Judgement
-- an ordinary completed biological system with known body counts of 6 and 4
-  reached Routine / Observe / silence
-- no Expression or Voice request followed those silent Judgements
-- body-level biological Understanding remained available before system
-  completion
-- a previously resolved system emitted `FSSDiscoveryScan Progress=1` without a
-  fresh `FSSAllBodiesFound` and produced no fabricated system-completion
-  cognition
+Live Elite field testing after `1bb5ecd` confirmed:
 
-This is the first live environmental cognition path demonstrating:
+- one-signal biological completion produced
+  `SparseBiologicalSignalCount`;
+- Significance remained Routine;
+- Commander availability was Available;
+- Judgement produced Observe / Observer / silence;
+- no Expression or Voice request occurred;
+- a separate completed system contained four biological bodies with one signal
+  each;
+- ARGUS still classified the system as Sparse rather than summing those counts.
 
-> ARGUS may understand a meaningful environmental fact, evaluate it, and
-> deliberately decide not to speak.
+This proves the graded semantic reason and body-scope rule through the real
+runtime seam.
 
-## Remaining acceptance and maturation
+Natural exploration during approximately twenty jumps did not provide a
+single-body 3+ case.
 
-Live 12+ Noteworthy communication remains pending.
+The absence of that random field case is not a capability failure.
 
-Regression coverage already protects that semantic path.
+Regression coverage remains the evidence for the unobserved communicating
+branches until natural or controlled runtime acceptance occurs.
 
-The next maturation step is graded biological curiosity.
+## Current restraint boundary
 
-Preserve:
+ARGUS does not yet possess a general biological chatter budget, habituation
+model or guaranteed deferred-curiosity queue.
 
-biological richness
-    !=
-strategic relevance
-    !=
-Commander intent
+`Defer` currently means communication is withheld now.
 
-and:
+It does not promise later delivery.
 
-understanding
-    !=
-obligation to communicate
+Likewise, biological curiosity displaced by a higher-priority attention claim
+is not currently proven to be retained for later reconsideration.
+
+Do not document an imaginary queue.
+
+## Next maturation
+
+The next work begins with behavioural scenarios, not infrastructure.
+
+Define when:
+
+- first biological curiosity deserves speech;
+- repetition should become silence;
+- escalation should re-earn attention;
+- sparse facts may someday support occasional dry commentary;
+- deferred curiosity deserves retention, if ever.
+
+Only then decide whether a new stateful mechanism passes the Gain Test.
+
+Understanding before Judgement.
+
+Judgement before Expression.
+
+Silence remains a valid result.
 
 Brain first.
 
