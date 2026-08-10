@@ -1,5 +1,6 @@
 using System.Numerics;
 using System.Runtime.InteropServices;
+using Argus_EyePrototype.Rendering;
 using WinRT;
 using Windows.UI;
 using Windows.UI.Composition;
@@ -448,8 +449,15 @@ internal sealed class NativeCompositionProbe
             }
 
 
+            SystemCompositionEyeRenderer eye =
+                new(
+                    compositor,
+                    ProbeSize,
+                    ProbeSize);
+
+
             target.Root =
-                root;
+                eye.RootVisual;
 
 
             ShowWindow(
@@ -508,6 +516,10 @@ internal sealed class NativeCompositionProbe
 
 
             // Keep every Composition object alive until the window is gone.
+
+            GC.KeepAlive(
+                eye);
+
 
             GC.KeepAlive(
                 target);
