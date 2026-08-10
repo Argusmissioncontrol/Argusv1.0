@@ -18,4 +18,3 @@ public sealed record SystemSurveyCompletionKnowledge(
     int BodyCount,
     DateTimeOffset? CompletedObservedAtUtc,
     DateTimeOffset? CompletedChangedAtUtc);
-    
