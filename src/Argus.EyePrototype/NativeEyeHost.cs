@@ -290,13 +290,28 @@ internal sealed class NativeEyeHost
 
 
             _siteBridge.Connect(
-                _island);
+    _island);
+
+
+            // ---------------------------------------------------------------------
+            // CLICK-THROUGH EXPERIMENT 1
+            //
+            // One variable only.
+            //
+            // The ContentIsland remains connected and visible through the existing
+            // DesktopChildSiteBridge, but the island itself is disabled for input.
+            // Do not combine this experiment with HWND style mutation or bridge
+            // Disable() behaviour.
+            // ---------------------------------------------------------------------
+
+            _island.IsIslandEnabled =
+                false;
 
 
             _island.RequestSize(
-                new Vector2(
-                    DefaultEyeSize,
-                    DefaultEyeSize));
+                            new Vector2(
+                                DefaultEyeSize,
+                                DefaultEyeSize));
 
 
             _siteBridge.MoveAndResize(
@@ -577,61 +592,61 @@ internal sealed class NativeEyeHost
 
 
             case EyeWireCommand.RetainedBiologicalProgress:
-            {
-                double retained =
-                    Math.Clamp(
-                        message.Progress,
-                        0.0,
-                        1.0);
-
-
-                _pendingRetainedProgress =
-                    retained;
-
-                _pendingRetainedProgressDormant =
-                    message.Dormant;
-
-
-                if (
-                    _eyeReady &&
-                    _eye is not null)
                 {
-                    _eye.SetRetainedBiologicalProgress(
-                        retained,
-                        message.Dormant);
-                }
+                    double retained =
+                        Math.Clamp(
+                            message.Progress,
+                            0.0,
+                            1.0);
 
 
-                return;
-            }
+                    _pendingRetainedProgress =
+                        retained;
+
+                    _pendingRetainedProgressDormant =
+                        message.Dormant;
 
 
-            case EyeWireCommand.VisualRequest:
-            {
-                var request =
-                    new VisualRequest(
-                        message.Intent,
-                        message.Importance,
-                        message.Progress,
-                        message.Symbol);
+                    if (
+                        _eyeReady &&
+                        _eye is not null)
+                    {
+                        _eye.SetRetainedBiologicalProgress(
+                            retained,
+                            message.Dormant);
+                    }
 
-
-                if (
-                    !_eyeReady ||
-                    _eye is null)
-                {
-                    _pendingVisualRequests.Add(
-                        request);
 
                     return;
                 }
 
 
-                _eye.Apply(
-                    request);
+            case EyeWireCommand.VisualRequest:
+                {
+                    var request =
+                        new VisualRequest(
+                            message.Intent,
+                            message.Importance,
+                            message.Progress,
+                            message.Symbol);
 
-                return;
-            }
+
+                    if (
+                        !_eyeReady ||
+                        _eye is null)
+                    {
+                        _pendingVisualRequests.Add(
+                            request);
+
+                        return;
+                    }
+
+
+                    _eye.Apply(
+                        request);
+
+                    return;
+                }
 
 
             case EyeWireCommand.Shutdown:
