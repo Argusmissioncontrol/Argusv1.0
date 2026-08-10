@@ -9,11 +9,19 @@ namespace Argus.Core.Cognition.Judgement;
 // Produces an AutonomousJudgementContext by assembling ARGUS-owned situational
 // understanding into the validated input consumed by Judgement.
 //
-// This class does not perform judgement.
+// This class does not perform Judgement.
 // This class does not decide communication.
 //
-// It preserves the resolved attention target and semantic reason while adding
-// Commander communication availability.
+// Existing AutonomousAttentionResolution values come from the established,
+// bounded autonomous attention path. That path only emits concerns that were
+// already accepted as meaningful enough to claim primary attention.
+//
+// The two-argument overload therefore preserves that established behaviour as
+// Noteworthy.
+//
+// Richer future domains, including biological/environmental cognition, may use
+// the explicit significance overload so routine Understanding can reach
+// Judgement without automatically becoming communication.
 //
 // Behaviour belongs exclusively to JudgementEngine.
 // -----------------------------------------------------------------------------
@@ -24,6 +32,17 @@ public sealed class AutonomousJudgementContextBuilder
         AutonomousAttentionResolution attentionResolution,
         CommanderAvailability availability)
     {
+        return Build(
+            attentionResolution,
+            availability,
+            AutonomousAttentionSignificance.Noteworthy);
+    }
+
+    public AutonomousJudgementContext Build(
+        AutonomousAttentionResolution attentionResolution,
+        CommanderAvailability availability,
+        AutonomousAttentionSignificance significance)
+    {
         ArgumentNullException.ThrowIfNull(
             attentionResolution);
 
@@ -33,6 +52,8 @@ public sealed class AutonomousJudgementContextBuilder
             AttentionReason:
                 attentionResolution.Reason,
             Availability:
-                availability);
+                availability,
+            Significance:
+                significance);
     }
 }

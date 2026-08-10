@@ -6,18 +6,20 @@ namespace Argus.Core.Cognition.Judgement;
 // -----------------------------------------------------------------------------
 // Capability:
 //
-// Bounded Procedure Delegation
+// Bounded deterministic Judgement.
 //
-// Supported Flight Manual scenarios:
+// Supported responsibilities currently include:
 //
-// FM-001
-// FM-002
-// FM-003
-// FM-004
+// - contextual observation;
+// - bounded Commander procedure delegation;
+// - autonomous safety interruption;
+// - autonomous communication restraint;
+// - autonomous significance and availability handling.
 //
-// This capability determines whether ARGUS may safely execute
-// a bounded Commander-delegated procedure such as docking or landing.
+// Judgement decides behaviour from ARGUS-owned understood context.
 //
+// It does not invent game truth.
+// It does not generate dialogue.
 // -----------------------------------------------------------------------------
 
 /// <summary>
@@ -25,14 +27,13 @@ namespace Argus.Core.Cognition.Judgement;
 ///
 /// Produces deterministic judgement from understood context.
 ///
-/// This initial implementation supports only Flight Manual FM-001.
 /// Further rules must be introduced through accepted scenarios
 /// rather than speculative generalisation.
 /// </summary>
 public sealed class JudgementEngine
 {
     public JudgementResult Evaluate(
-    ContextResolution context)
+        ContextResolution context)
     {
         ArgumentNullException.ThrowIfNull(
             context);
@@ -42,97 +43,172 @@ public sealed class JudgementEngine
             context.RelevantActivity != CommanderActivity.Idle)
         {
             return new JudgementResult(
-                Outcome: JudgementOutcome.Observe,
-                Behaviour: BehaviourMode.Crewmate,
-                ShouldCommunicate: false,
-                RequiresImmediateAttention: false);
+                Outcome:
+                    JudgementOutcome.Observe,
+                Behaviour:
+                    BehaviourMode.Crewmate,
+                ShouldCommunicate:
+                    false,
+                RequiresImmediateAttention:
+                    false);
         }
 
         return new JudgementResult(
-            Outcome: JudgementOutcome.Observe,
-            Behaviour: BehaviourMode.Observer,
-            ShouldCommunicate: false,
-            RequiresImmediateAttention: false);
+            Outcome:
+                JudgementOutcome.Observe,
+            Behaviour:
+                BehaviourMode.Observer,
+            ShouldCommunicate:
+                false,
+            RequiresImmediateAttention:
+                false);
     }
+
+
     public JudgementResult Evaluate(
         JudgementContext context)
-
-
     {
+        ArgumentNullException.ThrowIfNull(
+            context);
+
         // FM-002 — ambiguous docking delegation.
         if (context.CommanderIntent == CommanderIntent.Dock &&
             context.Attention == AttentionTarget.Navigation &&
             context.TargetClarity == TargetClarity.Ambiguous)
         {
             return new JudgementResult(
-                Outcome: JudgementOutcome.Clarify,
-                Behaviour: BehaviourMode.Crewmate,
-                ShouldCommunicate: true,
-                RequiresImmediateAttention: false);
+                Outcome:
+                    JudgementOutcome.Clarify,
+                Behaviour:
+                    BehaviourMode.Crewmate,
+                ShouldCommunicate:
+                    true,
+                RequiresImmediateAttention:
+                    false);
         }
 
         // FM-003 — docking procedure unavailable.
         if (context.CommanderIntent == CommanderIntent.Dock &&
             context.Attention == AttentionTarget.Navigation &&
             context.TargetClarity == TargetClarity.Clear &&
-            context.ProcedureAvailability == ProcedureAvailability.Unavailable)
+            context.ProcedureAvailability ==
+                ProcedureAvailability.Unavailable)
         {
             return new JudgementResult(
-                Outcome: JudgementOutcome.Refuse,
-                Behaviour: BehaviourMode.Crewmate,
-                ShouldCommunicate: true,
-                RequiresImmediateAttention: false);
+                Outcome:
+                    JudgementOutcome.Refuse,
+                Behaviour:
+                    BehaviourMode.Crewmate,
+                ShouldCommunicate:
+                    true,
+                RequiresImmediateAttention:
+                    false);
         }
 
         // FM-001 — valid docking delegation.
         if (context.CommanderIntent == CommanderIntent.Dock &&
             context.Attention == AttentionTarget.Navigation &&
             context.TargetClarity == TargetClarity.Clear &&
-            context.ProcedureAvailability == ProcedureAvailability.Available &&
-            context.OperationalSafety == OperationalSafety.Safe)
+            context.ProcedureAvailability ==
+                ProcedureAvailability.Available &&
+            context.OperationalSafety ==
+                OperationalSafety.Safe)
         {
             return new JudgementResult(
-                Outcome: JudgementOutcome.Act,
-                Behaviour: BehaviourMode.Crewmate,
-                ShouldCommunicate: true,
-                RequiresImmediateAttention: false);
+                Outcome:
+                    JudgementOutcome.Act,
+                Behaviour:
+                    BehaviourMode.Crewmate,
+                ShouldCommunicate:
+                    true,
+                RequiresImmediateAttention:
+                    false);
         }
 
         return new JudgementResult(
-            Outcome: JudgementOutcome.Observe,
-            Behaviour: BehaviourMode.Observer,
-            ShouldCommunicate: false,
-            RequiresImmediateAttention: false);
+            Outcome:
+                JudgementOutcome.Observe,
+            Behaviour:
+                BehaviourMode.Observer,
+            ShouldCommunicate:
+                false,
+            RequiresImmediateAttention:
+                false);
     }
+
+
     public JudgementResult Evaluate(
-    AutonomousJudgementContext context)
+        AutonomousJudgementContext context)
     {
         ArgumentNullException.ThrowIfNull(
             context);
 
-        if (context.Attention == AttentionTarget.Safety)
+        // Safety always outranks ordinary communication restraint.
+        //
+        // A Safety concern may therefore interrupt even when the Commander is
+        // unavailable and regardless of ordinary significance.
+        if (context.Attention ==
+            AttentionTarget.Safety)
         {
             return new JudgementResult(
-                Outcome: JudgementOutcome.Interrupt,
-                Behaviour: BehaviourMode.Guardian,
-                ShouldCommunicate: true,
-                RequiresImmediateAttention: true);
+                Outcome:
+                    JudgementOutcome.Interrupt,
+                Behaviour:
+                    BehaviourMode.Guardian,
+                ShouldCommunicate:
+                    true,
+                RequiresImmediateAttention:
+                    true);
         }
 
-        if (context.Availability != CommanderAvailability.Available &&
-     context.Attention == AttentionTarget.Commander)
+        // No primary attention means there is nothing for autonomous
+        // Judgement to promote into communication.
+        //
+        // Routine significance likewise permits Understanding without
+        // consuming the Commander's attention.
+        if (context.Attention ==
+                AttentionTarget.None ||
+            context.Significance ==
+                AutonomousAttentionSignificance.Routine)
         {
             return new JudgementResult(
-                Outcome: JudgementOutcome.Defer,
-                Behaviour: BehaviourMode.Observer,
-                ShouldCommunicate: false,
-                RequiresImmediateAttention: false);
+                Outcome:
+                    JudgementOutcome.Observe,
+                Behaviour:
+                    BehaviourMode.Observer,
+                ShouldCommunicate:
+                    false,
+                RequiresImmediateAttention:
+                    false);
         }
 
+        // Noteworthy but non-critical situations respect Commander
+        // availability regardless of which ordinary attention domain
+        // produced them.
+        if (context.Availability !=
+            CommanderAvailability.Available)
+        {
+            return new JudgementResult(
+                Outcome:
+                    JudgementOutcome.Defer,
+                Behaviour:
+                    BehaviourMode.Observer,
+                ShouldCommunicate:
+                    false,
+                RequiresImmediateAttention:
+                    false);
+        }
+
+        // A noteworthy, non-critical situation may communicate only when the
+        // Commander is available.
         return new JudgementResult(
-            Outcome: JudgementOutcome.Communicate,
-            Behaviour: BehaviourMode.Crewmate,
-            ShouldCommunicate: true,
-            RequiresImmediateAttention: false);
+            Outcome:
+                JudgementOutcome.Communicate,
+            Behaviour:
+                BehaviourMode.Crewmate,
+            ShouldCommunicate:
+                true,
+            RequiresImmediateAttention:
+                false);
     }
 }

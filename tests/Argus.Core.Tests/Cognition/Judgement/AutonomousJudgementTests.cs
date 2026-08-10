@@ -176,4 +176,119 @@ result.Outcome);
         Assert.True(
             result.ShouldCommunicate);
     }
+    [Fact]
+    public void RoutineEnvironmentAttention_WhenCommanderAvailable_ObservesWithoutCommunicating()
+    {
+        var engine =
+            new JudgementEngine();
+
+        var context =
+            new AutonomousJudgementContext(
+                Attention:
+                    AttentionTarget.Environment,
+                AttentionReason:
+                    AutonomousAttentionReason.None,
+                Availability:
+                    CommanderAvailability.Available,
+                Significance:
+                    AutonomousAttentionSignificance.Routine);
+
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+
+
+        Assert.Equal(
+            JudgementOutcome.Observe,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Observer,
+            result.Behaviour);
+
+        Assert.False(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
+
+
+    [Fact]
+    public void NoteworthyEnvironmentAttention_WhenCommanderAvailable_Communicates()
+    {
+        var engine =
+            new JudgementEngine();
+
+        var context =
+            new AutonomousJudgementContext(
+                Attention:
+                    AttentionTarget.Environment,
+                AttentionReason:
+                    AutonomousAttentionReason.None,
+                Availability:
+                    CommanderAvailability.Available,
+                Significance:
+                    AutonomousAttentionSignificance.Noteworthy);
+
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+
+
+        Assert.Equal(
+            JudgementOutcome.Communicate,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Crewmate,
+            result.Behaviour);
+
+        Assert.True(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
+
+
+    [Fact]
+    public void NoteworthyEnvironmentAttention_WhenCommanderLimited_DefersCommunication()
+    {
+        var engine =
+            new JudgementEngine();
+
+        var context =
+            new AutonomousJudgementContext(
+                Attention:
+                    AttentionTarget.Environment,
+                AttentionReason:
+                    AutonomousAttentionReason.None,
+                Availability:
+                    CommanderAvailability.Limited,
+                Significance:
+                    AutonomousAttentionSignificance.Noteworthy);
+
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+
+
+        Assert.Equal(
+            JudgementOutcome.Defer,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Observer,
+            result.Behaviour);
+
+        Assert.False(
+            result.ShouldCommunicate);
+
+        Assert.False(
+            result.RequiresImmediateAttention);
+    }
 }

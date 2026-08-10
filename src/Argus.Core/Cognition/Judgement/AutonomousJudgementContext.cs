@@ -17,10 +17,18 @@ namespace Argus.Core.Cognition.Judgement;
 //
 // Availability describes suitability for ordinary non-critical communication.
 //
-// Judgement remains responsible for deciding behavioural significance.
+// Significance preserves whether the understood situation is routine or
+// noteworthy.
+//
+// Judgement remains responsible for deciding the behavioural outcome.
+//
+// Routine is the default significance so incomplete context fails toward
+// restraint rather than unsolicited communication.
 // -----------------------------------------------------------------------------
 
 public sealed record AutonomousJudgementContext(
     AttentionTarget Attention,
     AutonomousAttentionReason AttentionReason,
-    CommanderAvailability Availability);
+    CommanderAvailability Availability,
+    AutonomousAttentionSignificance Significance =
+        AutonomousAttentionSignificance.Routine);
