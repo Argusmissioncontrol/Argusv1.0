@@ -1003,7 +1003,11 @@ public partial class MainWindow : Window
                     .ReadAllHistory();
 
             _briefingService
-                .RecoverBiologicalSurvey(
+    .RecoverBiologicalSurvey(
+        surveyHistory);
+
+            _briefingService
+                .RecoverSystemSurvey(
                     surveyHistory);
 
             _briefingService
