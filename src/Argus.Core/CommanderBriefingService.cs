@@ -1,4 +1,4 @@
-namespace Argus.Core;
+﻿namespace Argus.Core;
 
 public class CommanderBriefingService
 {
@@ -12,7 +12,10 @@ public class CommanderBriefingService
         new();
 
     private readonly BiologicalSurveyKnowledge _biologicalSurveyKnowledge =
-      new();
+        new();
+
+    private readonly BodyEnvironmentKnowledge _bodyEnvironmentKnowledge =
+        new();
 
     private readonly SystemSurveyKnowledge _systemSurveyKnowledge =
         new();
@@ -51,6 +54,21 @@ public class CommanderBriefingService
     /// </summary>
     public BiologicalSurveyKnowledge BiologicalSurvey =>
         _biologicalSurveyKnowledge;
+
+
+    /// <summary>
+    /// Operation EXOBIOLOGICAL OPPORTUNITY INTELLIGENCE:
+    ///
+    /// Accumulated body-level planetary environmental World Knowledge from
+    /// Frontier Scan evidence.
+    ///
+    /// Environmental facts remain independent from biological presence,
+    /// prediction and Judgement.
+    /// </summary>
+    public BodyEnvironmentKnowledge BodyEnvironment =>
+        _bodyEnvironmentKnowledge;
+
+
     /// <summary>
     /// Accumulated system-level survey completion Knowledge.
     ///
@@ -90,6 +108,23 @@ public class CommanderBriefingService
         _biologicalSurveyKnowledge.Observe(
             journalLines);
     }
+
+
+    /// <summary>
+    /// Recover planetary environmental World Knowledge from historical
+    /// Frontier Scan evidence.
+    ///
+    /// This does not mutate CommanderState and does not infer biological
+    /// eligibility.
+    /// </summary>
+    public void RecoverBodyEnvironment(
+        IEnumerable<string> journalLines)
+    {
+        _bodyEnvironmentKnowledge.Observe(
+            journalLines);
+    }
+
+
     /// <summary>
     /// Recover system-level survey completion Knowledge from available
     /// historical Frontier journal evidence.
@@ -102,6 +137,7 @@ public class CommanderBriefingService
         _systemSurveyKnowledge.Observe(
             journalLines);
     }
+
 
     /// <summary>
     /// Operation CODEX V:
@@ -128,15 +164,16 @@ public class CommanderBriefingService
                 journalLines);
 
 
-        // Operation CODEX III:
-        //
-        // World biological survey evidence is observed independently of
-        // Commander-held State reconstruction.
+        // World Knowledge domains observe authoritative evidence independently
+        // of current Commander State reconstruction.
         //
         // Replaying overlapping history is safe and idempotent.
 
         _biologicalSurveyKnowledge.Observe(
-    history);
+            history);
+
+        _bodyEnvironmentKnowledge.Observe(
+            history);
 
         _systemSurveyKnowledge.Observe(
             history);
@@ -155,8 +192,7 @@ public class CommanderBriefingService
         // Reconstruction owns the temporal truth that a Died event separates
         // current Commander-held biology from older journal history.
         //
-        // Knowledge must therefore forget that volatile state before it gets
-        // an opportunity to restore stale pre-death sampling progress.
+        // World Knowledge above is deliberately unaffected.
 
         if (_reconstructor.VolatileExobiologyInvalidated)
         {
