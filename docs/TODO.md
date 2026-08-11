@@ -437,27 +437,37 @@ Reconsider when ARGUS has a bounded trustworthy ship-capability projection and
 Judgement can explain why a recommendation fits the Commander's actual activity.
 
 ---
-# SYSTEM BIOLOGICAL SURVEY EVALUATION - RESTRAINT COMPLETE / FOLLOW-UP OPPORTUNISTIC
+# SYSTEM BIOLOGICAL SURVEY ARC - FM-028 IMPLEMENTED / FM-029-030 ACTIVE
 
 Status:
 
-**RESTRAINT IMPLEMENTED / FM-023 LIVE ACCEPTED / FM-024-027 REGRESSION COVERED**
+**FM-023 LIVE ACCEPTED / FM-024-027 REGRESSION COVERED /
+FM-028 IMPLEMENTED AND CROSS-BUILD VERIFIED /
+FM-029-030 ACCEPTED NEXT WORK**
 
-Functional checkpoints:
+Relevant checkpoints:
 
 `04f3d4c - feat: add biological curiosity session restraint`
 
 `e0b8f9d - feat: wire deferred biological curiosity reconsideration`
 
-Completed baseline includes:
+`5b2ba6b - docs: define biological survey arc judgement scenarios`
+
+`e59e86f - feat: judge biological body discoveries during FSS`
+
+## Established baseline
+
+Completed capability includes:
 
 - semantic novelty for body survey evidence;
+- body-level biological Knowledge from `FSSBodySignals`;
 - system completion Knowledge from `FSSAllBodiesFound`;
 - startup recovery of system survey Knowledge;
-- system-level biological survey Understanding;
-- duplicate completion suppression;
+- body-level `BiologicalSurveyUpdateUnderstanding`;
+- completed-system `SystemBiologicalSurveyUnderstanding`;
+- duplicate/stale semantic suppression;
 - body-scope preservation;
-- graded biological richness reasons;
+- shared biological-curiosity grading;
 - Routine / Noteworthy autonomous significance;
 - Commander availability handling;
 - Core-owned attention arbitration;
@@ -466,75 +476,131 @@ Completed baseline includes:
 - process-local acknowledgement restraint;
 - at most one strongest unacknowledged deferred curiosity candidate;
 - later reconsideration through the existing cognition cadence;
-- Mission Control runtime wiring without cognition ownership.
+- Mission Control runtime orchestration without cognition ownership.
 
-Current graded behavioural tuning remains:
+Current biological behavioural tuning remains:
 
-- 1-2 signals on the strongest individual body -> Sparse / Routine;
+- 1-2 signals -> Sparse / Routine;
 - 3-5 -> Interesting / Noteworthy;
 - 6-11 -> Strong / Noteworthy;
 - 12+ -> highest current curiosity band / Noteworthy.
 
-Counts from different bodies are never added together to manufacture richness.
+Counts from separate bodies are never summed to manufacture biological richness.
 
-Live Windows / Elite evidence on 2026-08-11 confirmed:
+## FM-028 - timely body discovery
 
-- Sparse remains silent after the restraint wiring;
-- individual-body scope remains intact rather than summing separate bodies;
-- one real body with four biological signals resolved:
-    - Interesting;
-    - Noteworthy;
-    - Commander Available;
-    - Communicate;
-    - Crewmate;
-    - deterministic Expression;
-    - development VOICE request / audible development TTS.
+Status:
 
-FM-023 is therefore live accepted.
+**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED /
+CODESPACES CROSS-BUILD VERIFIED / LIVE ELITE ACCEPTANCE PENDING**
 
-FM-024 through FM-027 are regression-covered but have not all been naturally
-field-observed.
+ARGUS can now submit fresh noteworthy body-level biological Understanding to
+autonomous Judgement before the system survey completes.
 
-Natural Strong and 12+ examples are also regression-covered and remain
-opportunistic field evidence rather than acceptance gates.
+`FSSAllBodiesFound` is not required for this body-level cognition.
 
-Do not manufacture exceptional travel solely to force rare survey examples.
+Current arbitration:
 
-Current biological restraint semantics:
+    established autonomous attention
+        ->
+    one fresh body-level biological Understanding
+        ->
+    one fresh completed-system biological Understanding
+        ->
+    retained biological curiosity
 
-first unacknowledged Interesting
-    ->
-may communicate
+Safety and ShipCondition retain precedence.
 
-same or weaker acknowledged band
-    ->
-Observe
-    ->
-silence
+Mission Control supplies already-resolved Understanding.
 
-materially stronger band
-    ->
-may communicate once
+It does not own biological significance or communication policy.
 
-unacknowledged noteworthy result while Commander availability is Limited
-    ->
-Defer
-    ->
-retain at most one strongest unacknowledged candidate
+Automated checkpoint evidence:
 
-later suitable availability with no higher-priority attention
-    ->
-reconsider the retained candidate
+- Core regression suite: **320 / 320 GREEN / GIG**;
+- Mission Control Windows-targeted Codespaces cross-build:
+  **GREEN / GIG**.
 
-Sparse
-    ->
-Observe
-    ->
-silence
+Required remaining acceptance:
 
-No durable Memory, database, chronological queue or new retry timer was added.
+- natural Windows / Elite FSS validation showing a noteworthy individual body
+  can produce the intended contemporaneous cognition before
+  `FSSAllBodiesFound`.
 
-Still future / separately earned:
+Do not manufacture unusual exploration solely to force this field example.
+
+## FM-029 - developing survey restraint
+
+Status:
+
+**ACCEPTED / NEXT REGRESSION TARGET**
+
+Goal:
+
+Prove that the new timely body-level path behaves like a crewmate following a
+developing survey rather than a body-by-body narrator.
+
+Required behaviour:
+
+- equal or weaker already-acknowledged curiosity -> Observe / silence;
+- materially stronger unacknowledged body -> may Communicate;
+- stronger result while Commander availability is Limited -> Defer through the
+  existing restraint contract;
+- different BodyID, name or raw count inside the same curiosity band does not
+  reset conversational novelty;
+- authoritative Knowledge for every body is retained regardless of silence.
+
+Implementation rule:
+
+Test the existing `BiologicalCuriosityRestraint` through the new FM-028 path
+first.
+
+Do not add new state, queues, cooldowns or survey managers unless those tests
+prove the existing restraint cannot express FM-029 correctly.
+
+## FM-030 - completed survey resolves the earlier arc
+
+Status:
+
+**ACCEPTED / AFTER FM-029**
+
+Goal:
+
+Allow completed-system Understanding to be interpreted in relation to what
+ARGUS already noticed while the survey was developing.
+
+Required distinction:
+
+    new completed-system Knowledge
+        !=
+    automatically new conversational meaning
+
+Completion must not simply replay already-acknowledged body curiosity.
+
+A closing observation is earned only when completion adds bounded,
+conversationally meaningful information.
+
+Do not solve FM-030 by:
+
+- suppressing every system completion unconditionally;
+- replaying the strongest body because completion occurred;
+- creating a chronological FSS announcement history;
+- moving this policy into telemetry or Mission Control;
+- inventing rarity, value, Commander intent or strategic priority.
+
+## Existing opportunistic evidence
+
+FM-023 remains live accepted.
+
+FM-024 through FM-027 remain deterministic regression coverage and
+opportunistic future field evidence.
+
+Natural Strong and 12+ examples remain opportunistic.
+
+No artificial long-distance exploration is required merely to satisfy a test
+matrix.
+
+Still separately earned:
 
 - Commander-intent relevance;
 - recommendations or body prioritisation;
@@ -542,10 +608,7 @@ Still future / separately earned:
 - durable expedition / relationship Memory;
 - FM-006 direct Commander-request revision.
 
-Do not reopen completed telemetry plumbing merely to deepen communication
-discipline.
----
-
+Do not reopen solved FSS telemetry plumbing to deepen this Judgement work.
 # COMMANDER EXPERIENCE LEDGER / PATTERN MEMORY - FUTURE
 
 Status:

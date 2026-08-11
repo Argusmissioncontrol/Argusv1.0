@@ -31,16 +31,69 @@ Do not begin new work on an uncertain repository state.
 
 3. Verify the environment
 
-Build:
+ARGUS has both cross-platform Core code and Windows-only presentation projects.
 
-dotnet build ./src/Argus.slnx
+Use the validation appropriate to the environment.
 
-Test:
+### Windows development machine
 
-dotnet test ./tests/Argus.Core.Tests/Argus.Core.Tests.csproj
+Authoritative full solution build:
 
-Both should be green before unrelated new work begins.
+    dotnet build ./src/Argus.slnx
 
+Core regression suite:
+
+    dotnet test ./tests/Argus.Core.Tests/Argus.Core.Tests.csproj
+
+Windows is the authoritative environment for:
+
+- `Argus.EyePrototype`;
+- Windows App SDK / WinUI XAML compilation;
+- native Floating Eye behaviour;
+- click-through / foreground interaction;
+- full Mission Control + Eye integration;
+- live Elite Dangerous acceptance.
+
+### Linux Codespaces
+
+Codespaces is appropriate for:
+
+- Core implementation;
+- deterministic cognition work;
+- regression tests;
+- telemetry / Knowledge / Understanding plumbing;
+- Mission Control Windows-targeted cross-build verification.
+
+Core regression suite:
+
+    dotnet test ./tests/Argus.Core.Tests/Argus.Core.Tests.csproj
+
+Mission Control cross-build:
+
+    dotnet build ./src/Argus.MissionControl/Argus.MissionControl.csproj
+
+A full solution attempt may be made with:
+
+    dotnet build ./src/Argus.slnx -p:EnableWindowsTargeting=true
+
+However, `Argus.EyePrototype` uses the Windows App SDK XAML compiler.
+
+That compiler may fail under Linux Codespaces even when:
+
+- Core is green;
+- Core tests are green;
+- Mission Control successfully cross-builds.
+
+An EyePrototype XAML compiler failure in Linux is therefore not by itself
+evidence of a product regression.
+
+Do not modify Eye architecture merely to make its Windows-only XAML toolchain
+happy in Codespaces.
+
+Authoritative Eye validation remains Windows-only.
+
+Both the relevant build for the current environment and the Core regression
+suite should be green before unrelated new work begins.
 4. Read the continuity package
 
 At minimum, review:

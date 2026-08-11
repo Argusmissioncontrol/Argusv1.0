@@ -28,24 +28,35 @@ Current working branch:
 
 `feature/biological-curiosity-restraint`
 
-Current branch checkpoint:
+Current cognition checkpoint:
 
-`bf96b47 - docs: consolidate cognition and eye investigation handover`
+`e59e86f - feat: judge biological body discoveries during FSS`
 
-Current functional cognition checkpoint:
+Scenario checkpoint immediately before implementation:
 
-`1972d1e - docs: define biological curiosity restraint scenarios`
+`5b2ba6b - docs: define biological survey arc judgement scenarios`
 
-Current Codespaces validation:
+Current remote state at checkpoint:
 
-- Core regression suite: GREEN / GIG;
-- working tree was clean before this continuity update;
-- current cognition branch was created from `bf96b47`;
-- `origin/HEAD` points to `origin/feature/argus-core`.
+- `e59e86f` is pushed to
+  `origin/feature/biological-curiosity-restraint`;
+- `origin/HEAD` remains `origin/feature/argus-core`;
+- the separate Floating Eye experiment remains isolated from cognition work.
 
-Full Windows desktop solution validation is not available in Codespaces.
+Current Codespaces validation on 2026-08-11:
 
-A separate Floating Eye investigation is parked on:
+- Core regression suite: **320 / 320 GREEN / GIG**;
+- `Argus.MissionControl` Windows-targeted cross-build from Linux:
+  **GREEN / GIG**;
+- `Argus.Core.Tests` build: **GREEN / GIG**;
+- full `Argus.slnx` Linux build reaches the Windows App SDK
+  `Argus.EyePrototype` XAML compiler and is not an authoritative Eye build;
+- the observed EyePrototype XAML compiler failure is an environment limitation,
+  not evidence of an FM-028 cognition regression.
+
+Full native Eye / Windows desktop acceptance remains a Windows responsibility.
+
+A separate Floating Eye investigation remains parked on:
 
 `experiment/eye-attached-host-probe`
 
@@ -57,13 +68,13 @@ Pinned Eye recovery tag:
 
 `checkpoint/floating-eye-handoff-2026-08-11`
 
-Do not merge the Eye branch into cognition work merely to recover its
-presentation experiments.
+The annotated recovery tag preserves the earlier WIP checkpoint at:
+
+`ffe1321 - wip: checkpoint floating eye foreground handoff`
+
+Do not merge or reopen the Eye branch merely to continue cognition work.
 
 Repository evidence and tests outrank this document if development continues.
-
----
-
 # Current Strategic Position
 
 The strategic direction remains:
@@ -635,6 +646,119 @@ Environment matching is not presence proof.
 
 ---
 
+
+# Biological Survey Arc Judgement
+
+Status:
+
+**FM-028 IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED /
+CODESPACES CROSS-BUILD VERIFIED / LIVE ELITE ACCEPTANCE PENDING**
+
+Functional checkpoint:
+
+`e59e86f - feat: judge biological body discoveries during FSS`
+
+Accepted behavioural scenarios:
+
+- FM-028 - timely noteworthy biological body discovery during FSS;
+- FM-029 - developing biological survey after earlier curiosity;
+- FM-030 - completed biological survey resolves the earlier survey arc.
+
+FM-028 establishes an important temporal cognition rule:
+
+> ARGUS does not need to wait for `FSSAllBodiesFound` before judging
+> already-authoritative noteworthy body-level biological Understanding.
+
+The current body-level path is:
+
+    fresh FSSBodySignals
+        ->
+    BiologicalSurveyKnowledge
+        ->
+    BiologicalSurveyUpdateUnderstanding
+        ->
+    BiologicalSurveyUpdateJudgementContextResolver
+        ->
+    BiologicalCuriosityClassifier
+        ->
+    AutonomousJudgementContextResolver
+        ->
+    JudgementEngine
+        ->
+    BiologicalCuriosityRestraint
+        ->
+    Expression / development Voice
+
+Mission Control carries established Understanding into Core-owned arbitration.
+
+Mission Control does not:
+
+- classify raw biological significance;
+- decide that ARGUS should speak;
+- own biological restraint;
+- bypass Judgement;
+- create a parallel FSS notification system.
+
+`BiologicalCuriosityClassifier` now owns the shared behavioural grading used by
+both timely body-level discovery and completed-system biological evaluation.
+
+Current tuning remains:
+
+- 1-2 biological signals -> Sparse / Routine;
+- 3-5 -> Interesting / Noteworthy;
+- 6-11 -> Strong / Noteworthy;
+- 12+ -> highest current curiosity band / Noteworthy.
+
+These are ARGUS behavioural bands.
+
+They are not canonical Elite rarity, value, biological classification or
+strategic recommendation.
+
+Current autonomous arbitration is:
+
+    already-established autonomous attention
+        ->
+    one fresh body-level biological Understanding
+        ->
+    one fresh completed-system biological Understanding
+        ->
+    one retained biological-curiosity candidate
+
+Therefore:
+
+- Safety / ShipCondition attention retains precedence;
+- timely fresh body-level curiosity may be judged before system completion;
+- fresh Understanding outranks older retained curiosity;
+- multiple simultaneously eligible fresh body-level biological candidates
+  currently fail toward restraint rather than being chosen arbitrarily;
+- completed-system biological cognition remains supported;
+- existing process-local biological acknowledgement/defer restraint remains the
+  behavioural governor after generic Judgement.
+
+Validation at `e59e86f`:
+
+- targeted FM-028 judgement tests: GREEN / GIG;
+- existing completed-system biological judgement regressions: GREEN / GIG;
+- autonomous arbitration regressions: GREEN / GIG;
+- complete Core suite: **320 / 320 GREEN / GIG**;
+- Mission Control Windows-targeted Codespaces cross-build: GREEN / GIG.
+
+FM-028 has NOT yet been live accepted in Elite Dangerous after this
+implementation.
+
+Do not claim live acceptance until a natural FSS session demonstrates that a
+noteworthy body can trigger the intended contemporaneous cognition before
+`FSSAllBodiesFound`.
+
+FM-029 and FM-030 remain accepted behavioural requirements.
+
+They are not yet declared implemented merely because some existing restraint
+machinery may already satisfy part of their behaviour.
+
+Test the scenarios against the actual body-level path first.
+
+Only add new machinery if a regression test proves a semantic gap.
+
 # Other Known Deferred Issues
 
 ## Composition Eye / Floating Eye presentation
@@ -763,149 +887,52 @@ Current working branch:
 
 `feature/biological-curiosity-restraint`
 
-Current functional checkpoint:
+Current pushed functional checkpoint:
 
-`e0b8f9d - feat: wire deferred biological curiosity reconsideration`
+`e59e86f - feat: judge biological body discoveries during FSS`
 
-Supporting restraint checkpoint:
+Current automated validation:
 
-`04f3d4c - feat: add biological curiosity session restraint`
+- Core regression suite: **320 / 320 GREEN / GIG**;
+- Mission Control Windows-targeted Codespaces cross-build:
+  **GREEN / GIG**.
 
-Validation on 2026-08-11:
+FM-028 is implemented through the real runtime orchestration path but still
+requires opportunistic Windows / Elite live acceptance.
 
-- full Windows solution build: GREEN / GIG;
-- Core regression suite: GREEN / GIG;
-- normal ARGUS + Elite Dangerous runtime: GREEN;
-- functional branch checkpoint pushed and synchronized with GitHub.
+Do not reopen telemetry plumbing for FM-029 or FM-030.
 
-The biological curiosity restraint slice defined by FM-023 through FM-027 is
-now implemented.
-
-Core now owns process-local biological behavioural restraint through
-`BiologicalCuriosityRestraint`.
-
-The retained state is intentionally small:
-
-- highest biological-curiosity band ARGUS has acknowledged during the current
-  ARGUS process/session;
-- at most one strongest still-unacknowledged deferred biological-curiosity
-  candidate.
-
-This is behavioural session state.
-
-It is NOT:
-
-- durable Commander Memory;
-- a database;
-- a chronological announcement queue;
-- timer-based re-arming;
-- generic Memory infrastructure.
-
-`JudgementEngine` remains deterministic for the current context.
-
-The biological restraint layer applies the additional session discipline earned
-by FM-023 through FM-027.
-
-The acknowledgement boundary is semantic Judgement choosing communication.
-
-A deferred observation is not treated as acknowledged merely because ARGUS
-noticed or understood it.
-
-Mission Control remains orchestration rather than cognition ownership.
-
-The existing `CheckJournalDirectory()` cadence runs immediately and then every
-two seconds.
-
-That existing cadence supplies the legitimate later reconsideration opportunity
-for one deferred curiosity candidate.
-
-No new retry timer was added.
-
-Current autonomous arbitration preserves:
-
-current established attention
-    ->
-fresh biological Understanding
-    ->
-retained biological curiosity
-
-Therefore:
-
-- Safety / ShipCondition attention retains precedence;
-- fresh biological Understanding outranks an older retained curiosity candidate;
-- a retained candidate is reconsidered only when no higher-priority current
-  candidate owns attention and Commander availability is suitable;
-- ambiguous multiple fresh biological completions continue to fail toward
-  restraint.
-
-Current biological richness tuning remains based on the strongest known
-biological signal count on any ONE body.
-
-Do not sum biological signal counts across bodies.
-
-Current bands remain:
-
-- no positive known count -> system completion only / Routine;
-- 1-2 -> Sparse / Routine;
-- 3-5 -> Interesting / Noteworthy;
-- 6-11 -> Strong / Noteworthy;
-- 12+ -> highest current curiosity band / Noteworthy.
-
-Live Windows / Elite evidence on 2026-08-11 confirmed after the new restraint
-wiring:
-
-- a body with two biological signals still resolves Sparse -> Routine ->
-  Observe -> silence;
-- multiple separate biological bodies remain scoped individually rather than
-  having their counts summed;
-- a real completed-system survey containing one body with four biological
-  signals resolved:
-    - `InterestingBiologicalSignalCount`;
-    - `Noteworthy`;
-    - Commander availability `Available`;
-    - `Communicate`;
-    - `Crewmate`;
-    - deterministic biological Expression;
-    - a real development VOICE request / audible development TTS.
-
-This live-accepts FM-023 through the real Elite runtime path.
-
-FM-024 through FM-027 are regression-covered.
-
-They have not all been naturally field-observed.
-
-In particular, natural live evidence has not yet been required for:
-
-- repeated same-band suppression;
-- Strong-band escalation;
-- deferred curiosity followed by later reconsideration;
-- the 12+ highest-current band.
-
-Those cases are deterministic regression targets and opportunistic future field
-evidence.
-
-They are not blockers and must not require artificial long-distance exploration
-merely to manufacture rare survey examples.
-
-The biological curiosity restraint implementation therefore requires no further
-Priority 0 coding at this checkpoint.
+Fresh body-level `FSSBodySignals` evidence, body Knowledge, semantic freshness
+and `BiologicalSurveyUpdateUnderstanding` already exist.
 
 Exact next engineering action:
 
-1. preserve this implementation and continuity checkpoint;
-2. do not extend biological restraint without a new accepted scenario or field
-   defect;
-3. on the next engineering pass, inspect `TODO.md`, `Roadmap.md` and current
-   repository truth and deliberately select the next earned capability;
-4. treat additional FM-024 through FM-027 field evidence as opportunistic rather
-   than mandatory;
-5. keep the separate Floating Eye handoff parked until its Windows / Elite
-   acceptance work is intentionally resumed.
+1. preserve `e59e86f` as the FM-028 implementation checkpoint;
+2. add bounded regression coverage for FM-029 against the new body-level path;
+3. verify that existing `BiologicalCuriosityRestraint` already suppresses an
+   equal/weaker later body and permits a genuinely stronger later body;
+4. change production code only if those FM-029 tests expose a real semantic
+   gap;
+5. once FM-029 is proven, evaluate FM-030 separately because system completion
+   must be interpreted relative to curiosity already acknowledged while the
+   survey was developing;
+6. treat FM-028 live Elite evidence as required before declaring that scenario
+   live accepted, but do not manufacture exceptional exploration solely to
+   force it;
+7. keep Floating Eye work parked until Windows / Elite presentation validation
+   is intentionally resumed.
 
-The separate Commander-request / FM-006 issue remains outside this completed
-biological restraint slice.
----
+Important FM-030 boundary:
 
+    new completed-system Knowledge
+        !=
+    automatically new conversational meaning
+
+Do not allow `FSSAllBodiesFound` to repeat body-level curiosity merely because
+the survey later completed.
+
+The separate Commander-request / FM-006 issue remains outside this biological
+survey arc slice.
 # Handover Rule
 
 A future Mission Control should not need the previous chat transcript.
