@@ -763,34 +763,87 @@ Current working branch:
 
 `feature/biological-curiosity-restraint`
 
-Current branch checkpoint:
+Current functional checkpoint:
 
-`bf96b47 - docs: consolidate cognition and eye investigation handover`
+`e0b8f9d - feat: wire deferred biological curiosity reconsideration`
 
-Current functional cognition checkpoint:
+Supporting restraint checkpoint:
 
-`1972d1e - docs: define biological curiosity restraint scenarios`
+`04f3d4c - feat: add biological curiosity session restraint`
 
-Current Codespaces validation:
+Validation on 2026-08-11:
 
+- full Windows solution build: GREEN / GIG;
 - Core regression suite: GREEN / GIG;
-- current branch synchronized with GitHub at branch creation;
-- Floating Eye work is parked separately and is not part of this cognition
-  branch.
+- normal ARGUS + Elite Dangerous runtime: GREEN;
+- functional branch checkpoint pushed and synchronized with GitHub.
 
-The active engineering direction is:
+The biological curiosity restraint slice defined by FM-023 through FM-027 is
+now implemented.
 
-**PRIORITY 0 - BIOLOGICAL CURIOSITY COMMUNICATION DISCIPLINE**
+Core now owns process-local biological behavioural restraint through
+`BiologicalCuriosityRestraint`.
 
-System-level biological Understanding and initial autonomous biological
-Judgement are implemented.
+The retained state is intentionally small:
 
-Current biological curiosity tuning uses the strongest known biological signal
-count on any ONE body.
+- highest biological-curiosity band ARGUS has acknowledged during the current
+  ARGUS process/session;
+- at most one strongest still-unacknowledged deferred biological-curiosity
+  candidate.
+
+This is behavioural session state.
+
+It is NOT:
+
+- durable Commander Memory;
+- a database;
+- a chronological announcement queue;
+- timer-based re-arming;
+- generic Memory infrastructure.
+
+`JudgementEngine` remains deterministic for the current context.
+
+The biological restraint layer applies the additional session discipline earned
+by FM-023 through FM-027.
+
+The acknowledgement boundary is semantic Judgement choosing communication.
+
+A deferred observation is not treated as acknowledged merely because ARGUS
+noticed or understood it.
+
+Mission Control remains orchestration rather than cognition ownership.
+
+The existing `CheckJournalDirectory()` cadence runs immediately and then every
+two seconds.
+
+That existing cadence supplies the legitimate later reconsideration opportunity
+for one deferred curiosity candidate.
+
+No new retry timer was added.
+
+Current autonomous arbitration preserves:
+
+current established attention
+    ->
+fresh biological Understanding
+    ->
+retained biological curiosity
+
+Therefore:
+
+- Safety / ShipCondition attention retains precedence;
+- fresh biological Understanding outranks an older retained curiosity candidate;
+- a retained candidate is reconsidered only when no higher-priority current
+  candidate owns attention and Commander availability is suitable;
+- ambiguous multiple fresh biological completions continue to fail toward
+  restraint.
+
+Current biological richness tuning remains based on the strongest known
+biological signal count on any ONE body.
 
 Do not sum biological signal counts across bodies.
 
-Current bands:
+Current bands remain:
 
 - no positive known count -> system completion only / Routine;
 - 1-2 -> Sparse / Routine;
@@ -798,78 +851,59 @@ Current bands:
 - 6-11 -> Strong / Noteworthy;
 - 12+ -> highest current curiosity band / Noteworthy.
 
-Live field evidence confirmed:
+Live Windows / Elite evidence on 2026-08-11 confirmed after the new restraint
+wiring:
 
-- one known biological signal resolves Sparse and remains silent;
-- four separate biological bodies with one signal each still resolve Sparse;
-- therefore live runtime behaviour preserves individual-body scope rather than
-  summing signal counts across bodies.
+- a body with two biological signals still resolves Sparse -> Routine ->
+  Observe -> silence;
+- multiple separate biological bodies remain scoped individually rather than
+  having their counts summed;
+- a real completed-system survey containing one body with four biological
+  signals resolved:
+    - `InterestingBiologicalSignalCount`;
+    - `Noteworthy`;
+    - Commander availability `Available`;
+    - `Communicate`;
+    - `Crewmate`;
+    - deterministic biological Expression;
+    - a real development VOICE request / audible development TTS.
 
-Natural live 3-5, 6-11 and 12+ examples remain unobserved during the field
-session but are regression-covered.
+This live-accepts FM-023 through the real Elite runtime path.
 
-Flight Manual scenarios FM-023 through FM-027 now define the next restraint
-contract:
+FM-024 through FM-027 are regression-covered.
 
-- first Interesting richness during quiet travel may communicate;
-- repeated equivalent richness should become silent;
-- stronger richness may re-earn communication;
-- noteworthy curiosity during Commander concentration should defer;
-- at most one strongest unacknowledged deferred candidate should be retained;
-- Sparse remains silent by default.
+They have not all been naturally field-observed.
 
-These scenarios earn a small process-local Judgement/Cognition behavioural
-state.
+In particular, natural live evidence has not yet been required for:
 
-Expected minimal state concept:
+- repeated same-band suppression;
+- Strong-band escalation;
+- deferred curiosity followed by later reconsideration;
+- the 12+ highest-current band.
 
-- highest biological-curiosity level already acknowledged this ARGUS session;
-- at most one strongest unacknowledged pending curiosity candidate.
+Those cases are deterministic regression targets and opportunistic future field
+evidence.
 
-Do NOT add:
+They are not blockers and must not require artificial long-distance exploration
+merely to manufacture rare survey examples.
 
-- a database;
-- durable Commander Memory;
-- a chronological survey-comment queue;
-- timer-based re-arming;
-- generic Memory infrastructure.
-
-Important unresolved implementation question:
-
-the current autonomous resolver receives current-cycle biological survey updates
-plus current Commander availability.
-
-A deferred candidate therefore needs a legitimate later reconsideration path
-when Commander availability becomes Available even if no new
-`FSSAllBodiesFound` event occurs.
-
-Do not pretend current `JudgementOutcome.Defer` already provides that behaviour.
+The biological curiosity restraint implementation therefore requires no further
+Priority 0 coding at this checkpoint.
 
 Exact next engineering action:
 
-1. inspect the current autonomous Judgement resolver and Mission Control
-   invocation cadence;
-2. determine the smallest Core-owned process-local restraint state that can:
-   - suppress already-acknowledged same-band curiosity;
-   - permit escalation;
-   - retain only the strongest deferred unacknowledged candidate;
-   - reconsider that candidate when communication becomes suitable;
-3. add regression coverage for FM-023 through FM-027 before production wiring;
-4. preserve existing safety precedence;
-5. keep Expression downstream of Judgement.
+1. preserve this implementation and continuity checkpoint;
+2. do not extend biological restraint without a new accepted scenario or field
+   defect;
+3. on the next engineering pass, inspect `TODO.md`, `Roadmap.md` and current
+   repository truth and deliberately select the next earned capability;
+4. treat additional FM-024 through FM-027 field evidence as opportunistic rather
+   than mandatory;
+5. keep the separate Floating Eye handoff parked until its Windows / Elite
+   acceptance work is intentionally resumed.
 
-The separate Commander-request issue remains intentionally outside this slice.
-
-FM-006 currently conflicts with the later desired direct-request behaviour
-during danger.
-
-Future revision must explicitly address that scenario and preserve the canonical
-Expression example:
-
-`Your timing is the joke. Submit or evade, Commander.`
-
-Do not mix that revision into biological curiosity restraint implementation.
-
+The separate Commander-request / FM-006 issue remains outside this completed
+biological restraint slice.
 ---
 
 # Handover Rule

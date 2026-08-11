@@ -12,71 +12,6 @@ reconsideration.
 
 ---
 
-# PRIORITY 0 - BIOLOGICAL CURIOSITY RESTRAINT
-
-Status:
-
-**BEHAVIOURAL CONTRACT ACCEPTED / IMPLEMENTATION NEXT**
-
-Relevant Flight Manual scenarios:
-
-- FM-023 - first Interesting richness;
-- FM-024 - repeated similar richness;
-- FM-025 - richness escalation;
-- FM-026 - curiosity during Commander concentration;
-- FM-027 - Sparse richness.
-
-Goal:
-
-Add the smallest process-local Judgement/Cognition state required to prevent
-biological curiosity from becoming repetitive narration.
-
-Required behaviour:
-
-first Interesting
-    ->
-may communicate
-
-same acknowledged band again
-    ->
-silence
-
-stronger band
-    ->
-may communicate once
-
-noteworthy result while Commander availability is Limited
-    ->
-Defer
-    ->
-retain at most one strongest unacknowledged candidate
-
-later suitable availability
-    ->
-reconsider if still relevant
-
-Sparse
-    ->
-silent by default
-
-Do not sum biological signal counts across bodies.
-
-Do not add durable Memory, a database, a chronological queue or timer-based
-re-arming.
-
-First engineering action:
-
-inspect the existing autonomous Judgement resolver and Mission Control
-invocation cadence, then design the smallest Core-owned session state that can
-support later reconsideration of one deferred candidate without requiring a new
-system-completion event.
-
-Safety retains precedence.
-
-Expression remains downstream of Judgement.
-
----
-
 # STARTUP BODY RESTORATION - LIVE RETEST PENDING
 
 Status:
@@ -280,6 +215,7 @@ This is not Priority 0 cognition work.
 ---
 
 # GENERAL SURVEY WORLD KNOWLEDGE - ACCEPTED FOLLOW-UP
+
 Status:
 
 **BIOLOGICAL BRIDGE COMPLETE / BROADER SURVEY KNOWLEDGE NOT IMPLEMENTED**
@@ -302,6 +238,54 @@ such as:
 - DSS mapping-action/performance facts including `ProbesUsed` and
   `EfficiencyTarget`.
 
+Live field breadcrumb - Notable Stellar Phenomena, 2026-08-11:
+
+A real Elite Dangerous FSS session exposed explicit journal evidence:
+
+`event = FSSSignalDiscovered`
+
+`SignalType = Codex`
+
+`SignalName = $Fixed_Event_Life_Cloud;`
+
+`SignalName_Localised = Notable stellar phenomena`
+
+The corresponding FSS target represented a non-body system phenomenon rather
+than biological richness attached to a planet.
+
+This is a concrete future Explorer-facing Knowledge candidate.
+
+Potential future path:
+
+authoritative non-body FSS signal
+    ->
+system survey Knowledge
+    ->
+Context / Understanding
+    ->
+Judgement
+    ->
+optional concise curiosity acknowledgement
+
+Do not jump directly from the signal existing to dialogue.
+
+Before implementation:
+
+- research relevant `FSSSignalDiscovered` Codex / phenomenon variants;
+- establish how the signal should be identified and retained;
+- establish whether repeated sightings require restraint;
+- define a bounded Judgement scenario for when simple explorer curiosity is
+  appropriate.
+
+Do not infer from this signal alone:
+
+- biological value;
+- rarity;
+- credit value;
+- strategic priority;
+- Commander intent;
+- a requirement to visit the phenomenon.
+
 Architectural constraints:
 
 - do not put geological truth inside `BiologicalSurveyKnowledge`;
@@ -320,7 +304,6 @@ Before ARGUS judges:
 
 verify the exact Elite rule from authoritative or sufficiently strong
 Warehouse evidence.
-
 ---
 
 # PRIORITY 1 - CODEX OCCURRENCE / ENVIRONMENT KNOWLEDGE
@@ -454,75 +437,113 @@ Reconsider when ARGUS has a bounded trustworthy ship-capability projection and
 Judgement can explain why a recommendation fits the Commander's actual activity.
 
 ---
-# SYSTEM BIOLOGICAL SURVEY EVALUATION - GRADED BASELINE COMPLETE / FOLLOW-UP ACTIVE
+# SYSTEM BIOLOGICAL SURVEY EVALUATION - RESTRAINT COMPLETE / FOLLOW-UP OPPORTUNISTIC
 
 Status:
 
-**IMPLEMENTED / 305 REGRESSION TESTS GREEN / RUNTIME WIRED / SPARSE LIVE ACCEPTED**
+**RESTRAINT IMPLEMENTED / FM-023 LIVE ACCEPTED / FM-024-027 REGRESSION COVERED**
 
-Current functional checkpoint:
+Functional checkpoints:
 
-`1bb5ecd - feat: grade biological survey curiosity`
+`04f3d4c - feat: add biological curiosity session restraint`
+
+`e0b8f9d - feat: wire deferred biological curiosity reconsideration`
 
 Completed baseline includes:
 
-- semantic novelty for body survey evidence
-- system completion Knowledge from `FSSAllBodiesFound`
-- startup recovery of system survey Knowledge
-- system-level biological survey Understanding
-- duplicate completion suppression
-- body-scope preservation
-- graded biological richness reasons
-- Routine / Noteworthy autonomous significance
-- Commander availability handling
-- Core-owned attention arbitration
-- Safety / ShipCondition precedence
-- deterministic bounded biological Expression
-- Mission Control runtime wiring without cognition ownership
+- semantic novelty for body survey evidence;
+- system completion Knowledge from `FSSAllBodiesFound`;
+- startup recovery of system survey Knowledge;
+- system-level biological survey Understanding;
+- duplicate completion suppression;
+- body-scope preservation;
+- graded biological richness reasons;
+- Routine / Noteworthy autonomous significance;
+- Commander availability handling;
+- Core-owned attention arbitration;
+- Safety / ShipCondition precedence;
+- deterministic bounded biological Expression;
+- process-local acknowledgement restraint;
+- at most one strongest unacknowledged deferred curiosity candidate;
+- later reconsideration through the existing cognition cadence;
+- Mission Control runtime wiring without cognition ownership.
 
-Current graded behavioural tuning:
+Current graded behavioural tuning remains:
 
-- 1 - 2 signals on the strongest body -> Sparse / Routine
-- 3 - 5 -> Interesting / Noteworthy
-- 6 - 11 -> Strong / Noteworthy
-- 12+ -> unusually high / Noteworthy
+- 1-2 signals on the strongest individual body -> Sparse / Routine;
+- 3-5 -> Interesting / Noteworthy;
+- 6-11 -> Strong / Noteworthy;
+- 12+ -> highest current curiosity band / Noteworthy.
 
 Counts from different bodies are never added together to manufacture richness.
 
-Live field evidence confirmed:
+Live Windows / Elite evidence on 2026-08-11 confirmed:
 
-four bodies with one signal each
+- Sparse remains silent after the restraint wiring;
+- individual-body scope remains intact rather than summing separate bodies;
+- one real body with four biological signals resolved:
+    - Interesting;
+    - Noteworthy;
+    - Commander Available;
+    - Communicate;
+    - Crewmate;
+    - deterministic Expression;
+    - development VOICE request / audible development TTS.
+
+FM-023 is therefore live accepted.
+
+FM-024 through FM-027 are regression-covered but have not all been naturally
+field-observed.
+
+Natural Strong and 12+ examples are also regression-covered and remain
+opportunistic field evidence rather than acceptance gates.
+
+Do not manufacture exceptional travel solely to force rare survey examples.
+
+Current biological restraint semantics:
+
+first unacknowledged Interesting
     ->
-highest single-body count = 1
-    ->
-Sparse
-    ->
-Routine
+may communicate
+
+same or weaker acknowledged band
     ->
 Observe
     ->
 silence
 
-Still active:
+materially stronger band
+    ->
+may communicate once
 
-- live Interesting communication acceptance
-- live Strong communication acceptance
-- live 12+ communication acceptance
-- biological curiosity repetition / habituation scenarios
-- future Commander-intent relevance
-- future recommendation or body prioritisation only when evidence and intent
-  earn them
+unacknowledged noteworthy result while Commander availability is Limited
+    ->
+Defer
+    ->
+retain at most one strongest unacknowledged candidate
 
-Current `Defer` has no guaranteed later-delivery mechanism.
+later suitable availability with no higher-priority attention
+    ->
+reconsider the retained candidate
 
-Higher-priority attention suppressing biological curiosity in a cycle does not
-currently imply a queued retry.
+Sparse
+    ->
+Observe
+    ->
+silence
 
-Do not invent either capability in documentation or Expression.
+No durable Memory, database, chronological queue or new retry timer was added.
+
+Still future / separately earned:
+
+- Commander-intent relevance;
+- recommendations or body prioritisation;
+- conversational dry commentary for Sparse;
+- durable expedition / relationship Memory;
+- FM-006 direct Commander-request revision.
 
 Do not reopen completed telemetry plumbing merely to deepen communication
 discipline.
-
 ---
 
 # COMMANDER EXPERIENCE LEDGER / PATTERN MEMORY - FUTURE
