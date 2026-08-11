@@ -38,6 +38,7 @@
         </Grid.RowDefinitions>
 
         <Border x:Name="MainShell"
+                Opacity="0"
                 Grid.Row="0"
                 Background="#D9080808"
                 BorderBrush="#28FFFFFF"
