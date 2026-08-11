@@ -47,9 +47,9 @@ public sealed class ExobiologyOccurrenceCatalogueTests
             PlanetA() with
             {
                 Atmosphere =
-                    "thin carbon dioxide atmosphere",
+                    "thin hydrogen atmosphere",
                 AtmosphereType =
-                    "CarbonDioxide"
+                    "Hydrogen"
             };
 
 
@@ -229,7 +229,10 @@ public sealed class ExobiologyOccurrenceCatalogueTests
             Assert.Single(
                 ExobiologyOccurrenceCatalogue.Evaluate(
                     PlanetA(),
-                    ExobiologyGenus.Bacterium));
+                    ExobiologyGenus.Bacterium),
+                match =>
+                    match.Rule.SpeciesName ==
+                    "Bacterium Alcyoneum");
 
 
         Assert.Equal(

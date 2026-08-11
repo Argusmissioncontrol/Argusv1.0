@@ -195,8 +195,8 @@ public sealed class DssBiologicalOpportunityResolverTests
                     "BodyID":28,
                     "SystemAddress":84256101090,
                     "PlanetClass":"Rocky body",
-                    "Atmosphere":"thin carbon dioxide atmosphere",
-                    "AtmosphereType":"CarbonDioxide",
+                    "Atmosphere":"thin hydrogen atmosphere",
+                    "AtmosphereType":"Hydrogen",
                     "Volcanism":"",
                     "SurfaceTemperature":166.831711,
                     "SurfaceGravity":1.279993,
@@ -289,7 +289,8 @@ public sealed class DssBiologicalOpportunityResolverTests
                     "BodyID":28,
                     "SystemAddress":84256101090,
                     "PlanetClass":"Rocky body",
-                    "Volcanism":"",
+                    "Atmosphere":"thin ammonia atmosphere",
+                    "AtmosphereType":"Ammonia",
                     "SurfaceTemperature":166.831711,
                     "SurfaceGravity":1.279993,
                     "SurfacePressure":105.508911,
@@ -336,14 +337,27 @@ public sealed class DssBiologicalOpportunityResolverTests
                 result.Genuses);
 
 
+        Assert.Equal(
+            2,
+            genus.KnownCandidates.Count);
+
+
+        Assert.Contains(
+            genus.KnownCandidates,
+            candidate =>
+                candidate.SpeciesName ==
+                    "Bacterium Alcyoneum" &&
+                candidate.MatchStatus ==
+                    ExobiologyOccurrenceMatchStatus.Eligible);
+
+
         BiologicalOpportunitySpeciesCandidate candidate =
             Assert.Single(
-                genus.KnownCandidates);
+                genus.KnownCandidates,
+                candidate =>
+                    candidate.SpeciesName ==
+                    "Bacterium Tela");
 
-
-        Assert.Equal(
-            "Bacterium Alcyoneum",
-            candidate.SpeciesName);
 
         Assert.Equal(
             ExobiologyOccurrenceMatchStatus.Indeterminate,

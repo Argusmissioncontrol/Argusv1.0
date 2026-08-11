@@ -108,57 +108,7 @@ public static class ExobiologyOccurrenceCatalogue
 
     private static readonly ExobiologyOccurrenceRule[] Rules =
     [
-        new(
-            SpeciesId:
-                "$Codex_Ent_Bacterial_06",
-            SpeciesName:
-                "Bacterium Alcyoneum",
-            Genus:
-                ExobiologyGenus.Bacterium,
-            AtmosphereTypes:
-                new[]
-                {
-                    "Ammonia"
-                },
-            PlanetClasses:
-                new[]
-                {
-                    "Rocky body",
-                    "High metal content body"
-                },
-            MinimumSurfaceTemperatureExclusiveK:
-                null,
-            MaximumSurfaceGravityG:
-                null,
-            Source:
-                "Deep Space Network",
-            SourceVersionOrDate:
-                "researched 2026-08-12",
-            Confidence:
-                ExobiologyOccurrenceConfidence.FieldCorroborated,
-            Coverage:
-                ExobiologyOccurrenceCoverage.Partial,
-            Notes:
-                "Planet-A environmental match was followed by direct ScanOrganic confirmation.",
-            ConditionSets:
-                new[]
-                {
-                    new ExobiologyOccurrenceConditionSet
-                    {
-                        AtmosphereTypes =
-                            new[]
-                            {
-                                "Ammonia"
-                            },
-
-                        PlanetClasses =
-                            new[]
-                            {
-                                "Rocky body",
-                                "High metal content body"
-                            }
-                    }
-                }),
+        .. BacteriumOccurrenceRules.All,
 
         new(
             SpeciesId:
