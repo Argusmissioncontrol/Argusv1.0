@@ -71,7 +71,8 @@ public sealed record ExobiologyOccurrenceRule(
     string SourceVersionOrDate,
     ExobiologyOccurrenceConfidence Confidence,
     ExobiologyOccurrenceCoverage Coverage,
-    string Notes);
+    string Notes,
+    IReadOnlyList<ExobiologyOccurrenceConditionSet>? ConditionSets = null);
 
 
 public sealed record ExobiologyOccurrenceMatch(
@@ -449,6 +450,25 @@ public static class ExobiologyOccurrenceCatalogue
         BodyEnvironmentFacts body,
         ExobiologyOccurrenceRule rule)
     {
+        if (rule.ConditionSets is { Count: > 0 })
+        {
+            ExobiologyOccurrenceConditionEvaluation evaluation =
+                ExobiologyOccurrenceConditionEvaluator.EvaluateAny(
+                    body,
+                    rule.ConditionSets,
+                    rule.Coverage);
+
+
+            return new ExobiologyOccurrenceMatch(
+                Rule:
+                    rule,
+                Status:
+                    evaluation.Status,
+                MissingFacts:
+                    evaluation.MissingFacts);
+        }
+
+
         var missingFacts =
             new List<string>();
 
