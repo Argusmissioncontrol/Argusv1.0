@@ -277,6 +277,42 @@ internal sealed class DirectNativeEyeHost
             }
 
 
+            // Windows.UI.Composition requires the Windows system
+            // DispatcherQueue on this Win32 thread. The existing
+            // Microsoft.UI.Dispatching queue is a different queue.
+
+            SystemDispatcherQueueOptions systemQueueOptions =
+                new()
+                {
+                    Size =
+                        Marshal.SizeOf<SystemDispatcherQueueOptions>(),
+
+                    ThreadType =
+                        SystemDispatcherQueueThreadType.Current,
+
+                    ApartmentType =
+                        SystemDispatcherQueueApartmentType.Sta
+                };
+
+
+            int systemQueueResult =
+                CreateSystemDispatcherQueueController(
+                    systemQueueOptions,
+                    out IntPtr systemDispatcherQueueController);
+
+
+            Marshal.ThrowExceptionForHR(
+                systemQueueResult);
+
+
+            if (
+                systemDispatcherQueueController ==
+                IntPtr.Zero)
+            {
+                throw new InvalidOperationException(
+                    "Windows system DispatcherQueue controller was not created.");
+            }
+
             _compositor =
                 new Compositor();
 
@@ -838,6 +874,58 @@ internal sealed class DirectNativeEyeHost
     // =========================================================================
     // DIRECT DESKTOP COMPOSITION INTEROP
     // =========================================================================
+
+    // =========================================================================
+    // WINDOWS SYSTEM DISPATCHER QUEUE INTEROP
+    // =========================================================================
+
+    private enum SystemDispatcherQueueThreadType
+    {
+        Dedicated =
+            1,
+
+        Current =
+            2
+    }
+
+
+    private enum SystemDispatcherQueueApartmentType
+    {
+        None =
+            0,
+
+        Asta =
+            1,
+
+        Sta =
+            2
+    }
+
+
+    [StructLayout(
+        LayoutKind.Sequential)]
+    private struct SystemDispatcherQueueOptions
+    {
+        public int Size;
+
+
+        [MarshalAs(
+            UnmanagedType.I4)]
+        public SystemDispatcherQueueThreadType ThreadType;
+
+
+        [MarshalAs(
+            UnmanagedType.I4)]
+        public SystemDispatcherQueueApartmentType ApartmentType;
+    }
+
+
+    [DllImport(
+        "CoreMessaging.dll",
+        EntryPoint = "CreateDispatcherQueueController")]
+    private static extern int CreateSystemDispatcherQueueController(
+        SystemDispatcherQueueOptions options,
+        out IntPtr dispatcherQueueController);
 
     [ComImport]
     [Guid(

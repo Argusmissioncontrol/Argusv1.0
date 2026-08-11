@@ -1,4 +1,4 @@
-using Microsoft.UI.Xaml;
+﻿using Microsoft.UI.Xaml;
 
 namespace Argus_EyePrototype;
 
@@ -9,7 +9,7 @@ public partial class App :
 
     private NativeCompositionProbe? _nativeProbe;
 
-    private NativeEyeHost? _nativeEye;
+    private DirectNativeEyeHost? _nativeEye;
 
 
     public App()
@@ -50,7 +50,7 @@ public partial class App :
 
 
             _nativeEye =
-                new NativeEyeHost(
+                new DirectNativeEyeHost(
                     pipeName,
                     ownerWindowHandle);
 
