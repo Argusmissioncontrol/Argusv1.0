@@ -124,6 +124,7 @@ public partial class MainWindow : Window
         new();
 
     private OverlayControls? _overlayControls;
+    private NativeMaintenanceProbe? _nativeMaintenanceProbe;
 
     private ConversationInputOverlay? _conversationInputOverlay;
 
@@ -314,7 +315,10 @@ public partial class MainWindow : Window
 
         // Composition Eye is a Mission Control-owned presentation sidecar.
         // Closing ARGUS closes the Eye.
+        _nativeMaintenanceProbe?.Dispose();
 
+        _nativeMaintenanceProbe =
+            null;
         _compositionEye.Dispose();
 
 
@@ -343,6 +347,12 @@ public partial class MainWindow : Window
 
         PositionOverlayControls();
         _overlayControls.Show();
+        _nativeMaintenanceProbe =
+    new NativeMaintenanceProbe();
+
+        _nativeMaintenanceProbe.Start(
+            40,
+            40);
 
         if (PrototypeMode)
         {
