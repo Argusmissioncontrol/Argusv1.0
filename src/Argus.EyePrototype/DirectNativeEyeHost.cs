@@ -179,6 +179,9 @@ internal sealed class DirectNativeEyeHost
 
     private void Run()
     {
+        IntPtr systemDispatcherQueueController =
+            IntPtr.Zero;
+
         DispatcherQueueController dispatcherController =
             DispatcherQueueController
                 .CreateOnCurrentThread();
@@ -298,7 +301,7 @@ internal sealed class DirectNativeEyeHost
             int systemQueueResult =
                 CreateSystemDispatcherQueueController(
                     systemQueueOptions,
-                    out IntPtr systemDispatcherQueueController);
+                    out systemDispatcherQueueController);
 
 
             Marshal.ThrowExceptionForHR(
@@ -430,6 +433,17 @@ internal sealed class DirectNativeEyeHost
             _compositor?.Dispose();
             _compositor =
                 null;
+
+            if (
+                systemDispatcherQueueController !=
+                IntPtr.Zero)
+            {
+                Marshal.Release(
+                    systemDispatcherQueueController);
+
+                systemDispatcherQueueController =
+                    IntPtr.Zero;
+            }
 
 
             GC.KeepAlive(
