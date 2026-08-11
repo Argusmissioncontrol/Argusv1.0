@@ -18,34 +18,55 @@ For accepted active/deferred engineering work read `TODO.md`.
 
 Repository root:
 
-`C:\Users\any4t\argus`
+`argus`
 
-Branch:
+Current working branch:
 
-`feature/argus-core`
+`experiment/eye-attached-host-probe`
 
-Current repository checkpoint:
+Current checkpoint:
 
-`1bb5ecd - feat: grade biological survey curiosity`
+`0b9b77d`
 
-Immediately preceding checkpoints include:
+Pinned Floating Eye recovery checkpoint:
 
-- `520c03a - docs: reconcile system biological judgement field evidence`
-- `0f19383 - feat: connect system biological understanding to judgement`
-- `a719a44 - feat: add biological survey significance judgement`
-- `9e8eefc - feat: add autonomous attention significance judgement`
-- `044fb24 - docs: define biological curiosity judgement scenarios`
-- `c6adbca - feat: expose system biological survey understanding diagnostics`
+`ffe1321 - wip: checkpoint floating eye foreground handoff`
 
-Current validation:
+Pinned recovery tag:
 
-- Core regression suite: **305 / 305**
-- full Windows solution build: **GREEN**
-- graded biological curiosity implementation committed and pushed
-- live sparse biological cognition accepted against real Elite telemetry
-- live 3+ biological communication branches remain pending natural or
-  controlled runtime acceptance
-- local `feature/argus-core` matched `origin/feature/argus-core` at `1bb5ecd`
+`checkpoint/floating-eye-handoff-2026-08-11`
+
+Important presentation checkpoints:
+
+- `d5ab088 - experiment: hide mission control shell for floating eye pilot`
+- `3f31a0d - experiment: prove native no-activate maintenance interaction`
+- `ffe1321 - wip: checkpoint floating eye foreground handoff`
+- `0b9b77d - prepared Floating Eye foreground-handoff candidate`
+
+Current development environment:
+
+GitHub Codespaces on Linux.
+
+Current validation available here:
+
+- Core regression suite: GREEN / GIG;
+- repository synchronized with GitHub;
+- working tree clean at `0b9b77d` before this continuity update.
+
+Full Windows desktop solution validation is NOT available in Codespaces.
+
+`dotnet build ./src/Argus.slnx -p:EnableWindowsTargeting=true`
+
+passes the initial Windows-targeting restriction but later fails because the
+Windows XAML compiler does not produce its expected output under Linux.
+
+That is an environment limitation.
+
+It does NOT prove that the current Floating Eye candidate compiles successfully
+on Windows.
+
+Windows solution build and live Elite Dangerous acceptance remain explicitly
+pending.
 
 Repository evidence and tests outrank this document if development continues.
 
@@ -624,17 +645,158 @@ Environment matching is not presence proof.
 
 # Other Known Deferred Issues
 
-Composition Eye click-through remains:
+## Composition Eye / Floating Eye presentation
 
-**UNRESOLVED / DEFERRED**
+Status:
 
-Do not reopen it opportunistically during cognition work.
+**BRIDGE-FREE EYE PROVEN / FLOATING HANDOFF CANDIDATE PREPARED /
+WINDOWS + ELITE LIVE ACCEPTANCE PENDING**
+
+The old `DesktopChildSiteBridge` investigation remains useful historical
+evidence, but its production limitation has been superseded.
+
+The production Eye was migrated from:
+
+native Eye host
+    ->
+DesktopChildSiteBridge
+    ->
+ContentIsland
+    ->
+Microsoft.UI.Composition renderer
+
+to:
+
+native Win32 Eye HWND
+    ->
+Windows.UI.Composition.Desktop.DesktopWindowTarget
+    ->
+system-Composition-compatible Eye renderer
+
+The system compositor thread requires a CoreMessaging DispatcherQueue before
+creating `Windows.UI.Composition.Compositor`.
+
+That requirement was discovered and corrected during production integration.
+
+Live Windows evidence established that the bridge-free production Eye:
+
+- renders normally;
+- plays its boot sequence;
+- receives existing semantic presentation requests;
+- remains transparent;
+- is genuinely click-through;
+- allows the underlying application's cursor behaviour to win;
+- works through the normal ARGUS runtime.
+
+Do not reopen `DirectNativeEyeHost` merely because Floating Eye presentation
+still has unfinished interaction work.
+
+The remaining issue moved outward from Eye hit testing into Commander-facing
+presentation interaction.
+
+The Floating Eye visual pilot established:
+
+- the black Mission Control shell can remain visually hidden;
+- the Eye remains visible;
+- Mission Control may remain an invisible orchestration/layout scaffold for now;
+- the existing Eye renderer remains the Eye;
+- no alternate Eye implementation is required.
+
+Interactive WPF maintenance controls were proven unsuitable for the
+Commander-facing Elite overlay requirement.
+
+Foreground instrumentation showed the hidden WPF ARGUS MainWindow becoming the
+foreground window during interaction.
+
+In Elite Dangerous this produced a later reset-click / activation requirement.
+
+A pure native Win32 maintenance probe then proved:
+
+native maintenance HWND
+    +
+native mouse interaction
+    +
+native drag
+    +
+no activation
+    ->
+Elite remains foreground
+    ->
+no post-drag reset click
+
+A second live distinction was established.
+
+With the native maintenance surface remaining non-activating:
+
+- ordinary desktop applications did NOT receive the click behind the native
+  maintenance surface;
+- Elite Dangerous DID still respond to the same physical mouse input.
+
+Therefore this was not ordinary Windows click-through.
+
+A further live proof intentionally activated the native maintenance surface.
+
+Result:
+
+- Elite no longer received the same physical click.
+
+The current prepared interaction model is therefore a bounded foreground
+handoff:
+
+Commander begins native ARGUS maintenance interaction
+    ->
+native maintenance HWND temporarily takes foreground
+    ->
+ARGUS consumes the maintenance interaction
+    ->
+previous foreground window is restored when interaction finishes
+
+Normally the previous foreground window should be Elite Dangerous.
+
+Current prepared WIP includes:
+
+- native `:: M X D` maintenance controls;
+- Eye and maintenance strip sharing one floating presentation displacement;
+- `M` reserved for a future menu / written-command surface;
+- `X` requesting ARGUS shutdown;
+- `D` requesting Dev Console;
+- foreground restoration candidate logic;
+- Dev Console removed from per-frame drag following;
+- Dev Console intended to reposition once after drag completion.
+
+Pinned recovery tag:
+
+`checkpoint/floating-eye-handoff-2026-08-11`
+
+Do NOT claim this handoff candidate is accepted yet.
+
+Required Windows / Elite live acceptance:
+
+1. full Windows solution build;
+2. normal ARGUS startup;
+3. Eye and native maintenance strip appear correctly;
+4. Eye remains genuinely click-through;
+5. drag `::` over Elite;
+6. Elite does not consume maintenance interaction;
+7. releasing drag restores Elite immediately without another reset click;
+8. `M` blocks the Elite click and restores foreground;
+9. `X` closes ARGUS;
+10. `D` opens Dev Console correctly;
+11. Dev Console remains stable during drag and repositions once afterward;
+12. final Dev Console foreground-return policy is decided from live behaviour;
+13. cockpit readability is tested before changing Eye brightness, halo, backing
+    or glow.
+
+Floating Eye work is intentionally PARKED until Windows and Elite Dangerous are
+available again.
+
+## Other deferred work
 
 Broad Voice remains deferred until Understanding/Judgement are sufficiently
 deep.
 
-NavRoute research exists but remains unimplemented until a real ARGUS capability
-earns it.
+NavRoute research exists but remains unimplemented until a concrete ARGUS
+capability earns it.
 
 Radicoida colony-separation distance remains Unknown unless newer repository
 evidence explicitly establishes otherwise.
@@ -643,213 +805,93 @@ evidence explicitly establishes otherwise.
 
 # Exact Immediate Continuation Point
 
-Current functional checkpoint:
+Current working branch:
 
-`1bb5ecd - feat: grade biological survey curiosity`
+`experiment/eye-attached-host-probe`
 
-Current automated evidence:
+Current checkpoint:
 
-- Core regression suite: **305 / 305**
-- full Windows solution build: **GREEN**
-- feature checkpoint committed and pushed
+`0b9b77d`
 
-The completed biological cognition path remains:
+Floating Eye is intentionally PARKED.
 
-accepted biological Knowledge
-    +
-semantically new system completion
-    ->
-SystemBiologicalSurveyUnderstanding
-    ->
-biological richness interpretation
-    ->
-Core autonomous-attention arbitration
-    ->
-Judgement
-    ->
-optional deterministic Expression
-    ->
-existing development Voice path
+Its next legitimate step is Windows / Elite live acceptance.
 
-## Current graded biological curiosity
+Do not spend the current Codespaces session extending Eye behaviour that cannot
+be validated here.
 
-Current ARGUS behavioural tuning uses the highest known biological signal count
-on any one body.
+The active engineering direction returns to:
 
-It does NOT sum unrelated bodies.
+**PRIORITY 0 - BIOLOGICAL CURIOSITY RESTRAINT**
+
+System-level biological Understanding and initial autonomous biological
+Judgement are already implemented.
+
+Current biological curiosity uses the strongest known biological signal count on
+any ONE body.
+
+Do not sum biological signal counts across bodies.
 
 Current bands:
 
-no known positive count
-    ->
-SystemSurveyCompleted
-    ->
-Routine
-    ->
-silence
+- no positive known count -> system completion only / Routine;
+- 1-2 -> Sparse / Routine;
+- 3-5 -> Interesting / Noteworthy;
+- 6-11 -> Strong / Noteworthy;
+- 12+ -> highest current curiosity band / Noteworthy.
 
-1 - 2 signals on the strongest single body
-    ->
-SparseBiologicalSignalCount
-    ->
-Routine
-    ->
-silence
+Flight Manual scenarios FM-023 through FM-027 define the next behavioural
+contract:
 
-3 - 5 signals on the strongest single body
-    ->
-InterestingBiologicalSignalCount
-    ->
-Noteworthy
-    ->
-ordinary communication eligible when Commander availability permits
+- first Interesting richness during quiet travel may communicate;
+- repeated equivalent richness should become silent;
+- stronger richness may re-earn communication;
+- noteworthy curiosity during Commander concentration should defer;
+- at most one strongest unacknowledged deferred candidate should be retained;
+- a stronger pending candidate may replace a weaker one;
+- later suitable availability should permit reconsideration if still relevant;
+- Sparse remains silent by default.
 
-6 - 11 signals on the strongest single body
-    ->
-StrongBiologicalSignalCount
-    ->
-Noteworthy
-    ->
-ordinary communication eligible when Commander availability permits
+These scenarios earn only a small Core-owned process-local behavioural state.
 
-12+ signals on the strongest single body
-    ->
-NoteworthyBiologicalSignalCount
-    ->
-Noteworthy
-    ->
-ordinary communication eligible when Commander availability permits
+Expected minimal state:
 
-These thresholds are ARGUS behavioural tuning.
+- highest biological-curiosity level already acknowledged this ARGUS session;
+- at most one strongest unacknowledged pending curiosity candidate.
 
-They are not canonical Elite Dangerous classifications, value boundaries,
-rarity claims, theoretical maxima, strategic recommendations or Commander
-intent.
+Do NOT add:
 
-## Live graded-curiosity acceptance - 2026-08-10
+- a database;
+- durable Commander Memory;
+- a chronological survey-comment queue;
+- timer-based re-arming;
+- generic Memory infrastructure.
 
-A later live Windows / Elite field session after `1bb5ecd` confirmed the new
-Sparse path through the real runtime seam.
+Critical implementation question:
 
-Observed completed-system cases included:
+the current autonomous runtime resolves current-cycle biological survey updates
+plus current Commander availability.
 
-- one known biological body with one biological signal;
-- another completed system containing four known biological bodies, each with
-  one biological signal.
+A deferred biological candidate therefore needs a legitimate later
+reconsideration path when Commander availability becomes suitable even if no
+new `FSSAllBodiesFound` event occurs.
 
-ARGUS produced:
+Do not pretend `JudgementOutcome.Defer` already provides that continuity.
 
-`Reason=SparseBiologicalSignalCount`
+Exact next Codespaces engineering action:
 
-with:
+1. inspect `AutonomousJudgementContextResolver`;
+2. inspect `SystemBiologicalSurveyJudgementContextResolver`;
+3. inspect `JudgementEngine`;
+4. inspect Mission Control's autonomous Judgement invocation cadence;
+5. identify the legitimate availability-change reconsideration seam;
+6. design the smallest Core-owned process-local restraint state;
+7. add regression coverage for FM-023 through FM-027 before production wiring;
+8. preserve safety precedence;
+9. keep Expression downstream of Judgement.
 
-- `Attention=Environment`
-- `Significance=Routine`
-- `Availability=Available`
-- `Outcome=Observe`
-- `Behaviour=Observer`
-- `Communicate=False`
-- `Immediate=False`
-- no autonomous Expression
-- no Voice request
-
-The four-body case is especially important.
-
-Real field evidence demonstrated:
-
-1 + 1 + 1 + 1 across four different bodies
-    !=
-one body with four biological signals
-
-ARGUS correctly evaluated the strongest individual body as one signal.
-
-Body scope therefore remained intact through real system-level Understanding
-and Judgement.
-
-Approximately twenty ordinary exploration jumps did not naturally produce a
-single body in the 3+ bands during this field session.
-
-That is not a failed acceptance.
-
-Do not manufacture a long-distance expedition merely to force the remaining
-runtime cases.
-
-Still pending natural or controlled live acceptance:
-
-- 3 - 5 -> Interesting -> Communicate when available
-- 6 - 11 -> Strong -> Communicate when available
-- 12+ -> Noteworthy high count -> Communicate when available
-
-Those branches remain regression-covered.
-
-## Important current restraint limitation
-
-The current implementation distinguishes semantic richness, but it does not yet
-own a general chatter budget, habituation model or durable deferred-curiosity
-queue.
-
-Therefore:
-
-`Defer`
-    currently means
-do not communicate now
-
-It must NOT yet be described as:
-
-guaranteed later delivery
-
-Likewise, if higher-priority autonomous attention wins the same cognitive cycle,
-biological curiosity does not currently have a proven queued retry mechanism.
-
-Do not claim that it "waits" unless a future capability actually retains it.
-
-## Exact next engineering action
-
-Before adding another cognition abstraction, inspect the current Flight Manual
-and define the smallest accepted biological-curiosity restraint scenarios.
-
-The next review should answer:
-
-1. First interesting biological completion during quiet travel:
-   should one concise observation be permitted?
-
-2. Another similar interesting completion shortly afterwards:
-   should ARGUS usually remain silent?
-
-3. Later escalation from Interesting to Strong or unusually high:
-   does the changed significance re-earn communication?
-
-4. Sparse biology:
-   should it remain silently understood by default while future occasional dry
-   commentary requires a separately earned conversational condition?
-
-5. Noteworthy biology discovered while Commander availability is Limited:
-   is silence-now sufficient, or does a real capability require remembered
-   deferred significance?
-
-6. Biological curiosity displaced by Safety or ShipCondition:
-   is losing the immediate communication opportunity acceptable, or must the
-   meaning be retained for later reconsideration?
-
-Do not introduce persistent Memory merely because these questions exist.
-
-First establish the behavioural scenarios.
-
-Then apply the Gain Test to any proposed retained-state or habituation mechanism.
-
-The objective is:
-
-competent curiosity
-    +
-restraint
-    +
-semantic novelty
-
-not:
-
-FSS Narrator 3000
-
-Do not begin broad Voice expansion.
+The separate FM-006 direct-Commander-request revision remains outside this
+slice.
 
 Brain first.
 

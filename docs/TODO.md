@@ -203,45 +203,93 @@ Judgement owns behavioural significance.
 
 ---
 
-# COMPOSITION EYE CLICK-THROUGH - DEFERRED / UNRESOLVED
+# FLOATING EYE / NATIVE MAINTENANCE HANDOFF - LIVE ACCEPTANCE PENDING
 
 Status:
 
-**REAL TEMPORARY SUCCESS OBSERVED / NO REPRODUCIBLE PRODUCTION FIX**
+**BRIDGE-FREE EYE PROVEN / HANDOFF CANDIDATE PREPARED /
+WINDOWS + ELITE VALIDATION PENDING**
 
-Reason for deferral:
+The original `DesktopChildSiteBridge` click-through defect is no longer the
+active production problem.
 
-A dedicated investigation produced one or more successful live runtime states,
-but attempts to promote the behaviour into a clean production implementation
-were not reproducible.
+Newer live Windows evidence established that the production Eye can use a
+bridge-free direct desktop Composition target and remain:
 
-Important retained evidence:
+- visible;
+- animated;
+- transparent;
+- genuinely click-through;
+- compatible with the existing ARGUS runtime and semantic Eye requests.
 
-- visible `DesktopChildSiteBridge` participated in hit testing;
-- mouse capture was not the cause;
-- `RootVisual.IsHitTestVisible = false` did not solve it;
-- `WM_SETCURSOR` did not solve it;
-- `DesktopAttachedSiteBridge` caused the Eye to disappear;
-- runtime mutation of an already-alive Eye produced genuine click-through;
-- a later state where `_siteBridge.Disable()` executed before a failing native
-  style mutation also produced a live session with:
-    - visible animated Eye;
-    - working Elite click-through;
-    - hidden Elite cursor preserved;
-    - Chat / Eye working;
-    - Dev Console working;
-- `SetWindowLongPtr` later failed with Win32 error 87;
-- a clean `_siteBridge.Disable()`-only candidate did not reproduce the success;
-- restoring the previous experimental source also did not reliably reproduce it.
+The remaining problem concerns interactive Commander-facing controls.
 
-Current production source is back on the accepted Eye-host baseline.
+Established live evidence:
+
+- interactive WPF maintenance controls disturb Elite foreground/input ownership;
+- a pure native maintenance HWND can drag without creating the old reset-click
+  problem;
+- while Elite remains foreground, Elite can still consume the same physical
+  mouse input even though ordinary desktop applications do not receive the
+  click behind the native control;
+- intentionally activating the native maintenance HWND prevents Elite from
+  receiving that same physical click.
+
+The current candidate therefore uses a bounded foreground handoff:
+
+maintenance interaction begins
+    ->
+native ARGUS control temporarily activates
+    ->
+ARGUS consumes the maintenance interaction
+    ->
+previous foreground window is restored when interaction ends
+
+Current branch:
+
+`experiment/eye-attached-host-probe`
+
+Current prepared checkpoint:
+
+`0b9b77d`
+
+Pinned recovery tag:
+
+`checkpoint/floating-eye-handoff-2026-08-11`
+
+Current prepared implementation includes:
+
+- native `:: M X D` maintenance controls;
+- shared floating displacement for Eye + maintenance strip;
+- foreground restoration candidate logic;
+- Dev Console removed from per-frame drag following;
+- intended one-time Dev Console reposition after drag completion.
+
+Do not perform additional speculative Floating Eye work in Codespaces.
 
 Reconsider when:
 
-a dedicated presentation-host investigation can reproduce the issue and record
-the exact HWND/style/input transition one variable at a time.
+the Commander is back on the Windows gaming machine with Elite Dangerous
+available.
 
-Do not reopen opportunistically during cognition work.
+Required live acceptance:
+
+- full Windows solution build;
+- Eye remains visible and genuinely click-through;
+- drag interaction does not leak into Elite;
+- Elite foreground/input returns immediately after drag;
+- `M` blocks the Elite click and then returns foreground;
+- `X` closes ARGUS;
+- `D` opens Dev Console correctly;
+- Dev Console does not thrash while dragging;
+- final Dev Console foreground policy is decided from live behaviour;
+- cockpit readability is evaluated before changing Eye brightness, halo,
+  backing or glow.
+
+If the handoff candidate fails, debug from the pinned checkpoint.
+
+Do not reopen `DesktopChildSiteBridge` experiments unless new evidence points
+back to the Eye host itself.
 
 ---
 
