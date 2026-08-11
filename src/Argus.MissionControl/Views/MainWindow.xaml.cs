@@ -1071,8 +1071,10 @@ _eliteStatusReader.ReadCurrent();
                     observation);
             }
         }
-        DiagnoseFreshBiologicalSurvey(
-    observations);
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+            biologicalSurveyUpdates =
+                DiagnoseFreshBiologicalSurvey(
+                    observations);
 
 
         IReadOnlyList<SystemBiologicalSurveyUnderstanding>
@@ -1281,6 +1283,7 @@ _judgementEngine.Evaluate(
         AutonomousJudgementContext? autonomousContext =
             _autonomousJudgementContextResolver.Resolve(
                 autonomousAttention,
+                biologicalSurveyUpdates,
                 systemBiologicalSurveyUpdates,
                 commanderAvailability,
                 pendingBiologicalCuriosity);

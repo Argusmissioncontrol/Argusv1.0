@@ -22,8 +22,9 @@ public partial class MainWindow
             new();
 
 
-    private void DiagnoseFreshBiologicalSurvey(
-        IReadOnlyList<Observation> observations)
+    private IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+        DiagnoseFreshBiologicalSurvey(
+            IReadOnlyList<Observation> observations)
     {
         IReadOnlyList<BiologicalSurveyUpdateUnderstanding> updates =
             _biologicalSurveyUpdateResolver.Resolve(
@@ -38,6 +39,9 @@ public partial class MainWindow
                 FormatBiologicalSurveyUpdate(
                     update));
         }
+
+
+        return updates;
     }
 
 

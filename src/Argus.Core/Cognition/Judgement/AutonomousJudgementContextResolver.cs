@@ -12,31 +12,35 @@ namespace Argus.Core.Cognition.Judgement;
 //
 // Attention is exclusive.
 //
-// Priority:
+// Current priority:
 //
 //     already-established autonomous attention
+//         ->
+//     one fresh body-level biological Understanding
 //         ->
 //     one fresh completed-system biological Understanding
 //         ->
 //     one retained biological-curiosity candidate
 //
-// An already-established autonomous attention claim therefore retains primary
-// focus over biological curiosity.
+// FM-028:
 //
-// One freshly understood biological completion outranks an older retained
-// biological-curiosity candidate.
+// Fresh authoritative body-level biological Understanding may therefore reach
+// Judgement when the body is discovered. FSSAllBodiesFound is not required.
 //
-// More than one fresh system-level biological completion in the same batch is
-// deliberately not arbitrated yet. Ambiguous batching fails toward restraint.
+// An already-established Safety / ShipCondition attention claim still retains
+// primary focus.
 //
-// A retained biological-curiosity candidate may be reconsidered only when no
-// higher-priority current candidate exists and Commander availability is
-// suitable for ordinary communication.
+// Fresh Understanding outranks older retained biological curiosity.
+//
+// Until a richer multi-candidate biological arbitration scenario is accepted,
+// more than one simultaneously eligible fresh candidate in the same biological
+// source fails toward restraint.
 //
 // This class:
 //
 // - does not inspect telemetry;
 // - does not establish biological facts;
+// - does not decide semantic freshness;
 // - does not own retained behavioural state;
 // - does not perform final Judgement;
 // - does not generate dialogue;
@@ -51,10 +55,21 @@ public sealed class AutonomousJudgementContextResolver
         _attentionContextBuilder =
             new();
 
-    private readonly SystemBiologicalSurveyJudgementContextResolver
-        _biologicalSurveyContextResolver =
+    private readonly BiologicalSurveyUpdateJudgementContextResolver
+        _biologicalSurveyUpdateContextResolver =
             new();
 
+    private readonly SystemBiologicalSurveyJudgementContextResolver
+        _systemBiologicalSurveyContextResolver =
+            new();
+
+
+    // -------------------------------------------------------------------------
+    // Existing completed-system contract.
+    //
+    // Preserved so existing callers do not have to know about body-level
+    // Understanding until they actually possess it.
+    // -------------------------------------------------------------------------
 
     public AutonomousJudgementContext? Resolve(
         AutonomousAttentionResolution establishedAttention,
@@ -64,6 +79,8 @@ public sealed class AutonomousJudgementContextResolver
     {
         return Resolve(
             establishedAttention,
+            Array.Empty<
+                BiologicalSurveyUpdateUnderstanding>(),
             systemBiologicalSurveyUpdates,
             availability,
             pendingBiologicalCuriosity:
@@ -79,8 +96,56 @@ public sealed class AutonomousJudgementContextResolver
         AutonomousJudgementContext?
             pendingBiologicalCuriosity)
     {
+        return Resolve(
+            establishedAttention,
+            Array.Empty<
+                BiologicalSurveyUpdateUnderstanding>(),
+            systemBiologicalSurveyUpdates,
+            availability,
+            pendingBiologicalCuriosity);
+    }
+
+
+    // -------------------------------------------------------------------------
+    // FM-028 contract.
+    //
+    // Allows fresh body-level biological Understanding to participate in the
+    // same autonomous arbitration path as completed-system Understanding.
+    // -------------------------------------------------------------------------
+
+    public AutonomousJudgementContext? Resolve(
+        AutonomousAttentionResolution establishedAttention,
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+            biologicalSurveyUpdates,
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates,
+        CommanderAvailability availability)
+    {
+        return Resolve(
+            establishedAttention,
+            biologicalSurveyUpdates,
+            systemBiologicalSurveyUpdates,
+            availability,
+            pendingBiologicalCuriosity:
+                null);
+    }
+
+
+    public AutonomousJudgementContext? Resolve(
+        AutonomousAttentionResolution establishedAttention,
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+            biologicalSurveyUpdates,
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates,
+        CommanderAvailability availability,
+        AutonomousJudgementContext?
+            pendingBiologicalCuriosity)
+    {
         ArgumentNullException.ThrowIfNull(
             establishedAttention);
+
+        ArgumentNullException.ThrowIfNull(
+            biologicalSurveyUpdates);
 
         ArgumentNullException.ThrowIfNull(
             systemBiologicalSurveyUpdates);
@@ -101,11 +166,64 @@ public sealed class AutonomousJudgementContextResolver
         }
 
 
-        // Attention is exclusive.
+        // FM-028:
         //
-        // Until a richer multi-candidate biological arbitration scenario is
-        // accepted, more than one fresh completed-system Understanding fails
-        // toward restraint.
+        // Convert fresh body-level biological Understanding into currently
+        // eligible Judgement candidates.
+        //
+        // Not every biological survey update currently earns autonomous
+        // curiosity. For example, DSS genus confirmation has no accepted
+        // autonomous scenario here yet, so its resolver returns null.
+
+        var bodyCandidates =
+            new List<AutonomousJudgementContext>();
+
+
+        foreach (
+            BiologicalSurveyUpdateUnderstanding understanding
+            in biologicalSurveyUpdates)
+        {
+            AutonomousJudgementContext? candidate =
+                _biologicalSurveyUpdateContextResolver.Resolve(
+                    understanding,
+                    availability);
+
+
+            if (candidate is not null)
+            {
+                bodyCandidates.Add(
+                    candidate);
+            }
+        }
+
+
+        // Attention remains exclusive.
+        //
+        // FM-029 will deepen how a developing biological survey is related
+        // across multiple discoveries.
+        //
+        // Until that richer arbitration is implemented, multiple eligible
+        // body-level candidates in one cognition batch fail toward restraint
+        // rather than choosing arbitrarily.
+
+        if (bodyCandidates.Count > 1)
+        {
+            return null;
+        }
+
+
+        // Timely body discovery outranks later completed-system evaluation.
+        //
+        // This preserves FM-028's temporal meaning:
+        // ARGUS notices the body when the body becomes noteworthy.
+
+        if (bodyCandidates.Count == 1)
+        {
+            return bodyCandidates[0];
+        }
+
+
+        // Existing completed-system ambiguity restraint remains unchanged.
 
         if (
             systemBiologicalSurveyUpdates.Count >
@@ -115,25 +233,20 @@ public sealed class AutonomousJudgementContextResolver
         }
 
 
-        // Fresh Understanding outranks retained curiosity.
-        //
-        // The retained candidate remains retained unless later Judgement and
-        // biological restraint consume or replace it.
-
         if (
             systemBiologicalSurveyUpdates.Count ==
             1)
         {
-            return _biologicalSurveyContextResolver.Resolve(
+            return _systemBiologicalSurveyContextResolver.Resolve(
                 systemBiologicalSurveyUpdates[0],
                 availability);
         }
 
 
-        // No current attention and no fresh biological completion exist.
+        // No current attention and no fresh eligible biological Understanding.
         //
-        // This is the legitimate reconsideration seam for the one retained
-        // biological-curiosity candidate.
+        // This remains the legitimate reconsideration seam for the one
+        // retained biological-curiosity candidate.
         //
         // Ordinary curiosity is not reconsidered while the Commander remains
         // unavailable.
