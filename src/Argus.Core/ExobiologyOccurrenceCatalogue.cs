@@ -1,4 +1,4 @@
-﻿namespace Argus.Core;
+namespace Argus.Core;
 
 // -----------------------------------------------------------------------------
 // Operation EXOBIOLOGICAL OPPORTUNITY INTELLIGENCE
@@ -375,6 +375,53 @@ public static class ExobiologyOccurrenceCatalogue
         ReadOnlyRules;
 
 
+    // FM-031:
+    //
+    // A DSS-confirmed genus can only produce a genuinely bounded species/value
+    // range when ARGUS owns complete specialist occurrence coverage for the
+    // whole genus.
+    //
+    // The initial FM-031A research slice is intentionally incomplete.
+    //
+    // Therefore no genus is promoted here yet.
+    //
+    // Adding a genus to this set later is an evidence decision, not merely a
+    // coding decision. Every relevant species and its occurrence paths must
+    // first be represented and verified.
+
+    private static readonly HashSet<ExobiologyGenus>
+        CompleteGenusCoverage =
+            new();
+
+
+    public static bool IsGenusCoverageComplete(
+        ExobiologyGenus genus)
+    {
+        if (!CompleteGenusCoverage.Contains(
+                genus))
+        {
+            return false;
+        }
+
+
+        ExobiologyOccurrenceRule[] genusRules =
+            Rules
+                .Where(
+                    rule =>
+                        rule.Genus ==
+                        genus)
+                .ToArray();
+
+
+        return
+            genusRules.Length > 0 &&
+            genusRules.All(
+                rule =>
+                    rule.Coverage ==
+                    ExobiologyOccurrenceCoverage.Complete);
+    }
+
+
     public static IReadOnlyList<ExobiologyOccurrenceMatch> Evaluate(
         BodyEnvironmentFacts body,
         ExobiologyGenus? genus = null)
@@ -530,4 +577,3 @@ public static class ExobiologyOccurrenceCatalogue
                 Array.Empty<string>());
     }
 }
-
