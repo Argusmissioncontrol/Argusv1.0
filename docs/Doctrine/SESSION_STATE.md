@@ -18,44 +18,50 @@ For accepted active/deferred engineering work read `TODO.md`.
 
 Repository root:
 
-`C:\Users\any4t\argus`
+`argus`
 
-Primary branch:
+Primary / default branch:
 
 `feature/argus-core`
 
-Current accepted engineering checkpoint before handover reconciliation:
+Current working branch:
+
+`feature/biological-curiosity-restraint`
+
+Current branch checkpoint:
+
+`bf96b47 - docs: consolidate cognition and eye investigation handover`
+
+Current functional cognition checkpoint:
 
 `1972d1e - docs: define biological curiosity restraint scenarios`
 
-Important recent checkpoints:
+Current Codespaces validation:
 
-- `9e10f9b - docs: record graded biological curiosity field evidence`
-- `1bb5ecd - feat: grade biological survey curiosity`
-- `520c03a - docs: reconcile system biological judgement field evidence`
-- `0f19383 - feat: connect system biological understanding to judgement`
+- Core regression suite: GREEN / GIG;
+- working tree was clean before this continuity update;
+- current cognition branch was created from `bf96b47`;
+- `origin/HEAD` points to `origin/feature/argus-core`.
 
-Current validation on Windows:
+Full Windows desktop solution validation is not available in Codespaces.
 
-- full solution build: GREEN;
-- Core regression suite: 305 / 305;
-- primary worktree was clean before this documentation reconciliation;
-- `feature/argus-core` synchronized with `origin/feature/argus-core`.
+A separate Floating Eye investigation is parked on:
 
-A separate Eye investigation checkpoint exists on:
-
-`experiment/eye-clickthrough-island-input`
+`experiment/eye-attached-host-probe`
 
 at:
 
-`7e535ca - experiment: disable eye content island input`
+`b573d90 - docs: park floating eye pending Windows validation`
 
-That experiment is NOT merged into `feature/argus-core`.
+Pinned Eye recovery tag:
 
-The primary branch therefore remains on the accepted production Eye-host
-baseline while preserving the useful experimental state separately.
+`checkpoint/floating-eye-handoff-2026-08-11`
+
+Do not merge the Eye branch into cognition work merely to recover its
+presentation experiments.
 
 Repository evidence and tests outrank this document if development continues.
+
 ---
 
 # Current Strategic Position
@@ -631,104 +637,112 @@ Environment matching is not presence proof.
 
 # Other Known Deferred Issues
 
-## Composition Eye click-through
+## Composition Eye / Floating Eye presentation
 
 Status:
 
-**UNRESOLVED / DEFERRED - NEW PARTIAL SUCCESS PRESERVED**
+**BRIDGE-FREE EYE PROVEN / FOREGROUND-HANDOFF CANDIDATE PARKED /
+WINDOWS + ELITE LIVE ACCEPTANCE PENDING**
 
-The 2026-08-10 dedicated investigation followed the required one-variable
-approach.
+The earlier `DesktopChildSiteBridge` investigation remains useful historical
+evidence, but its production limitation has been superseded by later live work.
 
-Experimental checkpoint:
+The production Eye was migrated from the bridge / ContentIsland hosting path to:
 
-`7e535ca - experiment: disable eye content island input`
-
-Branch:
-
-`experiment/eye-clickthrough-island-input`
-
-The change:
-
-`ContentIsland.IsIslandEnabled = false`
-
-was applied while retaining the accepted:
-
-native ARGUS Eye host
+native Win32 Eye HWND
     ->
-DesktopChildSiteBridge
+Windows.UI.Composition.Desktop.DesktopWindowTarget
     ->
-ContentIsland
+system-Composition-compatible Eye renderer
+
+Live Windows evidence established that this bridge-free production Eye:
+
+- renders normally;
+- animates normally;
+- plays its accepted boot sequence;
+- receives existing semantic visual requests;
+- remains transparent;
+- is genuinely click-through;
+- allows the underlying application's cursor behaviour to win;
+- works through the normal ARGUS runtime.
+
+Do not reopen `DirectNativeEyeHost` merely because Floating Eye presentation
+still has unfinished interaction work.
+
+The remaining problem moved outward from Eye hit testing into interactive
+Commander-facing presentation.
+
+The black Mission Control shell was successfully hidden while retaining the
+floating Eye.
+
+Interactive WPF maintenance controls were then proven unsuitable for use over
+Elite Dangerous because ARGUS foreground ownership disturbed Elite input.
+
+A pure native Win32 maintenance probe proved that native interaction can avoid
+the old post-drag reset-click problem.
+
+A further distinction was established:
+
+- ordinary desktop applications do not receive a click behind the native
+  maintenance surface;
+- Elite can still consume the same physical mouse input while Elite remains
+  foreground.
+
+Therefore this is not ordinary Windows click-through.
+
+A deliberate native activation proof established:
+
+native maintenance interaction takes foreground
     ->
-Composition renderer
+Elite no longer consumes the same physical click
 
-Live result:
+The current prepared candidate therefore uses bounded foreground handoff:
 
-- Eye remained visible;
-- Eye remained animated;
-- Chat remained functional;
-- Dev Console remained functional;
-- click-through became possible when another window owned foreground;
-- clicking Elite outside the Eye restored pass-through;
-- clicking the Dev Console could produce the same restoration;
-- dragging / activating ARGUS caused pass-through to become blocked again until
-  another window was activated;
-- the Windows arrow still appeared while crossing the visible Eye.
+Commander begins ARGUS maintenance interaction
+    ->
+native ARGUS maintenance HWND temporarily takes foreground
+    ->
+ARGUS consumes the interaction
+    ->
+previous foreground window is restored when interaction finishes
 
-A dedicated runtime probe confirmed that the visible:
+Current parked implementation includes:
 
-`Microsoft.UI.Content.DesktopChildSiteBridge`
+- native `:: M X D` maintenance controls;
+- one floating displacement shared by Eye and native maintenance strip;
+- foreground restoration candidate logic;
+- Dev Console removed from per-frame drag following;
+- Dev Console intended to reposition once after drag completion.
 
-remained the HWND returned by native hit testing while foreground ownership
-changed.
+Parked branch:
 
-The bridge HWND and observed extended style remained stable across the useful
-foreground transitions.
+`experiment/eye-attached-host-probe`
 
-The parent:
+Parked checkpoint:
 
-`ARGUS.NativeEyeHost`
+`b573d90`
 
-also retained its observed style.
+Pinned recovery tag:
 
-This means the new evidence does NOT support a theory that dragging ARGUS fixes
-or breaks pass-through by mutating those native styles.
+`checkpoint/floating-eye-handoff-2026-08-11`
 
-Further isolated experiments established:
+Required live acceptance when Windows and Elite are available:
 
-- handling `WM_MOUSEACTIVATE` with `MA_NOACTIVATE` on the parent Eye host did not
-  solve the problem;
-- subclassing the actual DesktopChildSiteBridge HWND and intercepting
-  `WM_MOUSEACTIVATE` there also did not solve it;
-- an isolated `DesktopAttachedSiteBridge` probe again produced no visible Eye.
+1. full Windows solution build;
+2. normal ARGUS startup;
+3. verify Eye remains visible and genuinely click-through;
+4. drag `::` over Elite;
+5. verify Elite does not consume maintenance interaction;
+6. verify foreground/input returns immediately after drag;
+7. verify `M` blocks the Elite click and returns foreground;
+8. verify `X` closes ARGUS;
+9. verify `D` opens Dev Console correctly;
+10. verify Dev Console does not thrash during drag;
+11. decide final Dev Console foreground-return behaviour;
+12. test actual cockpit readability before changing Eye brightness, halo or
+    backing.
 
-Therefore do NOT claim:
-
-- click-through is solved;
-- `IsIslandEnabled = false` is a complete production fix;
-- foreground ownership is fully understood;
-- the Windows cursor collision is solved;
-- `DesktopAttachedSiteBridge` is currently a viable replacement.
-
-Important distinction now established:
-
-click delivery
-    !=
-native cursor / hit-test behaviour
-
-The Eye can reach a state where clicks pass while the Windows arrow still
-appears over the Eye.
-
-Long-term presentation intent remains a nearly frameless or visually frameless
-Eye surface, with Chat, Dev Console and future menus allowed to remain separate
-interactive presentation surfaces.
-
-Do not migrate the WPF Mission Control shell merely to chase this issue.
-
-Reconsider click-through only during another dedicated Eye-host investigation.
-
-Preserve the experimental branch until its evidence has been intentionally
-superseded.
+Floating Eye work is intentionally PARKED until that live environment exists.
 
 ## Other deferred work
 
@@ -745,20 +759,28 @@ evidence explicitly establishes otherwise.
 
 # Exact Immediate Continuation Point
 
-Current accepted engineering checkpoint before this handover reconciliation:
+Current working branch:
+
+`feature/biological-curiosity-restraint`
+
+Current branch checkpoint:
+
+`bf96b47 - docs: consolidate cognition and eye investigation handover`
+
+Current functional cognition checkpoint:
 
 `1972d1e - docs: define biological curiosity restraint scenarios`
 
-Branch:
+Current Codespaces validation:
 
-`feature/argus-core`
+- Core regression suite: GREEN / GIG;
+- current branch synchronized with GitHub at branch creation;
+- Floating Eye work is parked separately and is not part of this cognition
+  branch.
 
-Current validation:
+The active engineering direction is:
 
-- full Windows solution build: GREEN / GIG;
-- Core regression suite: 305 / 305;
-- primary worktree clean before this documentation reconciliation;
-- local and remote primary branch synchronized.
+**PRIORITY 0 - BIOLOGICAL CURIOSITY COMMUNICATION DISCIPLINE**
 
 System-level biological Understanding and initial autonomous biological
 Judgement are implemented.

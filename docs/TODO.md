@@ -140,76 +140,77 @@ Judgement owns behavioural significance.
 
 ---
 
-# COMPOSITION EYE CLICK-THROUGH - DEFERRED / UNRESOLVED
+# FLOATING EYE / NATIVE MAINTENANCE HANDOFF - LIVE ACCEPTANCE PENDING
 
 Status:
 
-**PARTIAL SUCCESS REPRODUCED / PRODUCTION FIX NOT ESTABLISHED**
+**BRIDGE-FREE EYE PROVEN / HANDOFF CANDIDATE PARKED /
+WINDOWS + ELITE VALIDATION PENDING**
 
-Historical evidence remains valid:
+The original `DesktopChildSiteBridge` click-through defect is no longer the
+active production problem.
 
-- visible `DesktopChildSiteBridge` participates in hit testing;
-- mouse capture was not the cause;
-- `RootVisual.IsHitTestVisible = false` did not solve it;
-- earlier `WM_SETCURSOR` handling did not solve it;
-- previous `DesktopAttachedSiteBridge` conversion made the Eye disappear;
-- earlier runtime mutation produced genuine temporary full click-through;
-- `_siteBridge.Disable()` alone was never proven sufficient;
-- previous native style mutation produced Win32 error 87.
+Live Windows evidence established a bridge-free direct desktop Composition Eye
+that is visible, animated and genuinely click-through.
 
-New 2026-08-10 evidence:
+The remaining issue concerns interactive Commander-facing controls over Elite
+Dangerous.
 
-Experimental branch:
+Established evidence:
 
-`experiment/eye-clickthrough-island-input`
+- WPF maintenance interaction can disturb Elite foreground/input ownership;
+- a native maintenance surface avoids ordinary desktop click-through;
+- Elite can still consume the same physical mouse input while Elite remains
+  foreground;
+- deliberately activating the native maintenance HWND prevents Elite from
+  receiving that same input.
 
-Checkpoint:
+The current candidate uses a bounded foreground handoff:
 
-`7e535ca - experiment: disable eye content island input`
+maintenance interaction begins
+    ->
+native ARGUS control temporarily activates
+    ->
+ARGUS consumes interaction
+    ->
+previous foreground is restored when interaction ends
 
-`ContentIsland.IsIslandEnabled = false` produced a repeatable partial-success
-state:
+Parked branch:
 
-- Eye visible and animated;
-- Chat functional;
-- Dev Console functional;
-- clicks can pass through the Eye when another window owns foreground;
-- clicking Elite outside the Eye restores that state;
-- interacting with the Dev Console can also restore it;
-- dragging / activating ARGUS causes the Eye to block again until foreground is
-  moved elsewhere;
-- Windows cursor still appears across the visible Eye.
+`experiment/eye-attached-host-probe`
 
-A native probe established that the visible DesktopChildSiteBridge remains the
-HWND returned by hit testing while foreground ownership changes.
+Parked checkpoint:
 
-Observed bridge/root styles did not change across those transitions.
+`b573d90`
 
-Additional one-variable experiments:
+Pinned recovery tag:
 
-- parent `WM_MOUSEACTIVATE -> MA_NOACTIVATE`: no fix;
-- actual bridge HWND subclass with `WM_MOUSEACTIVATE -> MA_NOACTIVATE`: no fix;
-- isolated `DesktopAttachedSiteBridge` probe: Eye not visible.
+`checkpoint/floating-eye-handoff-2026-08-11`
 
-Current primary branch remains on the accepted production Eye-host baseline.
+Current candidate includes:
 
-Do not merge `7e535ca` as a production fix.
+- native `:: M X D` controls;
+- shared floating Eye / control displacement;
+- foreground restoration logic;
+- Dev Console removed from per-frame drag following.
 
-Retain the experimental branch as evidence.
+Do not perform additional speculative Eye work in Codespaces.
 
-Important new distinction:
+Reconsider when Windows and Elite Dangerous are available.
 
-click pass-through
-    !=
-cursor / native hit-test transparency
+Required live acceptance:
 
-Reconsider only during another dedicated Eye-host investigation.
+- full Windows solution build;
+- Eye remains genuinely click-through;
+- maintenance interaction does not leak into Elite;
+- Elite foreground returns immediately afterward;
+- `M`, `X` and `D` behave correctly;
+- Dev Console does not thrash during drag;
+- final Dev Console foreground policy is decided;
+- cockpit readability is evaluated before visual tuning.
 
-The long-term target is a visually frameless or nearly frameless Composition Eye
-surface, while Chat, Dev Console and future menus may remain separate interactive
-presentation surfaces.
-
-Do not rewrite Mission Control from WPF without a separately demonstrated gain.
+Do not reopen `DesktopChildSiteBridge` experiments unless new evidence points
+back to the Eye host itself.
 
 ---
 
