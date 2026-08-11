@@ -331,36 +331,38 @@ public partial class MainWindow : Window
     object sender,
     RoutedEventArgs e)
     {
-        _overlayControls = new OverlayControls
-        {
-            Owner = this
-        };
-
         _conversationInputOverlay =
             new ConversationInputOverlay
             {
                 Owner = this
             };
 
+
         _conversationInputOverlay.MessageSubmitted +=
             ConversationInputOverlay_MessageSubmitted;
 
-        PositionOverlayControls();
-        _overlayControls.Show();
-        _nativeMaintenanceProbe =
-    new NativeMaintenanceProbe();
-
-        _nativeMaintenanceProbe.Start(
-            40,
-            40);
 
         if (PrototypeMode)
         {
-            JournalPathText.Visibility = Visibility.Collapsed;
-            CommanderBriefingPanel.Visibility = Visibility.Collapsed;
+            JournalPathText.Visibility =
+                Visibility.Collapsed;
+
+            CommanderBriefingPanel.Visibility =
+                Visibility.Collapsed;
         }
 
+
         await RunStartupEyeSequenceAsync();
+
+
+        // Floating Eye v1:
+        //
+        // Commander-facing maintenance interaction is now provided by the
+        // proven native no-activate surface.
+        //
+        // The old WPF OverlayControls and the cyan native probe remain in
+        // source as rollback/reference, but are no longer instantiated.
+        StartFloatingPresentation();
     }
     private async Task RunStartupEyeSequenceAsync()
     {
