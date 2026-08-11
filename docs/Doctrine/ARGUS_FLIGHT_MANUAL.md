@@ -1537,6 +1537,319 @@ ARGUS may eventually have opinions without pretending signal count proves value.
 - recommending that the Commander ignore the body without additional evidence.
 
 ---
+# FM-028 - Timely Noteworthy Biological Body Discovery During FSS
+
+## Situation
+
+The Commander is actively surveying a system with FSS.
+
+The system survey is not yet complete.
+
+A fresh authoritative body-level biological Understanding establishes that one
+individual body falls within an unacknowledged Interesting, Strong or
+highest-current biological-curiosity band.
+
+Commander workload appears low.
+
+No higher-priority concern owns attention.
+
+## Stimulus
+
+A fresh `FSSBodySignals` observation establishes biological signal-count evidence
+for one body before `FSSAllBodiesFound` occurs.
+
+## Expected Understanding
+
+The individual body itself is biologically interesting enough to notice according
+to current ARGUS behavioural tuning.
+
+Whole-system completion is not required to understand that body-level fact.
+
+The incomplete survey does not establish how biologically rich the rest of the
+system will be.
+
+The evidence does not establish biological value, rarity, Commander intent or a
+strategic reason to visit the body.
+
+## Expected Judgement
+
+Communicate.
+
+## Expected Behaviour Mode
+
+Crewmate.
+
+## Communication
+
+One concise contemporaneous curiosity reaction is appropriate.
+
+The wording should feel like ARGUS noticed the same interesting survey result
+while it was being discovered rather than learning about it long afterward.
+
+## Action
+
+Apply the existing biological-curiosity acknowledgement restraint to this
+body-level curiosity.
+
+Advance the highest acknowledged biological-curiosity band when communication is
+semantically accepted.
+
+Do not require completed-system Understanding before body-level curiosity may
+enter Judgement.
+
+## Why
+
+A competent crewmate following the Commander's FSS survey should notice a
+fruitful body near the moment the evidence becomes available.
+
+Waiting until unrelated remaining bodies have been scanned makes ARGUS appear
+temporally detached from an event he already understood.
+
+## Failure Conditions
+
+- requiring `FSSAllBodiesFound` before reacting to already-authoritative
+  noteworthy body-level biological evidence;
+- speaking autonomously for every Sparse body;
+- treating an incomplete system survey as proof of the whole system's biological
+  character;
+- claiming biological value, rarity or Commander intent from signal count alone;
+- recommending landing or investigation without additional evidence and
+  Judgement;
+- allowing later system completion to repeat the same already-acknowledged
+  curiosity merely because FSS has now completed.
+
+---
+
+# FM-029 - Biological Survey Develops After Earlier Curiosity
+
+## Situation
+
+The Commander is continuing an FSS survey.
+
+ARGUS has already acknowledged biological curiosity from an earlier body during
+the current ARGUS session.
+
+The system survey remains incomplete.
+
+Fresh authoritative body-level biological Understanding is established for a
+later body.
+
+## Stimulus
+
+A later `FSSBodySignals` observation establishes another biological signal count
+while the survey is still unfolding.
+
+## Expected Understanding
+
+The later body is genuinely new World Knowledge.
+
+ARGUS should interpret the new body in relation to biological curiosity already
+acknowledged during the developing survey.
+
+A different body does not automatically create new conversational novelty.
+
+The developing survey may:
+
+- add another body within an already-acknowledged equal or weaker curiosity band;
+- materially escalate to a stronger curiosity band;
+- add Sparse biological evidence without changing the noteworthy picture.
+
+## Expected Judgement
+
+If the new body remains within an equal or weaker already-acknowledged curiosity
+band:
+
+Observe.
+
+If the new body establishes a materially stronger unacknowledged curiosity band
+and ordinary communication is suitable:
+
+Communicate.
+
+If materially stronger curiosity occurs while Commander availability is Limited:
+
+Defer according to the existing biological-curiosity restraint contract.
+
+## Expected Behaviour Mode
+
+Equal or weaker acknowledged meaning:
+
+Observer.
+
+Material escalation during suitable availability:
+
+Crewmate.
+
+Deferred escalation:
+
+Observer.
+
+## Communication
+
+Do not narrate the survey body by body.
+
+Repeated comparable biological richness should remain silent.
+
+A materially stronger result may earn one concise renewed reaction.
+
+## Action
+
+Retain all authoritative body-level biological Knowledge.
+
+Continue using the existing session acknowledgement and strongest-pending
+restraint.
+
+Do not create a chronological queue of body discoveries.
+
+Do not reset conversational novelty because BodyID, body name or exact raw signal
+count changed while the biological-curiosity band did not.
+
+## Why
+
+ARGUS should follow the developing survey rather than behaving as either:
+
+- a hit-by-hit notification system; or
+- an observer who ignores the survey until its final completion event.
+
+Meaningful changes in the developing picture may deserve attention.
+
+Non-meaningful repetition should not.
+
+## Failure Conditions
+
+- commenting on every biological body;
+- speaking merely because the later body has a different identity;
+- treating a different raw count inside an already-acknowledged band as
+  escalation;
+- suppressing a genuinely stronger later body merely because ARGUS spoke earlier;
+- storing every body as a delayed announcement;
+- converting richer biological curiosity into strategic authority.
+
+---
+
+# FM-030 - Completed Biological Survey Resolves the Earlier Survey Arc
+
+## Situation
+
+During an FSS survey, ARGUS previously acknowledged noteworthy biological
+curiosity from at least one individual body.
+
+The Commander continues surveying.
+
+The system later reaches authoritative completed-system Understanding.
+
+The completed survey now provides information that was not available when the
+earlier body-level acknowledgement occurred.
+
+## Stimulus
+
+`FSSAllBodiesFound` completes the system survey after ARGUS has already
+participated cognitively in the developing biological picture.
+
+## Expected Understanding
+
+ARGUS should interpret the completed biological survey in relation to what he
+already noticed while the survey was unfolding.
+
+System completion is new Understanding.
+
+It does not automatically make previously acknowledged body-level curiosity new
+again.
+
+The completed picture may establish additional bounded meaning such as:
+
+- the earlier noteworthy body remained the only noteworthy biological hit;
+- several bodies ultimately contributed noteworthy biological richness;
+- a later body materially exceeded the earlier curiosity level;
+- the completed survey added no conversationally meaningful information beyond
+  what ARGUS already acknowledged.
+
+ARGUS must distinguish:
+
+new completed-system Knowledge
+    !=
+new conversational meaning
+
+## Expected Judgement
+
+If completion adds no meaningful interpretation beyond already-acknowledged
+biological curiosity:
+
+Observe.
+
+If completion establishes a distinct survey outcome worth acknowledging and
+Commander availability is suitable:
+
+Communicate.
+
+Safety and higher-priority attention retain precedence.
+
+## Expected Behaviour Mode
+
+No new conversational meaning:
+
+Observer.
+
+Distinct completed-survey meaning during suitable availability:
+
+Crewmate.
+
+## Communication
+
+A completed-system observation must add meaning rather than replay an earlier
+body-discovery reaction.
+
+For example, when one earlier noteworthy body remains the only noteworthy
+biological result in the completed system, a restrained closing reaction may be
+appropriate in the semantic spirit of:
+
+> Shame that was all there was. It looked promising for a moment.
+
+This wording is illustrative Expression, not canonical dialogue.
+
+A different completed survey may instead justify a positive observation about
+several meaningful biological hits.
+
+Silence remains valid when completion adds nothing worth consuming the
+Commander's attention.
+
+## Action
+
+Preserve completed-system Knowledge and Understanding.
+
+Relate the final survey picture to biological curiosity ARGUS already
+acknowledged during the unfolding survey.
+
+Do not manufacture duplicate curiosity merely because the completion event is
+new.
+
+Do not create durable Commander Memory merely to retain the short-lived
+behavioural shape of the active survey.
+
+## Why
+
+ARGUS should feel present for the beginning, middle and end of exploration.
+
+A crewmate who notices an interesting body while it is discovered can later
+understand whether the rest of the system fulfilled, exceeded or failed to add
+to that initial promise.
+
+That closing interpretation is different from repeating the original discovery.
+
+## Failure Conditions
+
+- remaining oblivious during the survey and speaking only after completion;
+- repeating the same biological-curiosity observation at system completion;
+- automatically commenting every time FSS completes;
+- claiming disappointment as an objective statement about biological value;
+- inventing rarity, credits, species quality or Commander intent;
+- discarding completed-system Knowledge merely because no communication is
+  warranted;
+- treating every individual body as an independent narration trigger;
+- allowing Expression to invent the survey arc instead of receiving it from
+  ARGUS-owned cognition.
+
+---
 
 # Manual Growth Rules
 
