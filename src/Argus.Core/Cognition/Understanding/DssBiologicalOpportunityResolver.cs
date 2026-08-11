@@ -1,4 +1,4 @@
-﻿namespace Argus.Core.Cognition.Understanding;
+namespace Argus.Core.Cognition.Understanding;
 
 /// <summary>
 /// FM-031:
@@ -161,8 +161,13 @@ public sealed class DssBiologicalOpportunityResolver
             matches
                 .Where(
                     match =>
-                        match.Status !=
-                        ExobiologyOccurrenceMatchStatus.Ineligible)
+                        match.Status ==
+                            ExobiologyOccurrenceMatchStatus.Eligible ||
+                        (
+                            match.Status ==
+                                ExobiologyOccurrenceMatchStatus.Indeterminate &&
+                            match.MissingFacts.Count > 0
+                        ))
                 .Select(
                     match =>
                     {

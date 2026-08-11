@@ -1,4 +1,4 @@
-﻿using Argus.Core;
+using Argus.Core;
 using Argus.Core.Cognition.Understanding;
 using Xunit;
 
@@ -174,6 +174,193 @@ public sealed class DssBiologicalOpportunityResolverTests
                 expected.BaseValue,
                 candidate.CatalogueBaseValue);
         }
+    }
+
+
+    [Fact]
+    public void PartialRuleKnownMismatch_IsNotPresentedAsSupportedCandidate()
+    {
+        var environment =
+            new BodyEnvironmentKnowledge();
+
+
+        environment.Observe(
+            new[]
+            {
+                """
+                {
+                    "timestamp":"2026-08-11T20:00:00Z",
+                    "event":"Scan",
+                    "BodyName":"Wregoe LY-H c26-0 4 c",
+                    "BodyID":28,
+                    "SystemAddress":84256101090,
+                    "PlanetClass":"Rocky body",
+                    "Atmosphere":"thin carbon dioxide atmosphere",
+                    "AtmosphereType":"CarbonDioxide",
+                    "Volcanism":"",
+                    "SurfaceTemperature":166.831711,
+                    "SurfaceGravity":1.279993,
+                    "SurfacePressure":105.508911,
+                    "Landable":true,
+                    "MassEM":0.003897,
+                    "Radius":1101564.25
+                }
+                """
+            });
+
+
+        var update =
+            new BiologicalSurveyUpdateUnderstanding(
+                Kind:
+                    BiologicalSurveyUpdateKind
+                        .SurveyedGenusesConfirmed,
+                BodyKey:
+                    new BodyBiologyKey(
+                        84256101090,
+                        28),
+                BodyName:
+                    "Wregoe LY-H c26-0 4 c",
+                BiologicalSignalCount:
+                    1,
+                SurveyedGenuses:
+                    new[]
+                    {
+                        Genus(
+                            "$Codex_Ent_Bacterial_Genus_Name;",
+                            "Bacterium",
+                            ExobiologyGenus.Bacterium)
+                    });
+
+
+        DssBiologicalOpportunityUnderstanding result =
+            Assert.IsType<DssBiologicalOpportunityUnderstanding>(
+                _resolver.Resolve(
+                    update,
+                    environment));
+
+
+        BiologicalOpportunityGenusUnderstanding genus =
+            Assert.Single(
+                result.Genuses);
+
+
+        Assert.Empty(
+            genus.KnownCandidates);
+
+
+        // Partial specialist coverage means ARGUS still cannot conclude
+        // Bacterium Alcyoneum is impossible here.
+        //
+        // It only means the known Alcyoneum occurrence path does not support
+        // presenting it as a candidate for this environment.
+
+        Assert.False(
+            genus.SpecialistCoverageComplete);
+
+        Assert.False(
+            genus.HasKnowledgeConflict);
+
+        Assert.Null(
+            genus.MinimumCatalogueBaseValue);
+
+        Assert.Null(
+            genus.MaximumCatalogueBaseValue);
+
+        Assert.False(
+            result.IsBodyValueRangeBounded);
+    }
+
+
+    [Fact]
+    public void PartialRuleMissingFrontierFact_RemainsSupportedUnresolvedCandidate()
+    {
+        var environment =
+            new BodyEnvironmentKnowledge();
+
+
+        environment.Observe(
+            new[]
+            {
+                """
+                {
+                    "timestamp":"2026-08-11T20:00:00Z",
+                    "event":"Scan",
+                    "BodyName":"Wregoe LY-H c26-0 4 c",
+                    "BodyID":28,
+                    "SystemAddress":84256101090,
+                    "PlanetClass":"Rocky body",
+                    "Volcanism":"",
+                    "SurfaceTemperature":166.831711,
+                    "SurfaceGravity":1.279993,
+                    "SurfacePressure":105.508911,
+                    "Landable":true,
+                    "MassEM":0.003897,
+                    "Radius":1101564.25
+                }
+                """
+            });
+
+
+        var update =
+            new BiologicalSurveyUpdateUnderstanding(
+                Kind:
+                    BiologicalSurveyUpdateKind
+                        .SurveyedGenusesConfirmed,
+                BodyKey:
+                    new BodyBiologyKey(
+                        84256101090,
+                        28),
+                BodyName:
+                    "Wregoe LY-H c26-0 4 c",
+                BiologicalSignalCount:
+                    1,
+                SurveyedGenuses:
+                    new[]
+                    {
+                        Genus(
+                            "$Codex_Ent_Bacterial_Genus_Name;",
+                            "Bacterium",
+                            ExobiologyGenus.Bacterium)
+                    });
+
+
+        DssBiologicalOpportunityUnderstanding result =
+            Assert.IsType<DssBiologicalOpportunityUnderstanding>(
+                _resolver.Resolve(
+                    update,
+                    environment));
+
+
+        BiologicalOpportunityGenusUnderstanding genus =
+            Assert.Single(
+                result.Genuses);
+
+
+        BiologicalOpportunitySpeciesCandidate candidate =
+            Assert.Single(
+                genus.KnownCandidates);
+
+
+        Assert.Equal(
+            "Bacterium Alcyoneum",
+            candidate.SpeciesName);
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            candidate.MatchStatus);
+
+
+        Assert.False(
+            genus.SpecialistCoverageComplete);
+
+        Assert.Null(
+            genus.MinimumCatalogueBaseValue);
+
+        Assert.Null(
+            genus.MaximumCatalogueBaseValue);
+
+        Assert.False(
+            result.IsBodyValueRangeBounded);
     }
 
 
