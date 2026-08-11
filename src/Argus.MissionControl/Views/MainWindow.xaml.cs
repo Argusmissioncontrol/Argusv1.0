@@ -96,6 +96,9 @@ public partial class MainWindow : Window
     private readonly AutonomousJudgementContextResolver
         _autonomousJudgementContextResolver =
             new();
+    private readonly BiologicalCuriosityRestraint
+_biologicalCuriosityRestraint =
+new();
 
     private readonly SystemBiologicalSurveyResolver
         _systemBiologicalSurveyResolver =
@@ -1268,11 +1271,19 @@ _judgementEngine.Evaluate(
                 context.RelevantActivity);
 
 
+        AutonomousJudgementContext?
+    pendingBiologicalCuriosity =
+        _biologicalCuriosityRestraint
+            .ResolvePending(
+                commanderAvailability);
+
+
         AutonomousJudgementContext? autonomousContext =
             _autonomousJudgementContextResolver.Resolve(
                 autonomousAttention,
                 systemBiologicalSurveyUpdates,
-                commanderAvailability);
+                commanderAvailability,
+                pendingBiologicalCuriosity);
 
 
         if (autonomousContext is not null)
@@ -1280,6 +1291,10 @@ _judgementEngine.Evaluate(
             JudgementResult autonomousJudgement =
                 _judgementEngine.Evaluate(
                     autonomousContext);
+            autonomousJudgement =
+_biologicalCuriosityRestraint.Apply(
+autonomousContext,
+autonomousJudgement);
 
 
             string? autonomousExpression =

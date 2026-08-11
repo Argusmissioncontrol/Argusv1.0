@@ -12,25 +12,37 @@ namespace Argus.Core.Cognition.Judgement;
 //
 // Attention is exclusive.
 //
-// An already-established autonomous attention claim therefore retains primary
-// focus over newly understood environmental curiosity in the same cognitive
-// cycle.
+// Priority:
 //
-// When no established attention exists, one freshly understood completed-system
-// biological survey may become the autonomous Judgement context.
+//     already-established autonomous attention
+//         ->
+//     one fresh completed-system biological Understanding
+//         ->
+//     one retained biological-curiosity candidate
+//
+// An already-established autonomous attention claim therefore retains primary
+// focus over biological curiosity.
+//
+// One freshly understood biological completion outranks an older retained
+// biological-curiosity candidate.
 //
 // More than one fresh system-level biological completion in the same batch is
 // deliberately not arbitrated yet. Ambiguous batching fails toward restraint.
+//
+// A retained biological-curiosity candidate may be reconsidered only when no
+// higher-priority current candidate exists and Commander availability is
+// suitable for ordinary communication.
 //
 // This class:
 //
 // - does not inspect telemetry;
 // - does not establish biological facts;
+// - does not own retained behavioural state;
 // - does not perform final Judgement;
 // - does not generate dialogue;
 // - does not grant operational authority.
 //
-// Mission Control merely orchestrates this Core-owned resolution.
+// Mission Control merely supplies the current Core-owned candidate sources.
 // -----------------------------------------------------------------------------
 
 public sealed class AutonomousJudgementContextResolver
@@ -50,6 +62,23 @@ public sealed class AutonomousJudgementContextResolver
             systemBiologicalSurveyUpdates,
         CommanderAvailability availability)
     {
+        return Resolve(
+            establishedAttention,
+            systemBiologicalSurveyUpdates,
+            availability,
+            pendingBiologicalCuriosity:
+                null);
+    }
+
+
+    public AutonomousJudgementContext? Resolve(
+        AutonomousAttentionResolution establishedAttention,
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates,
+        CommanderAvailability availability,
+        AutonomousJudgementContext?
+            pendingBiologicalCuriosity)
+    {
         ArgumentNullException.ThrowIfNull(
             establishedAttention);
 
@@ -57,12 +86,13 @@ public sealed class AutonomousJudgementContextResolver
             systemBiologicalSurveyUpdates);
 
 
-        // A primary autonomous attention claim has already been established.
+        // Current primary attention always wins.
         //
-        // Environmental curiosity does not displace it during the same
-        // cognitive cycle.
+        // Safety and other already-established attention must not be displaced
+        // by fresh or retained environmental curiosity.
 
-        if (establishedAttention.Attention !=
+        if (
+            establishedAttention.Attention !=
             AttentionTarget.None)
         {
             return _attentionContextBuilder.Build(
@@ -71,28 +101,57 @@ public sealed class AutonomousJudgementContextResolver
         }
 
 
-        // No freshly understood completed-system biology exists.
-
-        if (systemBiologicalSurveyUpdates.Count == 0)
-        {
-            return null;
-        }
-
-
         // Attention is exclusive.
         //
-        // Until a richer multi-candidate arbitration scenario is accepted,
-        // multiple fresh completed-system Understandings fail toward silence
-        // rather than causing multiple autonomous communications.
+        // Until a richer multi-candidate biological arbitration scenario is
+        // accepted, more than one fresh completed-system Understanding fails
+        // toward restraint.
 
-        if (systemBiologicalSurveyUpdates.Count != 1)
+        if (
+            systemBiologicalSurveyUpdates.Count >
+            1)
         {
             return null;
         }
 
 
-        return _biologicalSurveyContextResolver.Resolve(
-            systemBiologicalSurveyUpdates[0],
-            availability);
+        // Fresh Understanding outranks retained curiosity.
+        //
+        // The retained candidate remains retained unless later Judgement and
+        // biological restraint consume or replace it.
+
+        if (
+            systemBiologicalSurveyUpdates.Count ==
+            1)
+        {
+            return _biologicalSurveyContextResolver.Resolve(
+                systemBiologicalSurveyUpdates[0],
+                availability);
+        }
+
+
+        // No current attention and no fresh biological completion exist.
+        //
+        // This is the legitimate reconsideration seam for the one retained
+        // biological-curiosity candidate.
+        //
+        // Ordinary curiosity is not reconsidered while the Commander remains
+        // unavailable.
+
+        if (
+            availability !=
+            CommanderAvailability.Available ||
+            pendingBiologicalCuriosity is
+                null)
+        {
+            return null;
+        }
+
+
+        return pendingBiologicalCuriosity with
+        {
+            Availability =
+                availability
+        };
     }
 }
