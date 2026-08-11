@@ -458,6 +458,8 @@ internal sealed class NativeCompositionProbe
 
             target.Root =
                 eye.RootVisual;
+            _ =
+eye.PlayBootSequenceAsync();
 
 
             ShowWindow(
