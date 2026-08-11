@@ -1,4 +1,4 @@
-namespace Argus.Core;
+﻿namespace Argus.Core;
 
 // -----------------------------------------------------------------------------
 // Exobiology value catalogue provenance
@@ -172,6 +172,22 @@ public static class ExobiologyValueCatalogue
     new("$Codex_Ent_Thargoid_Tower_Med_Name", "Thargoid Spire", 2_247_100),
     new("$Codex_Ent_Thargoid_Tower_Name", "Thargoid Spires", 2_247_100)
 ];
+    private static readonly IReadOnlyList<ExobiologyValueEntry>
+        ReadOnlyEntries =
+            Array.AsReadOnly(
+                Entries);
+
+
+    /// <summary>
+    /// Read-only specialist catalogue population.
+    ///
+    /// Exposed so ARGUS-owned cognition may derive behavioural value bands
+    /// from the actual specialist evidence base rather than duplicating magic
+    /// monetary thresholds elsewhere.
+    /// </summary>
+    public static IReadOnlyList<ExobiologyValueEntry> All =>
+        ReadOnlyEntries;
+
     public static ExobiologyValueEntry? Find(
            string speciesId)
     {

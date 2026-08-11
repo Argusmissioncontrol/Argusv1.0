@@ -1,4 +1,4 @@
-using Argus.Core.Cognition.Concepts;
+﻿using Argus.Core.Cognition.Concepts;
 using Argus.Core.Cognition.Judgement;
 
 namespace Argus.Core.Cognition.Communication;
@@ -81,6 +81,12 @@ public sealed class AutonomousJudgementExpression
 
             AutonomousAttentionReason.BiologicalSurveyMultipleNoteworthyBodies =>
                 "That turned into a solid biological spread.",
+
+            AutonomousAttentionReason.ConfirmedNoteworthyValueSpecies =>
+                "That's a good find.",
+
+            AutonomousAttentionReason.ConfirmedHighValueSpecies =>
+                "Bingo. That's one of the valuable ones.",
 
             // Sparse biological richness is deliberately understood but has
             // no autonomous phrase yet.

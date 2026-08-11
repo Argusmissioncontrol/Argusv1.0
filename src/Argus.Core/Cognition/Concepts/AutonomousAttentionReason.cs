@@ -1,4 +1,4 @@
-namespace Argus.Core.Cognition.Concepts;
+﻿namespace Argus.Core.Cognition.Concepts;
 
 // -----------------------------------------------------------------------------
 // Operation COGNITION
@@ -20,7 +20,12 @@ namespace Argus.Core.Cognition.Concepts;
 // Biological richness reasons preserve bounded ARGUS-owned interpretation of
 // already-understood biological signal counts.
 //
-// They do not establish value, rarity, Commander intent or strategic priority.
+// Biological value reasons preserve bounded ARGUS-owned interpretation of
+// exact Frontier-confirmed species identity joined to trusted specialist
+// catalogue value.
+//
+// Neither establishes rarity, realized sale payout, First Logged status,
+// Commander intent or strategic authority.
 // -----------------------------------------------------------------------------
 
 public enum AutonomousAttentionReason
@@ -55,5 +60,9 @@ public enum AutonomousAttentionReason
 
     BiologicalSurveyOnlyNoteworthyHit,
 
-    BiologicalSurveyMultipleNoteworthyBodies
+    BiologicalSurveyMultipleNoteworthyBodies,
+
+    ConfirmedNoteworthyValueSpecies,
+
+    ConfirmedHighValueSpecies
 }

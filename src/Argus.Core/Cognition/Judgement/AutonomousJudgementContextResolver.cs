@@ -1,4 +1,4 @@
-using Argus.Core.Cognition.Concepts;
+﻿using Argus.Core.Cognition.Concepts;
 using Argus.Core.Cognition.Context;
 using Argus.Core.Cognition.Understanding;
 
@@ -59,6 +59,10 @@ public sealed class AutonomousJudgementContextResolver
 
     private readonly BiologicalSurveyUpdateJudgementContextResolver
         _biologicalSurveyUpdateContextResolver =
+            new();
+
+    private readonly ConfirmedBiologicalSpeciesValueJudgementContextResolver
+        _confirmedSpeciesValueContextResolver =
             new();
 
     private readonly BiologicalSurveyArcResolver
@@ -129,6 +133,117 @@ public sealed class AutonomousJudgementContextResolver
 
 
     // -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // FM-032 contract.
+    //
+    // Exact noteworthy/high-value species confirmation is a more resolved
+    // biological semantic event than earlier survey curiosity.
+    //
+    // Existing Safety / ShipCondition attention remains sovereign.
+    //
+    // Routine exact species value remains understood but does not claim
+    // autonomous attention, so established arbitration continues normally.
+    // -------------------------------------------------------------------------
+
+    public AutonomousJudgementContext? Resolve(
+        AutonomousAttentionResolution establishedAttention,
+        ConfirmedBiologicalSpeciesValueUnderstanding?
+            confirmedSpeciesValue,
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+            biologicalSurveyUpdates,
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates,
+        CommanderAvailability availability)
+    {
+        return Resolve(
+            establishedAttention,
+            confirmedSpeciesValue,
+            biologicalSurveyUpdates,
+            systemBiologicalSurveyUpdates,
+            availability,
+            pendingBiologicalCuriosity:
+                null);
+    }
+
+
+    public AutonomousJudgementContext? Resolve(
+        AutonomousAttentionResolution establishedAttention,
+        ConfirmedBiologicalSpeciesValueUnderstanding?
+            confirmedSpeciesValue,
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+            biologicalSurveyUpdates,
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates,
+        CommanderAvailability availability,
+        AutonomousJudgementContext?
+            pendingBiologicalCuriosity)
+    {
+        ArgumentNullException.ThrowIfNull(
+            establishedAttention);
+
+        ArgumentNullException.ThrowIfNull(
+            biologicalSurveyUpdates);
+
+        ArgumentNullException.ThrowIfNull(
+            systemBiologicalSurveyUpdates);
+
+
+        // Existing primary attention wins.
+        //
+        // Delegate to the established path so all existing safety,
+        // survey-completion and restraint behaviour remains unchanged.
+
+        if (
+            establishedAttention.Attention !=
+            AttentionTarget.None)
+        {
+            return Resolve(
+                establishedAttention,
+                biologicalSurveyUpdates,
+                systemBiologicalSurveyUpdates,
+                availability,
+                pendingBiologicalCuriosity);
+        }
+
+
+        if (confirmedSpeciesValue is not null)
+        {
+            AutonomousJudgementContext? exactValueContext =
+                _confirmedSpeciesValueContextResolver.Resolve(
+                    confirmedSpeciesValue,
+                    availability);
+
+
+            if (exactValueContext is not null)
+            {
+                // FM-030 already deliberately consumes a fresh closing survey
+                // arc even when a stronger current concern wins.
+                //
+                // Preserve that law here so a same-batch FSS completion cannot
+                // become stale narration after exact species confirmation.
+
+                _ =
+                    _biologicalSurveyArcResolver.ResolveCompletion(
+                        systemBiologicalSurveyUpdates,
+                        availability);
+
+
+                return exactValueContext;
+            }
+        }
+
+
+        // Routine or unknown exact value does not suppress independent
+        // biological meaning already accepted by existing arbitration.
+
+        return Resolve(
+            establishedAttention,
+            biologicalSurveyUpdates,
+            systemBiologicalSurveyUpdates,
+            availability,
+            pendingBiologicalCuriosity);
+    }
+
     // FM-028 contract.
     //
     // Allows fresh body-level biological Understanding to participate in the
