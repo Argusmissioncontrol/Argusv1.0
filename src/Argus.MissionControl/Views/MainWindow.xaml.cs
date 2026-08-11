@@ -1,4 +1,4 @@
-using Argus.MissionControl.Models;
+﻿using Argus.MissionControl.Models;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -1077,6 +1077,12 @@ _eliteStatusReader.ReadCurrent();
                     observations);
 
 
+        ConfirmedBiologicalSpeciesValueUnderstanding?
+            confirmedSpeciesValue =
+                DiagnoseFreshConfirmedBiologicalSpeciesValue(
+                    observations);
+
+
         IReadOnlyList<SystemBiologicalSurveyUnderstanding>
             systemBiologicalSurveyUpdates =
                 _systemBiologicalSurveyResolver.Resolve(
@@ -1283,6 +1289,7 @@ _judgementEngine.Evaluate(
         AutonomousJudgementContext? autonomousContext =
             _autonomousJudgementContextResolver.Resolve(
                 autonomousAttention,
+                confirmedSpeciesValue,
                 biologicalSurveyUpdates,
                 systemBiologicalSurveyUpdates,
                 commanderAvailability,
