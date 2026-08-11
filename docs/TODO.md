@@ -82,9 +82,7 @@ Resolved exact completed base:
 
 ### Active build order
 
-1. Define Flight Manual scenarios for:
-   - DSS high-value biological opportunity;
-   - exact high-value species confirmation after `ScanOrganic`.
+1. FM-031 and FM-032 are defined in the Flight Manual.
 2. Research / codify environmental occurrence rules with provenance rather than
    embedding wiki assumptions directly into Judgement.
 3. Add bounded environmental candidate Understanding using already-established

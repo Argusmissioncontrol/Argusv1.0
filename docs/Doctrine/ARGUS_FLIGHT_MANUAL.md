@@ -1880,3 +1880,359 @@ It is accepted when:
 - the Commander remains the protagonist;
 - expression cannot override judgement;
 - ARGUS still feels like ARGUS.
+
+---
+
+# FM-031 - DSS Biological Opportunity
+
+## Situation
+
+The Commander has discovered a body with biological signals.
+
+ARGUS already possesses authoritative body environmental World Knowledge from a
+Frontier `Scan` event.
+
+The body may already have biological signal-count Knowledge from FSS.
+
+A fresh DSS survey result now establishes the biological genera actually present
+on that body.
+
+ARGUS also possesses trusted specialist occurrence knowledge and the existing
+provenance-backed exobiology base-value catalogue.
+
+## Stimulus
+
+A fresh `SAASignalsFound` observation establishes one or more
+survey-confirmed biological genera for the body.
+
+## Expected Understanding
+
+ARGUS should combine separate evidence domains without collapsing them:
+
+    authoritative body environment
+        +
+    survey-confirmed genera
+        +
+    specialist occurrence knowledge
+        +
+    specialist value catalogue
+        ->
+    bounded biological opportunity Understanding
+
+DSS confirms genus presence.
+
+It does not confirm exact species.
+
+Environmental occurrence rules may reduce the still-possible species set inside
+each confirmed genus.
+
+ARGUS may therefore understand:
+
+- which genera Frontier has confirmed;
+- which species remain environmentally eligible within those genera;
+- the minimum known catalogue base value across eligible candidates;
+- the maximum known catalogue base value across eligible candidates;
+- a body-level potential base-value range when enough candidate coverage exists;
+- whether every still-eligible candidate inside a confirmed genus is already
+  materially valuable;
+- whether uncertainty remains too broad for a strong value claim.
+
+The result is one body-level semantic opportunity picture.
+
+ARGUS should not turn each confirmed genus into a separate conversational event.
+
+## Certainty Boundary
+
+ARGUS must preserve:
+
+    environment match
+        !=
+    genus confirmed
+        !=
+    species confirmed
+
+DSS may justify:
+
+> These genera narrow this down to some potentially valuable candidates.
+
+DSS must not justify:
+
+> This is definitely Stratum Tectonicas.
+
+unless exact species evidence has actually been established later.
+
+A computed value range is specialist inference over confirmed and predicted
+identity.
+
+It is not Frontier transaction truth.
+
+## Expected Judgement
+
+If the body-level opportunity is routine or the specialist candidate coverage is
+too weak:
+
+Observe.
+
+If the confirmed genera plus environmental narrowing establish materially
+noteworthy biological value potential, and ordinary communication is suitable:
+
+Communicate.
+
+If every still-eligible candidate supporting the opportunity is already above
+the accepted high-value band, ARGUS may communicate with stronger confidence
+than when only the upper end of a wide range is attractive.
+
+If a wide range contains a potentially strong outcome but also ordinary
+candidates, language and significance must preserve that uncertainty.
+
+If Commander availability is Limited:
+
+Defer or Observe according to the existing autonomous-attention and availability
+contracts.
+
+## Expected Behaviour Mode
+
+Routine / weakly supported opportunity:
+
+Observer.
+
+Materially noteworthy biological opportunity during suitable availability:
+
+Crewmate.
+
+## Communication
+
+Keep the result body-level and concise.
+
+Appropriate shape:
+
+> There's some real biological value potential here. I'd take a look.
+
+When confidence is stronger:
+
+> Those genera look promising. This could be worth going down for.
+
+Do not read out:
+
+- every genus;
+- every candidate species;
+- a spreadsheet of minimum and maximum values;
+- unsupported rarity claims;
+- unsupported First Logged bonus claims.
+
+Exact numbers belong in diagnostics or an explicit Commander information request
+unless a later accepted scenario earns spoken numeric detail.
+
+## Action
+
+Retain all authoritative body and biological World Knowledge.
+
+Retain the specialist candidate/value interpretation only in the layer that owns
+that interpretation.
+
+Do not mutate Commander State.
+
+Do not manufacture a landing objective.
+
+ARGUS may recommend investigation.
+
+The Commander still decides whether to descend.
+
+## Why
+
+DSS is a meaningful intelligence boundary.
+
+Before DSS, ARGUS may know that environmental conditions allow interesting
+biology.
+
+After DSS, Frontier has established which genera are actually present.
+
+That new information can materially narrow biological and financial uncertainty.
+
+A competent crewmate should notice that change in the exploration picture
+without pretending to know the exact organism before surface confirmation.
+
+## Failure Conditions
+
+- treating environmental eligibility as organism presence;
+- claiming an exact species from genus-only evidence;
+- treating a possible maximum value as guaranteed value;
+- speaking once per genus;
+- inventing rarity;
+- inventing First Logged status or bonus;
+- treating specialist catalogue value as a realized sale;
+- moving biological opportunity policy into Mission Control;
+- making DSS efficiency and biological opportunity the same semantic judgement;
+- creating a mandatory landing objective for the Commander.
+
+---
+
+# FM-032 - Exact Biological Species and Value Confirmation
+
+## Situation
+
+ARGUS previously possessed either:
+
+- only general biological curiosity;
+- an environmentally predicted biological candidate set;
+- a DSS-narrowed biological opportunity;
+- or no value interpretation at all.
+
+The Commander reaches the surface and obtains fresh `ScanOrganic` evidence.
+
+Frontier now supplies exact biological species identity.
+
+ARGUS possesses an existing specialist catalogue entry for that species.
+
+## Stimulus
+
+A fresh `ScanOrganic` event establishes an exact species identifier and species
+name.
+
+The first `ScanOrganic:Log` may therefore provide exact species identity before
+the three-sample sequence is complete.
+
+## Expected Understanding
+
+ARGUS should distinguish two separate facts:
+
+Frontier evidence establishes:
+
+    exact species identity
+
+Specialist catalogue knowledge establishes:
+
+    known base value for that exact species
+
+Together they may establish:
+
+    exact species confirmed
+        +
+    exact catalogue base value known
+
+This is a stronger certainty state than DSS genus confirmation or environmental
+prediction.
+
+However:
+
+    exact species known
+        !=
+    completed biological sample
+
+and:
+
+    catalogue base value
+        !=
+    realized Vista Genomics transaction value
+
+A `ScanOrganic:Log` starts the known sampling cycle at 1 / 3.
+
+Only later authoritative completion establishes a completed unsold biological
+finding.
+
+`SellOrganicData` remains transaction truth.
+
+## Expected Judgement
+
+If the exact confirmed species is ordinary in value:
+
+Observe unless another accepted behavioural reason exists.
+
+If exact confirmation establishes a materially high-value species and the
+Commander is available:
+
+Communicate.
+
+This communication may be appropriate even if DSS already established high
+potential, because the epistemic meaning has materially changed from:
+
+    potentially valuable
+        to
+    exact high-value species confirmed
+
+The reaction should feel like confirmation of a hoped-for result, not a repeated
+DSS announcement.
+
+If DSS already communicated strong potential, Expression should acknowledge the
+confirmation rather than restating the same uncertainty.
+
+If Commander availability is Limited:
+
+Defer or Observe according to existing attention policy.
+
+## Expected Behaviour Mode
+
+Routine confirmed species:
+
+Observer.
+
+Material high-value confirmation during suitable availability:
+
+Crewmate.
+
+## Communication
+
+Keep it short and human.
+
+Appropriate shape:
+
+> Bingo. That's one of the valuable ones.
+
+or:
+
+> There it is. That's a good find.
+
+The semantic result should own:
+
+- exact species identity;
+- known catalogue base value;
+- certainty that the species is confirmed.
+
+Expression must not invent:
+
+- sale payout;
+- First Logged bonus;
+- rarity;
+- completed sample status when only 1 / 3 is established.
+
+If exact numeric value is eventually spoken, it must be sourced from the
+catalogue result rather than regenerated by a language model.
+
+## Action
+
+Continue the normal authoritative three-stage sampling process.
+
+Do not mark the organism as a completed unsold holding until Frontier
+`ScanOrganic:Analyse` establishes 3 / 3.
+
+Do not mark it sold until `SellOrganicData`.
+
+Do not change Commander intent.
+
+## Why
+
+Surface confirmation is the moment prediction becomes identification.
+
+ARGUS should feel like a crewmate who recognizes that the uncertain opportunity
+has just resolved into something concrete.
+
+That is different from merely narrating:
+
+> Sample one of three.
+
+The meaningful event is:
+
+> We now know exactly what this is, and that knowledge changes what the find means.
+
+## Failure Conditions
+
+- claiming exact species before Frontier confirms it;
+- treating genus confirmation as species confirmation;
+- claiming catalogue base value as guaranteed transaction payout;
+- treating 1 / 3 as completed holdings;
+- inventing First Logged status;
+- repeating the same DSS opportunity language without acknowledging increased
+  certainty;
+- speaking for every ordinary species;
+- allowing Expression or a generative model to invent the value.
+
