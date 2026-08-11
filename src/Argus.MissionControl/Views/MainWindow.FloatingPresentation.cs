@@ -11,8 +11,10 @@ public partial class MainWindow
 
     // Floating presentation displacement in physical screen pixels.
     //
-    // The Composition Eye uses physical pixels directly.
-    // WPF surfaces such as Dev Console convert this value back to DIPs.
+    // The Composition Eye consumes physical screen pixels directly.
+    //
+    // WPF presentation surfaces convert this displacement back to DIPs
+    // when they need to follow the floating presentation.
     private int _floatingOffsetX;
 
     private int _floatingOffsetY;
@@ -51,6 +53,20 @@ public partial class MainWindow
                                 }));
                     },
 
+                dragCompleted:
+                    () =>
+                    {
+                        // Dev Console does not need to surf beside the Eye
+                        // during every drag frame.
+                        //
+                        // Reposition it once after the floating presentation
+                        // reaches its new resting position.
+
+                        Dispatcher.BeginInvoke(
+                            new Action(
+                                PositionFloatingDevConsole));
+                    },
+
                 closeRequested:
                     () =>
                     {
@@ -76,11 +92,10 @@ public partial class MainWindow
                 initialPosition.Y));
 
 
-        // These handlers are registered after MainWindow's existing
-        // geometry handlers.
+        // MainWindow remains the parked/invisible orchestration scaffold.
         //
-        // If legacy positioning runs first, this floating layer applies
-        // the authoritative offset afterwards.
+        // If its geometry changes for some other legitimate reason,
+        // recalculate the floating presentation relative to that base.
         LocationChanged +=
             (_, _) =>
             {
@@ -131,11 +146,16 @@ public partial class MainWindow
 
     private void RefreshFloatingPresentation()
     {
+        // Only surfaces that genuinely need live movement participate here.
+        //
+        // Dev Console deliberately does not.
+        //
+        // Live-moving the WPF Dev Console during native drag produced
+        // unstable presentation behaviour during the Floating Eye pilot.
+
         PositionFloatingCompositionEye();
 
         PositionNativeMaintenanceControls();
-
-        PositionFloatingDevConsole();
     }
 
 
@@ -285,8 +305,10 @@ public partial class MainWindow
         }
 
 
-        // First allow the existing Mission Control method to calculate its
-        // normal size and base position.
+        // Existing Mission Control logic remains responsible for Dev Console
+        // size and its normal base placement.
+        //
+        // Floating presentation adds only the accepted screen displacement.
         PositionDevConsoleWindow();
 
 
