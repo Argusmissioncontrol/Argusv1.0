@@ -1,5 +1,48 @@
 # ARGUS Current Session State
 
+<!-- ARGUS_WRAPUP_2026_08_11_FM030 -->
+
+## Current Engineering Checkpoint — FM-028 through FM-030
+
+Branch:
+
+`feature/biological-curiosity-restraint`
+
+Current biological survey arc status:
+
+- FM-028 is implemented, regression tested, runtime wired, and Mission Control cross-build verified.
+  - ARGUS may judge a noteworthy biological body when discovered during FSS rather than waiting for `FSSAllBodiesFound`.
+  - Natural Elite live acceptance is still pending.
+
+- FM-029 is regression proven through the FM-028 body-level path with no new production machinery required.
+  - 323/323 Core tests passed before FM-030.
+  - Existing `BiologicalCuriosityRestraint` correctly suppresses equal/weaker later discoveries, permits stronger escalation, and defers stronger curiosity while Commander availability is Limited.
+
+- FM-030 is implemented and regression tested.
+  - New Core-owned `BiologicalSurveyArcResolver` retains only short-lived shared survey context required to relate final system completion to biological discoveries ARGUS actually acknowledged during that same survey.
+  - It is not durable Memory, telemetry truth, a speech queue, or Mission Control-owned cognition.
+  - The completed survey can distinguish an earlier noteworthy body remaining the biological highlight from a system that ultimately contains multiple noteworthy biological bodies.
+  - Same-batch body discovery plus completion does not manufacture a second immediate closing comment.
+  - Established Safety attention still wins.
+  - Deterministic Expression exists downstream of the semantic meaning.
+  - Full Core suite passed at 333 tests.
+  - Mission Control Codespaces cross-build passed.
+  - Natural Elite live acceptance remains pending.
+
+Immediate continuation:
+
+1. Preserve the FM-030 functional checkpoint and this continuity checkpoint.
+2. On the unrestricted Windows/home machine, pull the branch and build the full solution in Visual Studio/Windows.
+3. Run natural Elite FSS acceptance covering FM-028 through FM-030 as one survey experience:
+   - noteworthy body reaction occurs when the body is discovered;
+   - equal/weaker later bodies do not become notification spam;
+   - stronger later body may earn renewed curiosity;
+   - completion can produce a distinct closing meaning when the final system picture changes the conversational meaning;
+   - completion may remain silent when it adds no meaningful conversational value.
+4. Record live field evidence before promoting this survey arc as fully live accepted.
+5. Keep the Eye experiment parked until Windows/Elite validation is intentionally resumed.
+
+
 This document owns the volatile current engineering checkpoint.
 
 Repository evidence and tests outrank this document if development has continued.

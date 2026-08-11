@@ -1,5 +1,31 @@
 # ARGUS Engineering Backlog
 
+<!-- ARGUS_TODO_2026_08_11_FM030 -->
+
+## Biological Survey Arc — Live Acceptance Next
+
+Current status:
+
+- FM-028 — implemented / regression tested / runtime wired / live acceptance pending.
+- FM-029 — regression proven through existing restraint machinery; no new production capability required.
+- FM-030 — implemented / regression tested / Mission Control cross-build verified / live acceptance pending.
+
+Next accepted work:
+
+- Perform natural Windows/Elite FSS acceptance of FM-028 through FM-030 as one continuous survey.
+- Confirm ARGUS feels like a crewmate following the survey rather than a biological-signal notification feed.
+- Specifically observe:
+  - timing of first noteworthy body acknowledgement;
+  - silence for equivalent/weaker later discoveries;
+  - renewed response only when the developing survey meaning materially escalates;
+  - final `FSSAllBodiesFound` reaction relative to what ARGUS already acknowledged during the survey;
+  - silence when completion adds no conversationally meaningful conclusion.
+
+Do not add durable survey Memory, queues, cooldown managers, or broader Voice machinery unless live evidence or a new accepted scenario earns them.
+
+Eye work remains parked for separate Windows/Elite validation.
+
+
 This document tracks accepted actionable engineering work.
 
 Repository truth belongs in `docs/Doctrine/SESSION_STATE.md`.

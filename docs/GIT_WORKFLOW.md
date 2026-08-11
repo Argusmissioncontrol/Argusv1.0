@@ -1,6 +1,25 @@
 
 # ARGUS Development Workflow
 
+<!-- ARGUS_WORKFLOW_ENVIRONMENT_2026_08_11 -->
+
+## Commander Development Environment Split
+
+The Commander currently has two practical development environments:
+
+- Work machine:
+  - restricted;
+  - Codespaces only;
+  - suitable for Core cognition, tests, repository work, plumbing, and Mission Control cross-builds;
+  - not suitable for natural Elite Dangerous runtime acceptance or authoritative Windows Eye validation.
+
+- Home machine:
+  - unrestricted Windows/Visual Studio environment;
+  - suitable for full solution builds, Mission Control runtime work, Elite Dangerous live acceptance, and Windows-specific Eye validation.
+
+For large Codespaces edits, prefer writing the patch/script into `/tmp`, saving it, syntax-checking it, and then executing it rather than pasting very large multiline scripts directly into the terminal.
+
+
 This document defines the standard development workflow...
 
 
