@@ -139,7 +139,26 @@ public static class ExobiologyOccurrenceCatalogue
             Coverage:
                 ExobiologyOccurrenceCoverage.Partial,
             Notes:
-                "Planet-A environmental match was followed by direct ScanOrganic confirmation."),
+                "Planet-A environmental match was followed by direct ScanOrganic confirmation.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Ammonia"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body",
+                                "High metal content body"
+                            }
+                    }
+                }),
 
         new(
             SpeciesId:

@@ -1,4 +1,4 @@
-﻿using Argus.Core;
+using Argus.Core;
 
 namespace Argus.Core.Tests;
 
@@ -223,6 +223,59 @@ public sealed class ExobiologyOccurrenceCatalogueTests
 
 
     [Fact]
+    public void BacteriumAlcyoneum_UsesExplicitConditionSetAndPreservesPlanetAMatch()
+    {
+        ExobiologyOccurrenceMatch result =
+            Assert.Single(
+                ExobiologyOccurrenceCatalogue.Evaluate(
+                    PlanetA(),
+                    ExobiologyGenus.Bacterium));
+
+
+        Assert.Equal(
+            "Bacterium Alcyoneum",
+            result.Rule.SpeciesName);
+
+
+        IReadOnlyList<ExobiologyOccurrenceConditionSet> conditionSets =
+            Assert.IsAssignableFrom<IReadOnlyList<ExobiologyOccurrenceConditionSet>>(
+                result.Rule.ConditionSets);
+
+
+        ExobiologyOccurrenceConditionSet condition =
+            Assert.Single(
+                conditionSets);
+
+
+        Assert.Equal(
+            new[]
+            {
+                "Ammonia"
+            },
+            condition.AtmosphereTypes);
+
+
+        Assert.Equal(
+            new[]
+            {
+                "Rocky body",
+                "High metal content body"
+            },
+            condition.PlanetClasses);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceCoverage.Partial,
+            result.Rule.Coverage);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Eligible,
+            result.Status);
+    }
+
+
+    [Fact]
     public void InitialOccurrenceSlice_IsExplicitlyPartialKnowledge()
     {
         Assert.All(
@@ -294,5 +347,3 @@ public sealed class ExobiologyOccurrenceCatalogueTests
                     "2026-08-11T20:00:00Z"));
     }
 }
-
-
