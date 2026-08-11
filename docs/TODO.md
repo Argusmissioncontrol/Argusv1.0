@@ -1,66 +1,173 @@
-# ARGUS Engineering Backlog
+﻿# ARGUS Engineering Backlog
 
-<!-- ARGUS_TODO_2026_08_11_FM030 -->
+<!-- ARGUS_TODO_2026_08_11_EXOBIO_OPPORTUNITY -->
 
-## Biological Survey Arc — Live Acceptance Next
-
-Current status:
-
-- FM-028 — implemented / regression tested / runtime wired / live acceptance pending.
-- FM-029 — regression proven through existing restraint machinery; no new production capability required.
-- FM-030 — implemented / regression tested / Mission Control cross-build verified / live acceptance pending.
-
-Next accepted work:
-
-- Perform natural Windows/Elite FSS acceptance of FM-028 through FM-030 as one continuous survey.
-- Confirm ARGUS feels like a crewmate following the survey rather than a biological-signal notification feed.
-- Specifically observe:
-  - timing of first noteworthy body acknowledgement;
-  - silence for equivalent/weaker later discoveries;
-  - renewed response only when the developing survey meaning materially escalates;
-  - final `FSSAllBodiesFound` reaction relative to what ARGUS already acknowledged during the survey;
-  - silence when completion adds no conversationally meaningful conclusion.
-
-Do not add durable survey Memory, queues, cooldown managers, or broader Voice machinery unless live evidence or a new accepted scenario earns them.
-
-Eye work remains parked for separate Windows/Elite validation.
-
-
-This document tracks accepted actionable engineering work.
-
-Repository truth belongs in `docs/Doctrine/SESSION_STATE.md`.
-
-Completed historical work belongs in Git history and specialist records rather
-than remaining forever in the active backlog.
-
-Deferred work must preserve why it is deferred and what would justify
-reconsideration.
-
----
-
-# STARTUP BODY RESTORATION - LIVE RETEST PENDING
+## ACTIVE — Exobiological Opportunity Intelligence
 
 Status:
 
-**IMPLEMENTED / REGRESSION TESTED / POST-FIX LIVE ACCEPTANCE PENDING**
+**PLANET A MANUAL CONTROL COMPLETE / IMPLEMENTATION NOT STARTED**
+
+The FM-028 through FM-030 FSS survey arc is now live accepted.
+
+Startup-on-surface current-body restoration is now live accepted.
+
+The next active cognition slice is to allow ARGUS to progressively reduce
+uncertainty across:
+
+FSS / environmental body facts
+    ->
+possible biological candidates and value opportunity
+
+DSS
+    ->
+confirmed genera and narrowed candidate / value space
+
+fresh first `ScanOrganic`
+    ->
+exact species and exact catalogue base value
+
+completed sample
+    ->
+completed unsold holding
+
+sale
+    ->
+transaction truth
+
+Planet A manual control:
+
+`Wregoe LY-H c26-0 4 c`
+
+Authoritative facts:
+
+- Rocky body;
+- thin ammonia atmosphere;
+- `SurfaceTemperature=166.831711 K`;
+- ~0.13 g;
+- no volcanism;
+- five biological signals.
+
+DSS confirmed:
+
+- Bacterium;
+- Fungoida;
+- Osseus;
+- Stratum;
+- Tussock.
+
+Post-DSS prediction:
+
+- Bacterium Alcyoneum;
+- Fungoida Setisis;
+- Osseus Spiralis;
+- Stratum Paleas / Laminamus;
+- Tussock Catena / Cultro / Divisa.
+
+Surface confirmation:
+
+- Bacterium Alcyoneum;
+- Fungoida Setisis;
+- Osseus Spiralis;
+- Stratum Paleas;
+- Tussock Cultro.
+
+Post-DSS predicted completed base range:
+
+`8,861,900 - 10,288,200 Cr`
+
+Resolved exact completed base:
+
+`8,861,900 Cr`
+
+### Active build order
+
+1. Define Flight Manual scenarios for:
+   - DSS high-value biological opportunity;
+   - exact high-value species confirmation after `ScanOrganic`.
+2. Research / codify environmental occurrence rules with provenance rather than
+   embedding wiki assumptions directly into Judgement.
+3. Add bounded environmental candidate Understanding using already-established
+   body facts.
+4. Add DSS batch-level biological opportunity Understanding.
+5. Reuse `ExobiologyValueCatalogue`; do not create a second value source.
+6. Add exact species / catalogue-value confirmation from fresh `ScanOrganic`.
+7. Add Dev Console instrumentation showing:
+   - predicted candidates;
+   - DSS-narrowed candidates;
+   - confirmed species;
+   - value range or exact known base value;
+   - certainty level.
+8. Test the complete pipeline on another untouched five-signal biological body.
+
+### Behavioural constraints
+
+- environmental eligibility is prediction, not organism confirmation;
+- DSS confirms genus, not exact species;
+- exact value must not be claimed until species identity supports it;
+- a genus may justify strong value confidence when every still-eligible species
+  candidate is high value;
+- DSS results arrive as a batch and should create one body-level opportunity
+  judgement, not one spoken line per genus;
+- recommendation to investigate remains Judgement, not telemetry truth;
+- all calculations must preserve catalogue provenance;
+- `SellOrganicData` remains authoritative transaction truth.
+
+### Separate DSS efficiency pipeline
+
+DSS probe efficiency is accepted as a separate semantic capability.
+
+Do not mix:
+
+mapping performance
+    with
+biological value opportunity
+
+even though the same mapping activity may provide evidence for both.
+
+Verify the exact `ProbesUsed` / `EfficiencyTarget` rule from strong Warehouse
+evidence before autonomous efficiency commentary.
+
+### Accepted FSS survey refinement — not current implementation target
+
+Live FM-029 behaviour was correct but conservative.
+
+A second distinct same-band noteworthy body may itself establish developing
+survey momentum and earn one recurrence acknowledgement.
+
+Later equivalent hits should normally remain silent.
+
+A stronger later hit remains genuine escalation.
+
+System completion should not restate momentum already acknowledged during the
+survey.
+
+---
+
+# STARTUP BODY RESTORATION - CLOSED
+
+Status:
+
+**IMPLEMENTED / REGRESSION TESTED / LIVE ACCEPTED**
 
 Commit:
 
 `94b2449 - fix: restore current body identity from startup location`
 
-Regression coverage protects fresh Odyssey `Location` events with:
+Live acceptance completed 2026-08-11.
+
+Fresh startup `Location` established:
 
 - `OnFoot=true`;
-- stable `SystemAddress`;
-- stable `BodyID`;
-- no latitude / longitude requirement merely to establish body identity.
+- `SystemAddress=84256101090`;
+- `BodyID=28`;
+- body `Wregoe LY-H c26-0 4 c`;
+- no latitude / longitude required.
 
-Next convenient live surface startup should verify ARGUS resolves the current
-body before a later SRV/Embark/body-local event is needed.
+The fresh `Location` preceded later `Embark`, proving body identity did not depend
+on Embark / SRV / atmospheric transition.
 
-Do not rebuild the fix.
-
-Only complete the live acceptance.
+No further work is currently required.
 
 ---
 
@@ -214,29 +321,38 @@ before changing animation timings.
 
 Status:
 
-**FUNCTIONALLY ACCEPTED / VISUAL TUNING EARNED BY LIVE FIELD USE**
+**FUNCTIONALLY ACCEPTED / LIVE PRESENTATION DEFECTS BOUNDED**
 
-Live Windows / Elite use on 2026-08-10 established:
+Established live findings:
 
-- Dormant 1 / 3 retained progress remains reasonably readable
-- Dormant 2 / 3 blends too closely into cyan mechanical structure
-- the retained-progress geometry and freshness semantics are correct
-- only presentation contrast / energy treatment should be reconsidered
-- the current Stratum FIELD GUIDE treatment also needs visual tuning
+- Fresh / Dormant semantics are correct.
+- Dormant 1 / 3 is reasonably readable.
+- Dormant 2 / 3 blends too closely into the Eye's cyan mechanical language.
+- Live use also showed the Fresh biological ring is already cyan-adjacent against
+  a real Elite background.
+- Opacity-only tuning is therefore unlikely to be sufficient.
+- Reconsider biological semantic palette and local contrast / bloom while keeping
+  Fresh distinct from Dormant.
+- Do not use warning / critical colour language for ordinary dormancy.
 
-Do not change State, Knowledge, sample progression or freshness semantics to fix
-these presentation findings.
+FIELD GUIDE:
 
-For Dormant 2 / 3, seek stronger at-a-glance separation between remembered
-biological progress and cyan mechanical Eye structure without making dormant
-progress look freshly active.
+- 3 / 3 completion is functionally live accepted.
+- Stratum currently falls through to the generic upright / branching glyph.
+- Live Stratum morphology is low, broad and ground-hugging.
+- A dedicated Stratum glyph is therefore earned.
+- Remaining dedicated glyph catalogue work remains accepted.
 
-For Stratum, tune or create dedicated morphology only during an earned FIELD
-GUIDE presentation pass.
+Timing:
 
-Generic fallback remains valid until dedicated morphology is accepted.
+- the 3 / 3 semantic result is correct;
+- live perception places ARGUS glyph resolution roughly 3-4 seconds after Elite's
+  own completion notification;
+- investigate journal-ingestion latency and resolution choreography separately;
+- do not call correctness broken merely because timing is late.
 
-This is not Priority 0 cognition work.
+Do not alter State, Knowledge, sample progression or freshness semantics to solve
+these presentation issues.
 
 ---
 
@@ -463,13 +579,12 @@ Reconsider when ARGUS has a bounded trustworthy ship-capability projection and
 Judgement can explain why a recommendation fits the Commander's actual activity.
 
 ---
-# SYSTEM BIOLOGICAL SURVEY ARC - FM-028 IMPLEMENTED / FM-029-030 ACTIVE
+# SYSTEM BIOLOGICAL SURVEY ARC - FM-028-030 LIVE ACCEPTED
 
 Status:
 
 **FM-023 LIVE ACCEPTED / FM-024-027 REGRESSION COVERED /
-FM-028 IMPLEMENTED AND CROSS-BUILD VERIFIED /
-FM-029-030 ACCEPTED NEXT WORK**
+FM-028-030 IMPLEMENTED / REGRESSION TESTED / LIVE ELITE ACCEPTED**
 
 Relevant checkpoints:
 
@@ -518,7 +633,7 @@ Counts from separate bodies are never summed to manufacture biological richness.
 Status:
 
 **IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED /
-CODESPACES CROSS-BUILD VERIFIED / LIVE ELITE ACCEPTANCE PENDING**
+CROSS-BUILD VERIFIED / LIVE ELITE ACCEPTED**
 
 ARGUS can now submit fresh noteworthy body-level biological Understanding to
 autonomous Judgement before the system survey completes.
@@ -547,19 +662,18 @@ Automated checkpoint evidence:
 - Mission Control Windows-targeted Codespaces cross-build:
   **GREEN / GIG**.
 
-Required remaining acceptance:
+Live Windows / Elite acceptance completed on 2026-08-11.
 
-- natural Windows / Elite FSS validation showing a noteworthy individual body
-  can produce the intended contemporaneous cognition before
-  `FSSAllBodiesFound`.
+Natural field evidence showed a five-signal biological body reaching autonomous
+Judgement and communication before `FSSAllBodiesFound`.
 
-Do not manufacture unusual exploration solely to force this field example.
+FM-028 therefore no longer has a live-acceptance gate.
 
 ## FM-029 - developing survey restraint
 
 Status:
 
-**ACCEPTED / NEXT REGRESSION TARGET**
+**REGRESSION PROVEN / LIVE ELITE ACCEPTED**
 
 Goal:
 
@@ -576,19 +690,21 @@ Required behaviour:
   reset conversational novelty;
 - authoritative Knowledge for every body is retained regardless of silence.
 
-Implementation rule:
+Implementation result:
 
-Test the existing `BiologicalCuriosityRestraint` through the new FM-028 path
-first.
+The existing `BiologicalCuriosityRestraint` was tested through the FM-028
+body-level path and already expressed the required FM-029 restraint.
 
-Do not add new state, queues, cooldowns or survey managers unless those tests
-prove the existing restraint cannot express FM-029 correctly.
+No additional production state, queue, cooldown or survey manager was required.
+
+Live field evidence then confirmed a later separate five-signal body was
+understood but resolved `Observe / Communicate=False`.
 
 ## FM-030 - completed survey resolves the earlier arc
 
 Status:
 
-**ACCEPTED / AFTER FM-029**
+**IMPLEMENTED / REGRESSION TESTED / LIVE ELITE ACCEPTED**
 
 Goal:
 
