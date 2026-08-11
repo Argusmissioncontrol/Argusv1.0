@@ -18,6 +18,8 @@ namespace Argus.Core.Cognition.Judgement;
 //         ->
 //     one fresh body-level biological Understanding
 //         ->
+//     one completed biological survey-arc meaning
+//         ->
 //     one fresh completed-system biological Understanding
 //         ->
 //     one retained biological-curiosity candidate
@@ -59,9 +61,29 @@ public sealed class AutonomousJudgementContextResolver
         _biologicalSurveyUpdateContextResolver =
             new();
 
+    private readonly BiologicalSurveyArcResolver
+        _biologicalSurveyArcResolver =
+            new();
+
     private readonly SystemBiologicalSurveyJudgementContextResolver
         _systemBiologicalSurveyContextResolver =
             new();
+
+
+    public void RecordBiologicalSurveyAcknowledgement(
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+            biologicalSurveyUpdates,
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates,
+        AutonomousJudgementContext context,
+        JudgementResult finalJudgement)
+    {
+        _biologicalSurveyArcResolver.RecordAcknowledgement(
+            biologicalSurveyUpdates,
+            systemBiologicalSurveyUpdates,
+            context,
+            finalJudgement);
+    }
 
 
     // -------------------------------------------------------------------------
@@ -151,6 +173,21 @@ public sealed class AutonomousJudgementContextResolver
             systemBiologicalSurveyUpdates);
 
 
+        // FM-030:
+        //
+        // Resolve and consume any completed survey arc before choosing primary
+        // attention.
+        //
+        // If Safety or another established concern wins this cycle, the
+        // non-critical closing observation is deliberately dropped rather than
+        // queued for later narration.
+
+        AutonomousJudgementContext? completedSurveyArcContext =
+            _biologicalSurveyArcResolver.ResolveCompletion(
+                systemBiologicalSurveyUpdates,
+                availability);
+
+
         // Current primary attention always wins.
         //
         // Safety and other already-established attention must not be displaced
@@ -220,6 +257,20 @@ public sealed class AutonomousJudgementContextResolver
         if (bodyCandidates.Count == 1)
         {
             return bodyCandidates[0];
+        }
+
+
+        // FM-030:
+        //
+        // A distinct closing meaning derived from the shared survey arc
+        // outranks the old strongest-body completed-system interpretation.
+        //
+        // The old interpretation remains the fallback when no prior body-level
+        // acknowledgement established an arc.
+
+        if (completedSurveyArcContext is not null)
+        {
+            return completedSurveyArcContext;
         }
 
 

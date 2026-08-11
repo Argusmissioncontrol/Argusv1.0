@@ -51,5 +51,9 @@ public enum AutonomousAttentionReason
 
     StrongBiologicalSignalCount,
 
-    NoteworthyBiologicalSignalCount
+    NoteworthyBiologicalSignalCount,
+
+    BiologicalSurveyOnlyNoteworthyHit,
+
+    BiologicalSurveyMultipleNoteworthyBodies
 }

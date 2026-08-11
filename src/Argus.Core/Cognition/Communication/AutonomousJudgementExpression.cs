@@ -76,6 +76,12 @@ public sealed class AutonomousJudgementExpression
             AutonomousAttentionReason.NoteworthyBiologicalSignalCount =>
                 "That's an unusually high biological signal count.",
 
+            AutonomousAttentionReason.BiologicalSurveyOnlyNoteworthyHit =>
+                "Looks like that was the biological highlight of the system.",
+
+            AutonomousAttentionReason.BiologicalSurveyMultipleNoteworthyBodies =>
+                "That turned into a solid biological spread.",
+
             // Sparse biological richness is deliberately understood but has
             // no autonomous phrase yet.
             //

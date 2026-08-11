@@ -1295,9 +1295,17 @@ _judgementEngine.Evaluate(
                 _judgementEngine.Evaluate(
                     autonomousContext);
             autonomousJudgement =
-_biologicalCuriosityRestraint.Apply(
-autonomousContext,
-autonomousJudgement);
+                _biologicalCuriosityRestraint.Apply(
+                    autonomousContext,
+                    autonomousJudgement);
+
+
+            _autonomousJudgementContextResolver
+                .RecordBiologicalSurveyAcknowledgement(
+                    biologicalSurveyUpdates,
+                    systemBiologicalSurveyUpdates,
+                    autonomousContext,
+                    autonomousJudgement);
 
 
             string? autonomousExpression =
