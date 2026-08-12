@@ -1,4 +1,109 @@
-﻿# ARGUS Current Session State
+# ARGUS Current Session State
+<!-- ARGUS_CURRENT_2026_08_12_EXOBIO -->
+
+## CURRENT ENGINEERING SNAPSHOT - 2026-08-12
+
+This snapshot supersedes older checkpoint / continuation statements below where
+they conflict. Older sections remain preserved as historical engineering
+evidence.
+
+Current branch:
+
+`feature/biological-curiosity-restraint`
+
+Current pushed checkpoint:
+
+`c3529ed - feat: wire DSS biological opportunity into runtime`
+
+Current verification:
+
+- FM-031 targeted suite: **8 / 8 GREEN / GIG**;
+- full Core suite: **439 / 439 GREEN / GIG**;
+- full native Windows solution build: **GREEN / GIG**.
+
+### Exobiological opportunity status
+
+FM-031 DSS biological opportunity Understanding is implemented, runtime wired
+and live verified.
+
+FM-032 exact species / catalogue-value Understanding is implemented, runtime
+wired and live verified.
+
+Untouched Planet-B acceptance body:
+
+`Wregoe LY-H c26-0 4 d`
+
+`SystemAddress=84256101090`
+
+`BodyID=30`
+
+Frontier DSS confirmed:
+
+Bacterium / Fungoida / Osseus / Tubus / Tussock.
+
+FM-031 live result:
+
+Bacterium -> Alcyoneum Eligible
+
+Fungoida -> Setisis Eligible
+
+Osseus -> Spiralis Eligible
+
+Tubus -> Unknown
+
+Tussock -> Cultro Eligible
+
+Whole-body value remained Unbounded and no KnowledgeConflict was invented.
+
+Fresh `ScanOrganic` subsequently confirmed Tubus Rosarium.
+
+ARGUS resolved the exact catalogue base value of 2,637,500 Cr and correctly
+classified the value as Routine / silent-before-Judgement.
+
+Fresh `ScanOrganic` also confirmed Tussock Cultro, matching the earlier FM-031
+prediction exactly.
+
+Planet B therefore live verified both the represented-candidate path and the
+truth-safe Unknown path.
+
+### Separate DSS mapping evidence
+
+Planet B `SAAScanComplete` recorded:
+
+`ProbesUsed=3`
+
+`EfficiencyTarget=4`
+
+No efficiency interpretation is accepted yet.
+
+Mapping performance remains separate from biological opportunity.
+
+### Important remaining boundary
+
+Environment-only pre-DSS prediction does NOT currently produce an autonomous
+"worth checking out" recommendation.
+
+That remains future Understanding / Judgement work.
+
+### Exact immediate continuation point
+
+1. Fix Dormant biological-ring readability as Presentation-only work.
+2. Complete the remaining dedicated biological FIELD GUIDE glyphs.
+3. Verify and implement DSS probe-efficiency cognition separately.
+4. Intentionally reopen the parked Floating Eye handoff experiment.
+
+Floating Eye remains parked at:
+
+branch `experiment/eye-attached-host-probe`
+
+checkpoint `b573d90`
+
+tag `checkpoint/floating-eye-handoff-2026-08-11`
+
+Truth outranks fluency.
+
+Unknown outranks invention.
+
 
 <!-- ARGUS_LIVE_ACCEPTANCE_2026_08_11 -->
 
@@ -806,7 +911,7 @@ Generic biological fallback remains valid until a dedicated glyph is accepted.
 
 ---
 
-# Exobiology Knowledge Still Not Implemented
+# Historical Exobiology Knowledge Gap - superseded by current snapshot above
 
 Do not confuse today's live survey completion with the following research /
 future capability:

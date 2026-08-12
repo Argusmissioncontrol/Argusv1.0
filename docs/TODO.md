@@ -1,19 +1,86 @@
-﻿# ARGUS Engineering Backlog
+# ARGUS Engineering Backlog
 
 <!-- ARGUS_TODO_2026_08_11_EXOBIO_OPPORTUNITY -->
 
 ## ACTIVE — Exobiological Opportunity Intelligence
+### Current checkpoint - 2026-08-12
+
+Current pushed runtime checkpoint:
+
+`c3529ed - feat: wire DSS biological opportunity into runtime`
+
+Validated:
+
+- FM-031 targeted tests: **8 / 8 GREEN / GIG**;
+- full Core suite: **439 / 439 GREEN / GIG**;
+- full native Windows solution build: **GREEN / GIG**;
+- FM-031 DSS biological opportunity runtime is live verified on untouched Planet B;
+- FM-032 exact species / catalogue-value runtime is live verified on Planet B.
+
+Planet B:
+
+`Wregoe LY-H c26-0 4 d`
+
+Frontier DSS confirmed:
+
+Bacterium / Fungoida / Osseus / Tubus / Tussock.
+
+FM-031 predicted:
+
+- Bacterium Alcyoneum;
+- Fungoida Setisis;
+- Osseus Spiralis;
+- Tubus -> Unknown;
+- Tussock Cultro.
+
+The whole-body value remained correctly Unbounded because specialist occurrence
+coverage is still Partial.
+
+Fresh `ScanOrganic` then confirmed:
+
+- Tubus Rosarium -> 2,637,500 Cr;
+- Tussock Cultro -> 1,766,600 Cr.
+
+This live verified both:
+
+represented prediction -> authoritative exact confirmation
+
+and:
+
+predictive Unknown -> authoritative exact confirmation.
+
+Captured separate DSS mapping evidence:
+
+`ProbesUsed=3`
+
+`EfficiencyTarget=4`
+
+Do not interpret that as mapping success/failure until the exact Frontier
+efficiency rule is verified from strong Warehouse evidence.
+
+Immediate accepted engineering order:
+
+Dormant ring readability
+    ->
+finish biological glyph catalogue
+    ->
+DSS probe-efficiency cognition
+    ->
+reopen parked Floating Eye handoff experiment
+
+Pre-DSS environmental prediction may eventually support a judgement such as
+"worth checking out", but that recommendation path is NOT implemented yet.
+
 
 Status:
 
-**PLANET A MANUAL CONTROL COMPLETE / IMPLEMENTATION NOT STARTED**
+**FM-031 + FM-032 IMPLEMENTED / RUNTIME WIRED / PLANET-B LIVE ACCEPTED**
 
 The FM-028 through FM-030 FSS survey arc is now live accepted.
 
 Startup-on-surface current-body restoration is now live accepted.
 
-The next active cognition slice is to allow ARGUS to progressively reduce
-uncertainty across:
+The accepted certainty ladder remains:
 
 FSS / environmental body facts
     ->
@@ -80,7 +147,7 @@ Resolved exact completed base:
 
 `8,861,900 Cr`
 
-### Active build order
+### Historical build order - completed through Planet-B live validation
 
 1. FM-031 and FM-032 are defined in the Flight Manual.
 2. Research / codify environmental occurrence rules with provenance rather than
