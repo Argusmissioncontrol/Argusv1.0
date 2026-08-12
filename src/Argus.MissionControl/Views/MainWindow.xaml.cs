@@ -1,4 +1,4 @@
-﻿using Argus.MissionControl.Models;
+using Argus.MissionControl.Models;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -1075,6 +1075,10 @@ _eliteStatusReader.ReadCurrent();
             biologicalSurveyUpdates =
                 DiagnoseFreshBiologicalSurvey(
                     observations);
+
+
+        DiagnoseFreshDssBiologicalOpportunity(
+            biologicalSurveyUpdates);
 
 
         ConfirmedBiologicalSpeciesValueUnderstanding?
