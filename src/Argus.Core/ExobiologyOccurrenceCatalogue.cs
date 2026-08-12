@@ -187,6 +187,27 @@ public static class ExobiologyOccurrenceCatalogue
             body);
 
 
+        return Evaluate(
+            new ExobiologyOccurrenceContext(
+                Body:
+                    body,
+                GalacticRegion:
+                    null),
+            genus);
+    }
+
+
+    public static IReadOnlyList<ExobiologyOccurrenceMatch> Evaluate(
+        ExobiologyOccurrenceContext context,
+        ExobiologyGenus? genus = null)
+    {
+        ArgumentNullException.ThrowIfNull(
+            context);
+
+        ArgumentNullException.ThrowIfNull(
+            context.Body);
+
+
         return Rules
             .Where(
                 rule =>
@@ -196,21 +217,25 @@ public static class ExobiologyOccurrenceCatalogue
             .Select(
                 rule =>
                     EvaluateRule(
-                        body,
+                        context,
                         rule))
             .ToArray();
     }
 
 
     private static ExobiologyOccurrenceMatch EvaluateRule(
-        BodyEnvironmentFacts body,
+        ExobiologyOccurrenceContext context,
         ExobiologyOccurrenceRule rule)
     {
+        BodyEnvironmentFacts body =
+            context.Body;
+
+
         if (rule.ConditionSets is { Count: > 0 })
         {
             ExobiologyOccurrenceConditionEvaluation evaluation =
                 ExobiologyOccurrenceConditionEvaluator.EvaluateAny(
-                    body,
+                    context,
                     rule.ConditionSets,
                     rule.Coverage);
 

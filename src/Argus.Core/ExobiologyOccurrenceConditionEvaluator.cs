@@ -46,6 +46,18 @@ public sealed record ExobiologyOccurrenceConditionSet
         Array.Empty<string>();
 
 
+    /// <summary>
+    /// Allowed Elite Dangerous Codex galactic-region identifiers.
+    ///
+    /// Empty means this occurrence path has no represented region
+    /// restriction.
+    ///
+    /// Region is external spatial knowledge and is not a body-local fact.
+    /// </summary>
+    public IReadOnlyList<int> GalacticRegionIds { get; init; } =
+        Array.Empty<int>();
+
+
     public ExobiologyNumericConstraint? SurfaceTemperatureK { get; init; }
 
 
@@ -114,6 +126,26 @@ public static class ExobiologyOccurrenceConditionEvaluator
         ArgumentNullException.ThrowIfNull(
             body);
 
+
+        return EvaluateAny(
+            new ExobiologyOccurrenceContext(
+                Body:
+                    body,
+                GalacticRegion:
+                    null),
+            conditionSets,
+            coverage);
+    }
+
+
+    public static ExobiologyOccurrenceConditionEvaluation EvaluateAny(
+        ExobiologyOccurrenceContext context,
+        IReadOnlyList<ExobiologyOccurrenceConditionSet> conditionSets,
+        ExobiologyOccurrenceCoverage coverage)
+    {
+        ArgumentNullException.ThrowIfNull(
+            context);
+
         ArgumentNullException.ThrowIfNull(
             conditionSets);
 
@@ -134,7 +166,7 @@ public static class ExobiologyOccurrenceConditionEvaluator
                 .Select(
                     conditionSet =>
                         Evaluate(
-                            body,
+                            context,
                             conditionSet))
                 .ToArray();
 
@@ -199,12 +231,66 @@ public static class ExobiologyOccurrenceConditionEvaluator
         ArgumentNullException.ThrowIfNull(
             body);
 
+
+        return Evaluate(
+            new ExobiologyOccurrenceContext(
+                Body:
+                    body,
+                GalacticRegion:
+                    null),
+            conditionSet);
+    }
+
+
+    public static ExobiologyOccurrenceConditionEvaluation Evaluate(
+        ExobiologyOccurrenceContext context,
+        ExobiologyOccurrenceConditionSet conditionSet)
+    {
+        ArgumentNullException.ThrowIfNull(
+            context);
+
+        ArgumentNullException.ThrowIfNull(
+            context.Body);
+
         ArgumentNullException.ThrowIfNull(
             conditionSet);
 
 
+        BodyEnvironmentFacts body =
+            context.Body;
+
+
         var missingFacts =
             new List<string>();
+
+
+        if (conditionSet.GalacticRegionIds.Count > 0)
+        {
+            // Region knowledge is only valid for this body when it was
+            // resolved from the same authoritative SystemAddress.
+            //
+            // A mismatched region is therefore unavailable evidence, not a
+            // biological mismatch.
+
+            if (
+                context.GalacticRegion is null ||
+                context.GalacticRegion.SystemAddress !=
+                    body.Key.SystemAddress
+            )
+            {
+                AddMissing(
+                    missingFacts,
+                    nameof(
+                        ExobiologyOccurrenceContext.GalacticRegion));
+            }
+            else if (
+                !conditionSet.GalacticRegionIds.Contains(
+                    context.GalacticRegion.RegionId)
+            )
+            {
+                return Ineligible();
+            }
+        }
 
 
         if (conditionSet.AtmosphereTypes.Count > 0)
