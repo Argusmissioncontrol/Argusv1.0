@@ -122,6 +122,21 @@ internal static class OsseusOccurrenceRules
                 PlanetClasses =
                     RockyPlanetClasses(),
 
+                // Canonn Research currently reports a Perseus-arm
+                // preference including Ryker's Hope and Galactic Centre.
+                //
+                // These are represented positive regional support only.
+                // Coverage remains Partial: another known region therefore
+                // means unsupported by this represented path, not impossible.
+
+                GalacticRegionIds =
+                    new[]
+                    {
+                        1,  // Galactic Centre
+                        3,  // Ryker's Hope
+                        30  // Perseus Arm
+                    },
+
                 SurfaceGravityG =
                     MaximumGravity(),
 
@@ -134,7 +149,14 @@ internal static class OsseusOccurrenceRules
                             180.0,
                         Maximum:
                             195.0)
-            }),
+            }) with
+            {
+                Source =
+                    "Deep Space Network + Canonn Research",
+
+                Notes =
+                    "Conservative Cornibus body-local conditions plus represented Perseus-family regional support; regional coverage remains intentionally non-exhaustive."
+            },
 
         Rule(
             "$Codex_Ent_Osseus_06",

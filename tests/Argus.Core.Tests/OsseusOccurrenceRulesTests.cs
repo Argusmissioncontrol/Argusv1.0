@@ -131,6 +131,137 @@ public sealed class OsseusOccurrenceRulesTests
 
 
     [Fact]
+    public void Cornibus_RepresentedPerseusFamilyRegionsCanMatch()
+    {
+        BodyEnvironmentFacts body =
+            PlanetA() with
+            {
+                Atmosphere =
+                    "thin carbon dioxide atmosphere",
+                AtmosphereType =
+                    "CarbonDioxide",
+                SurfaceTemperature =
+                    185.0
+            };
+
+
+        (int RegionId, string RegionName)[] representedRegions =
+        {
+            (
+                1,
+                "Galactic Centre"
+            ),
+            (
+                3,
+                "Ryker's Hope"
+            ),
+            (
+                30,
+                "Perseus Arm"
+            )
+        };
+
+
+        foreach (
+            (int regionId, string regionName) in
+            representedRegions)
+        {
+            var context =
+                new ExobiologyOccurrenceContext(
+                    Body:
+                        body,
+                    GalacticRegion:
+                        new GalacticRegion(
+                            SystemAddress:
+                                body.Key.SystemAddress,
+                            RegionId:
+                                regionId,
+                            RegionName:
+                                regionName));
+
+
+            ExobiologyOccurrenceMatch cornibus =
+                Assert.Single(
+                    ExobiologyOccurrenceCatalogue.Evaluate(
+                        context,
+                        ExobiologyGenus.Osseus),
+                    match =>
+                        match.Rule.SpeciesName ==
+                        "Osseus Cornibus");
+
+
+            Assert.Equal(
+                ExobiologyOccurrenceMatchStatus.Eligible,
+                cornibus.Status);
+
+            Assert.Empty(
+                cornibus.MissingFacts);
+
+
+            Assert.Equal(
+                ExobiologyOccurrenceCoverage.Partial,
+                cornibus.Rule.Coverage);
+
+            Assert.Contains(
+                "Canonn Research",
+                cornibus.Rule.Source,
+                StringComparison.Ordinal);
+        }
+    }
+
+
+    [Fact]
+    public void Cornibus_KnownInnerOrionSpur_IsUnsupportedButNotDisproven()
+    {
+        BodyEnvironmentFacts body =
+            PlanetA() with
+            {
+                Atmosphere =
+                    "thin carbon dioxide atmosphere",
+                AtmosphereType =
+                    "CarbonDioxide",
+                SurfaceTemperature =
+                    185.0
+            };
+
+
+        var context =
+            new ExobiologyOccurrenceContext(
+                Body:
+                    body,
+                GalacticRegion:
+                    new GalacticRegion(
+                        SystemAddress:
+                            body.Key.SystemAddress,
+                        RegionId:
+                            18,
+                        RegionName:
+                            "Inner Orion Spur"));
+
+
+        ExobiologyOccurrenceMatch cornibus =
+            Assert.Single(
+                ExobiologyOccurrenceCatalogue.Evaluate(
+                    context,
+                    ExobiologyGenus.Osseus),
+                match =>
+                    match.Rule.SpeciesName ==
+                    "Osseus Cornibus");
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            cornibus.Status);
+
+        Assert.Empty(
+            cornibus.MissingFacts);
+
+        Assert.Equal(
+            ExobiologyOccurrenceCoverage.Partial,
+            cornibus.Rule.Coverage);
+    }
+
+    [Fact]
     public void OsseusCoverage_RemainsExplicitlyPartial()
     {
         ExobiologyOccurrenceRule[] rules =
