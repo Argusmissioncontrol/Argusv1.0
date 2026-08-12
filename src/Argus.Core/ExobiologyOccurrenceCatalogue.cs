@@ -112,38 +112,7 @@ public static class ExobiologyOccurrenceCatalogue
 
         .. FungoidaOccurrenceRules.All,
 
-        new(
-            SpeciesId:
-                "$Codex_Ent_Osseus_03",
-            SpeciesName:
-                "Osseus Spiralis",
-            Genus:
-                ExobiologyGenus.Osseus,
-            AtmosphereTypes:
-                new[]
-                {
-                    "Ammonia"
-                },
-            PlanetClasses:
-                new[]
-                {
-                    "Rocky body",
-                    "High metal content body"
-                },
-            MinimumSurfaceTemperatureExclusiveK:
-                null,
-            MaximumSurfaceGravityG:
-                0.27,
-            Source:
-                "Deep Space Network",
-            SourceVersionOrDate:
-                "researched 2026-08-12",
-            Confidence:
-                ExobiologyOccurrenceConfidence.FieldCorroborated,
-            Coverage:
-                ExobiologyOccurrenceCoverage.Partial,
-            Notes:
-                "Planet-A environmental match was followed by direct ScanOrganic confirmation."),
+        .. OsseusOccurrenceRules.All,
 
         new(
             SpeciesId:
