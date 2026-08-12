@@ -9,12 +9,15 @@ public class CommanderState
         CommanderBriefing.Unknown;
 
 
-    // Operation CURRENT BODY IDENTITY:
+    // Operation CURRENT SYSTEM / BODY IDENTITY:
     //
-    // Stable Frontier identity for the body currently established by
-    // authoritative body-local journal evidence.
+    // CurrentSystemAddress is Frontier's stable identity for the current
+    // star system.
     //
-    // Null means that current body identity has not been established.
+    // CurrentBodyId is established only by authoritative body-local
+    // journal evidence inside that system.
+    //
+    // Null means that the corresponding identity has not been established.
     // These are factual State values, not biological inference.
 
     public long? CurrentSystemAddress { get; set; }
@@ -78,6 +81,14 @@ public class CommanderState
                 location)
                 ? CommanderBriefing.Unknown
                 : location;
+    }
+
+
+    public void SetCurrentSystemAddress(
+        long systemAddress)
+    {
+        CurrentSystemAddress =
+            systemAddress;
     }
 
 

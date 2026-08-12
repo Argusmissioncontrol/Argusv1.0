@@ -483,8 +483,7 @@ public class CommanderStateReconstructor
         JsonElement root,
         string bodyIdPropertyName)
     {
-        if (State.CurrentSystemAddress.HasValue ||
-            State.CurrentBodyId.HasValue)
+        if (State.CurrentBodyId.HasValue)
         {
             return false;
         }
@@ -502,6 +501,26 @@ public class CommanderStateReconstructor
         {
             return false;
         }
+
+
+        // Reverse reconstruction may encounter body-local evidence from an
+        // older system after newer evidence has already established the
+        // Commander's current system.
+        //
+        // Never attach that stale BodyID to the current system.
+        //
+        // If the system address agrees, however, the body-local event may
+        // safely complete the still-missing body identity.
+
+        if (
+            State.CurrentSystemAddress.HasValue &&
+            State.CurrentSystemAddress.Value !=
+                systemAddress
+        )
+        {
+            return false;
+        }
+
 
         State.SetCurrentBodyIdentity(
             systemAddress,
@@ -545,6 +564,33 @@ public class CommanderStateReconstructor
         return SetSurfaceLocationIfUnknown(root);
     }
 
+    public bool SetSystemAddressIfUnknown(
+        JsonElement root)
+    {
+        if (State.CurrentSystemAddress.HasValue)
+        {
+            return false;
+        }
+
+
+        if (
+            !root.TryGetProperty(
+                "SystemAddress",
+                out JsonElement systemAddressProperty) ||
+            !systemAddressProperty.TryGetInt64(
+                out long systemAddress)
+        )
+        {
+            return false;
+        }
+
+
+        State.SetCurrentSystemAddress(
+            systemAddress);
+
+        return true;
+    }
+
     public void SetSystemIfUnknown(
     JsonElement root)
     {
@@ -573,6 +619,8 @@ public class CommanderStateReconstructor
             CommanderStatus.Flying);
 
         SetSystemIfUnknown(root);
+
+        SetSystemAddressIfUnknown(root);
 
         SetLocationIfUnknown(
             "In system");
@@ -886,6 +934,8 @@ public class CommanderStateReconstructor
         JsonElement root)
     {
         SetSystemIfUnknown(root);
+
+        SetSystemAddressIfUnknown(root);
 
         bool onFoot =
             TryGetBoolean(
