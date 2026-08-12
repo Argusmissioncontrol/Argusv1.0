@@ -223,6 +223,164 @@ public sealed class TussockOccurrenceRulesTests
 
 
     [Fact]
+    public void PlanetA_WithResolvedRegion_NarrowsSupportedTussockToCultro()
+    {
+        var context =
+            new ExobiologyOccurrenceContext(
+                Body:
+                    PlanetA(),
+                GalacticRegion:
+                    new GalacticRegion(
+                        SystemAddress:
+                            84256101090,
+                        RegionId:
+                            18,
+                        RegionName:
+                            "Inner Orion Spur"));
+
+
+        IReadOnlyList<ExobiologyOccurrenceMatch> matches =
+            ExobiologyOccurrenceCatalogue.Evaluate(
+                context,
+                ExobiologyGenus.Tussock);
+
+
+        string[] supported =
+            Supported(
+                    matches)
+                .Select(
+                    match =>
+                        match.Rule.SpeciesName)
+                .OrderBy(
+                    name =>
+                        name,
+                    StringComparer.Ordinal)
+                .ToArray();
+
+
+        Assert.Equal(
+            new[]
+            {
+                "Tussock Cultro"
+            },
+            supported);
+
+
+        ExobiologyOccurrenceMatch catena =
+            Assert.Single(
+                matches,
+                match =>
+                    match.Rule.SpeciesName ==
+                    "Tussock Catena");
+
+
+        ExobiologyOccurrenceMatch cultro =
+            Assert.Single(
+                matches,
+                match =>
+                    match.Rule.SpeciesName ==
+                    "Tussock Cultro");
+
+
+        ExobiologyOccurrenceMatch divisa =
+            Assert.Single(
+                matches,
+                match =>
+                    match.Rule.SpeciesName ==
+                    "Tussock Divisa");
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            catena.Status);
+
+        Assert.Empty(
+            catena.MissingFacts);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Eligible,
+            cultro.Status);
+
+        Assert.Empty(
+            cultro.MissingFacts);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            divisa.Status);
+
+        Assert.Empty(
+            divisa.MissingFacts);
+    }
+
+
+    [Fact]
+    public void Catena_RepresentedScutumCentaurusRegionPathCanMatch()
+    {
+        var context =
+            new ExobiologyOccurrenceContext(
+                Body:
+                    PlanetA(),
+                GalacticRegion:
+                    new GalacticRegion(
+                        SystemAddress:
+                            84256101090,
+                        RegionId:
+                            9,
+                        RegionName:
+                            "Inner Scutum-Centaurus Arm"));
+
+
+        ExobiologyOccurrenceMatch catena =
+            Assert.Single(
+                ExobiologyOccurrenceCatalogue.Evaluate(
+                    context,
+                    ExobiologyGenus.Tussock),
+                match =>
+                    match.Rule.SpeciesName ==
+                    "Tussock Catena");
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Eligible,
+            catena.Status);
+    }
+
+
+    [Fact]
+    public void Divisa_RepresentedPerseusRegionPathCanMatch()
+    {
+        var context =
+            new ExobiologyOccurrenceContext(
+                Body:
+                    PlanetA(),
+                GalacticRegion:
+                    new GalacticRegion(
+                        SystemAddress:
+                            84256101090,
+                        RegionId:
+                            30,
+                        RegionName:
+                            "Perseus Arm"));
+
+
+        ExobiologyOccurrenceMatch divisa =
+            Assert.Single(
+                ExobiologyOccurrenceCatalogue.Evaluate(
+                    context,
+                    ExobiologyGenus.Tussock),
+                match =>
+                    match.Rule.SpeciesName ==
+                    "Tussock Divisa");
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Eligible,
+            divisa.Status);
+    }
+
+    [Fact]
     public void TussockCoverage_RemainsExplicitlyPartial()
     {
         ExobiologyOccurrenceRule[] rules =

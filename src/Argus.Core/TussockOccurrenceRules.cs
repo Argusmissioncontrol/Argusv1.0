@@ -42,15 +42,20 @@ internal static class TussockOccurrenceRules
             "$Codex_Ent_Tussocks_05",
             "Tussock Catena",
             ExobiologyOccurrenceConfidence.SpecialistReference,
-            RockyAtmosphere(
-                "Ammonia")),
+            RockyAmmoniaInRegions(
+                9,
+                26)),
 
         Rule(
             "$Codex_Ent_Tussocks_04",
             "Tussock Cultro",
             ExobiologyOccurrenceConfidence.FieldCorroborated,
-            RockyAtmosphere(
-                "Ammonia")),
+            RockyAmmoniaInRegions(
+                1,
+                2,
+                4,
+                16,
+                18)),
 
         Rule(
             "$Codex_Ent_Tussocks_06",
@@ -84,8 +89,9 @@ internal static class TussockOccurrenceRules
             "$Codex_Ent_Tussocks_10",
             "Tussock Divisa",
             ExobiologyOccurrenceConfidence.SpecialistReference,
-            RockyAtmosphere(
-                "Ammonia")),
+            RockyAmmoniaInRegions(
+                3,
+                30)),
 
         CarbonDioxideTemperatureRule(
             "$Codex_Ent_Tussocks_11",
@@ -169,6 +175,36 @@ internal static class TussockOccurrenceRules
     }
 
 
+    private static ExobiologyOccurrenceConditionSet RockyAmmoniaInRegions(
+        params int[] regionIds)
+    {
+        // Conservative represented regional support only.
+        //
+        // These IDs are intentionally not claimed to be an exhaustive
+        // galactic-arm map. Coverage remains Partial, so an unmatched
+        // region means this represented path does not positively support
+        // the species; it does not prove the species impossible.
+
+        return new ExobiologyOccurrenceConditionSet
+        {
+            AtmosphereTypes =
+                new[]
+                {
+                    "Ammonia"
+                },
+
+            PlanetClasses =
+                Rocky(),
+
+            GalacticRegionIds =
+                regionIds,
+
+            SurfaceGravityG =
+                BelowMaximumGravity()
+        };
+    }
+
+
     private static ExobiologyOccurrenceConditionSet RockyAtmosphere(
         params string[] atmosphereTypes)
     {
@@ -219,8 +255,8 @@ internal static class TussockOccurrenceRules
         string notes =
             confidence ==
             ExobiologyOccurrenceConfidence.FieldCorroborated
-                ? "Conservative body-local specialist path with direct Planet-A ScanOrganic corroboration."
-                : "Conservative body-local Tussock occurrence paths; external and richer empirical dimensions intentionally deferred.";
+                ? "Conservative specialist path with direct Planet-A ScanOrganic corroboration; represented regional support remains Partial."
+                : "Conservative specialist Tussock paths; represented regional support is intentionally non-exhaustive and remains Partial.";
 
 
         return new ExobiologyOccurrenceRule(
@@ -243,7 +279,7 @@ internal static class TussockOccurrenceRules
                 null,
 
             Source:
-                "Deep Space Network",
+                "Deep Space Network + Canonn Research",
             SourceVersionOrDate:
                 "researched 2026-08-12",
             Confidence:

@@ -90,9 +90,7 @@ public sealed class DssBiologicalOpportunityResolverTests
                 "Osseus Spiralis",
                 "Stratum Laminamus",
                 "Stratum Paleas",
-                "Tussock Catena",
-                "Tussock Cultro",
-                "Tussock Divisa"
+                "Tussock Cultro"
             },
             candidates);
     }

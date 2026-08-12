@@ -31,10 +31,7 @@ public sealed class ExobiologyOccurrenceCatalogueTests
                 "Fungoida Setisis",
                 "Osseus Spiralis",
                 "Stratum Paleas",
-                "Stratum Laminamus",
-                "Tussock Catena",
-                "Tussock Cultro",
-                "Tussock Divisa"
+                "Stratum Laminamus"
             },
             eligible);
     }
@@ -245,13 +242,12 @@ public sealed class ExobiologyOccurrenceCatalogueTests
                 .ToArray();
 
 
-        Assert.Equal(
-            new[]
-            {
-                "Tussock Catena",
-                "Tussock Cultro",
-                "Tussock Divisa"
-            },
+        // The body-only API deliberately has no galactic-region evidence.
+        //
+        // Region-aware Tussock paths therefore remain unresolved rather
+        // than being incorrectly promoted to Eligible.
+
+        Assert.Empty(
             eligible);
     }
 
