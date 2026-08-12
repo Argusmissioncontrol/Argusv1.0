@@ -217,21 +217,42 @@ public sealed class ExobiologyOccurrenceCatalogueTests
 
 
         Assert.Equal(
-            3,
+            15,
             results.Count);
+
 
         Assert.All(
             results,
             result =>
-            {
                 Assert.Equal(
                     ExobiologyGenus.Tussock,
-                    result.Rule.Genus);
+                    result.Rule.Genus));
 
-                Assert.Equal(
-                    ExobiologyOccurrenceMatchStatus.Eligible,
-                    result.Status);
-            });
+
+        string[] eligible =
+            results
+                .Where(
+                    result =>
+                        result.Status ==
+                        ExobiologyOccurrenceMatchStatus.Eligible)
+                .Select(
+                    result =>
+                        result.Rule.SpeciesName)
+                .OrderBy(
+                    name =>
+                        name,
+                    StringComparer.Ordinal)
+                .ToArray();
+
+
+        Assert.Equal(
+            new[]
+            {
+                "Tussock Catena",
+                "Tussock Cultro",
+                "Tussock Divisa"
+            },
+            eligible);
     }
 
 
