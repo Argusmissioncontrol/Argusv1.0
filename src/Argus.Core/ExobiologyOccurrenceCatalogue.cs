@@ -110,35 +110,7 @@ public static class ExobiologyOccurrenceCatalogue
     [
         .. BacteriumOccurrenceRules.All,
 
-        new(
-            SpeciesId:
-                "$Codex_Ent_Fungoids_01",
-            SpeciesName:
-                "Fungoida Setisis",
-            Genus:
-                ExobiologyGenus.Fungoida,
-            AtmosphereTypes:
-                new[]
-                {
-                    "Ammonia",
-                    "Methane"
-                },
-            PlanetClasses:
-                Array.Empty<string>(),
-            MinimumSurfaceTemperatureExclusiveK:
-                null,
-            MaximumSurfaceGravityG:
-                0.27,
-            Source:
-                "Deep Space Network",
-            SourceVersionOrDate:
-                "researched 2026-08-12",
-            Confidence:
-                ExobiologyOccurrenceConfidence.FieldCorroborated,
-            Coverage:
-                ExobiologyOccurrenceCoverage.Partial,
-            Notes:
-                "Planet-A environmental match was followed by direct ScanOrganic confirmation."),
+        .. FungoidaOccurrenceRules.All,
 
         new(
             SpeciesId:
