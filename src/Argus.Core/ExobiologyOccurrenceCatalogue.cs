@@ -114,69 +114,9 @@ public static class ExobiologyOccurrenceCatalogue
 
         .. OsseusOccurrenceRules.All,
 
-        new(
-            SpeciesId:
-                "$Codex_Ent_Stratum_02",
-            SpeciesName:
-                "Stratum Paleas",
-            Genus:
-                ExobiologyGenus.Stratum,
-            AtmosphereTypes:
-                new[]
-                {
-                    "Ammonia"
-                },
-            PlanetClasses:
-                new[]
-                {
-                    "Rocky body"
-                },
-            MinimumSurfaceTemperatureExclusiveK:
-                165.0,
-            MaximumSurfaceGravityG:
-                null,
-            Source:
-                "Deep Space Network",
-            SourceVersionOrDate:
-                "researched 2026-08-12",
-            Confidence:
-                ExobiologyOccurrenceConfidence.FieldCorroborated,
-            Coverage:
-                ExobiologyOccurrenceCoverage.Partial,
-            Notes:
-                "Planet-A environmental match was followed by direct ScanOrganic confirmation."),
+        .. StratumOccurrenceRules.All,
 
-        new(
-            SpeciesId:
-                "$Codex_Ent_Stratum_03",
-            SpeciesName:
-                "Stratum Laminamus",
-            Genus:
-                ExobiologyGenus.Stratum,
-            AtmosphereTypes:
-                new[]
-                {
-                    "Ammonia"
-                },
-            PlanetClasses:
-                new[]
-                {
-                    "Rocky body"
-                },
-            MinimumSurfaceTemperatureExclusiveK:
-                165.0,
-            MaximumSurfaceGravityG:
-                null,
-            Source:
-                "Deep Space Network",
-            SourceVersionOrDate:
-                "researched 2026-08-12",
-            Confidence:
-                ExobiologyOccurrenceConfidence.SpecialistReference,
-            Coverage:
-                ExobiologyOccurrenceCoverage.Partial,
-            Notes:
-                "Retained as an environmental candidate; Planet A resolved to Paleas instead."),
+
 
         new(
             SpeciesId:

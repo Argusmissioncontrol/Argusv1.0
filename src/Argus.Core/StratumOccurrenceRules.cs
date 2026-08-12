@@ -1,0 +1,288 @@
+namespace Argus.Core;
+
+/// <summary>
+/// Initial ARGUS-owned Stratum specialist occurrence Knowledge.
+///
+/// This shelf intentionally owns conservative body-local occurrence paths.
+///
+/// Other specialist models also use dimensions such as galactic region and
+/// richer empirical gravity, pressure, temperature and volcanism constraints.
+/// Those dimensions are not silently collapsed into BodyEnvironmentFacts.
+///
+/// Every rule therefore remains Partial.
+///
+/// A matching rule supports a candidate.
+/// A failed Partial rule does not prove that species impossible.
+/// </summary>
+internal static class StratumOccurrenceRules
+{
+    private static readonly ExobiologyOccurrenceRule[] Rules =
+    {
+        Rule(
+            "$Codex_Ent_Stratum_01",
+            "Stratum Excutitus",
+            ExobiologyOccurrenceConfidence.SpecialistReference,
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "CarbonDioxide",
+                        "CarbonDioxideRich",
+                        "SulphurDioxide"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceTemperatureK =
+                    Between165And190()
+            }),
+
+        Rule(
+            "$Codex_Ent_Stratum_02",
+            "Stratum Paleas",
+            ExobiologyOccurrenceConfidence.FieldCorroborated,
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Ammonia",
+                        "Water",
+                        "WaterRich",
+                        "CarbonDioxide",
+                        "CarbonDioxideRich"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceTemperatureK =
+                    Above165()
+            }),
+
+        Rule(
+            "$Codex_Ent_Stratum_03",
+            "Stratum Laminamus",
+            ExobiologyOccurrenceConfidence.SpecialistReference,
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Ammonia"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceTemperatureK =
+                    Above165()
+            }),
+
+        Rule(
+            "$Codex_Ent_Stratum_04",
+            "Stratum Araneamus",
+            ExobiologyOccurrenceConfidence.SpecialistReference,
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "SulphurDioxide"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceTemperatureK =
+                    Above165()
+            }),
+
+        Rule(
+            "$Codex_Ent_Stratum_05",
+            "Stratum Limaxus",
+            ExobiologyOccurrenceConfidence.SpecialistReference,
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "CarbonDioxide",
+                        "CarbonDioxideRich",
+                        "SulphurDioxide"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceTemperatureK =
+                    Between165And190()
+            }),
+
+        Rule(
+            "$Codex_Ent_Stratum_06",
+            "Stratum Cucumisis",
+            ExobiologyOccurrenceConfidence.SpecialistReference,
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "CarbonDioxide",
+                        "CarbonDioxideRich",
+                        "SulphurDioxide"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceTemperatureK =
+                    Above190()
+            }),
+
+        Rule(
+            "$Codex_Ent_Stratum_07",
+            "Stratum Tectonicas",
+            ExobiologyOccurrenceConfidence.SpecialistReference,
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Oxygen",
+                        "Ammonia",
+                        "Water",
+                        "WaterRich",
+                        "CarbonDioxide",
+                        "CarbonDioxideRich",
+                        "SulphurDioxide"
+                    },
+
+                PlanetClasses =
+                    new[]
+                    {
+                        "High metal content body"
+                    },
+
+                SurfaceTemperatureK =
+                    Above165()
+            }),
+
+        Rule(
+            "$Codex_Ent_Stratum_08",
+            "Stratum Frigus",
+            ExobiologyOccurrenceConfidence.SpecialistReference,
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "CarbonDioxide",
+                        "CarbonDioxideRich",
+                        "SulphurDioxide"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceTemperatureK =
+                    Above190()
+            })
+    };
+
+
+    public static IReadOnlyList<ExobiologyOccurrenceRule> All { get; } =
+        Array.AsReadOnly(
+            Rules);
+
+
+    private static string[] Rocky()
+    {
+        return new[]
+        {
+            "Rocky body"
+        };
+    }
+
+
+    private static ExobiologyNumericConstraint Above165()
+    {
+        return new ExobiologyNumericConstraint(
+            Minimum:
+                165.0,
+            MinimumInclusive:
+                false);
+    }
+
+
+    private static ExobiologyNumericConstraint Between165And190()
+    {
+        // Specialist reference expresses these as a 165 K - 190 K band.
+        //
+        // Boundaries remain provisional while occurrence coverage is Partial.
+
+        return new ExobiologyNumericConstraint(
+            Minimum:
+                165.0,
+            Maximum:
+                190.0);
+    }
+
+
+    private static ExobiologyNumericConstraint Above190()
+    {
+        return new ExobiologyNumericConstraint(
+            Minimum:
+                190.0,
+            MinimumInclusive:
+                false);
+    }
+
+
+    private static ExobiologyOccurrenceRule Rule(
+        string speciesId,
+        string speciesName,
+        ExobiologyOccurrenceConfidence confidence,
+        params ExobiologyOccurrenceConditionSet[] conditionSets)
+    {
+        string notes =
+            confidence ==
+            ExobiologyOccurrenceConfidence.FieldCorroborated
+                ? "Conservative body-local specialist paths with direct Planet-A ScanOrganic corroboration."
+                : "Conservative body-local specialist paths; exhaustive occurrence knowledge and external dimensions are not yet claimed.";
+
+
+        return new ExobiologyOccurrenceRule(
+            SpeciesId:
+                speciesId,
+            SpeciesName:
+                speciesName,
+            Genus:
+                ExobiologyGenus.Stratum,
+
+            // Explicit ConditionSets own matching for this shelf.
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network",
+            SourceVersionOrDate:
+                "researched 2026-08-12",
+            Confidence:
+                confidence,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                notes,
+            ConditionSets:
+                conditionSets);
+    }
+}

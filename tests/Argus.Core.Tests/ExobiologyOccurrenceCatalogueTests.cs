@@ -131,16 +131,29 @@ public sealed class ExobiologyOccurrenceCatalogueTests
                 ExobiologyGenus.Stratum);
 
 
-        Assert.Equal(
-            2,
-            results.Count);
+        ExobiologyOccurrenceMatch paleas =
+            Assert.Single(
+                results,
+                result =>
+                    result.Rule.SpeciesName ==
+                    "Stratum Paleas");
 
-        Assert.All(
-            results,
-            result =>
-                Assert.Equal(
-                    ExobiologyOccurrenceMatchStatus.Indeterminate,
-                    result.Status));
+
+        ExobiologyOccurrenceMatch laminamus =
+            Assert.Single(
+                results,
+                result =>
+                    result.Rule.SpeciesName ==
+                    "Stratum Laminamus");
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            paleas.Status);
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            laminamus.Status);
     }
 
 
