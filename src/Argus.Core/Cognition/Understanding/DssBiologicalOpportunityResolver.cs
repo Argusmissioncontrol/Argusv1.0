@@ -18,6 +18,11 @@ namespace Argus.Core.Cognition.Understanding;
 /// </summary>
 public sealed class DssBiologicalOpportunityResolver
 {
+    private static readonly ExobiologyOccurrenceContextResolver
+        OccurrenceContextResolver =
+            new();
+
+
     public DssBiologicalOpportunityUnderstanding? Resolve(
         BiologicalSurveyUpdateUnderstanding surveyUpdate,
         BodyEnvironmentKnowledge bodyEnvironment)
@@ -151,9 +156,14 @@ public sealed class DssBiologicalOpportunityResolver
         }
 
 
+        ExobiologyOccurrenceContext occurrenceContext =
+            OccurrenceContextResolver.Resolve(
+                environment);
+
+
         IReadOnlyList<ExobiologyOccurrenceMatch> matches =
             ExobiologyOccurrenceCatalogue.Evaluate(
-                environment,
+                occurrenceContext,
                 surveyedGenus.GenusType);
 
 
