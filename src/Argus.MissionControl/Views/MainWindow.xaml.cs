@@ -1,4 +1,4 @@
-using Argus.MissionControl.Models;
+﻿using Argus.MissionControl.Models;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -1091,6 +1091,11 @@ _eliteStatusReader.ReadCurrent();
                     observations);
 
 
+        IReadOnlyList<DssEfficiencyStreakContext>
+            dssEfficiencyUpdates =
+                DiagnoseFreshDssEfficiency(
+                    observations);
+
         IReadOnlyList<SystemBiologicalSurveyUnderstanding>
             systemBiologicalSurveyUpdates =
                 _systemBiologicalSurveyResolver.Resolve(
@@ -1300,6 +1305,7 @@ _judgementEngine.Evaluate(
                 confirmedSpeciesValue,
                 biologicalSurveyUpdates,
                 systemBiologicalSurveyUpdates,
+                dssEfficiencyUpdates,
                 commanderAvailability,
                 pendingBiologicalCuriosity);
 
@@ -1430,3 +1436,5 @@ _judgementEngine.Evaluate(
             : previousValue;
     }
 }
+
+

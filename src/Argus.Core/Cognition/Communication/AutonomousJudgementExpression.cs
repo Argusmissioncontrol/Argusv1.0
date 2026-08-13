@@ -88,6 +88,11 @@ public sealed class AutonomousJudgementExpression
             AutonomousAttentionReason.ConfirmedHighValueSpecies =>
                 "Bingo. That's one of the valuable ones.",
 
+            AutonomousAttentionReason.DssEfficiencyStreakEstablished =>
+                "Three for three. You're on a roll.",
+
+            AutonomousAttentionReason.DssEfficiencyStreakBroken =>
+                "Ah, there it is. The streak was getting dangerous.",
             // Sparse biological richness is deliberately understood but has
             // no autonomous phrase yet.
             //

@@ -2236,3 +2236,219 @@ The meaningful event is:
 - speaking for every ordinary species;
 - allowing Expression or a generative model to invent the value.
 
+
+---
+
+# FM-033 - DSS Mapping Performance Understanding
+
+## Situation
+
+The Commander completes a Detailed Surface Scanner mapping action.
+
+Frontier emits a fresh `SAAScanComplete`.
+
+## Stimulus
+
+The event contains `ProbesUsed` and `EfficiencyTarget`.
+
+## Expected Understanding
+
+For a positive efficiency target:
+
+    ProbesUsed <= EfficiencyTarget
+        -> Achieved
+
+    ProbesUsed > EfficiencyTarget
+        -> Missed
+
+ARGUS also derives:
+
+    Margin = EfficiencyTarget - ProbesUsed
+
+Positive margin means probes to spare.
+
+Zero means exactly on target.
+
+Negative margin means the target was exceeded by the absolute margin.
+
+A non-positive target is `NotApplicable`, not a manufactured failure.
+
+Incomplete performance evidence remains `Unknown`.
+
+## Expected Judgement
+
+A single ordinary achievement or miss does not by itself justify autonomous
+communication.
+
+## Expected Behaviour Mode
+
+Observer.
+
+## Communication
+
+Remain silent for an isolated routine mapping result.
+
+## Action
+
+Preserve the semantic result for current cognition.
+
+Do not create durable lifetime performance Memory from this scenario.
+
+## Why
+
+Mapping performance is useful crew awareness, but narrating every planet would
+turn ARGUS into a DSS score announcer.
+
+## Failure Conditions
+
+- treating `3 / 4` as failure;
+- treating `4 / 4` as failure;
+- treating `5 / 4` as success;
+- turning a zero target into a normal performance miss;
+- inventing the efficiency bonus amount;
+- mixing mapping performance with biological opportunity;
+- speaking after every completed map;
+- leaking raw Frontier field interpretation into Expression.
+
+---
+
+# FM-034 - DSS Efficiency Streak Established
+
+## Situation
+
+The Commander has completed two consecutive applicable DSS mappings at or below
+their efficiency targets during the current ARGUS process.
+
+## Stimulus
+
+A third consecutive applicable mapping is also efficient.
+
+## Expected Understanding
+
+ARGUS understands that a short-term performance pattern has formed:
+
+    three consecutive efficient mappings
+        ->
+    DSS efficiency streak established
+
+This is short-lived Context.
+
+It is not lifetime Commander Memory.
+
+## Expected Judgement
+
+The newly established pattern is noteworthy enough for one ordinary crewmate
+acknowledgement when no higher-priority concern owns attention.
+
+Later fourth, fifth or subsequent ordinary successes extend the internal count
+but do not repeatedly announce the same streak.
+
+## Expected Behaviour Mode
+
+Crewmate when communication is accepted.
+
+Otherwise Observer.
+
+## Communication
+
+One concise acknowledgement may occur when the streak is first established.
+
+Illustrative Expression shape:
+
+> Three for three. You're on a roll.
+
+The wording is not canonical Core truth.
+
+## Action
+
+Continue tracking the process-local streak.
+
+## Why
+
+The third result creates meaning that one isolated successful mapping does not.
+
+Recognising a developing pattern makes ARGUS feel observant without becoming a
+scoreboard.
+
+## Failure Conditions
+
+- speaking after the first success;
+- speaking after the second success;
+- repeating the acknowledgement on every later success;
+- persisting the streak as lifetime Memory without a separately earned design;
+- letting DSS banter displace Safety or ShipCondition attention;
+- putting the dialogue string inside Understanding or Context.
+
+---
+
+# FM-035 - Established DSS Efficiency Streak Broken
+
+## Situation
+
+ARGUS has already established a DSS efficiency streak of at least three
+consecutive applicable efficient mappings.
+
+## Stimulus
+
+The next applicable mapping exceeds its positive efficiency target.
+
+## Expected Understanding
+
+ARGUS understands:
+
+    established efficiency streak
+        +
+    applicable miss
+        ->
+    streak broken
+
+The previous streak length remains semantic Context for downstream Expression
+and diagnostics.
+
+The active streak resets.
+
+`Unknown` and `NotApplicable` observations are neutral and do not break the
+streak.
+
+## Expected Judgement
+
+Breaking an established short-term pattern is new conversational meaning and may
+earn one restrained crewmate reaction when no higher-priority concern owns
+attention.
+
+## Expected Behaviour Mode
+
+Crewmate when communication is accepted.
+
+Otherwise Observer.
+
+## Communication
+
+A brief dry reaction may be appropriate.
+
+Illustrative Expression shape:
+
+> Ah, there it is. The streak was getting dangerous.
+
+Do not make ridicule or failure narration repetitive.
+
+## Action
+
+Reset the active applicable streak.
+
+Do not create a backlog of missed-map commentary.
+
+## Why
+
+The break matters because ARGUS noticed the preceding pattern.
+
+Without that shared short-term context, the same individual miss is routine.
+
+## Failure Conditions
+
+- reacting to an ordinary miss before a streak exists;
+- treating `NotApplicable` as a broken streak;
+- repeating the broken-streak reaction;
+- carrying a broken process-local streak into durable Commander history;
+- allowing DSS banter to override higher-priority attention;
+- letting Expression invent a streak that Cognition did not establish.

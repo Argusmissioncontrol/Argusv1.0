@@ -64,5 +64,10 @@ public enum AutonomousAttentionReason
 
     ConfirmedNoteworthyValueSpecies,
 
-    ConfirmedHighValueSpecies
+    ConfirmedHighValueSpecies,
+
+    DssEfficiencyStreakEstablished,
+
+    DssEfficiencyStreakBroken
 }
+

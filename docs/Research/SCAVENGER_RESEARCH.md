@@ -4472,3 +4472,107 @@ Use it as research inspiration/cross-reference.
 
 Do not treat the page artwork as ARGUS-owned artwork or live authoritative
 telemetry.
+
+---
+
+<!-- COMMANDER_HISTORICAL_JOURNAL_MINE -->
+
+# Commander Historical Journal Mine
+
+A substantial and continuously growing archive of the Commander's real Elite
+Dangerous journal files exists locally on the development machine.
+
+Normal gameplay continually adds journal files.
+
+The changing journal count is deliberately not tracked as project truth.
+
+The archive is not copied into the ARGUS repository and is not a second
+authoritative database.
+
+Before arranging a contrived live experiment to answer a journal-observability
+question, search the local historical journal mine first.
+
+Useful questions include:
+
+- does Elite emit event X?
+- which fields has event X actually contained?
+- what events have appeared before or after X?
+- has the Commander encountered signal/site/state Y?
+- do real examples of a proposed boundary condition already exist?
+- can authentic Frontier evidence supply a regression fixture?
+
+Useful roles include:
+
+- confirming genuinely observed journal events and fields;
+- recovering real Frontier JSON shapes and values;
+- finding chronological event sequences;
+- locating historical edge cases;
+- supplying authentic test fixtures;
+- identifying telemetry seams for future ARGUS capabilities.
+
+Evidence boundary:
+
+Historical journal evidence proves what Elite exposed during the recorded
+gameplay.
+
+It does not automatically prove:
+
+- that an event or field is exhaustive;
+- that absence from the archive means Elite never exposes it;
+- that historical semantics can never change;
+- current `Status.json` state;
+- current Commander State;
+- gameplay meaning that the journal fields themselves do not establish.
+
+Where semantic meaning or current behaviour remains uncertain, corroborate with
+current Frontier evidence, mature Warehouse sources, or targeted live
+validation.
+
+Research order therefore becomes:
+
+    capability needs Elite evidence
+        ->
+    search Commander historical journal mine
+        ->
+    use external Warehouse sources for missing semantics/corroboration
+        ->
+    run a targeted live experiment only when still necessary
+
+The journal mine is a first-stop evidence source.
+
+It does not weaken ARGUS epistemic discipline.
+
+## DSS probe-efficiency research graduation
+
+The local mine contains real positive-target examples on both sides of the
+boundary as well as exact-target results.
+
+Combined with the established Elite mechanic, ARGUS accepts:
+
+    ProbesUsed <= EfficiencyTarget
+        -> efficiency achieved
+
+    ProbesUsed > EfficiencyTarget
+        -> efficiency missed
+
+for applicable positive targets.
+
+A non-positive target is not treated as an ordinary achievable performance
+target by ARGUS behavioural cognition.
+
+No efficiency-bonus credit amount is inferred from these fields.
+
+Mapping performance remains separate from biological survey Knowledge.
+
+## FSS evidence breadcrumb
+
+The historical mine also contains broad `FSSSignalDiscovered` evidence,
+including a real Codex signal with:
+
+    SignalName = $Fixed_Event_Life_Cloud;
+    SignalName_Localised = Notable stellar phenomena
+    SignalType = Codex
+
+This remains a future Explorer-facing Knowledge candidate.
+
+Do not implement broad FSS commentary merely because the evidence exists.

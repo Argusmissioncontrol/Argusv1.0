@@ -244,6 +244,91 @@ public sealed class AutonomousJudgementContextResolver
             pendingBiologicalCuriosity);
     }
 
+    // -------------------------------------------------------------------------
+    // FM-033 / FM-034 / FM-035 contract.
+    //
+    // DSS mapping performance itself remains Understanding.
+    //
+    // Only a newly established or newly broken short-term efficiency pattern
+    // may become autonomous Judgement input.
+    //
+    // Existing immediate autonomous meaning keeps precedence.
+    //
+    // Fresh DSS pattern meaning outranks an older retained biological-curiosity
+    // candidate.
+    //
+    // Mission Control supplies Core-owned semantic results but does not choose
+    // which one deserves attention.
+    // -------------------------------------------------------------------------
+
+    public AutonomousJudgementContext? Resolve(
+        AutonomousAttentionResolution establishedAttention,
+        ConfirmedBiologicalSpeciesValueUnderstanding?
+            confirmedSpeciesValue,
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+            biologicalSurveyUpdates,
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates,
+        IReadOnlyList<DssEfficiencyStreakContext>
+            dssEfficiencyUpdates,
+        CommanderAvailability availability,
+        AutonomousJudgementContext?
+            pendingBiologicalCuriosity)
+    {
+        ArgumentNullException.ThrowIfNull(
+            dssEfficiencyUpdates);
+
+
+        // First allow the already-established immediate cognition path to
+        // resolve without feeding it older retained curiosity.
+
+        AutonomousJudgementContext? immediateContext =
+            Resolve(
+                establishedAttention,
+                confirmedSpeciesValue,
+                biologicalSurveyUpdates,
+                systemBiologicalSurveyUpdates,
+                availability,
+                pendingBiologicalCuriosity:
+                    null);
+
+
+        if (immediateContext is not null)
+        {
+            return immediateContext;
+        }
+
+
+        // No stronger current concern exists.
+        //
+        // A fresh DSS pattern transition may now claim Environment attention.
+
+        AutonomousJudgementContext? dssContext =
+            new DssEfficiencyJudgementContextResolver()
+                .Resolve(
+                    dssEfficiencyUpdates,
+                    availability);
+
+
+        if (dssContext is not null)
+        {
+            return dssContext;
+        }
+
+
+        // Finally preserve the existing FM-026 reconsideration seam for one
+        // older retained biological-curiosity candidate.
+
+        return Resolve(
+            AutonomousAttentionResolution.None,
+            Array.Empty<
+                BiologicalSurveyUpdateUnderstanding>(),
+            Array.Empty<
+                SystemBiologicalSurveyUnderstanding>(),
+            availability,
+            pendingBiologicalCuriosity);
+    }
+
     // FM-028 contract.
     //
     // Allows fresh body-level biological Understanding to participate in the
@@ -434,3 +519,4 @@ public sealed class AutonomousJudgementContextResolver
         };
     }
 }
+
