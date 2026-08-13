@@ -4576,3 +4576,120 @@ including a real Codex signal with:
 This remains a future Explorer-facing Knowledge candidate.
 
 Do not implement broad FSS commentary merely because the evidence exists.
+
+<!-- COMMANDER_JOURNAL_MINE_FSS_ADDENDUM_2026_08_13 -->
+
+---
+
+# Commander Historical Journal Mine - FSS Research Addendum
+
+The Commander maintains a substantial and continuously growing local archive of
+real Elite Dangerous journal files on the development machine.
+
+The archive is created naturally by normal gameplay.
+
+Its exact file count is intentionally NOT maintained as project truth.
+
+Every additional gameplay session may add another journal.
+
+## FSS research lesson
+
+A broad local mining pass demonstrated that FSS event volume must not be confused
+with semantic variety.
+
+Populated systems may produce many repeated instances of a comparatively small
+set of signal families:
+
+- stations;
+- carriers;
+- installations;
+- Nav Beacons;
+- activity sites;
+- repeated USS families;
+- similar system infrastructure.
+
+Therefore:
+
+large number of FSS events
+    !=
+large number of distinct FSS meanings
+
+The archive's value is instead:
+
+- genuine Frontier field shapes;
+- repeated examples;
+- subtype variation;
+- chronological context;
+- rare edge cases;
+- authentic regression fixtures.
+
+## Proven useful FSS evidence
+
+The historical mine contains evidence supporting currently implemented FM-036
+classification for multiple broad families, including examples of:
+
+- routine infrastructure;
+- activity sites;
+- Distress Calls;
+- Degraded Emissions;
+- Encoded Emissions;
+- High Grade Emissions;
+- Weapons Fire;
+- convoy-related USS;
+- Power-related USS;
+- Nonhuman Signal Sources;
+- Codex / Notable stellar phenomena.
+
+One especially useful evidence boundary is that Encoded and High Grade emissions
+may share a raw SignalName while `USSType` differentiates their exact semantic
+family.
+
+This is why ARGUS preserves raw Frontier evidence and does not classify from one
+friendly-looking field alone.
+
+## Research order
+
+When future ARGUS work needs to answer:
+
+- does Elite emit this event?
+- has this field actually appeared?
+- what raw identifier represents this localized signal?
+- what events surround this occurrence?
+- do we already possess a real edge case?
+
+use:
+
+Commander historical journal mine
+    ->
+external Warehouse corroboration where needed
+    ->
+targeted live experiment only if uncertainty remains
+
+Do not force the Commander to recreate an event in live gameplay when the local
+archive already contains suitable authoritative historical evidence.
+
+## Live acceptance boundary
+
+Historical journals prove recorded telemetry.
+
+They do not prove current State.
+
+They do not prove that the observed schema is exhaustive forever.
+
+They do not replace live acceptance when current runtime integration itself must
+be proven.
+
+The Commander is presently exploring in deep space.
+
+Common populated-system FSS/USS signals may therefore be sparse until the
+Commander eventually returns toward civilization.
+
+Do not distort the expedition merely to produce test traffic.
+
+Use historical evidence for deterministic development and validate common signal
+families opportunistically when gameplay naturally provides them.
+
+Notable Stellar Phenomena are uncommon enough that another occurrence should not
+become a blocking acceptance requirement.
+
+Unknown remains preferable to invention.

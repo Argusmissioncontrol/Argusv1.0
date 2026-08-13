@@ -2452,3 +2452,122 @@ Without that shared short-term context, the same individual miss is routine.
 - carrying a broken process-local streak into durable Commander history;
 - allowing DSS banter to override higher-priority attention;
 - letting Expression invent a streak that Cognition did not establish.
+
+<!-- FM_036_FSS_SIGNAL_UNDERSTANDING -->
+
+---
+
+# FM-036 - Broad FSS Signal Family Understanding
+
+## Situation
+
+The Commander is surveying a system.
+
+Elite Dangerous emits a fresh `FSSSignalDiscovered`.
+
+## Stimulus
+
+The event contains some combination of authoritative Frontier evidence such as:
+
+- `SystemAddress`;
+- `SignalType`;
+- `SignalName`;
+- localized signal name;
+- `USSType`;
+- localized USS type;
+- `ThreatLevel`;
+- `TimeRemaining`;
+- faction/state;
+- Power metadata.
+
+## Expected Understanding
+
+ARGUS deterministically interprets currently evidenced raw Frontier identifiers
+into a bounded signal family where the evidence supports one.
+
+Current broad domains include:
+
+- Infrastructure;
+- ActivitySite;
+- TransientUss;
+- Phenomenon;
+- Unknown.
+
+Known signal kinds may include currently evidenced infrastructure, activity
+sites, USS families, Nonhuman signals and Notable Stellar Phenomena.
+
+ARGUS preserves the raw Frontier identity alongside its semantic classification.
+
+Unknown or future identifiers remain Unknown.
+
+Localized text may support presentation/diagnostics but must not become the only
+owner of semantic truth when a stronger raw identifier exists.
+
+The current implementation specifically preserves the observed distinction
+between Encoded and High Grade emissions using `USSType` even where the raw
+SignalName is shared.
+
+Raw `ThreatLevel` remains evidence.
+
+It is not automatically an ARGUS danger category.
+
+Raw `TimeRemaining` remains evidence.
+
+No unearned timing/expiry semantics are introduced here.
+
+## Expected Judgement
+
+Observe.
+
+FM-036 establishes recognition only.
+
+Recognition of a signal family does not by itself establish behavioural
+significance.
+
+More specific FSS Judgement scenarios must separately earn autonomous attention.
+
+## Expected Behaviour Mode
+
+Observer.
+
+## Communication
+
+None from FM-036 itself.
+
+Routine infrastructure, ordinary activity sites, USS, Nonhuman signals and
+phenomena must not reach speech merely because they were classified.
+
+## Action
+
+Expose the semantic Understanding to downstream cognition and development
+diagnostics.
+
+Do not create Commander intent.
+
+Do not create visit priority.
+
+Do not create persistent World Knowledge unless a later capability earns it.
+
+## Why
+
+FSS can generate a high volume of repeated discoveries, especially in populated
+systems.
+
+ARGUS needs to understand the environment without becoming a scanner narrator.
+
+Broad recognition creates the vocabulary required for later opportunity,
+risk, curiosity and restraint Judgement while preserving Brain-first ownership.
+
+## Failure Conditions
+
+- sending every `FSSSignalDiscovered` directly to speech;
+- treating occurrence volume as semantic novelty;
+- classifying an unknown Frontier identifier by guesswork;
+- using localized wording to invent unsupported semantics;
+- treating raw ThreatLevel as a complete danger model;
+- claiming materials, value, rarity or Commander intent from signal identity;
+- treating a carrier/station/Nav Beacon as noteworthy merely because it was
+  freshly discovered;
+- allowing Mission Control to own the classification;
+- allowing Expression or a generative model to decide what the signal actually
+  is.

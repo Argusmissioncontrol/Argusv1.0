@@ -1,4 +1,4 @@
-﻿# ARGUS Engineering Backlog
+# ARGUS Engineering Backlog
 
 ---
 
@@ -24,77 +24,213 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current proven cognition implementation checkpoint:
+Current pushed implementation checkpoint:
 
-`a88da74 - feat: understand DSS mapping efficiency patterns`
+`b83494c - feat: understand FSS signal families`
 
-Current continuity baseline before final live reconciliation:
+Current regression baseline:
 
-`998dd68 - docs: hand off DSS efficiency for live acceptance`
+**489 Core tests GREEN / GIG**
 
-FM-033 / FM-034 / FM-035 are now live accepted.
+FM-033 / FM-034 / FM-035 DSS efficiency cognition remains live accepted.
 
-DSS probe-efficiency implementation and acceptance therefore leave the active
-backlog.
+FM-036 broad FSS signal-family Understanding is now:
+
+**IMPLEMENTED / RUNTIME DIAGNOSTICS WIRED / REGRESSION TESTED / BUILD GIG /
+LIVE RUNTIME ACCEPTANCE PENDING**
+
+The Commander has explicitly reordered the parked Floating Eye behind the
+current bounded FSS cognition work.
 
 Current accepted order:
 
-DSS live acceptance
+broad FSS signal-family Understanding
     ->
-COMPLETE
+COMPLETE at `b83494c`
     ->
-deliberate decision on reopening parked Floating Eye native-maintenance /
-foreground-handoff work
+FSS behavioural significance + restraint
     ->
-next cognition capability chosen from accepted evidence
+opportunistic live acceptance as suitable signals become available
+    ->
+deliberate next decision:
+continue earned Explorer cognition OR reopen parked Floating Eye
 
-Do not reopen completed DSS mapping-performance cognition merely to add chatter,
-lifetime statistics or persistent streak Memory.
+Do not turn FSS event volume into commentary volume.
+
+Near civilization, a relatively small set of FSS signal families may occur many
+times in one system.
+
+Occurrence count is not semantic variety.
+
+Understanding all recognised families does not mean speaking about all recognised
+families.
+
+The Commander historical journal mine is the first-stop evidence source for
+future FSS telemetry questions.
+
+The exact journal count is not tracked because the archive grows during normal
+play.
 
 ---
-# PRIORITY 0 — FLOATING EYE HANDOFF DECISION
+# PRIORITY 0 — FSS SIGNAL SIGNIFICANCE AND RESTRAINT
 
 Status:
 
-**PARKED EXPERIMENT EXISTS / REOPEN DECISION REQUIRED**
+**NEXT / FM-036 UNDERSTANDING FOUNDATION COMPLETE**
 
-Parked branch:
+Implementation checkpoint:
 
-`experiment/eye-attached-host-probe`
+`b83494c - feat: understand FSS signal families`
 
-Parked checkpoint:
+## What already exists
 
-`b573d90`
+ARGUS can recognise currently evidenced FSS signal families without relying on
+localized display text or a generative model to invent meaning.
 
-Pinned recovery tag:
+Current broad domains:
 
-`checkpoint/floating-eye-handoff-2026-08-11`
+- Infrastructure;
+- ActivitySite;
+- TransientUss;
+- Phenomenon;
+- Unknown.
 
-DSS probe-efficiency cognition no longer blocks this item.
+The current resolver preserves raw Frontier identity and selected optional USS
+evidence.
 
-At the next session start, deliberately decide whether to resume the parked Eye
-foreground-handoff / maintenance-host acceptance work or explicitly reorder the
-backlog.
+Unknown values remain Unknown.
 
-Do not merge or rewrite the parked experiment merely because it is next in the
-previously accepted order.
+Mission Control exposes development diagnostics.
 
-Inspect its actual repository state first.
+No FSS autonomous attention or communication is implemented yet.
 
-Known separate Floating Eye defect remains:
+## Next required capability
 
-the animated floating Eye may slip behind other windows until drag interaction
-restores ordering.
+Establish a bounded behavioural significance layer.
 
-Do not solve that with permanent blanket topmost behaviour without reproducing
-and understanding the ownership problem.
+The design must answer:
+
+- which recognised FSS meanings are always routine;
+- which may become opportunities;
+- which may become unusual/risk-relevant;
+- which require additional Context before they matter;
+- how repeated discoveries are restrained;
+- how higher-priority Safety / ShipCondition attention wins;
+- when silence remains the correct result.
+
+At minimum evaluate:
+
+### Routine / normally silent
+
+- stations;
+- outposts;
+- installations;
+- megaships;
+- carriers;
+- Nav Beacons;
+- ordinary RES/activity-site discoveries.
+
+### Potential contextual opportunity
+
+- Distress Calls;
+- Degraded / Encoded / High Grade emissions;
+- convoy signals;
+- Power-related signals.
+
+Recognition alone does not prove Commander interest or intent.
+
+### Distinct unusual evidence
+
+- Nonhuman Signal Source;
+- Notable Stellar Phenomenon.
+
+Do not automatically equate:
+
+Nonhuman Signal
+    with
+immediate danger
+
+or:
+
+Notable Stellar Phenomenon
+    with
+rarity/value/material contents
+
+without stronger evidence.
+
+## Repetition rule
+
+Populated systems may emit many repeated instances of the same signal families.
+
+Do not create:
+
+FSSSignalDiscovered
+    ->
+autonomous speech
+
+as a generic rule.
+
+A future FSS restraint mechanism must operate on semantic novelty/relevance, not
+merely changing event identity or system address.
+
+## Historical evidence strategy
+
+Search the Commander local historical journal mine before arranging a contrived
+live telemetry hunt.
+
+The archive is continuously growing.
+
+Do not track its exact journal count.
+
+Use it to recover:
+
+- genuine Frontier JSON shapes;
+- raw/localized identifier relationships;
+- USS subtype examples;
+- threat/time fields;
+- event sequences;
+- edge cases;
+- regression fixtures.
+
+The Commander is currently in deep space.
+
+Common populated-system FSS signals may therefore be unavailable for immediate
+live acceptance.
+
+That does not block deterministic cognition work supported by historical
+evidence.
+
+Live-accept common families opportunistically when the Commander eventually
+returns toward civilization.
+
+Do not require another Notable Stellar Phenomenon as a blocking field test.
+
+## Architectural boundary
+
+`FssSignalResolver`
+    ->
+Understanding
+
+NOT:
+
+`FssSignalResolver`
+    ->
+speech
+
+Context and Judgement must own behavioural meaning.
+
+Expression remains downstream.
+
+Brain first.
+
+Model last.
 
 ---
 # PRIORITY 1 â€” FLOATING EYE HANDOFF / WINDOW BEHAVIOUR
 
 Status:
 
-**PARKED EXPERIMENT / REOPEN AFTER DSS EFFICIENCY**
+**PARKED EXPERIMENT / EXPLICITLY REORDERED BEHIND CURRENT FSS COGNITION SLICE**
 
 The Floating Eye is the intended final Eye presentation form.
 
