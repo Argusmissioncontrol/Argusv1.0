@@ -41,6 +41,508 @@ become.
 
 ---
 
+<!-- SCAVENGER_CURRENT_LEDGER_2026_08_13 -->
+
+---
+
+# Current Warehouse Ledger - 2026-08-13
+
+This ledger reconciles the cumulative SCAVENGER manifest against the recovered
+ARGUS implementation checkpoint.
+
+It does not erase older research.
+
+Dated checkpoints and older proposals remain evidence of how ARGUS reached the
+current implementation.
+
+Where an older status label conflicts with this ledger, use:
+
+repository / tests
+    ->
+current SESSION_STATE
+    ->
+this current salvage ledger
+    ->
+older SCAVENGER research chronology
+
+for present implementation status.
+
+SCAVENGER remains the ARGUS Warehouse:
+
+> If mature Elite tooling has already solved legitimate peripheral plumbing,
+> deterministic mechanics or stable domain knowledge that ARGUS actually needs,
+> inspect it before reinventing it.
+
+The method is:
+
+capability need
+    ->
+required legitimate evidence
+    ->
+search the Warehouse
+    ->
+verify actual source behaviour
+    ->
+verify freshness
+    ->
+verify provenance / licence
+    ->
+adapt behind an ARGUS-owned boundary
+    ->
+regression test
+    ->
+live validate Elite-dependent assumptions
+
+The Warehouse does not own ARGUS cognition.
+
+Do not salvage:
+
+- foreign Judgement;
+- foreign event-importance policy;
+- foreign prompting architecture as ARGUS's brain;
+- foreign model-owned State;
+- foreign model-owned Memory;
+- another project's assistant identity.
+
+Reuse solved plumbing.
+
+Preserve ARGUS's mind.
+
+---
+
+## Current Primary Reference Mines
+
+The established primary software mines remain:
+
+- EDDiscovery;
+- EliteDangerousCore;
+- COVAS:NEXT / Elite-Dangerous-AI-Integration;
+- ObservatoryCore.
+
+Their useful roles remain different.
+
+EDDiscovery / EliteDangerousCore are particularly useful for:
+
+- journal schemas;
+- Status and sidecar semantics;
+- Frontier naming/domain mappings;
+- long-lived Elite datasets and mechanics.
+
+COVAS:NEXT remains especially useful for:
+
+- Status delta patterns;
+- resilient acquisition;
+- keybinding discovery;
+- execution plumbing;
+- state-confirmed action completion;
+- provider-neutral voice/audio infrastructure.
+
+ObservatoryCore remains especially useful for:
+
+- resilient journal/status handling;
+- live-versus-historical evidence separation;
+- forward-compatible ingestion;
+- exobiology sample-position mechanics;
+- deterministic surface-distance calculation.
+
+Later specialist exobiology research has also used mature community/domain
+knowledge where stronger software-project evidence alone is insufficient.
+
+Current ARGUS occurrence records preserve provenance labels including:
+
+- Deep Space Network;
+- Deep Space Network + Canonn Research.
+
+Those are specialist Knowledge sources.
+
+They are not Frontier live telemetry.
+
+Current occurrence coverage remains explicitly Partial.
+
+---
+
+# Salvage Graduation Ledger
+
+## A1 - Exobiology Value Catalogue
+
+Status:
+
+**EXTRACTED / IN USE**
+
+ARGUS owns the deterministic specialist value catalogue behind its own boundary.
+
+Catalogue value remains specialist pre-sale Knowledge.
+
+`SellOrganicData` remains stronger realized transaction evidence.
+
+---
+
+## A2 - Organic Sampling Lifecycle
+
+Status:
+
+**EXTRACTED / REGRESSION TESTED / LIVE VERIFIED**
+
+The Log -> Sample -> Analyse lifecycle and the distinction between remembered
+unfinished progress and current BiologicalSampling Activity are established.
+
+Later retained-progress freshness work strengthened this boundary further.
+
+---
+
+## A3 - Status.json Perception
+
+Status:
+
+**EXTRACTED / REGRESSION TESTED / LIVE VERIFIED**
+
+ARGUS owns its own acquisition and Perception boundaries.
+
+The Warehouse supplied solved telemetry patterns.
+
+It did not supply ARGUS Judgement.
+
+---
+
+## A4 - Selected Hand Item / Genetic Sampler Evidence
+
+Status:
+
+**EXTRACTED / REGRESSION TESTED / LIVE VERIFIED**
+
+Genetic Sampler selection is legitimate process-local activity evidence.
+
+Persistent unfinished ScanOrganic history does not independently prove current
+BiologicalSampling Activity.
+
+---
+
+## A5 - NavRoute
+
+Status:
+
+**WAREHOUSE KNOWLEDGE AVAILABLE / NOT IMPLEMENTED**
+
+Do not implement merely because mature route plumbing exists.
+
+Reconsider when route awareness creates a concrete ARGUS capability gain.
+
+---
+
+## A6 - Additional Elite Sidecars
+
+Status:
+
+**AVAILABLE WHEN EARNED**
+
+Cargo, Backpack, ShipLocker, module information, Market, NavRoute and other
+sidecars remain individual senses to add only when a capability requires them.
+
+Preserve temporal coherence.
+
+Do not combine historical journal evidence with a current sidecar merely because
+their names correspond.
+
+The established module observability gap remains important:
+
+`Loadout`
+    may provide richer snapshot capability facts
+
+`ModuleInfo / ModulesInfo.json`
+    does not provide equivalent live health / ammunition / enabled-state truth
+
+No generic public live module-malfunction signal was established by the
+Warehouse survey.
+
+Unknown remains Unknown.
+
+---
+
+## A7 - Exobiology Colony Separation / RANGE
+
+Status:
+
+**EXTRACTED / CONTEXT IMPLEMENTED / PARTIALLY LIVE ACCEPTED**
+
+The Observatory Botanist great-circle surface-distance mechanic graduated into
+ARGUS-owned Context.
+
+Current ARGUS semantics use:
+
+fresh accepted ScanOrganic sample
+    +
+legitimate surface position
+    +
+body radius
+    +
+known colony-separation rule
+    ->
+deterministic separation Context
+
+Current semantic naming is:
+
+`SeparationDistanceMeters`
+
+not the earlier proposed `TravelledDistanceMeters`.
+
+Live Bacterium field evidence established threshold transitions and re-anchoring.
+
+Historical reconstructed sampling progress does not fabricate surface
+coordinates or a RANGE anchor.
+
+The calculation does not decide whether ARGUS should speak.
+
+Autonomous RANGE communication remains separately deferred pending a bounded
+Judgement scenario.
+
+Radicoida colony separation remains Unknown.
+
+---
+
+## A8 - Exobiology Occurrence / Environmental Eligibility
+
+Status:
+
+**PARTIAL SPECIALIST KNOWLEDGE IMPLEMENTED / FM-031 + FM-032 LIVE PROVEN**
+
+The original A8 research objective has graduated into a real ARGUS-owned
+specialist occurrence catalogue.
+
+Current rules preserve:
+
+- species identity;
+- atmosphere conditions;
+- body-class conditions;
+- gravity constraints where represented;
+- SurfaceTemperature constraints where represented;
+- regional constraints where represented;
+- provenance;
+- source date/version;
+- confidence;
+- explicit Partial coverage.
+
+Current specialist provenance includes Deep Space Network material and selected
+Canonn Research regional support.
+
+Direct Planet-A sampling supplied field corroboration for represented paths.
+
+The catalogue deliberately does NOT claim exhaustive occurrence authority.
+
+A represented mismatch under Partial coverage may mean:
+
+> ARGUS does not currently possess a supported candidate path.
+
+It does not automatically mean:
+
+> The organism is impossible here.
+
+This distinction is now exercised by live FM-031 / FM-032 cognition.
+
+Planet B demonstrated both:
+
+represented prediction
+    ->
+authoritative exact confirmation
+
+and:
+
+predictive Unknown
+    ->
+authoritative exact confirmation
+
+Environmental eligibility remains prediction evidence.
+
+It never becomes presence proof merely because ARGUS has a catalogue entry.
+
+Further A8 expansion remains earned per capability.
+
+Do not build a universal exobiology database merely to appear complete.
+
+---
+
+# Other SCAVENGER Findings That Have Graduated
+
+## Body Biological World Knowledge
+
+The old B1 idea is now partly real.
+
+ARGUS owns body-scoped biological survey Knowledge keyed by stable body identity
+and can combine body facts with current-body State without making remote survey
+evidence claim the Commander's physical location.
+
+FSS and DSS evidence now support progressive biological Understanding.
+
+The full Commander-facing capability:
+
+> What's left to find on this body?
+
+is still not claimed as complete.
+
+Do not confuse an implemented foundation with a finished conversational feature.
+
+---
+
+## Organic Sale Knowledge
+
+The old B2 / organic-sale research has also partly graduated.
+
+ARGUS owns realized `SellOrganicData` transaction Knowledge preserving:
+
+- biological identity;
+- Frontier base `Value`;
+- Frontier `Bonus`;
+- realized payout;
+- MarketID;
+- observation time.
+
+Available live sale calibration matched the specialist catalogue exactly for
+the tested holdings.
+
+That corroborates those observed records only.
+
+It does not prove every specialist catalogue row is eternally current.
+
+The complete durable Commander-facing:
+
+> What exobiology are we carrying?
+
+Memory / holdings capability remains a separate future concern.
+
+---
+
+## B8 - Danger / Condition Understanding
+
+Status:
+
+**PARTIALLY EXTRACTED / MULTIPLE LIVE-PROVEN SLICES**
+
+Existing SCAVENGER B8 research has graduated through bounded scenarios including:
+
+- low-fuel Safety;
+- low-fuel + new HeatDamage deterioration;
+- overheating onset;
+- sustained overheating around 10 seconds;
+- persistent overheating around 30 seconds total.
+
+The approximately 10-second and 30-second milestones are ARGUS Context /
+behavioural thresholds.
+
+They are not Frontier danger thresholds.
+
+The old persistent-overheating candidate later graduated into implemented,
+regression-tested and live-validated cognition.
+
+B8 still does NOT constitute a general ship-danger or hidden-severity model.
+
+The module-malfunction observability gap remains unresolved.
+
+Do not infer invisible module truth.
+
+---
+
+# Presentation Salvage - Current Position
+
+The earlier WPF smoothness investigation successfully earned a Composition
+renderer migration.
+
+Therefore the old bounded replacement-renderer proposal is now historical
+research evidence.
+
+Current active rendering is Microsoft Composition.
+
+The dedicated current FIELD GUIDE genus catalogue is complete.
+
+Dormant retained biological progress now uses dedicated quiet memory lanes and
+has been live accepted.
+
+The Floating Eye remains the intended final presentation form.
+
+Its currently parked work concerns Windows hosting / foreground / maintenance
+interaction and a separately observed z-order problem.
+
+When Floating Eye work intentionally resumes, SCAVENGER may again inspect mature
+Windows / presentation plumbing where that genuinely saves effort.
+
+Do not use the Warehouse to redesign the Eye's identity.
+
+---
+
+# Current Warehouse Frontier
+
+The exact immediate Warehouse research target is:
+
+## DSS Probe-Efficiency Semantics
+
+Preserved Frontier evidence from Planet B includes a real `SAAScanComplete`
+containing:
+
+`ProbesUsed=3`
+
+`EfficiencyTarget=4`
+
+ARGUS currently has no accepted interpretation of those two fields.
+
+Do not infer success merely because:
+
+`3 < 4`
+
+The next SCAVENGER pass should establish the exact Elite mechanic before Core
+receives a semantic mapping-performance result.
+
+Research order:
+
+1. inspect authoritative Frontier documentation / evidence if available;
+2. inspect mature EliteDangerousCore / EDDiscovery handling;
+3. inspect other mature Warehouse implementations that interpret
+   `SAAScanComplete`;
+4. compare independent implementations rather than trusting one convenient
+   assumption;
+5. establish whether efficiency success is represented directly or derived;
+6. establish exact boundary behaviour;
+7. record provenance / licence for anything directly adapted;
+8. only then design the smallest ARGUS-owned semantic result.
+
+Keep separate:
+
+DSS mapping performance
+    !=
+DSS biological world Knowledge
+    !=
+biological value opportunity
+    !=
+Commander current-body State
+
+Warehouse research may determine the mechanic.
+
+ARGUS Understanding and Judgement still determine what it means and whether it
+deserves attention.
+
+---
+
+# Warehouse Back-Burner
+
+Still available but not current implementation commands:
+
+- NavRoute plumbing;
+- broader sidecar acquisition;
+- provider-neutral Voice infrastructure;
+- VAD / barge-in / audio-device handling;
+- dynamic keybindings;
+- state-confirmed delegated execution;
+- Operations observability;
+- RHINO / surface-mining evidence;
+- telemetry schema-audit tooling;
+- observed-world / shared-experience Memory;
+- broader specialist occurrence expansion.
+
+Research existence does not create implementation priority.
+
+TODO owns accepted engineering order.
+
+Roadmap owns strategic capability direction.
+
+SCAVENGER owns the mine.
+
 ## Governing Salvage Rules
 
 ### ARGUS owns the mind.
@@ -650,7 +1152,14 @@ The calculation does not decide communication.
 
 ### Status
 
-**TAGGED Ã¢â‚¬â€ NOT IMPLEMENTED**
+**EXTRACTED / CONTEXT IMPLEMENTED / PARTIALLY LIVE ACCEPTED**
+
+This Warehouse mechanic has graduated into ARGUS-owned RANGE Context.
+
+Current implementation uses `SeparationDistanceMeters`.
+
+Autonomous RANGE communication remains separately unimplemented because Context
+does not own Judgement.
 
 ---
 
@@ -1594,7 +2103,17 @@ The session-start `Loadout` also showed some pre-existing module damage, so the
 final module-health display must not be treated as though every lost percentage
 was caused by this one experiment.
 
-#### Candidate Future Thermal Extension Ã¢â‚¬â€ NOT IMPLEMENTED
+#### Historical Candidate - Persistent Thermal Extension (subsequently implemented)
+
+Recovery reconciliation:
+
+The proposal below later graduated into the live-proven approximately
+30-second `PersistentOverHeating` contextual milestone.
+
+The original candidate text is retained because SCAVENGER is cumulative research
+provenance.
+
+Its former `NOT IMPLEMENTED` status is no longer current.
 
 The new evidence supports researching one further temporal milestone without
 claiming hidden temperature severity.
@@ -3065,7 +3584,20 @@ Do not salvage foreign cognition.
 
 Status:
 
-**ACTIVE RESEARCH DIRECTION — NOT IMPLEMENTED**
+**PARTIAL SPECIALIST KNOWLEDGE IMPLEMENTED / LIVE-PROVEN DOWNSTREAM COGNITION**
+
+This research direction has graduated into the partial ARGUS
+`ExobiologyOccurrenceCatalogue` and the FM-031 / FM-032 opportunity pipeline.
+
+The research instructions below remain useful because catalogue coverage is
+deliberately incomplete.
+
+They now describe how to extend the specialist Knowledge safely, not how to
+begin the capability from zero.
+
+Environmental eligibility remains prediction evidence.
+
+Partial coverage must never become false impossibility.
 
 This item feeds:
 

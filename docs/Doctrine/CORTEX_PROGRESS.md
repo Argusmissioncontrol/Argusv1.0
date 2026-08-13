@@ -406,3 +406,154 @@ Silence remains a valid result.
 Brain first.
 
 Model last.
+<!-- CORTEX_RECOVERY_COMPETENCIES_2026_08_13 -->
+
+---
+
+# Competency 005 — Biological Survey Arc Judgement and Conversational Restraint
+
+ARGUS can recognise biological survey meaning while that meaning develops over
+time rather than treating each Frontier survey event as an independent reason
+to speak.
+
+This competency is live validated through FM-028, FM-029 and FM-030.
+
+The proven behavioural arc is:
+
+fresh noteworthy body-level FSS evidence
+    ->
+timely body Understanding
+    ->
+autonomous Judgement
+    ->
+one contemporaneous acknowledgement
+
+later separate comparable body
+    ->
+valid new world Knowledge
+    ->
+Observe / silence
+
+system completion
+    ->
+distinct whole-survey Understanding
+    ->
+communication only when the completed picture adds new meaning
+
+This proves that ARGUS distinguishes:
+
+- event novelty;
+- semantic novelty;
+- body-level meaning;
+- developing survey context;
+- whole-survey closure;
+- conversational repetition.
+
+A fresh journal event is not automatically a fresh conversational event.
+
+ARGUS may retain newly learned biological Knowledge while deliberately remaining
+silent because the meaning is no longer novel enough to deserve the Commander's
+attention.
+
+The competency also includes process-local biological curiosity restraint:
+
+- equal or weaker already-acknowledged curiosity becomes silent observation;
+- stronger curiosity may re-earn attention;
+- one strongest unacknowledged deferred biological-curiosity candidate may be
+  reconsidered when Commander availability improves;
+- Safety and ShipCondition attention remain sovereign.
+
+This competency does not establish a general conversational-memory system.
+
+It does not establish durable expedition Memory.
+
+It does not grant strategic authority to recommend landing or investigation
+from biological richness alone.
+
+A later accepted field refinement — allowing a second distinct same-band
+noteworthy body to establish survey momentum once — remains future behaviour and
+is not claimed by this competency.
+
+---
+
+# Competency 006 — Progressive Exobiological Opportunity Understanding
+
+ARGUS can progressively refine exobiological opportunity from bounded specialist
+knowledge while preserving the difference between prediction and Frontier
+confirmation.
+
+This competency is live validated through FM-031 and FM-032.
+
+The proven certainty progression is:
+
+authoritative body environment
+    ->
+possible specialist biological candidates
+
+DSS genus evidence
+    ->
+confirmed genus
+    +
+narrowed candidate space
+    +
+bounded or deliberately Unbounded catalogue-value opportunity
+
+fresh `ScanOrganic`
+    ->
+exact species
+    +
+exact catalogue base value
+
+ARGUS therefore understands that:
+
+environmental eligibility
+    !=
+organism presence
+
+DSS genus
+    !=
+exact species
+
+catalogue base value
+    !=
+realized sale transaction
+
+Partial specialist occurrence coverage is represented honestly.
+
+When ARGUS cannot safely bound a candidate space, the result may remain Unknown
+or Unbounded rather than inventing a complete answer.
+
+Planet-B live acceptance demonstrated both important epistemic paths:
+
+represented prediction
+    ->
+authoritative exact confirmation
+
+and:
+
+predictive Unknown
+    ->
+authoritative exact confirmation
+
+Fresh `ScanOrganic` confirmed `Tubus Rosarium` after DSS-stage Tubus prediction
+remained Unknown, and confirmed `Tussock Cultro` after the existing specialist
+path predicted Cultro.
+
+The exact species/value path also demonstrates that newly precise knowledge does
+not automatically require communication.
+
+Routine exact value may remain silent.
+
+Higher-value exact meaning may enter autonomous Judgement while existing
+Safety / ShipCondition attention keeps precedence.
+
+This competency does not establish DSS probe-efficiency cognition.
+
+`SAAScanComplete` mapping performance remains a separate future semantic
+capability.
+
+It also does not establish an autonomous pre-DSS recommendation that a body is
+"worth checking out".
+
+Recommendation remains a Judgement responsibility that must be earned
+separately.

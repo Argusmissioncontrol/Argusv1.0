@@ -1,453 +1,409 @@
 # ARGUS Engineering Backlog
 
-<!-- ARGUS_TODO_2026_08_11_EXOBIO_OPPORTUNITY -->
+---
 
-## ACTIVE — Exobiological Opportunity Intelligence
-### Current checkpoint - 2026-08-12
+## Document Purpose
 
-Current pushed runtime checkpoint:
+This document tracks accepted actionable engineering work.
 
-`c3529ed - feat: wire DSS biological opportunity into runtime`
+It owns:
 
-Validated:
+- active work;
+- accepted ordering;
+- intentional deferrals;
+- reasons for deferral;
+- conditions for reconsideration.
 
-- FM-031 targeted tests: **8 / 8 GREEN / GIG**;
-- full Core suite: **439 / 439 GREEN / GIG**;
-- full native Windows solution build: **GREEN / GIG**;
-- FM-031 DSS biological opportunity runtime is live verified on untouched Planet B;
-- FM-032 exact species / catalogue-value runtime is live verified on Planet B.
+Completed historical implementation does not remain in the active backlog.
 
-Planet B:
+Implementation truth belongs in `SESSION_STATE.md`.
 
-`Wregoe LY-H c26-0 4 d`
+Strategic direction belongs in `Roadmap.md`.
 
-Frontier DSS confirmed:
+---
 
-Bacterium / Fungoida / Osseus / Tubus / Tussock.
+# CURRENT ENGINEERING ORDER
 
-FM-031 predicted:
+Current recovered implementation baseline:
 
-- Bacterium Alcyoneum;
-- Fungoida Setisis;
-- Osseus Spiralis;
-- Tubus -> Unknown;
-- Tussock Cultro.
+`5a4614c - feat: complete biological field guide glyph catalogue`
 
-The whole-body value remained correctly Unbounded because specialist occurrence
-coverage is still Partial.
+Current Core regression baseline:
 
-Fresh `ScanOrganic` then confirmed:
+**439 / 439 GREEN / GIG**
 
-- Tubus Rosarium -> 2,637,500 Cr;
-- Tussock Cultro -> 1,766,600 Cr.
+Current accepted order:
 
-This live verified both:
+DSS probe-efficiency cognition
+    ->
+Floating Eye native-maintenance / foreground handoff
+    +
+z-order defect
+    ->
+next cognition capability chosen from accepted evidence
 
-represented prediction -> authoritative exact confirmation
+Dormant biological readability is complete.
 
-and:
+The dedicated FIELD GUIDE genus catalogue is complete.
 
-predictive Unknown -> authoritative exact confirmation.
+Do not leave those items in the active queue.
 
-Captured separate DSS mapping evidence:
+---
+
+# PRIORITY 0 — DSS PROBE-EFFICIENCY COGNITION
+
+Status:
+
+**NEXT / NOT IMPLEMENTED**
+
+## Why this exists
+
+A real Planet-B `SAAScanComplete` event preserved:
 
 `ProbesUsed=3`
 
 `EfficiencyTarget=4`
 
-Do not interpret that as mapping success/failure until the exact Frontier
-efficiency rule is verified from strong Warehouse evidence.
+ARGUS currently has no accepted semantic interpretation of that evidence.
 
-Immediate accepted engineering order:
+The capability must be earned from the exact Frontier mechanic.
 
-Dormant ring readability
-    ->
-finish biological glyph catalogue
-    ->
-DSS probe-efficiency cognition
-    ->
-reopen parked Floating Eye handoff experiment
+## Non-negotiable first step
 
-Pre-DSS environmental prediction may eventually support a judgement such as
-"worth checking out", but that recommendation path is NOT implemented yet.
+Verify the exact Frontier efficiency rule from:
 
+- authoritative Frontier evidence where available; or
+- sufficiently strong, current Warehouse evidence from mature Elite tooling /
+  source.
 
-Status:
+Do not guess that:
 
-**FM-031 + FM-032 IMPLEMENTED / RUNTIME WIRED / PLANET-B LIVE ACCEPTED**
+`ProbesUsed <= EfficiencyTarget`
 
-The FM-028 through FM-030 FSS survey arc is now live accepted.
+or any other relationship automatically means the efficiency bonus was earned.
 
-Startup-on-surface current-body restoration is now live accepted.
+The names of two JSON fields are not a complete game mechanic.
 
-The accepted certainty ladder remains:
+## Architectural ownership
 
-FSS / environmental body facts
-    ->
-possible biological candidates and value opportunity
+DSS mapping performance is NOT DSS biological opportunity.
 
-DSS
-    ->
-confirmed genera and narrowed candidate / value space
-
-fresh first `ScanOrganic`
-    ->
-exact species and exact catalogue base value
-
-completed sample
-    ->
-completed unsold holding
-
-sale
-    ->
-transaction truth
-
-Planet A manual control:
-
-`Wregoe LY-H c26-0 4 c`
-
-Authoritative facts:
-
-- Rocky body;
-- thin ammonia atmosphere;
-- `SurfaceTemperature=166.831711 K`;
-- ~0.13 g;
-- no volcanism;
-- five biological signals.
-
-DSS confirmed:
-
-- Bacterium;
-- Fungoida;
-- Osseus;
-- Stratum;
-- Tussock.
-
-Post-DSS prediction:
-
-- Bacterium Alcyoneum;
-- Fungoida Setisis;
-- Osseus Spiralis;
-- Stratum Paleas / Laminamus;
-- Tussock Catena / Cultro / Divisa.
-
-Surface confirmation:
-
-- Bacterium Alcyoneum;
-- Fungoida Setisis;
-- Osseus Spiralis;
-- Stratum Paleas;
-- Tussock Cultro.
-
-Post-DSS predicted completed base range:
-
-`8,861,900 - 10,288,200 Cr`
-
-Resolved exact completed base:
-
-`8,861,900 Cr`
-
-### Historical build order - completed through Planet-B live validation
-
-1. FM-031 and FM-032 are defined in the Flight Manual.
-2. Research / codify environmental occurrence rules with provenance rather than
-   embedding wiki assumptions directly into Judgement.
-3. Add bounded environmental candidate Understanding using already-established
-   body facts.
-4. Add DSS batch-level biological opportunity Understanding.
-5. Reuse `ExobiologyValueCatalogue`; do not create a second value source.
-6. Add exact species / catalogue-value confirmation from fresh `ScanOrganic`.
-7. Add Dev Console instrumentation showing:
-   - predicted candidates;
-   - DSS-narrowed candidates;
-   - confirmed species;
-   - value range or exact known base value;
-   - certainty level.
-8. Test the complete pipeline on another untouched five-signal biological body.
-
-### Behavioural constraints
-
-- environmental eligibility is prediction, not organism confirmation;
-- DSS confirms genus, not exact species;
-- exact value must not be claimed until species identity supports it;
-- a genus may justify strong value confidence when every still-eligible species
-  candidate is high value;
-- DSS results arrive as a batch and should create one body-level opportunity
-  judgement, not one spoken line per genus;
-- recommendation to investigate remains Judgement, not telemetry truth;
-- all calculations must preserve catalogue provenance;
-- `SellOrganicData` remains authoritative transaction truth.
-
-### Separate DSS efficiency pipeline
-
-DSS probe efficiency is accepted as a separate semantic capability.
-
-Do not mix:
+Keep separate:
 
 mapping performance
-    with
+    !=
 biological value opportunity
 
-even though the same mapping activity may provide evidence for both.
+even when one mapping action provides evidence for both.
 
-Verify the exact `ProbesUsed` / `EfficiencyTarget` rule from strong Warehouse
-evidence before autonomous efficiency commentary.
+Accepted intended chain:
 
-### Accepted FSS survey refinement — not current implementation target
+`SAAScanComplete`
+    ->
+Perception / journal evidence
+    ->
+ARGUS-owned mapping-performance semantics
+    ->
+Understanding
+    ->
+Judgement if behaviourally significant
+    ->
+Expression
 
-Live FM-029 behaviour was correct but conservative.
+Before designing a new type, inspect:
 
-A second distinct same-band noteworthy body may itself establish developing
-survey momentum and earn one recurrence acknowledgement.
+- current journal Observation seams;
+- existing DSS biological survey acquisition;
+- `DssBiologicalOpportunityResolver`;
+- current runtime diagnostic seams.
 
-Later equivalent hits should normally remain silent.
+Do not push raw `ProbesUsed` / `EfficiencyTarget` directly into
+`AutonomousJudgementContext`.
 
-A stronger later hit remains genuine escalation.
+A downstream semantic result should eventually describe the meaning rather than
+force every later layer to understand Frontier field names.
 
-System completion should not restate momentum already acknowledged during the
-survey.
+Candidate concepts such as:
+
+- Achieved;
+- Missed;
+- Margin;
+
+are architectural possibilities, not yet locked contracts.
+
+## Acceptance requirements
+
+Before this capability is called complete:
+
+- exact Frontier rule has provenance;
+- journal evidence is acquired without contaminating biological survey truth;
+- semantic mapping-performance result is deterministic;
+- Unknown remains possible when required evidence is incomplete;
+- regression tests protect rule boundaries;
+- autonomous communication is added only if a bounded Judgement scenario earns
+  it;
+- live Frontier evidence validates the production assumption where practical.
 
 ---
 
-# STARTUP BODY RESTORATION - CLOSED
+# PRIORITY 1 — FLOATING EYE HANDOFF / WINDOW BEHAVIOUR
 
 Status:
 
-**IMPLEMENTED / REGRESSION TESTED / LIVE ACCEPTED**
+**PARKED EXPERIMENT / REOPEN AFTER DSS EFFICIENCY**
 
-Commit:
+The Floating Eye is the intended final Eye presentation form.
 
-`94b2449 - fix: restore current body identity from startup location`
+This is not a request to redesign its visual identity.
 
-Live acceptance completed 2026-08-11.
+The currently unresolved work is Windows host / interaction behaviour.
 
-Fresh startup `Location` established:
+## Recovery coordinates
 
-- `OnFoot=true`;
-- `SystemAddress=84256101090`;
-- `BodyID=28`;
-- body `Wregoe LY-H c26-0 4 c`;
-- no latitude / longitude required.
-
-The fresh `Location` preceded later `Embark`, proving body identity did not depend
-on Embark / SRV / atmospheric transition.
-
-No further work is currently required.
-
----
-
-# RANGE AUTONOMOUS COMMUNICATION - DEFERRED / NEEDS BOUNDED SCENARIO
-
-Status:
-
-**CONTEXT IMPLEMENTED / GENERIC JUDGEMENT FOUNDATION EXISTS / RANGE COMMUNICATION NOT IMPLEMENTED**
-
-RANGE can establish deterministic sample-separation Context.
-
-The completed autonomous Judgement review has established generic machinery
-for:
-
-- primary autonomous attention
-- significance
-- Commander availability
-- ordinary defer / silence
-- safety precedence
-- Core-owned arbitration
-
-That does not automatically make RANGE speech correct.
-
-Reconsider RANGE communication only when an accepted bounded scenario proves:
-
-- what newly cleared genetic separation means behaviourally
-- whether that meaning deserves attention
-- whether it deserves communication or only visual acknowledgement
-- how repeat suppression / re-arm should work
-- whether the Commander is actively sampling
-- whether silence would be better
-
-Do not put communication policy in `ExobiologySeparationResolver`.
-
-Context establishes the circumstance.
-
-Judgement owns behavioural significance.
-
----
-
-# FLOATING EYE / NATIVE MAINTENANCE HANDOFF - LIVE ACCEPTANCE PENDING
-
-Status:
-
-**BRIDGE-FREE EYE PROVEN / HANDOFF CANDIDATE PARKED /
-WINDOWS + ELITE VALIDATION PENDING**
-
-The original `DesktopChildSiteBridge` click-through defect is no longer the
-active production problem.
-
-Live Windows evidence established a bridge-free direct desktop Composition Eye
-that is visible, animated and genuinely click-through.
-
-The remaining issue concerns interactive Commander-facing controls over Elite
-Dangerous.
-
-Established evidence:
-
-- WPF maintenance interaction can disturb Elite foreground/input ownership;
-- a native maintenance surface avoids ordinary desktop click-through;
-- Elite can still consume the same physical mouse input while Elite remains
-  foreground;
-- deliberately activating the native maintenance HWND prevents Elite from
-  receiving that same input.
-
-The current candidate uses a bounded foreground handoff:
-
-maintenance interaction begins
-    ->
-native ARGUS control temporarily activates
-    ->
-ARGUS consumes interaction
-    ->
-previous foreground is restored when interaction ends
-
-Parked branch:
+Experiment branch:
 
 `experiment/eye-attached-host-probe`
-
-Parked checkpoint:
-
-`b573d90`
 
 Pinned recovery tag:
 
 `checkpoint/floating-eye-handoff-2026-08-11`
 
-Current candidate includes:
+Tag target:
+
+`ffe1321 - wip: checkpoint floating eye foreground handoff`
+
+Remote branch then advanced through:
+
+`0b9b77d - wip: complete floating presentation handoff candidate`
+
+to:
+
+`b573d90 - docs: park floating eye pending Windows validation`
+
+Use the remote branch history deliberately.
+
+Do not assume the recovery tag itself points to the final parked commit.
+
+## Foreground-handoff candidate
+
+Recovered candidate work includes:
 
 - native `:: M X D` controls;
-- shared floating Eye / control displacement;
-- foreground restoration logic;
-- Dev Console removed from per-frame drag following.
+- shared floating Eye / maintenance displacement;
+- temporary native foreground ownership during maintenance interaction;
+- restoration of previous foreground afterward;
+- Dev Console removed from per-frame drag following;
+- Dev Console reposition after drag completion.
 
-Do not perform additional speculative Eye work in Codespaces.
+Live evidence already established that Elite input behaviour differs from an
+ordinary desktop window when Elite remains foreground.
 
-Reconsider when Windows and Elite Dangerous are available.
+Reopen this only with Windows and Elite available.
 
-Required live acceptance:
+## Separate z-order / topmost defect
 
-- full Windows solution build;
-- Eye remains genuinely click-through;
-- maintenance interaction does not leak into Elite;
-- Elite foreground returns immediately afterward;
-- `M`, `X` and `D` behave correctly;
-- Dev Console does not thrash during drag;
-- final Dev Console foreground policy is decided;
-- cockpit readability is evaluated before visual tuning.
+Commander observation:
 
-Do not reopen `DesktopChildSiteBridge` experiments unless new evidence points
-back to the Eye host itself.
+the Eye may remain alive but disappear behind other windows.
 
----
-
-# BIOLOGICAL PRESENTATION RESPONSIVENESS - DEFERRED / UNPROVEN
-
-Observation:
-
-The Commander felt that ScanOrganic process-ring updates and final biological
-resolution may be slower than previously.
-
-Evidence:
-
-- `CompositionEyeRenderer.cs` was unchanged from checkpoint `4227643`;
-- existing process pulse is approximately 1430 ms;
-- existing biological resolution choreography is approximately 2100 ms;
-- no request-delivery regression has been demonstrated.
-
-Reason for deferral:
-
-No proven defect.
-
-Reconsider when:
-
-a natural presentation/performance pass occurs.
-
-First instrument:
-
-journal observation
-    ->
-VisualRequest send
-    ->
-Eye pipe receive
-    ->
-renderer Apply
-
-before changing animation timings.
-
----
-# RETAINED EXOBIOLOGY / FIELD GUIDE PRESENTATION TUNING - ACCEPTED FOLLOW-UP
+Dragging it restores expected ordering.
 
 Status:
 
-**FUNCTIONALLY ACCEPTED / LIVE PRESENTATION DEFECTS BOUNDED**
+**UNRESOLVED**
 
-Established live findings:
+Do not silently conflate this with foreground input handoff.
 
-- Fresh / Dormant semantics are correct.
-- Dormant 1 / 3 is reasonably readable.
-- Dormant 2 / 3 blends too closely into the Eye's cyan mechanical language.
-- Live use also showed the Fresh biological ring is already cyan-adjacent against
-  a real Elite background.
-- Opacity-only tuning is therefore unlikely to be sufficient.
-- Reconsider biological semantic palette and local contrast / bloom while keeping
-  Fresh distinct from Dormant.
-- Do not use warning / critical colour language for ordinary dormancy.
+First reproduce and identify:
 
-FIELD GUIDE:
+- which HWND loses z-order;
+- owner relationship;
+- topmost state;
+- what drag changes that restores visibility.
 
-- 3 / 3 completion is functionally live accepted.
-- Stratum currently falls through to the generic upright / branching glyph.
-- Live Stratum morphology is low, broad and ground-hugging.
-- A dedicated Stratum glyph is therefore earned.
-- Remaining dedicated glyph catalogue work remains accepted.
+Do not solve this by globally forcing every ARGUS surface topmost unless evidence
+earns that behaviour.
 
-Timing:
+## Required live acceptance
 
-- the 3 / 3 semantic result is correct;
-- live perception places ARGUS glyph resolution roughly 3-4 seconds after Elite's
-  own completion notification;
-- investigate journal-ingestion latency and resolution choreography separately;
-- do not call correctness broken merely because timing is late.
+When this work resumes:
 
-Do not alter State, Knowledge, sample progression or freshness semantics to solve
-these presentation issues.
+- full Windows solution GIG;
+- Eye remains genuinely click-through;
+- maintenance interaction does not leak into Elite;
+- Elite foreground returns correctly;
+- `M`, `X`, `D` behave correctly;
+- drag works;
+- Dev Console does not thrash;
+- z-order defect is separately reproduced and fixed;
+- cockpit readability is evaluated before visual redesign.
 
 ---
 
-# GENERAL SURVEY WORLD KNOWLEDGE - ACCEPTED FOLLOW-UP
+# ACCEPTED FOLLOW-UP — BIOLOGICAL PRESENTATION RESPONSIVENESS
+
+Status:
+
+**DEFERRED / DEFECT NOT PROVEN**
+
+Earlier live perception suggested final 3 / 3 biological resolution could appear
+roughly 3–4 seconds after Elite's own notification.
+
+Correctness remains accepted.
+
+Do not change animation duration by feel.
+
+First instrument:
+
+journal Observation
+    ->
+semantic `VisualRequest` send
+    ->
+Eye pipe receive
+    ->
+renderer `Apply`
+
+Only change the layer demonstrated to own the latency.
+
+Do not change State, Knowledge, sample progression or freshness semantics to
+hide a presentation-timing problem.
+
+---
+
+# ACCEPTED FOLLOW-UP — PRE-DSS BIOLOGICAL RECOMMENDATION
+
+Status:
+
+**NOT IMPLEMENTED**
+
+ARGUS can derive bounded environmental biological possibility.
+
+That does not automatically justify:
+
+> worth checking out
+
+Possible future path:
+
+environmental opportunity
+    ->
+operational / Commander relevance
+    ->
+Judgement
+    ->
+recommendation or silence
+
+Recommendation remains behaviour.
+
+It is not telemetry truth.
+
+Do not equate:
+
+eligible biology
+    with
+valuable biology
+    with
+Commander priority.
+
+---
+
+# ACCEPTED FOLLOW-UP — FM-029 SURVEY MOMENTUM REFINEMENT
+
+Status:
+
+**ACCEPTED / NOT IMPLEMENTED**
+
+Live FM-029 behaviour was correct but conservative.
+
+Potential refinement:
+
+first noteworthy body
+    ->
+one contemporaneous acknowledgement may be earned
+
+second distinct comparable-or-better noteworthy body
+    ->
+may establish developing survey momentum once
+
+later equivalent bodies
+    ->
+normally silent
+
+materially stronger later body
+    ->
+may earn escalation
+
+system completion
+    ->
+speak only if the final picture adds meaning not already acknowledged
+
+Do not turn this into a body counter or chronological announcement queue.
+
+---
+
+# RANGE AUTONOMOUS COMMUNICATION
+
+Status:
+
+**CONTEXT IMPLEMENTED / AUTONOMOUS RANGE SPEECH NOT IMPLEMENTED**
+
+ARGUS can deterministically establish genetic sample-separation Context from
+fresh coherent evidence.
+
+That does not decide whether newly cleared separation deserves communication.
+
+Reconsider only after a bounded behavioural scenario determines:
+
+- whether `BecameReady` deserves attention;
+- whether visual acknowledgement is enough;
+- whether speech helps;
+- how repeat suppression / re-arm works;
+- whether active sampling context matters;
+- when silence is better.
+
+Do not put communication policy in `ExobiologySeparationResolver`.
+
+Context establishes circumstance.
+
+Judgement establishes significance.
+
+---
+
+# GENERAL SURVEY WORLD KNOWLEDGE
 
 Status:
 
 **BIOLOGICAL BRIDGE COMPLETE / BROADER SURVEY KNOWLEDGE NOT IMPLEMENTED**
 
-The biological FSS/DSS bridge is implemented, regression tested and live
-accepted.
+Do not reopen working biological FSS/DSS plumbing merely to support unrelated
+signal domains.
 
-Do not reopen that plumbing merely to add unrelated signal categories.
-
-Future survey Knowledge should preserve additional explicit Frontier evidence
-such as:
+Accepted future evidence categories include:
 
 - geological body signals;
-- other body/surface signal categories;
-- human/surface signal evidence;
-- ring/mining survey results;
-- non-body FSS signals including USS/distress-type observations;
-- NavBeacon/system survey evidence;
-- broader planet/ring/asteroid facts;
-- DSS mapping-action/performance facts including `ProbesUsed` and
-  `EfficiencyTarget`.
+- other explicit body / surface signal categories;
+- human / surface signals where Frontier supports them;
+- ring / mining survey results;
+- non-body FSS signals;
+- USS / distress-type evidence;
+- NavBeacon / system-survey evidence;
+- body / ring / asteroid semantics;
+- DSS mapping-performance facts.
 
-Live field breadcrumb - Notable Stellar Phenomena, 2026-08-11:
+Preserve scope:
 
-A real Elite Dangerous FSS session exposed explicit journal evidence:
+system facts
+    !=
+body / ring facts
+    !=
+non-body signal facts
+    !=
+Commander current location
+
+Do not stuff unrelated truth into `BiologicalSurveyKnowledge`.
+
+## Notable Stellar Phenomena field breadcrumb
+
+Live FSS evidence observed:
 
 `event = FSSSignalDiscovered`
 
@@ -457,157 +413,89 @@ A real Elite Dangerous FSS session exposed explicit journal evidence:
 
 `SignalName_Localised = Notable stellar phenomena`
 
-The corresponding FSS target represented a non-body system phenomenon rather
-than biological richness attached to a planet.
-
 This is a concrete future Explorer-facing Knowledge candidate.
-
-Potential future path:
-
-authoritative non-body FSS signal
-    ->
-system survey Knowledge
-    ->
-Context / Understanding
-    ->
-Judgement
-    ->
-optional concise curiosity acknowledgement
-
-Do not jump directly from the signal existing to dialogue.
 
 Before implementation:
 
-- research relevant `FSSSignalDiscovered` Codex / phenomenon variants;
-- establish how the signal should be identified and retained;
-- establish whether repeated sightings require restraint;
-- define a bounded Judgement scenario for when simple explorer curiosity is
-  appropriate.
+- research relevant Codex / phenomenon variants;
+- determine semantic identity;
+- determine persistence scope;
+- define duplicate / novelty handling;
+- define a bounded curiosity scenario.
 
-Do not infer from this signal alone:
+Do not infer from this event alone:
 
-- biological value;
 - rarity;
-- credit value;
+- value;
 - strategic priority;
 - Commander intent;
-- a requirement to visit the phenomenon.
+- a requirement to visit.
 
-Architectural constraints:
+Warehouse first.
 
-- do not put geological truth inside `BiologicalSurveyKnowledge`;
-- preserve `SystemAddress + BodyID` where body identity is established;
-- keep system-level, body/ring-level and non-body-signal facts distinct;
-- Knowledge existence does not automatically earn speech;
-- use Warehouse research before inventing telemetry plumbing;
-- reuse Frontier event/sidecar semantics already solved by mature Elite
-  projects when provenance and fit are established.
-
-DSS efficiency commentary is specifically NOT implemented.
-
-Before ARGUS judges:
-
-> efficiency bonus achieved
-
-verify the exact Elite rule from authoritative or sufficiently strong
-Warehouse evidence.
 ---
 
-# PRIORITY 1 - CODEX OCCURRENCE / ENVIRONMENT KNOWLEDGE
+# SPECIALIST EXOBIOLOGY OCCURRENCE / CODEX KNOWLEDGE
 
-Continue provenance-backed biological specialist research when it provides a
-concrete Commander capability.
+Status:
 
-Research topics include:
+**ACTIVE KNOWLEDGE FOUNDATION EXISTS / FURTHER EXPANSION EARNED PER CAPABILITY**
 
-- atmosphere requirements;
+Current occurrence knowledge is intentionally partial.
+
+Continue provenance-backed research where it supports a concrete Commander
+capability.
+
+Potential dimensions include:
+
+- atmosphere;
 - body class;
 - gravity;
-- body SurfaceTemperature;
+- `SurfaceTemperature`;
 - volcanism;
-- stellar / nebular / regional restrictions;
+- stellar restrictions;
+- nebular / regional restrictions;
 - species narrowing;
 - variant narrowing;
-- colony separation discrepancies;
-- values;
+- colony separation;
 - terrain-search heuristics;
+- value;
 - provenance;
 - confidence;
 - disagreement notes.
 
-Required rule:
+Required epistemic rule:
 
 environment matches
     !=
 organism confirmed present
 
-Fresh field evidence shows HUD temperature and journal body
-`SurfaceTemperature` must not be treated as interchangeable without evidence.
+Do not silently treat HUD temperature and journal `SurfaceTemperature` as
+interchangeable evidence.
 
-Radicoida colony separation remains Unknown.
+Radicoida colony-separation distance remains Unknown unless authoritative /
+strong newer evidence establishes it.
 
-Do not invent a value.
-
----
-
-# BIOLOGICAL GLYPH CATALOGUE - ACCEPTED FOLLOW-UP
-
-FIELD GUIDE foundation exists and stable upstream biological identity now makes
-completion of the visual catalogue a concrete presentation gain.
-
-Accepted dedicated active Composition glyphs currently include:
-
-- Bacterium;
-- Aleoida;
-- Cactoida;
-- Clypeus;
-- Electricae;
-- Fonticulua.
-
-Dedicated morphology remains outstanding for:
-
-- Concha;
-- Frutexa;
-- Fumerola;
-- Fungoida;
-- Osseus;
-- Recepta;
-- Stratum;
-- Tubus;
-- Tussock;
-- Radicoida.
-
-Generic fallback remains valid until a dedicated glyph is accepted.
-
-Commander-supplied morphology research aid:
-
-`https://elite-dangerous.fandom.com/wiki/Category:Species`
-
-The page/images are a design research reference.
-
-They are not automatically authoritative telemetry or permission to copy
-copyrighted artwork.
-
-Design abstract ARGUS instrument glyphs from stable organism morphology rather
-than reproducing source imagery.
-
-Reconsider/order this work during the next earned FIELD GUIDE / Presentation
-closure pass.
+Unknown is better than an invented number.
 
 ---
 
-# EXOBIOLOGY EXPEDITION MEMORY - FUTURE
+# EXOBIOLOGY EXPEDITION MEMORY
 
-Potential future capability:
+Status:
 
-- what bodies have been surveyed;
-- what biological genera were confirmed;
-- what was completed;
-- what was sold;
-- what remains unresolved;
+**FUTURE**
+
+Potential gain:
+
+- bodies surveyed;
+- genera confirmed;
+- completed specimens;
+- sold biological data;
+- unresolved survey work;
 - what ARGUS and the Commander actually discovered together.
 
-Keep separate:
+Required distinction:
 
 Commander lifetime history
     !=
@@ -615,208 +503,15 @@ current expedition
     !=
 ARGUS shared history
 
-Do not create generic Memory merely because historical journals exist.
+Historical Frontier evidence existing before ARGUS does not become shared
+experience merely because ARGUS can read it later.
 
-Reconsider when retained history improves Context, Judgement or companionship.
-
----
-
-# CAPABILITY-AWARE SHIP GUIDANCE - FUTURE BREADCRUMB
-
-The current field session exposed a useful future Commander-facing capability:
-
-ARGUS may eventually compare the Commander's actual activity style, ship,
-loadout, credits and known constraints and judge whether an upgrade provides a
-real capability gain.
-
-Example distinction:
-
-long-range transit explorer
-    !=
-dense local survey / exobiology explorer
-
-Potential evidence includes legitimate `Loadout` snapshots and other
-authoritative Commander State.
-
-Do not implement this as a generic ship-tier chatbot.
-
-Reconsider when ARGUS has a bounded trustworthy ship-capability projection and
-Judgement can explain why a recommendation fits the Commander's actual activity.
+Reconsider when durable survey history improves Context, Judgement or
+companionship enough to earn persistence.
 
 ---
-# SYSTEM BIOLOGICAL SURVEY ARC - FM-028-030 LIVE ACCEPTED
 
-Status:
-
-**FM-023 LIVE ACCEPTED / FM-024-027 REGRESSION COVERED /
-FM-028-030 IMPLEMENTED / REGRESSION TESTED / LIVE ELITE ACCEPTED**
-
-Relevant checkpoints:
-
-`04f3d4c - feat: add biological curiosity session restraint`
-
-`e0b8f9d - feat: wire deferred biological curiosity reconsideration`
-
-`5b2ba6b - docs: define biological survey arc judgement scenarios`
-
-`e59e86f - feat: judge biological body discoveries during FSS`
-
-## Established baseline
-
-Completed capability includes:
-
-- semantic novelty for body survey evidence;
-- body-level biological Knowledge from `FSSBodySignals`;
-- system completion Knowledge from `FSSAllBodiesFound`;
-- startup recovery of system survey Knowledge;
-- body-level `BiologicalSurveyUpdateUnderstanding`;
-- completed-system `SystemBiologicalSurveyUnderstanding`;
-- duplicate/stale semantic suppression;
-- body-scope preservation;
-- shared biological-curiosity grading;
-- Routine / Noteworthy autonomous significance;
-- Commander availability handling;
-- Core-owned attention arbitration;
-- Safety / ShipCondition precedence;
-- deterministic bounded biological Expression;
-- process-local acknowledgement restraint;
-- at most one strongest unacknowledged deferred curiosity candidate;
-- later reconsideration through the existing cognition cadence;
-- Mission Control runtime orchestration without cognition ownership.
-
-Current biological behavioural tuning remains:
-
-- 1-2 signals -> Sparse / Routine;
-- 3-5 -> Interesting / Noteworthy;
-- 6-11 -> Strong / Noteworthy;
-- 12+ -> highest current curiosity band / Noteworthy.
-
-Counts from separate bodies are never summed to manufacture biological richness.
-
-## FM-028 - timely body discovery
-
-Status:
-
-**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED /
-CROSS-BUILD VERIFIED / LIVE ELITE ACCEPTED**
-
-ARGUS can now submit fresh noteworthy body-level biological Understanding to
-autonomous Judgement before the system survey completes.
-
-`FSSAllBodiesFound` is not required for this body-level cognition.
-
-Current arbitration:
-
-    established autonomous attention
-        ->
-    one fresh body-level biological Understanding
-        ->
-    one fresh completed-system biological Understanding
-        ->
-    retained biological curiosity
-
-Safety and ShipCondition retain precedence.
-
-Mission Control supplies already-resolved Understanding.
-
-It does not own biological significance or communication policy.
-
-Automated checkpoint evidence:
-
-- Core regression suite: **320 / 320 GREEN / GIG**;
-- Mission Control Windows-targeted Codespaces cross-build:
-  **GREEN / GIG**.
-
-Live Windows / Elite acceptance completed on 2026-08-11.
-
-Natural field evidence showed a five-signal biological body reaching autonomous
-Judgement and communication before `FSSAllBodiesFound`.
-
-FM-028 therefore no longer has a live-acceptance gate.
-
-## FM-029 - developing survey restraint
-
-Status:
-
-**REGRESSION PROVEN / LIVE ELITE ACCEPTED**
-
-Goal:
-
-Prove that the new timely body-level path behaves like a crewmate following a
-developing survey rather than a body-by-body narrator.
-
-Required behaviour:
-
-- equal or weaker already-acknowledged curiosity -> Observe / silence;
-- materially stronger unacknowledged body -> may Communicate;
-- stronger result while Commander availability is Limited -> Defer through the
-  existing restraint contract;
-- different BodyID, name or raw count inside the same curiosity band does not
-  reset conversational novelty;
-- authoritative Knowledge for every body is retained regardless of silence.
-
-Implementation result:
-
-The existing `BiologicalCuriosityRestraint` was tested through the FM-028
-body-level path and already expressed the required FM-029 restraint.
-
-No additional production state, queue, cooldown or survey manager was required.
-
-Live field evidence then confirmed a later separate five-signal body was
-understood but resolved `Observe / Communicate=False`.
-
-## FM-030 - completed survey resolves the earlier arc
-
-Status:
-
-**IMPLEMENTED / REGRESSION TESTED / LIVE ELITE ACCEPTED**
-
-Goal:
-
-Allow completed-system Understanding to be interpreted in relation to what
-ARGUS already noticed while the survey was developing.
-
-Required distinction:
-
-    new completed-system Knowledge
-        !=
-    automatically new conversational meaning
-
-Completion must not simply replay already-acknowledged body curiosity.
-
-A closing observation is earned only when completion adds bounded,
-conversationally meaningful information.
-
-Do not solve FM-030 by:
-
-- suppressing every system completion unconditionally;
-- replaying the strongest body because completion occurred;
-- creating a chronological FSS announcement history;
-- moving this policy into telemetry or Mission Control;
-- inventing rarity, value, Commander intent or strategic priority.
-
-## Existing opportunistic evidence
-
-FM-023 remains live accepted.
-
-FM-024 through FM-027 remain deterministic regression coverage and
-opportunistic future field evidence.
-
-Natural Strong and 12+ examples remain opportunistic.
-
-No artificial long-distance exploration is required merely to satisfy a test
-matrix.
-
-Still separately earned:
-
-- Commander-intent relevance;
-- recommendations or body prioritisation;
-- conversational dry commentary for Sparse;
-- durable expedition / relationship Memory;
-- FM-006 direct Commander-request revision.
-
-Do not reopen solved FSS telemetry plumbing to deepen this Judgement work.
-# COMMANDER EXPERIENCE LEDGER / PATTERN MEMORY - FUTURE
+# COMMANDER EXPERIENCE LEDGER / PATTERN MEMORY
 
 Status:
 
@@ -824,119 +519,34 @@ Status:
 
 Purpose:
 
-Give ARGUS durable empirical awareness of the Commander's career, shared
-history, habits, recurring patterns and meaningful milestones so future
-Understanding and Judgement can draw on experience accumulated over long
-periods of flying together.
+allow accumulated experience to improve future Understanding and Judgement
+without turning ARGUS into a statistics dashboard.
 
-This is not intended to become a vocal statistics dashboard.
+Evidence scopes must remain distinct:
 
-The value is:
-
-past experience
-    ->
-better future Understanding
-    ->
-better Judgement
-    ->
-more natural familiarity, restraint, humour and companionship
-
-## Evidence scopes must remain distinct
-
-ARGUS must distinguish:
-
-Frontier authoritative lifetime statistics
+Frontier lifetime statistics
     !=
-events ARGUS has personally observed
+ARGUS-observed events
     !=
-shared history accumulated while ARGUS and the Commander flew together
+shared ARGUS/Commander history
 
-Example:
+Potential retained measures include, when they pass the Gain Test:
 
-Frontier may establish a lifetime number of systems visited.
-
-ARGUS may separately know how many systems have been visited since his own
-records began.
-
-Do not silently describe ARGUS-observed history as the Commander's complete
-lifetime career.
-
-## Experience Ledger
-
-Potential durable metrics include facts such as:
-
-- light-years jumped while ARGUS has records;
+- light-years observed while ARGUS has records;
 - systems visited;
-- Earth-like worlds discovered where authoritative survey evidence supports it;
-- first discoveries / first maps where supported;
+- exploration milestones;
 - first footfalls;
-- biological discoveries and completed sampling;
-- heat-warning occurrences;
-- sustained/persistent thermal episodes;
+- biological discoveries / completions;
+- thermal episodes;
 - hull-damage occurrences;
 - deaths / rebuys where appropriate;
-- DSS efficiency successes once the exact mechanic is verified;
-- other future metrics that pass the Gain Test.
-
-Do not collect metrics merely because they are countable.
-
-A retained metric must improve future Understanding, Judgement, continuity,
-relationship or Commander experience.
-
-## Commander Pattern Memory
-
-Longitudinal evidence may allow ARGUS to recognise recurring behaviour.
-
-Examples:
-
-repeated heat warnings
-    +
-fuel-scooping Context
-    ->
-possible recurring fuel-scoop heat pattern
-
-repeated hull damage
-    ->
-frequent hull-damage pattern
-
-Hull damage alone does NOT prove:
-
-> the Commander crashed
-
-A stronger interpretation such as poor driving / landing requires evidence that
-actually establishes the relevant context.
-
-Related data is not interchangeable data.
-
-## Suggested bounded record shape
-
-Do not create an unlimited raw analytics warehouse by default.
-
-A useful pattern record may preserve concepts such as:
-
-Metric
-TotalObserved
-FirstObservedAt
-LastObservedAt
-RecentOccurrences
-RelevantContextCounts
-NotableMaximumOrStreak
-LastPatternAcknowledgedAt
-RecordingScope / provenance
-
-Keep only enough recent occurrence evidence to recognise meaningful frequency,
-change or recurrence.
-
-Older detail may collapse into durable aggregates when no capability requires
-the individual records.
-
-## Understanding before Judgement
+- DSS-efficiency outcomes after that mechanic is correctly implemented.
 
 Counters must never directly trigger dialogue.
 
 Required path:
 
-authoritative observations / State / Knowledge
+authoritative evidence
     ->
 Experience Ledger / Pattern Memory
     ->
@@ -946,106 +556,67 @@ Judgement
     ->
 Expression
 
-Examples of possible Understanding:
+Possible future pattern meanings include:
 
 - recurring fuel-scoop overheating;
 - unusually frequent recent hull damage;
-- a long period without a previously common thermal mistake;
-- a shared exploration milestone;
-- meaningful improvement or deterioration in an established pattern.
-
-Judgement must still decide whether the pattern deserves:
-
-- silence;
-- acknowledgement;
-- advice;
-- humour;
-- concern;
-- a milestone observation.
-
-## Habituation and conversational freshness
-
-ARGUS should remember that he has already acknowledged a recurring pattern.
-
-The same habit continuing should usually produce silence.
-
-A later acknowledgement should require something meaningfully new, such as:
-
-- escalation;
-- a notable milestone;
-- substantial time since the previous acknowledgement;
-- a changed context;
 - meaningful improvement;
-- recurrence after a long absence.
+- recurrence after long absence;
+- shared exploration milestones.
 
-This allows ARGUS to notice both:
+Habituation matters.
 
-> You keep doing this.
+ARGUS must remember not only the pattern but whether he has already acknowledged
+it.
 
-and eventually:
-
-> You haven't done that in a while.
-
-without becoming a repetitive notification system.
-
-## Expression boundary
-
-Pattern Memory and Judgement establish the semantic reason for communication.
-
-A future generative Expression layer may provide fresh wording and personality.
-
-The model must not invent:
-
-- the pattern;
-- its frequency;
-- its context;
-- its significance;
-- the Commander's history.
-
-Brain first.
-
-Model last.
-
-## Relationship to existing research
-
-SCAVENGER career/lifetime-awareness and milestone research are supporting
-breadcrumbs for this capability.
-
-Frontier `Statistics` may provide authoritative lifetime snapshots for selected
-metrics.
-
-ARGUS-owned observations may provide additional lower-level or seemingly
-"unimportant" events that Frontier does not retain but which become valuable to
-shared history and behavioural pattern recognition.
-
-## Reconsider for implementation when
-
-Long-term Memory work becomes an active engineering priority and at least one
+Reconsider when Memory becomes an active strategic priority and at least one
 bounded Commander-facing scenario earns the storage model.
-
-Strong first candidates include:
-
-- recurring fuel-scoop heat behaviour;
-- shared exploration milestones;
-- repeated thermal behaviour with improvement recognition.
-
-Do not begin implementation while the retained-exobiology freshness Windows /
-Elite acceptance gate remains open.
 
 ---
 
-# ELITE DANGEROUS OPERATIONS - RESEARCH PIN
+# CAPABILITY-AWARE SHIP GUIDANCE
 
 Status:
 
-**NOT IMPLEMENTED**
+**FUTURE BREADCRUMB**
 
-First action remains an observability survey of a real Operation.
+Potential future capability:
 
-Determine legitimate evidence for:
+judge whether a ship/loadout upgrade creates a real gain for the Commander's
+actual activity rather than acting like a generic ship-tier chatbot.
+
+Example:
+
+long-range transit explorer
+    !=
+dense local exobiology survey explorer
+
+Potential evidence may include:
+
+- authoritative `Loadout`;
+- known ship capability;
+- current activity;
+- credits / constraints where legitimately established.
+
+Reconsider only after ARGUS owns a bounded trustworthy capability projection and
+Judgement can explain why the recommendation fits the Commander.
+
+---
+
+# ELITE DANGEROUS OPERATIONS
+
+Status:
+
+**RESEARCH PIN / NOT IMPLEMENTED**
+
+First action:
+
+perform an observability survey of a real Operation.
+
+Establish legitimate evidence for:
 
 - acceptance;
-- Runner / instance lifecycle;
+- Runner / instance;
 - stages;
 - objectives;
 - deployment;
@@ -1053,50 +624,61 @@ Determine legitimate evidence for:
 - completion / failure;
 - rewards.
 
-Also determine whether Operation death / redeployment changes assumptions around
-existing `Died` / `Resurrect` handling.
+Determine whether Operation death / redeployment changes assumptions around
+existing death/reconstruction handling.
 
-Target contextual operational awareness and Judgement.
+Target contextual operational awareness.
 
 Do not build a walkthrough narrator.
 
 ---
 
-# RHINO / SURFACE MINING - RESEARCH PIN
+# RHINO / SURFACE MINING
 
 Status:
 
-**NOT IMPLEMENTED**
+**RESEARCH PIN / NOT IMPLEMENTED**
 
-Await reproducible gameplay evidence.
+Await reproducible legitimate gameplay evidence.
 
-Capture legitimate journal / Status / sidecar telemetry before designing the
-capability.
+Capture actual:
 
-Do not infer a mining architecture from assumptions.
+- journal;
+- Status;
+- sidecar;
+
+evidence before designing capability architecture.
+
+Do not infer a mining system from assumptions.
 
 ---
 
-# NAVROUTE - DEFERRED
+# NAVROUTE
 
 Status:
 
 **RESEARCH EXISTS / NOT IMPLEMENTED**
 
-Reason:
+Mature plumbing existing does not itself create an ARGUS capability.
 
-Availability of mature plumbing does not itself create an ARGUS capability.
+Reconsider when route awareness provides a concrete gain to:
 
-Reconsider when route awareness produces a concrete gain to Understanding,
-Judgement, Memory or Commander experience.
+- Understanding;
+- Judgement;
+- Memory;
+- Commander experience.
 
-When earned, adapt mature NavRoute schema knowledge instead of rediscovering it.
+When earned, adapt proven schema/plumbing rather than rediscovering it.
 
 ---
 
-# BROAD VOICE - DEFERRED
+# BROAD VOICE
 
-Development speech output is live proven.
+Status:
+
+**DEFERRED**
+
+Development speech output is proven downstream machinery.
 
 Still deferred:
 
@@ -1114,26 +696,42 @@ Reason:
 
 deeper Understanding and Judgement remain the strategic priority.
 
-Voice must stay downstream of ARGUS-owned cognition.
+Voice must remain downstream of ARGUS-owned cognition.
+
+A language model may express ARGUS.
+
+It must not become ARGUS.
 
 ---
 
-# NEW EYES FOLLOW-ONS - DEFERRED
+# RENDERER / NEW EYES FOLLOW-ONS
 
-The Composition sidecar remains the accepted presentation renderer.
+Status:
 
-Do not add without an earned need:
+**DEFERRED UNLESS EARNED**
+
+The Microsoft Composition sidecar remains the current accepted active renderer.
+
+Do not manufacture infrastructure merely because it would look architecturally
+complete.
+
+Do not add without a concrete need:
 
 - universal renderer abstraction;
-- two-way acknowledgement protocol;
-- elaborate packaging;
-- global topmost behaviour;
-- another rendering framework;
+- two-way ACK protocol;
+- giant IPC framework;
+- elaborate packaging framework;
+- another rendering rewrite;
+- global topmost policy;
 - Mission Control cognition ownership.
 
-The confirmed broken-pipe shutdown defect is not speculative architecture.
+The current source already contains bounded broken-pipe / renderer-disappearance
+handling.
 
-It is an earned bounded reliability fix and is therefore Priority 0B.
+Do not leave the old broken-pipe fix listed as active work.
+
+The known Floating Eye z-order defect is a concrete future defect and should be
+investigated when Floating Eye work intentionally resumes.
 
 ---
 
@@ -1142,12 +740,12 @@ It is an earned bounded reliability fix and is therefore Priority 0B.
 For every proposed capability ask:
 
 1. What does the Commander gain?
-2. What evidence exists?
+2. What legitimate evidence exists?
 3. Who owns the truth?
 4. Is this State, Knowledge, Context, Understanding, Judgement, Expression or
    Presentation?
-5. Has somebody already solved the plumbing?
-6. Does new complexity pass the Gain Test?
+5. Has mature Elite tooling already solved the plumbing?
+6. Does the complexity pass the Gain Test?
 
 Truth outranks fluency.
 
@@ -1156,3 +754,7 @@ Unknown outranks invention.
 Capability never automatically grants authority.
 
 The Commander remains the protagonist.
+
+Brain first.
+
+Model last.

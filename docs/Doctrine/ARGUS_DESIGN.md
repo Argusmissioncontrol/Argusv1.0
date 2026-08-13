@@ -548,21 +548,23 @@ It does not become a second source of truth.
 # Retained Exobiology Freshness
 
 The Eye may distinguish remembered unresolved exobiology progress from freshly
-confirmed sampling activity without changing the underlying retained stage.
+confirmed sampling activity without changing authoritative progress.
 
-Live field acceptance established the visual language:
+Current accepted Composition visual language:
 
 Fresh retained progress
     ->
+active biological process rings
+    +
 normal biological-green semantic energy
 
 Dormant retained progress
     ->
-same retained stage geometry
+active biological process rings off
     +
-subdued biological-green energy
+dedicated quiet biological-memory lanes
     +
-cyan mechanical structure becomes visually dominant
+remembered 1 / 3 or 2 / 3 stage remains legible
 
 Dormant does not mean:
 
@@ -571,18 +573,21 @@ Dormant does not mean:
 - current Biological Sampling Activity;
 - authoritative exobiology Knowledge changed.
 
-It means the unresolved progress remains remembered while no sufficiently fresh
-process-local `ScanOrganic` evidence confirms active sampling.
+Dormant means ARGUS still remembers unfinished progress while no sufficiently
+fresh process-local `ScanOrganic` evidence proves the sampling process is
+currently active.
 
-A later valid sampling event may restore Fresh presentation immediately.
+A later valid fresh sampling event may restore active process presentation
+immediately.
 
-The stage geometry communicates remembered progress.
+The authoritative retained stage does not change merely because its
+presentation becomes Dormant.
 
-Energy intensity communicates freshness.
+The dedicated dormant-memory-lane treatment was live accepted after the earlier
+multi-ring readability problem was corrected.
 
-Presentation must never rewrite State or Knowledge merely to make this
-distinction visually convenient.
-
+Presentation must never rewrite State or Knowledge merely to make freshness
+easier to display.
 ---
 
 # Visual Design Test
@@ -1059,8 +1064,8 @@ The renderer must not obtain authority by directly interpreting raw telemetry.
 
 ## Migration Rule
 
-Do not port old renderer mechanics simply because the previous implementation
-used them.
+Do not port old renderer mechanics simply because a previous implementation used
+them.
 
 Preserve:
 
@@ -1069,16 +1074,23 @@ Preserve:
 - timing character;
 - behavioural meaning.
 
-A replacement Eye should first prove a bounded accepted slice.
+The Microsoft Composition renderer has passed the bounded migration gate and is
+the active canonical Eye renderer.
 
-The current WPF implementation remains the canonical visual reference until the
-replacement proves both:
+The legacy WPF Eye remains useful as:
 
-1. visual / semantic parity;
-2. materially superior live smoothness.
+- visual reference evidence;
+- historical implementation evidence;
+- rollback/reference material.
+
+It is not the active production Eye.
+
+A future renderer change must itself earn implementation through a concrete
+capability, reliability or experience gain.
+
+Replacing rendering machinery must not change who ARGUS is.
 
 A renderer migration succeeds only if the Commander still recognises ARGUS.
-
 <!-- CANONICAL_COMPOSITION_EYE -->
 
 ---
@@ -1164,40 +1176,85 @@ Structural hierarchy and semantic dominance are intentional.
 
 ---
 
-# Retained Exobiology / FIELD GUIDE Field Tuning — 2026-08-10
+# Retained Exobiology / FIELD GUIDE Field Tuning - Reconciled 2026-08-13
 
-Later live Elite comparison refined the accepted Fresh / Dormant presentation
-finding.
+The original 2026-08-10 live field pass identified two real presentation
+problems:
 
-Dormant 1 / 3 remains reasonably legible.
+1. Dormant 2 / 3 biological progress blended too closely with cyan Eye
+   machinery.
+2. Stratum fell through to a generic biological glyph that communicated the
+   wrong morphology.
 
-Dormant 2 / 3 is less successful.
+Both implementation gaps have since been closed.
 
-Two retained dormant rings visually blend too closely with the Eye's cyan
-mechanical structure and can read as generally cyan rather than immediately
-communicating remembered biological progress.
+## Dormant readability
 
-Therefore:
+Checkpoint:
 
-- the Fresh / Dormant semantic distinction remains accepted
-- retained stage geometry remains accepted
-- freshness remains Context / presentation tuning
-- authoritative progress must not change
-- Dormant 2 / 3 visual separation requires a future presentation-only tuning
-  pass
+`800d834 - feat: distinguish dormant biological progress visually`
 
-The goal is stronger at-a-glance distinction without making Dormant appear
-Fresh.
+The Composition renderer now separates remembered Dormant progress from active
+sampling presentation.
 
-Live use also showed that the current Stratum visual treatment needs additional
-tuning before it should be regarded as final accepted dedicated morphology.
+Active biological process rings remain off while Dormant.
 
-Stratum should be revisited during the next earned FIELD GUIDE / biological
-glyph pass.
+Dedicated quiet biological-memory lanes retain the unfinished stage.
 
-Do not copy organism artwork literally.
+Commander live acceptance confirmed the resulting readability.
+
+Status:
+
+**IMPLEMENTED / LIVE ACCEPTED**
+
+Do not reopen the previous low-energy multi-ring treatment without new field
+evidence that the current design fails.
+
+## FIELD GUIDE genus catalogue
+
+Checkpoint:
+
+`5a4614c - feat: complete biological field guide glyph catalogue`
+
+The active Composition FIELD GUIDE now owns dedicated glyphs for the currently
+recognised Odyssey genera:
+
+- Aleoida;
+- Bacterium;
+- Cactoida;
+- Clypeus;
+- Concha;
+- Electricae;
+- Fonticulua;
+- Frutexa;
+- Fumerola;
+- Fungoida;
+- Osseus;
+- Recepta;
+- Stratum;
+- Tubus;
+- Tussock;
+- Radicoida.
+
+Stratum therefore no longer falls through to the previous generic upright /
+branching morphology.
+
+Generic biological fallback remains valid for genuinely Unknown or unsupported
+biological identity.
+
+The catalogue is complete at the current implementation checkpoint.
+
+Future morphology refinement is not forbidden.
+
+Completed glyph work should only be reopened when new live evidence shows a
+concrete communication or readability failure.
+
+The design law remains:
+
+> Do not copy organism artwork literally.
 
 Preserve ARGUS's abstract instrument language.
 
-Generic biological fallback remains valid until dedicated morphology is
-accepted.
+Meaning before motion.
+
+Truth before decoration.
