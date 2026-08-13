@@ -1,4 +1,4 @@
-﻿using Argus.MissionControl.Models;
+using Argus.MissionControl.Models;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
@@ -1095,6 +1095,15 @@ _eliteStatusReader.ReadCurrent();
             dssEfficiencyUpdates =
                 DiagnoseFreshDssEfficiency(
                     observations);
+
+        // FM-036:
+        //
+        // Fresh non-body FSS signal evidence is understood by Core and
+        // exposed for diagnostics only. Recognition does not claim
+        // autonomous attention or communication.
+
+        DiagnoseFreshFssSignals(
+            observations);
 
         IReadOnlyList<SystemBiologicalSurveyUnderstanding>
             systemBiologicalSurveyUpdates =
