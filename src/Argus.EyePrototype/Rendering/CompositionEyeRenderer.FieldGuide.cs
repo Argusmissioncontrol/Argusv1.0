@@ -78,6 +78,8 @@ public sealed partial class CompositionEyeRenderer
         _fonticuluaGlyph =
             CreateFonticuluaGlyph();
 
+        BuildFieldGuideCatalogueGlyphs();
+
 
         _genericBiologicalGlyph =
             CreateGenericBiologicalProofGlyph();
@@ -1135,6 +1137,8 @@ public sealed partial class CompositionEyeRenderer
 
         HideFieldGuideGlyph(
             _fonticuluaGlyph);
+        HideFieldGuideCatalogueGlyphs();
+
 
         HideFieldGuideGlyph(
             _genericBiologicalGlyph);
@@ -1162,7 +1166,7 @@ public sealed partial class CompositionEyeRenderer
                     _fonticuluaGlyph,
 
                 _ =>
-                    _genericBiologicalGlyph
+                    ResolveFieldGuideCatalogueGlyph(symbol)
             };
 
 

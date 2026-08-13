@@ -35,6 +35,27 @@ public partial class App :
         }
 
 
+        if (
+            HasArgument(
+                "--field-guide-preview"))
+        {
+            _window =
+                new MainWindow(
+                    null);
+
+
+            // Explicit development catalogue preview.
+            //
+            // Do not apply the production overlay configuration here:
+            // that path deliberately hides the window until Mission
+            // Control supplies presentation bounds and visibility.
+
+            _window.Activate();
+
+            return;
+        }
+
+
         string? pipeName =
             ReadArgument(
                 "--pipe");

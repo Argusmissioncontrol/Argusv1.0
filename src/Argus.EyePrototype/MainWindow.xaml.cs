@@ -207,6 +207,34 @@ public sealed partial class MainWindow :
         _eyeReady =
             true;
 
+        foreach (
+            string argument
+            in System.Environment.GetCommandLineArgs())
+        {
+            if (
+                string.Equals(
+                    argument,
+                    "--field-guide-preview",
+                    System.StringComparison.OrdinalIgnoreCase))
+            {
+                Title =
+                    "ARGUS FIELD GUIDE // STARTING";
+
+                await _eye
+                    .PlayFieldGuideCataloguePreviewAsync(
+                        status =>
+                        {
+                            Title =
+                                $"ARGUS FIELD GUIDE // {status}";
+                        });
+
+                Title =
+                    "ARGUS FIELD GUIDE // COMPLETE";
+
+                break;
+            }
+        }
+
 
         if (
             _pendingRetainedProgress
