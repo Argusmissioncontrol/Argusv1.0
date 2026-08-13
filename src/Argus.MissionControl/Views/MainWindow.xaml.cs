@@ -347,11 +347,15 @@ new();
         PositionOverlayControls();
         _overlayControls.Show();
 
-        if (PrototypeMode)
-        {
-            JournalPathText.Visibility = Visibility.Collapsed;
-            CommanderBriefingPanel.Visibility = Visibility.Collapsed;
-        }
+        JournalPathText.Visibility =
+            PrototypeMode
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+
+        CommanderBriefingPanel.Visibility =
+            PrototypeMode
+                ? Visibility.Collapsed
+                : Visibility.Visible;
 
         await RunStartupEyeSequenceAsync();
     }

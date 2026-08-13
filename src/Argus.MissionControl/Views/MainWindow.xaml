@@ -176,6 +176,7 @@
                 <TextBlock
                     Grid.Row="1"
                     x:Name="JournalPathText"
+                    Visibility="Collapsed"
                     FontSize="11"
                     Opacity="0.48"
                     TextAlignment="Center"
@@ -187,7 +188,8 @@
 
                 <controls:CommanderBriefingControl
                     Grid.Row="2"
-                    x:Name="CommanderBriefingPanel"/>
+                    x:Name="CommanderBriefingPanel"
+                    Visibility="Collapsed"/>
 
 
             </Grid>
