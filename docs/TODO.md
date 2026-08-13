@@ -24,132 +24,70 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current implementation checkpoint:
+Current proven cognition implementation checkpoint:
 
 `a88da74 - feat: understand DSS mapping efficiency patterns`
 
-Current Core regression baseline:
+Current continuity baseline before final live reconciliation:
 
-**460 / 460 GREEN / GIG**
+`998dd68 - docs: hand off DSS efficiency for live acceptance`
+
+FM-033 / FM-034 / FM-035 are now live accepted.
+
+DSS probe-efficiency implementation and acceptance therefore leave the active
+backlog.
 
 Current accepted order:
 
 DSS live acceptance
     ->
-continuity reconciliation of live evidence
+COMPLETE
     ->
-Floating Eye native-maintenance / foreground handoff
-    +
-z-order defect
+deliberate decision on reopening parked Floating Eye native-maintenance /
+foreground-handoff work
     ->
 next cognition capability chosen from accepted evidence
 
-DSS implementation itself is complete at the current checkpoint.
-
-Do not leave "implement DSS efficiency" in the active queue.
-
-The active DSS obligation is now live acceptance of the already-implemented
-FM-033 / FM-034 / FM-035 production path.
-
-Dormant biological readability remains complete.
-
-The dedicated FIELD GUIDE genus catalogue remains complete.
+Do not reopen completed DSS mapping-performance cognition merely to add chatter,
+lifetime statistics or persistent streak Memory.
 
 ---
-# PRIORITY 0 — DSS PROBE-EFFICIENCY LIVE ACCEPTANCE
+# PRIORITY 0 — FLOATING EYE HANDOFF DECISION
 
 Status:
 
-**IMPLEMENTED / RUNTIME WIRED / 460 TESTS GIG / MISSION CONTROL BUILD GIG /
-LIVE ACCEPTANCE PENDING**
+**PARKED EXPERIMENT EXISTS / REOPEN DECISION REQUIRED**
 
-Implementation checkpoint:
+Parked branch:
 
-`a88da74 - feat: understand DSS mapping efficiency patterns`
+`experiment/eye-attached-host-probe`
 
-## Implemented semantic contract
+Parked checkpoint:
 
-For an applicable positive target:
+`b573d90`
 
-`ProbesUsed <= EfficiencyTarget`
-    ->
-Achieved
+Pinned recovery tag:
 
-`ProbesUsed > EfficiencyTarget`
-    ->
-Missed
+`checkpoint/floating-eye-handoff-2026-08-11`
 
-ARGUS derives:
+DSS probe-efficiency cognition no longer blocks this item.
 
-`Margin = EfficiencyTarget - ProbesUsed`
+At the next session start, deliberately decide whether to resume the parked Eye
+foreground-handoff / maintenance-host acceptance work or explicitly reorder the
+backlog.
 
-A non-positive efficiency target becomes `NotApplicable`.
+Do not merge or rewrite the parked experiment merely because it is next in the
+previously accepted order.
 
-Incomplete or malformed required performance evidence remains `Unknown`.
+Inspect its actual repository state first.
 
-Mapping performance remains separate from biological opportunity.
+Known separate Floating Eye defect remains:
 
-## Implemented short-term Context
+the animated floating Eye may slip behind other windows until drag interaction
+restores ordering.
 
-Applicable achievements are tracked during the current ARGUS process.
-
-The third consecutive achievement creates:
-
-`StreakEstablished`
-
-Subsequent ordinary achievements continue the count without repeating the same
-noteworthy meaning.
-
-An applicable miss after an established streak creates:
-
-`StreakBroken`
-
-and resets the active streak.
-
-Unknown and NotApplicable evidence do not advance or break the streak.
-
-This is process-local Context.
-
-It is not durable Pattern Memory.
-
-## Implemented Judgement restraint
-
-An isolated ordinary DSS achievement or miss does not claim autonomous
-attention.
-
-Only a newly established streak or newly broken established streak currently
-creates noteworthy DSS Environment meaning.
-
-Existing stronger current cognition keeps precedence.
-
-Safety and ShipCondition attention remain sovereign.
-
-## Remaining acceptance work
-
-Use real Elite Dangerous DSS activity to verify:
-
-- fresh `SAAScanComplete` reaches the production resolver;
-- Dev Console diagnostics expose the correct semantic interpretation;
-- ordinary results remain silent;
-- the third consecutive applicable achievement establishes the streak once;
-- later equivalent successes remain silent;
-- the first applicable miss after an established streak creates the broken-streak
-  meaning once;
-- process restart does not reconstruct a historical streak from old journals;
-- no higher-priority safety/condition meaning is displaced by DSS banter.
-
-Unexpected live evidence must be recorded before changing the semantic rule.
-
-Do not add:
-
-- lifetime DSS statistics;
-- persistent streak Memory;
-- efficiency-bonus credit amounts;
-- a DSS-specific workload subsystem;
-- biological-value coupling;
-- model-owned interpretation.
-
-After live acceptance this Priority 0 item should leave the active backlog.
+Do not solve that with permanent blanket topmost behaviour without reproducing
+and understanding the ownership problem.
 
 ---
 # PRIORITY 1 â€” FLOATING EYE HANDOFF / WINDOW BEHAVIOUR
@@ -766,3 +704,54 @@ Brain first.
 Model last.
 
 
+
+
+
+---
+
+<!-- GEOLOGICAL_SURVEY_UNDERSTANDING_GAP -->
+
+# DEFERRED — Broader Surface Survey Understanding
+
+Status:
+
+**ACCEPTED OBSERVABILITY GAP / NOT IMPLEMENTED**
+
+Live DSS acceptance exposed a body with three confirmed Geological signals while
+the existing biological diagnostic correctly remained unable to describe those
+signals as biological survey Knowledge.
+
+This is not evidence that `BiologicalSurveyKnowledge` should absorb geology.
+
+It is evidence that broader Explorer-facing body survey Understanding remains
+missing.
+
+Future work may earn separate semantic coverage for:
+
+- Geological DSS signals;
+- Human surface signals;
+- other researched surface-signal categories;
+- First Footfall / discovery opportunity state where authoritative evidence
+  exists.
+
+Preserve the hard boundary:
+
+`Geological signal count`
+    !=
+`biological genus presence`
+
+In particular:
+
+`Geological signals`
+    !=
+`Fumerola`
+
+Biological `Fumerola` catalogue / glyph support must remain separate from
+geological `Fumarole` features.
+
+Reconsider when broader Explorer World Knowledge becomes the active capability.
+
+Do not create a generic survey subsystem merely because multiple Frontier
+categories exist.
+
+Apply the Gain Test.

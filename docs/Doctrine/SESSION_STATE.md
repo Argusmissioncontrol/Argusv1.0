@@ -60,38 +60,38 @@ Working branch:
 
 `feature/biological-curiosity-restraint`
 
-Current pushed implementation checkpoint:
+Current pushed continuity checkpoint before this live reconciliation:
+
+`998dd68 - docs: hand off DSS efficiency for live acceptance`
+
+Current DSS implementation checkpoint:
 
 `a88da74 - feat: understand DSS mapping efficiency patterns`
 
-At this checkpoint the branch is synchronized with:
+FM-033, FM-034 and FM-035 are now implemented, regression verified, runtime
+wired and live accepted through the real Elite Dangerous production path.
 
-`origin/feature/biological-curiosity-restraint`
+The implemented path is:
 
-The previous continuity recovery checkpoint remains:
-
-`46d8a69 - docs: reconcile recovered ARGUS continuity and warehouse`
-
-DSS mapping-performance cognition is now implemented through FM-033, FM-034 and
-FM-035.
-
-Implemented production chain:
-
-`SAAScanComplete`
+fresh `SAAScanComplete`
     ->
-deterministic DSS mapping-performance Understanding
+DSS mapping-performance Understanding
     ->
 Achieved / Missed / NotApplicable + margin
     ->
-process-local DSS efficiency streak Context
+process-local DSS efficiency-streak Context
     ->
-StreakEstablished / StreakBroken semantic meaning
+Routine / StreakEstablished / StreakBroken
     ->
-autonomous Judgement arbitration
+Core autonomous-attention arbitration
+    ->
+Judgement
     ->
 deterministic development Expression
     ->
-Dev Console / development speech
+Dev Console
+    ->
+development Voice
 
 Applicable positive efficiency targets use:
 
@@ -107,33 +107,15 @@ with:
 
 `Margin = EfficiencyTarget - ProbesUsed`
 
-A non-positive efficiency target is represented as `NotApplicable`.
+A non-positive target remains `NotApplicable`.
 
-It is not manufactured into a mapping-performance failure.
+Mapping performance remains separate from biological survey Knowledge and
+exobiological opportunity.
 
-Ordinary isolated DSS results remain silent.
+The streak remains process-local Context.
 
-The third consecutive applicable efficient mapping may establish one noteworthy
-short-term streak.
-
-Later ordinary successes continue the process-local count without repeated
-commentary.
-
-The first applicable miss after an established streak creates one distinct
-broken-streak meaning and resets the active streak.
-
-Unknown and NotApplicable evidence are neutral to the streak.
-
-Safety and ShipCondition attention remain sovereign over DSS banter.
-
-DSS mapping performance remains separate from biological opportunity
-Understanding.
-
-The streak is deliberately process-local Context.
-
-No durable lifetime performance Memory or database was introduced.
-
-Live Elite acceptance is still pending.
+No lifetime DSS statistics, persistent Pattern Memory or database were
+introduced.
 
 ---
 # Current Verification
@@ -142,34 +124,131 @@ DSS implementation checkpoint:
 
 `a88da74 - feat: understand DSS mapping efficiency patterns`
 
-Core regression suite:
+Pre-live regression verification:
 
-**460 / 460 GREEN / GIG**
-
-Result:
-
-- 460 passed;
-- 0 failed.
-
-Authoritative command:
-
-`dotnet test .\tests\Argus.Core.Tests\Argus.Core.Tests.csproj`
+**460 / 460 Core tests GREEN / GIG**
 
 Mission Control Debug build:
 
 **GREEN / GIG**
 
-Authoritative command:
+`git diff --check`:
 
-`dotnet build .\src\Argus.MissionControl\Argus.MissionControl.csproj -c Debug`
+**GREEN / GIG**
 
-`git diff --check` was also GREEN / GIG before the implementation commit.
+## Live Elite Dangerous acceptance - 2026-08-13
 
-This verification proves the current implementation against the accepted
-regression contract.
+FM-033 / FM-034 / FM-035 were exercised through the real journal, runtime
+cognition, autonomous Judgement, deterministic development Expression and Voice
+path.
 
-It does not replace live Elite Dangerous acceptance of the production journal,
-runtime arbitration, diagnostics and development-speech path.
+Observed sequence:
+
+first efficient mapping:
+    ->
+exact-target `2 / 2`
+    ->
+Margin `0`
+    ->
+Result `Achieved`
+    ->
+Meaning `Routine`
+    ->
+Consecutive `1`
+    ->
+silent
+
+second efficient mapping:
+    ->
+exact-target `2 / 2`
+    ->
+Margin `0`
+    ->
+Result `Achieved`
+    ->
+Meaning `Routine`
+    ->
+Consecutive `2`
+    ->
+silent
+
+third consecutive efficient mapping:
+    ->
+Meaning `StreakEstablished`
+    ->
+Consecutive `3`
+    ->
+`DssEfficiencyStreakEstablished`
+    ->
+Noteworthy
+    ->
+Communicate
+    ->
+development Voice spoken
+
+fourth consecutive efficient mapping:
+    ->
+exact-target `4 / 4`
+    ->
+Margin `0`
+    ->
+Result `Achieved`
+    ->
+Meaning `Routine`
+    ->
+Consecutive `4`
+    ->
+silent
+
+next applicable mapping:
+    ->
+`5 / 4`
+    ->
+Margin `-1`
+    ->
+Result `Missed`
+    ->
+Meaning `StreakBroken`
+    ->
+PreviousStreak `4`
+    ->
+Consecutive `0`
+    ->
+`DssEfficiencyStreakBroken`
+    ->
+Noteworthy
+    ->
+Communicate
+    ->
+development Voice spoken
+
+The development Expression observed for establishment was:
+
+`Three for three. You're on a roll.`
+
+The development Expression observed for the break was:
+
+`Ah, there it is. The streak was getting dangerous.`
+
+Those strings remain downstream Expression.
+
+They are not Core game truth.
+
+An unrelated surface detour between the third and fourth DSS mappings included
+landing / First Footfall activity.
+
+The process-local DSS streak remained intact and the next applicable mapping
+continued at Consecutive `4`.
+
+This supports the intended capability-specific Context boundary.
+
+The non-positive-target `NotApplicable` branch was not separately exercised
+during this live sequence.
+
+Safety-precedence behaviour remains regression protected rather than deliberately
+provoked during this DSS field acceptance.
+
+No contrary live evidence was observed.
 
 ---
 # Recovered Post-c3529ed Chronology
@@ -1249,66 +1328,72 @@ Current working branch:
 
 `feature/biological-curiosity-restraint`
 
-Current pushed implementation checkpoint:
+DSS probe-efficiency cognition is complete through live acceptance.
 
-`a88da74 - feat: understand DSS mapping efficiency patterns`
+The next session must begin from the pushed continuity checkpoint created by the
+2026-08-13 DSS live-acceptance reconciliation.
 
-The exact next engineering action is:
+Before new capability work:
 
-> **Live-accept FM-033, FM-034 and FM-035 in Elite Dangerous.**
+1. verify branch / HEAD / clean Git state;
+2. read this SESSION_STATE;
+3. read TODO;
+4. inspect CORTEX_PROGRESS competency 007;
+5. preserve the Commander historical journal mine as the first-stop source for
+   future journal-observability questions.
 
-Required live evidence:
+The previously accepted engineering order now reaches the parked Floating Eye
+handoff work.
 
-1. launch Elite Dangerous;
-2. launch ARGUS before beginning the DSS acceptance sequence;
-3. complete an applicable DSS mapping below or exactly on its efficiency target;
-4. verify Dev Console reports the deterministic mapping-performance result;
-5. verify an isolated routine result does not produce autonomous speech;
-6. complete three consecutive applicable efficient mappings during the same
-   ARGUS process;
-7. verify the third result establishes the short-term streak and reaches
-   autonomous communication when no higher-priority concern owns attention;
-8. continue with additional efficient mappings and verify the streak is not
-   repeatedly announced;
-9. exceed an applicable positive efficiency target after the established streak;
-10. verify ARGUS understands the streak break, resets the streak and may produce
-    one restrained broken-streak reaction;
-11. capture any unexpected journal/runtime behaviour before changing code.
+The next deliberate decision is:
 
-The current deterministic development Expression includes:
+> reopen the parked Floating Eye native-maintenance / foreground-handoff
+> experiment, or explicitly reorder it before beginning another cognition slice.
 
-`Three for three. You're on a roll.`
+Do not silently skip that decision and let chat history choose project priority.
 
-and:
+Parked Eye branch:
 
-`Ah, there it is. The streak was getting dangerous.`
+`experiment/eye-attached-host-probe`
 
-Those strings are development Expression evidence.
+Parked checkpoint:
 
-They are not Core game truth and are not the final Voice design.
+`b573d90`
 
-Do not expand DSS into lifetime statistics or durable Pattern Memory during this
-acceptance pass.
+Pinned recovery tag:
 
-Do not mix DSS mapping performance with biological opportunity.
+`checkpoint/floating-eye-handoff-2026-08-11`
 
-Do not broaden FSS cognition merely because the historical journal mine contains
-useful evidence.
+Two Explorer-facing observations from the DSS live session are now accepted
+future evidence, not current implementation commands:
 
-The Commander historical journal archive is now a first-stop local evidence mine
-for future telemetry questions.
+1. a body with three confirmed Geological signals exposed that ARGUS currently
+   has biological-survey Understanding but no corresponding broader Geological
+   survey Understanding;
 
-Its changing journal-file count is deliberately not project truth.
+2. First Footfall was encountered naturally, reinforcing future Explorer
+   opportunity / world-state reasoning.
 
-After successful DSS live acceptance:
+The Geological observation must preserve this semantic boundary:
 
-1. reconcile SESSION_STATE and TODO with the observed evidence;
-2. update CORTEX_PROGRESS if the competency is genuinely proven end-to-end;
-3. checkpoint and push the acceptance state;
-4. then intentionally decide whether to reopen the parked Floating Eye /
-   native-maintenance handoff experiment as previously ordered.
+`Geological signals`
+    !=
+`biological Fumerola presence`
 
-Floating Eye remains parked until that decision.
+Do not infer a biological genus from geological signal count.
+
+`Fumerola` biological catalogue/glyph support remains separate from geological
+`Fumarole` features.
+
+These observations belong in accepted future survey/world-Knowledge work.
+
+They do not reopen the completed DSS capability.
+
+Broad FSS cognition also remains future work.
+
+The Commander historical journal mine already contains substantial
+`FSSSignalDiscovered` evidence including Notable stellar phenomena, and should
+be searched before arranging contrived telemetry hunts.
 
 Truth outranks fluency.
 

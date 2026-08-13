@@ -557,3 +557,123 @@ It also does not establish an autonomous pre-DSS recommendation that a body is
 
 Recommendation remains a Judgement responsibility that must be earned
 separately.
+
+<!-- CORTEX_DSS_EFFICIENCY_2026_08_13 -->
+
+---
+
+# Competency 007 — DSS Mapping Performance and Short-Term Pattern Judgement
+
+Status:
+
+**IMPLEMENTED / 460 REGRESSION TESTS GREEN / LIVE RUNTIME ACCEPTED**
+
+Implementation checkpoint:
+
+`a88da74 - feat: understand DSS mapping efficiency patterns`
+
+ARGUS can deterministically interpret Detailed Surface Scanner mapping
+performance from fresh Frontier `SAAScanComplete` evidence without allowing
+Expression or a generative model to own the mechanic.
+
+For an applicable positive efficiency target:
+
+`ProbesUsed <= EfficiencyTarget`
+    ->
+Achieved
+
+`ProbesUsed > EfficiencyTarget`
+    ->
+Missed
+
+ARGUS derives:
+
+`Margin = EfficiencyTarget - ProbesUsed`
+
+The interpretation remains Understanding.
+
+It does not itself imply communication.
+
+ARGUS also owns a deliberately bounded process-local Context that recognises a
+short-term mapping-performance pattern:
+
+first efficient mapping
+    ->
+Routine
+    ->
+silence
+
+second consecutive efficient mapping
+    ->
+Routine
+    ->
+silence
+
+third consecutive efficient mapping
+    ->
+StreakEstablished
+    ->
+new Noteworthy Environment meaning
+    ->
+optional crewmate communication
+
+later equivalent successes
+    ->
+continue the count
+    ->
+silence
+
+first applicable miss after an established streak
+    ->
+StreakBroken
+    ->
+previous streak length retained semantically
+    ->
+active streak reset
+    ->
+new Noteworthy Environment meaning
+    ->
+optional crewmate communication
+
+Live Elite Dangerous acceptance demonstrated:
+
+- exact-target `2 / 2` as Achieved with Margin `0`;
+- a second exact-target result remaining Routine and silent;
+- the third consecutive efficient map establishing the streak and reaching
+  autonomous communication;
+- the fourth efficient map continuing the streak while remaining silent;
+- exact-target `4 / 4` remaining Achieved with Margin `0`;
+- `5 / 4` becoming Missed with Margin `-1`;
+- that miss breaking the established four-map streak;
+- broken-streak meaning reaching autonomous communication;
+- unrelated landing / First Footfall activity not corrupting the process-local
+  DSS streak between mappings.
+
+This competency demonstrates longitudinal meaning without durable Memory.
+
+ARGUS noticed a pattern across separate Commander actions, reacted when the
+pattern became meaningful, habituated to its continuation, and reacted again
+only when that established pattern changed.
+
+The competency does not establish:
+
+- lifetime DSS statistics;
+- expedition performance history;
+- persistent Pattern Memory;
+- efficiency-bonus credit amounts;
+- a DSS-specific workload model;
+- biological opportunity;
+- geological survey Understanding;
+- authority to direct the Commander's mapping behaviour.
+
+A non-positive efficiency target remains `NotApplicable` rather than a
+manufactured failure.
+
+That branch is regression protected but was not separately field-exercised
+during the 2026-08-13 live acceptance sequence.
+
+Existing higher-priority Safety / ShipCondition arbitration remains sovereign.
+
+Brain first.
+
+Model last.
