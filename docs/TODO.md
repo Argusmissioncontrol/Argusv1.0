@@ -1,4 +1,4 @@
-# ARGUS Engineering Backlog
+﻿# ARGUS Engineering Backlog
 
 ---
 
@@ -24,17 +24,19 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current recovered implementation baseline:
+Current implementation checkpoint:
 
-`5a4614c - feat: complete biological field guide glyph catalogue`
+`a88da74 - feat: understand DSS mapping efficiency patterns`
 
 Current Core regression baseline:
 
-**439 / 439 GREEN / GIG**
+**460 / 460 GREEN / GIG**
 
 Current accepted order:
 
-DSS probe-efficiency cognition
+DSS live acceptance
+    ->
+continuity reconciliation of live evidence
     ->
 Floating Eye native-maintenance / foreground handoff
     +
@@ -42,111 +44,115 @@ z-order defect
     ->
 next cognition capability chosen from accepted evidence
 
-Dormant biological readability is complete.
+DSS implementation itself is complete at the current checkpoint.
 
-The dedicated FIELD GUIDE genus catalogue is complete.
+Do not leave "implement DSS efficiency" in the active queue.
 
-Do not leave those items in the active queue.
+The active DSS obligation is now live acceptance of the already-implemented
+FM-033 / FM-034 / FM-035 production path.
+
+Dormant biological readability remains complete.
+
+The dedicated FIELD GUIDE genus catalogue remains complete.
 
 ---
-
-# PRIORITY 0 — DSS PROBE-EFFICIENCY COGNITION
+# PRIORITY 0 — DSS PROBE-EFFICIENCY LIVE ACCEPTANCE
 
 Status:
 
-**NEXT / NOT IMPLEMENTED**
+**IMPLEMENTED / RUNTIME WIRED / 460 TESTS GIG / MISSION CONTROL BUILD GIG /
+LIVE ACCEPTANCE PENDING**
 
-## Why this exists
+Implementation checkpoint:
 
-A real Planet-B `SAAScanComplete` event preserved:
+`a88da74 - feat: understand DSS mapping efficiency patterns`
 
-`ProbesUsed=3`
+## Implemented semantic contract
 
-`EfficiencyTarget=4`
-
-ARGUS currently has no accepted semantic interpretation of that evidence.
-
-The capability must be earned from the exact Frontier mechanic.
-
-## Non-negotiable first step
-
-Verify the exact Frontier efficiency rule from:
-
-- authoritative Frontier evidence where available; or
-- sufficiently strong, current Warehouse evidence from mature Elite tooling /
-  source.
-
-Do not guess that:
+For an applicable positive target:
 
 `ProbesUsed <= EfficiencyTarget`
-
-or any other relationship automatically means the efficiency bonus was earned.
-
-The names of two JSON fields are not a complete game mechanic.
-
-## Architectural ownership
-
-DSS mapping performance is NOT DSS biological opportunity.
-
-Keep separate:
-
-mapping performance
-    !=
-biological value opportunity
-
-even when one mapping action provides evidence for both.
-
-Accepted intended chain:
-
-`SAAScanComplete`
     ->
-Perception / journal evidence
+Achieved
+
+`ProbesUsed > EfficiencyTarget`
     ->
-ARGUS-owned mapping-performance semantics
-    ->
-Understanding
-    ->
-Judgement if behaviourally significant
-    ->
-Expression
+Missed
 
-Before designing a new type, inspect:
+ARGUS derives:
 
-- current journal Observation seams;
-- existing DSS biological survey acquisition;
-- `DssBiologicalOpportunityResolver`;
-- current runtime diagnostic seams.
+`Margin = EfficiencyTarget - ProbesUsed`
 
-Do not push raw `ProbesUsed` / `EfficiencyTarget` directly into
-`AutonomousJudgementContext`.
+A non-positive efficiency target becomes `NotApplicable`.
 
-A downstream semantic result should eventually describe the meaning rather than
-force every later layer to understand Frontier field names.
+Incomplete or malformed required performance evidence remains `Unknown`.
 
-Candidate concepts such as:
+Mapping performance remains separate from biological opportunity.
 
-- Achieved;
-- Missed;
-- Margin;
+## Implemented short-term Context
 
-are architectural possibilities, not yet locked contracts.
+Applicable achievements are tracked during the current ARGUS process.
 
-## Acceptance requirements
+The third consecutive achievement creates:
 
-Before this capability is called complete:
+`StreakEstablished`
 
-- exact Frontier rule has provenance;
-- journal evidence is acquired without contaminating biological survey truth;
-- semantic mapping-performance result is deterministic;
-- Unknown remains possible when required evidence is incomplete;
-- regression tests protect rule boundaries;
-- autonomous communication is added only if a bounded Judgement scenario earns
-  it;
-- live Frontier evidence validates the production assumption where practical.
+Subsequent ordinary achievements continue the count without repeating the same
+noteworthy meaning.
+
+An applicable miss after an established streak creates:
+
+`StreakBroken`
+
+and resets the active streak.
+
+Unknown and NotApplicable evidence do not advance or break the streak.
+
+This is process-local Context.
+
+It is not durable Pattern Memory.
+
+## Implemented Judgement restraint
+
+An isolated ordinary DSS achievement or miss does not claim autonomous
+attention.
+
+Only a newly established streak or newly broken established streak currently
+creates noteworthy DSS Environment meaning.
+
+Existing stronger current cognition keeps precedence.
+
+Safety and ShipCondition attention remain sovereign.
+
+## Remaining acceptance work
+
+Use real Elite Dangerous DSS activity to verify:
+
+- fresh `SAAScanComplete` reaches the production resolver;
+- Dev Console diagnostics expose the correct semantic interpretation;
+- ordinary results remain silent;
+- the third consecutive applicable achievement establishes the streak once;
+- later equivalent successes remain silent;
+- the first applicable miss after an established streak creates the broken-streak
+  meaning once;
+- process restart does not reconstruct a historical streak from old journals;
+- no higher-priority safety/condition meaning is displaced by DSS banter.
+
+Unexpected live evidence must be recorded before changing the semantic rule.
+
+Do not add:
+
+- lifetime DSS statistics;
+- persistent streak Memory;
+- efficiency-bonus credit amounts;
+- a DSS-specific workload subsystem;
+- biological-value coupling;
+- model-owned interpretation.
+
+After live acceptance this Priority 0 item should leave the active backlog.
 
 ---
-
-# PRIORITY 1 — FLOATING EYE HANDOFF / WINDOW BEHAVIOUR
+# PRIORITY 1 â€” FLOATING EYE HANDOFF / WINDOW BEHAVIOUR
 
 Status:
 
@@ -240,14 +246,14 @@ When this work resumes:
 
 ---
 
-# ACCEPTED FOLLOW-UP — BIOLOGICAL PRESENTATION RESPONSIVENESS
+# ACCEPTED FOLLOW-UP â€” BIOLOGICAL PRESENTATION RESPONSIVENESS
 
 Status:
 
 **DEFERRED / DEFECT NOT PROVEN**
 
 Earlier live perception suggested final 3 / 3 biological resolution could appear
-roughly 3–4 seconds after Elite's own notification.
+roughly 3â€“4 seconds after Elite's own notification.
 
 Correctness remains accepted.
 
@@ -270,7 +276,7 @@ hide a presentation-timing problem.
 
 ---
 
-# ACCEPTED FOLLOW-UP — PRE-DSS BIOLOGICAL RECOMMENDATION
+# ACCEPTED FOLLOW-UP â€” PRE-DSS BIOLOGICAL RECOMMENDATION
 
 Status:
 
@@ -306,7 +312,7 @@ Commander priority.
 
 ---
 
-# ACCEPTED FOLLOW-UP — FM-029 SURVEY MOMENTUM REFINEMENT
+# ACCEPTED FOLLOW-UP â€” FM-029 SURVEY MOMENTUM REFINEMENT
 
 Status:
 
@@ -758,3 +764,5 @@ The Commander remains the protagonist.
 Brain first.
 
 Model last.
+
+

@@ -1,4 +1,4 @@
-# ARGUS Current Session State
+﻿# ARGUS Current Session State
 
 ---
 
@@ -25,7 +25,7 @@ research archives and the Roadmap.
 
 ---
 
-# Recovery Note — 2026-08-13
+# Recovery Note â€” 2026-08-13
 
 This Session State was forcefully reconciled after two consecutive development
 sessions ended without a clean continuity handover.
@@ -60,68 +60,118 @@ Working branch:
 
 `feature/biological-curiosity-restraint`
 
-Recovered implementation checkpoint:
+Current pushed implementation checkpoint:
 
-`5a4614c - feat: complete biological field guide glyph catalogue`
+`a88da74 - feat: understand DSS mapping efficiency patterns`
 
-Full commit:
-
-`5a4614c84a0bcd69d5dc7f76722cff13f11e2500`
-
-At recovery verification this branch was exactly synchronized with:
+At this checkpoint the branch is synchronized with:
 
 `origin/feature/biological-curiosity-restraint`
 
-There were no tracked product changes.
+The previous continuity recovery checkpoint remains:
 
-The only untracked files were temporary forensic reports generated for recovery:
+`46d8a69 - docs: reconcile recovered ARGUS continuity and warehouse`
 
-- `ARGUS_SOURCE_BUNDLE.txt`;
-- `ARGUS_RECOVERY_XRAY.txt`;
-- `ARGUS_HEAD_VERIFY.txt`;
-- `ARGUS_EYE_PARKED_XRAY.txt`.
+DSS mapping-performance cognition is now implemented through FM-033, FM-034 and
+FM-035.
 
-Those reports are recovery evidence.
+Implemented production chain:
 
-They are not product files and should not be committed accidentally.
+`SAAScanComplete`
+    ->
+deterministic DSS mapping-performance Understanding
+    ->
+Achieved / Missed / NotApplicable + margin
+    ->
+process-local DSS efficiency streak Context
+    ->
+StreakEstablished / StreakBroken semantic meaning
+    ->
+autonomous Judgement arbitration
+    ->
+deterministic development Expression
+    ->
+Dev Console / development speech
+
+Applicable positive efficiency targets use:
+
+`ProbesUsed <= EfficiencyTarget`
+    ->
+Achieved
+
+`ProbesUsed > EfficiencyTarget`
+    ->
+Missed
+
+with:
+
+`Margin = EfficiencyTarget - ProbesUsed`
+
+A non-positive efficiency target is represented as `NotApplicable`.
+
+It is not manufactured into a mapping-performance failure.
+
+Ordinary isolated DSS results remain silent.
+
+The third consecutive applicable efficient mapping may establish one noteworthy
+short-term streak.
+
+Later ordinary successes continue the process-local count without repeated
+commentary.
+
+The first applicable miss after an established streak creates one distinct
+broken-streak meaning and resets the active streak.
+
+Unknown and NotApplicable evidence are neutral to the streak.
+
+Safety and ShipCondition attention remain sovereign over DSS banter.
+
+DSS mapping performance remains separate from biological opportunity
+Understanding.
+
+The streak is deliberately process-local Context.
+
+No durable lifetime performance Memory or database was introduced.
+
+Live Elite acceptance is still pending.
 
 ---
-
 # Current Verification
 
-Native Windows solution build at `5a4614c`:
+DSS implementation checkpoint:
 
-**GREEN / GIG**
+`a88da74 - feat: understand DSS mapping efficiency patterns`
 
-Result:
+Core regression suite:
 
-- 0 warnings;
-- 0 errors.
-
-Authoritative command:
-
-`dotnet build .\src\Argus.slnx`
-
-Core regression suite at `5a4614c`:
-
-**439 / 439 GREEN / GIG**
+**460 / 460 GREEN / GIG**
 
 Result:
 
-- 439 passed;
-- 0 failed;
-- 0 skipped.
+- 460 passed;
+- 0 failed.
 
 Authoritative command:
 
 `dotnet test .\tests\Argus.Core.Tests\Argus.Core.Tests.csproj`
 
-This verification belongs to the current implementation checkpoint.
+Mission Control Debug build:
 
-It is not inherited from an older commit.
+**GREEN / GIG**
+
+Authoritative command:
+
+`dotnet build .\src\Argus.MissionControl\Argus.MissionControl.csproj -c Debug`
+
+`git diff --check` was also GREEN / GIG before the implementation commit.
+
+This verification proves the current implementation against the accepted
+regression contract.
+
+It does not replace live Elite Dangerous acceptance of the production journal,
+runtime arbitration, diagnostics and development-speech path.
 
 ---
-
 # Recovered Post-c3529ed Chronology
 
 The previous top-level Session State stopped at:
@@ -252,7 +302,7 @@ Express third.
 
 ---
 
-# Biological Survey Arc — FM-028 through FM-030
+# Biological Survey Arc â€” FM-028 through FM-030
 
 Status:
 
@@ -261,7 +311,7 @@ Status:
 ARGUS has live-proven temporal biological-survey cognition rather than a simple
 FSS completion notifier.
 
-## FM-028 — Timely noteworthy body discovery
+## FM-028 â€” Timely noteworthy body discovery
 
 A fresh noteworthy body-level `FSSBodySignals` result may reach autonomous
 Judgement before `FSSAllBodiesFound`.
@@ -276,7 +326,7 @@ Live field evidence:
 This proves that already-authoritative body meaning does not need to wait for
 whole-system completion.
 
-## FM-029 — Developing survey restraint
+## FM-029 â€” Developing survey restraint
 
 A later separate five-signal body produced valid new Understanding but resolved
 to:
@@ -295,7 +345,7 @@ once.
 That future refinement must not create commentary for every later equivalent
 body.
 
-## FM-030 — Survey-arc closure
+## FM-030 â€” Survey-arc closure
 
 When the system later completed, ARGUS resolved a distinct whole-survey meaning:
 
@@ -441,7 +491,7 @@ This distinction is the immediate architectural boundary for the next
 probe-efficiency capability.
 
 ---
-# Exobiological Opportunity Intelligence — FM-031 / FM-032
+# Exobiological Opportunity Intelligence â€” FM-031 / FM-032
 
 Status:
 
@@ -510,7 +560,7 @@ would be attractive.
 
 ---
 
-# Planet A — Manual Opportunity Control
+# Planet A â€” Manual Opportunity Control
 
 Body:
 
@@ -562,7 +612,7 @@ candidate space without pretending prediction is confirmation.
 
 ---
 
-# Planet B — Live FM-031 / FM-032 Acceptance
+# Planet B â€” Live FM-031 / FM-032 Acceptance
 
 Untouched live validation body:
 
@@ -798,7 +848,7 @@ Status:
 **DEFERRED / DEFECT NOT YET PROVEN**
 
 Live use previously suggested that final 3 / 3 biological semantic resolution
-may appear roughly 3–4 seconds after Elite's own completion notification.
+may appear roughly 3â€“4 seconds after Elite's own completion notification.
 
 Correctness is accepted.
 
@@ -855,7 +905,7 @@ The sidecar does not own telemetry or cognition.
 
 ---
 
-# Floating Eye — Intended End Presentation Form
+# Floating Eye â€” Intended End Presentation Form
 
 The Floating Eye remains the intended final presentation form of the Eye.
 
@@ -937,7 +987,7 @@ Do not silently merge the parked experiment into the current cognition branch.
 
 ---
 
-# Floating Eye Known Unresolved Defect — Z-Order / Topmost
+# Floating Eye Known Unresolved Defect â€” Z-Order / Topmost
 
 Commander live observation:
 
@@ -989,7 +1039,7 @@ validate at minimum:
 
 ---
 
-# DSS Probe-Efficiency Cognition — Exact Next Capability
+# DSS Probe-Efficiency Cognition â€” Exact Next Capability
 
 Status:
 
@@ -1195,26 +1245,70 @@ Wait for reproducible legitimate telemetry before designing architecture.
 
 # Exact Immediate Continuation Point
 
-The continuity package has been reconciled against the recovered implementation
-baseline.
+Current working branch:
 
-The exact next feature-development action is:
+`feature/biological-curiosity-restraint`
 
-> **Research and establish the exact Frontier DSS probe-efficiency rule before
-> implementing DSS mapping-performance cognition.**
+Current pushed implementation checkpoint:
 
-Do not resume Floating Eye implementation first.
+`a88da74 - feat: understand DSS mapping efficiency patterns`
 
-Do not reopen the completed biological glyph catalogue.
+The exact next engineering action is:
 
-Do not reopen Dormant readability.
+> **Live-accept FM-033, FM-034 and FM-035 in Elite Dangerous.**
 
-Do not broaden Voice.
+Required live evidence:
 
-After DSS probe-efficiency cognition reaches its own justified checkpoint:
+1. launch Elite Dangerous;
+2. launch ARGUS before beginning the DSS acceptance sequence;
+3. complete an applicable DSS mapping below or exactly on its efficiency target;
+4. verify Dev Console reports the deterministic mapping-performance result;
+5. verify an isolated routine result does not produce autonomous speech;
+6. complete three consecutive applicable efficient mappings during the same
+   ARGUS process;
+7. verify the third result establishes the short-term streak and reaches
+   autonomous communication when no higher-priority concern owns attention;
+8. continue with additional efficient mappings and verify the streak is not
+   repeatedly announced;
+9. exceed an applicable positive efficiency target after the established streak;
+10. verify ARGUS understands the streak break, resets the streak and may produce
+    one restrained broken-streak reaction;
+11. capture any unexpected journal/runtime behaviour before changing code.
 
-> **intentionally reopen the parked Floating Eye / native-maintenance handoff
-> experiment on Windows with Elite available.**
+The current deterministic development Expression includes:
+
+`Three for three. You're on a roll.`
+
+and:
+
+`Ah, there it is. The streak was getting dangerous.`
+
+Those strings are development Expression evidence.
+
+They are not Core game truth and are not the final Voice design.
+
+Do not expand DSS into lifetime statistics or durable Pattern Memory during this
+acceptance pass.
+
+Do not mix DSS mapping performance with biological opportunity.
+
+Do not broaden FSS cognition merely because the historical journal mine contains
+useful evidence.
+
+The Commander historical journal archive is now a first-stop local evidence mine
+for future telemetry questions.
+
+Its changing journal-file count is deliberately not project truth.
+
+After successful DSS live acceptance:
+
+1. reconcile SESSION_STATE and TODO with the observed evidence;
+2. update CORTEX_PROGRESS if the competency is genuinely proven end-to-end;
+3. checkpoint and push the acceptance state;
+4. then intentionally decide whether to reopen the parked Floating Eye /
+   native-maintenance handoff experiment as previously ordered.
+
+Floating Eye remains parked until that decision.
 
 Truth outranks fluency.
 
