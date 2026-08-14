@@ -26,204 +26,172 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current pushed implementation checkpoint:
 
-`b83494c - feat: understand FSS signal families`
+`f563d38 - feat: add FSS behavioural significance and restraint`
 
 Current regression baseline:
 
-**489 Core tests GREEN / GIG**
+**528 Core tests GREEN / GIG**
+
+Complete Windows solution build:
+
+**GREEN / GIG**
 
 FM-033 / FM-034 / FM-035 DSS efficiency cognition remains live accepted.
 
-FM-036 broad FSS signal-family Understanding is now:
+FM-036 broad FSS signal-family Understanding is implemented.
 
-**IMPLEMENTED / RUNTIME DIAGNOSTICS WIRED / REGRESSION TESTED / BUILD GIG /
-LIVE RUNTIME ACCEPTANCE PENDING**
+FM-037 / FM-038 / FM-039 / FM-040 / FM-041 FSS behavioural significance and
+restraint is now:
 
-The Commander has explicitly reordered the parked Floating Eye behind the
-current bounded FSS cognition work.
+**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED / BUILD GIG /
+BROAD LIVE RUNTIME ACCEPTANCE PENDING**
 
-Current accepted order:
+Completed FSS sequence:
 
 broad FSS signal-family Understanding
     ->
-COMPLETE at `b83494c`
+COMPLETE
     ->
 FSS behavioural significance + restraint
     ->
-opportunistic live acceptance as suitable signals become available
+COMPLETE at `f563d38`
+
+Live acceptance remains parallel and opportunistic:
+
+normal future gameplay
     ->
-deliberate next decision:
-continue earned Explorer cognition OR reopen parked Floating Eye
+suitable fresh FSS evidence
+    ->
+live runtime observation
+    ->
+accept only what operational evidence actually proves
 
-Do not turn FSS event volume into commentary volume.
+Do not distort the Commander's expedition merely to produce test traffic.
 
-Near civilization, a relatively small set of FSS signal families may occur many
-times in one system.
+Do not require another Notable Stellar Phenomenon as a blocking test.
 
-Occurrence count is not semantic variety.
+Do not add an FSS competency to `CORTEX_PROGRESS` until live operational evidence
+supports the claimed competency.
 
-Understanding all recognised families does not mean speaking about all recognised
-families.
+The previous explicit reorder placed Floating Eye behind the bounded FSS
+cognition slice.
 
-The Commander historical journal mine is the first-stop evidence source for
-future FSS telemetry questions.
+That slice is now complete.
 
-The exact journal count is not tracked because the archive grows during normal
-play.
+The current engineering order therefore reaches a deliberate direction gate:
+
+completed FSS cognition checkpoint
+    ->
+choose next bounded chapter:
+continue earned Explorer cognition
+    OR
+reopen parked Floating Eye
+
+Do not silently choose a new capability merely because a research breadcrumb,
+event type or parked branch already exists.
 
 ---
-# PRIORITY 0 — FSS SIGNAL SIGNIFICANCE AND RESTRAINT
+# POST-FSS DIRECTION DECISION GATE
 
 Status:
 
-**NEXT / FM-036 UNDERSTANDING FOUNDATION COMPLETE**
+**NEXT DIRECTION DECISION / NO AUTOMATIC IMPLEMENTATION**
 
-Implementation checkpoint:
+Completed implementation checkpoint:
 
-`b83494c - feat: understand FSS signal families`
+`f563d38 - feat: add FSS behavioural significance and restraint`
 
-## What already exists
+The bounded FSS significance/restraint obligation that previously occupied
+Priority 0 is complete.
 
-ARGUS can recognise currently evidenced FSS signal families without relying on
-localized display text or a generative model to invent meaning.
+It must not remain disguised as active work.
 
-Current broad domains:
+The next chapter must now be selected deliberately.
 
-- Infrastructure;
-- ActivitySite;
-- TransientUss;
-- Phenomenon;
-- Unknown.
+## Option A - Continue earned Explorer cognition
 
-The current resolver preserves raw Frontier identity and selected optional USS
-evidence.
+Continue deepening ARGUS as an exploration crewmate only through a concrete
+capability that earns its complexity.
 
-Unknown values remain Unknown.
+Possible evidence and research breadcrumbs exist for broader Explorer cognition,
+but none is automatically selected by this TODO.
 
-Mission Control exposes development diagnostics.
+Before implementation:
 
-No FSS autonomous attention or communication is implemented yet.
+1. define the Commander-facing gain;
+2. inspect current repository boundaries;
+3. search the Commander historical journal mine;
+4. search SCAVENGER / Warehouse material for solved plumbing and semantics;
+5. write bounded behavioural scenarios where Judgement or communication is
+   involved;
+6. preserve Brain-first ownership.
 
-## Next required capability
+Do not build a generic Explorer framework merely because several future
+capabilities are imaginable.
 
-Establish a bounded behavioural significance layer.
+## Option B - Reopen the parked Floating Eye
 
-The design must answer:
+The Floating Eye remains the intended final Eye presentation form.
 
-- which recognised FSS meanings are always routine;
-- which may become opportunities;
-- which may become unusual/risk-relevant;
-- which require additional Context before they matter;
-- how repeated discoveries are restrained;
-- how higher-priority Safety / ShipCondition attention wins;
-- when silence remains the correct result.
+Reopening it is a deliberate presentation-engineering decision.
 
-At minimum evaluate:
+Use the existing parked experiment coordinates below.
 
-### Routine / normally silent
+Do not silently merge experimental Windows-host behaviour into the active branch.
 
-- stations;
-- outposts;
-- installations;
-- megaships;
-- carriers;
-- Nav Beacons;
-- ordinary RES/activity-site discoveries.
+Do not redesign the Eye identity merely because host behaviour is unresolved.
 
-### Potential contextual opportunity
+## Other Explorer breadcrumbs preserved, not auto-promoted
 
-- Distress Calls;
-- Degraded / Encoded / High Grade emissions;
-- convoy signals;
-- Power-related signals.
+The following remain accepted future capability breadcrumbs:
 
-Recognition alone does not prove Commander interest or intent.
+- known-place / open-loop Memory, including an explicit Commander request such
+  as logging an interesting wreck for a later return;
+- discovered USS -> Commander chooses to investigate -> later arrival /
+  completion arc;
+- Commander expedition-intent awareness;
+- broader capability-aware exploration opportunity reasoning.
 
-### Distinct unusual evidence
+These are not automatically the next task.
 
-- Nonhuman Signal Source;
-- Notable Stellar Phenomenon.
+Do not create generic Memory, intent or exploration frameworks merely because
+the future concepts exist.
 
-Do not automatically equate:
+## Parallel opportunistic FSS acceptance
 
-Nonhuman Signal
-    with
-immediate danger
+Broad FSS live acceptance remains outstanding but does not block either direction.
 
-or:
+When suitable live evidence naturally appears:
 
-Notable Stellar Phenomenon
-    with
-rarity/value/material contents
+- verify fresh runtime Understanding;
+- verify routine traffic remains silent;
+- verify noteworthy FSS meaning reaches the intended Judgement path;
+- record only behaviour actually observed.
 
-without stronger evidence.
+Do not manufacture the field conditions.
 
-## Repetition rule
+## FSS follow-ups intentionally not auto-promoted
 
-Populated systems may emit many repeated instances of the same signal families.
+The current FSS capability deliberately leaves several possible future refinements
+unselected:
 
-Do not create:
+- Distress Call behavioural significance;
+- Weapons Fire behavioural significance;
+- persistent system-level non-body FSS World Knowledge;
+- richer Commander-intent-aware USS relevance;
+- capability-aware Notable Stellar Phenomenon advice based on authoritative
+  ship/loadout evidence.
 
-FSSSignalDiscovered
-    ->
-autonomous speech
+For the NSP equipment breadcrumb:
 
-as a generic rule.
+Research Limpet capability may eventually refine advice when authoritative
+current ship capability is available.
 
-A future FSS restraint mechanism must operate on semantic novelty/relevance, not
-merely changing event identity or system address.
+Do not infer missing equipment from absent or unrelated telemetry.
 
-## Historical evidence strategy
+Do not build a giant Loadout subsystem merely to support one sentence.
 
-Search the Commander local historical journal mine before arranging a contrived
-live telemetry hunt.
-
-The archive is continuously growing.
-
-Do not track its exact journal count.
-
-Use it to recover:
-
-- genuine Frontier JSON shapes;
-- raw/localized identifier relationships;
-- USS subtype examples;
-- threat/time fields;
-- event sequences;
-- edge cases;
-- regression fixtures.
-
-The Commander is currently in deep space.
-
-Common populated-system FSS signals may therefore be unavailable for immediate
-live acceptance.
-
-That does not block deterministic cognition work supported by historical
-evidence.
-
-Live-accept common families opportunistically when the Commander eventually
-returns toward civilization.
-
-Do not require another Notable Stellar Phenomenon as a blocking field test.
-
-## Architectural boundary
-
-`FssSignalResolver`
-    ->
-Understanding
-
-NOT:
-
-`FssSignalResolver`
-    ->
-speech
-
-Context and Judgement must own behavioural meaning.
-
-Expression remains downstream.
-
-Brain first.
-
-Model last.
+These items remain deferred until a concrete capability gain earns them.
 
 ---
 # PRIORITY 1 â€” FLOATING EYE HANDOFF / WINDOW BEHAVIOUR

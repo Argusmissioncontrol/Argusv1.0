@@ -60,7 +60,13 @@ Working branch:
 
 `feature/biological-curiosity-restraint`
 
-Current pushed FSS implementation checkpoint:
+Current pushed implementation checkpoint:
+
+`f563d38 - feat: add FSS behavioural significance and restraint`
+
+Immediate FSS foundation ancestors:
+
+`3e06d7e - docs: hand off FSS signal understanding`
 
 `b83494c - feat: understand FSS signal families`
 
@@ -71,9 +77,12 @@ Previous live-accepted DSS continuity checkpoint:
 DSS FM-033 / FM-034 / FM-035 remain implemented, regression tested, runtime
 wired and live accepted.
 
-The current new capability is FM-036 broad non-body FSS signal Understanding.
+FM-036 broad non-body FSS signal-family Understanding remains implemented.
 
-Implemented path:
+FM-037 through FM-041 now add bounded FSS behavioural significance, restraint,
+cross-domain arbitration and deterministic Expression.
+
+Current runtime path:
 
 fresh `FSSSignalDiscovered`
     ->
@@ -83,144 +92,193 @@ Core-owned `FssSignalResolver`
     ->
 `FssSignalUnderstanding`
     ->
-Mission Control developer diagnostics
+Mission Control developer Understanding diagnostics
+    ->
+Core-owned FSS Judgement-context resolution
+    ->
+central autonomous-attention arbitration
+    ->
+Judgement
+    ->
+deterministic Expression where accepted
+    ->
+development Voice request where Judgement permits communication
 
-ARGUS can now deterministically classify currently evidenced FSS signal families
-into broad semantic domains:
+Recognition still does not automatically create speech.
 
-- Infrastructure;
-- ActivitySite;
-- TransientUss;
-- Phenomenon;
-- Unknown.
+Current routine recognised FSS meaning normally resolves to Routine environmental
+attention and therefore silent observation.
 
-Currently represented signal kinds include:
+Current noteworthy FSS meanings are deliberately narrow:
 
-- Fleet Carrier;
-- Station;
-- Outpost;
-- Installation;
-- Megaship;
-- Nav Beacon;
-- Resource Extraction Site;
-- Conflict Zone;
-- Distress Call;
-- Degraded Emissions;
-- Encoded Emissions;
-- High Grade Emissions;
-- Weapons Fire;
-- Convoy Dispersal;
-- Ceremonial Comms;
-- Power Wreckage;
-- Power Convoy;
-- Power Weapons Fire;
-- Power Convoy Distress;
-- Nonhuman Signal;
-- Notable Stellar Phenomenon;
-- Unknown.
+Notable Stellar Phenomenon
+    ->
+`NotableStellarPhenomenonOpportunity`
+    ->
+Noteworthy
+    ->
+bounded curiosity / investigation recommendation when Commander availability
+permits
 
-The resolver preserves raw Frontier identity alongside ARGUS classification.
+Nonhuman Signal
+    ->
+`NonHumanSignalHazard`
+    ->
+Noteworthy
+    ->
+bounded caution when Commander availability permits
 
-For USS evidence it may preserve available raw facts such as:
+Nonhuman signal discovery is hazard-relevant.
 
-- `USSType`;
-- localized USS name;
-- `ThreatLevel`;
-- `TimeRemaining`;
-- spawning faction/state;
-- Power metadata.
+The FSS discovery itself does not prove:
 
-Those fields remain evidence.
+- current attack;
+- immediate combat;
+- exact hostile contact;
+- exact ThreatLevel semantics;
+- Commander intent to engage.
 
-ARGUS does not yet reinterpret numeric ThreatLevel into its own danger model.
+It therefore does not become Guardian / emergency attention merely because the
+signal was discovered.
 
-ARGUS does not yet assign a unit or behavioural expiry policy to TimeRemaining
-inside this capability.
+Notable Stellar Phenomenon Understanding does not invent:
 
-One important historical-journal finding is protected explicitly:
+- exact phenomenon contents;
+- guaranteed research-sampling opportunity;
+- canonical rarity;
+- material value;
+- Commander intent.
 
-Encoded Emissions and High Grade Emissions may share the same raw
-`SignalName="$USS_HighGradeEmissions;"`.
+Current deterministic development Expression is:
 
-ARGUS therefore uses the evidenced `USSType` distinction rather than assuming
-the shared SignalName establishes the exact USS kind.
+`Notable stellar phenomenon. That's worth a look.`
 
-Unknown Frontier signal or USS identities remain Unknown while their raw
-evidence is preserved.
+and:
 
-FM-036 currently owns Understanding only.
+`Nonhuman signal. I'd treat that one with caution.`
 
-It does NOT yet establish:
+Those strings are downstream Expression.
 
-- autonomous FSS significance;
-- recommendation;
-- visit intent;
-- Commander objective;
-- danger severity;
-- material payout;
-- rarity;
-- persistent FSS World Knowledge;
-- autonomous FSS speech.
+They are not game truth.
 
-Mission Control remains diagnostic/orchestration machinery.
+Unknown FSS meaning remains restrained.
 
-It does not own FSS classification.
+Currently understood signal kinds without an accepted behavioural scenario,
+including Distress Call and Weapons Fire, do not automatically claim autonomous
+attention merely because their identity is known.
 
-The current source therefore preserves:
+Same-batch FSS arbitration deliberately fails toward restraint when more than one
+independently Noteworthy FSS candidate competes and no accepted FSS-internal
+priority exists.
 
-recognition
-    !=
-significance
-    !=
-recommendation
-    !=
-communication
+Current accepted cross-domain priority is:
 
-The Floating Eye experiment remains parked.
+established Safety / ShipCondition
+    ->
+fresh immediate accepted biological meaning
+    ->
+fresh noteworthy FSS meaning
+    ->
+fresh DSS efficiency-pattern meaning
+    ->
+older retained biological curiosity
 
-During this session the Commander explicitly chose to deepen broad FSS Explorer
-cognition before reopening the parked Eye.
+Routine FSS meaning does not suppress stronger cognition.
 
-That reorder is intentional project direction, not an accidental omission.
+Losing non-critical meanings are not automatically queued for later narration.
 
+Mission Control remains orchestration / diagnostics / presentation.
+
+It does not own:
+
+- FSS classification;
+- FSS behavioural significance;
+- autonomous priority;
+- Judgement;
+- communication policy.
+
+No persistent system-level FSS World Knowledge was introduced by this slice.
+
+Broad live-runtime acceptance of the new FSS behaviour remains pending.
+
+The Commander is currently in deep space.
+
+Do not distort the expedition merely to manufacture populated-system FSS traffic.
+
+Common FSS behaviour should be live accepted opportunistically when normal
+gameplay supplies suitable evidence.
+
+Another Notable Stellar Phenomenon is not a blocking acceptance requirement.
+
+The Floating Eye experiment remains deliberately parked.
+
+The completed FSS cognition slice now reaches the previously documented decision
+gate:
+
+continue earned Explorer cognition
+    OR
+deliberately reopen the parked Floating Eye work
+
+No next capability should be silently selected merely because an implementation
+breadcrumb exists.
 ---
 # Current Verification
 
-<!-- FSS_SIGNAL_UNDERSTANDING_FOUNDATION_2026_08_13 -->
+<!-- FSS_BEHAVIOURAL_SIGNIFICANCE_RESTRAINT_2026_08_14 -->
 
-## FSS Signal Understanding Foundation - 2026-08-13
+## FSS Behavioural Significance and Restraint - 2026-08-14
 
 Implementation checkpoint:
 
-`b83494c - feat: understand FSS signal families`
+`f563d38 - feat: add FSS behavioural significance and restraint`
+
+Implemented scenarios:
+
+- FM-037 — routine FSS discovery remains silent;
+- FM-038 — Notable Stellar Phenomenon during quiet exploration;
+- FM-039 — Nonhuman Signal is hazard-relevant without inventing immediate combat;
+- FM-040 — higher-priority attention suppresses FSS opportunity;
+- FM-041 — fresh FSS significance joins existing cognitive priority.
 
 Verification before commit:
 
-- targeted `FssSignalResolverTests`: **29 GREEN / GIG**;
-- complete Core regression suite: **489 GREEN / GIG**;
-- complete ARGUS solution build: **GREEN / GIG**;
-- `git diff --check`: **GREEN / GIG**.
+- targeted `FssSignalResolverTests`:
+  **29 / 29 GREEN / GIG**;
+- targeted `FssSignalJudgementContextResolverTests`:
+  **20 / 20 GREEN / GIG**;
+- targeted `AutonomousJudgementFssTests`:
+  **16 / 16 GREEN / GIG**;
+- targeted `FssSignalExpressionTests`:
+  **3 / 3 GREEN / GIG**;
+- complete Core regression suite:
+  **528 / 528 GREEN / GIG**;
+- complete Windows ARGUS solution build:
+  **GREEN / GIG**;
+- `git diff --check`:
+  **GREEN / GIG**.
 
-Runtime wiring is present.
+The implementation commit was pushed successfully.
 
-Mission Control now supplies fresh Observations to the Core-owned FSS resolver
-and exposes resulting Understanding in the Dev Console.
+Current runtime now supplies fresh FSS Understanding into autonomous Judgement.
 
-The current runtime path deliberately stops before autonomous Judgement.
+Routine FSS traffic may reach Judgement and resolve silently.
 
-No FSS-specific autonomous speech was added.
+Accepted noteworthy FSS meaning may reach deterministic Expression and the
+development Voice path only after Judgement permits communication.
 
-No FSS signal family has yet been claimed as live-runtime accepted through this
-new FM-036 production path.
+Safety / ShipCondition precedence remains regression protected.
 
-That distinction is deliberate:
+Fresh biological meaning retains precedence over fresh noteworthy FSS meaning.
 
-build/regression proof
-    !=
-live Elite runtime acceptance
+Fresh noteworthy FSS meaning retains precedence over DSS efficiency-pattern
+banter and older retained biological curiosity.
 
-`CORTEX_PROGRESS` should therefore not gain a new FSS competency until operational
-reality validates the implemented path.
+Broad FSS live-runtime acceptance has NOT been claimed.
+
+Automated regression and build proof remain distinct from live Elite acceptance.
+
+`CORTEX_PROGRESS` should not gain a new FSS competency until operational reality
+demonstrates the claimed behaviour through real runtime evidence.
 
 ### Historical Commander journal mine
 
@@ -1510,161 +1568,67 @@ Current working branch:
 
 Current pushed implementation checkpoint:
 
-`b83494c - feat: understand FSS signal families`
+`f563d38 - feat: add FSS behavioural significance and restraint`
 
-FM-036 broad FSS signal-family Understanding is implemented and regression/build
-verified.
+Current Core regression baseline:
 
-It is not yet live-runtime accepted and it does not yet participate in autonomous
-Judgement.
+**528 / 528 GREEN / GIG**
 
-The Commander has intentionally prioritised the next bounded FSS cognition slice
-ahead of the parked Floating Eye work.
+Current full Windows solution build:
 
-The exact next engineering action is:
+**GREEN / GIG**
 
-> **Define and implement FSS signal behavioural significance and restraint on top
-> of the existing FM-036 Understanding without turning FSS into a narration
-> feed.**
+FM-036 through FM-041 now provide a deterministic Brain-first path from broad
+FSS signal-family Understanding through bounded behavioural significance,
+autonomous arbitration, Judgement and accepted deterministic Expression.
 
-Next-session startup:
+Broad FSS live-runtime acceptance remains pending and opportunistic.
 
-1. verify branch, HEAD and clean working tree;
-2. read SESSION_STATE and TODO;
-3. inspect the current `FssSignalUnderstanding` / `FssSignalResolver`;
-4. inspect the current autonomous attention / Judgement arbitration at the actual
-   repository HEAD before modifying it;
-5. use the Commander historical journal mine as the first evidence source when a
-   signal semantic or Frontier field is uncertain;
-6. define behavioural Flight Manual scenarios before adding FSS speech.
+Do not return to civilization merely to manufacture test traffic.
 
-The behavioural design must cover the whole already-recognised vocabulary, but
-not every kind should become noteworthy.
+Do not require another Notable Stellar Phenomenon as a blocking live test.
 
-Starting semantic policy to evaluate:
+Do not add a new FSS competency to `CORTEX_PROGRESS` before real operational
+acceptance supports the claim.
 
-routine infrastructure
-    ->
-understand
-    ->
-normally silence
+The previously accepted FSS behavioural-significance task is complete.
 
-routine activity sites
-    ->
-understand
-    ->
-normally silence
+The exact immediate project action is now a deliberate direction decision:
 
-ordinary salvage / convoy USS
-    ->
-understand
-    ->
-normally silence unless later Context earns relevance
+> **Choose whether the next bounded chapter continues earned Explorer cognition
+> or deliberately reopens the parked Floating Eye experiment.**
 
-Distress Call
-    ->
-potential opportunity meaning
-    ->
-Judgement candidate only after an accepted scenario
+This is a genuine product-direction gate rather than an unresolved coding defect.
 
-Nonhuman Signal
-    ->
-distinct unusual / possible-risk meaning
-    ->
-Judgement candidate only after evidence-backed policy
+If Explorer cognition continues:
 
-Notable Stellar Phenomenon
-    ->
-Explorer phenomenon / curiosity meaning
-    ->
-Judgement candidate with strong repetition restraint
+- choose one concrete capability that creates a real Commander gain;
+- inspect existing ARGUS evidence and the Commander journal mine first;
+- search the SCAVENGER Warehouse before reinventing solved plumbing;
+- do not create a giant generic Explorer framework;
+- do not automatically implement NavRoute, geology or another breadcrumb merely
+  because evidence exists;
+- preserve Understanding -> Judgement -> Expression ownership.
 
-Encoded / High Grade Emissions
-    ->
-known signal identity
-    ->
-do not automatically claim Commander interest, material need or visit priority
+If Floating Eye work is deliberately reopened:
 
-Unknown
-    ->
-preserve evidence
-    ->
-silence rather than invention
+- inspect the actual experiment branch and recovery tag before changing the
+  active cognition branch;
+- preserve the current Eye visual identity;
+- treat Windows host / interaction and z-order issues as presentation
+  engineering;
+- do not silently merge the parked experiment;
+- do not let presentation work acquire cognition ownership.
 
-Do not map raw `ThreatLevel` directly into an ARGUS danger model without an
-evidence-backed semantic contract.
+FSS follow-up boundaries that remain intentionally unresolved include:
 
-Do not let `TimeRemaining` create expiry behaviour until its semantics required
-by ARGUS are explicitly established.
+- Distress Call behavioural significance;
+- Weapons Fire behavioural significance;
+- persistent system-level non-body FSS World Knowledge;
+- capability-aware NSP advice based on authoritative ship/loadout evidence;
+- broad live acceptance of common populated-system FSS behaviour.
 
-Do not put communication policy inside `FssSignalResolver`.
-
-Understanding owns identity.
-
-Context may establish relevance.
-
-Judgement owns significance and silence.
-
-Expression owns wording only after Judgement.
-
-Safety / ShipCondition attention remains sovereign.
-
-Repeated populated-system discoveries must not create event-by-event chatter.
-
-Live acceptance strategy:
-
-- do not wait in deep space for populated-system signals before continuing
-  bounded cognition work;
-- use historical real journal fixtures for deterministic regression coverage;
-- validate common FSS/USS families opportunistically when the Commander returns
-  toward civilization;
-- do not make another Notable Stellar Phenomenon a blocking acceptance gate.
-
-After the bounded FSS significance/restraint slice reaches a safe checkpoint,
-deliberately choose whether to:
-
-- continue the next earned Explorer cognition step; or
-- reopen the parked Floating Eye experiment.
-
-Floating Eye recovery coordinates remain:
-
-branch:
-`experiment/eye-attached-host-probe`
-
-parked checkpoint:
-`b573d90`
-
-pinned recovery tag:
-`checkpoint/floating-eye-handoff-2026-08-11`
-
-The separate unresolved Eye z-order defect remains parked and must not be
-silently converted into a blanket permanent-topmost policy.
-
-Other Explorer breadcrumbs preserved from this session remain future work:
-
-- broader Geological surface-survey Understanding;
-- Human surface-signal Understanding;
-- First Footfall / discovery opportunity reasoning;
-- known-place / open-loop Memory such as logging a wreck for later;
-- broader FSS opportunity/risk arcs such as discovered USS -> Commander visits;
-- eventual ship-capability-aware opportunity Judgement.
-
-The geological semantic boundary remains:
-
-Geological signal
-    !=
-biological Fumerola
-
-and:
-
-Fumarole
-    !=
-Fumerola
-
-The Commander historical journal archive remains the first-stop local telemetry
-evidence mine.
-
-Its changing file count is deliberately not tracked.
+None of those is automatically the next task.
 
 Truth outranks fluency.
 
