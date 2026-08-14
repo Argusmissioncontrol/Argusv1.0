@@ -141,6 +141,150 @@ Accepted engineering work and ordering belong in `TODO.md`.
 
 ---
 
+# Three-Era Mental Model
+
+This is a quick strategic interpretation of ARGUS's development journey.
+
+It is not a rigid implementation sequence.
+
+Capabilities may overlap, mature in parallel, or expose weaknesses that require
+earlier foundations to be strengthened again.
+
+Its purpose is to make three things easy to understand:
+
+- what ARGUS has largely built;
+- what ARGUS is beginning to become;
+- what remains beyond the current horizon.
+
+## Era 1 - Build the Brain
+
+Primary concerns:
+
+- Observation;
+- authoritative State;
+- Knowledge;
+- Understanding;
+- Context;
+- Judgement;
+- basic deterministic Expression.
+
+Status:
+
+**Late stage / foundational architecture largely established.**
+
+ARGUS now has a genuine bounded cognitive loop:
+
+    evidence
+        ->
+    Observation
+        ->
+    State + Knowledge
+        ->
+    Understanding + Context
+        ->
+    Judgement
+        ->
+    restrained deterministic Expression
+
+Multiple cognitive domains can now compete for attention rather than behaving
+as isolated notification paths.
+
+This era is not declared permanently "finished."
+
+Future capability may expose missing Observation, Context, Knowledge or
+Judgement that must be strengthened.
+
+The important transition is that the major cognitive organs now exist and have
+been proven together.
+
+## Era 2 - Make the Brain Continuous
+
+Primary concerns:
+
+- Commander intent;
+- useful Memory;
+- unfinished business / open loops;
+- shared expedition history;
+- learned preferences where evidence supports them;
+- cross-time Context and reasoning;
+- richer contextual Conversation.
+
+Status:
+
+**Beginning / next strategic growth area.**
+
+The goal is to move ARGUS from:
+
+> understanding the current moment well
+
+toward:
+
+> understanding the Commander's continuing journey across moments and sessions.
+
+Memory must improve future Understanding and Judgement rather than becoming a
+generic database.
+
+Commander intent must be evidence-based and must not grant authority merely
+because ARGUS believes it understands what the Commander wants.
+
+This era is where ARGUS should increasingly feel like the same crewmate who has
+been present for the expedition rather than a capable system reacting to the
+latest event.
+
+## Era 3 - Give the Brain Trustworthy Agency
+
+Primary concerns:
+
+- anticipation;
+- preparation;
+- useful recommendations;
+- bounded Initiative;
+- delegated procedures where explicitly authorised;
+- precondition checking;
+- action-outcome verification;
+- safe restraint when authority or certainty is insufficient.
+
+Status:
+
+**Still ahead.**
+
+The goal is not autonomous control for its own sake.
+
+The goal is a crewmate who can quietly notice, prepare, recommend and eventually
+perform bounded delegated work while the Commander remains the protagonist.
+
+Capability never automatically grants authority.
+
+Initiative must be earned through stronger Understanding, Memory, Judgement and
+explicit operational boundaries.
+
+## Current Strategic Position
+
+ARGUS is approximately here:
+
+    ERA 1 - Build the Brain
+        [ largely established / nearing the end of the foundational phase ]
+                            |
+                            v
+    ERA 2 - Make the Brain Continuous
+        [ beginning to enter ]
+                            |
+                            v
+    ERA 3 - Give the Brain Trustworthy Agency
+        [ still ahead ]
+
+This model complements the seven capability Roadmap.
+
+It does not replace it.
+
+The seven capabilities describe what ARGUS must mature.
+
+The three eras provide a simpler answer to:
+
+> Where are we in the overall journey?
+
+---
+
 # Current Development Arc
 
 The root Roadmap describes the complete capability journey of ARGUS.
