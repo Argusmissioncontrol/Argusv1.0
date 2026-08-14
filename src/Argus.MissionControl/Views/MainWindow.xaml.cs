@@ -1098,12 +1098,13 @@ _eliteStatusReader.ReadCurrent();
 
         // FM-036:
         //
-        // Fresh non-body FSS signal evidence is understood by Core and
-        // exposed for diagnostics only. Recognition does not claim
-        // autonomous attention or communication.
-
-        DiagnoseFreshFssSignals(
-            observations);
+        // Fresh non-body FSS signal evidence is understood by Core,
+        // exposed for diagnostics, and passed into autonomous Judgement.
+        // Recognition alone still does not claim communication.
+        IReadOnlyList<FssSignalUnderstanding>
+            fssSignalUpdates =
+                DiagnoseFreshFssSignals(
+                    observations);
 
         IReadOnlyList<SystemBiologicalSurveyUnderstanding>
             systemBiologicalSurveyUpdates =
@@ -1314,6 +1315,7 @@ _judgementEngine.Evaluate(
                 confirmedSpeciesValue,
                 biologicalSurveyUpdates,
                 systemBiologicalSurveyUpdates,
+                fssSignalUpdates,
                 dssEfficiencyUpdates,
                 commanderAvailability,
                 pendingBiologicalCuriosity);

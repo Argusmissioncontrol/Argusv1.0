@@ -1,4 +1,4 @@
-﻿using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Concepts;
 using Argus.Core.Cognition.Judgement;
 
 namespace Argus.Core.Cognition.Communication;
@@ -93,6 +93,12 @@ public sealed class AutonomousJudgementExpression
 
             AutonomousAttentionReason.DssEfficiencyStreakBroken =>
                 "Ah, there it is. The streak was getting dangerous.",
+
+            AutonomousAttentionReason.NotableStellarPhenomenonOpportunity =>
+                "Notable stellar phenomenon. That's worth a look.",
+
+            AutonomousAttentionReason.NonHumanSignalHazard =>
+                "Nonhuman signal. I'd treat that one with caution.",
             // Sparse biological richness is deliberately understood but has
             // no autonomous phrase yet.
             //

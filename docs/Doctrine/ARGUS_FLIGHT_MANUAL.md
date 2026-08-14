@@ -2569,5 +2569,438 @@ risk, curiosity and restraint Judgement while preserving Brain-first ownership.
 - treating a carrier/station/Nav Beacon as noteworthy merely because it was
   freshly discovered;
 - allowing Mission Control to own the classification;
-- allowing Expression or a generative model to decide what the signal actually
-  is.
+- allowing Expression or a generative model to decide what the signal actually is.
+---
+
+# FM-037 - Routine FSS Discovery Remains Silent
+
+## Situation
+
+The Commander is surveying a system.
+
+No higher-priority operational concern requires attention.
+
+Elite Dangerous emits a fresh `FSSSignalDiscovered` that FM-036 has already
+understood as routine infrastructure, an ordinary activity site, or an ordinary
+transient opportunity.
+
+Examples may include currently recognised:
+
+- Fleet Carrier;
+- Station;
+- Outpost;
+- Installation;
+- Megaship;
+- Nav Beacon;
+- Resource Extraction Site;
+- Conflict Zone;
+- Degraded Emissions;
+- Encoded Emissions;
+- High Grade Emissions;
+- ordinary convoy-related signals;
+- ordinary Power-related signals.
+
+## Stimulus
+
+Fresh authoritative FSS evidence establishes one of those recognised meanings.
+
+## Expected Understanding
+
+ARGUS understands what kind of signal was discovered.
+
+That recognition does not establish:
+
+- Commander interest;
+- Commander material need;
+- strategic importance;
+- visit priority;
+- unusual danger;
+- conversational novelty.
+
+A different timestamp, signal instance or system object does not by itself create
+new behavioural significance.
+
+## Expected Judgement
+
+Observe.
+
+## Expected Behaviour Mode
+
+Observer.
+
+## Communication
+
+Remain silent.
+
+## Action
+
+Retain or expose the established Understanding only where another accepted
+capability requires it.
+
+Do not create a recommendation merely because the signal exists.
+
+## Why
+
+Routine FSS traffic can occur repeatedly, particularly in populated systems.
+
+A competent crewmate may understand the surrounding environment without
+narrating every object discovered by the scanner.
+
+Occurrence novelty is not behavioural novelty.
+
+## Failure Conditions
+
+- announcing stations, carriers or other routine infrastructure as they appear;
+- treating every USS as automatically interesting;
+- assuming the Commander needs materials because an emissions signal exists;
+- turning different timestamps or signal instances into conversational novelty;
+- creating visit recommendations without Context;
+- sending routine FSS traffic directly to Expression or Voice.
+
+---
+
+# FM-038 - Notable Stellar Phenomenon During Quiet Exploration
+
+## Situation
+
+The Commander is exploring.
+
+Current conditions are safe.
+
+Commander workload permits ordinary crewmate communication.
+
+No explicit current Commander objective makes an unsolicited detour
+inappropriate.
+
+ARGUS receives fresh authoritative FSS evidence for a Notable Stellar Phenomenon.
+
+## Stimulus
+
+FM-036 establishes:
+
+`FssSignalKind.NotableStellarPhenomenon`
+
+## Expected Understanding
+
+ARGUS understands that the system contains a distinct explorer-relevant
+phenomenon worth direct investigation.
+
+The signal identity does not by itself establish:
+
+- exact contents;
+- exact biological or physical entities present;
+- monetary value;
+- guaranteed research-sampling opportunity;
+- canonical rarity;
+- Commander intent.
+
+ARGUS may possess separate authoritative or specialist knowledge about
+investigation methods or ship capability, but that knowledge must remain
+separate from the FSS identity itself.
+
+## Expected Judgement
+
+The fresh phenomenon is Noteworthy.
+
+When no stronger concern or conflicting Commander intent owns attention, ARGUS
+may recommend investigating it.
+
+## Expected Behaviour Mode
+
+Crewmate.
+
+## Communication
+
+One concise curiosity-driven recommendation is appropriate.
+
+The communication should convey:
+
+> this is worth a look
+
+without manufacturing unsupported details about what will be found there.
+
+Exact wording is Expression, not canonical Core truth.
+
+## Action
+
+Recommend investigation.
+
+Do not autonomously change route, destination or Commander objective.
+
+## Why
+
+ARGUS is not only a warning system.
+
+A competent exploration crewmate should notice genuinely worthwhile
+opportunities and occasionally point at the window.
+
+Notable Stellar Phenomena are qualitatively different from high-volume routine
+FSS infrastructure and ordinary transient traffic.
+
+Their significance should therefore be evaluated on their own meaning rather
+than suppressed by a generic FSS repetition rule.
+
+## Failure Conditions
+
+- remaining silent solely because another NSP was encountered at some unrelated
+  earlier point;
+- claiming exact contents from signal identity alone;
+- claiming guaranteed value, materials or research samples;
+- changing the Commander's route automatically;
+- recommending the detour while higher-priority Safety or ShipCondition
+  attention owns the moment;
+- overriding a clear conflicting Commander objective;
+- allowing Expression to invent the reason the phenomenon matters.
+
+---
+
+# FM-039 - Nonhuman Signal Is Hazard-Relevant Without Inventing Immediate Combat
+
+## Situation
+
+The Commander is surveying a system.
+
+ARGUS receives fresh authoritative FSS evidence for a recognised Nonhuman
+Signal.
+
+The ship is not currently established by separate evidence to be under attack.
+
+## Stimulus
+
+FM-036 establishes:
+
+`FssSignalKind.NonhumanSignal`
+
+## Expected Understanding
+
+ARGUS understands the signal as Thargoid-associated and hazard-relevant.
+
+Investigating the signal may expose the Commander to specialised hostile
+encounters for which ordinary ship capability may be inadequate.
+
+The FSS discovery itself does not prove:
+
+- the ship is presently under attack;
+- combat has begun;
+- the exact Thargoid contact present;
+- the exact danger represented by raw `ThreatLevel`;
+- that the Commander intends to investigate.
+
+## Expected Judgement
+
+Noteworthy.
+
+ARGUS may communicate a concise caution when the Commander is available.
+
+Discovery alone does not require Guardian-mode emergency interruption.
+
+Separate current danger evidence may independently establish stronger Safety
+attention.
+
+## Expected Behaviour Mode
+
+Crewmate or Specialist for the discovery itself.
+
+Guardian only when separate accepted evidence establishes immediate danger.
+
+## Communication
+
+A concise risk-aware acknowledgement is appropriate.
+
+Do not panic.
+
+Do not treat the contact as ordinary harmless FSS traffic.
+
+## Action
+
+Warn or advise.
+
+Do not autonomously engage, route toward, or avoid the signal.
+
+## Why
+
+A competent crewmate should distinguish:
+
+    hazardous contact discovered
+        !=
+    ship currently in immediate danger
+
+Ignoring the hazard would understate meaningful game knowledge.
+
+Treating every discovery as an active attack would overstate the evidence.
+
+ARGUS must preserve both truths.
+
+## Failure Conditions
+
+- treating a Nonhuman Signal as merely decorative curiosity;
+- declaring that combat is already occurring from FSS evidence alone;
+- converting raw `ThreatLevel` directly into an invented ARGUS danger model;
+- claiming exact hostile contents without supporting evidence;
+- entering Guardian behaviour without immediate danger evidence;
+- deciding that the Commander wants to engage the signal.
+
+---
+
+# FM-040 - Higher-Priority Attention Suppresses FSS Opportunity
+
+## Situation
+
+ARGUS has fresh FSS Understanding that would ordinarily be Noteworthy.
+
+At the same time, established Safety or ShipCondition cognition requires
+attention.
+
+Examples include a Notable Stellar Phenomenon or Nonhuman Signal arriving while
+an accepted fuel, thermal, damage or canopy condition owns higher-priority
+attention.
+
+## Stimulus
+
+Fresh noteworthy FSS meaning and higher-priority operational meaning occur
+within the same cognitive decision period.
+
+## Expected Understanding
+
+Both meanings remain valid.
+
+The FSS discovery does not cease to exist merely because another concern is
+more important.
+
+## Expected Judgement
+
+Safety or ShipCondition wins primary attention.
+
+The fresh FSS meaning must not displace the higher-priority concern.
+
+No requirement exists to create a delayed FSS announcement merely because it
+lost arbitration.
+
+A later reconsideration mechanism must be separately earned if future behaviour
+requires one.
+
+## Expected Behaviour Mode
+
+Determined by the higher-priority accepted cognition.
+
+## Communication
+
+Communicate the higher-priority concern as required.
+
+Do not mix ordinary FSS curiosity into the warning.
+
+## Action
+
+Preserve the established FSS Understanding where appropriate.
+
+Do not allow it to seize behavioural priority.
+
+## Why
+
+A crewmate who points out sightseeing opportunities while the ship is in trouble
+has failed Judgement.
+
+Significance is contextual.
+
+Interesting does not mean urgent.
+
+## Failure Conditions
+
+- allowing NSP curiosity to suppress Safety;
+- allowing a Nonhuman discovery to overwrite stronger immediate ship danger;
+- combining unrelated FSS commentary into an urgent warning;
+- manufacturing a chronological announcement queue;
+- losing authoritative FSS Understanding merely because it was not spoken.
+---
+
+# FM-041 - Fresh FSS Significance Joins Existing Cognitive Priority
+
+## Situation
+
+ARGUS receives fresh FSS Understanding during the same cognitive period as
+other already-accepted autonomous cognitive meaning.
+
+Possible concurrent meaning may include:
+
+- Safety or ShipCondition attention;
+- fresh biological discovery or exact biological confirmation;
+- a DSS efficiency-pattern transition;
+- older deferred biological curiosity.
+
+## Stimulus
+
+One fresh FSS signal has independently earned Noteworthy autonomous significance.
+
+Examples currently include:
+
+- Notable Stellar Phenomenon;
+- Nonhuman Signal.
+
+## Expected Understanding
+
+All independently established meanings remain valid.
+
+The existence of more than one valid meaning does not require ARGUS to narrate
+them all.
+
+Attention remains exclusive.
+
+## Expected Judgement
+
+Current priority is:
+
+    established Safety / ShipCondition
+        ->
+    fresh immediate accepted biological meaning
+        ->
+    fresh noteworthy FSS meaning
+        ->
+    fresh DSS efficiency-pattern meaning
+        ->
+    older retained biological curiosity
+
+Routine FSS meaning does not displace any noteworthy meaning.
+
+Unknown FSS meaning does not claim priority.
+
+This ordering is behavioural arbitration.
+
+It does not redefine telemetry truth or semantic Understanding.
+
+## Expected Behaviour Mode
+
+Determined by the winning meaning.
+
+## Communication
+
+At most the winning accepted meaning may communicate during the current
+decision.
+
+Losing non-critical meanings are not automatically queued for later narration.
+
+## Action
+
+Preserve valid Understanding where its owning capability requires it.
+
+Do not manufacture a chronological announcement queue.
+
+## Why
+
+ARGUS is a crewmate, not an event dispatcher.
+
+A rare or hazardous exploration discovery can matter more than light pattern
+commentary such as a DSS efficiency streak.
+
+Immediate Safety and stronger current operational meaning still retain
+precedence.
+
+The goal is one coherent decision, not several technically valid notifications.
+
+## Failure Conditions
+
+- allowing FSS curiosity to displace Safety or ShipCondition;
+- allowing routine FSS traffic to suppress noteworthy cognition;
+- allowing DSS streak commentary to suppress a fresh noteworthy FSS discovery;
+- replaying every losing candidate later merely because it once existed;
+- treating arbitration priority as a change to authoritative game truth;
+- producing several autonomous announcements from one cognitive decision period.

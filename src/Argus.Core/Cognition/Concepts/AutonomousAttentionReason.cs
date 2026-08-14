@@ -68,6 +68,10 @@ public enum AutonomousAttentionReason
 
     DssEfficiencyStreakEstablished,
 
-    DssEfficiencyStreakBroken
+    DssEfficiencyStreakBroken,
+
+    NotableStellarPhenomenonOpportunity,
+
+    NonHumanSignalHazard
 }
 

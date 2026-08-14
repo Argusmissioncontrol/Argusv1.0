@@ -1,4 +1,4 @@
-﻿using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Concepts;
 using Argus.Core.Cognition.Context;
 using Argus.Core.Cognition.Understanding;
 
@@ -72,6 +72,9 @@ public sealed class AutonomousJudgementContextResolver
     private readonly SystemBiologicalSurveyJudgementContextResolver
         _systemBiologicalSurveyContextResolver =
             new();
+    private readonly FssSignalJudgementContextResolver
+_fssSignalContextResolver =
+new();
 
 
     public void RecordBiologicalSurveyAcknowledgement(
@@ -245,6 +248,140 @@ public sealed class AutonomousJudgementContextResolver
     }
 
     // -------------------------------------------------------------------------
+    // FM-041 contract.
+    //
+    // Fresh noteworthy FSS meaning joins the existing autonomous arbitration
+    // order after stronger immediate cognition and before DSS pattern meaning.
+    //
+    // Current priority:
+    //
+    //     established Safety / ShipCondition
+    //         ->
+    //     fresh immediate accepted biological meaning
+    //         ->
+    //     fresh noteworthy FSS meaning
+    //         ->
+    //     fresh DSS efficiency-pattern meaning
+    //         ->
+    //     older retained biological curiosity
+    //
+    // Routine FSS meaning remains valid Judgement input but does not suppress
+    // stronger noteworthy cognition.
+    //
+    // Unknown or ambiguous FSS meaning fails toward restraint.
+    // -------------------------------------------------------------------------
+
+    public AutonomousJudgementContext? Resolve(
+        AutonomousAttentionResolution establishedAttention,
+        ConfirmedBiologicalSpeciesValueUnderstanding?
+            confirmedSpeciesValue,
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+            biologicalSurveyUpdates,
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates,
+        IReadOnlyList<FssSignalUnderstanding>
+            fssSignalUpdates,
+        IReadOnlyList<DssEfficiencyStreakContext>
+            dssEfficiencyUpdates,
+        CommanderAvailability availability,
+        AutonomousJudgementContext?
+            pendingBiologicalCuriosity)
+    {
+        ArgumentNullException.ThrowIfNull(
+            fssSignalUpdates);
+
+        ArgumentNullException.ThrowIfNull(
+            dssEfficiencyUpdates);
+
+
+        // First resolve established Safety / ShipCondition and the already
+        // accepted fresh biological cognition path.
+        //
+        // Older retained curiosity is deliberately withheld here.
+
+        AutonomousJudgementContext? immediateContext =
+            Resolve(
+                establishedAttention,
+                confirmedSpeciesValue,
+                biologicalSurveyUpdates,
+                systemBiologicalSurveyUpdates,
+                availability,
+                pendingBiologicalCuriosity:
+                    null);
+
+
+        if (immediateContext is not null)
+        {
+            return immediateContext;
+        }
+
+
+        // No stronger immediate meaning exists.
+        //
+        // FSS owns its own same-batch significance and restraint rules.
+
+        AutonomousJudgementContext? fssContext =
+            _fssSignalContextResolver.Resolve(
+                fssSignalUpdates,
+                availability);
+
+
+        // Only noteworthy FSS meaning may outrank DSS and older curiosity.
+        //
+        // Routine FSS remains a fallback so ordinary scanner traffic cannot
+        // suppress more meaningful cognition.
+
+        if (
+            fssContext is not null &&
+            fssContext.Significance ==
+                AutonomousAttentionSignificance.Noteworthy)
+        {
+            return fssContext;
+        }
+
+
+        // Fresh DSS pattern meaning remains above older retained curiosity.
+
+        AutonomousJudgementContext? dssContext =
+            new DssEfficiencyJudgementContextResolver()
+                .Resolve(
+                    dssEfficiencyUpdates,
+                    availability);
+
+
+        if (dssContext is not null)
+        {
+            return dssContext;
+        }
+
+
+        // Preserve the existing FM-026 reconsideration seam.
+
+        AutonomousJudgementContext? pendingContext =
+            Resolve(
+                AutonomousAttentionResolution.None,
+                Array.Empty<
+                    BiologicalSurveyUpdateUnderstanding>(),
+                Array.Empty<
+                    SystemBiologicalSurveyUnderstanding>(),
+                availability,
+                pendingBiologicalCuriosity);
+
+
+        if (pendingContext is not null)
+        {
+            return pendingContext;
+        }
+
+
+        // Nothing more significant claimed attention.
+        //
+        // A routine FSS context may now reach Judgement and resolve silently.
+
+        return fssContext;
+    }
+
+    // -------------------------------------------------------------------------
     // FM-033 / FM-034 / FM-035 contract.
     //
     // DSS mapping performance itself remains Understanding.
@@ -328,6 +465,53 @@ public sealed class AutonomousJudgementContextResolver
             availability,
             pendingBiologicalCuriosity);
     }
+    // -------------------------------------------------------------------------
+    // FM-037 / FM-038 / FM-039 / FM-040 contract.
+    //
+    // Fresh non-body FSS Understanding may participate in autonomous
+    // arbitration only after FM-036 has already established signal meaning.
+    //
+    // Existing primary attention remains sovereign.
+    //
+    // FSS-specific significance and same-batch restraint remain owned by the
+    // dedicated FSS Judgement-context resolver.
+    //
+    // This overload deliberately does not establish priority between FSS and
+    // other fresh non-critical cognitive domains. That broader arbitration
+    // requires a separately accepted behavioural scenario.
+    // -------------------------------------------------------------------------
+
+    public AutonomousJudgementContext? Resolve(
+        AutonomousAttentionResolution establishedAttention,
+        IReadOnlyList<FssSignalUnderstanding>
+            fssSignalUpdates,
+        CommanderAvailability availability)
+    {
+        ArgumentNullException.ThrowIfNull(
+            establishedAttention);
+
+        ArgumentNullException.ThrowIfNull(
+            fssSignalUpdates);
+
+
+        // Established Safety / ShipCondition or other already-accepted primary
+        // attention always wins.
+
+        if (
+            establishedAttention.Attention !=
+            AttentionTarget.None)
+        {
+            return _attentionContextBuilder.Build(
+                establishedAttention,
+                availability);
+        }
+
+
+        return _fssSignalContextResolver.Resolve(
+            fssSignalUpdates,
+            availability);
+    }
+
 
     // FM-028 contract.
     //
@@ -519,4 +703,3 @@ public sealed class AutonomousJudgementContextResolver
         };
     }
 }
-

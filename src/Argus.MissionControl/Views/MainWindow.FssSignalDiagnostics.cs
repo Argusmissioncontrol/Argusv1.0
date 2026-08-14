@@ -33,7 +33,7 @@ public partial class MainWindow
             new();
 
 
-    private void DiagnoseFreshFssSignals(
+    private IReadOnlyList<FssSignalUnderstanding> DiagnoseFreshFssSignals(
         IReadOnlyList<Observation> observations)
     {
         IReadOnlyList<FssSignalUnderstanding> signals =
@@ -50,6 +50,9 @@ public partial class MainWindow
                 FormatFssSignal(
                     signal));
         }
+
+
+        return signals;
     }
 
 
