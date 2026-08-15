@@ -3334,3 +3334,152 @@ Judgement changes.
 - permanently suppressing future NSPs after the biological objective ends;
 - queuing the suppressed NSP for mandatory later narration;
 - inferring the objective from equipment, Activity or player preference.
+
+---
+
+<!-- FM_046_UNSOLD_EXOBIOLOGY_EXPECTED_BASE_VALUE -->
+
+# FM-046 - Unsold Exobiology Expected Base Value
+
+## Situation
+
+ARGUS possesses reconstructed completed-but-unsold biological holdings.
+
+Those holdings come from authoritative completed `ScanOrganic:Analyse` evidence.
+
+ARGUS may also possess specialist catalogue base values for those species.
+
+## Stimulus
+
+The Commander asks:
+
+> "How much are we sitting on in exoscans?"
+
+or:
+
+> "What are the biologicals worth with no bonus?"
+
+## Expected Understanding
+
+ARGUS understands the request as asking for:
+
+`UnsoldExobiologyExpectedBaseValue`
+
+This means:
+
+    completed unsold biological holding occurrences
+        +
+    deterministic specialist catalogue base values
+        ->
+    expected catalogue base value before bonuses
+
+The request is informational.
+
+It is not:
+
+- an operational intent;
+- permission to sell;
+- permission to route;
+- a request for autonomous financial action.
+
+## Expected Knowledge Resolution
+
+Each completed `ScanOrganic:Analyse` event contributes one holding occurrence.
+
+`ScanOrganic:Log` and `ScanOrganic:Sample` do not create completed holdings.
+
+Multiple completed holdings with the same species or variant remain separate
+occurrences.
+
+A `SellOrganicData` BioData row reconciles one matching holding occurrence.
+
+`Died` invalidates completed carried holdings under the currently accepted
+lifecycle contract.
+
+An unfinished Genetic Sampler process remains separate from completed holdings.
+
+If every currently reconstructed holding has a trusted catalogue value, ARGUS
+may resolve an exact expected catalogue base total.
+
+If one or more holdings lack a trusted catalogue value, the complete expected
+total is unavailable.
+
+ARGUS must not present a known subtotal as though it were the complete total.
+
+If there are zero completed unsold holdings, zero is known rather than Unknown.
+
+## Expected Context
+
+Catalogue base value is specialist pre-sale Knowledge.
+
+It remains distinct from:
+
+- First Logged eligibility;
+- possible First Logged bonus;
+- realized Vista Genomics `Value`;
+- realized Vista Genomics `Bonus`;
+- Commander credit balance.
+
+A First Footfall observation, if a future accepted sensor establishes one, does
+not retroactively change catalogue base truth.
+
+Possible bonus opportunity belongs to separate future Context / Judgement.
+
+## Expected Judgement
+
+This scenario is a direct Commander information request.
+
+It does not require autonomous opportunity Judgement before answering.
+
+The information request itself grants no authority to sell biological data or
+perform another procedure.
+
+Proactive commentary about carried value remains a separately earned Judgement
+capability.
+
+## Communication
+
+When the exact expected catalogue base value is available, communicate the
+resolved amount explicitly as catalogue base value before bonuses.
+
+Current deterministic expression shape:
+
+> "We're sitting on 23,303,200 credits in catalogue base value, before bonuses."
+
+The numeric amount must come from the resolved semantic value.
+
+It must not be calculated or invented by a generative model.
+
+When there are no completed unsold holdings:
+
+> "We don't currently have any completed unsold exobiology data."
+
+When the complete value cannot be established:
+
+> "Exact unsold exobiology value is unavailable."
+
+## Action
+
+None.
+
+## Why
+
+A competent crewmate should be able to remember what the expedition is carrying
+and answer what it is worth without waiting until Vista Genomics reveals the
+sale result.
+
+That capability must still preserve the distinction between expectation and
+transaction truth.
+
+## Failure Conditions
+
+- counting 1 / 3 or 2 / 3 Genetic Sampler progress as a completed holding;
+- deduplicating legitimate duplicate completed holdings;
+- treating catalogue base value as realized income;
+- adding an assumed First Logged multiplier to authoritative base value;
+- claiming First Logged eligibility from the holdings ledger alone;
+- inventing body provenance after a sale;
+- allowing Mission Control to own the arithmetic;
+- allowing a language model to own the authoritative value;
+- presenting a partial known subtotal as the complete total;
+- turning an explicit information request into authority to sell or act.

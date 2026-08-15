@@ -15,5 +15,6 @@ namespace Argus.Core.Cognition.Concepts;
 public enum InformationSubject
 {
     Unknown,
-    ExobiologySampleProgress
+    ExobiologySampleProgress,
+    UnsoldExobiologyExpectedBaseValue
 }

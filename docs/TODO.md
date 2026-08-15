@@ -24,78 +24,108 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current pushed implementation checkpoint:
+Current pushed implementation ancestor:
 
-`f563d38 - feat: add FSS behavioural significance and restraint`
+`7b44213 - feat: add commander objective-aware judgement and preserve sampler state`
 
-Current regression baseline:
+Current working branch:
 
-**528 Core tests GREEN / GIG**
+`feature/exobiology-holdings-value`
 
-Complete Windows solution build:
+Current verified Core regression:
+
+**578 / 578 GREEN / GIG**
+
+Current complete Windows solution build:
 
 **GREEN / GIG**
 
-FM-033 / FM-034 / FM-035 DSS efficiency cognition remains live accepted.
+Current working capability:
 
-FM-036 broad FSS signal-family Understanding is implemented.
+**UNSOLD EXOBIOLOGY HOLDINGS + EXPECTED BASE VALUE â€” IMPLEMENTED /
+REGRESSION TESTED / RUNTIME WIRED / CHECKPOINT CLOSURE IN PROGRESS**
 
-FM-037 / FM-038 / FM-039 / FM-040 / FM-041 FSS behavioural significance and
-restraint is now:
+ARGUS now owns completed unsold biological holdings as persistent Knowledge.
 
-**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED / BUILD GIG /
-BROAD LIVE RUNTIME ACCEPTANCE PENDING**
+Current implemented chain:
 
-Completed FSS sequence:
+    ScanOrganic:Analyse
+        ->
+    one completed holding occurrence
+        ->
+    ExobiologyValueCatalogue
+        ->
+    deterministic expected catalogue base value
 
-broad FSS signal-family Understanding
-    ->
-COMPLETE
-    ->
-FSS behavioural significance + restraint
-    ->
-COMPLETE at `f563d38`
+Sale reconciliation:
 
-Live acceptance remains parallel and opportunistic:
+    SellOrganicData.BioData[]
+        ->
+    remove one matching completed occurrence per sold row
 
-normal future gameplay
-    ->
-suitable fresh FSS evidence
-    ->
-live runtime observation
-    ->
-accept only what operational evidence actually proves
+Death:
 
-Do not distort the Commander's expedition merely to produce test traffic.
+    Died
+        ->
+    completed carried biological holdings cleared
 
-Do not require another Notable Stellar Phenomenon as a blocking test.
+The same species / variant may legitimately exist as multiple holding
+occurrences.
 
-Do not add an FSS competency to `CORTEX_PROGRESS` until live operational evidence
-supports the claimed competency.
+Do not deduplicate holdings merely by biological identity.
 
-The previous explicit reorder placed Floating Eye behind the bounded FSS
-cognition slice.
+`SellOrganicData` does not provide originating BodyID.
 
-That slice is now complete.
+Do not manufacture body provenance during sale reconciliation.
 
-The current engineering order therefore reaches a deliberate direction gate:
+The Commander can currently ask:
 
-completed FSS cognition checkpoint
-    ->
-choose next bounded chapter:
-continue earned Explorer cognition
-    OR
-reopen parked Floating Eye
+> How much are we sitting on in exoscans?
 
-Do not silently choose a new capability merely because a research breadcrumb,
-event type or parked branch already exists.
+or:
 
+> What are the biologicals worth with no bonus?
+
+The deterministic information path reads ARGUS-owned holdings Knowledge.
+
+Mission Control does not calculate the value.
+
+The language model does not own the arithmetic.
+
+Required truth boundaries remain:
+
+    unfinished Genetic Sampler progress
+        !=
+    completed unsold biological holding
+
+    catalogue base value
+        !=
+    First Logged bonus eligibility
+        !=
+    realized Vista payout
+        !=
+    Commander credit balance
+
+The immediate active work is checkpoint closure:
+
+1. reconcile continuity;
+2. exact-stage only intended capability and documentation files;
+3. inspect staged diff;
+4. commit;
+5. push;
+6. reconcile the final pushed HEAD for handover.
+
+After this checkpoint is safe, select the next bounded capability deliberately.
+
+The newly accepted Bounded Visual Observation capability remains deferred.
+
+Its existence does not automatically make it the next implementation task.
 ---
-# POST-FSS DIRECTION DECISION GATE
+# PRESERVED POST-FSS BREADCRUMBS
 
 Status:
 
-**NEXT DIRECTION DECISION / NO AUTOMATIC IMPLEMENTATION**
+**SUPERSEDED AS CURRENT DIRECTION / DEFERRED BREADCRUMBS RETAINED**
 
 Completed implementation checkpoint:
 
@@ -106,7 +136,12 @@ Priority 0 is complete.
 
 It must not remain disguised as active work.
 
-The next chapter must now be selected deliberately.
+The original Post-FSS direction gate was resolved by later Era-2 work.
+
+The material below remains only because it preserves still-valid deferred
+breadcrumbs.
+
+Current engineering order is owned by the top of this TODO.
 
 ## Option A - Continue earned Explorer cognition
 
@@ -860,132 +895,231 @@ categories exist.
 
 Apply the Gain Test.
 
-
 ---
 
-# ACCEPTED FOLLOW-UP - UNSOLD EXOBIOLOGY HOLDINGS AND EXPECTED VALUE
+<!-- BOUNDED_VISUAL_OBSERVATION -->
+
+# DEFERRED — Bounded Visual Observation for Telemetry Blind Spots
 
 Status:
 
-**ACCEPTED / FIELD VALIDATED / NOT IMPLEMENTED**
+**ACCEPTED CAPABILITY / NOT IMPLEMENTED**
 
-Two independent live Vista sale calibrations have now produced zero observed
-error between reconstructed completed-holdings catalogue base value and
-authoritative Frontier base sale value.
+Purpose:
 
-Latest field result:
+Give ARGUS a narrowly bounded visual sense for important game facts that are
+visible to the Commander but are not reliably exposed through the legitimate
+journal / Status / sidecar telemetry currently available to ARGUS.
 
-    Predicted base
-        23,303,200 Cr
+This must not become continuous screen watching or a generic computer-vision
+layer.
 
-    Frontier base
-        23,303,200 Cr
+The governing rule is:
 
-    Error
-        0 Cr
-
-    Frontier bonus
-        8,000,000 Cr
-
-    Realized total
-        31,303,200 Cr
-
-Target Commander questions include:
-
-> How much are we sitting on in exoscans?
-
-> What are the biologicals worth with no bonus?
-
-Safe deterministic answer should use completed unsold biological holdings and
-the ARGUS value catalogue.
-
-Example semantic answer:
-
-> About 23.3 million credits in catalogue base value, before any First Logged
-> bonuses.
-
-Required ownership:
-
-    completed ScanOrganic:Analyse evidence
+    existing trusted telemetry
         ->
-    unsold biological holdings Knowledge
+    use telemetry
 
-    exobiology value catalogue
+    proven telemetry blind spot
+        +
+    concrete Commander gain
         ->
-    deterministic expected base value
+    a bounded visual observation may be earned
 
-    SellOrganicData
+Visual evidence enters ARGUS through Perception / Observation.
+
+Capture machinery must not directly mutate authoritative State, Knowledge,
+Context or Judgement.
+
+## Sensor constraints
+
+The visual sensor must:
+
+- remain inactive when no accepted observation trigger exists;
+- keep captured frames in memory only by default;
+- create no PNG, JPG, video or temporary screenshot files;
+- operate for a short bounded observation window;
+- inspect only the smallest useful HUD region where practical;
+- avoid blocking the Mission Control UI thread;
+- release capture / GPU / RAM resources immediately after success or timeout;
+- report Confirmed / NotObserved / Unknown rather than inventing certainty;
+- avoid duplicating journal / Status telemetry that ARGUS already receives
+  reliably.
+
+A future shared implementation may provide bounded capture infrastructure used
+by multiple specialist observers.
+
+Do not create a giant generic vision subsystem before these concrete uses earn
+the necessary abstraction.
+
+---
+
+## Earned Use 1 — Genetic Sampler Burn / Discard Confirmation
+
+Status:
+
+**ACCEPTED / PROVEN OBSERVABILITY GAP**
+
+Existing live research established that the Commander may manually burn /
+discard an unfinished Genetic Sampler cartridge without ARGUS receiving a
+reliable journal or Status reset signal.
+
+Current conservative behaviour correctly preserves remembered unfinished
+progress because Unknown outranks invention.
+
+Candidate visual chain:
+
+    authoritative unfinished sampler progress known
+        +
+    Commander action / sampler context earns observation
         ->
-    authoritative realized sale Knowledge
-
-    expected / realized value
+    short bounded sampler-HUD observation window
         ->
-    Context
+    visually confirmed cartridge discard / reset
+        ->
+    SamplerDiscardObserved
+        ->
+    normal ARGUS Perception / State / Knowledge ownership handles the result
 
-    whether ARGUS mentions or recommends anything
+A key press alone is not evidence that the sampler was successfully emptied.
+
+Animation assumptions alone are not sufficient.
+
+Before implementation, field research must identify a stable visual signature
+for the actual discard / reset result.
+
+---
+
+## Earned Use 2 — First Footfall on Known Biological Worlds
+
+Status:
+
+**ACCEPTED / RESEARCH + IMPLEMENTATION DEFERRED**
+
+First Footfall must not be inferred merely from `Disembark`.
+
+The visual observer should wake only when contextual evidence earns the cost.
+
+Candidate observation gate:
+
+    Disembark
+        +
+    OnPlanet = true
+        +
+    current body identity known
+        +
+    BiologicalSurveyKnowledge says biological signals > 0
+        +
+    First Footfall status for this body = Unknown
+        ->
+    short bounded First Footfall visual observation window
+
+Known zero-biological / geological-only bodies must not trigger this observer.
+
+Unknown biological status must not silently be treated as confirmed biological
+presence.
+
+Prefer checking once per body unless the previous observation remained Unknown.
+
+Candidate semantic chain:
+
+    known biological signals
+        +
+    visually confirmed First Footfall
+        ->
+    high-value exobiology opportunity Context
         ->
     Judgement
 
-Required safeguards:
+Working behavioural nickname:
 
-- unfinished sampler progress is not completed Vista data;
-- expected base value is not realized income;
-- expected base value does not establish First Logged eligibility;
-- duplicate species / variant holdings must remain possible;
-- `SellOrganicData` does not provide originating BodyID;
-- the feature must not become a permanent finance ticker;
-- the language model must not own or calculate authoritative value.
+**ACHTUNG ALARM**
 
-Do not interrupt an unsafe working-tree checkpoint to implement this.
+The nickname does not define canonical Expression.
 
-After the current Commander-objective slice and live sampler-state defect are
-safely reconciled, this capability has enough field evidence to be considered
-for an Era-2 implementation slice.
+First Footfall itself must not be represented as a credit payout.
+
+Catalogue base value, possible First Logged bonus opportunity and realized
+Vista Genomics payout remain separate truths.
 
 ---
 
-# CONFIRMED DEFECT - SELLORGANICDATA CLEARS DORMANT SAMPLER STATE
+## Candidate Use 3 — Module Malfunction Observation
 
 Status:
 
-**CONFIRMED LIVE DEFECT / FIX BEFORE RELATED EXOBIOLOGY HOLDINGS WORK**
+**RESEARCH CANDIDATE / NOT YET ACCEPTED IMPLEMENTATION**
 
-Observed during the 2026-08-14 Vista sale.
+Existing telemetry research has not established a generic reliable live module
+malfunction signal equivalent to the cockpit warning visible to the Commander.
 
-Before sale:
+A future bounded observer may be justified when existing telemetry provides
+reason to suspect module deterioration or malfunction.
 
-- ARGUS retained an unfinished dormant biological sampler state at 1 / 3.
+Do not continuously scan the cockpit for module warnings.
 
-After processing `SellOrganicData`:
+Do not infer specific damaged-module truth until a stable visual signature and
+identity mapping have been field validated.
 
-- ARGUS no longer retained that dormant state.
+Keep separate:
 
-The sale event proves completed biological data was sold.
+    known thermal / combat condition
+        !=
+    visually observed malfunction
+        !=
+    authoritative module health percentage
+        !=
+    recommendation or delegated repair action
 
-It does not itself prove the unfinished sampler process changed.
+---
 
-Required contract:
+## Developer-Only Candidate — HUD Timing Instrumentation
 
-    live known unfinished sampler state
-        +
-    SellOrganicData
+A temporary in-memory visual observer may also be useful during engineering to
+timestamp Elite's visible HUD state and compare it with:
+
+    visible Elite event
         ->
-    live unfinished sampler state preserved
-
-while separately:
-
-    completed unsold biological holdings
-        +
-    SellOrganicData
+    journal arrival
         ->
-    sold holdings reconciled
+    ARGUS Perception
+        ->
+    Understanding
+        ->
+    presentation
 
-Cold journal reconstruction remains a different uncertainty problem.
+This may help investigate observed presentation latency such as biological
+completion timing.
 
-Do not preserve arbitrarily old pre-sale sampler evidence merely to fix the
-live-state defect.
+It is diagnostic instrumentation, not automatically a permanent ARGUS sense.
 
-Add regression coverage for both boundaries.
+Remove or disable it when the investigation no longer creates engineering gain.
+
+---
+
+## Reconsideration condition
+
+Implement bounded visual observation when one of the accepted use cases becomes
+the deliberate next capability and field evidence identifies the stable visual
+signature required to make the observation trustworthy.
+
+Before implementation:
+
+- inspect the Commander Warehouse first;
+- verify no stronger legitimate telemetry source has become available;
+- prefer established Windows capture plumbing where appropriate;
+- benchmark idle and active performance;
+- prove that no image files are written;
+- preserve Brain-first ownership boundaries.
+
+Capability does not grant authority.
+
+Visual availability does not grant permission for continuous surveillance.
+
+Truth outranks fluency.
+
+Unknown outranks invention.
+
 
 ---
 

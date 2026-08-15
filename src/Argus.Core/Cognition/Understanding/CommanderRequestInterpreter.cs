@@ -8,10 +8,12 @@ namespace Argus.Core.Cognition.Understanding;
 /// Classifies a Commander utterance at the broad request level
 /// before specialised operational or informational handling.
 ///
-/// This first implementation supports only accepted conversation
-/// scenario C-001: requesting current exobiology sample progress.
+/// Current deterministic information requests include:
 ///
-/// It does not perform judgement, access Commander state,
+/// - current exobiology sample progress;
+/// - expected base value of completed unsold exobiology holdings.
+///
+/// It does not perform judgement, access Commander state or Knowledge,
 /// generate dialogue, or execute actions.
 ///
 /// Future implementations may use deterministic parsing, a local
@@ -32,6 +34,15 @@ public sealed class CommanderRequestInterpreter
             return new CommanderRequestInterpretation(
                 CommanderRequestKind.InformationRequest,
                 InformationSubject.ExobiologySampleProgress);
+        }
+
+        if (
+            text == "how much are we sitting on in exoscans?" ||
+            text == "what are the biologicals worth with no bonus?")
+        {
+            return new CommanderRequestInterpretation(
+                CommanderRequestKind.InformationRequest,
+                InformationSubject.UnsoldExobiologyExpectedBaseValue);
         }
 
         return new CommanderRequestInterpretation(

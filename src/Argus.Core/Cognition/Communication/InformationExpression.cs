@@ -1,3 +1,4 @@
+using System.Globalization;
 using Argus.Core.Cognition.Concepts;
 
 namespace Argus.Core.Cognition.Communication;
@@ -8,7 +9,7 @@ namespace Argus.Core.Cognition.Communication;
 /// Expresses resolved factual information for the Commander.
 ///
 /// This component receives already-resolved meaning.
-/// It does not interpret language, access Commander state,
+/// It does not interpret language, access Commander State or Knowledge,
 /// perform judgement, or discover facts.
 ///
 /// Expression may later support personality, contextual variation,
@@ -22,10 +23,21 @@ public sealed class InformationExpression
         ArgumentNullException.ThrowIfNull(
             resolution);
 
+
+        if (
+            resolution.Subject ==
+            InformationSubject.UnsoldExobiologyExpectedBaseValue)
+        {
+            return ExpressUnsoldExobiologyValue(
+                resolution);
+        }
+
+
         if (!resolution.IsAvailable)
         {
             return "Information unavailable.";
         }
+
 
         if (resolution.Subject ==
             InformationSubject.ExobiologySampleProgress)
@@ -38,6 +50,36 @@ public sealed class InformationExpression
             return $"{resolution.Remaining} samples remaining.";
         }
 
+
         return "Information unavailable.";
+    }
+
+
+    private static string ExpressUnsoldExobiologyValue(
+        InformationResolution resolution)
+    {
+        if (
+            !resolution.IsAvailable ||
+            !resolution.ExpectedCatalogueBaseValue.HasValue)
+        {
+            return "Exact unsold exobiology value is unavailable.";
+        }
+
+
+        if (resolution.HoldingCount == 0)
+        {
+            return "We don't currently have any completed unsold exobiology data.";
+        }
+
+
+        string value =
+            resolution.ExpectedCatalogueBaseValue.Value
+                .ToString(
+                    "N0",
+                    CultureInfo.InvariantCulture);
+
+
+        return
+            $"We're sitting on {value} credits in catalogue base value, before bonuses.";
     }
 }

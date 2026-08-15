@@ -1,4 +1,4 @@
-﻿# ARGUS Current Session State
+# ARGUS Current Session State
 
 ---
 
@@ -58,11 +58,11 @@ Unknown outranks invention.
 
 Working branch:
 
-`feature/biological-curiosity-restraint`
+`feature/exobiology-holdings-value`
 
 Current pushed implementation checkpoint:
 
-`f563d38 - feat: add FSS behavioural significance and restraint`
+`7b44213 - feat: add commander objective-aware judgement and preserve sampler state`
 
 Immediate FSS foundation ancestors:
 
@@ -1974,127 +1974,272 @@ Current regression contracts prove:
 
 ---
 
-## Current Verification Baseline
+## Unsold Exobiology Holdings + Expected Base Value
 
-Current Core regression:
+Status:
 
-**556 / 556 GREEN / GIG**
+**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED / CHECKPOINT NOT YET COMMITTED**
 
-Current full Windows `.slnx` solution build:
+The current working branch adds a dedicated persistent Knowledge owner:
 
-**GREEN / GIG**
+`UnsoldBiologicalHoldingsKnowledge`
 
-Targeted `CommanderBriefingServiceTests` after the sampler correction:
+The owner reconstructs completed-but-unsold biological holding occurrences from
+chronological Frontier journal evidence.
 
-**GREEN / GIG**
+Current lifecycle:
 
-`git diff --check`:
+    ScanOrganic:Analyse
+        ->
+    add one completed holding occurrence
 
-**No substantive whitespace errors**
+    ScanOrganic:Log / Sample
+        ->
+    no completed holding
 
-Current warnings are Windows Git LF -> CRLF working-copy warnings only.
+    SellOrganicData.BioData row
+        ->
+    reconcile one matching completed occurrence
 
-Do not claim the current working tree is checkpointed until exact staging,
-commit and push complete.
+    Died
+        ->
+    completed carried holdings cleared
 
----
+Holding identity is occurrence-based.
 
-## Current Uncommitted Evidence Files
+Duplicate species / variant identities remain possible and are not collapsed.
 
-The repository root currently contains temporary untracked field artifacts:
+The owner deliberately does not claim authoritative body provenance because
+`SellOrganicData` does not return originating BodyID.
 
-- `argus-live-console.txt`;
-- `cartography-manifest.csv`;
-- `cartography-mine.jsonl`.
+Catalogue valuation:
 
-These are evidence / calibration artifacts.
+    completed holding
+        +
+    ExobiologyValueCatalogue
+        ->
+    catalogue base value where known
 
-Do NOT stage them with the capability checkpoint.
+When every current holding has a trusted catalogue value:
 
-Do NOT use:
+`ExpectedCatalogueBaseValue`
 
-`git add .`
+is exact for the reconstructed holdings set.
 
-Retain the cartography files until the UC valuation discrepancy has been safely
-documented and their future research usefulness has been consciously decided.
+When any holding has an unknown catalogue value:
 
----
+`ExpectedCatalogueBaseValue = Unknown`
 
-# Immediate Engineering Continuation
+ARGUS retains the known subtotal internally but does not misrepresent it as the
+complete carried value.
 
-The immediate action is NOT another feature.
+An empty holdings ledger is known zero.
 
-First finish the current checkpoint cleanly:
+### Recovery and live wiring
 
-1. review the final working diff;
-2. exact-stage only intended source, tests and canonical documentation;
-3. verify staged whitespace / stat;
-4. commit;
-5. push;
-6. confirm clean or intentionally evidence-only working tree.
+`CommanderBriefingService` owns the holdings Knowledge alongside existing World
+and realized-sale Knowledge.
 
-After that checkpoint is safe, the preferred next Era-2 capability is:
+Mission Control startup recovery now uses the existing full chronological
+`JournalHistoryReader.ReadAllHistory()` pass to recover holdings.
 
-> **Unsold Exobiology Holdings + Expected Base Value**
+Subsequent bounded live `Build(...)` calls continue feeding new overlapping
+evidence safely.
 
-Reason:
+The existing bounded sampler reconstruction path remains separate.
 
-- it provides a concrete Commander gain;
-- it is now independently field-validated twice;
-- the deterministic base model has zero observed error across both live
-  calibrations;
-- it naturally deepens persistent expedition Knowledge / Memory;
-- it supports useful Commander questions without requiring broad Voice;
-- it preserves Brain-first ownership;
-- it creates a foundation for later expected-vs-realized expedition financial
-  continuity;
-- it does not require the language model to own arithmetic or game truth.
+Therefore:
 
-Target questions include:
+    persistent expedition holdings Knowledge
+        !=
+    current Genetic Sampler State
+
+This preserves the semantic boundary exposed by the earlier
+`SellOrganicData` dormant-sampler defect.
+
+### Commander information capability
+
+The current deterministic information path now recognises:
 
 > How much are we sitting on in exoscans?
 
 > What are the biologicals worth with no bonus?
 
-Likely architecture:
+Resolution reads ARGUS-owned holdings Knowledge.
 
-    completed ScanOrganic:Analyse evidence
-        ->
-    persistent unsold biological holdings Knowledge
-        ->
-    deterministic catalogue valuation
-        ->
-    expected pre-bonus value Context
+Mission Control supplies the Knowledge reference to Core cognition but does not
+own or calculate the answer.
 
-followed by:
+The language model does not own the arithmetic.
 
-    SellOrganicData
-        ->
-    authoritative realized transaction reconciliation
+Current known-value expression shape:
 
-Judgement remains responsible for whether carried value ever deserves proactive
-speech.
+> We're sitting on 23,303,200 credits in catalogue base value, before bonuses.
 
-The feature must not become:
+No-holdings expression:
 
-- a permanent finance ticker;
-- an automatic transaction narrator;
-- an invented First Logged predictor;
-- a replacement for Frontier transaction truth.
+> We don't currently have any completed unsold exobiology data.
 
-Cartographic valuation should remain research until its 2,311,861 Cr blind
-underprediction is understood.
+Incomplete catalogue coverage:
 
-A broader Guardian / combat-threat model remains a worthwhile later cognition
-slice, especially because populated-space FSS testing has now provided a useful
-negative control:
+> Exact unsold exobiology value is unavailable.
 
-    remote Weapons Fire / Distress Call
+### Field-backed regression
+
+The real 11-holding expedition fixture reconstructs:
+
+`23,303,200 Cr`
+
+This matches the authoritative Frontier base sale:
+
+`23,303,200 Cr`
+
+Observed error:
+
+`0 Cr`
+
+The suite also exercises every current `ExobiologyValueCatalogue` entry through
+synthetic Analyse evidence and verifies that every catalogue entry resolves
+through the holdings valuation mechanism.
+
+That catalogue-wide test is mechanism coverage.
+
+It is not a claim that every catalogue entry has been independently observed as
+a real Commander `ScanOrganic` holding.
+
+### Truth boundaries
+
+Keep separate:
+
+    unfinished sampler progress
         !=
-    direct Commander threat
+    completed unsold holding
+        !=
+    catalogue base value
+        !=
+    possible First Logged bonus
+        !=
+    realized SellOrganicData transaction
+        !=
+    Commander credit balance
 
-However it should not displace the now field-earned exobiology holdings/value
-capability unless new evidence changes the priority.
+First Footfall / First Logged upside is not included in authoritative expected
+base value.
+
+The newly accepted Bounded Visual Observation capability is recorded in
+`docs/TODO.md`.
+
+It remains deferred and does not change the current holdings truth model.
+
+---
+
+## Current Verification Baseline
+
+Current Core regression:
+
+**578 / 578 GREEN / GIG**
+
+Targeted holdings Knowledge:
+
+**9 / 9 GREEN / GIG**
+
+Targeted CommanderBriefingService holdings integration:
+
+**3 / 3 GREEN / GIG**
+
+Targeted information Understanding / Resolution / Expression:
+
+**7 / 7 GREEN / GIG**
+
+Targeted CognitivePipeline holdings acceptance:
+
+**3 / 3 GREEN / GIG**
+
+Current complete Windows solution build via VS Code Ctrl+Shift+B:
+
+**GREEN / GIG**
+
+`git diff --check` before documentation consolidation:
+
+**No substantive whitespace errors**
+
+Observed Git warnings remain ordinary Windows LF -> CRLF working-copy warnings.
+
+The current working capability is not yet a pushed checkpoint.
+
+Do not claim otherwise until commit and push complete.
+
+---
+
+## Current Untracked Evidence Files
+
+Three deliberate raw evidence / calibration artifacts remain at repository root:
+
+- `argus-live-console.txt`;
+- `cartography-manifest.csv`;
+- `cartography-mine.jsonl`.
+
+Do not stage these files with the holdings capability.
+
+`cartography-manifest.csv` and `cartography-mine.jsonl` remain useful because the
+Universal Cartographics valuation discrepancy is unresolved.
+
+Do not use:
+
+`git add .`
+
+Temporary exobiology seam / review dump files used during this implementation
+should be deleted before staging.
+
+---
+
+# Immediate Engineering Continuation
+
+Current working branch:
+
+`feature/exobiology-holdings-value`
+
+Current pushed ancestor:
+
+`7b44213 - feat: add commander objective-aware judgement and preserve sampler state`
+
+The Unsold Exobiology Holdings + Expected Base Value capability is implemented
+and verified.
+
+The immediate action is checkpoint closure, not another feature:
+
+1. delete temporary seam / review dump files;
+2. inspect `git status`;
+3. run `git diff --check`;
+4. exact-stage only intended source, tests and canonical documentation;
+5. inspect the staged set and staged diff;
+6. commit the holdings capability;
+7. push;
+8. verify synchronized HEAD;
+9. reconcile this Session State with the final pushed commit hash for handover.
+
+Do not stage the three raw evidence / calibration artifacts.
+
+After the checkpoint is safe, deliberately select the next bounded capability.
+
+Accepted deferred work now includes Bounded Visual Observation for proven
+telemetry blind spots.
+
+Initial earned uses include:
+
+- Genetic Sampler burn / discard visual confirmation;
+- First Footfall visual confirmation only on bodies already known to have
+  biological signals.
+
+Module-malfunction visual observation remains a research candidate.
+
+Bounded Visual Observation is not automatically the next implementation task.
+
+Cartographic value prediction remains research because its current blind model
+materially underpredicts Frontier sale value.
+
+Broader Guardian / combat-threat cognition also remains available as a later
+bounded slice.
 
 Truth outranks fluency.
 

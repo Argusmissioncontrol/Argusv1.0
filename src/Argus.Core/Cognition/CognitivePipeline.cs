@@ -13,7 +13,7 @@ namespace Argus.Core.Cognition;
 /// Provides the Core-level entry point for Commander language.
 ///
 /// This class coordinates proven cognition components.
-/// It does not own authoritative Commander state.
+/// It does not own authoritative Commander state or Knowledge.
 /// It does not perform presentation.
 /// It does not directly access Mission Control UI.
 ///
@@ -29,7 +29,8 @@ public sealed class CognitivePipeline
         new();
 
     private readonly InformationExpression _informationExpression =
-     new();
+        new();
+
     private readonly IntentInterpreter _intentInterpreter =
         new();
 
@@ -38,10 +39,12 @@ public sealed class CognitivePipeline
 
     private readonly CommanderObjectiveContextResolver _objectiveContextResolver =
         new();
+
     private readonly JudgementExpression _judgementExpression =
-new();
+        new();
+
     private readonly OperationalFactsBuilder _operationalFactsBuilder =
-new();
+        new();
 
     private readonly JudgementContextBuilder _judgementContextBuilder =
         new();
@@ -50,19 +53,57 @@ new();
         new();
 
 
-
     public CommanderObjectiveContext CurrentObjective =>
         _objectiveContextResolver.Current;
 
+
     public CognitivePipelineResult Process(
-    string commanderText,
-    CommanderState state)
+        string commanderText,
+        CommanderState state)
+    {
+        return ProcessCore(
+            commanderText,
+            state,
+            unsoldBiologicalHoldings: null);
+    }
+
+
+    /// <summary>
+    /// Processes Commander language with access to the authoritative
+    /// persistent Knowledge required by currently accepted information
+    /// requests.
+    ///
+    /// Knowledge remains owned outside this pipeline. Passing it here does
+    /// not make cognition its authority or move expedition facts into
+    /// CommanderState.
+    /// </summary>
+    public CognitivePipelineResult ProcessWithInformationKnowledge(
+        string commanderText,
+        CommanderState state,
+        UnsoldBiologicalHoldingsKnowledge unsoldBiologicalHoldings)
+    {
+        ArgumentNullException.ThrowIfNull(
+            unsoldBiologicalHoldings);
+
+        return ProcessCore(
+            commanderText,
+            state,
+            unsoldBiologicalHoldings);
+    }
+
+
+    private CognitivePipelineResult ProcessCore(
+        string commanderText,
+        CommanderState state,
+        UnsoldBiologicalHoldingsKnowledge?
+            unsoldBiologicalHoldings)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(
             commanderText);
 
         ArgumentNullException.ThrowIfNull(
             state);
+
 
         var utterance =
             new CommanderUtterance(
@@ -72,13 +113,15 @@ new();
             _requestInterpreter.Interpret(
                 utterance);
 
+
         if (requestInterpretation.Kind ==
             CommanderRequestKind.InformationRequest)
         {
             InformationResolution resolution =
                 _informationResolver.Resolve(
                     requestInterpretation.InformationSubject,
-                    state);
+                    state,
+                    unsoldBiologicalHoldings);
 
             string communication =
                 _informationExpression.Express(
@@ -88,6 +131,7 @@ new();
                 Communication: communication,
                 Judgement: null);
         }
+
 
         CommanderObjective objective =
             _objectiveInterpreter.Interpret(
@@ -118,6 +162,7 @@ new();
                 Judgement: null);
         }
 
+
         OperationalFacts operationalFacts =
             _operationalFactsBuilder.Build(
                 intentInterpretation.CandidateIntent,
@@ -128,9 +173,10 @@ new();
             operationalFacts);
     }
 
+
     private CognitivePipelineResult ProcessOperationalIntent(
-    IntentInterpretation intentInterpretation,
-    OperationalFacts operationalFacts)
+        IntentInterpretation intentInterpretation,
+        OperationalFacts operationalFacts)
     {
         JudgementContext context =
             _judgementContextBuilder.Build(
@@ -142,15 +188,16 @@ new();
                 context);
 
         string? communication =
-    judgement.ShouldCommunicate
-        ? _judgementExpression.Express(
-            judgement)
-        : null;
+            judgement.ShouldCommunicate
+                ? _judgementExpression.Express(
+                    judgement)
+                : null;
 
         return new CognitivePipelineResult(
             Communication: communication,
             Judgement: judgement);
     }
+
 
     public CognitivePipelineResult Process(
         string commanderText,
@@ -163,6 +210,7 @@ new();
         ArgumentNullException.ThrowIfNull(
             state);
 
+
         var utterance =
             new CommanderUtterance(
                 commanderText);
@@ -170,6 +218,7 @@ new();
         CommanderRequestInterpretation requestInterpretation =
             _requestInterpreter.Interpret(
                 utterance);
+
 
         if (requestInterpretation.Kind ==
             CommanderRequestKind.InformationRequest)
@@ -187,6 +236,7 @@ new();
                 Communication: communication,
                 Judgement: null);
         }
+
 
         CommanderObjective objective =
             _objectiveInterpreter.Interpret(
@@ -217,12 +267,14 @@ new();
                 Judgement: null);
         }
 
+
         if (operationalFacts is null)
         {
             return new CognitivePipelineResult(
                 Communication: null,
                 Judgement: null);
         }
+
 
         JudgementContext context =
             _judgementContextBuilder.Build(

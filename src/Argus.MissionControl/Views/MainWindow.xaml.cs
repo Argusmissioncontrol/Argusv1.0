@@ -739,9 +739,10 @@ new();
             speakerBrush: "#8CA3B5");
 
         CognitivePipelineResult cognitiveResult =
-     _cognitivePipeline.Process(
-         commanderText,
-         _briefingService.State);
+            _cognitivePipeline.ProcessWithInformationKnowledge(
+                commanderText,
+                _briefingService.State,
+                _briefingService.UnsoldBiologicalHoldings);
 
         string argusResponse =
             cognitiveResult.Communication
@@ -1024,6 +1025,9 @@ new();
 
             _briefingService
                 .RecoverOrganicSales(
+                    surveyHistory);
+            _briefingService
+                .RecoverUnsoldBiologicalHoldings(
                     surveyHistory);
 
             _biologicalSurveyHistoryRecovered =
@@ -1448,5 +1452,3 @@ _judgementEngine.Evaluate(
             : previousValue;
     }
 }
-
-

@@ -20,4 +20,6 @@ public sealed record InformationResolution(
     bool IsAvailable,
     int Completed,
     int Required,
-    int Remaining);
+    int Remaining,
+    long? ExpectedCatalogueBaseValue = null,
+    int HoldingCount = 0);

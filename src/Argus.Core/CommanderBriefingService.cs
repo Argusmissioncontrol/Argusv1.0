@@ -1,4 +1,4 @@
-﻿namespace Argus.Core;
+namespace Argus.Core;
 
 public class CommanderBriefingService
 {
@@ -22,6 +22,9 @@ public class CommanderBriefingService
 
     private readonly OrganicSaleKnowledge _organicSaleKnowledge =
         new();
+    private readonly UnsoldBiologicalHoldingsKnowledge
+        _unsoldBiologicalHoldingsKnowledge =
+            new();
 
 
     /// <summary>
@@ -91,6 +94,15 @@ public class CommanderBriefingService
     public OrganicSaleKnowledge OrganicSales =>
         _organicSaleKnowledge;
 
+    /// <summary>
+    /// Completed but not yet reconciled biological holdings reconstructed
+    /// from Frontier journal evidence.
+    ///
+    /// This is expedition Knowledge, not current Genetic Sampler State and
+    /// not realized Vista transaction truth.
+    /// </summary>
+    public UnsoldBiologicalHoldingsKnowledge UnsoldBiologicalHoldings =>
+        _unsoldBiologicalHoldingsKnowledge;
 
     /// <summary>
     /// Operation CODEX IV:
@@ -154,6 +166,18 @@ public class CommanderBriefingService
             journalLines);
     }
 
+    /// <summary>
+    /// Recover completed-but-unsold biological holdings from available
+    /// chronological Frontier journal evidence.
+    ///
+    /// This does not mutate current CommanderState.
+    /// </summary>
+    public void RecoverUnsoldBiologicalHoldings(
+        IEnumerable<string> journalLines)
+    {
+        _unsoldBiologicalHoldingsKnowledge.Observe(
+            journalLines);
+    }
 
     public CommanderBriefing Build(
         IEnumerable<string> journalLines)
@@ -179,6 +203,8 @@ public class CommanderBriefingService
             history);
 
         _organicSaleKnowledge.Observe(
+            history);
+        _unsoldBiologicalHoldingsKnowledge.Observe(
             history);
 
 
