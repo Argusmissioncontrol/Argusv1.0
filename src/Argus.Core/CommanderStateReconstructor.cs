@@ -287,12 +287,6 @@ public class CommanderStateReconstructor
             }
         }
 
-        if (eventName == "MaterialCollected" &&
-            !activityResolved)
-        {
-            ProcessMaterialCollected();
-            activityResolved = true;
-        }
 
         if (eventName == "Touchdown" &&
             (State.Status == CommanderStatus.Unknown ||
@@ -407,11 +401,6 @@ public class CommanderStateReconstructor
         CommanderActivity activity)
     {
         State.SetActivity(activity);
-    }
-    public void ProcessMaterialCollected()
-    {
-        SetActivity(
-            CommanderActivity.MaterialProspecting);
     }
     public void ProcessSellOrganicData()
     {

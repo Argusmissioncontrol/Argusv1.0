@@ -339,4 +339,62 @@ public void Reconstruct_FreshLoginAfterHistoricalUnfinishedScan_DoesNotResumeSam
             "$Codex_Test_New_Variant;",
             state.VariantId);
     }
+
+    [Fact]
+    public void Reconstruct_EncodedWakeData_DoesNotInventMaterialProspecting()
+    {
+        string[] journalLines =
+        {
+            """
+            {
+                "timestamp":"2026-08-15T02:51:53Z",
+                "event":"MaterialCollected",
+                "Category":"Encoded",
+                "Name":"wakesolutions",
+                "Name_Localised":"Strange Wake Solutions",
+                "Count":3
+            }
+            """
+        };
+
+        var reconstructor =
+            new CommanderStateReconstructor();
+
+        CommanderState state =
+            reconstructor.Reconstruct(
+                journalLines);
+
+        Assert.NotEqual(
+            CommanderActivity.MaterialProspecting,
+            state.Activity);
+    }
+
+    [Fact]
+    public void Reconstruct_ManufacturedUssSalvage_DoesNotInventMaterialProspecting()
+    {
+        string[] journalLines =
+        {
+            """
+            {
+                "timestamp":"2026-08-15T02:27:03Z",
+                "event":"MaterialCollected",
+                "Category":"Manufactured",
+                "Name":"mechanicalscrap",
+                "Name_Localised":"Mechanical Scrap",
+                "Count":3
+            }
+            """
+        };
+
+        var reconstructor =
+            new CommanderStateReconstructor();
+
+        CommanderState state =
+            reconstructor.Reconstruct(
+                journalLines);
+
+        Assert.NotEqual(
+            CommanderActivity.MaterialProspecting,
+            state.Activity);
+    }
 }
