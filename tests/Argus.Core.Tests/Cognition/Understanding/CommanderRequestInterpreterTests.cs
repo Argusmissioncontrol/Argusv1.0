@@ -12,7 +12,8 @@ namespace Argus.Core.Tests.Cognition.Understanding;
 ///
 /// Understanding proposes meaning only.
 ///
-/// These tests do not create Memory or grant authority.
+/// These tests do not resolve factual referents, create Memory or grant
+/// authority.
 /// </summary>
 public sealed class CommanderRequestInterpreterTests
 {
@@ -47,7 +48,7 @@ public sealed class CommanderRequestInterpreterTests
 
 
     [Fact]
-    public void Interpret_ExplicitReturnLocationRequest_ReturnsMemoryMeaning()
+    public void Interpret_ExplicitReturnLocationRequest_SeparatesMemoryMeaning()
     {
         var utterance =
             new CommanderUtterance(
@@ -71,17 +72,131 @@ public sealed class CommanderRequestInterpreterTests
             result.InformationSubject);
 
         Assert.Equal(
+            CommanderMemoryAction.Remember,
+            result.MemoryRequest.Action);
+
+        Assert.Equal(
+            CommanderMemoryReferent.ContextualPlace,
+            result.MemoryRequest.Referent);
+
+        Assert.Equal(
+            CommanderMemorySignificance.ReturnLater,
+            result.MemoryRequest.Significance);
+
+        Assert.Equal(
             CommanderMemoryRequest.RememberCurrentLocationForReturn,
             result.MemoryRequest);
     }
 
 
     [Fact]
-    public void Interpret_RememberThisPlaceWithoutReturnIntent_RemainsUnknown()
+    public void Interpret_RememberThisPlace_ReturnsMemoryWithoutFutureSignificance()
     {
         var utterance =
             new CommanderUtterance(
                 "Remember this place.");
+
+        var interpreter =
+            new CommanderRequestInterpreter();
+
+
+        CommanderRequestInterpretation result =
+            interpreter.Interpret(
+                utterance);
+
+
+        Assert.Equal(
+            CommanderRequestKind.MemoryRequest,
+            result.Kind);
+
+        Assert.Equal(
+            CommanderMemoryAction.Remember,
+            result.MemoryRequest.Action);
+
+        Assert.Equal(
+            CommanderMemoryReferent.ContextualPlace,
+            result.MemoryRequest.Referent);
+
+        Assert.Equal(
+            CommanderMemorySignificance.Unknown,
+            result.MemoryRequest.Significance);
+    }
+
+
+    [Fact]
+    public void Interpret_RememberThisSystem_ReturnsCurrentSystemReferent()
+    {
+        var utterance =
+            new CommanderUtterance(
+                "Remember this system.");
+
+        var interpreter =
+            new CommanderRequestInterpreter();
+
+
+        CommanderRequestInterpretation result =
+            interpreter.Interpret(
+                utterance);
+
+
+        Assert.Equal(
+            CommanderRequestKind.MemoryRequest,
+            result.Kind);
+
+        Assert.Equal(
+            CommanderMemoryAction.Remember,
+            result.MemoryRequest.Action);
+
+        Assert.Equal(
+            CommanderMemoryReferent.CurrentSystem,
+            result.MemoryRequest.Referent);
+
+        Assert.Equal(
+            CommanderMemorySignificance.Unknown,
+            result.MemoryRequest.Significance);
+    }
+
+
+    [Fact]
+    public void Interpret_RememberThisPlanet_ReturnsContextualBodyReferent()
+    {
+        var utterance =
+            new CommanderUtterance(
+                "Remember this planet.");
+
+        var interpreter =
+            new CommanderRequestInterpreter();
+
+
+        CommanderRequestInterpretation result =
+            interpreter.Interpret(
+                utterance);
+
+
+        Assert.Equal(
+            CommanderRequestKind.MemoryRequest,
+            result.Kind);
+
+        Assert.Equal(
+            CommanderMemoryAction.Remember,
+            result.MemoryRequest.Action);
+
+        Assert.Equal(
+            CommanderMemoryReferent.ContextualBody,
+            result.MemoryRequest.Referent);
+
+        Assert.Equal(
+            CommanderMemorySignificance.Unknown,
+            result.MemoryRequest.Significance);
+    }
+
+
+    [Fact]
+    public void Interpret_UnsupportedMemoryReferent_RemainsUnknown()
+    {
+        var utterance =
+            new CommanderUtterance(
+                "Remember this ship.");
 
         var interpreter =
             new CommanderRequestInterpreter();

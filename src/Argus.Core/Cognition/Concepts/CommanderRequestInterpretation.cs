@@ -26,4 +26,4 @@ public sealed record CommanderRequestInterpretation(
     CommanderRequestKind Kind,
     InformationSubject InformationSubject,
     CommanderMemoryRequest MemoryRequest =
-        CommanderMemoryRequest.Unknown);
+        default);

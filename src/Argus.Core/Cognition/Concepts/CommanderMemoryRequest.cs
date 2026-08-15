@@ -3,20 +3,37 @@ namespace Argus.Core.Cognition.Concepts;
 /// <summary>
 /// Operation UNDERSTANDING:
 ///
-/// Identifies an explicit Commander request for ARGUS Memory.
+/// Represents interpreted Commander Memory meaning as three bounded dimensions:
+///
+/// action
+///     +
+/// referent
+///     +
+/// optional future significance
 ///
 /// This is interpreted meaning only.
 ///
-/// It does not create Memory, establish location truth, persist data,
-/// grant authority, change an objective, or decide whether ARGUS should
-/// communicate.
+/// It does not establish game truth, resolve a factual referent, create or
+/// persist Memory, grant authority, change an objective, perform Judgement, or
+/// decide whether ARGUS should communicate.
 ///
-/// Additional values should be introduced only when accepted scenarios
-/// prove another distinct Commander Memory request is necessary.
+/// The named RememberCurrentLocationForReturn value preserves the already
+/// implemented FM-047 semantic combination while the Memory request contract
+/// itself is no longer permanently fused around that one scenario.
 /// </summary>
-public enum CommanderMemoryRequest
+public readonly record struct CommanderMemoryRequest(
+    CommanderMemoryAction Action,
+    CommanderMemoryReferent Referent,
+    CommanderMemorySignificance Significance)
 {
-    Unknown,
+    public static CommanderMemoryRequest Unknown =>
+        default;
 
-    RememberCurrentLocationForReturn
+
+    public static CommanderMemoryRequest
+        RememberCurrentLocationForReturn =>
+            new(
+                CommanderMemoryAction.Remember,
+                CommanderMemoryReferent.ContextualPlace,
+                CommanderMemorySignificance.ReturnLater);
 }

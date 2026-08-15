@@ -496,6 +496,78 @@ public sealed class ReturnLocationMemoryCognitivePipelineTests
     }
 
 
+    [Theory]
+    [InlineData("Remember this place.")]
+    [InlineData("Remember this system.")]
+    [InlineData("Remember this planet.")]
+    public void RecognisedMemoryWithoutReturnSignificance_DoesNotCreateReturnLocationOpenLoop(
+        string commanderText)
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string path =
+                Path.Combine(
+                    directory,
+                    "return-location.json");
+
+            var memory =
+                new DurableReturnLocationMemory(
+                    new ReturnLocationMemoryFileStore(
+                        path));
+
+            var pipeline =
+                new CognitivePipeline();
+
+
+            CognitivePipelineResult result =
+                pipeline
+                    .ProcessWithInformationKnowledgeAndReturnLocationMemory(
+                        commanderText,
+                        State(
+                            systemAddress: 111,
+                            bodyId: 7,
+                            systemName: "Test System"),
+                        new UnsoldBiologicalHoldingsKnowledge(),
+                        memory,
+                        FreshStatus(),
+                        RequestAt);
+
+
+            // Understanding now recognises these as Memory requests,
+            // but none expresses the already implemented FM-047
+            // ReturnLater significance.
+            //
+            // Broader Understanding must not silently broaden durable
+            // return-location capability.
+            Assert.Null(
+                memory.Current);
+
+            Assert.False(
+                memory.HasUnresolvedOpenLoop);
+
+            Assert.False(
+                File.Exists(
+                    path));
+
+            Assert.Null(
+                result.Communication);
+
+            Assert.Null(
+                result.Judgement);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
+
+
     private static EliteStatusFreshnessContext FreshStatus()
     {
         return new EliteStatusFreshnessContext(

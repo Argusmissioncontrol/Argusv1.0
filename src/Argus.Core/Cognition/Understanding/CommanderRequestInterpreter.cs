@@ -13,9 +13,13 @@ namespace Argus.Core.Cognition.Understanding;
 /// - current exobiology sample progress;
 /// - expected base value of completed unsold exobiology holdings.
 ///
-/// Current deterministic Memory requests include:
+/// Current bounded Memory language separates:
 ///
-/// - explicitly remembering the current location for a later return.
+/// - the requested Memory action;
+/// - the expressed referent;
+/// - optional future significance.
+///
+/// Understanding does not resolve factual location identity.
 ///
 /// It does not perform judgement, access Commander State or Knowledge,
 /// create or persist Memory, generate dialogue, or execute actions.
@@ -60,15 +64,56 @@ public sealed class CommanderRequestInterpreter
             text == "remember this place. i want to come back." ||
             text == "remember this place. i want to come back")
         {
-            return new CommanderRequestInterpretation(
-                CommanderRequestKind.MemoryRequest,
-                InformationSubject.Unknown,
-                CommanderMemoryRequest.RememberCurrentLocationForReturn);
+            return MemoryRequest(
+                CommanderMemoryReferent.ContextualPlace,
+                CommanderMemorySignificance.ReturnLater);
+        }
+
+
+        if (
+            text == "remember this place." ||
+            text == "remember this place")
+        {
+            return MemoryRequest(
+                CommanderMemoryReferent.ContextualPlace);
+        }
+
+
+        if (
+            text == "remember this system." ||
+            text == "remember this system")
+        {
+            return MemoryRequest(
+                CommanderMemoryReferent.CurrentSystem);
+        }
+
+
+        if (
+            text == "remember this planet." ||
+            text == "remember this planet")
+        {
+            return MemoryRequest(
+                CommanderMemoryReferent.ContextualBody);
         }
 
 
         return new CommanderRequestInterpretation(
             CommanderRequestKind.Unknown,
             InformationSubject.Unknown);
+    }
+
+
+    private static CommanderRequestInterpretation MemoryRequest(
+        CommanderMemoryReferent referent,
+        CommanderMemorySignificance significance =
+            CommanderMemorySignificance.Unknown)
+    {
+        return new CommanderRequestInterpretation(
+            CommanderRequestKind.MemoryRequest,
+            InformationSubject.Unknown,
+            new CommanderMemoryRequest(
+                CommanderMemoryAction.Remember,
+                referent,
+                significance));
     }
 }
