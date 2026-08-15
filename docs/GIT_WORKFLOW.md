@@ -300,6 +300,9 @@ Before handover:
            ↓
        where deeper evidence lives
 
+9. Check that newly created files follow established repository ownership and
+   have not introduced avoidable project-root or folder-placement drift.
+
 Do not manufacture documentation work merely to satisfy this checklist.
 
 If nothing owned by a document changed, that document does not need an edit.
@@ -490,3 +493,56 @@ Finish
  Descriptive commit created
  Commit pushed
  Local/remote state verified
+---
+
+# Repository Structure Discipline
+
+Repository structure is part of engineering continuity.
+
+Files must not accumulate in project roots merely because an earlier file was
+placed there.
+
+Before creating a new production, test, documentation or support file:
+
+1. identify the responsibility the file owns;
+2. inspect the existing repository structure for the established home of that
+   responsibility;
+3. place the file with related ownership where a truthful structure already
+   exists;
+4. do not create a new folder merely for aesthetic symmetry or because a noun
+   exists in the architecture;
+5. if no clear home exists, stop and decide the ownership boundary deliberately
+   rather than defaulting to the project root.
+
+Tests should mirror production responsibility where practical so that the code
+and its behavioural protection remain easy to locate together.
+
+During repository review and handover, check for structural drift:
+
+- new files placed at project roots without a deliberate reason;
+- related responsibility families split across unrelated folders;
+- tests that no longer mirror the production responsibility they protect;
+- obsolete or placeholder files whose original ownership may no longer be
+  current;
+- folders whose names imply ownership they do not actually hold.
+
+Do not perform opportunistic mass restructuring during unrelated capability
+work.
+
+When structural debt is discovered:
+
+    map the repository
+        ->
+    establish intended ownership
+        ->
+    protect the current checkpoint
+        ->
+    move one coherent responsibility family at a time
+        ->
+    build and regression test
+        ->
+    continue only while behaviour remains unchanged
+
+Folder structure must serve architectural clarity.
+
+Architecture must not be distorted merely to make the folder tree symmetrical.
