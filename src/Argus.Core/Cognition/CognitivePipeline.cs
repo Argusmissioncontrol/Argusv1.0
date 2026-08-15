@@ -4,6 +4,7 @@ using Argus.Core.Cognition.Context;
 using Argus.Core.Cognition.Information;
 using Argus.Core.Cognition.Understanding;
 using Argus.Core.Cognition.Judgement;
+using Argus.Core.Cognition.Perception;
 using Argus.Core.Memory;
 
 namespace Argus.Core.Cognition;
@@ -56,6 +57,10 @@ public sealed class CognitivePipeline
     private readonly JudgementEngine _judgementEngine =
         new();
 
+    private readonly MemoryLocationReferentResolver
+        _memoryLocationReferentResolver =
+            new();
+
 
     public CommanderObjectiveContext CurrentObjective =>
         _objectiveContextResolver.Current;
@@ -68,10 +73,10 @@ public sealed class CognitivePipeline
         return ProcessCore(
             commanderText,
             state,
-            unsoldBiologicalHoldings: null,
-            returnLocationMemory: null,
-            statusFreshness: null,
-            requestAtUtc: null);
+            unsoldBiologicalHoldings:
+                null,
+            locationMemoryResources:
+                null);
     }
 
 
@@ -97,25 +102,20 @@ public sealed class CognitivePipeline
             commanderText,
             state,
             unsoldBiologicalHoldings,
-            returnLocationMemory: null,
-            statusFreshness: null,
-            requestAtUtc: null);
+            locationMemoryResources:
+                null);
     }
 
 
     /// <summary>
-    /// Processes Commander language with the currently accepted information
-    /// Knowledge and bounded durable return-location Memory capability.
+    /// Compatibility entry point for the already-proven FM-047
+    /// return-location Memory capability.
     ///
-    /// The pipeline routes the explicit Commander request only.
+    /// The concrete durable Memory owner remains external.
     ///
-    /// DurableReturnLocationMemory owns semantic / persistence coherence.
-    /// CommanderState remains the authoritative source of location identity.
-    /// EliteStatusFreshnessContext establishes whether live Status evidence is
-    /// recent enough to treat that identity as current for this request.
-    ///
-    /// Supplying these inputs does not transfer their ownership into this
-    /// language router.
+    /// This entry point does not provide a live EliteStatus snapshot because
+    /// the FM-047 current-location path does not require selected-Destination
+    /// referent resolution.
     /// </summary>
     public CognitivePipelineResult
         ProcessWithInformationKnowledgeAndReturnLocationMemory(
@@ -136,13 +136,63 @@ public sealed class CognitivePipeline
             statusFreshness);
 
 
+        var resources =
+            new LocationMemoryRequestResources(
+                ReturnLocationMemory:
+                    returnLocationMemory,
+                RememberedLocationMemory:
+                    null,
+                Status:
+                    null,
+                StatusFreshness:
+                    statusFreshness,
+                RequestAtUtc:
+                    requestAtUtc);
+
+
         return ProcessCore(
             commanderText,
             state,
             unsoldBiologicalHoldings,
-            returnLocationMemory,
-            statusFreshness,
-            requestAtUtc);
+            resources);
+    }
+
+
+    /// <summary>
+    /// Processes Commander language with the currently accepted location
+    /// Memory capabilities and request-time live evidence.
+    ///
+    /// The supplied resource bundle owns nothing.
+    ///
+    /// Cognition interprets the Commander request, resolves the factual
+    /// referent through Core Context, and routes only to the concrete Memory
+    /// capability whose semantics match the request.
+    ///
+    /// Mission Control and callers must not pre-decide which Memory capability
+    /// the Commander meant.
+    /// </summary>
+    public CognitivePipelineResult
+        ProcessWithInformationKnowledgeAndLocationMemory(
+            string commanderText,
+            CommanderState state,
+            UnsoldBiologicalHoldingsKnowledge unsoldBiologicalHoldings,
+            LocationMemoryRequestResources locationMemoryResources)
+    {
+        ArgumentNullException.ThrowIfNull(
+            unsoldBiologicalHoldings);
+
+        ArgumentNullException.ThrowIfNull(
+            locationMemoryResources);
+
+        ArgumentNullException.ThrowIfNull(
+            locationMemoryResources.StatusFreshness);
+
+
+        return ProcessCore(
+            commanderText,
+            state,
+            unsoldBiologicalHoldings,
+            locationMemoryResources);
     }
 
 
@@ -151,12 +201,8 @@ public sealed class CognitivePipeline
         CommanderState state,
         UnsoldBiologicalHoldingsKnowledge?
             unsoldBiologicalHoldings,
-        DurableReturnLocationMemory?
-            returnLocationMemory,
-        EliteStatusFreshnessContext?
-            statusFreshness,
-        DateTimeOffset?
-            requestAtUtc)
+        LocationMemoryRequestResources?
+            locationMemoryResources)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(
             commanderText);
@@ -199,9 +245,7 @@ public sealed class CognitivePipeline
             return ProcessMemoryRequest(
                 requestInterpretation.MemoryRequest,
                 state,
-                returnLocationMemory,
-                statusFreshness,
-                requestAtUtc);
+                locationMemoryResources);
         }
 
 
@@ -246,36 +290,63 @@ public sealed class CognitivePipeline
     }
 
 
-    private static CognitivePipelineResult ProcessMemoryRequest(
+    private CognitivePipelineResult ProcessMemoryRequest(
         CommanderMemoryRequest memoryRequest,
         CommanderState state,
-        DurableReturnLocationMemory? returnLocationMemory,
-        EliteStatusFreshnessContext? statusFreshness,
-        DateTimeOffset? requestAtUtc)
+        LocationMemoryRequestResources? resources)
     {
-        if (memoryRequest !=
+        if (memoryRequest ==
             CommanderMemoryRequest.RememberCurrentLocationForReturn)
         {
-            return new CognitivePipelineResult(
-                Communication: null,
-                Judgement: null);
+            return ProcessReturnLocationMemoryRequest(
+                state,
+                resources);
         }
 
 
-        // The request was understood even when this application composition
-        // has not supplied the capability required to fulfil it.
-        //
-        // Missing capability is not language misunderstanding.
         if (
-            returnLocationMemory is null ||
-            statusFreshness is null ||
-            !statusFreshness.IsFresh ||
-            !requestAtUtc.HasValue
+            memoryRequest.Action ==
+                CommanderMemoryAction.Remember &&
+            memoryRequest.Referent ==
+                CommanderMemoryReferent.CurrentSystem &&
+            memoryRequest.Significance ==
+                CommanderMemorySignificance.Unknown
         )
         {
-            return new CognitivePipelineResult(
-                Communication: null,
-                Judgement: null);
+            return ProcessRememberedSystemMemoryRequest(
+                memoryRequest,
+                state,
+                resources);
+        }
+
+
+        // The Memory request was understood but no currently accepted concrete
+        // capability fulfils this semantic combination.
+        //
+        // This includes ContextualBody / "Remember this planet." while body
+        // identity can be resolved but requested planet semantics cannot yet be
+        // authoritatively established.
+        return HandledSilence();
+    }
+
+
+    private static CognitivePipelineResult
+        ProcessReturnLocationMemoryRequest(
+            CommanderState state,
+            LocationMemoryRequestResources? resources)
+    {
+        DurableReturnLocationMemory? returnLocationMemory =
+            resources?
+                .ReturnLocationMemory;
+
+
+        if (
+            resources is null ||
+            returnLocationMemory is null ||
+            !resources.StatusFreshness.IsFresh
+        )
+        {
+            return HandledSilence();
         }
 
 
@@ -286,14 +357,72 @@ public sealed class CognitivePipeline
         _ =
             returnLocationMemory.TryRemember(
                 state,
-                requestAtUtc.Value);
+                resources.RequestAtUtc);
 
 
-        // FM-047 does not yet require acknowledgement wording.
+        return HandledSilence();
+    }
+
+
+    private CognitivePipelineResult
+        ProcessRememberedSystemMemoryRequest(
+            CommanderMemoryRequest memoryRequest,
+            CommanderState state,
+            LocationMemoryRequestResources? resources)
+    {
+        DurableRememberedLocationMemory? rememberedLocationMemory =
+            resources?
+                .RememberedLocationMemory;
+
+
+        if (
+            resources is null ||
+            rememberedLocationMemory is null
+        )
+        {
+            return HandledSilence();
+        }
+
+
+        MemoryLocationReferentContext referent =
+            _memoryLocationReferentResolver.Resolve(
+                memoryRequest.Referent,
+                state,
+                resources.Status,
+                resources.StatusFreshness);
+
+
+        if (
+            !referent.IsResolved ||
+            referent.IsBodyScoped ||
+            !referent.SystemAddress.HasValue ||
+            referent.Source !=
+                MemoryLocationReferentSource.CurrentSystemState
+        )
+        {
+            return HandledSilence();
+        }
+
+
+        // DurableRememberedLocationMemory owns semantic / persistence
+        // coherence.
         //
-        // Successful creation, Unknown authoritative location and refusal to
-        // replace an existing unresolved loop remain semantic outcomes without
-        // automatic communication in this bounded slice.
+        // Duplicate stable identity is a valid no-op.
+        //
+        // Persistence failure is deliberately allowed to surface.
+        _ =
+            rememberedLocationMemory.TryRememberSystem(
+                referent.SystemAddress.Value,
+                referent.Label,
+                resources.RequestAtUtc);
+
+
+        return HandledSilence();
+    }
+
+
+    private static CognitivePipelineResult HandledSilence()
+    {
         return new CognitivePipelineResult(
             Communication: null,
             Judgement: null);
@@ -370,9 +499,8 @@ public sealed class CognitivePipeline
             return ProcessMemoryRequest(
                 requestInterpretation.MemoryRequest,
                 state,
-                returnLocationMemory: null,
-                statusFreshness: null,
-                requestAtUtc: null);
+                resources:
+                    null);
         }
 
 
