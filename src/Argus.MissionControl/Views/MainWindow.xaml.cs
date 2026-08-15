@@ -1175,6 +1175,116 @@ new();
             SwpFrameChanged);
     }
 
+    private void ObserveSystemScopedReturnLocationLifecycle(
+        CommanderState currentState,
+        IReadOnlyList<Observation> observations)
+    {
+        if (_returnLocationMemory is null)
+        {
+            return;
+        }
+
+
+        ReturnLocationOpenLoop? openLoop =
+            _returnLocationMemory.Current;
+
+
+        if (
+            openLoop is null ||
+            openLoop.IsResolved
+        )
+        {
+            return;
+        }
+
+
+        // CurrentBodyId still has an accepted lifecycle evidence debt.
+        //
+        // This first live FM-048 slice therefore observes only
+        // system-scoped unfinished return business.
+        //
+        // Stable SystemAddress is sufficient for that capability.
+        if (openLoop.IsBodyScoped)
+        {
+            return;
+        }
+
+
+        // FM-048 requires later authoritative evidence.
+        //
+        // Use fresh process-local FSDJump Observation time rather than
+        // DateTimeOffset.UtcNow so historical reconstruction cannot
+        // masquerade as a newly observed departure or return.
+        Observation? systemObservation =
+            observations
+                .Where(
+                    observation =>
+                        string.Equals(
+                            observation.EventName,
+                            "FSDJump",
+                            StringComparison.Ordinal))
+                .OrderByDescending(
+                    observation =>
+                        observation.Timestamp)
+                .FirstOrDefault();
+
+
+        if (systemObservation is null)
+        {
+            return;
+        }
+
+
+        try
+        {
+            ReturnLocationMemoryTransition transition =
+                _returnLocationMemory.Observe(
+                    currentState,
+                    systemObservation.Timestamp);
+
+
+            if (
+                transition ==
+                ReturnLocationMemoryTransition.None
+            )
+            {
+                return;
+            }
+
+
+            string observedSystem =
+                currentState.CurrentSystemAddress.HasValue
+                    ? currentState
+                        .CurrentSystemAddress
+                        .Value
+                        .ToString()
+                    : CommanderBriefing.Unknown;
+
+
+            AddDevDiagnostic(
+                "MEM",
+                $"ReturnLocation={transition} | " +
+                $"Target={openLoop.SystemAddress} | " +
+                $"Observed={observedSystem} | " +
+                $"Evidence=FSDJump");
+        }
+        catch (Exception exception)
+            when (
+                exception is System.IO.IOException ||
+                exception is UnauthorizedAccessException)
+        {
+            // DurableReturnLocationMemory already restores its previous
+            // semantic state when persistence fails.
+            //
+            // Presentation may report the failure, but must not pretend
+            // the lifecycle transition succeeded.
+            AddDevDiagnostic(
+                "MEM",
+                $"Return-location lifecycle persistence failed: " +
+                $"{exception.Message}");
+        }
+    }
+
     private void CheckJournalDirectory()
     {
         JournalPathText.Text =
@@ -1273,6 +1383,22 @@ _eliteStatusReader.ReadCurrent();
                     observation);
             }
         }
+        // FM-048:
+        //
+        // Fresh process-local FSDJump evidence proves that current
+        // system identity has just been authoritatively re-established.
+        //
+        // Mission Control supplies that live evidence and the resulting
+        // authoritative CommanderState to the existing durable Memory owner.
+        //
+        // Core alone decides whether the evidence means:
+        // - no transition;
+        // - departure / arm;
+        // - return / resolution.
+        ObserveSystemScopedReturnLocationLifecycle(
+            currentState,
+            observations);
+
         IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
             biologicalSurveyUpdates =
                 DiagnoseFreshBiologicalSurvey(
