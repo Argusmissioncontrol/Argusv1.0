@@ -33,25 +33,33 @@ Model last.
 
 Current working branch:
 
-`fix/material-collected-activity-reconstruction`
+`refactor/repository-structure`
 
-Current pushed implementation checkpoint:
+Current pushed structural implementation checkpoint:
 
-`f9f7464 - fix: stop material collection from inventing prospecting`
+`45be3e4 - refactor: retire obsolete repository placeholders`
 
-Previous documentation handoff ancestor:
+That structural checkpoint was verified local and upstream identical at:
 
-`769844e - docs: finalize exobiology holdings handoff`
+`45be3e411f66df033c0c10818bff4d0f5b931501`
 
-Holdings implementation ancestor:
+The tracked working tree is clean.
 
-`6f02483 - feat: add unsold exobiology holdings and expected value`
+Four deliberate untracked evidence / research artifacts remain at repository
+root:
 
-The implementation commit is pushed and visible on:
+- `ARGUS_SOURCE_BUNDLE.txt`;
+- `argus-live-console.txt`;
+- `cartography-manifest.csv`;
+- `cartography-mine.jsonl`.
 
-`origin/fix/material-collected-activity-reconstruction`
+Do not stage these casually.
 
-Before continuity reconciliation began, the tracked working tree was clean.
+Do not use:
+
+`git add .`
+
+while these files are present.
 
 ---
 
@@ -65,9 +73,156 @@ Complete Windows solution build:
 
 **GREEN / GIG**
 
-The current MaterialCollected reconstruction correction is therefore:
+The final repository-structure cleanup was verified after all physical moves,
+legacy removal and placeholder retirement.
+
+The current structural checkpoint is therefore:
 
 **IMPLEMENTED / REGRESSION TESTED / FULL-BUILD VERIFIED / PUSHED**
+
+---
+
+# Repository Structure Refactor
+
+The repository-ownership audit is complete.
+
+The previous `src/Argus.Core` root had accumulated unrelated production
+responsibilities as the architecture matured.
+
+The test-project root had accumulated corresponding structural drift.
+
+The refactor preserved behaviour and intentionally left existing C# namespaces
+unchanged.
+
+Current `Argus.Core` physical responsibility homes are:
+
+    Briefing/
+    Cognition/
+    Exobiology/
+    Galaxy/
+    Journal/
+    Knowledge/
+    State/
+    Telemetry/
+    ThirdParty/
+
+The Core production root now contains no stray `.cs` files.
+
+The Core test root now contains no stray `.cs` files.
+
+Tests mirror production responsibility where practical.
+
+## State
+
+Commander State and reconstruction files now live under:
+
+`src/Argus.Core/State/`
+
+Matching reconstruction tests live under:
+
+`tests/Argus.Core.Tests/State/`
+
+## Knowledge
+
+Persistent Knowledge owners now live under:
+
+`src/Argus.Core/Knowledge/`
+
+Matching direct Knowledge tests live under:
+
+`tests/Argus.Core.Tests/Knowledge/`
+
+## Exobiology
+
+Specialist deterministic exobiology rules, catalogues, value and occurrence
+logic now live under:
+
+`src/Argus.Core/Exobiology/`
+
+Matching specialist tests live under:
+
+`tests/Argus.Core.Tests/Exobiology/`
+
+## Galaxy
+
+Galactic region domain logic now lives under:
+
+`src/Argus.Core/Galaxy/`
+
+## Briefing
+
+Presentation-facing Commander briefing projection / service logic now lives
+under:
+
+`src/Argus.Core/Briefing/`
+
+Matching tests live under:
+
+`tests/Argus.Core.Tests/Briefing/`
+
+## Existing responsibility alignment
+
+Previously established Cognition, Journal and Telemetry production homes were
+retained.
+
+Misplaced tests were moved so they now align with those responsibilities.
+
+`SituationType` remains live and now resides under:
+
+`src/Argus.Core/Cognition/Concepts/`
+
+---
+
+# Retired Structural Archaeology
+
+`Situation.cs` was proven unused through repository reference checks and was
+removed.
+
+The complete solution continued to build and all 580 Core tests remained green
+after removal.
+
+The following speculative empty project-boundary placeholders were retired because no
+current capability or project dependency justified them:
+
+- `Argus.Data`;
+- `Argus.Elite`.
+
+This does not prohibit a future persistence or Elite-integration boundary.
+
+Such a boundary must be created only when a concrete capability earns it.
+
+The old `Argus.Modules.Exobiology` placeholder boundary was also retired.
+
+Its historical field evidence was preserved intact at:
+
+`docs/Research/EXOBIOLOGY_FIELD_LOG.md`
+
+The historical sentence inside that field log referring to preserving
+`Argus.Modules.Exobiology` remains historical evidence and was not rewritten to
+pretend the earlier architectural intent never existed.
+
+All obsolete tracked `.gitkeep` scaffolding was removed.
+
+The locally generated Mission Control `_wpftmp.csproj` observed during the
+audit is ignored build machinery, not tracked repository ownership.
+
+---
+
+# Permanent Repository-Structure Guardrail
+
+`docs/GIT_WORKFLOW.md` now requires Mission Control to refresh the live Git
+repository map at the start of an engineering session before proposing or
+creating files.
+
+Repository structure is part of engineering continuity.
+
+New files must be placed according to established responsibility ownership.
+
+If no truthful existing home exists, ownership must be decided deliberately
+rather than defaulting to a project root.
+
+Do not perform opportunistic mass restructuring during unrelated capability
+work.
 
 ---
 
@@ -117,27 +272,9 @@ It is not inferred merely from equipment, Activity or recent telemetry.
 
 ---
 
-# MaterialCollected Reconstruction Correction
+# MaterialCollected Reconstruction Truth Boundary
 
-Direct live Frontier evidence exposed a false historical reconstruction
-assumption.
-
-Previously:
-
-    MaterialCollected
-        ->
-    CommanderActivity.MaterialProspecting
-
-That implication was too strong.
-
-Live evidence established `MaterialCollected` during materially different
-situations, including:
-
-- manufactured salvage inside an Encoded Emissions USS;
-- encoded data acquisition;
-- a controlled Frame Shift Wake Scanner acquisition.
-
-The corrected truth boundary is:
+The previously corrected reconstruction rule remains current:
 
     MaterialCollected
         ->
@@ -147,151 +284,19 @@ The corrected truth boundary is:
         !=
     authoritative proof of MaterialProspecting
 
-`CommanderStateReconstructor` no longer resolves historical Activity from
+`CommanderStateReconstructor` does not resolve historical Activity from
 `MaterialCollected` alone.
 
-It also no longer stops reverse reconstruction at that event.
-
-Older stronger evidence may therefore still establish Activity.
+It also does not stop reverse reconstruction at that event, allowing older
+stronger evidence to establish Activity.
 
 No replacement `WakeScanning`, `Salvaging` or generic acquisition Activity was
 invented.
 
-Regression coverage protects both:
-
-- encoded Wake Scanner data;
-- manufactured USS salvage.
+Relevant live field evidence has already been preserved in the project research
+continuity.
 
 Unknown remains preferable to unsupported meaning.
-
----
-
-# Current Field Evidence Awaiting Research Preservation
-
-The same live field session produced several useful research breadcrumbs.
-
-These are evidence.
-
-They are not implemented cognition.
-
-## USS encounter continuity
-
-Observed authoritative evidence included:
-
-    FSSSignalDiscovered
-        ->
-    USSDrop / SupercruiseDestinationDrop
-        ->
-    SupercruiseExit
-        ->
-    material / encoded-data interaction
-        ->
-    later SupercruiseEntry
-
-This supports arrival, interaction and departure observability.
-
-It does not currently prove:
-
-- unique identity linking one earlier same-type FSS occurrence to the USS later
-  entered;
-- deliberate Commander selection / intent;
-- whether departure means completion or abandonment.
-
-## Interdiction
-
-NPC pirate dialogue was followed by authoritative:
-
-`EscapeInterdiction`
-
-with a named NPC interdictor and:
-
-`IsPlayer=false`
-
-NPC dialogue is supporting context.
-
-The explicit interdiction event is stronger operational evidence.
-
-## Wake Scanner
-
-Controlled wake scanning produced:
-
-`MaterialCollected`
-
-with:
-
-`Category=Encoded`
-
-`Name=wakesolutions`
-
-`Name_Localised=Strange Wake Solutions`
-
-`Count=3`
-
-This is the strongest direct regression fixture for the current reconstruction
-correction.
-
-## Neutron travel
-
-A successful first neutron-supercharge run produced:
-
-`JetConeBoost`
-
-with:
-
-`BoostValue=4.0`
-
-and the later successful hyperspace jump produced:
-
-`FSDJump`
-
-with:
-
-`JumpDist=156.417`
-
-`BoostUsed=4`
-
-This directly establishes both boost acquisition and use of factor 4 on the
-subsequent jump.
-
-No neutron-specific ARGUS cognition is currently implemented.
-
-## Private Data Beacon / FSS causality
-
-Encoded Anomalous FSD Telemetry acquisition was followed later by another
-`FSSDiscoveryScan`.
-
-A complete `FSSDiscoveryScan` had already occurred earlier in the same system.
-
-No journal evidence established that the encoded-data interaction caused the
-later scan.
-
-That causal relationship remains:
-
-**UNKNOWN**
-
-Do not encode it.
-
----
-
-# Current Untracked Evidence Files
-
-Four deliberate untracked files remain at repository root:
-
-- `ARGUS_SOURCE_BUNDLE.txt`;
-- `argus-live-console.txt`;
-- `cartography-manifest.csv`;
-- `cartography-mine.jsonl`.
-
-Do not stage them casually.
-
-`cartography-manifest.csv` and `cartography-mine.jsonl` remain useful while
-Universal Cartographics valuation research is unresolved.
-
-Do not use:
-
-`git add .`
-
-while these files are present.
 
 ---
 
@@ -356,35 +361,26 @@ improved Commander experience or reduced ambiguity.
 
 # Exact Immediate Continuation Point
 
+The repository-structure refactor is complete.
+
 No feature implementation is currently active.
 
-The immediate task is continuity closure for checkpoint:
+After this continuity reconciliation is committed and pushed:
 
-`f9f7464`
+1. verify the branch is synchronized and only the four deliberate evidence /
+   research artifacts remain untracked;
+2. deliberately choose the next bounded Era-2 capability from the accepted
+   backlog and current evidence;
+3. create a dedicated capability branch before implementation;
+4. protect the current checkpoint before substantial changes.
 
-Next actions:
+Do not reopen repository restructuring merely for visual symmetry.
 
-1. reconcile the top of `docs/TODO.md` so completed MaterialCollected correction
-   is not left disguised as active work;
-2. add a compact evidence record to
-   `docs/Research/SCAVENGER_RESEARCH.md`;
-3. inspect all documentation diffs;
-4. exact-stage only the intended documentation files;
-5. commit and push the continuity handoff;
-6. verify the repository is synced and only the four deliberate evidence files
-   remain untracked;
-7. deliberately choose the next bounded Era-2 capability.
+Do not automatically implement USS, neutron, NavRoute, Voice or Visual
+Observation capability merely because evidence or research exists.
 
-Do not automatically implement the USS breadcrumb merely because new evidence
-exists.
-
-Do not automatically implement neutron cognition merely because direct telemetry
-exists.
-
-Do not broaden Voice merely because speech is attractive.
-
-The next capability must be earned by Commander-facing gain and authoritative
-evidence.
+The next capability must be earned by Commander-facing gain, authoritative
+evidence and clear ownership.
 
 Truth outranks fluency.
 

@@ -24,13 +24,13 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current pushed implementation checkpoint:
+Current pushed structural implementation checkpoint:
 
-`f9f7464 - fix: stop material collection from inventing prospecting`
+`45be3e4 - refactor: retire obsolete repository placeholders`
 
 Current working branch:
 
-`fix/material-collected-activity-reconstruction`
+`refactor/repository-structure`
 
 Current verified Core regression:
 
@@ -40,41 +40,52 @@ Current complete Windows solution build:
 
 **GREEN / GIG**
 
-The MaterialCollected reconstruction correction is complete.
+## Repository structure refactor
 
-Direct Frontier field evidence proved:
+Status:
 
-    MaterialCollected
-        ->
-    acquisition evidence
+**COMPLETE / VERIFIED / PUSHED**
 
-but not:
+The repository-ownership audit and structural refactor are complete.
 
-    MaterialCollected
-        ->
-    CommanderActivity.MaterialProspecting
+Completed work includes:
 
-`CommanderStateReconstructor` no longer invents MaterialProspecting from that
-event alone.
+- removed the obsolete unused `Situation` placeholder;
+- established explicit physical homes for State, Knowledge, Exobiology, Galaxy
+  and Briefing responsibilities;
+- aligned Cognition, Journal and Telemetry tests with their production
+  responsibilities;
+- moved `SituationType` into `Cognition/Concepts`;
+- removed stray `.cs` files from both the Core production root and Core test
+  root;
+- retired unused speculative `Argus.Data` and `Argus.Elite` project-boundary
+  placeholders;
+- retired the obsolete `Argus.Modules.Exobiology` placeholder boundary;
+- preserved its historical field evidence at
+  `docs/Research/EXOBIOLOGY_FIELD_LOG.md`;
+- removed obsolete tracked `.gitkeep` scaffolding;
+- added permanent repository-structure discipline and a mandatory live Git
+  repository-map check to the development-session startup workflow.
 
-Regression coverage now protects:
+Existing C# namespaces were intentionally left unchanged during the physical
+move.
 
-- encoded Wake Scanner acquisition;
-- manufactured USS salvage.
-
-No replacement Activity was invented without stronger evidence.
-
-The correction is:
-
-**IMPLEMENTED / REGRESSION TESTED / FULL-BUILD VERIFIED / PUSHED**
+The refactor changed repository organization, not ARGUS semantic ownership or
+behaviour.
 
 It is completed work and therefore is not active backlog.
+
+Do not reopen broad repository restructuring merely for visual symmetry.
+
+Future structural changes must be earned by clearer ownership, reduced
+ambiguity or another concrete Gain Test benefit.
 
 ## Current decision gate
 
 No feature implementation is currently selected.
 
-After continuity closure, deliberately choose the next bounded capability using:
+After continuity closure, deliberately choose the next bounded Era-2 capability
+using:
 
 1. Commander-facing gain;
 2. authoritative evidence;
@@ -91,7 +102,7 @@ Current credible directions include:
 - unresolved Universal Cartographics valuation research;
 - another earned Explorer Understanding / Judgement slice.
 
-The recent USS field investigation strengthens the existing open-loop research
+The existing USS encounter evidence strengthens the open-loop research
 breadcrumb but does not automatically promote it.
 
 Current evidence supports:
@@ -109,7 +120,7 @@ Current evidence does not yet authoritatively establish:
 - deliberate Commander selection of one exact same-type USS occurrence;
 - whether departure means completion or abandonment.
 
-Neutron `JetConeBoost` and `FSDJump BoostUsed` evidence is useful Explorer
+Neutron `JetConeBoost` and `FSDJump BoostUsed` evidence remains useful Explorer
 research.
 
 It is not automatically the next feature.
@@ -119,6 +130,10 @@ Broad Voice remains downstream.
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+Capability never automatically grants authority.
+
+The Commander remains the protagonist.
 
 Brain first.
 
