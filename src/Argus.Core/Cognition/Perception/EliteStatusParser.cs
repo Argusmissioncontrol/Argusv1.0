@@ -87,6 +87,17 @@ public sealed class EliteStatusParser
                 "BodyName");
 
 
+        // Operation MEMORY / live referent evidence:
+        //
+        // Destination is factual navigation-selection telemetry.
+        //
+        // Preserving it here does not mean the Commander is physically at the
+        // destination and does not decide what a Memory request refers to.
+        EliteStatusDestination? destination =
+            TryGetDestination(
+                root);
+
+
         return new EliteStatus(
             Timestamp: timestamp,
             SelectedWeapon: selectedWeapon,
@@ -96,8 +107,65 @@ public sealed class EliteStatusParser
             Latitude: latitude,
             Longitude: longitude,
             PlanetRadius: planetRadius,
-            BodyName: bodyName);
+            BodyName: bodyName,
+            Destination: destination);
     }
+
+
+    private static EliteStatusDestination? TryGetDestination(
+        JsonElement root)
+    {
+        if (
+            !root.TryGetProperty(
+                "Destination",
+                out JsonElement destinationElement) ||
+            destinationElement.ValueKind !=
+                JsonValueKind.Object
+        )
+        {
+            return null;
+        }
+
+
+        if (
+            !destinationElement.TryGetProperty(
+                "System",
+                out JsonElement systemElement) ||
+            !systemElement.TryGetInt64(
+                out long systemAddress)
+        )
+        {
+            return null;
+        }
+
+
+        if (
+            !destinationElement.TryGetProperty(
+                "Body",
+                out JsonElement bodyElement) ||
+            !bodyElement.TryGetInt32(
+                out int bodyId)
+        )
+        {
+            return null;
+        }
+
+
+        string? name =
+            TryGetString(
+                destinationElement,
+                "Name");
+
+
+        return new EliteStatusDestination(
+            SystemAddress:
+                systemAddress,
+            BodyId:
+                bodyId,
+            Name:
+                name);
+    }
+
 
     private static double? TryGetDouble(
         JsonElement root,

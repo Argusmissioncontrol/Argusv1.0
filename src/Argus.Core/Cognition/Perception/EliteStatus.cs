@@ -23,7 +23,8 @@ public sealed record EliteStatus(
     double? Latitude = null,
     double? Longitude = null,
     double? PlanetRadius = null,
-    string? BodyName = null)
+    string? BodyName = null,
+    EliteStatusDestination? Destination = null)
 {
     private const long LowFuelFlag =
         1L << 19;
