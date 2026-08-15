@@ -26,7 +26,7 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current pushed implementation checkpoint:
 
-`bc3783f - feat: wire fresh live status into return-location memory`
+`37ebe32 - feat: separate memory request semantics`
 
 Current working branch:
 
@@ -34,156 +34,163 @@ Current working branch:
 
 Current verified Core regression:
 
-**626 / 626 GREEN / GIG**
+**632 / 632 GREEN / GIG**
 
 Current complete Windows solution build:
 
 **GREEN / GIG**
 
-Live return-location acceptance:
+Live return-location freshness acceptance:
 
 **PASS / PASS**
-
-Verified:
-
-    stale Status
-        ->
-    no current-location Memory creation
-
-    fresh live Status
-        ->
-    durable Memory creation
 
 Cross-session durable Memory reload:
 
 **VERIFIED LIVE**
 
-## Priority 0 - Broaden Memory request semantics
+## Priority 0 - Resolve factual Memory location referents
 
 Status:
 
 **ACTIVE / EXACT NEXT CAPABILITY SLICE**
 
-The first durable return-location Memory vertical slice is implemented and
-verified.
+The Commander Memory-language semantic split is complete.
 
-The current fused semantic value:
-
-`RememberCurrentLocationForReturn`
-
-was useful scaffolding for the first vertical slice.
-
-It must not become the final definition of ARGUS Memory.
-
-The next bounded task is to separate:
+Understanding now separates:
 
     Memory action
         +
-    referent
+    semantic referent
         +
     optional future significance
 
-Initial accepted action:
+The next bounded capability is to resolve semantic location referents into
+factual identities only when authoritative evidence supports them.
 
-`Remember`
+First coding targets:
 
-Initial referents must remain bounded to evidence ARGUS can already establish
-truthfully:
+`CurrentSystem`
 
-- current system;
-- current body when authoritative current body identity exists;
-- selected navigation body when fresh `Status.json Destination` establishes
-  it and its system identity matches current authoritative Commander system
-  State;
-- contextual place resolved only from proven current / selected evidence.
+and:
 
-Initial accepted future significance:
+`ContextualBody`
 
-- return later / unfinished return business.
+The first resolver slice should not redesign persistence.
 
-Examples:
+It should return a bounded factual result or Unknown.
 
-    "remember this system"
+### CurrentSystem
+
+Candidate evidence:
+
+    fresh live Status Context
+        +
+    known CommanderState.CurrentSystemAddress
         ->
-    Remember
+    current system identity
+
+A descriptive system label may accompany the identity.
+
+The label is not the identity.
+
+### ContextualBody
+
+A body referent must not be invented from wording alone.
+
+Potential authoritative evidence includes:
+
+    known authoritative current body identity
+
+or, when appropriate:
+
+    fresh Status Destination
         +
-    current system
-
-    "remember this planet"
-        ->
-    Remember
-        +
-    validated body referent
-
-    "remember this place"
-        ->
-    Remember
-        +
-    contextual place
-
-    "remember this place; I want to come back"
-        ->
-    Remember
-        +
-    contextual place
-        +
-    return-later significance
-
-The first implementation slice should focus on Understanding / semantic
-contracts and deterministic tests.
-
-Do not redesign persistence merely because the language contract broadens.
-
-Do not introduce:
-
-- generic `Memory<T>`;
-- `MemoryManager`;
-- vector / embedding storage;
-- relationship graphs;
-- generic task frameworks;
-- universal reminder infrastructure.
-
-Complexity must be earned by concrete capabilities.
-
-## Priority 1 - Validate selected-body Memory referents
-
-Status:
-
-**ACCEPTED NEXT AFTER SEMANTIC CONTRACT**
-
-`Status.json Destination` Perception is implemented.
-
-Status freshness Context is implemented.
-
-A future referent resolver may use a fresh Destination to establish an
-explicitly requested selected planet / body.
-
-For this first bounded body-selection slice:
-
     Destination.System
         ==
     CommanderState.CurrentSystemAddress
+        +
+    known Destination.Body
 
-is required.
+The selected body remains a selected navigation referent.
 
-If the system identities do not cohere, the requested body referent remains
-Unknown.
+It must not overwrite Commander current-body State.
 
-Hard truth boundary:
+If evidence is absent, stale or system-incoherent:
 
-    selected body
-        !=
-    Commander current body
+**Unknown**
 
-A selected navigation body must never overwrite current-location truth.
+is the correct result.
 
-Explicit current-system wording must not be hijacked by a selected body.
+### ContextualPlace
 
-If the Commander explicitly asks ARGUS to remember a planet / body and the
-required evidence is absent, stale or incoherent, Unknown is preferable to
-silently remembering a different referent.
+The existing FM-047:
 
-Contextual `"this place"` behaviour must be specified and tested.
+    Remember
+        +
+    ContextualPlace
+        +
+    ReturnLater
+
+continues to use the already-proven current-location capability while the new
+resolver is developed.
+
+Do not casually change contextual-place precedence in the same slice.
+
+Specify and test any broader contextual-place rule deliberately before changing
+runtime behaviour.
+
+## Completed semantic split
+
+Status:
+
+**COMPLETE / VERIFIED / PUSHED**
+
+Commit:
+
+`37ebe32 - feat: separate memory request semantics`
+
+Implemented:
+
+- `CommanderMemoryAction`;
+- `CommanderMemoryReferent`;
+- `CommanderMemorySignificance`;
+- structured `CommanderMemoryRequest`;
+- canonical FM-047 compatibility combination;
+- deterministic Understanding for place, system and planet;
+- unsupported-referent restraint;
+- pipeline protection proving understood non-return Memory requests do not
+  create return-location open loops.
+
+Core regression:
+
+**632 / 632 GREEN / GIG**
+
+This completed work is not active backlog.
+
+## Priority 1 - Integrate only earned resolved-referent behaviour
+
+Status:
+
+**AFTER FACTUAL RESOLVER**
+
+Once factual referent resolution is proven, decide the smallest behaviour that
+the resolved referent actually earns.
+
+Do not automatically build generic remembered-place persistence.
+
+Do not treat:
+
+    understood
+        ==
+    persisted
+
+or:
+
+    persisted
+        ==
+    unfinished business
+
+Memory and open-loop significance remain separable concepts.
 
 ## Priority 2 - Complete live FM-048 lifecycle observation
 
@@ -191,28 +198,25 @@ Status:
 
 **SEMANTIC LIFECYCLE IMPLEMENTED / RUNTIME OBSERVATION NOT YET WIRED**
 
-`ReturnLocationMemory.Observe(...)` already implements and tests:
+Core Memory already understands:
 
 - departure arming;
 - system-scoped return;
 - body-scoped return;
 - resolution;
-- Unknown evidence restraint.
+- Unknown-evidence restraint.
 
-`DurableReturnLocationMemory.Observe(...)` already persists lifecycle
-transitions and rolls semantic state back if persistence fails.
+`DurableReturnLocationMemory` already persists lifecycle transitions with
+rollback on persistence failure.
 
 Still required:
 
-- feed appropriate authoritative live State changes into the same
+- feed appropriate authoritative live State observations into the same
   application-lifetime durable Memory instance;
 - persist proven departure;
 - preserve armed state across restart;
 - persist proven return / resolution;
-- prevent Unknown evidence from proving departure or return;
 - leave communication policy to Judgement.
-
-Do not infer completion from elapsed time or display labels.
 
 ## Priority 3 - Prospective Memory after another concrete scenario
 
@@ -220,93 +224,46 @@ Status:
 
 **ACCEPTED DIRECTION / NOT YET IMPLEMENTATION**
 
-Commander examples establish a broader prospective-Memory direction:
+Future examples include:
 
-- remind me to update a module when we reach a station;
-- sell something when we dock;
-- buy something when an appropriate supplier is available.
+- reminders triggered by docking / station arrival;
+- retained intentions around a future module update;
+- retained buy / sell intentions when an appropriate circumstance appears.
 
-Potential common shape:
+These do not yet justify a universal reminder or task framework.
 
-    explicit Commander meaning
-        ->
-    retained intention
-        ->
-    future circumstance
-        ->
-    Context
-        ->
-    Judgement
-        ->
-    reminder / recommendation / silence
-        ->
-    possible resolution
-
-This is not yet enough evidence for a universal task or reminder framework.
-
-Implement another concrete prospective scenario before deciding whether a
-shared abstraction has actually been earned.
+Another concrete prospective scenario must earn any shared abstraction.
 
 Remembered intent does not automatically grant execution authority.
 
-## Current capability boundaries
+## Current hard boundaries
 
-Current ownership remains:
+Preserve:
 
-    Perception
-        ->
-    factual Status / Destination evidence
+    semantic referent
+        !=
+    factual identity
 
-    Context
-        ->
-    Status freshness
+    selected Destination
+        !=
+    current location
 
-    Understanding
-        ->
-    Commander request meaning
+    remembered thing
+        !=
+    unfinished business
 
-    Cognition
-        ->
-    routing
+    Memory
+        !=
+    execution authority
 
-    ReturnLocationMemory
-        ->
-    semantic open-loop lifecycle
+Do not introduce:
 
-    ReturnLocationMemoryFileStore
-        ->
-    persistent bytes
-
-    DurableReturnLocationMemory
-        ->
-    semantic / persistence coherence
-
-    Mission Control
-        ->
-    application composition / lifetime / presentation
-
-Do not collapse these merely to shorten method signatures.
-
-## Current accepted limitations
-
-The current implementation deliberately supports:
-
-- one unresolved return-location open loop;
-- durable cross-session persistence;
-- system-scoped or body-scoped identity;
-- explicit return-location request;
-- verified-recent Status gating.
-
-It does not yet support:
-
-- arbitrary remembered entities;
-- multiple simultaneous open loops;
-- broad remembered-place history;
-- selected-body Memory semantics;
-- generic prospective reminders;
-- live FM-048 observation wiring;
-- autonomous execution;
-- final Memory acknowledgement dialogue.
+- generic `Memory<T>`;
+- `MemoryManager`;
+- vector / embedding storage;
+- generic task frameworks;
+- relationship graphs;
+- universal reminder infrastructure.
 
 Truth outranks fluency.
 
