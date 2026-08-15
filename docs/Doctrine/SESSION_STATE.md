@@ -37,13 +37,13 @@ Current working branch:
 
 Current pushed checkpoint:
 
-`7265c34 - docs: define durable remembered location memory`
+`e29664d - feat: wire remembered location memory into mission control`
 
-Verified local / upstream checkpoint:
+Verified checkpoint:
 
-`7265c346a381f5651ebe5e86979d7e7a0892583f`
+`e29664de2878a12ae1eed9b4e2b6e184a70c9d91`
 
-Local and upstream are identical.
+Local and upstream were verified identical after push.
 
 The tracked working tree is clean.
 
@@ -67,39 +67,76 @@ while these files are present.
 
 # Current Verification
 
-Factual Memory referent resolver targeted tests:
+Remembered-location semantic / persistence foundation targeted verification:
 
-**9 / 9 GREEN / GIG**
+**12 / 12 GREEN / GIG**
+
+Combined remembered-location / return-location Cognition pipeline targeted
+verification:
+
+**19 / 19 GREEN / GIG**
 
 Current Core regression:
 
-**641 / 641 GREEN / GIG**
+**661 / 661 GREEN / GIG**
 
-The complete Windows solution build has not been re-run after the factual
-referent resolver slice.
+Complete Windows solution:
 
-Do not represent the current `7265c34` checkpoint as full-solution verified
-until that build is deliberately run again.
+**GREEN / GIG**
 
-Existing live return-location acceptance remains:
+Command used for the Windows solution verification:
+
+`dotnet build .\src\Argus.slnx --configuration Debug --no-restore`
+
+Existing FM-047 live return-location acceptance remains:
 
 **PASS / PASS**
 
-Previously verified live behaviour includes:
+Cross-session durable return-location Memory reload remains:
 
-    stale / absent current Status evidence
+**VERIFIED LIVE**
+
+FM-049 remembered-system live acceptance is now:
+
+**PASS / PASS**
+
+Verified live behaviour includes:
+
+    explicit "Remember this system."
+        +
+    fresh current evidence
         ->
-    no current-location return Memory creation
+    durable remembered system
 
 and:
 
-    fresh live Status evidence
+    ARGUS restart
         ->
-    explicit return-location request
+    durable Memory reload
         ->
-    durable return-location Memory creation
+    same stable SystemAddress requested again
+        ->
+    no duplicate
+        ->
+    no file rewrite
 
-Cross-session durable return-location Memory reload has also been verified live.
+The accepted live remembered identity was:
+
+`SystemAddress = 673373169153`
+
+The remembered-location file SHA256 after creation was:
+
+`E97B6754528E1C484CA2C6F0125ACCBC0110F5A338B9F18E71307732CB152747`
+
+The existing return-location file remained byte-for-byte unchanged throughout
+FM-049 acceptance.
+
+Its SHA256 remained:
+
+`B4A6153242B23205FD3FE99E964639314BEC403D31B867CB8D4D3FFDBF8CC1ED`
+
+This proves the first plain remembered-location capability did not silently
+become FM-047 unfinished return business.
 
 ---
 
@@ -109,79 +146,147 @@ Operation:
 
 **EXPLORER MEMORY CONTINUITY**
 
-ARGUS now has three deliberately separate pieces of the developing Memory path:
+The first durable plain remembered-system vertical slice is now implemented,
+tested, composed into Mission Control and live accepted.
 
-    Commander Memory meaning
+The developing Memory path now preserves:
+
+    Commander language meaning
         ->
     factual referent Context
         ->
-    concrete Memory capability
-
-Understanding and factual resolution have broadened.
-
-Durable Memory fulfilment remains deliberately narrower.
+    concrete semantic Memory
+        ->
+    durable persistence
 
 The Commander remains the protagonist.
 
 Memory does not grant navigation or execution authority.
 
+Remembered location remains distinct from unfinished business.
+
 ---
 
-# Memory Request Semantic Contract
+# FM-049 Durable Remembered Location
 
-Implemented at:
+FM-049 is implemented for the deliberately bounded first request:
 
-`37ebe32 - feat: separate memory request semantics`
+`Remember this system.`
 
-Commander Memory requests now separate:
+Core foundation:
 
-    action
-        +
-    semantic referent
-        +
-    optional future significance
+`d21e6ff - feat: add durable remembered location memory`
 
-Current bounded concepts include:
+Cognition routing:
 
-`CommanderMemoryAction.Remember`
+`0228d66 - feat: route remembered system memory through cognition`
 
-Referents:
+Mission Control composition:
 
-- `ContextualPlace`;
-- `CurrentSystem`;
-- `ContextualBody`.
+`e29664d - feat: wire remembered location memory into mission control`
 
-Future significance:
+Current concrete Core ownership includes:
 
-- `ReturnLater`;
-- no significance / Unknown.
+- `RememberedLocation`;
+- `RememberedLocationMemory`;
+- `RememberedLocationMemoryFileStore`;
+- `DurableRememberedLocationMemory`;
+- `LocationMemoryRequestResources`;
+- `MemoryLocationReferentResolver`.
 
-The canonical FM-047 combination remains:
+Storage:
+
+`%LOCALAPPDATA%\ARGUS\memory\remembered-locations.json`
+
+The current supported flow is:
 
     Remember
         +
-    ContextualPlace
+    CurrentSystem
         +
-    ReturnLater
+    no future significance
+        ->
+    fresh factual CurrentSystem resolution
+        ->
+    durable remembered system
 
-This continues to route through the existing durable return-location open-loop
-capability.
+Stable `SystemAddress` owns system identity.
+
+System name is descriptive metadata only.
+
+The collection supports multiple distinct remembered systems.
+
+Repeating the same stable system identity does not create a duplicate and does
+not rewrite durable storage.
+
+Persistence failure rolls semantic Memory back rather than pretending
+durability succeeded.
+
+FM-049 does not:
+
+- create a return-location open loop;
+- mutate Commander State;
+- mutate the Commander objective;
+- mutate navigation;
+- grant execution authority;
+- create generic task infrastructure.
+
+No generic `Memory<T>` or `MemoryManager` has been introduced.
+
+---
+
+# Live Runtime Observation Requiring Reproduction
+
+FM-049 live acceptance exposed a separate runtime observation that is not yet
+explained.
+
+Observed sequence:
+
+    ARGUS already running
+        ->
+    Elite session / current journal begins later
+        ->
+    fresh live Status evidence established
+        ->
+    "Remember this system."
+        ->
+    no remembered-location record
+
+After ARGUS itself was restarted while the Elite session was already active:
+
+    fresh live Status
+        +
+    same Commander request
+        ->
+    remembered-location record created successfully
+
+The failing ARGUS process was already running the current Mission Control build.
+
+Therefore this must not be explained away as an old-binary problem.
+
+The evidence suggests a possible live State / journal-session acquisition issue,
+but the cause is not proven.
+
+Possible boundaries include:
+
+- discovery of a new journal created after ARGUS startup;
+- reconstruction or continuation of `CommanderState.CurrentSystemAddress`;
+- journal rollover / active-file transition;
+- another live composition boundary not yet observed.
+
+Do not change Memory semantics to hide this.
+
+Reproduce the startup ordering deliberately before making a code change.
+
+Unknown outranks invention.
 
 ---
 
 # Factual Memory Referent Context
 
-Implemented at:
+The factual Memory referent resolver remains implemented and verified.
 
-`f4739e0 - feat: resolve factual memory location referents`
-
-Core types:
-
-- `MemoryLocationReferentSource`;
-- `MemoryLocationReferentContext`;
-- `MemoryLocationReferentResolver`.
-
-The resolver preserves:
+It preserves:
 
     semantic referent
         !=
@@ -193,185 +298,46 @@ and:
         !=
     Commander current physical location
 
-## CurrentSystem
+For `CurrentSystem`, current bounded evidence requires:
 
-A `CurrentSystem` referent may resolve when:
-
-    fresh live Status Context
+    fresh Status Context
         +
     known CommanderState.CurrentSystemAddress
 
-establish current-system evidence.
-
 Stable `SystemAddress` owns identity.
 
-The system label is descriptive metadata only.
+For `ContextualBody`, a fresh same-system selected Destination may establish
+selected body identity.
 
-## ContextualBody
-
-The current bounded resolver may establish a selected body identity only from:
-
-    fresh Status Destination
-        +
-    Destination.System
-        ==
-    CommanderState.CurrentSystemAddress
-
-The result preserves provenance:
-
-`SelectedNavigationDestination`
-
-It does not mutate Commander State.
-
-It does not claim physical presence at that body.
+That does not prove current physical presence at the body.
 
 ---
 
 # CurrentBodyId Evidence Debt
 
-Repository inspection exposed an important State limitation.
+`CommanderState.CurrentBodyId` remains an accepted State lifecycle debt.
 
-`CommanderState.CurrentBodyId` is established from authoritative body-local
-journal evidence.
-
-However, its lifecycle does not currently prove that the value is reliably
-cleared when body-local context ends.
+Repository evidence has not established that it is reliably cleared whenever
+body-local context ends.
 
 Therefore:
 
-    CurrentBodyId known
+    retained CurrentBodyId
         +
     fresh Status
 
-is not currently sufficient proof that the Commander is still body-local.
+is not sufficient proof of current body-local presence.
 
-The factual Memory referent resolver deliberately does not trust retained
-`CurrentBodyId` alone for `ContextualBody`.
+Do not opportunistically repair this inside unrelated Memory work.
 
-This is an evidence-backed State semantic debt.
-
-Do not opportunistically repair it inside unrelated Memory work.
-
-Revisit it only through a deliberate State lifecycle capability / defect slice
-with authoritative event evidence and regression tests.
-
----
-
-# FM-047 / FM-048 Return-Location Memory
-
-Existing durable return-location Memory remains implemented.
-
-Core ownership includes:
-
-- `ReturnLocationOpenLoop`;
-- `ReturnLocationMemory`;
-- `ReturnLocationMemoryFileStore`;
-- `DurableReturnLocationMemory`.
-
-Storage:
-
-`%LOCALAPPDATA%\ARGUS\memory\return-location-open-loop.json`
-
-FM-047:
-
-**IMPLEMENTED / TESTED / LIVE ACCEPTED**
-
-FM-048 semantic lifecycle:
-
-**IMPLEMENTED / UNIT TESTED**
-
-Core Memory understands:
-
-    create
-        ->
-    later proven departure
-        ->
-    armed
-        ->
-    later proven return
-        ->
-    resolved
-
-FM-048 runtime observation wiring remains unfinished.
-
-Remembered location and unfinished business must not collapse into the same
-concept merely because the first durable Memory slice used an open loop.
-
----
-
-# FM-049 Durable Remembered Location
-
-Defined at:
-
-`7265c34 - docs: define durable remembered location memory`
-
-FM-049 establishes:
-
-    remembered location
-        !=
-    return-location open loop
-
-A plain Remember request may create durable retained location Memory without:
-
-- return intent;
-- departure / return lifecycle;
-- continuing objective;
-- navigation target;
-- visit priority;
-- execution authority.
-
-FM-049 is explicitly not a one-slot Memory.
-
-Distinct stable remembered-location identities may coexist.
-
-Repeating the same stable identity must not create duplicate records.
-
-A later remembered location must not silently destroy an earlier distinct
-Commander-requested location.
-
-No generic `Memory<T>` or `MemoryManager` is earned by this scenario.
-
----
-
-# First FM-049 Implementation Boundary
-
-The first implementation target is deliberately narrower than the whole scenario.
-
-Eligible first request:
-
-`Remember this system.`
-
-Flow:
-
-    Commander language
-        ->
-    Remember + CurrentSystem + no future significance
-        ->
-    fresh factual CurrentSystem resolution
-        ->
-    durable RememberedLocation
-        ->
-    no return-location open loop
-
-Stable `SystemAddress` owns identity.
-
-A descriptive system name may be stored as metadata.
-
-The first implementation should support:
-
-- more than one distinct remembered system;
-- stable-identity deduplication;
-- durable restart persistence;
-- no objective mutation;
-- no navigation mutation;
-- no return open loop;
-- no execution authority.
+Revisit it through a deliberate State lifecycle investigation with authoritative
+journal evidence and regression tests.
 
 ---
 
 # ContextualBody / Planet Restraint
 
-Understanding already recognises:
+Understanding recognises:
 
 `Remember this planet.`
 
@@ -389,82 +355,49 @@ However:
 
 `BodyID`
 
-does not by itself prove astronomical classification.
+does not prove astronomical classification.
 
-A descriptive Destination label also does not prove classification.
+A Destination label does not prove astronomical classification.
 
-Therefore the first FM-049 implementation must not claim durable fulfilment of
-the Commander-requested word:
+Therefore durable fulfilment of the Commander-requested word:
 
 `planet`
 
-unless authoritative evidence proves that the resolved body satisfies that
-meaning.
+remains intentionally unsupported until authoritative evidence establishes the
+classification.
 
-For now:
-
-    body identity may resolve
-        !=
-    requested planet semantics fulfilled
-
-This request may remain understood but unfulfilled.
+Body identity may be known while requested planet semantics remain unfulfilled.
 
 That is valid restraint.
 
-It is not language misunderstanding.
-
-Unknown outranks invention.
-
 ---
 
-# Architectural Ownership
+# FM-047 / FM-048 Return-Location Memory
 
-Current concrete ownership remains:
+FM-047 remains:
 
-    Commander State
+**IMPLEMENTED / TESTED / LIVE ACCEPTED**
+
+FM-048 semantic lifecycle remains:
+
+**IMPLEMENTED / UNIT TESTED**
+
+Core understands:
+
+    create
         ->
-    authoritative State facts
-
-    Status Perception
+    later proven departure
         ->
-    factual live telemetry / Destination
-
-    Status Freshness Context
+    armed
         ->
-    temporal validity
-
-    CommanderRequestInterpreter
+    later proven return
         ->
-    Commander-language meaning
+    resolved
 
-    MemoryLocationReferentResolver
-        ->
-    bounded factual referent Context
+FM-048 live runtime observation wiring remains unfinished.
 
-    ReturnLocationMemory
-        ->
-    return-location unfinished-business semantics
-
-    ReturnLocationMemoryFileStore
-        ->
-    return-location persistent bytes
-
-    DurableReturnLocationMemory
-        ->
-    return-location semantic / persistence coherence
-
-    Mission Control
-        ->
-    application composition / lifetime / presentation
-
-The next concrete RememberedLocation types must preserve these ownership
-boundaries.
-
-Do not mutate Commander State to simplify Memory.
-
-Do not make persistence define semantic meaning.
-
-Do not make Mission Control own Memory truth.
+Remembered location and unfinished return business remain separate semantic
+capabilities.
 
 ---
 
@@ -472,85 +405,82 @@ Do not make Mission Control own Memory truth.
 
 Still unfinished:
 
-- durable `RememberedLocation` semantic record;
-- durable remembered-location collection;
-- remembered-location file store;
-- semantic / persistence coherence for remembered locations;
-- pipeline fulfilment for `Remember this system.`;
-- Mission Control lifetime composition for remembered-location Memory;
-- live acceptance for plain remembered-system Memory;
-- authoritative body-classification support for `Remember this planet.`;
-- contextual `Remember this place.` fulfilment outside FM-047;
+- reproduction / diagnosis of the ARGUS-before-Elite State acquisition
+  observation;
 - runtime FM-048 departure observation;
 - runtime FM-048 return / resolution observation;
+- authoritative body-classification support for `Remember this planet.`;
+- plain contextual `Remember this place.` fulfilment outside FM-047;
 - final Memory acknowledgement / refusal Expression;
 - generic prospective reminders;
 - delegated fulfilment of remembered operational intentions.
 
-Do not silently treat these as implemented.
-
----
-
-# Current Accepted Deferrals
-
 Broad Voice remains downstream.
-
-Bounded Visual Observation remains accepted for proven telemetry blind spots but
-is not automatically next.
-
-Universal Cartographics valuation remains unresolved research.
-
-Floating Eye host / z-order work remains parked.
 
 NavRoute research does not automatically justify implementation.
 
-Guardian / direct Commander-threat cognition remains a future bounded direction.
-
-Prospective Memory remains accepted direction but must be earned through another
-concrete scenario.
+Bounded Visual Observation remains deferred until one of its proven telemetry
+blind spots becomes the deliberate capability.
 
 ---
 
 # Exact Immediate Continuation Point
 
-Factual Memory referent resolution is complete.
+The first FM-049 remembered-system vertical slice is complete and sealed at:
 
-FM-049 is defined and pushed.
+`e29664d`
 
-The exact next implementation slice is:
+Do not extend Memory semantics yet.
 
-**durable remembered-system Memory for `Remember this system.`**
+The exact next engineering action is:
 
-The first code should establish the concrete semantic Memory model and durable
-collection before pipeline or Mission Control wiring.
+**reproduce the live ARGUS-before-Elite State acquisition observation.**
 
-Required first-slice behaviour:
+First reproduction should deliberately use this startup order:
 
-    resolved CurrentSystem
-        +
-    explicit Remember
-        +
-    no future significance
+    start ARGUS
         ->
-    durable remembered system
+    confirm no active Elite session
+        ->
+    start Elite
+        ->
+    allow a new live journal / Location event to appear
+        ->
+    establish fresh Status
+        ->
+    inspect whether ARGUS acquires current-system State
+        ->
+    issue "Remember this system."
 
-Distinct stable system identities may coexist.
+Do not patch before reproduction.
 
-Duplicate stable identity must not produce duplicate Memory.
+If the problem reproduces, inspect the live journal discovery / rollover and
+Commander State update boundary and add the smallest diagnostic needed to
+identify the owner.
 
-Persistence failure must not leave semantic Memory pretending durability
-succeeded.
+If the problem does not reproduce, record that result rather than inventing a
+cause.
 
-This slice must not:
+Once this reliability question is resolved or disproven, the next accepted
+capability work is live FM-048 lifecycle observation.
 
-- create return unfinished business;
-- fulfil `Remember this planet.` yet;
-- change Commander State;
-- change the Commander objective;
-- change navigation;
-- add generic Memory infrastructure;
-- add task infrastructure;
-- grant execution authority.
+Preserve:
+
+    State
+        !=
+    Context
+
+    Context
+        !=
+    Judgement
+
+    remembered thing
+        !=
+    unfinished business
+
+    Memory
+        !=
+    execution authority
 
 Truth outranks fluency.
 

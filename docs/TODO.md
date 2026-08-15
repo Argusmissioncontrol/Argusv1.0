@@ -26,177 +26,96 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current pushed checkpoint:
 
-`7265c34 - docs: define durable remembered location memory`
+`e29664d - feat: wire remembered location memory into mission control`
 
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
-Current factual referent targeted verification:
-
-**9 / 9 GREEN / GIG**
-
 Current Core regression:
 
-**641 / 641 GREEN / GIG**
+**661 / 661 GREEN / GIG**
 
 Complete Windows solution build:
 
-**NOT YET RE-RUN AFTER FACTUAL REFERENT RESOLVER**
+**GREEN / GIG**
 
-Existing live return-location acceptance:
+FM-049 remembered-system live acceptance:
 
 **PASS / PASS**
 
-Cross-session durable return-location Memory reload:
+Cross-process remembered-location reload and stable-identity duplicate
+suppression:
 
 **VERIFIED LIVE**
 
-## Priority 0 - Durable remembered-system Memory
+Existing FM-047 live return-location acceptance:
+
+**PASS / PASS**
+
+The first FM-049 `Remember this system.` slice is complete and is no longer
+active backlog.
+
+## Priority 0 - Reproduce ARGUS-before-Elite live State acquisition observation
 
 Status:
 
-**ACTIVE / EXACT NEXT CAPABILITY SLICE**
+**ACTIVE INVESTIGATION / DEFECT NOT YET PROVEN**
 
-FM-049 is defined and pushed.
+FM-049 live acceptance exposed an unexplained startup-order observation.
 
-First supported plain Memory request:
+The failing sequence was:
 
-`Remember this system.`
-
-Required path:
-
-    Understanding
+    ARGUS starts
         ->
-    Remember
-        +
-    CurrentSystem
-        +
-    no future significance
+    Elite session begins later
         ->
-    factual CurrentSystem Context
+    fresh Status available
         ->
-    durable RememberedLocation
+    "Remember this system."
+        ->
+    no durable remembered system
 
-The concrete Memory capability must preserve:
+After ARGUS restarted while Elite was already active, the same bounded request
+succeeded and was subsequently proven durable across another ARGUS restart.
 
-    remembered location
-        !=
-    unfinished return business
+The earlier ARGUS process was already running the current build.
 
-The first semantic / persistence slice should support:
+Therefore do not attribute this to an old executable.
 
-- multiple distinct remembered systems;
-- stable `SystemAddress` identity;
-- descriptive system-name metadata;
-- duplicate suppression by stable identity;
-- restart persistence;
-- rollback / failure coherence.
+Potential ownership boundaries include:
 
-Do not make this a one-slot Memory that silently discards older distinct
-Commander-requested locations.
+- active journal discovery when a new journal appears after ARGUS startup;
+- journal rollover / active-file transition;
+- reconstruction or continuation of `CommanderState.CurrentSystemAddress`;
+- another Mission Control live-State composition boundary.
 
-Do not create an FM-047 return-location open loop.
+First action:
 
-Do not redesign Commander State.
+1. start ARGUS before Elite;
+2. verify no active Elite session is present;
+3. start Elite and allow a new journal `Location` event to appear;
+4. establish fresh `Status.json`;
+5. determine whether ARGUS acquires current-system State;
+6. issue `Remember this system.`;
+7. instrument only the smallest boundary required if the failure reproduces.
 
-Do not introduce generic Memory infrastructure.
+Do not change Memory semantics to compensate.
 
-## Factual referent resolver
+Do not make stale or missing evidence look current.
 
-Status:
+Reconsideration condition:
 
-**COMPLETE / VERIFIED / PUSHED**
+- if the failure reproduces, diagnose and repair the actual State / journal
+  acquisition owner with regression coverage;
+- if it does not reproduce, record the non-reproduction and proceed without
+  inventing a defect.
 
-Commit:
-
-`f4739e0 - feat: resolve factual memory location referents`
-
-Implemented:
-
-- `MemoryLocationReferentSource`;
-- `MemoryLocationReferentContext`;
-- `MemoryLocationReferentResolver`;
-- factual `CurrentSystem` resolution;
-- fresh same-system selected-Destination body resolution;
-- explicit factual provenance;
-- selected-Destination / current-location separation;
-- stale / incoherent evidence restraint;
-- explicit rejection of retained `CurrentBodyId` as sufficient live body-local
-  proof.
-
-Verification:
-
-**9 / 9 targeted GREEN / GIG**
-
-**641 / 641 full Core GREEN / GIG**
-
-This completed resolver work is not active backlog.
-
-## CurrentBodyId lifecycle debt
+## Priority 1 - Complete live FM-048 lifecycle observation
 
 Status:
 
-**ACCEPTED STATE EVIDENCE DEBT / NOT PART OF CURRENT MEMORY SLICE**
-
-Repository inspection did not establish a reliable lifecycle that clears
-`CommanderState.CurrentBodyId` when body-local context ends.
-
-Therefore:
-
-    retained CurrentBodyId
-        !=
-    proven current body-local presence
-
-Do not use `CurrentBodyId` alone to fulfil a live contextual-body Memory request.
-
-Reconsider only through a deliberate State lifecycle investigation with
-authoritative journal evidence and regression tests.
-
-## Priority 1 - Wire remembered-system Memory after semantic persistence is proven
-
-Status:
-
-**AFTER PRIORITY 0 CORE MEMORY FOUNDATION**
-
-Once the concrete durable remembered-location owner is proven:
-
-- route `Remember this system.` through Cognition;
-- supply the factual referent Context;
-- preserve handled silence until Expression is deliberately added;
-- compose application-lifetime durability in Mission Control;
-- verify restart persistence live;
-- prove no return-location open loop is created;
-- prove continuing Commander objective remains unchanged.
-
-Do not let Mission Control decide Memory semantics.
-
-## Priority 2 - ContextualBody / planet fulfilment
-
-Status:
-
-**UNDERSTOOD / FACTUAL BODY IDENTITY POSSIBLE / REQUESTED SEMANTICS NOT YET PROVEN**
-
-`Remember this planet.` is already understood.
-
-A fresh same-system selected Destination may establish body identity.
-
-That does not prove the body is a planet.
-
-`BodyID` alone is not astronomical classification.
-
-A descriptive label is not astronomical classification.
-
-Do not claim durable fulfilment until authoritative evidence can establish the
-requested body semantics.
-
-Unknown outranks invention.
-
-## Priority 3 - Complete live FM-048 lifecycle observation
-
-Status:
-
-**SEMANTIC LIFECYCLE IMPLEMENTED / RUNTIME OBSERVATION NOT YET WIRED**
+**ACCEPTED NEXT CAPABILITY AFTER PRIORITY 0 RELIABILITY GATE**
 
 Core return-location Memory already understands:
 
@@ -215,7 +134,37 @@ Still required:
 - persist proven return / resolution;
 - leave communication policy to Judgement.
 
-## Priority 4 - Prospective Memory after another concrete scenario
+Do not collapse runtime observation into presentation or Mission Control-owned
+game truth.
+
+## Priority 2 - ContextualBody / planet fulfilment
+
+Status:
+
+**UNDERSTOOD / BODY IDENTITY MAY RESOLVE / CLASSIFICATION NOT YET PROVEN**
+
+`Remember this planet.` is understood as:
+
+    Remember
+        +
+    ContextualBody
+        +
+    no future significance
+
+A fresh same-system selected Destination may establish body identity.
+
+That does not prove the body is a planet.
+
+`BodyID` alone is not astronomical classification.
+
+A descriptive label is not astronomical classification.
+
+Do not claim durable fulfilment until authoritative evidence can establish the
+requested body semantics.
+
+Unknown outranks invention.
+
+## Priority 3 - Prospective Memory after another concrete scenario
 
 Status:
 
@@ -230,6 +179,26 @@ Possible future cases include:
 Another concrete scenario must earn any shared abstraction.
 
 Remembered intent does not automatically grant execution authority.
+
+## CurrentBodyId lifecycle debt
+
+Status:
+
+**ACCEPTED STATE EVIDENCE DEBT / NOT AN OPPORTUNISTIC MEMORY FIX**
+
+Repository inspection has not established a reliable lifecycle that clears
+`CommanderState.CurrentBodyId` whenever body-local context ends.
+
+Therefore:
+
+    retained CurrentBodyId
+        !=
+    proven current body-local presence
+
+Do not use `CurrentBodyId` alone to fulfil a live contextual-body Memory request.
+
+Reconsider through a deliberate State lifecycle investigation with authoritative
+journal evidence and regression tests.
 
 ## Current hard boundaries
 
@@ -255,7 +224,7 @@ Preserve:
         !=
     execution authority
 
-Do not introduce:
+Do not introduce without a concrete capability earning them:
 
 - generic `Memory<T>`;
 - `MemoryManager`;
