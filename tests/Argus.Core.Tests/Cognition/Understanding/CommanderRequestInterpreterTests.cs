@@ -8,11 +8,11 @@ namespace Argus.Core.Tests.Cognition.Understanding;
 /// Operation UNDERSTANDING:
 ///
 /// Verifies broad Commander-request classification before
-/// specialised operational or informational handling.
+/// specialised operational, informational or Memory handling.
 ///
-/// C-001 proves that a real gameplay question about current
-/// exobiology sample progress is recognised as an information
-/// request rather than operational intent.
+/// Understanding proposes meaning only.
+///
+/// These tests do not create Memory or grant authority.
 /// </summary>
 public sealed class CommanderRequestInterpreterTests
 {
@@ -26,8 +26,11 @@ public sealed class CommanderRequestInterpreterTests
         var interpreter =
             new CommanderRequestInterpreter();
 
+
         CommanderRequestInterpretation result =
-            interpreter.Interpret(utterance);
+            interpreter.Interpret(
+                utterance);
+
 
         Assert.Equal(
             CommanderRequestKind.InformationRequest,
@@ -36,5 +39,65 @@ public sealed class CommanderRequestInterpreterTests
         Assert.Equal(
             InformationSubject.ExobiologySampleProgress,
             result.InformationSubject);
+
+        Assert.Equal(
+            CommanderMemoryRequest.Unknown,
+            result.MemoryRequest);
+    }
+
+
+    [Fact]
+    public void Interpret_ExplicitReturnLocationRequest_ReturnsMemoryMeaning()
+    {
+        var utterance =
+            new CommanderUtterance(
+                "Remember this place. I want to come back.");
+
+        var interpreter =
+            new CommanderRequestInterpreter();
+
+
+        CommanderRequestInterpretation result =
+            interpreter.Interpret(
+                utterance);
+
+
+        Assert.Equal(
+            CommanderRequestKind.MemoryRequest,
+            result.Kind);
+
+        Assert.Equal(
+            InformationSubject.Unknown,
+            result.InformationSubject);
+
+        Assert.Equal(
+            CommanderMemoryRequest.RememberCurrentLocationForReturn,
+            result.MemoryRequest);
+    }
+
+
+    [Fact]
+    public void Interpret_RememberThisPlaceWithoutReturnIntent_RemainsUnknown()
+    {
+        var utterance =
+            new CommanderUtterance(
+                "Remember this place.");
+
+        var interpreter =
+            new CommanderRequestInterpreter();
+
+
+        CommanderRequestInterpretation result =
+            interpreter.Interpret(
+                utterance);
+
+
+        Assert.Equal(
+            CommanderRequestKind.Unknown,
+            result.Kind);
+
+        Assert.Equal(
+            CommanderMemoryRequest.Unknown,
+            result.MemoryRequest);
     }
 }

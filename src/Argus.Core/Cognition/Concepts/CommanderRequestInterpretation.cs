@@ -6,25 +6,24 @@ namespace Argus.Core.Cognition.Concepts;
 /// Represents the broad semantic interpretation of a Commander
 /// utterance before specialised handling.
 ///
-/// This contract distinguishes between operational intent and
-/// informational inquiry without performing judgement or action.
+/// This contract distinguishes informational inquiry, explicit Memory
+/// requests and other request classes without performing judgement,
+/// changing authoritative State, creating Memory or executing action.
 ///
 /// Future language-model implementations may produce this same
 /// contract while preserving downstream cognition boundaries.
 /// </summary>
-/// 
+///
 /// // Architecture breadcrumb:
-//
-// CommanderRequestInterpreter classifies meaning only.
-// It is not the top-level cognitive router.
-//
-// Before Mission Control is wired directly into Cognition,
-// introduce a Core-level entry point that owns routing between
-// proven informational and operational paths.
-//
-// Do not move routing responsibility into presentation code.
-
-
+///
+/// CommanderRequestInterpreter classifies meaning only.
+/// It is not the top-level cognitive router.
+///
+/// CognitivePipeline owns routing between proven specialised paths.
+///
+/// Do not move routing responsibility into presentation code.
 public sealed record CommanderRequestInterpretation(
     CommanderRequestKind Kind,
-    InformationSubject InformationSubject);
+    InformationSubject InformationSubject,
+    CommanderMemoryRequest MemoryRequest =
+        CommanderMemoryRequest.Unknown);
