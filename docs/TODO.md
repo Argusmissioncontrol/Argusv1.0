@@ -24,13 +24,9 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current pushed continuity checkpoint:
-
-`1d0dda4 - docs: record remembered location live acceptance`
-
 Current implementation checkpoint:
 
-`e29664d - feat: wire remembered location memory into mission control`
+`f44502c - feat: wire live system return lifecycle`
 
 Current working branch:
 
@@ -48,51 +44,36 @@ FM-049 remembered-system live acceptance:
 
 **PASS / PASS**
 
-Cross-process remembered-location reload and stable-identity duplicate
-suppression:
+FM-048 system-scoped live lifecycle acceptance:
 
-**VERIFIED LIVE**
+**PASS / PASS / PASS**
 
-Existing FM-047 live return-location acceptance:
+Verified live sequence:
 
-**PASS / PASS**
+    different-system FSDJump
+        ->
+    durable arm
+        ->
+    ARGUS restart while away
+        ->
+    armed state survives unchanged
+        ->
+    return FSDJump
+        ->
+    durable resolution
 
-The first FM-049 `Remember this system.` slice is complete and is no longer
-active backlog.
+System-scoped FM-048 is complete and is no longer active backlog.
 
-## Priority 0 - Complete live FM-048 lifecycle observation
+Body-scoped FM-048 remains deferred behind the accepted `CurrentBodyId`
+lifecycle evidence debt.
 
-Status:
-
-**ACTIVE NEXT CAPABILITY**
-
-Core return-location Memory already understands:
-
-- departure arming;
-- system-scoped return;
-- body-scoped return;
-- resolution;
-- Unknown-evidence restraint.
-
-Still required:
-
-- feed authoritative live State observations into the same application-lifetime
-  durable return-location Memory instance;
-- persist proven departure;
-- preserve armed state across restart;
-- persist proven return / resolution;
-- leave communication policy to Judgement.
-
-Do not collapse runtime observation into presentation or Mission Control-owned
-game truth.
-
-## Priority 1 - ContextualBody / planet fulfilment
+## Priority 0 - ContextualBody / planet fulfilment
 
 Status:
 
-**UNDERSTOOD / BODY IDENTITY MAY RESOLVE / CLASSIFICATION NOT YET PROVEN**
+**ACTIVE EVIDENCE INVESTIGATION / IMPLEMENTATION NOT YET EARNED**
 
-`Remember this planet.` is understood as:
+`Remember this planet.` is already understood as:
 
     Remember
         +
@@ -100,20 +81,32 @@ Status:
         +
     no future significance
 
+The next task is to establish the authoritative factual evidence chain required
+to fulfil that request truthfully.
+
+Investigate:
+
+1. authoritative Frontier body identity evidence;
+2. authoritative astronomical body classification evidence;
+3. current ARGUS retention of that evidence;
+4. selected Destination versus current-location semantics;
+5. whether the requested word `planet` can be proven without relying on stale
+   `CurrentBodyId`.
+
 A fresh same-system selected Destination may establish body identity.
 
-That does not prove the body is a planet.
+That does not prove current physical presence.
 
-`BodyID` alone is not astronomical classification.
+`BodyID` does not prove astronomical classification.
 
-A descriptive label is not astronomical classification.
+A descriptive body or Destination label does not prove astronomical
+classification.
 
-Do not claim durable fulfilment until authoritative evidence can establish the
-requested body semantics.
+Do not persist a remembered planet until the requested semantics are proven.
 
 Unknown outranks invention.
 
-## Priority 2 - Prospective Memory after another concrete scenario
+## Priority 1 - Prospective Memory after another concrete scenario
 
 Status:
 
@@ -129,6 +122,28 @@ Another concrete scenario must earn any shared abstraction.
 
 Remembered intent does not automatically grant execution authority.
 
+## Body-scoped FM-048 runtime continuity
+
+Status:
+
+**DEFERRED / SYSTEM-SCOPED SLICE COMPLETE**
+
+Core already understands body-scoped return semantics.
+
+Live runtime observation is deliberately not wired for body-scoped open loops.
+
+Reason:
+
+`CommanderState.CurrentBodyId`
+
+does not yet have a proven lifecycle that makes retained body identity reliable
+evidence of current body-local presence.
+
+Reconsider only through a deliberate State lifecycle investigation with
+authoritative journal evidence and regression coverage.
+
+Do not weaken FM-048 truth boundaries merely to claim broader completion.
+
 ## Current-location Status freshness lease
 
 Status:
@@ -138,19 +153,14 @@ Status:
 The 2026-08-15 ARGUS-before-Elite investigation did not prove a startup-order
 State acquisition defect.
 
-The unsuccessful request was not proven to occur inside the current ten-second
-Status freshness lease.
-
-After fresh FSD / supercruise activity, the same still-running ARGUS process
-successfully created durable remembered-system Memory inside that lease.
-
-The current ten-second lease remains unchanged.
+The current ten-second location-Memory Status freshness lease remains unchanged.
 
 Reconsider only if normal gameplay or future Voice interaction demonstrates a
 real false-negative current-location request.
 
 If that occurs, reconsider the appropriate liveness / freshness model rather
-than simply making stale evidence look current.
+than simply allowing stale evidence to look current.
+
 ## CurrentBodyId lifecycle debt
 
 Status:

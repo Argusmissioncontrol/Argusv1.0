@@ -35,23 +35,25 @@ Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
-Current pushed checkpoint:
+Current implementation checkpoint:
 
-`1d0dda4 - docs: record remembered location live acceptance`
+`f44502c - feat: wire live system return lifecycle`
 
-Verified checkpoint:
+Verified implementation commit:
 
-`1d0dda4ad4cdb46deec4654ed087732920e1a60f`
+`f44502caba08c060a593f59221f0ac04bd0493c8`
 
-Implementation checkpoint immediately beneath the continuity handoff:
+Previous continuity checkpoint:
 
-`e29664d - feat: wire remembered location memory into mission control`
+`bff6ec0 - docs: close startup investigation and promote FM-048`
+
+The implementation checkpoint was pushed successfully.
 
 Local and upstream were verified identical after push.
 
-The tracked working tree is clean.
+The tracked working tree was clean before this continuity reconciliation.
 
-Four deliberate untracked evidence / research artifacts remain at repository
+Four deliberate untracked evidence / research artifacts may remain at repository
 root:
 
 - `ARGUS_SOURCE_BUNDLE.txt`;
@@ -67,18 +69,7 @@ Do not use:
 
 while these files are present.
 
----
-
 # Current Verification
-
-Remembered-location semantic / persistence foundation targeted verification:
-
-**12 / 12 GREEN / GIG**
-
-Combined remembered-location / return-location Cognition pipeline targeted
-verification:
-
-**19 / 19 GREEN / GIG**
 
 Current Core regression:
 
@@ -88,61 +79,113 @@ Complete Windows solution:
 
 **GREEN / GIG**
 
-Command used for the Windows solution verification:
-
-`dotnet build .\src\Argus.slnx --configuration Debug --no-restore`
-
-Existing FM-047 live return-location acceptance remains:
+FM-049 remembered-system live acceptance remains:
 
 **PASS / PASS**
 
-Cross-session durable return-location Memory reload remains:
+FM-047 explicit return-location creation remains:
 
-**VERIFIED LIVE**
+**IMPLEMENTED / TESTED / LIVE ACCEPTED**
 
-FM-049 remembered-system live acceptance is now:
+FM-048 system-scoped runtime lifecycle is now:
 
-**PASS / PASS**
+**IMPLEMENTED / TESTED / LIVE ACCEPTED END TO END**
 
-Verified live behaviour includes:
+Accepted live target:
 
-    explicit "Remember this system."
-        +
-    fresh current evidence
-        ->
-    durable remembered system
+`Praea Euq EE-I b0`
 
-and:
-
-    ARGUS restart
-        ->
-    durable Memory reload
-        ->
-    same stable SystemAddress requested again
-        ->
-    no duplicate
-        ->
-    no file rewrite
-
-The accepted live remembered identity was:
+Stable target identity:
 
 `SystemAddress = 673373169153`
 
-The remembered-location file SHA256 after creation was:
+Accepted departure evidence:
 
-`E97B6754528E1C484CA2C6F0125ACCBC0110F5A338B9F18E71307732CB152747`
+    FSDJump
+        ->
+    Praea Euq DE-I b0
+        ->
+    SystemAddress = 673104733697
+        ->
+    2026-08-15T20:22:54Z
 
-The existing return-location file remained byte-for-byte unchanged throughout
-FM-049 acceptance.
+The durable open loop transitioned:
 
-Its SHA256 remained:
+    unresolved
+        ->
+    armed
 
-`B4A6153242B23205FD3FE99E964639314BEC403D31B867CB8D4D3FFDBF8CC1ED`
+with:
 
-This proves the first plain remembered-location capability did not silently
-become FM-047 unfinished return business.
+`ArmedAtUtc = 2026-08-15T20:22:54Z`
 
----
+Armed durable SHA256:
+
+`C1B227BBDA4C245898BD3F31AEC115C88D1CC88ABCB4AF964F72D537EAF6017C`
+
+ARGUS was then shut down and restarted while the Commander remained in the
+away system.
+
+The armed durable record survived restart unchanged.
+
+No synthetic startup transition occurred.
+
+Accepted return evidence:
+
+    FSDJump
+        ->
+    Praea Euq EE-I b0
+        ->
+    SystemAddress = 673373169153
+        ->
+    2026-08-15T20:25:50Z
+
+The same durable open loop transitioned:
+
+    armed
+        ->
+    resolved
+
+with:
+
+`ResolvedAtUtc = 2026-08-15T20:25:50Z`
+
+Resolved durable SHA256:
+
+`8A509E83723CB7100F82A08948BB0FC97FC78A17BB4C010A422E11D0650A0046`
+
+The persisted transition timestamps exactly matched their authoritative Frontier
+`FSDJump` evidence timestamps.
+
+The accepted runtime composition is:
+
+    fresh process-local FSDJump Observation
+        +
+    resulting authoritative CommanderState
+        ->
+    DurableReturnLocationMemory.Observe(...)
+
+Mission Control supplies evidence.
+
+Core remains the semantic owner of:
+
+- no transition;
+- departure / arming;
+- return / resolution;
+- durable persistence;
+- rollback on persistence failure.
+
+No navigation or execution authority is created.
+
+This live acceptance proves the system-scoped runtime lifecycle only.
+
+It does not claim:
+
+- body-scoped runtime lifecycle completion;
+- reconstruction of a departure that occurred entirely while ARGUS was offline;
+- authority to navigate back automatically.
+
+The existing CurrentBodyId evidence debt remains intentionally unresolved.
 
 # Current Active Direction
 
@@ -414,40 +457,81 @@ FM-047 remains:
 
 **IMPLEMENTED / TESTED / LIVE ACCEPTED**
 
-FM-048 semantic lifecycle remains:
+FM-048 Core semantic lifecycle remains:
 
 **IMPLEMENTED / UNIT TESTED**
 
-Core understands:
+FM-048 system-scoped runtime observation is now:
 
-    create
+**IMPLEMENTED / LIVE ACCEPTED**
+
+Implementation checkpoint:
+
+`f44502c - feat: wire live system return lifecycle`
+
+The accepted system-scoped lifecycle is:
+
+    explicit unfinished return Memory
         ->
-    later proven departure
+    fresh later FSDJump to a different known SystemAddress
         ->
     armed
         ->
-    later proven return
+    ARGUS restart while away
+        ->
+    still armed
+        ->
+    fresh later FSDJump to the remembered SystemAddress
         ->
     resolved
 
-FM-048 live runtime observation wiring remains unfinished.
+Mission Control observes fresh process-local `FSDJump` evidence and supplies the
+resulting authoritative Commander State to the existing durable Memory owner.
+
+Mission Control does not decide whether the observation means departure or
+return.
+
+Core owns that semantic decision.
+
+Historical journal reconstruction alone is not used to create a new lifecycle
+transition.
+
+Body-scoped live FM-048 observation remains intentionally deferred.
+
+`CurrentBodyId` still has an accepted State lifecycle evidence debt, so this
+implementation deliberately refuses to use retained body identity as proof of
+current body-local presence.
 
 Remembered location and unfinished return business remain separate semantic
 capabilities.
 
----
+Memory remains separate from authority.
 
 # Not Yet Implemented
 
 Still unfinished:
 
-- runtime FM-048 departure observation;
-- runtime FM-048 return / resolution observation;
+- body-scoped FM-048 live departure / return observation;
 - authoritative body-classification support for `Remember this planet.`;
 - plain contextual `Remember this place.` fulfilment outside FM-047;
 - final Memory acknowledgement / refusal Expression;
 - generic prospective reminders;
 - delegated fulfilment of remembered operational intentions.
+
+Body-scoped FM-048 must not be enabled by treating retained
+`CommanderState.CurrentBodyId` as proof of current body-local presence.
+
+ContextualBody / planet fulfilment must not treat:
+
+`BodyID`
+
+or a descriptive Destination label as proof of astronomical classification.
+
+The earlier ARGUS-before-Elite investigation is closed.
+
+The ten-second current-location Status freshness lease remains unchanged and is
+only a deferred watch item unless normal live / Voice usage demonstrates a real
+false-negative request.
 
 Broad Voice remains downstream.
 
@@ -456,58 +540,49 @@ NavRoute research does not automatically justify implementation.
 Bounded Visual Observation remains deferred until one of its proven telemetry
 blind spots becomes the deliberate capability.
 
----
-
 # Exact Immediate Continuation Point
 
-The first FM-049 remembered-system vertical slice is complete.
+FM-048 system-scoped runtime continuity is complete and live accepted at:
 
-Current continuity checkpoint:
+`f44502c`
 
-`1d0dda4`
-
-Implementation checkpoint:
-
-`e29664d`
-
-The ARGUS-before-Elite reliability investigation is closed without a code
-change.
+Do not broaden the accepted claim to body-scoped continuity.
 
 The exact next engineering action is:
 
-**complete live FM-048 return-location lifecycle observation wiring.**
+**inspect the authoritative factual evidence required to fulfil
+`Remember this planet.` without inventing body semantics or physical presence.**
 
-Core already understands the semantic lifecycle:
+Start with repository and Frontier evidence, not a new abstraction.
 
-    create
-        ->
-    later proven departure
-        ->
-    armed
-        ->
-    later proven return
-        ->
-    resolved
+Determine:
 
-The next work must connect authoritative live Commander State observations to
-the same application-lifetime durable return-location Memory instance so that
-this already-proven semantic lifecycle can occur during real play.
+1. which authoritative journal events provide stable body identity;
+2. which authoritative evidence provides astronomical body classification;
+3. whether that classification is already preserved anywhere in ARGUS State or
+   Knowledge;
+4. how selected Destination evidence differs from current physical presence;
+5. whether the existing factual referent Context can truthfully fulfil the
+   Commander-requested word `planet`;
+6. whether any change to `CurrentBodyId` lifecycle is actually required.
 
-Required live behaviour remains:
+Do not implement until that evidence chain is explicit.
 
-- observe authoritative departure;
-- persist the armed transition;
-- preserve armed state across ARGUS restart;
-- observe authoritative return;
-- persist resolution;
-- leave communication policy to Judgement.
+Do not use retained `CurrentBodyId` alone as current body-local proof.
 
-Do not broaden Memory semantics while doing this.
+Do not infer planet classification from:
 
-Do not turn remembered unfinished business into navigation authority.
+- BodyID;
+- a body name;
+- a Destination label.
 
-Do not opportunistically implement contextual-planet fulfilment, generic
-reminders, generic Memory infrastructure, Voice or NavRoute.
+If authoritative classification is available but not retained, add only the
+smallest State / Context representation earned by the concrete capability.
+
+If classification is not authoritatively available through the current
+integration path, preserve Unknown rather than inventing fulfilment.
+
+Prospective Memory remains behind this bounded ContextualBody investigation.
 
 Preserve:
 
@@ -518,6 +593,14 @@ Preserve:
     Context
         !=
     Judgement
+
+    body identity
+        !=
+    body classification
+
+    selected destination
+        !=
+    current physical location
 
     remembered thing
         !=
