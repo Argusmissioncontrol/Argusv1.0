@@ -47,6 +47,17 @@ public partial class MainWindow : Window
     // Mission Control does not decide what a remembered location means.
     private readonly DurableReturnLocationMemory? _returnLocationMemory;
 
+    // FM-049:
+    //
+    // Application-lifetime durable retained location Memory.
+    //
+    // This remains separate from return-location unfinished business.
+    //
+    // Mission Control composes the capability only.
+    // Core Cognition decides whether a Commander request may use it.
+    private readonly DurableRememberedLocationMemory?
+        _rememberedLocationMemory;
+
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
     private readonly DispatcherTimer _journalTimer = new();
@@ -69,7 +80,7 @@ public partial class MainWindow : Window
 
     private EliteStatus? _previousEliteStatus;
 
-    // Return-location Memory requires evidence that Status.json is recent
+    // Location Memory requests require evidence that Status.json is recent
     // enough to describe the current live session.
     //
     // Ten seconds is a bounded Context lease, not Elite game truth.
@@ -242,6 +253,9 @@ new();
         string? returnLocationMemoryLoadFailure =
             null;
 
+        string? rememberedLocationMemoryLoadFailure =
+            null;
+
         try
         {
             _returnLocationMemory =
@@ -268,6 +282,34 @@ new();
                 null;
 
             returnLocationMemoryLoadFailure =
+                exception.Message;
+        }
+
+        try
+        {
+            _rememberedLocationMemory =
+                new DurableRememberedLocationMemory(
+                    new RememberedLocationMemoryFileStore(
+                        RememberedLocationMemoryFileStore
+                            .GetDefaultFilePath()));
+        }
+        catch (Exception exception)
+            when (
+                exception is System.IO.IOException ||
+                exception is UnauthorizedAccessException ||
+                exception is System.IO.InvalidDataException)
+        {
+            // Fail closed independently from return-location Memory.
+            //
+            // Corrupt or unavailable retained Memory is not silently
+            // replaced with invented empty history.
+            //
+            // ARGUS may continue without this capability while
+            // preserving the failed durable evidence for diagnosis.
+            _rememberedLocationMemory =
+                null;
+
+            rememberedLocationMemoryLoadFailure =
                 exception.Message;
         }
 
@@ -318,6 +360,15 @@ new();
                 "MEM",
                 $"Return-location Memory unavailable: " +
                 $"{returnLocationMemoryLoadFailure}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(
+                rememberedLocationMemoryLoadFailure))
+        {
+            AddDevDiagnostic(
+                "MEM",
+                $"Remembered-location Memory unavailable: " +
+                $"{rememberedLocationMemoryLoadFailure}");
         }
 
         CheckJournalDirectory();
@@ -808,8 +859,11 @@ new();
             // authoritative current State.
             //
             // Cognition owns request routing.
-            // DurableReturnLocationMemory owns Memory / persistence coherence.
-            if (_returnLocationMemory is not null)
+            // Concrete durable Memory owners own Memory / persistence coherence.
+            if (
+                _returnLocationMemory is not null ||
+                _rememberedLocationMemory is not null
+            )
             {
                 DateTimeOffset requestAtUtc =
                     DateTimeOffset.UtcNow;
@@ -817,8 +871,12 @@ new();
                 // Read Status.json when the Commander actually makes
                 // the request.
                 //
+                // This exact snapshot and the freshness Context derived
+                // for it are supplied together for this request.
+                //
                 // EliteStatusReader owns acquisition.
-                // Core Context owns temporal freshness.
+                // Core Context owns factual referent resolution.
+                // Cognition owns semantic request routing.
                 EliteStatus? currentStatus =
                     _eliteStatusReader.ReadCurrent();
 
@@ -827,15 +885,26 @@ new();
                         currentStatus,
                         requestAtUtc);
 
+                var locationMemoryResources =
+                    new LocationMemoryRequestResources(
+                        ReturnLocationMemory:
+                            _returnLocationMemory,
+                        RememberedLocationMemory:
+                            _rememberedLocationMemory,
+                        Status:
+                            currentStatus,
+                        StatusFreshness:
+                            statusFreshness,
+                        RequestAtUtc:
+                            requestAtUtc);
+
                 cognitiveResult =
                     _cognitivePipeline
-                        .ProcessWithInformationKnowledgeAndReturnLocationMemory(
+                        .ProcessWithInformationKnowledgeAndLocationMemory(
                             commanderText,
                             _briefingService.State,
                             _briefingService.UnsoldBiologicalHoldings,
-                            _returnLocationMemory,
-                            statusFreshness,
-                            requestAtUtc);
+                            locationMemoryResources);
             }
             else
             {
@@ -851,14 +920,14 @@ new();
                 exception is System.IO.IOException ||
                 exception is UnauthorizedAccessException)
         {
-            // DurableReturnLocationMemory has already rolled semantic Memory
+            // The concrete durable Memory owner has already rolled semantic Memory
             // back if persistence failed.
             //
             // Presentation records the operational failure but must not claim
             // the Commander request was durably remembered.
             AddDevDiagnostic(
                 "MEM",
-                $"Return-location Memory persistence failed: " +
+                $"Location Memory persistence failed: " +
                 $"{exception.Message}");
 
             return;
