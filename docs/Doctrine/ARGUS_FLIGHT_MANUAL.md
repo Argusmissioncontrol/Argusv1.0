@@ -3483,3 +3483,334 @@ transaction truth.
 - allowing a language model to own the authoritative value;
 - presenting a partial known subtotal as the complete total;
 - turning an explicit information request into authority to sell or act.
+---
+
+<!-- FM_047_EXPLICIT_RETURN_LOCATION_OPEN_LOOP -->
+
+# FM-047 - Explicit Return Location Becomes Durable Unfinished Business
+
+## Situation
+
+The Commander is at a location whose current Elite identity is established by
+authoritative Commander State.
+
+The Commander explicitly wants ARGUS to retain that location as somewhere to
+return to later.
+
+## Stimulus
+
+The Commander says something equivalent to:
+
+> "Remember this place. I want to come back."
+
+## Expected Understanding
+
+ARGUS understands an explicit request to create unresolved return-location
+Memory.
+
+This is not merely a continuing Commander objective.
+
+It is not inferred from:
+
+- visiting an interesting location;
+- remaining somewhere for a long time;
+- scanning biology;
+- discovering a signal;
+- changing the current objective;
+- leaving before an activity appears complete.
+
+The request itself supplies the unfinished-business meaning.
+
+## Expected Memory
+
+A return-location open loop requires authoritative current system identity.
+
+`CurrentSystemAddress` is the stable system identity.
+
+If no current `SystemAddress` is established, ARGUS must not invent a location
+from a display label or older unrelated evidence.
+
+When current body identity is also authoritatively established, the open loop
+may retain:
+
+- `SystemAddress`;
+- `BodyID`;
+- available Commander-facing system / body labels as descriptive metadata.
+
+When body identity is not established, the open loop remains system-scoped.
+
+Names and localized labels may support later communication.
+
+They do not replace stable Frontier identity.
+
+The unresolved open loop is durable ARGUS Memory.
+
+Closing Mission Control or restarting ARGUS must not silently erase it.
+
+## Expected Context
+
+The remembered return location is unfinished business.
+
+It remains distinct from:
+
+- authoritative current Commander State;
+- current continuing Commander objective;
+- Commander preference;
+- route state;
+- navigation target;
+- shared historical recognition.
+
+Remembering the location does not make that location current.
+
+Remembering the location does not prove why the Commander will eventually
+return unless the explicit request established that reason.
+
+## Expected Judgement
+
+Creating Memory does not itself require autonomous opportunity Judgement.
+
+A concise acknowledgement may be appropriate because the Commander made a
+direct request.
+
+The existence of the open loop does not grant ARGUS permission to repeatedly
+remind the Commander about it.
+
+Later relevance and communication require separate Context / Judgement.
+
+## Expected Behaviour Mode
+
+Crewmate.
+
+## Communication
+
+A brief acknowledgement may occur.
+
+Illustrative Expression shape:
+
+> "Got it. We'll keep this one marked for later."
+
+The exact wording is downstream Expression.
+
+ARGUS must not embellish the remembered reason or claim a future plan that the
+Commander did not establish.
+
+## Action
+
+Persist the unresolved return-location open loop.
+
+Do not:
+
+- plot a route;
+- select a destination;
+- change the current Commander objective;
+- initiate travel;
+- manufacture a task-completion state.
+
+## Why
+
+A persistent crewmate should be able to retain explicitly delegated unfinished
+business across time.
+
+This is a bounded first Memory capability.
+
+It creates continuity without turning ARGUS into a generic task manager or
+allowing abandoned objectives to become Memory automatically.
+
+## Failure Conditions
+
+- creating return-location Memory without an explicit Commander request;
+- treating a replaced Commander objective as unfinished business automatically;
+- creating a target when current `SystemAddress` is Unknown;
+- using a display name as stronger identity than `SystemAddress`;
+- requiring `BodyID` when only system-level identity is known;
+- inventing `BodyID` when it is Unknown;
+- losing the open loop merely because ARGUS restarts;
+- changing the current Commander objective;
+- plotting or initiating travel without delegated authority;
+- repeatedly reminding the Commander merely because the open loop exists;
+- treating the open loop as shared historical nostalgia;
+- allowing Mission Control, persistence plumbing or a generative model to own
+  the semantic meaning of the Memory.
+---
+
+<!-- FM_048_RETURN_LOCATION_OPEN_LOOP_RESOLUTION -->
+
+# FM-048 - Returning Later Resolves Remembered Location Unfinished Business
+
+## Situation
+
+ARGUS already holds an unresolved return-location open loop created by an
+explicit Commander request.
+
+The Commander was at the remembered location when the open loop was created.
+
+Matching the remembered location at creation time is therefore not a return.
+
+## Stimulus
+
+Authoritative Commander State later proves that the Commander has left the
+remembered target.
+
+After that departure has been established, authoritative State later establishes
+the remembered target again.
+
+## Expected Understanding
+
+ARGUS distinguishes three phases:
+
+    remembered here
+        ->
+    later proven away
+        ->
+    later proven returned
+
+An unresolved return-location open loop is not eligible for return resolution
+until authoritative evidence has first established that the Commander was away
+from the target after the Memory was created.
+
+Unknown location evidence does not establish departure.
+
+## System-Scoped Departure
+
+For a system-scoped return location, departure is established only when
+authoritative current State establishes a different `CurrentSystemAddress`.
+
+A missing / Unknown current system identity does not prove departure.
+
+## Body-Scoped Departure
+
+For a body-scoped return location, departure is established when authoritative
+State establishes either:
+
+- a different `CurrentSystemAddress`; or
+- the same `CurrentSystemAddress` with a different known `CurrentBodyId`.
+
+A null / Unknown `CurrentBodyId` by itself does not prove that the Commander
+left the remembered body.
+
+Unknown must not be converted into departure.
+
+## Expected Return Match
+
+For a system-scoped open loop:
+
+    armed for return
+        +
+    CurrentSystemAddress == remembered SystemAddress
+        ->
+    returned
+
+For a body-scoped open loop:
+
+    armed for return
+        +
+    CurrentSystemAddress == remembered SystemAddress
+        +
+    CurrentBodyId == remembered BodyID
+        ->
+    returned
+
+Display labels are not authoritative identity.
+
+## Expected Memory
+
+Once the return is authoritatively established, the unfinished return-location
+open loop is resolved.
+
+Resolution must not occur merely because:
+
+- the Memory was just created while already at the target;
+- current location identity became Unknown;
+- only a system or body display name resembles the remembered label;
+- the Commander passed through ambiguous evidence that does not establish
+  location identity.
+
+Resolving unfinished business does not require erasing all historical evidence
+that the Memory existed.
+
+Whether resolved return-location history later contributes to broader shared
+Memory is a separate capability.
+
+## Expected Context
+
+ARGUS understands:
+
+    the Commander explicitly wanted to return here
+        +
+    the Commander later left
+        +
+    the Commander has now actually returned
+
+This is return-location continuity.
+
+It is not generic shared-history recognition.
+
+It does not prove why the Commander returned unless that reason was explicitly
+retained.
+
+## Expected Judgement
+
+A return may justify one restrained acknowledgement because a Commander-created
+open loop has reached its stated completion condition.
+
+Communication is not mandatory merely because resolution occurred.
+
+Higher-priority safety or operational concerns may suppress acknowledgement.
+
+Repeated acknowledgement after the open loop is resolved is not justified.
+
+## Expected Behaviour Mode
+
+Crewmate.
+
+## Communication
+
+A concise acknowledgement may be appropriate.
+
+Illustrative Expression shape:
+
+> "We're back."
+
+or, where retained descriptive metadata makes it useful:
+
+> "We're back at the place you wanted to revisit."
+
+The exact wording is downstream Expression.
+
+Do not manufacture nostalgia, motive, significance or prior events.
+
+## Action
+
+Resolve the return-location open loop.
+
+Do not:
+
+- change the continuing Commander objective;
+- infer a new objective;
+- perform the activity the Commander may have intended here;
+- initiate navigation;
+- manufacture additional unfinished business.
+
+## Why
+
+Unfinished business becomes meaningful continuity only when ARGUS can
+distinguish remembering a future return from actually completing that return.
+
+Requiring proven departure before return prevents Memory from resolving
+immediately at creation.
+
+Requiring stable Frontier identity prevents labels or missing telemetry from
+becoming invented location truth.
+
+## Failure Conditions
+
+- resolving the open loop immediately when it is created;
+- treating Unknown current location as proof that the Commander left;
+- treating null `CurrentBodyId` alone as proof of body departure;
+- resolving a body-scoped target from system identity alone;
+- resolving a system or body target from display-name similarity;
+- acknowledging the return repeatedly after resolution;
+- inventing why the Commander returned;
+- turning resolution into authority to act;
+- collapsing return-location continuity into generic nostalgia or shared
+  historical Memory.
