@@ -48,7 +48,41 @@ continues.
 
 Do not begin new work on an uncertain repository state.
 
-3. Verify the environment
+3. Refresh repository structure awareness
+
+After synchronization, inspect the current repository structure from Git before
+proposing or creating new files.
+
+From the repository root in PowerShell:
+
+    git ls-files --cached --others --exclude-standard |
+        Sort-Object
+
+This is a read-only structure check.
+
+Mission Control must use the current repository map to establish:
+
+- which responsibility folders already exist;
+- where related production files currently live;
+- where corresponding tests currently live;
+- whether a proposed new file already has an established structural home;
+- whether current repository structure differs from continuity-document
+  assumptions.
+
+Do not infer file placement solely from chat history, remembered repository
+shape or an older handoff.
+
+Repository evidence wins.
+
+If a new file has no obvious established home, decide its responsibility before
+creating it rather than defaulting to the project root.
+
+The full repository map does not need to be copied into `SESSION_STATE.md` or
+other continuity documents.
+
+Refresh it from Git at session start so repository truth remains current.
+
+4. Verify the environment
 
 ARGUS has both cross-platform Core code and Windows-only presentation projects.
 
@@ -113,7 +147,7 @@ Authoritative Eye validation remains Windows-only.
 
 Both the relevant build for the current environment and the Core regression
 suite should be green before unrelated new work begins.
-4. Read the continuity package
+5. Read the continuity package
 
 At minimum, review:
 
@@ -477,6 +511,7 @@ Start
  git status
  Verify branch
  git pull
+ Refresh repository file map
  Solution build passes
  Core tests pass
  Read current Session State
