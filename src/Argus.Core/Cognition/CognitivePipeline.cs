@@ -4,6 +4,7 @@ using Argus.Core.Cognition.Context;
 using Argus.Core.Cognition.Information;
 using Argus.Core.Cognition.Understanding;
 using Argus.Core.Cognition.Judgement;
+using Argus.Core.Memory;
 
 namespace Argus.Core.Cognition;
 
@@ -13,12 +14,15 @@ namespace Argus.Core.Cognition;
 /// Provides the Core-level entry point for Commander language.
 ///
 /// This class coordinates proven cognition components.
-/// It does not own authoritative Commander state or Knowledge.
+/// It does not own authoritative Commander State, Knowledge or Memory.
 /// It does not perform presentation.
 /// It does not directly access Mission Control UI.
 ///
-/// Additional routing paths should be introduced only when
-/// accepted scenarios prove they are necessary.
+/// External semantic owners are supplied only when a proven routing path
+/// requires them.
+///
+/// Additional routing paths should be introduced only when accepted scenarios
+/// prove they are necessary.
 /// </summary>
 public sealed class CognitivePipeline
 {
@@ -64,7 +68,9 @@ public sealed class CognitivePipeline
         return ProcessCore(
             commanderText,
             state,
-            unsoldBiologicalHoldings: null);
+            unsoldBiologicalHoldings: null,
+            returnLocationMemory: null,
+            requestAtUtc: null);
     }
 
 
@@ -85,10 +91,49 @@ public sealed class CognitivePipeline
         ArgumentNullException.ThrowIfNull(
             unsoldBiologicalHoldings);
 
+
         return ProcessCore(
             commanderText,
             state,
+            unsoldBiologicalHoldings,
+            returnLocationMemory: null,
+            requestAtUtc: null);
+    }
+
+
+    /// <summary>
+    /// Processes Commander language with the currently accepted information
+    /// Knowledge and bounded durable return-location Memory capability.
+    ///
+    /// The pipeline routes the explicit Commander request only.
+    ///
+    /// DurableReturnLocationMemory owns semantic / persistence coherence.
+    /// CommanderState remains the authoritative source of current location.
+    ///
+    /// Supplying the Memory capability does not transfer Memory ownership into
+    /// this language router.
+    /// </summary>
+    public CognitivePipelineResult
+        ProcessWithInformationKnowledgeAndReturnLocationMemory(
+            string commanderText,
+            CommanderState state,
+            UnsoldBiologicalHoldingsKnowledge unsoldBiologicalHoldings,
+            DurableReturnLocationMemory returnLocationMemory,
+            DateTimeOffset requestAtUtc)
+    {
+        ArgumentNullException.ThrowIfNull(
             unsoldBiologicalHoldings);
+
+        ArgumentNullException.ThrowIfNull(
+            returnLocationMemory);
+
+
+        return ProcessCore(
+            commanderText,
+            state,
+            unsoldBiologicalHoldings,
+            returnLocationMemory,
+            requestAtUtc);
     }
 
 
@@ -96,7 +141,11 @@ public sealed class CognitivePipeline
         string commanderText,
         CommanderState state,
         UnsoldBiologicalHoldingsKnowledge?
-            unsoldBiologicalHoldings)
+            unsoldBiologicalHoldings,
+        DurableReturnLocationMemory?
+            returnLocationMemory,
+        DateTimeOffset?
+            requestAtUtc)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(
             commanderText);
@@ -130,6 +179,17 @@ public sealed class CognitivePipeline
             return new CognitivePipelineResult(
                 Communication: communication,
                 Judgement: null);
+        }
+
+
+        if (requestInterpretation.Kind ==
+            CommanderRequestKind.MemoryRequest)
+        {
+            return ProcessMemoryRequest(
+                requestInterpretation.MemoryRequest,
+                state,
+                returnLocationMemory,
+                requestAtUtc);
         }
 
 
@@ -171,6 +231,57 @@ public sealed class CognitivePipeline
         return ProcessOperationalIntent(
             intentInterpretation,
             operationalFacts);
+    }
+
+
+    private static CognitivePipelineResult ProcessMemoryRequest(
+        CommanderMemoryRequest memoryRequest,
+        CommanderState state,
+        DurableReturnLocationMemory? returnLocationMemory,
+        DateTimeOffset? requestAtUtc)
+    {
+        if (memoryRequest !=
+            CommanderMemoryRequest.RememberCurrentLocationForReturn)
+        {
+            return new CognitivePipelineResult(
+                Communication: null,
+                Judgement: null);
+        }
+
+
+        // The request was understood even when this application composition
+        // has not supplied the capability required to fulfil it.
+        //
+        // Missing capability is not language misunderstanding.
+        if (
+            returnLocationMemory is null ||
+            !requestAtUtc.HasValue
+        )
+        {
+            return new CognitivePipelineResult(
+                Communication: null,
+                Judgement: null);
+        }
+
+
+        // DurableReturnLocationMemory owns semantic / persistence coherence.
+        //
+        // Persistence failure is deliberately allowed to surface. Cognition
+        // must not claim durable Memory when durability actually failed.
+        _ =
+            returnLocationMemory.TryRemember(
+                state,
+                requestAtUtc.Value);
+
+
+        // FM-047 does not yet require acknowledgement wording.
+        //
+        // Successful creation, Unknown authoritative location and refusal to
+        // replace an existing unresolved loop remain semantic outcomes without
+        // automatic communication in this bounded slice.
+        return new CognitivePipelineResult(
+            Communication: null,
+            Judgement: null);
     }
 
 
@@ -235,6 +346,17 @@ public sealed class CognitivePipeline
             return new CognitivePipelineResult(
                 Communication: communication,
                 Judgement: null);
+        }
+
+
+        if (requestInterpretation.Kind ==
+            CommanderRequestKind.MemoryRequest)
+        {
+            return ProcessMemoryRequest(
+                requestInterpretation.MemoryRequest,
+                state,
+                returnLocationMemory: null,
+                requestAtUtc: null);
         }
 
 
