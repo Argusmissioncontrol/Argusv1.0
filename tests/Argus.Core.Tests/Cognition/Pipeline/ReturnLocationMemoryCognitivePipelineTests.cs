@@ -1,5 +1,6 @@
 using Argus.Core.Cognition;
 using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Context;
 using Argus.Core.Memory;
 
 namespace Argus.Core.Tests.Cognition.Pipeline;
@@ -43,6 +44,7 @@ public sealed class ReturnLocationMemoryCognitivePipelineTests
                             systemName: "Test System"),
                         new UnsoldBiologicalHoldingsKnowledge(),
                         memory,
+                        FreshStatus(),
                         RequestAt);
 
 
@@ -131,6 +133,7 @@ public sealed class ReturnLocationMemoryCognitivePipelineTests
                         new CommanderState(),
                         new UnsoldBiologicalHoldingsKnowledge(),
                         memory,
+                        FreshStatus(),
                         RequestAt);
 
 
@@ -198,6 +201,7 @@ public sealed class ReturnLocationMemoryCognitivePipelineTests
                             systemName: "Second System"),
                         new UnsoldBiologicalHoldingsKnowledge(),
                         memory,
+                        FreshStatus(),
                         RequestAt);
 
 
@@ -291,6 +295,7 @@ public sealed class ReturnLocationMemoryCognitivePipelineTests
                             systemName: "Test System"),
                         new UnsoldBiologicalHoldingsKnowledge(),
                         memory,
+                        FreshStatus(),
                         RequestAt);
 
 
@@ -347,6 +352,7 @@ public sealed class ReturnLocationMemoryCognitivePipelineTests
                                 systemName: "Test System"),
                             new UnsoldBiologicalHoldingsKnowledge(),
                             memory,
+                            FreshStatus(),
                             RequestAt));
 
 
@@ -365,6 +371,141 @@ public sealed class ReturnLocationMemoryCognitivePipelineTests
         }
     }
 
+
+    [Fact]
+    public void ExplicitReturnRequest_StaleStatus_DoesNotCreateMemory()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string path =
+                Path.Combine(
+                    directory,
+                    "return-location.json");
+
+            var memory =
+                new DurableReturnLocationMemory(
+                    new ReturnLocationMemoryFileStore(
+                        path));
+
+            var pipeline =
+                new CognitivePipeline();
+
+
+            CognitivePipelineResult result =
+                pipeline
+                    .ProcessWithInformationKnowledgeAndReturnLocationMemory(
+                        "Remember this place. I want to come back.",
+                        State(
+                            systemAddress: 111,
+                            bodyId: null,
+                            systemName: "Last Known System"),
+                        new UnsoldBiologicalHoldingsKnowledge(),
+                        memory,
+                        new EliteStatusFreshnessContext(
+                            HasSnapshot:
+                                true,
+                            IsFresh:
+                                false,
+                            Age:
+                                TimeSpan.FromMinutes(5)),
+                        RequestAt);
+
+
+            Assert.Null(
+                memory.Current);
+
+            Assert.False(
+                File.Exists(
+                    path));
+
+            Assert.Null(
+                result.Communication);
+
+            Assert.Null(
+                result.Judgement);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
+
+
+    [Fact]
+    public void ExplicitReturnRequest_NoStatusSnapshot_DoesNotCreateMemory()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string path =
+                Path.Combine(
+                    directory,
+                    "return-location.json");
+
+            var memory =
+                new DurableReturnLocationMemory(
+                    new ReturnLocationMemoryFileStore(
+                        path));
+
+            var pipeline =
+                new CognitivePipeline();
+
+
+            _ =
+                pipeline
+                    .ProcessWithInformationKnowledgeAndReturnLocationMemory(
+                        "Remember this place. I want to come back.",
+                        State(
+                            systemAddress: 111,
+                            bodyId: null,
+                            systemName: "Last Known System"),
+                        new UnsoldBiologicalHoldingsKnowledge(),
+                        memory,
+                        new EliteStatusFreshnessContext(
+                            HasSnapshot:
+                                false,
+                            IsFresh:
+                                false,
+                            Age:
+                                null),
+                        RequestAt);
+
+
+            Assert.Null(
+                memory.Current);
+
+            Assert.False(
+                File.Exists(
+                    path));
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
+
+
+    private static EliteStatusFreshnessContext FreshStatus()
+    {
+        return new EliteStatusFreshnessContext(
+            HasSnapshot:
+                true,
+            IsFresh:
+                true,
+            Age:
+                TimeSpan.FromSeconds(2));
+    }
 
     private static CommanderState State(
         long systemAddress,

@@ -70,6 +70,7 @@ public sealed class CognitivePipeline
             state,
             unsoldBiologicalHoldings: null,
             returnLocationMemory: null,
+            statusFreshness: null,
             requestAtUtc: null);
     }
 
@@ -97,6 +98,7 @@ public sealed class CognitivePipeline
             state,
             unsoldBiologicalHoldings,
             returnLocationMemory: null,
+            statusFreshness: null,
             requestAtUtc: null);
     }
 
@@ -108,10 +110,12 @@ public sealed class CognitivePipeline
     /// The pipeline routes the explicit Commander request only.
     ///
     /// DurableReturnLocationMemory owns semantic / persistence coherence.
-    /// CommanderState remains the authoritative source of current location.
+    /// CommanderState remains the authoritative source of location identity.
+    /// EliteStatusFreshnessContext establishes whether live Status evidence is
+    /// recent enough to treat that identity as current for this request.
     ///
-    /// Supplying the Memory capability does not transfer Memory ownership into
-    /// this language router.
+    /// Supplying these inputs does not transfer their ownership into this
+    /// language router.
     /// </summary>
     public CognitivePipelineResult
         ProcessWithInformationKnowledgeAndReturnLocationMemory(
@@ -119,6 +123,7 @@ public sealed class CognitivePipeline
             CommanderState state,
             UnsoldBiologicalHoldingsKnowledge unsoldBiologicalHoldings,
             DurableReturnLocationMemory returnLocationMemory,
+            EliteStatusFreshnessContext statusFreshness,
             DateTimeOffset requestAtUtc)
     {
         ArgumentNullException.ThrowIfNull(
@@ -127,12 +132,16 @@ public sealed class CognitivePipeline
         ArgumentNullException.ThrowIfNull(
             returnLocationMemory);
 
+        ArgumentNullException.ThrowIfNull(
+            statusFreshness);
+
 
         return ProcessCore(
             commanderText,
             state,
             unsoldBiologicalHoldings,
             returnLocationMemory,
+            statusFreshness,
             requestAtUtc);
     }
 
@@ -144,6 +153,8 @@ public sealed class CognitivePipeline
             unsoldBiologicalHoldings,
         DurableReturnLocationMemory?
             returnLocationMemory,
+        EliteStatusFreshnessContext?
+            statusFreshness,
         DateTimeOffset?
             requestAtUtc)
     {
@@ -189,6 +200,7 @@ public sealed class CognitivePipeline
                 requestInterpretation.MemoryRequest,
                 state,
                 returnLocationMemory,
+                statusFreshness,
                 requestAtUtc);
         }
 
@@ -238,6 +250,7 @@ public sealed class CognitivePipeline
         CommanderMemoryRequest memoryRequest,
         CommanderState state,
         DurableReturnLocationMemory? returnLocationMemory,
+        EliteStatusFreshnessContext? statusFreshness,
         DateTimeOffset? requestAtUtc)
     {
         if (memoryRequest !=
@@ -255,6 +268,8 @@ public sealed class CognitivePipeline
         // Missing capability is not language misunderstanding.
         if (
             returnLocationMemory is null ||
+            statusFreshness is null ||
+            !statusFreshness.IsFresh ||
             !requestAtUtc.HasValue
         )
         {
@@ -356,6 +371,7 @@ public sealed class CognitivePipeline
                 requestInterpretation.MemoryRequest,
                 state,
                 returnLocationMemory: null,
+                statusFreshness: null,
                 requestAtUtc: null);
         }
 
