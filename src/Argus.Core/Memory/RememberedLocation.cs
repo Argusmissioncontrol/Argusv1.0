@@ -9,7 +9,7 @@ namespace Argus.Core.Memory;
 ///
 /// SystemAddress identifies the star system.
 ///
-/// BodyId, when eventually supported, scopes the remembered location to one
+/// BodyId, when present, scopes the remembered location to one
 /// body inside that system.
 ///
 /// Label is descriptive metadata only.

@@ -320,13 +320,25 @@ public sealed class CognitivePipeline
         }
 
 
+        if (
+            memoryRequest.Action ==
+                CommanderMemoryAction.Remember &&
+            memoryRequest.Referent ==
+                CommanderMemoryReferent.ContextualBody &&
+            memoryRequest.Significance ==
+                CommanderMemorySignificance.Unknown
+        )
+        {
+            return ProcessRememberedBodyMemoryRequest(
+                memoryRequest,
+                state,
+                resources);
+        }
+
         // The Memory request was understood but no currently accepted concrete
         // capability fulfils this semantic combination.
         //
-        // This includes ContextualBody / "Remember this planet." while body
-        // identity can be resolved but requested planet semantics cannot yet be
-        // authoritatively established.
-        return HandledSilence();
+return HandledSilence();
     }
 
 
@@ -420,6 +432,67 @@ public sealed class CognitivePipeline
         return HandledSilence();
     }
 
+
+    private CognitivePipelineResult
+        ProcessRememberedBodyMemoryRequest(
+            CommanderMemoryRequest memoryRequest,
+            CommanderState state,
+            LocationMemoryRequestResources? resources)
+    {
+        DurableRememberedLocationMemory? rememberedLocationMemory =
+            resources?
+                .RememberedLocationMemory;
+
+
+        if (
+            resources is null ||
+            rememberedLocationMemory is null
+        )
+        {
+            return HandledSilence();
+        }
+
+
+        MemoryLocationReferentContext referent =
+            _memoryLocationReferentResolver.Resolve(
+                memoryRequest.Referent,
+                state,
+                resources.Status,
+                resources.StatusFreshness);
+
+
+        if (
+            !referent.IsResolved ||
+            !referent.IsBodyScoped ||
+            !referent.SystemAddress.HasValue ||
+            !referent.BodyId.HasValue ||
+            referent.Source !=
+                MemoryLocationReferentSource
+                    .SelectedNavigationDestination
+        )
+        {
+            return HandledSilence();
+        }
+
+
+        // The selected Destination remains a selected referent.
+        //
+        // Remembering it does not mutate Commander State and does not claim
+        // physical presence at that body.
+        //
+        // Duplicate stable identity is a valid no-op.
+        //
+        // Persistence failure is deliberately allowed to surface.
+        _ =
+            rememberedLocationMemory.TryRememberBody(
+                referent.SystemAddress.Value,
+                referent.BodyId.Value,
+                referent.Label,
+                resources.RequestAtUtc);
+
+
+        return HandledSilence();
+    }
 
     private static CognitivePipelineResult HandledSilence()
     {

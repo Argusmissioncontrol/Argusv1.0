@@ -211,7 +211,7 @@ public sealed class RememberedLocationMemoryFileStoreTests
 
 
     [Fact]
-    public void Load_BodyScopedRecord_IsRejectedUntilBodyFulfilmentIsSupported()
+    public void Load_BodyScopedRecord_PreservesStableIdentity()
     {
         string directory =
             CreateTemporaryDirectory();
@@ -241,9 +241,28 @@ public sealed class RememberedLocationMemoryFileStoreTests
                     path);
 
 
-            Assert.Throws<InvalidDataException>(
-                () =>
-                    store.Load());
+            RememberedLocationMemory restored =
+                store.Load();
+
+
+            RememberedLocation location =
+                Assert.Single(
+                    restored.Locations);
+
+            Assert.Equal(
+                111,
+                location.SystemAddress);
+
+            Assert.Equal(
+                9,
+                location.BodyId);
+
+            Assert.True(
+                location.IsBodyScoped);
+
+            Assert.Equal(
+                "Selected Body",
+                location.Label);
         }
         finally
         {
@@ -253,7 +272,6 @@ public sealed class RememberedLocationMemoryFileStoreTests
                     true);
         }
     }
-
 
     private static string CreateTemporaryDirectory()
     {

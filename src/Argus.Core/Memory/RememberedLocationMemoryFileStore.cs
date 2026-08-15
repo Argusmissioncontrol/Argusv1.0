@@ -11,9 +11,11 @@ namespace Argus.Core.Memory;
 ///
 /// This store owns only durable serialization, restoration and validation.
 ///
-/// Body-scoped remembered locations are deliberately rejected by this first
-/// implementation because authoritative fulfilment of the currently understood
-/// "Remember this planet." request has not yet been earned.
+/// System- and body-scoped remembered locations use the same durable collection.
+///
+/// Stable identity validation remains the pair SystemAddress + optional BodyId.
+///
+/// This store does not decide what a Commander request referred to.
 /// </summary>
 public sealed class RememberedLocationMemoryFileStore
 {
@@ -111,11 +113,7 @@ public sealed class RememberedLocationMemoryFileStore
                 }
 
 
-                ValidateSupportedLocation(
-                    location);
-
-
-                if (!identities.Add(
+if (!identities.Add(
                         (
                             location.SystemAddress,
                             location.BodyId
@@ -235,11 +233,7 @@ public sealed class RememberedLocationMemoryFileStore
 
         foreach (RememberedLocation location in locations)
         {
-            ValidateSupportedLocation(
-                location);
-
-
-            if (!identities.Add(
+if (!identities.Add(
                     (
                         location.SystemAddress,
                         location.BodyId
@@ -252,13 +246,4 @@ public sealed class RememberedLocationMemoryFileStore
     }
 
 
-    private static void ValidateSupportedLocation(
-        RememberedLocation location)
-    {
-        if (location.BodyId.HasValue)
-        {
-            throw new InvalidDataException(
-                "Body-scoped remembered locations are not supported by the current FM-049 implementation.");
-        }
-    }
 }

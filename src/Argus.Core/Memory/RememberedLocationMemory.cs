@@ -5,12 +5,13 @@ namespace Argus.Core.Memory;
 ///
 /// Semantic owner of explicitly remembered locations.
 ///
-/// This first implementation can create remembered systems only.
+/// Supports explicitly remembered system identities and explicitly selected body
+/// identities.
 ///
-/// The underlying location record already preserves optional BodyId identity so
-/// the accepted FM-049 system/body identity model does not need to be replaced
-/// later. Body-scoped creation remains deliberately unavailable until ARGUS can
-/// authoritatively fulfil the requested body semantics.
+/// System and body scopes remain distinct stable identities.
+///
+/// A selected body does not become Commander current-location State and does
+/// not imply physical presence, navigation authority, or unfinished business.
 ///
 /// This class owns:
 ///
@@ -72,6 +73,52 @@ public sealed class RememberedLocationMemory
         return true;
     }
 
+
+    /// <summary>
+    /// Attempts to remember one body inside one system.
+    ///
+    /// Stable identity is the pair SystemAddress + BodyId.
+    ///
+    /// False means that exact body identity is already remembered.
+    ///
+    /// A system-scoped record for the same system is a different Memory and
+    /// may coexist with body-scoped records.
+    /// </summary>
+    public bool TryRememberBody(
+        long systemAddress,
+        int bodyId,
+        string? bodyName,
+        DateTimeOffset rememberedAtUtc)
+    {
+        foreach (RememberedLocation existing in _locations)
+        {
+            if (
+                existing.SystemAddress ==
+                    systemAddress &&
+                existing.BodyId ==
+                    bodyId
+            )
+            {
+                return false;
+            }
+        }
+
+
+        _locations.Add(
+            new RememberedLocation(
+                SystemAddress:
+                    systemAddress,
+                BodyId:
+                    bodyId,
+                Label:
+                    NormalizeLabel(
+                        bodyName),
+                RememberedAtUtc:
+                    rememberedAtUtc.ToUniversalTime()));
+
+
+        return true;
+    }
 
     internal static RememberedLocationMemory Restore(
         IEnumerable<RememberedLocation> locations)

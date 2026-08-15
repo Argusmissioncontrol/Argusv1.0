@@ -491,7 +491,7 @@ public sealed class RememberedLocationMemoryCognitivePipelineTests
 
 
     [Fact]
-    public void RememberPlanet_RemainsUnderstoodButUnfulfilled()
+    public void RememberPlanet_FreshSelectedBody_CreatesDurableBodyMemory()
     {
         string directory =
             CreateTemporaryDirectory();
@@ -539,19 +539,39 @@ public sealed class RememberedLocationMemoryCognitivePipelineTests
                                     BodyId:
                                         9,
                                     Name:
-                                        "Selected Body")),
+                                        " Selected Body ")),
                             FreshStatus()));
 
 
-            Assert.Empty(
-                rememberedMemory.Locations);
+            RememberedLocation location =
+                Assert.Single(
+                    rememberedMemory.Locations);
+
+            Assert.Equal(
+                111,
+                location.SystemAddress);
+
+            Assert.Equal(
+                9,
+                location.BodyId);
+
+            Assert.True(
+                location.IsBodyScoped);
+
+            Assert.Equal(
+                "Selected Body",
+                location.Label);
+
+            Assert.Equal(
+                RequestAt,
+                location.RememberedAtUtc);
+
+            Assert.True(
+                File.Exists(
+                    rememberedPath));
 
             Assert.Null(
                 returnMemory.Current);
-
-            Assert.False(
-                File.Exists(
-                    rememberedPath));
 
             Assert.False(
                 File.Exists(
@@ -562,6 +582,20 @@ public sealed class RememberedLocationMemoryCognitivePipelineTests
 
             Assert.Null(
                 result.Judgement);
+
+
+            var reloaded =
+                new DurableRememberedLocationMemory(
+                    new RememberedLocationMemoryFileStore(
+                        rememberedPath));
+
+            RememberedLocation reloadedLocation =
+                Assert.Single(
+                    reloaded.Locations);
+
+            Assert.Equal(
+                9,
+                reloadedLocation.BodyId);
         }
         finally
         {
@@ -572,6 +606,66 @@ public sealed class RememberedLocationMemoryCognitivePipelineTests
         }
     }
 
+
+    [Fact]
+    public void RememberPlanet_StaleSelectedBody_DoesNotCreateMemory()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string rememberedPath =
+                Path.Combine(
+                    directory,
+                    "remembered-locations.json");
+
+            var rememberedMemory =
+                RememberedMemory(
+                    rememberedPath);
+
+            var pipeline =
+                new CognitivePipeline();
+
+
+            _ =
+                pipeline
+                    .ProcessWithInformationKnowledgeAndLocationMemory(
+                        "Remember this planet.",
+                        State(
+                            111,
+                            "Test System"),
+                        new UnsoldBiologicalHoldingsKnowledge(),
+                        Resources(
+                            returnMemory:
+                                null,
+                            rememberedMemory,
+                            Status(
+                                new EliteStatusDestination(
+                                    SystemAddress:
+                                        111,
+                                    BodyId:
+                                        9,
+                                    Name:
+                                        "Selected Body")),
+                            StaleStatus()));
+
+
+            Assert.Empty(
+                rememberedMemory.Locations);
+
+            Assert.False(
+                File.Exists(
+                    rememberedPath));
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
 
     private static DurableRememberedLocationMemory RememberedMemory(
         string path)

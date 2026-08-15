@@ -89,4 +89,55 @@ public sealed class DurableRememberedLocationMemory
             throw;
         }
     }
-}
+
+    /// <summary>
+    /// Attempts to durably remember one selected body.
+    ///
+    /// False means that the exact stable SystemAddress + BodyId identity was
+    /// already remembered.
+    ///
+    /// Persistence failure is surfaced and semantic state is rolled back to
+    /// the previously durable collection.
+    /// </summary>
+    public bool TryRememberBody(
+        long systemAddress,
+        int bodyId,
+        string? bodyName,
+        DateTimeOffset rememberedAtUtc)
+    {
+        RememberedLocation[] previous =
+            _memory
+                .Locations
+                .ToArray();
+
+
+        bool remembered =
+            _memory.TryRememberBody(
+                systemAddress,
+                bodyId,
+                bodyName,
+                rememberedAtUtc);
+
+
+        if (!remembered)
+        {
+            return false;
+        }
+
+
+        try
+        {
+            _store.Save(
+                _memory);
+
+            return true;
+        }
+        catch
+        {
+            _memory =
+                RememberedLocationMemory.Restore(
+                    previous);
+
+            throw;
+        }
+    }}
