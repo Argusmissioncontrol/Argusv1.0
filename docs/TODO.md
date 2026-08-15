@@ -24,108 +24,289 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current pushed structural implementation checkpoint:
+Current pushed implementation checkpoint:
 
-`45be3e4 - refactor: retire obsolete repository placeholders`
+`bc3783f - feat: wire fresh live status into return-location memory`
 
 Current working branch:
 
-`refactor/repository-structure`
+`feature/explorer-open-loop-continuity`
 
 Current verified Core regression:
 
-**580 / 580 GREEN / GIG**
+**626 / 626 GREEN / GIG**
 
 Current complete Windows solution build:
 
 **GREEN / GIG**
 
-## Repository structure refactor
+Live return-location acceptance:
+
+**PASS / PASS**
+
+Verified:
+
+    stale Status
+        ->
+    no current-location Memory creation
+
+    fresh live Status
+        ->
+    durable Memory creation
+
+Cross-session durable Memory reload:
+
+**VERIFIED LIVE**
+
+## Priority 0 - Broaden Memory request semantics
 
 Status:
 
-**COMPLETE / VERIFIED / PUSHED**
+**ACTIVE / EXACT NEXT CAPABILITY SLICE**
 
-The repository-ownership audit and structural refactor are complete.
+The first durable return-location Memory vertical slice is implemented and
+verified.
 
-Completed work includes:
+The current fused semantic value:
 
-- removed the obsolete unused `Situation` placeholder;
-- established explicit physical homes for State, Knowledge, Exobiology, Galaxy
-  and Briefing responsibilities;
-- aligned Cognition, Journal and Telemetry tests with their production
-  responsibilities;
-- moved `SituationType` into `Cognition/Concepts`;
-- removed stray `.cs` files from both the Core production root and Core test
-  root;
-- retired unused speculative `Argus.Data` and `Argus.Elite` project-boundary
-  placeholders;
-- retired the obsolete `Argus.Modules.Exobiology` placeholder boundary;
-- preserved its historical field evidence at
-  `docs/Research/EXOBIOLOGY_FIELD_LOG.md`;
-- removed obsolete tracked `.gitkeep` scaffolding;
-- added permanent repository-structure discipline and a mandatory live Git
-  repository-map check to the development-session startup workflow.
+`RememberCurrentLocationForReturn`
 
-Existing C# namespaces were intentionally left unchanged during the physical
-move.
+was useful scaffolding for the first vertical slice.
 
-The refactor changed repository organization, not ARGUS semantic ownership or
-behaviour.
+It must not become the final definition of ARGUS Memory.
 
-It is completed work and therefore is not active backlog.
+The next bounded task is to separate:
 
-Do not reopen broad repository restructuring merely for visual symmetry.
+    Memory action
+        +
+    referent
+        +
+    optional future significance
 
-Future structural changes must be earned by clearer ownership, reduced
-ambiguity or another concrete Gain Test benefit.
+Initial accepted action:
 
-## Current decision gate
+`Remember`
 
-No feature implementation is currently selected.
+Initial referents must remain bounded to evidence ARGUS can already establish
+truthfully:
 
-After continuity closure, deliberately choose the next bounded Era-2 capability
-using:
+- current system;
+- current body when authoritative current body identity exists;
+- selected navigation body when fresh `Status.json Destination` establishes
+  it and its system identity matches current authoritative Commander system
+  State;
+- contextual place resolved only from proven current / selected evidence.
 
-1. Commander-facing gain;
-2. authoritative evidence;
-3. Commander Warehouse evidence where useful;
-4. SCAVENGER / mature solved plumbing where useful;
-5. clear responsibility ownership;
-6. bounded behavioural scenarios where Judgement or communication is involved.
+Initial accepted future significance:
 
-Current credible directions include:
+- return later / unfinished return business.
 
-- bounded Explorer open-loop / unfinished-business continuity;
-- richer Guardian / direct Commander-threat cognition;
-- Bounded Visual Observation for an already proven telemetry blind spot;
-- unresolved Universal Cartographics valuation research;
-- another earned Explorer Understanding / Judgement slice.
+Examples:
 
-The existing USS encounter evidence strengthens the open-loop research
-breadcrumb but does not automatically promote it.
-
-Current evidence supports:
-
-    USS discovery
+    "remember this system"
         ->
-    arrival
+    Remember
+        +
+    current system
+
+    "remember this planet"
         ->
-    interaction
+    Remember
+        +
+    validated body referent
+
+    "remember this place"
         ->
-    departure
+    Remember
+        +
+    contextual place
 
-Current evidence does not yet authoritatively establish:
+    "remember this place; I want to come back"
+        ->
+    Remember
+        +
+    contextual place
+        +
+    return-later significance
 
-- deliberate Commander selection of one exact same-type USS occurrence;
-- whether departure means completion or abandonment.
+The first implementation slice should focus on Understanding / semantic
+contracts and deterministic tests.
 
-Neutron `JetConeBoost` and `FSDJump BoostUsed` evidence remains useful Explorer
-research.
+Do not redesign persistence merely because the language contract broadens.
 
-It is not automatically the next feature.
+Do not introduce:
 
-Broad Voice remains downstream.
+- generic `Memory<T>`;
+- `MemoryManager`;
+- vector / embedding storage;
+- relationship graphs;
+- generic task frameworks;
+- universal reminder infrastructure.
+
+Complexity must be earned by concrete capabilities.
+
+## Priority 1 - Validate selected-body Memory referents
+
+Status:
+
+**ACCEPTED NEXT AFTER SEMANTIC CONTRACT**
+
+`Status.json Destination` Perception is implemented.
+
+Status freshness Context is implemented.
+
+A future referent resolver may use a fresh Destination to establish an
+explicitly requested selected planet / body.
+
+For this first bounded body-selection slice:
+
+    Destination.System
+        ==
+    CommanderState.CurrentSystemAddress
+
+is required.
+
+If the system identities do not cohere, the requested body referent remains
+Unknown.
+
+Hard truth boundary:
+
+    selected body
+        !=
+    Commander current body
+
+A selected navigation body must never overwrite current-location truth.
+
+Explicit current-system wording must not be hijacked by a selected body.
+
+If the Commander explicitly asks ARGUS to remember a planet / body and the
+required evidence is absent, stale or incoherent, Unknown is preferable to
+silently remembering a different referent.
+
+Contextual `"this place"` behaviour must be specified and tested.
+
+## Priority 2 - Complete live FM-048 lifecycle observation
+
+Status:
+
+**SEMANTIC LIFECYCLE IMPLEMENTED / RUNTIME OBSERVATION NOT YET WIRED**
+
+`ReturnLocationMemory.Observe(...)` already implements and tests:
+
+- departure arming;
+- system-scoped return;
+- body-scoped return;
+- resolution;
+- Unknown evidence restraint.
+
+`DurableReturnLocationMemory.Observe(...)` already persists lifecycle
+transitions and rolls semantic state back if persistence fails.
+
+Still required:
+
+- feed appropriate authoritative live State changes into the same
+  application-lifetime durable Memory instance;
+- persist proven departure;
+- preserve armed state across restart;
+- persist proven return / resolution;
+- prevent Unknown evidence from proving departure or return;
+- leave communication policy to Judgement.
+
+Do not infer completion from elapsed time or display labels.
+
+## Priority 3 - Prospective Memory after another concrete scenario
+
+Status:
+
+**ACCEPTED DIRECTION / NOT YET IMPLEMENTATION**
+
+Commander examples establish a broader prospective-Memory direction:
+
+- remind me to update a module when we reach a station;
+- sell something when we dock;
+- buy something when an appropriate supplier is available.
+
+Potential common shape:
+
+    explicit Commander meaning
+        ->
+    retained intention
+        ->
+    future circumstance
+        ->
+    Context
+        ->
+    Judgement
+        ->
+    reminder / recommendation / silence
+        ->
+    possible resolution
+
+This is not yet enough evidence for a universal task or reminder framework.
+
+Implement another concrete prospective scenario before deciding whether a
+shared abstraction has actually been earned.
+
+Remembered intent does not automatically grant execution authority.
+
+## Current capability boundaries
+
+Current ownership remains:
+
+    Perception
+        ->
+    factual Status / Destination evidence
+
+    Context
+        ->
+    Status freshness
+
+    Understanding
+        ->
+    Commander request meaning
+
+    Cognition
+        ->
+    routing
+
+    ReturnLocationMemory
+        ->
+    semantic open-loop lifecycle
+
+    ReturnLocationMemoryFileStore
+        ->
+    persistent bytes
+
+    DurableReturnLocationMemory
+        ->
+    semantic / persistence coherence
+
+    Mission Control
+        ->
+    application composition / lifetime / presentation
+
+Do not collapse these merely to shorten method signatures.
+
+## Current accepted limitations
+
+The current implementation deliberately supports:
+
+- one unresolved return-location open loop;
+- durable cross-session persistence;
+- system-scoped or body-scoped identity;
+- explicit return-location request;
+- verified-recent Status gating.
+
+It does not yet support:
+
+- arbitrary remembered entities;
+- multiple simultaneous open loops;
+- broad remembered-place history;
+- selected-body Memory semantics;
+- generic prospective reminders;
+- live FM-048 observation wiring;
+- autonomous execution;
+- final Memory acknowledgement dialogue.
 
 Truth outranks fluency.
 
@@ -199,8 +380,8 @@ Do not redesign the Eye identity merely because host behaviour is unresolved.
 
 The following remain accepted future capability breadcrumbs:
 
-- known-place / open-loop Memory, including an explicit Commander request such
-  as logging an interesting wreck for a later return;
+- broader prospective Memory / unfinished-business cases beyond the implemented
+  return-location foundation;
 - discovered USS -> Commander chooses to investigate -> later arrival /
   completion arc;
 - Commander expedition-intent awareness;
