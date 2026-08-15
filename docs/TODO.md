@@ -24,122 +24,85 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current pushed implementation checkpoint:
+Current pushed checkpoint:
 
-`37ebe32 - feat: separate memory request semantics`
+`7265c34 - docs: define durable remembered location memory`
 
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
-Current verified Core regression:
+Current factual referent targeted verification:
 
-**632 / 632 GREEN / GIG**
+**9 / 9 GREEN / GIG**
 
-Current complete Windows solution build:
+Current Core regression:
 
-**GREEN / GIG**
+**641 / 641 GREEN / GIG**
 
-Live return-location freshness acceptance:
+Complete Windows solution build:
+
+**NOT YET RE-RUN AFTER FACTUAL REFERENT RESOLVER**
+
+Existing live return-location acceptance:
 
 **PASS / PASS**
 
-Cross-session durable Memory reload:
+Cross-session durable return-location Memory reload:
 
 **VERIFIED LIVE**
 
-## Priority 0 - Resolve factual Memory location referents
+## Priority 0 - Durable remembered-system Memory
 
 Status:
 
 **ACTIVE / EXACT NEXT CAPABILITY SLICE**
 
-The Commander Memory-language semantic split is complete.
+FM-049 is defined and pushed.
 
-Understanding now separates:
+First supported plain Memory request:
 
-    Memory action
-        +
-    semantic referent
-        +
-    optional future significance
+`Remember this system.`
 
-The next bounded capability is to resolve semantic location referents into
-factual identities only when authoritative evidence supports them.
+Required path:
 
-First coding targets:
-
-`CurrentSystem`
-
-and:
-
-`ContextualBody`
-
-The first resolver slice should not redesign persistence.
-
-It should return a bounded factual result or Unknown.
-
-### CurrentSystem
-
-Candidate evidence:
-
-    fresh live Status Context
-        +
-    known CommanderState.CurrentSystemAddress
+    Understanding
         ->
-    current system identity
-
-A descriptive system label may accompany the identity.
-
-The label is not the identity.
-
-### ContextualBody
-
-A body referent must not be invented from wording alone.
-
-Potential authoritative evidence includes:
-
-    known authoritative current body identity
-
-or, when appropriate:
-
-    fresh Status Destination
-        +
-    Destination.System
-        ==
-    CommanderState.CurrentSystemAddress
-        +
-    known Destination.Body
-
-The selected body remains a selected navigation referent.
-
-It must not overwrite Commander current-body State.
-
-If evidence is absent, stale or system-incoherent:
-
-**Unknown**
-
-is the correct result.
-
-### ContextualPlace
-
-The existing FM-047:
-
     Remember
         +
-    ContextualPlace
+    CurrentSystem
         +
-    ReturnLater
+    no future significance
+        ->
+    factual CurrentSystem Context
+        ->
+    durable RememberedLocation
 
-continues to use the already-proven current-location capability while the new
-resolver is developed.
+The concrete Memory capability must preserve:
 
-Do not casually change contextual-place precedence in the same slice.
+    remembered location
+        !=
+    unfinished return business
 
-Specify and test any broader contextual-place rule deliberately before changing
-runtime behaviour.
+The first semantic / persistence slice should support:
 
-## Completed semantic split
+- multiple distinct remembered systems;
+- stable `SystemAddress` identity;
+- descriptive system-name metadata;
+- duplicate suppression by stable identity;
+- restart persistence;
+- rollback / failure coherence.
+
+Do not make this a one-slot Memory that silently discards older distinct
+Commander-requested locations.
+
+Do not create an FM-047 return-location open loop.
+
+Do not redesign Commander State.
+
+Do not introduce generic Memory infrastructure.
+
+## Factual referent resolver
 
 Status:
 
@@ -147,58 +110,95 @@ Status:
 
 Commit:
 
-`37ebe32 - feat: separate memory request semantics`
+`f4739e0 - feat: resolve factual memory location referents`
 
 Implemented:
 
-- `CommanderMemoryAction`;
-- `CommanderMemoryReferent`;
-- `CommanderMemorySignificance`;
-- structured `CommanderMemoryRequest`;
-- canonical FM-047 compatibility combination;
-- deterministic Understanding for place, system and planet;
-- unsupported-referent restraint;
-- pipeline protection proving understood non-return Memory requests do not
-  create return-location open loops.
+- `MemoryLocationReferentSource`;
+- `MemoryLocationReferentContext`;
+- `MemoryLocationReferentResolver`;
+- factual `CurrentSystem` resolution;
+- fresh same-system selected-Destination body resolution;
+- explicit factual provenance;
+- selected-Destination / current-location separation;
+- stale / incoherent evidence restraint;
+- explicit rejection of retained `CurrentBodyId` as sufficient live body-local
+  proof.
 
-Core regression:
+Verification:
 
-**632 / 632 GREEN / GIG**
+**9 / 9 targeted GREEN / GIG**
 
-This completed work is not active backlog.
+**641 / 641 full Core GREEN / GIG**
 
-## Priority 1 - Integrate only earned resolved-referent behaviour
+This completed resolver work is not active backlog.
+
+## CurrentBodyId lifecycle debt
 
 Status:
 
-**AFTER FACTUAL RESOLVER**
+**ACCEPTED STATE EVIDENCE DEBT / NOT PART OF CURRENT MEMORY SLICE**
 
-Once factual referent resolution is proven, decide the smallest behaviour that
-the resolved referent actually earns.
+Repository inspection did not establish a reliable lifecycle that clears
+`CommanderState.CurrentBodyId` when body-local context ends.
 
-Do not automatically build generic remembered-place persistence.
+Therefore:
 
-Do not treat:
+    retained CurrentBodyId
+        !=
+    proven current body-local presence
 
-    understood
-        ==
-    persisted
+Do not use `CurrentBodyId` alone to fulfil a live contextual-body Memory request.
 
-or:
+Reconsider only through a deliberate State lifecycle investigation with
+authoritative journal evidence and regression tests.
 
-    persisted
-        ==
-    unfinished business
+## Priority 1 - Wire remembered-system Memory after semantic persistence is proven
 
-Memory and open-loop significance remain separable concepts.
+Status:
 
-## Priority 2 - Complete live FM-048 lifecycle observation
+**AFTER PRIORITY 0 CORE MEMORY FOUNDATION**
+
+Once the concrete durable remembered-location owner is proven:
+
+- route `Remember this system.` through Cognition;
+- supply the factual referent Context;
+- preserve handled silence until Expression is deliberately added;
+- compose application-lifetime durability in Mission Control;
+- verify restart persistence live;
+- prove no return-location open loop is created;
+- prove continuing Commander objective remains unchanged.
+
+Do not let Mission Control decide Memory semantics.
+
+## Priority 2 - ContextualBody / planet fulfilment
+
+Status:
+
+**UNDERSTOOD / FACTUAL BODY IDENTITY POSSIBLE / REQUESTED SEMANTICS NOT YET PROVEN**
+
+`Remember this planet.` is already understood.
+
+A fresh same-system selected Destination may establish body identity.
+
+That does not prove the body is a planet.
+
+`BodyID` alone is not astronomical classification.
+
+A descriptive label is not astronomical classification.
+
+Do not claim durable fulfilment until authoritative evidence can establish the
+requested body semantics.
+
+Unknown outranks invention.
+
+## Priority 3 - Complete live FM-048 lifecycle observation
 
 Status:
 
 **SEMANTIC LIFECYCLE IMPLEMENTED / RUNTIME OBSERVATION NOT YET WIRED**
 
-Core Memory already understands:
+Core return-location Memory already understands:
 
 - departure arming;
 - system-scoped return;
@@ -206,33 +206,28 @@ Core Memory already understands:
 - resolution;
 - Unknown-evidence restraint.
 
-`DurableReturnLocationMemory` already persists lifecycle transitions with
-rollback on persistence failure.
-
 Still required:
 
-- feed appropriate authoritative live State observations into the same
-  application-lifetime durable Memory instance;
+- feed authoritative live State observations into the same application-lifetime
+  durable return-location Memory instance;
 - persist proven departure;
 - preserve armed state across restart;
 - persist proven return / resolution;
 - leave communication policy to Judgement.
 
-## Priority 3 - Prospective Memory after another concrete scenario
+## Priority 4 - Prospective Memory after another concrete scenario
 
 Status:
 
 **ACCEPTED DIRECTION / NOT YET IMPLEMENTATION**
 
-Future examples include:
+Possible future cases include:
 
-- reminders triggered by docking / station arrival;
-- retained intentions around a future module update;
-- retained buy / sell intentions when an appropriate circumstance appears.
+- station-triggered reminders;
+- retained module-update intentions;
+- retained buy / sell intentions.
 
-These do not yet justify a universal reminder or task framework.
-
-Another concrete prospective scenario must earn any shared abstraction.
+Another concrete scenario must earn any shared abstraction.
 
 Remembered intent does not automatically grant execution authority.
 
@@ -244,9 +239,13 @@ Preserve:
         !=
     factual identity
 
+    resolved body identity
+        !=
+    proven planet semantics
+
     selected Destination
         !=
-    current location
+    current physical location
 
     remembered thing
         !=
