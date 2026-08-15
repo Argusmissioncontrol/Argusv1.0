@@ -744,14 +744,19 @@ new();
                 _briefingService.State,
                 _briefingService.UnsoldBiologicalHoldings);
 
-        string argusResponse =
-            cognitiveResult.Communication
-            ?? "I don't understand that yet.";
-
-        AddConversationMessage(
-            speaker: "ARGUS",
-            text: argusResponse,
-            speakerBrush: "#6EEBFF");
+        // Cognition owns whether Commander language was understood and
+        // whether communication was produced.
+        //
+        // Null communication is valid handled silence. Mission Control must
+        // not reinterpret that silence as "I don't understand that yet."
+        if (!string.IsNullOrWhiteSpace(
+                cognitiveResult.Communication))
+        {
+            AddConversationMessage(
+                speaker: "ARGUS",
+                text: cognitiveResult.Communication,
+                speakerBrush: "#6EEBFF");
+        }
     }
 
     private void AddConversationMessage(
