@@ -24,7 +24,11 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current pushed checkpoint:
+Current pushed continuity checkpoint:
+
+`1d0dda4 - docs: record remembered location live acceptance`
+
+Current implementation checkpoint:
 
 `e29664d - feat: wire remembered location memory into mission control`
 
@@ -56,66 +60,11 @@ Existing FM-047 live return-location acceptance:
 The first FM-049 `Remember this system.` slice is complete and is no longer
 active backlog.
 
-## Priority 0 - Reproduce ARGUS-before-Elite live State acquisition observation
+## Priority 0 - Complete live FM-048 lifecycle observation
 
 Status:
 
-**ACTIVE INVESTIGATION / DEFECT NOT YET PROVEN**
-
-FM-049 live acceptance exposed an unexplained startup-order observation.
-
-The failing sequence was:
-
-    ARGUS starts
-        ->
-    Elite session begins later
-        ->
-    fresh Status available
-        ->
-    "Remember this system."
-        ->
-    no durable remembered system
-
-After ARGUS restarted while Elite was already active, the same bounded request
-succeeded and was subsequently proven durable across another ARGUS restart.
-
-The earlier ARGUS process was already running the current build.
-
-Therefore do not attribute this to an old executable.
-
-Potential ownership boundaries include:
-
-- active journal discovery when a new journal appears after ARGUS startup;
-- journal rollover / active-file transition;
-- reconstruction or continuation of `CommanderState.CurrentSystemAddress`;
-- another Mission Control live-State composition boundary.
-
-First action:
-
-1. start ARGUS before Elite;
-2. verify no active Elite session is present;
-3. start Elite and allow a new journal `Location` event to appear;
-4. establish fresh `Status.json`;
-5. determine whether ARGUS acquires current-system State;
-6. issue `Remember this system.`;
-7. instrument only the smallest boundary required if the failure reproduces.
-
-Do not change Memory semantics to compensate.
-
-Do not make stale or missing evidence look current.
-
-Reconsideration condition:
-
-- if the failure reproduces, diagnose and repair the actual State / journal
-  acquisition owner with regression coverage;
-- if it does not reproduce, record the non-reproduction and proceed without
-  inventing a defect.
-
-## Priority 1 - Complete live FM-048 lifecycle observation
-
-Status:
-
-**ACCEPTED NEXT CAPABILITY AFTER PRIORITY 0 RELIABILITY GATE**
+**ACTIVE NEXT CAPABILITY**
 
 Core return-location Memory already understands:
 
@@ -137,7 +86,7 @@ Still required:
 Do not collapse runtime observation into presentation or Mission Control-owned
 game truth.
 
-## Priority 2 - ContextualBody / planet fulfilment
+## Priority 1 - ContextualBody / planet fulfilment
 
 Status:
 
@@ -164,7 +113,7 @@ requested body semantics.
 
 Unknown outranks invention.
 
-## Priority 3 - Prospective Memory after another concrete scenario
+## Priority 2 - Prospective Memory after another concrete scenario
 
 Status:
 
@@ -180,6 +129,28 @@ Another concrete scenario must earn any shared abstraction.
 
 Remembered intent does not automatically grant execution authority.
 
+## Current-location Status freshness lease
+
+Status:
+
+**DEFERRED WATCH ITEM / NO CURRENT DEFECT**
+
+The 2026-08-15 ARGUS-before-Elite investigation did not prove a startup-order
+State acquisition defect.
+
+The unsuccessful request was not proven to occur inside the current ten-second
+Status freshness lease.
+
+After fresh FSD / supercruise activity, the same still-running ARGUS process
+successfully created durable remembered-system Memory inside that lease.
+
+The current ten-second lease remains unchanged.
+
+Reconsider only if normal gameplay or future Voice interaction demonstrates a
+real false-negative current-location request.
+
+If that occurs, reconsider the appropriate liveness / freshness model rather
+than simply making stale evidence look current.
 ## CurrentBodyId lifecycle debt
 
 Status:

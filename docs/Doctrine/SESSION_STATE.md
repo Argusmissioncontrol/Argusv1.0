@@ -37,11 +37,15 @@ Current working branch:
 
 Current pushed checkpoint:
 
-`e29664d - feat: wire remembered location memory into mission control`
+`1d0dda4 - docs: record remembered location live acceptance`
 
 Verified checkpoint:
 
-`e29664de2878a12ae1eed9b4e2b6e184a70c9d91`
+`1d0dda4ad4cdb46deec4654ed087732920e1a60f`
+
+Implementation checkpoint immediately beneath the continuity handoff:
+
+`e29664d - feat: wire remembered location memory into mission control`
 
 Local and upstream were verified identical after push.
 
@@ -235,53 +239,85 @@ No generic `Memory<T>` or `MemoryManager` has been introduced.
 
 ---
 
-# Live Runtime Observation Requiring Reproduction
+# Startup-Order Investigation
 
-FM-049 live acceptance exposed a separate runtime observation that is not yet
-explained.
+Status:
 
-Observed sequence:
+**CLOSED / NO CODE DEFECT PROVEN**
 
-    ARGUS already running
+The previously unexplained ARGUS-before-Elite observation was deliberately
+investigated on 2026-08-15.
+
+Controlled startup established:
+
+    ARGUS started first
         ->
-    Elite session / current journal begins later
+    Elite was absent
         ->
-    fresh live Status evidence established
+    Elite started later
         ->
-    "Remember this system."
+    Frontier created a new journal
         ->
-    no remembered-location record
-
-After ARGUS itself was restarted while the Elite session was already active:
-
-    fresh live Status
-        +
-    same Commander request
+    Location established:
+        StarSystem = Praea Euq EE-I b0
+        SystemAddress = 673373169153
         ->
-    remembered-location record created successfully
+    Status.json became live
 
-The failing ARGUS process was already running the current Mission Control build.
+An initial:
 
-Therefore this must not be explained away as an old-binary problem.
+`Remember this system.`
 
-The evidence suggests a possible live State / journal-session acquisition issue,
-but the cause is not proven.
+request did not create durable remembered-location Memory.
 
-Possible boundaries include:
+That test was subsequently found to be confounded by the current location-Memory
+Status freshness requirement.
 
-- discovery of a new journal created after ARGUS startup;
-- reconstruction or continuation of `CommanderState.CurrentSystemAddress`;
-- journal rollover / active-file transition;
-- another live composition boundary not yet observed.
+Mission Control currently uses a ten-second bounded freshness lease for this
+request path.
 
-Do not change Memory semantics to hide this.
+The initial request was not proven to have occurred while Status.json remained
+inside that lease.
 
-Reproduce the startup ordering deliberately before making a code change.
+Without restarting ARGUS, the Commander then initiated and cancelled
+FSD / supercruise activity.
 
-Unknown outranks invention.
+Observed Frontier journal sequence included:
+
+    19:53:36Z  StartJump
+    19:53:41Z  SupercruiseEntry
+    19:53:45Z  SupercruiseExit
+
+The same still-running ARGUS process then accepted:
+
+`Remember this system.`
+
+and created valid durable remembered-location Memory at:
+
+`2026-08-15T19:53:52.0554202+00:00`
+
+for:
+
+`SystemAddress = 673373169153`
+
+The successful Memory occurred approximately seven seconds after the final live
+transition and therefore inside the current ten-second freshness lease.
+
+Conclusion:
+
+The investigation did not prove a defect in journal discovery, Commander State
+acquisition or FM-049 Memory semantics.
+
+No code change is justified from the available evidence.
+
+The ten-second freshness lease remains unchanged.
+
+Its duration may be reconsidered later only if normal live gameplay or future
+Voice interaction demonstrates real false-negative current-location requests.
+
+Do not widen the lease merely to satisfy an artificial idle-startup test.
 
 ---
-
 # Factual Memory Referent Context
 
 The factual Memory referent resolver remains implemented and verified.
@@ -405,8 +441,6 @@ capabilities.
 
 Still unfinished:
 
-- reproduction / diagnosis of the ARGUS-before-Elite State acquisition
-  observation;
 - runtime FM-048 departure observation;
 - runtime FM-048 return / resolution observation;
 - authoritative body-classification support for `Remember this planet.`;
@@ -426,43 +460,54 @@ blind spots becomes the deliberate capability.
 
 # Exact Immediate Continuation Point
 
-The first FM-049 remembered-system vertical slice is complete and sealed at:
+The first FM-049 remembered-system vertical slice is complete.
+
+Current continuity checkpoint:
+
+`1d0dda4`
+
+Implementation checkpoint:
 
 `e29664d`
 
-Do not extend Memory semantics yet.
+The ARGUS-before-Elite reliability investigation is closed without a code
+change.
 
 The exact next engineering action is:
 
-**reproduce the live ARGUS-before-Elite State acquisition observation.**
+**complete live FM-048 return-location lifecycle observation wiring.**
 
-First reproduction should deliberately use this startup order:
+Core already understands the semantic lifecycle:
 
-    start ARGUS
+    create
         ->
-    confirm no active Elite session
+    later proven departure
         ->
-    start Elite
+    armed
         ->
-    allow a new live journal / Location event to appear
+    later proven return
         ->
-    establish fresh Status
-        ->
-    inspect whether ARGUS acquires current-system State
-        ->
-    issue "Remember this system."
+    resolved
 
-Do not patch before reproduction.
+The next work must connect authoritative live Commander State observations to
+the same application-lifetime durable return-location Memory instance so that
+this already-proven semantic lifecycle can occur during real play.
 
-If the problem reproduces, inspect the live journal discovery / rollover and
-Commander State update boundary and add the smallest diagnostic needed to
-identify the owner.
+Required live behaviour remains:
 
-If the problem does not reproduce, record that result rather than inventing a
-cause.
+- observe authoritative departure;
+- persist the armed transition;
+- preserve armed state across ARGUS restart;
+- observe authoritative return;
+- persist resolution;
+- leave communication policy to Judgement.
 
-Once this reliability question is resolved or disproven, the next accepted
-capability work is live FM-048 lifecycle observation.
+Do not broaden Memory semantics while doing this.
+
+Do not turn remembered unfinished business into navigation authority.
+
+Do not opportunistically implement contextual-planet fulfilment, generic
+reminders, generic Memory infrastructure, Voice or NavRoute.
 
 Preserve:
 
