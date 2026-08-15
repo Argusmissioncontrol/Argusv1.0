@@ -62,7 +62,7 @@ Working branch:
 
 Current pushed implementation checkpoint:
 
-`7b44213 - feat: add commander objective-aware judgement and preserve sampler state`
+`6f02483 - feat: add unsold exobiology holdings and expected value`
 
 Immediate FSS foundation ancestors:
 
@@ -1978,7 +1978,7 @@ Current regression contracts prove:
 
 Status:
 
-**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED / CHECKPOINT NOT YET COMMITTED**
+**IMPLEMENTED / REGRESSION TESTED / RUNTIME WIRED / PUSHED**
 
 The current working branch adds a dedicated persistent Knowledge owner:
 
@@ -2165,9 +2165,11 @@ Current complete Windows solution build via VS Code Ctrl+Shift+B:
 
 Observed Git warnings remain ordinary Windows LF -> CRLF working-copy warnings.
 
-The current working capability is not yet a pushed checkpoint.
+The capability implementation is safely pushed.
 
-Do not claim otherwise until commit and push complete.
+Implementation checkpoint:
+
+`6f02483 - feat: add unsold exobiology holdings and expected value`
 
 ---
 
@@ -2195,51 +2197,58 @@ should be deleted before staging.
 
 # Immediate Engineering Continuation
 
-Current working branch:
+Current branch:
 
 `feature/exobiology-holdings-value`
 
-Current pushed ancestor:
+Implemented capability checkpoint:
 
-`7b44213 - feat: add commander objective-aware judgement and preserve sampler state`
+`6f02483 - feat: add unsold exobiology holdings and expected value`
 
-The Unsold Exobiology Holdings + Expected Base Value capability is implemented
-and verified.
+The Unsold Exobiology Holdings + Expected Base Value capability is complete,
+verified and pushed.
 
-The immediate action is checkpoint closure, not another feature:
+Verification evidence:
 
-1. delete temporary seam / review dump files;
-2. inspect `git status`;
-3. run `git diff --check`;
-4. exact-stage only intended source, tests and canonical documentation;
-5. inspect the staged set and staged diff;
-6. commit the holdings capability;
-7. push;
-8. verify synchronized HEAD;
-9. reconcile this Session State with the final pushed commit hash for handover.
+- 578 / 578 Core tests GREEN / GIG;
+- complete Windows solution build GREEN / GIG;
+- holdings Knowledge regression coverage GREEN;
+- CommanderBriefingService integration GREEN;
+- deterministic information-resolution / Expression coverage GREEN;
+- CognitivePipeline Commander-question acceptance GREEN.
 
-Do not stage the three raw evidence / calibration artifacts.
+No feature implementation is currently in progress.
 
-After the checkpoint is safe, deliberately select the next bounded capability.
+The repository is expected to retain only these intentional untracked evidence /
+calibration artifacts:
 
-Accepted deferred work now includes Bounded Visual Observation for proven
-telemetry blind spots.
+- `argus-live-console.txt`;
+- `cartography-manifest.csv`;
+- `cartography-mine.jsonl`.
 
-Initial earned uses include:
+Do not stage them accidentally.
 
+Do not use:
+
+`git add .`
+
+The next engineering session should deliberately select the next bounded
+capability rather than extending the holdings feature automatically.
+
+Accepted deferred work includes:
+
+- Bounded Visual Observation for proven telemetry blind spots;
 - Genetic Sampler burn / discard visual confirmation;
-- First Footfall visual confirmation only on bodies already known to have
-  biological signals.
+- First Footfall visual confirmation gated to bodies already known to have
+  biological signals;
+- possible module-malfunction visual observation research;
+- unresolved Universal Cartographics valuation research;
+- broader Guardian / combat-threat cognition.
 
-Module-malfunction visual observation remains a research candidate.
-
-Bounded Visual Observation is not automatically the next implementation task.
+Bounded Visual Observation is accepted but is not automatically the next task.
 
 Cartographic value prediction remains research because its current blind model
-materially underpredicts Frontier sale value.
-
-Broader Guardian / combat-threat cognition also remains available as a later
-bounded slice.
+materially underpredicts authoritative Frontier sale value.
 
 Truth outranks fluency.
 

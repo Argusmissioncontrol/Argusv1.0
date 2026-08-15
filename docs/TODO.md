@@ -24,9 +24,9 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current pushed implementation ancestor:
+Current pushed implementation checkpoint:
 
-`7b44213 - feat: add commander objective-aware judgement and preserve sampler state`
+`6f02483 - feat: add unsold exobiology holdings and expected value`
 
 Current working branch:
 
