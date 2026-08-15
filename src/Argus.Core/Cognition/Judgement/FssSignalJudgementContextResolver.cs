@@ -112,7 +112,48 @@ public sealed class FssSignalJudgementContextResolver
         return null;
     }
 
+        // -------------------------------------------------------------------------
+    // FM-045 contract.
+    //
+    // Continuing Commander objective may change contextual relevance without
+    // changing established FSS Understanding.
+    //
+    // BiologicalSearch suppresses the NSP side-opportunity recommendation.
+    //
+    // Hazard-relevant FSS meaning such as NonHumanSignal is not suppressed by
+    // a conflicting exploration objective.
+    //
+    // Unknown objective does not invent a conflict.
+    // -------------------------------------------------------------------------
+
     public AutonomousJudgementContext? Resolve(
+        FssSignalUnderstanding understanding,
+        CommanderAvailability availability,
+        CommanderObjectiveContext objectiveContext)
+    {
+        ArgumentNullException.ThrowIfNull(
+            understanding);
+
+        ArgumentNullException.ThrowIfNull(
+            objectiveContext);
+
+
+        if (
+            understanding.Kind ==
+                FssSignalKind.NotableStellarPhenomenon &&
+            objectiveContext.Objective ==
+                CommanderObjective.BiologicalSearch)
+        {
+            return null;
+        }
+
+
+        return Resolve(
+            understanding,
+            availability);
+    }
+
+public AutonomousJudgementContext? Resolve(
         IReadOnlyList<FssSignalUnderstanding> understandings,
         CommanderAvailability availability)
     {
@@ -194,6 +235,78 @@ public sealed class FssSignalJudgementContextResolver
         return routineCandidate;
     }
 
+
+    public AutonomousJudgementContext? Resolve(
+        IReadOnlyList<FssSignalUnderstanding> understandings,
+        CommanderAvailability availability,
+        CommanderObjectiveContext objectiveContext)
+    {
+        ArgumentNullException.ThrowIfNull(
+            understandings);
+
+        ArgumentNullException.ThrowIfNull(
+            objectiveContext);
+
+
+        var noteworthyCandidates =
+            new List<AutonomousJudgementContext>();
+
+        AutonomousJudgementContext? routineCandidate =
+            null;
+
+
+        foreach (
+            FssSignalUnderstanding understanding
+            in understandings)
+        {
+            AutonomousJudgementContext? candidate =
+                Resolve(
+                    understanding,
+                    availability,
+                    objectiveContext);
+
+
+            if (candidate is null)
+            {
+                continue;
+            }
+
+
+            if (
+                candidate.Significance ==
+                AutonomousAttentionSignificance.Noteworthy)
+            {
+                noteworthyCandidates.Add(
+                    candidate);
+
+                continue;
+            }
+
+
+            routineCandidate ??=
+                candidate;
+        }
+
+
+        // More than one independently noteworthy FSS candidate still has no
+        // accepted internal priority rule.
+        //
+        // Fail toward restraint rather than invent one.
+
+        if (noteworthyCandidates.Count > 1)
+        {
+            return null;
+        }
+
+
+        if (noteworthyCandidates.Count == 1)
+        {
+            return noteworthyCandidates[0];
+        }
+
+
+        return routineCandidate;
+    }
 
     private static bool IsRoutine(
         FssSignalKind kind)

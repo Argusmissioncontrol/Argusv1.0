@@ -4693,3 +4693,345 @@ Notable Stellar Phenomena are uncommon enough that another occurrence should not
 become a blocking acceptance requirement.
 
 Unknown remains preferable to invention.
+
+
+---
+
+# Expedition Valuation Field Validation - 2026-08-14
+
+This checkpoint records blind pre-sale valuation experiments followed by
+authoritative Frontier sale evidence.
+
+It extends the existing CODEX / B2 research.
+
+It does not replace transaction truth with prediction.
+
+## Exobiology - second independent zero-error base validation
+
+Last authoritative pre-experiment `SellOrganicData` boundary:
+
+`2026-08-09T04:15:35Z`
+
+Post-boundary Commander journal evidence produced:
+
+- 11 completed `ScanOrganic:Analyse` holding candidates;
+- all 11 represented by the current ARGUS exobiology value catalogue;
+- one separate unfinished dormant sampler process, which was deliberately
+  excluded from completed holdings valuation.
+
+Blind predicted Vista catalogue base:
+
+`23,303,200 Cr`
+
+Authoritative Frontier sale:
+
+Timestamp:
+
+`2026-08-14T23:17:34Z`
+
+MarketID:
+
+`4374124291`
+
+Frontier realized totals:
+
+    Base Value
+        23,303,200 Cr
+
+    Bonus
+         8,000,000 Cr
+
+    Total
+        31,303,200 Cr
+
+Prediction error against Frontier base:
+
+`0 Cr`
+
+This is the second independent live field validation in which the reconstructed
+completed biological holdings catalogue subtotal matched Frontier base sale
+value exactly.
+
+Previous calibration:
+
+`21,247,400 Cr predicted == 21,247,400 Cr Frontier base`
+
+Current calibration:
+
+`23,303,200 Cr predicted == 23,303,200 Cr Frontier base`
+
+Current evidence therefore strongly supports a future deterministic question:
+
+> How much are we sitting on in completed exobiology data?
+
+Safe answer semantics:
+
+    reconstructed completed holdings
+        +
+    deterministic catalogue base
+        ->
+    expected base value before bonuses
+
+The prediction must be described as pre-bonus expected base value.
+
+It must not invent First Logged eligibility.
+
+## First Logged evidence
+
+Two sale rows received Frontier bonuses:
+
+- Bacterium Vesicula - Gold
+  - Value: 1,000,000 Cr
+  - Bonus: 4,000,000 Cr
+
+- Fonticulua Campestris - Amethyst
+  - Value: 1,000,000 Cr
+  - Bonus: 4,000,000 Cr
+
+For these directly observed rows:
+
+    Bonus = 4 x Base
+
+and:
+
+    realized row = 5 x Base
+
+Do not generalize this beyond evidence without verification.
+
+The same `SellOrganicData` transaction also contained another
+Fonticulua Campestris - Amethyst row with no bonus.
+
+Therefore biological sale records must not be deduplicated merely by species
+or species + variant.
+
+`SellOrganicData` still supplies no originating BodyID.
+
+Body-level First Logged attribution must not be manufactured from transaction
+similarity.
+
+## Dormant sampler state defect discovered during sale
+
+Immediately before the Vista sale ARGUS retained an unfinished dormant
+biological sampler state at 1 / 3.
+
+Processing `SellOrganicData` caused ARGUS to clear that retained dormant state.
+
+The sale event proves completed biological data was sold.
+
+The sale event does not itself prove that an unfinished sampler process changed.
+
+Therefore live known sampler process state and completed Vista holdings must
+remain separate responsibilities.
+
+Required engineering follow-up:
+
+    SellOrganicData
+        ->
+    reconcile completed sold biological holdings
+
+but must not automatically mean:
+
+    known unfinished live sampler progress
+        ->
+    cleared
+
+Cold historical reconstruction remains a separate epistemic problem because
+manual sampler discard is not reliably journal-observable.
+
+Do not solve the live defect by making stale historical sampler progress
+permanent.
+
+## Universal Cartographics blind valuation experiment
+
+Last authoritative pre-experiment cartographic sale boundary:
+
+`2026-07-26T23:10:49Z`
+
+Post-boundary journal reconstruction produced:
+
+- 1,320 raw `Scan` events;
+- 1,204 unique bodies after `SystemAddress + BodyID` canonicalization;
+- 161 stars;
+- 714 planets;
+- 329 other / non-priced candidates;
+- 17 unique Commander DSS mappings;
+- 15 efficient DSS mappings;
+- 16 terraformable bodies.
+
+Blind candidate-first-map body estimate:
+
+`5,787,677 Cr`
+
+Conservative body estimate:
+
+`5,773,388 Cr`
+
+Authoritative Frontier sale occurred as two `MultiSellExplorationData`
+transactions:
+
+    5,112,542 Cr
+    2,986,996 Cr
+    ------------
+    8,099,538 Cr
+
+Both transactions reported:
+
+`Bonus = 0`
+
+Therefore the observed discrepancy is inside the current cartographic base
+valuation model rather than an omitted transaction bonus.
+
+Difference against the frozen candidate-first-map estimate:
+
+`2,311,861 Cr underprediction`
+
+The estimate represented approximately:
+
+`71.46%`
+
+of the realized Frontier base value.
+
+Current cartographic valuation status:
+
+**RESEARCH MODEL / MATERIALLY INCOMPLETE / NOT READY AS RELIABLE ARGUS VALUE TRUTH**
+
+Possible causes remain to be reconciled from evidence, including:
+
+- body valuation formula;
+- mapping valuation;
+- discovery / mapping treatment;
+- sale membership reconstruction;
+- canonicalization assumptions;
+- system-level valuation mechanics.
+
+Do not tune the model merely to reproduce this one transaction.
+
+The frozen blind prediction and authoritative Frontier result are calibration
+evidence.
+
+## Capability boundary
+
+Exobiology and cartography now have different maturity.
+
+Exobiology completed-holdings base valuation:
+
+**FIELD VALIDATED TWICE / ZERO OBSERVED BASE ERROR**
+
+Cartographic expedition valuation:
+
+**USEFUL RESEARCH PROTOTYPE / MATERIAL BLIND ERROR**
+
+Do not collapse their confidence.
+
+Future ARGUS financial continuity should preserve:
+
+    expected value
+        !=
+    realized transaction value
+        !=
+    Commander credit balance
+
+Whether carried value deserves communication remains Judgement.
+
+Value alone grants no authority and requires no speech.
+
+
+---
+
+# Populated-Space FSS Live Acceptance - 2026-08-14 / 2026-08-15
+
+A natural return to populated space provided opportunistic live runtime
+acceptance for broad FM-036 / FM-037 FSS recognition and restraint.
+
+This was not a contrived signal hunt.
+
+## Live-observed recognised families
+
+Current runtime diagnostics observed and classified real Frontier signals
+including:
+
+Infrastructure:
+
+- Nav Beacon;
+- Outpost;
+- Station.
+
+Activity Site:
+
+- Resource Extraction Site;
+- Resource Extraction Site [Low];
+- Resource Extraction Site [High];
+- Resource Extraction Site [Hazardous].
+
+Transient USS:
+
+- Convoy Dispersal;
+- Encoded Emissions;
+- Degraded Emissions;
+- Weapons Fire;
+- Distress Call.
+
+The runtime preserved relevant raw Frontier evidence including:
+
+- `USSType`;
+- localized signal identity;
+- `ThreatLevel`;
+- remaining-time evidence;
+- spawning faction evidence.
+
+Example live evidence included:
+
+    Distress Call
+        ThreatRaw=2
+
+and:
+
+    Weapons Fire
+        ThreatRaw=1 / 2 in observed instances
+
+These remote FSS signals did not automatically become proof that the Commander
+was personally under attack.
+
+Routine populated-space FSS traffic continued through autonomous Judgement as:
+
+    Significance=Routine
+    Behaviour=Observer
+    Communicate=False
+    Immediate=False
+
+This is positive live evidence for the intended restraint boundary:
+
+    threat-looking remote world evidence
+        !=
+    threat to Commander
+
+Numeric FSS ThreatLevel remains preserved Frontier evidence.
+
+It is not currently a standalone ARGUS combat / danger conclusion.
+
+## Acceptance boundary
+
+This session live-accepted routine populated-space recognition and silence.
+
+It did NOT naturally encounter:
+
+- Notable Stellar Phenomenon;
+- Nonhuman Signal.
+
+Therefore the rare noteworthy FSS paths and the new Commander-objective-sensitive
+NSP suppression behaviour remain regression-tested but not newly live-accepted
+by this field session.
+
+Do not manufacture rare gameplay solely to satisfy that acceptance.
+
+Distress Call and Weapons Fire behavioural significance also remain intentionally
+unpromoted.
+
+Recognition of their meaning does not itself earn autonomous attention.
+
+This live evidence is useful future input to a separate Commander-threat /
+Guardian model because it provides a strong negative control:
+
+    remote Weapons Fire / Distress Call
+        !=
+    UnderAttack / direct Commander threat

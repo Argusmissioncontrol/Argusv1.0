@@ -439,7 +439,7 @@ public class CommanderBriefingServiceTests
             service.State.SampleProgress.Required);
     }
 
-   
+
 
 
     [Fact]
@@ -492,7 +492,7 @@ public class CommanderBriefingServiceTests
     }
 
     [Fact]
-    public void Build_SellOrganicDataInvalidatesRememberedBiologicalState()
+    public void Build_SellOrganicDataPreservesKnownLiveUnfinishedSamplerState()
     {
         var service =
             new CommanderBriefingService();
@@ -505,7 +505,7 @@ public class CommanderBriefingServiceTests
                 {
                     "timestamp":"2026-08-09T01:00:00Z",
                     "event":"ScanOrganic",
-                    "ScanType":"Sample",
+                    "ScanType":"Log",
                     "Genus":"$Codex_Ent_Bacterial_Genus_Name;",
                     "Genus_Localised":"Bacterium",
                     "Species":"$Codex_Ent_Bacterial_01_Name;",
@@ -519,6 +519,10 @@ public class CommanderBriefingServiceTests
 
         Assert.True(
             service.State.SampleProgress.IsKnown);
+
+        Assert.Equal(
+            1,
+            service.State.SampleProgress.Completed);
 
 
         service.Build(
@@ -547,6 +551,74 @@ public class CommanderBriefingServiceTests
 
 
         Assert.Equal(
+            "Bacterium",
+            service.State.Genus);
+
+        Assert.Equal(
+            "Bacterium Aurasus",
+            service.State.Species);
+
+        Assert.Equal(
+            "Bacterium Aurasus - Lime",
+            service.State.Variant);
+
+        Assert.Equal(
+            ExobiologyGenus.Bacterium,
+            service.State.GenusType);
+
+        Assert.True(
+            service.State.SampleProgress.IsKnown);
+
+        Assert.Equal(
+            1,
+            service.State.SampleProgress.Completed);
+
+        Assert.Equal(
+            3,
+            service.State.SampleProgress.Required);
+
+        Assert.Equal(
+            CommanderActivity.Idle,
+            service.State.Activity);
+    }
+
+
+    [Fact]
+    public void Build_ColdHistorySellOrganicDataStillBlocksOlderUnfinishedSamplerEvidence()
+    {
+        var service =
+            new CommanderBriefingService();
+
+
+        service.Build(
+            new[]
+            {
+                """
+                {
+                    "timestamp":"2026-08-09T01:00:00Z",
+                    "event":"ScanOrganic",
+                    "ScanType":"Log",
+                    "Genus":"$Codex_Ent_Bacterial_Genus_Name;",
+                    "Genus_Localised":"Bacterium",
+                    "Species":"$Codex_Ent_Bacterial_01_Name;",
+                    "Species_Localised":"Bacterium Aurasus",
+                    "Variant":"$Codex_Ent_Bacterial_01_F_Name;",
+                    "Variant_Localised":"Bacterium Aurasus - Lime"
+                }
+                """,
+
+                """
+                {
+                    "timestamp":"2026-08-09T02:00:00Z",
+                    "event":"SellOrganicData",
+                    "MarketID":123456789,
+                    "BioData":[]
+                }
+                """
+            });
+
+
+        Assert.Equal(
             CommanderBriefing.Unknown,
             service.State.Genus);
 
@@ -558,10 +630,6 @@ public class CommanderBriefingServiceTests
             CommanderBriefing.Unknown,
             service.State.Variant);
 
-        Assert.Equal(
-            ExobiologyGenus.Unknown,
-            service.State.GenusType);
-
         Assert.False(
             service.State.SampleProgress.IsKnown);
 
@@ -569,6 +637,72 @@ public class CommanderBriefingServiceTests
             CommanderActivity.Idle,
             service.State.Activity);
     }
+
+
+    [Fact]
+    public void Build_OlderDeathBehindSellBoundaryDoesNotEraseKnownLiveSamplerState()
+    {
+        var service =
+            new CommanderBriefingService();
+
+
+        service.Build(
+            new[]
+            {
+                """
+                {
+                    "timestamp":"2026-08-09T01:00:00Z",
+                    "event":"ScanOrganic",
+                    "ScanType":"Log",
+                    "Genus":"$Codex_Ent_Bacterial_Genus_Name;",
+                    "Genus_Localised":"Bacterium",
+                    "Species":"$Codex_Ent_Bacterial_01_Name;",
+                    "Species_Localised":"Bacterium Aurasus",
+                    "Variant":"$Codex_Ent_Bacterial_01_F_Name;",
+                    "Variant_Localised":"Bacterium Aurasus - Lime"
+                }
+                """
+            });
+
+
+        service.Build(
+            new[]
+            {
+                """
+                {
+                    "timestamp":"2026-08-08T23:00:00Z",
+                    "event":"Died"
+                }
+                """,
+
+                """
+                {
+                    "timestamp":"2026-08-09T02:00:00Z",
+                    "event":"SellOrganicData",
+                    "MarketID":123456789,
+                    "BioData":[]
+                }
+                """
+            });
+
+
+        Assert.Equal(
+            "Bacterium Aurasus",
+            service.State.Species);
+
+        Assert.True(
+            service.State.SampleProgress.IsKnown);
+
+        Assert.Equal(
+            1,
+            service.State.SampleProgress.Completed);
+
+        Assert.Equal(
+            3,
+            service.State.SampleProgress.Required);
+    }
+
+
 
 
     [Fact]

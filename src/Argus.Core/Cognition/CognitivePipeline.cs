@@ -1,5 +1,6 @@
 using Argus.Core.Cognition.Communication;
 using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Context;
 using Argus.Core.Cognition.Information;
 using Argus.Core.Cognition.Understanding;
 using Argus.Core.Cognition.Judgement;
@@ -31,6 +32,12 @@ public sealed class CognitivePipeline
      new();
     private readonly IntentInterpreter _intentInterpreter =
         new();
+
+    private readonly CommanderObjectiveInterpreter _objectiveInterpreter =
+        new();
+
+    private readonly CommanderObjectiveContextResolver _objectiveContextResolver =
+        new();
     private readonly JudgementExpression _judgementExpression =
 new();
     private readonly OperationalFactsBuilder _operationalFactsBuilder =
@@ -43,6 +50,9 @@ new();
         new();
 
 
+
+    public CommanderObjectiveContext CurrentObjective =>
+        _objectiveContextResolver.Current;
 
     public CognitivePipelineResult Process(
     string commanderText,
@@ -78,6 +88,22 @@ new();
                 Communication: communication,
                 Judgement: null);
         }
+
+        CommanderObjective objective =
+            _objectiveInterpreter.Interpret(
+                utterance);
+
+        if (objective !=
+            CommanderObjective.Unknown)
+        {
+            _objectiveContextResolver.Establish(
+                objective);
+
+            return new CognitivePipelineResult(
+                Communication: null,
+                Judgement: null);
+        }
+
 
         IntentInterpretation intentInterpretation =
             _intentInterpreter.Interpret(
@@ -161,6 +187,22 @@ new();
                 Communication: communication,
                 Judgement: null);
         }
+
+        CommanderObjective objective =
+            _objectiveInterpreter.Interpret(
+                utterance);
+
+        if (objective !=
+            CommanderObjective.Unknown)
+        {
+            _objectiveContextResolver.Establish(
+                objective);
+
+            return new CognitivePipelineResult(
+                Communication: null,
+                Judgement: null);
+        }
+
 
         IntentInterpretation intentInterpretation =
             _intentInterpreter.Interpret(

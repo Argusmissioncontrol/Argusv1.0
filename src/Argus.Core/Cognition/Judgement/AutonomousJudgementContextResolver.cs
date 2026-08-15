@@ -287,6 +287,38 @@ new();
         AutonomousJudgementContext?
             pendingBiologicalCuriosity)
     {
+        return Resolve(
+            establishedAttention,
+            confirmedSpeciesValue,
+            biologicalSurveyUpdates,
+            systemBiologicalSurveyUpdates,
+            fssSignalUpdates,
+            dssEfficiencyUpdates,
+            availability,
+            CommanderObjectiveContext.Unknown,
+            pendingBiologicalCuriosity);
+    }
+
+
+    public AutonomousJudgementContext? Resolve(
+        AutonomousAttentionResolution establishedAttention,
+        ConfirmedBiologicalSpeciesValueUnderstanding?
+            confirmedSpeciesValue,
+        IReadOnlyList<BiologicalSurveyUpdateUnderstanding>
+            biologicalSurveyUpdates,
+        IReadOnlyList<SystemBiologicalSurveyUnderstanding>
+            systemBiologicalSurveyUpdates,
+        IReadOnlyList<FssSignalUnderstanding>
+            fssSignalUpdates,
+        IReadOnlyList<DssEfficiencyStreakContext>
+            dssEfficiencyUpdates,
+        CommanderAvailability availability,
+        CommanderObjectiveContext commanderObjectiveContext,
+        AutonomousJudgementContext?
+            pendingBiologicalCuriosity)
+    {
+        ArgumentNullException.ThrowIfNull(
+            commanderObjectiveContext);
         ArgumentNullException.ThrowIfNull(
             fssSignalUpdates);
 
@@ -323,7 +355,8 @@ new();
         AutonomousJudgementContext? fssContext =
             _fssSignalContextResolver.Resolve(
                 fssSignalUpdates,
-                availability);
+                availability,
+                commanderObjectiveContext);
 
 
         // Only noteworthy FSS meaning may outrank DSS and older curiosity.

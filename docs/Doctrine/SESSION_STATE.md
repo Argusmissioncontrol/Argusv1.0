@@ -1,4 +1,4 @@
-# ARGUS Current Session State
+﻿# ARGUS Current Session State
 
 ---
 
@@ -1566,73 +1566,543 @@ Current working branch:
 
 `feature/biological-curiosity-restraint`
 
-Current pushed implementation checkpoint:
+Current pushed repository checkpoint:
 
-`f563d38 - feat: add FSS behavioural significance and restraint`
+`975965f - docs: add three-era ARGUS maturity model`
 
-Current Core regression baseline:
+The working tree currently contains a substantial uncommitted Era-2 cognition
+slice plus one live-proven exobiology state correction and current field
+research documentation.
 
-**528 / 528 GREEN / GIG**
+Do not treat the pushed checkpoint as the current implementation truth until
+this working tree is reconciled and committed.
 
-Current full Windows solution build:
+---
+
+## Current Era-2 Commander Objective Slice
+
+A first bounded continuing-objective capability is implemented.
+
+New authoritative concept:
+
+`CommanderObjective`
+
+Current values:
+
+- `Unknown`;
+- `OpenExploration`;
+- `BiologicalSearch`.
+
+This is deliberately separate from the existing operational
+`CommanderIntent`.
+
+The distinction is:
+
+    operational intent
+        !=
+    continuing objective
+
+Operational intent remains suitable for delegated procedures such as Dock or
+Land.
+
+Continuing objective represents explicit session-scoped Commander purpose.
+
+Current implementation includes:
+
+- `CommanderObjective`;
+- `CommanderObjectiveContext`;
+- `CommanderObjectiveContextResolver`;
+- deterministic `CommanderObjectiveInterpreter`;
+- `CognitivePipeline` ownership and exposure of current objective;
+- Mission Control propagation of Core-owned objective Context into live
+  autonomous Judgement.
+
+Current deterministic supported phrases intentionally remain narrow.
+
+Examples include:
+
+    "I'm hunting biologicals for a while."
+        ->
+    BiologicalSearch
+
+    "We're looking for bios for a while."
+        ->
+    BiologicalSearch
+
+    "Let's just see what we find."
+        ->
+    OpenExploration
+
+    "Forget the bios. Let's just explore."
+        ->
+    OpenExploration
+
+Do not infer continuing objective merely from:
+
+- Artemis suit state;
+- Genetic Sampler selection;
+- repeated biology activity;
+- observed Commander behaviour.
+
+Explicit objective remains distinct from capability, Activity and Preference.
+
+---
+
+## FM-042 through FM-045
+
+The Flight Manual now contains bounded behavioural scenarios for continuing
+Commander objective.
+
+Current accepted behaviour includes:
+
+- explicit Biological Search objective retention;
+- Open Exploration as a real objective rather than Unknown;
+- replacement of an older explicit objective by a newer explicit objective;
+- continuing objective affecting opportunity Judgement without changing world
+  truth.
+
+Current FM-045 behavioural contract:
+
+    Notable Stellar Phenomenon
+        +
+    OpenExploration
+        ->
+    existing bounded noteworthy opportunity may communicate
+
+while:
+
+    Notable Stellar Phenomenon
+        +
+    BiologicalSearch
+        ->
+    same world truth remains
+        ->
+    conflicting side opportunity loses conversational attention
+        ->
+    silence
+
+This does not change the classification or truth of the signal.
+
+A Nonhuman hazard remains relevant under BiologicalSearch.
+
+Unknown objective preserves existing behaviour.
+
+Understanding does not decide silence.
+
+Judgement owns behavioural significance.
+
+---
+
+## Objective-Aware FSS Judgement
+
+`FssSignalJudgementContextResolver` now accepts
+`CommanderObjectiveContext`.
+
+Current bounded behaviour:
+
+- NSP + OpenExploration -> noteworthy;
+- NSP + BiologicalSearch -> suppressed from conversational attention;
+- Nonhuman + BiologicalSearch -> remains hazard-relevant;
+- Unknown objective -> preserves previous behaviour.
+
+Batch arbitration also preserves routine fallback and hazard survival when an
+objective suppresses an unrelated opportunity.
+
+`AutonomousJudgementContextResolver` now carries the Core-owned continuing
+objective into FSS autonomous Judgement.
+
+Mission Control passes:
+
+`_cognitivePipeline.CurrentObjective`
+
+into the live autonomous path.
+
+Mission Control does not own or reinterpret that objective.
+
+---
+
+## Current Objective Regression Evidence
+
+Targeted Commander-objective regression coverage was previously verified:
+
+- `CommanderObjectiveContextResolverTests`: 5 / 5 GREEN;
+- `CommanderObjectiveInterpreterTests`: 9 / 9 GREEN;
+- `CommanderObjectiveCognitivePipelineTests`: 5 / 5 GREEN;
+- `FssObjectiveJudgementTests`: 7 / 7 GREEN.
+
+These tests are included in the current full Core regression baseline.
+
+---
+
+## Populated-Space FSS Live Acceptance
+
+The Commander naturally returned to populated space and provided opportunistic
+live runtime acceptance for broad routine FSS recognition and restraint.
+
+Current runtime live-observed families include:
+
+Infrastructure:
+
+- Nav Beacon;
+- Outpost;
+- Station.
+
+Activity Site:
+
+- Resource Extraction Site;
+- Resource Extraction Site [Low];
+- Resource Extraction Site [High];
+- Resource Extraction Site [Hazardous].
+
+Transient USS:
+
+- Convoy Dispersal;
+- Encoded Emissions;
+- Degraded Emissions;
+- Weapons Fire;
+- Distress Call.
+
+Routine populated-space traffic remained:
+
+    Significance=Routine
+    Behaviour=Observer
+    Communicate=False
+    Immediate=False
+
+Raw Frontier threat-looking evidence was preserved without being converted
+into unsupported Commander danger.
+
+Observed examples included Distress Call and Weapons Fire with non-zero raw
+ThreatLevel.
+
+Current accepted distinction:
+
+    remote threat-looking FSS evidence
+        !=
+    threat to Commander
+
+This provides useful future negative-control evidence for a separate Guardian /
+Commander-threat model.
+
+This field session did NOT naturally encounter:
+
+- Notable Stellar Phenomenon;
+- Nonhuman Signal.
+
+Therefore rare NSP / Nonhuman live acceptance remains opportunistic.
+
+Do not manufacture rare gameplay merely to satisfy that acceptance.
+
+The objective-sensitive NSP path remains regression-tested.
+
+---
+
+## Expedition Valuation Field Results
+
+A live expedition valuation experiment was completed before sale and then
+compared against authoritative Frontier transaction evidence.
+
+### Exobiology
+
+Blind reconstructed completed-holdings catalogue prediction:
+
+`23,303,200 Cr`
+
+Authoritative Frontier `SellOrganicData` base:
+
+`23,303,200 Cr`
+
+Observed base prediction error:
+
+`0 Cr`
+
+Frontier bonus:
+
+`8,000,000 Cr`
+
+Realized total:
+
+`31,303,200 Cr`
+
+This is the second independent live calibration in which ARGUS deterministic
+completed-holdings catalogue base matched Frontier realized base exactly.
+
+Previous independent validation:
+
+`21,247,400 Cr predicted == 21,247,400 Cr Frontier base`
+
+Current research status:
+
+**FIELD VALIDATED TWICE / ZERO OBSERVED BASE ERROR**
+
+This strongly supports a future Era-2 capability such as:
+
+> How much are we sitting on in exoscans?
+
+Safe answer semantics:
+
+    reconstructed completed unsold biological holdings
+        +
+    deterministic catalogue valuation
+        ->
+    expected base value before bonuses
+
+Expected base value must remain distinct from:
+
+- First Logged eligibility;
+- realized sale value;
+- Commander credit balance.
+
+### First Logged Sale Evidence
+
+The current sale contained two 1,000,000 Cr rows with 4,000,000 Cr Frontier
+bonuses.
+
+For those directly observed rows:
+
+    bonus = 4 x base
+
+Do not generalize beyond evidence without verification.
+
+The same transaction also contained duplicate biological identity examples
+with different bonus outcomes.
+
+Therefore completed biological holdings must not be deduplicated merely by
+species or species + variant.
+
+`SellOrganicData` does not provide originating BodyID.
+
+Do not manufacture body provenance from sale-row similarity.
+
+### Universal Cartographics
+
+Frozen blind body-value prediction:
+
+`5,787,677 Cr`
+
+Authoritative Frontier base sale:
+
+`8,099,538 Cr`
+
+Observed underprediction:
+
+`2,311,861 Cr`
+
+Both `MultiSellExplorationData` transactions reported:
+
+`Bonus = 0`
+
+Therefore the missing value is inside the current cartographic base valuation
+model rather than an omitted transaction bonus.
+
+Current cartographic status:
+
+**RESEARCH MODEL / MATERIALLY INCOMPLETE / NOT READY FOR RELIABLE ARGUS VALUE CLAIMS**
+
+Do not apply an arbitrary correction multiplier.
+
+Retain the raw calibration evidence until the valuation discrepancy is properly
+reconciled.
+
+---
+
+## SellOrganicData Dormant Sampler Defect
+
+Live field testing exposed a semantic defect.
+
+Before Vista sale:
+
+- ARGUS retained a known unfinished dormant Genetic Sampler state at 1 / 3.
+
+After processing `SellOrganicData`:
+
+- ARGUS incorrectly cleared that remembered live sampler state.
+
+The defect was traced to one reconstruction flag carrying two different
+semantics.
+
+Previously:
+
+    Died
+        OR
+    SellOrganicData
+        ->
+    VolatileExobiologyInvalidated
+        ->
+    CommanderKnowledge sampler state cleared
+
+The corrected distinction is:
+
+    Died
+        ->
+    strong volatile-state invalidation
+        ->
+    older Commander-held sampler state may be invalidated
+
+while:
+
+    SellOrganicData
+        ->
+    cold historical reconstruction boundary
+        ->
+    older pre-sale ScanOrganic evidence must not be resurrected
+
+but:
+
+    SellOrganicData
+        !=
+    proof that an already-known live unfinished sampler process was physically
+    cleared
+
+The reconstructor now separates these meanings.
+
+`SellOrganicData` still blocks older pre-sale `ScanOrganic` evidence during cold
+reverse reconstruction.
+
+It no longer sets the strong
+`VolatileExobiologyInvalidated` flag.
+
+An older `Died` event behind a newer sale boundary also cannot reach forward
+through that boundary and erase newer remembered live sampler state.
+
+Current regression contracts prove:
+
+1. known live unfinished sampler state survives `SellOrganicData`;
+2. cold history does not resurrect an older pre-sale unfinished sampler;
+3. an older death behind a newer sale boundary does not erase known live sampler
+   state.
+
+---
+
+## Current Verification Baseline
+
+Current Core regression:
+
+**556 / 556 GREEN / GIG**
+
+Current full Windows `.slnx` solution build:
 
 **GREEN / GIG**
 
-FM-036 through FM-041 now provide a deterministic Brain-first path from broad
-FSS signal-family Understanding through bounded behavioural significance,
-autonomous arbitration, Judgement and accepted deterministic Expression.
+Targeted `CommanderBriefingServiceTests` after the sampler correction:
 
-Broad FSS live-runtime acceptance remains pending and opportunistic.
+**GREEN / GIG**
 
-Do not return to civilization merely to manufacture test traffic.
+`git diff --check`:
 
-Do not require another Notable Stellar Phenomenon as a blocking live test.
+**No substantive whitespace errors**
 
-Do not add a new FSS competency to `CORTEX_PROGRESS` before real operational
-acceptance supports the claim.
+Current warnings are Windows Git LF -> CRLF working-copy warnings only.
 
-The previously accepted FSS behavioural-significance task is complete.
+Do not claim the current working tree is checkpointed until exact staging,
+commit and push complete.
 
-The exact immediate project action is now a deliberate direction decision:
+---
 
-> **Choose whether the next bounded chapter continues earned Explorer cognition
-> or deliberately reopens the parked Floating Eye experiment.**
+## Current Uncommitted Evidence Files
 
-This is a genuine product-direction gate rather than an unresolved coding defect.
+The repository root currently contains temporary untracked field artifacts:
 
-If Explorer cognition continues:
+- `argus-live-console.txt`;
+- `cartography-manifest.csv`;
+- `cartography-mine.jsonl`.
 
-- choose one concrete capability that creates a real Commander gain;
-- inspect existing ARGUS evidence and the Commander journal mine first;
-- search the SCAVENGER Warehouse before reinventing solved plumbing;
-- do not create a giant generic Explorer framework;
-- do not automatically implement NavRoute, geology or another breadcrumb merely
-  because evidence exists;
-- preserve Understanding -> Judgement -> Expression ownership.
+These are evidence / calibration artifacts.
 
-If Floating Eye work is deliberately reopened:
+Do NOT stage them with the capability checkpoint.
 
-- inspect the actual experiment branch and recovery tag before changing the
-  active cognition branch;
-- preserve the current Eye visual identity;
-- treat Windows host / interaction and z-order issues as presentation
-  engineering;
-- do not silently merge the parked experiment;
-- do not let presentation work acquire cognition ownership.
+Do NOT use:
 
-FSS follow-up boundaries that remain intentionally unresolved include:
+`git add .`
 
-- Distress Call behavioural significance;
-- Weapons Fire behavioural significance;
-- persistent system-level non-body FSS World Knowledge;
-- capability-aware NSP advice based on authoritative ship/loadout evidence;
-- broad live acceptance of common populated-system FSS behaviour.
+Retain the cartography files until the UC valuation discrepancy has been safely
+documented and their future research usefulness has been consciously decided.
 
-None of those is automatically the next task.
+---
+
+# Immediate Engineering Continuation
+
+The immediate action is NOT another feature.
+
+First finish the current checkpoint cleanly:
+
+1. review the final working diff;
+2. exact-stage only intended source, tests and canonical documentation;
+3. verify staged whitespace / stat;
+4. commit;
+5. push;
+6. confirm clean or intentionally evidence-only working tree.
+
+After that checkpoint is safe, the preferred next Era-2 capability is:
+
+> **Unsold Exobiology Holdings + Expected Base Value**
+
+Reason:
+
+- it provides a concrete Commander gain;
+- it is now independently field-validated twice;
+- the deterministic base model has zero observed error across both live
+  calibrations;
+- it naturally deepens persistent expedition Knowledge / Memory;
+- it supports useful Commander questions without requiring broad Voice;
+- it preserves Brain-first ownership;
+- it creates a foundation for later expected-vs-realized expedition financial
+  continuity;
+- it does not require the language model to own arithmetic or game truth.
+
+Target questions include:
+
+> How much are we sitting on in exoscans?
+
+> What are the biologicals worth with no bonus?
+
+Likely architecture:
+
+    completed ScanOrganic:Analyse evidence
+        ->
+    persistent unsold biological holdings Knowledge
+        ->
+    deterministic catalogue valuation
+        ->
+    expected pre-bonus value Context
+
+followed by:
+
+    SellOrganicData
+        ->
+    authoritative realized transaction reconciliation
+
+Judgement remains responsible for whether carried value ever deserves proactive
+speech.
+
+The feature must not become:
+
+- a permanent finance ticker;
+- an automatic transaction narrator;
+- an invented First Logged predictor;
+- a replacement for Frontier transaction truth.
+
+Cartographic valuation should remain research until its 2,311,861 Cr blind
+underprediction is understood.
+
+A broader Guardian / combat-threat model remains a worthwhile later cognition
+slice, especially because populated-space FSS testing has now provided a useful
+negative control:
+
+    remote Weapons Fire / Distress Call
+        !=
+    direct Commander threat
+
+However it should not displace the now field-earned exobiology holdings/value
+capability unless new evidence changes the priority.
 
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+Capability never automatically grants authority.
+
+The Commander remains the protagonist.
 
 Brain first.
 

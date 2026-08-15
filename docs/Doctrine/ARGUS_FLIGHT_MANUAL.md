@@ -3004,3 +3004,333 @@ The goal is one coherent decision, not several technically valid notifications.
 - replaying every losing candidate later merely because it once existed;
 - treating arbitration priority as a change to authoritative game truth;
 - producing several autonomous announcements from one cognitive decision period.
+---
+
+# FM-042 - Explicit Biological Search Objective Is Retained
+
+## Situation
+
+The Commander is exploring and explicitly states a continuing objective.
+
+## Stimulus
+
+The Commander says something equivalent to:
+
+> "I'm hunting biologicals for a while."
+
+## Expected Understanding
+
+ARGUS understands that the Commander's continuing objective is currently:
+
+`BiologicalSearch`
+
+This objective describes what the Commander is presently trying to accomplish.
+
+It is not:
+
+- current Activity;
+- equipment capability;
+- a learned preference;
+- a mission accepted from Elite;
+- delegated operational authority.
+
+The objective is established because the Commander explicitly communicated it.
+
+ARGUS must not require Artemis suit state, Genetic Sampler state or recent
+`ScanOrganic` activity to make the statement true.
+
+## Expected Context
+
+The explicitly stated objective remains available to later cognition during the
+current ARGUS session until it is:
+
+- replaced by another explicit continuing objective;
+- explicitly cleared;
+- invalidated by a future accepted lifecycle rule.
+
+Current Activity may change independently.
+
+## Expected Judgement
+
+Establishing the objective does not by itself require autonomous communication
+or action.
+
+It grants no authority to:
+
+- select destinations;
+- land;
+- route;
+- deploy equipment;
+- begin sampling;
+- perform any delegated procedure.
+
+## Communication
+
+Acknowledgement is optional.
+
+Silence does not mean the objective was not understood.
+
+## Action
+
+None.
+
+## Why
+
+ARGUS needs to understand what matters to the Commander across multiple moments
+without confusing that objective with what the Commander happens to be doing
+right now.
+
+## Failure Conditions
+
+- inferring `BiologicalSearch` merely because Artemis is equipped;
+- inferring it merely because the Genetic Sampler is selected;
+- treating current biological Activity as proof of a continuing objective;
+- treating an explicit objective as delegated authority;
+- forgetting the objective immediately after the utterance;
+- requiring ARGUS to speak merely because the objective was stored.
+
+---
+
+# FM-043 - Open Exploration Is A Real Objective, Not Unknown
+
+## Situation
+
+The Commander does not want to pursue a narrow target and explicitly chooses
+open-ended exploration.
+
+## Stimulus
+
+The Commander says something equivalent to:
+
+> "Let's just see what we find."
+
+## Expected Understanding
+
+ARGUS understands the continuing objective as:
+
+`OpenExploration`
+
+This is positive knowledge.
+
+It does not mean:
+
+`Unknown`
+
+The Commander has supplied a plan:
+
+explore without a narrower current objective and remain receptive to worthwhile
+opportunities.
+
+## Expected Context
+
+`OpenExploration` remains available to later cognition under the same lifecycle
+rules as other continuing objectives.
+
+ARGUS must preserve the distinction:
+
+    objective unknown
+        !=
+    objective explicitly open-ended
+
+## Expected Judgement
+
+The existence of `OpenExploration` does not require ARGUS to manufacture
+opportunities or chatter.
+
+It may later make genuine exploration opportunities more contextually relevant
+when Judgement considers whether they deserve attention.
+
+## Communication
+
+Acknowledgement is optional.
+
+ARGUS must not repeatedly ask what the plan is merely because the plan is
+open-ended.
+
+## Action
+
+None.
+
+## Why
+
+A crewmate should recognise "we're just seeing what's out there" as an actual
+shared plan rather than treating the Commander as directionless.
+
+## Failure Conditions
+
+- collapsing `OpenExploration` into `Unknown`;
+- repeatedly asking for an objective after the Commander supplied one;
+- interpreting open exploration as permission to reroute autonomously;
+- treating general exploration preference as proof that this objective is active.
+
+---
+
+# FM-044 - A New Explicit Objective Replaces The Previous Objective
+
+## Situation
+
+ARGUS currently retains:
+
+`BiologicalSearch`
+
+The Commander changes their mind.
+
+## Stimulus
+
+The Commander says something equivalent to:
+
+> "Forget the bios. Let's just explore."
+
+## Expected Understanding
+
+ARGUS understands the new continuing objective as:
+
+`OpenExploration`
+
+The previous `BiologicalSearch` objective is no longer current.
+
+The replacement comes from explicit Commander evidence.
+
+## Expected Context
+
+Only the newly current objective may influence later relevance Judgement.
+
+Historical knowledge that the Commander previously intended to search for
+biology may eventually be retained elsewhere if a future Memory capability earns
+that history.
+
+It must not remain active merely because it once existed.
+
+## Expected Judgement
+
+Changing the objective does not grant operational authority.
+
+ARGUS must not create a queue of abandoned objectives.
+
+## Communication
+
+Acknowledgement is optional.
+
+## Action
+
+None.
+
+## Why
+
+Continuing objective is current shared context, not an accumulating checklist.
+
+ARGUS must be able to follow a change of plan.
+
+## Failure Conditions
+
+- retaining both objectives as simultaneously current;
+- allowing the old objective to continue suppressing or promoting later
+  opportunities;
+- interpreting a replaced objective as unfinished business automatically;
+- converting objective history into Memory without an accepted Memory scenario.
+
+---
+
+# FM-045 - Continuing Objective Changes Opportunity Judgement Without Changing Truth
+
+## Situation
+
+ARGUS discovers a Notable Stellar Phenomenon through the already-established FSS
+Understanding path.
+
+No stronger Safety or ShipCondition concern exists.
+
+Commander workload otherwise permits normal crewmate communication.
+
+## Stimulus A - Open Exploration
+
+Current continuing objective:
+
+`OpenExploration`
+
+A fresh Notable Stellar Phenomenon is understood.
+
+## Expected Understanding A
+
+The phenomenon remains exactly the same FM-036 / FM-038 game meaning already
+established.
+
+The continuing objective does not alter FSS truth.
+
+## Expected Judgement A
+
+The phenomenon remains a Noteworthy exploration opportunity.
+
+When no stronger attention exists, it may claim environmental attention and
+receive the existing bounded recommendation:
+
+> "Notable stellar phenomenon. That's worth a look."
+
+## Stimulus B - Biological Search
+
+Current continuing objective:
+
+`BiologicalSearch`
+
+The same kind of fresh Notable Stellar Phenomenon is understood.
+
+## Expected Understanding B
+
+The phenomenon is still valid and interesting.
+
+ARGUS must not rewrite it as:
+
+- routine;
+- uninteresting;
+- already known;
+- biologically irrelevant in an absolute sense.
+
+The difference is contextual relevance to the Commander's current objective.
+
+## Expected Judgement B
+
+The side opportunity does not displace the explicitly stated biological-search
+objective merely because it is independently Noteworthy.
+
+Current expected outcome:
+
+silence / restraint.
+
+The phenomenon may remain understood without receiving conversational attention.
+
+No delayed announcement is automatically owed merely because it lost the
+current relevance decision.
+
+## Communication
+
+Open exploration:
+
+bounded existing NSP recommendation may communicate.
+
+Biological search:
+
+silence under the current accepted scenario.
+
+## Action
+
+ARGUS does not autonomously reroute, abandon the biological search, or choose a
+new objective.
+
+## Why
+
+Era-2 continuity means the same world evidence can have different relevance
+because ARGUS understands what the Commander is trying to accomplish.
+
+Truth remains stable.
+
+Judgement changes.
+
+## Failure Conditions
+
+- changing FSS classification because of Commander objective;
+- treating `BiologicalSearch` as authority to navigate or land;
+- recommending the NSP identically regardless of explicitly conflicting
+  objective;
+- permanently suppressing future NSPs after the biological objective ends;
+- queuing the suppressed NSP for mandatory later narration;
+- inferring the objective from equipment, Activity or player preference.

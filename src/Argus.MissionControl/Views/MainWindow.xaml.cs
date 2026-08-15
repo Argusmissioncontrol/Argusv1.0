@@ -1318,6 +1318,7 @@ _judgementEngine.Evaluate(
                 fssSignalUpdates,
                 dssEfficiencyUpdates,
                 commanderAvailability,
+                _cognitivePipeline.CurrentObjective,
                 pendingBiologicalCuriosity);
 
 

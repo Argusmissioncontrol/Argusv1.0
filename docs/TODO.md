@@ -859,3 +859,165 @@ Do not create a generic survey subsystem merely because multiple Frontier
 categories exist.
 
 Apply the Gain Test.
+
+
+---
+
+# ACCEPTED FOLLOW-UP - UNSOLD EXOBIOLOGY HOLDINGS AND EXPECTED VALUE
+
+Status:
+
+**ACCEPTED / FIELD VALIDATED / NOT IMPLEMENTED**
+
+Two independent live Vista sale calibrations have now produced zero observed
+error between reconstructed completed-holdings catalogue base value and
+authoritative Frontier base sale value.
+
+Latest field result:
+
+    Predicted base
+        23,303,200 Cr
+
+    Frontier base
+        23,303,200 Cr
+
+    Error
+        0 Cr
+
+    Frontier bonus
+        8,000,000 Cr
+
+    Realized total
+        31,303,200 Cr
+
+Target Commander questions include:
+
+> How much are we sitting on in exoscans?
+
+> What are the biologicals worth with no bonus?
+
+Safe deterministic answer should use completed unsold biological holdings and
+the ARGUS value catalogue.
+
+Example semantic answer:
+
+> About 23.3 million credits in catalogue base value, before any First Logged
+> bonuses.
+
+Required ownership:
+
+    completed ScanOrganic:Analyse evidence
+        ->
+    unsold biological holdings Knowledge
+
+    exobiology value catalogue
+        ->
+    deterministic expected base value
+
+    SellOrganicData
+        ->
+    authoritative realized sale Knowledge
+
+    expected / realized value
+        ->
+    Context
+
+    whether ARGUS mentions or recommends anything
+        ->
+    Judgement
+
+Required safeguards:
+
+- unfinished sampler progress is not completed Vista data;
+- expected base value is not realized income;
+- expected base value does not establish First Logged eligibility;
+- duplicate species / variant holdings must remain possible;
+- `SellOrganicData` does not provide originating BodyID;
+- the feature must not become a permanent finance ticker;
+- the language model must not own or calculate authoritative value.
+
+Do not interrupt an unsafe working-tree checkpoint to implement this.
+
+After the current Commander-objective slice and live sampler-state defect are
+safely reconciled, this capability has enough field evidence to be considered
+for an Era-2 implementation slice.
+
+---
+
+# CONFIRMED DEFECT - SELLORGANICDATA CLEARS DORMANT SAMPLER STATE
+
+Status:
+
+**CONFIRMED LIVE DEFECT / FIX BEFORE RELATED EXOBIOLOGY HOLDINGS WORK**
+
+Observed during the 2026-08-14 Vista sale.
+
+Before sale:
+
+- ARGUS retained an unfinished dormant biological sampler state at 1 / 3.
+
+After processing `SellOrganicData`:
+
+- ARGUS no longer retained that dormant state.
+
+The sale event proves completed biological data was sold.
+
+It does not itself prove the unfinished sampler process changed.
+
+Required contract:
+
+    live known unfinished sampler state
+        +
+    SellOrganicData
+        ->
+    live unfinished sampler state preserved
+
+while separately:
+
+    completed unsold biological holdings
+        +
+    SellOrganicData
+        ->
+    sold holdings reconciled
+
+Cold journal reconstruction remains a different uncertainty problem.
+
+Do not preserve arbitrarily old pre-sale sampler evidence merely to fix the
+live-state defect.
+
+Add regression coverage for both boundaries.
+
+---
+
+# RESEARCH FOLLOW-UP - CARTOGRAPHIC EXPEDITION VALUATION
+
+Status:
+
+**FIELD CALIBRATION COMPLETE / MODEL INCOMPLETE / NOT READY FOR ARGUS VALUE CLAIMS**
+
+Frozen blind prediction:
+
+`5,787,677 Cr`
+
+Authoritative Frontier base sale:
+
+`8,099,538 Cr`
+
+Observed underprediction:
+
+`2,311,861 Cr`
+
+Both `MultiSellExplorationData` transactions reported zero Bonus.
+
+Therefore current deterministic cartographic valuation is materially
+incomplete.
+
+Retain the pre-sale manifest and raw mine until reconciliation work is complete.
+
+Investigate the missing base valuation using journal evidence and mature,
+transparent Elite valuation sources.
+
+Do not apply an arbitrary correction multiplier.
+
+Do not present cartographic value with the same confidence as the now
+field-validated exobiology base valuation.

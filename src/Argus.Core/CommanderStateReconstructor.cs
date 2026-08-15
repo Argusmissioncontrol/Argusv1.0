@@ -9,20 +9,19 @@ public class CommanderStateReconstructor
 
 
     /// <summary>
-    /// True when reconstruction encountered an exobiology evidence boundary
-    /// before finding any newer ScanOrganic state.
+    /// True when reconstruction encountered a strong volatile exobiology
+    /// invalidation boundary before finding any newer ScanOrganic state.
     ///
-    /// Current boundaries include:
+    /// Died is currently such a boundary because older Commander-held sampler
+    /// state belongs to the previous life.
     ///
-    /// - Died, which invalidates volatile Commander-held sampling state;
-    /// - SellOrganicData, after which older pre-sale ScanOrganic evidence is
-    ///   insufficient to prove the Commander's current held sample state.
+    /// SellOrganicData is deliberately different. It blocks older pre-sale
+    /// ScanOrganic evidence during cold reconstruction, but does not set this
+    /// flag because the sale does not prove that an already-known live
+    /// unfinished Genetic Sampler process was physically cleared.
     ///
-    /// SellOrganicData is therefore a reconstruction boundary, not a claim
-    /// that Frontier physically empties the Genetic Sampler.
-    ///
-    /// CommanderKnowledge uses this flag to avoid resurrecting stale
-    /// pre-boundary sampling state.
+    /// CommanderKnowledge uses this flag only when longer-lived remembered
+    /// sampler state must genuinely be invalidated.
     /// </summary>
     public bool VolatileExobiologyInvalidated { get; private set; }
 
@@ -124,28 +123,49 @@ public class CommanderStateReconstructor
         ref bool exobiologyResolved,
         ref bool exobiologyBoundaryReached)
     {
-        // Operation SECOND CHANCE:
+        // Died is a strong volatile-state boundary.
         //
-        // Reverse replay walks newest -> oldest.
+        // If it is the newest unresolved exobiology boundary, older held
+        // sampler state belongs to the previous life and must also invalidate
+        // CommanderKnowledge.
         //
-        // If Died is reached before any newer ScanOrganic state, all older
-        // Commander-held organic sampling belongs to the previous life and
-        // must not be reconstructed.
-        //
-        // If a newer post-resurrection ScanOrganic was already recovered,
-        // the older Died event cannot invalidate that newer state.
+        // Once a newer exobiology boundary has already been reached, an older
+        // Died event must not reach forward through that boundary and erase
+        // newer live remembered state.
 
         if (
-            (
-                eventName == "Died" ||
-                eventName == "SellOrganicData"
-            ) &&
-            !exobiologyResolved)
+            eventName == "Died" &&
+            !exobiologyResolved &&
+            !exobiologyBoundaryReached)
         {
             exobiologyBoundaryReached =
                 true;
 
             VolatileExobiologyInvalidated =
+                true;
+
+            State.ClearVolatileExobiology();
+        }
+
+
+        // SellOrganicData is different.
+        //
+        // It is a conservative COLD RECONSTRUCTION boundary because older
+        // pre-sale ScanOrganic evidence is insufficient to prove current
+        // sampler contents.
+        //
+        // It is NOT evidence that Frontier physically cleared an already-known
+        // live unfinished Genetic Sampler process.
+        //
+        // Therefore it blocks older reconstruction but does not invalidate
+        // CommanderKnowledge.
+
+        if (
+            eventName == "SellOrganicData" &&
+            !exobiologyResolved &&
+            !exobiologyBoundaryReached)
+        {
+            exobiologyBoundaryReached =
                 true;
 
             State.ClearVolatileExobiology();
