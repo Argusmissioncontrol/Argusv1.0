@@ -26,100 +26,104 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current pushed implementation checkpoint:
 
-`6f02483 - feat: add unsold exobiology holdings and expected value`
+`f9f7464 - fix: stop material collection from inventing prospecting`
 
 Current working branch:
 
-`feature/exobiology-holdings-value`
+`fix/material-collected-activity-reconstruction`
 
 Current verified Core regression:
 
-**578 / 578 GREEN / GIG**
+**580 / 580 GREEN / GIG**
 
 Current complete Windows solution build:
 
 **GREEN / GIG**
 
-Current working capability:
+The MaterialCollected reconstruction correction is complete.
 
-**UNSOLD EXOBIOLOGY HOLDINGS + EXPECTED BASE VALUE â€” IMPLEMENTED /
-REGRESSION TESTED / RUNTIME WIRED / CHECKPOINT CLOSURE IN PROGRESS**
+Direct Frontier field evidence proved:
 
-ARGUS now owns completed unsold biological holdings as persistent Knowledge.
-
-Current implemented chain:
-
-    ScanOrganic:Analyse
+    MaterialCollected
         ->
-    one completed holding occurrence
+    acquisition evidence
+
+but not:
+
+    MaterialCollected
         ->
-    ExobiologyValueCatalogue
+    CommanderActivity.MaterialProspecting
+
+`CommanderStateReconstructor` no longer invents MaterialProspecting from that
+event alone.
+
+Regression coverage now protects:
+
+- encoded Wake Scanner acquisition;
+- manufactured USS salvage.
+
+No replacement Activity was invented without stronger evidence.
+
+The correction is:
+
+**IMPLEMENTED / REGRESSION TESTED / FULL-BUILD VERIFIED / PUSHED**
+
+It is completed work and therefore is not active backlog.
+
+## Current decision gate
+
+No feature implementation is currently selected.
+
+After continuity closure, deliberately choose the next bounded capability using:
+
+1. Commander-facing gain;
+2. authoritative evidence;
+3. Commander Warehouse evidence where useful;
+4. SCAVENGER / mature solved plumbing where useful;
+5. clear responsibility ownership;
+6. bounded behavioural scenarios where Judgement or communication is involved.
+
+Current credible directions include:
+
+- bounded Explorer open-loop / unfinished-business continuity;
+- richer Guardian / direct Commander-threat cognition;
+- Bounded Visual Observation for an already proven telemetry blind spot;
+- unresolved Universal Cartographics valuation research;
+- another earned Explorer Understanding / Judgement slice.
+
+The recent USS field investigation strengthens the existing open-loop research
+breadcrumb but does not automatically promote it.
+
+Current evidence supports:
+
+    USS discovery
         ->
-    deterministic expected catalogue base value
-
-Sale reconciliation:
-
-    SellOrganicData.BioData[]
+    arrival
         ->
-    remove one matching completed occurrence per sold row
-
-Death:
-
-    Died
+    interaction
         ->
-    completed carried biological holdings cleared
+    departure
 
-The same species / variant may legitimately exist as multiple holding
-occurrences.
+Current evidence does not yet authoritatively establish:
 
-Do not deduplicate holdings merely by biological identity.
+- deliberate Commander selection of one exact same-type USS occurrence;
+- whether departure means completion or abandonment.
 
-`SellOrganicData` does not provide originating BodyID.
+Neutron `JetConeBoost` and `FSDJump BoostUsed` evidence is useful Explorer
+research.
 
-Do not manufacture body provenance during sale reconciliation.
+It is not automatically the next feature.
 
-The Commander can currently ask:
+Broad Voice remains downstream.
 
-> How much are we sitting on in exoscans?
+Truth outranks fluency.
 
-or:
+Unknown outranks invention.
 
-> What are the biologicals worth with no bonus?
+Brain first.
 
-The deterministic information path reads ARGUS-owned holdings Knowledge.
+Model last.
 
-Mission Control does not calculate the value.
-
-The language model does not own the arithmetic.
-
-Required truth boundaries remain:
-
-    unfinished Genetic Sampler progress
-        !=
-    completed unsold biological holding
-
-    catalogue base value
-        !=
-    First Logged bonus eligibility
-        !=
-    realized Vista payout
-        !=
-    Commander credit balance
-
-The immediate active work is checkpoint closure:
-
-1. reconcile continuity;
-2. exact-stage only intended capability and documentation files;
-3. inspect staged diff;
-4. commit;
-5. push;
-6. reconcile the final pushed HEAD for handover.
-
-After this checkpoint is safe, select the next bounded capability deliberately.
-
-The newly accepted Bounded Visual Observation capability remains deferred.
-
-Its existence does not automatically make it the next implementation task.
 ---
 # PRESERVED POST-FSS BREADCRUMBS
 

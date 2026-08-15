@@ -5035,3 +5035,236 @@ Guardian model because it provides a strong negative control:
     remote Weapons Fire / Distress Call
         !=
     UnderAttack / direct Commander threat
+---
+
+<!-- SCAVENGER_FIELD_EVIDENCE_2026_08_15 -->
+
+# Field Evidence Addendum - 2026-08-15
+
+This addendum preserves direct Commander Frontier evidence gathered during a
+populated-space investigation and subsequent Explorer travel.
+
+It records reusable telemetry semantics and uncertainty boundaries.
+
+It is not an automatic implementation list.
+
+---
+
+## MaterialCollected Semantic Breadth
+
+Direct field evidence proved that `MaterialCollected` is an acquisition event,
+not authoritative Commander Activity.
+
+Observed examples included manufactured USS salvage and encoded data.
+
+A controlled Frame Shift Wake Scanner test produced:
+
+`MaterialCollected`
+
+with:
+
+`Category=Encoded`
+
+`Name=wakesolutions`
+
+`Name_Localised=Strange Wake Solutions`
+
+`Count=3`
+
+Therefore:
+
+    MaterialCollected
+        ->
+    acquisition evidence
+
+but not:
+
+    MaterialCollected
+        ->
+    MaterialProspecting
+
+This finding exposed a real ARGUS historical reconstruction defect.
+
+Corrected implementation checkpoint:
+
+`f9f7464 - fix: stop material collection from inventing prospecting`
+
+Regression coverage now protects both encoded wake data and manufactured USS
+salvage.
+
+No `WakeScanning`, `Salvaging` or generic acquisition Activity was invented
+without stronger evidence.
+
+---
+
+## USS Encounter Observability
+
+A live Encoded Emissions investigation produced evidence including:
+
+    FSSSignalDiscovered
+        ->
+    USSDrop / SupercruiseDestinationDrop
+        ->
+    SupercruiseExit
+        ->
+    MaterialCollected / encoded interaction
+        ->
+    later SupercruiseEntry
+
+Observed drop evidence identified:
+
+`$USS_Type_ValuableSalvage;`
+
+localized as:
+
+`Encoded emissions`
+
+with:
+
+`USSThreat=0`
+
+This establishes useful evidence for arrival, interaction and later departure.
+
+It does not establish which exact earlier FSS signal occurrence was entered
+when multiple same-type signals existed.
+
+It also does not independently establish deliberate Commander intent.
+
+Do not convert temporal sequence into invented selection or objective truth.
+
+---
+
+## Interdiction Evidence Hierarchy
+
+A pirate NPC-channel warning was followed by:
+
+`EscapeInterdiction`
+
+with a named interdictor and:
+
+`IsPlayer=false`
+
+Useful evidence boundary:
+
+    NPC hostile dialogue
+        ->
+    supporting contextual evidence
+
+    EscapeInterdiction
+        ->
+    authoritative evidence that an interdiction occurred
+        and the Commander escaped
+
+Dialogue alone must not silently become authoritative operational State.
+
+The fact that the Commander was alt-tabbed during the event is
+Commander-supplied research context.
+
+Current ARGUS telemetry does not independently establish application focus.
+
+---
+
+## Encoded Material / FSS Causality Remains Unknown
+
+During the USS investigation, Frontier recorded:
+
+`MaterialCollected`
+
+with:
+
+`Category=Encoded`
+
+`Name=fsdtelemetry`
+
+`Name_Localised=Anomalous FSD Telemetry`
+
+A later:
+
+`FSSDiscoveryScan`
+
+also occurred.
+
+However, a complete `FSSDiscoveryScan` had already been recorded earlier in the
+same system.
+
+The journal proves that encoded material was collected.
+
+It does not establish that the encoded-material acquisition caused the later
+FSS scan.
+
+Therefore do not encode:
+
+    encoded material acquisition
+        ->
+    system-wide scan completion
+
+The causal relationship remains Unknown.
+
+---
+
+## Neutron Supercharge Evidence
+
+The Commander's first successful neutron-supercharge run produced direct
+Frontier operational evidence.
+
+Boost acquisition:
+
+`JetConeBoost`
+
+with:
+
+`BoostValue=4.000000`
+
+The subsequent successful hyperspace arrival produced:
+
+`FSDJump`
+
+with:
+
+`JumpDist=156.417`
+
+and:
+
+`BoostUsed=4`
+
+This establishes two separate authoritative facts:
+
+    JetConeBoost BoostValue=4
+        ->
+    a factor-4 jet-cone boost was acquired
+
+    FSDJump BoostUsed=4
+        ->
+    that hyperspace jump used factor 4
+
+A preceding Codex observation identified the encountered body as a Neutron Star.
+
+Body identity and boost operation remain separate evidence.
+
+No neutron-specific ARGUS cognition is currently implemented.
+
+Reconsider this evidence only when a concrete Explorer capability earns
+neutron-route awareness, boost-state Understanding, FSD-condition support or
+another bounded use.
+
+---
+
+## Semantic Lesson
+
+This field session reinforces a general ARGUS rule:
+
+    Frontier event name
+        !=
+    complete semantic meaning
+
+Observation preserves evidence.
+
+State preserves authoritative facts.
+
+Understanding / Context establish meaning and circumstance.
+
+Judgement determines significance.
+
+Unknown outranks convenient invention.
+
+Research evidence does not create implementation priority.
