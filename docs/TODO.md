@@ -203,9 +203,7 @@ Update this TODO as each slice changes state.
 
 ### BSR-01 - Explicit Biological Sweep Directive
 
-Status:
-
-**IN PROGRESS**
+Status: **COMPLETED**
 
 Commander gain:
 
@@ -281,6 +279,80 @@ A Commander may request biological tracking while pursuing another continuing
 objective.
 
 ---
+
+#### BSR-01 completion evidence
+
+BSR-01 is complete.
+
+Implementation checkpoints:
+
+- `f2af31dc90fa9fabbf3be19988e1e6cdee3bea6a`
+  - durable Biological Sweep Memory foundation;
+- `9002d6a48ee9647b2872725de828418caa6afdbf`
+  - bounded Commander-language / Core cognition routing;
+- `3646cd1f32c86b5c486a4954a0ef8f4a2619f74e`
+  - Mission Control runtime composition and hardened durable storage.
+
+Verified Core regression:
+
+`696 / 696 GREEN / GIG`
+
+Runtime Memory:
+
+`%LOCALAPPDATA%\ARGUS\memory\biological-sweep.json`
+
+Live acceptance was performed with Elite Dangerous completely off.
+
+Accepted first-start behaviour:
+
+    Commander:
+        Keep track of bios while we're out here.
+
+        ->
+    durable Biological Sweep created
+
+        ->
+    ARGUS:
+        Got it. I'll keep track of biological finds.
+
+ARGUS was closed completely and restarted while Elite remained off.
+
+Accepted restart behaviour:
+
+    same semantic fixture
+        ->
+    ARGUS:
+        I'm already keeping track of biological finds.
+
+Forensic restart verification proved:
+
+- the durable sweep file survived ARGUS restart;
+- the original `StartedAtUtc` was preserved;
+- duplicate start did not rewrite the durable Memory file;
+- duplicate start remained idempotent;
+- persistence-failure rollback is covered by Core regression;
+- starting the sweep does not mutate the continuing `CommanderObjective`.
+
+The exact accepted Commander phrase is a semantic fixture.
+
+It is not permanent Commander-facing command syntax.
+
+BSR-01 deliberately does not yet:
+
+- capture biological candidate bodies;
+- duplicate biological World Knowledge;
+- rank candidates;
+- query most biological signals;
+- calculate proximity;
+- plan routes;
+- model ship jump capability;
+- establish navigation authority;
+- end or clear a sweep.
+
+Candidate capture belongs to BSR-02.
+
+The active accepted sweep is legitimate runtime Memory and must not be casually
+deleted or rewritten by unrelated engineering work.
 
 ### BSR-02 - Durable Sweep Candidate Capture
 

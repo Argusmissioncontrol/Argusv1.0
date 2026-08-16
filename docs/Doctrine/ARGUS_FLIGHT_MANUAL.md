@@ -4208,3 +4208,178 @@ requiring direct JSON editing.
 - claiming removal after persistence failure;
 - touching FM-047 / FM-048 return-location Memory;
 - granting broader Memory deletion authority from this command.
+---
+
+<!-- FM_051_BIOLOGICAL_SWEEP -->
+
+# FM-051 - Durable Biological Sweep Directive
+
+## Situation
+
+The Commander wants ARGUS to retain an ongoing instruction to keep track of
+biological discoveries while travelling.
+
+Elite Dangerous does not need to be running merely to establish this continuing
+ARGUS Memory.
+
+No navigation authority is delegated.
+
+## Stimulus
+
+Representative semantic fixture:
+
+> Keep track of bios while we're out here.
+
+This phrase proves the accepted meaning.
+
+It is not permanent Commander-facing command syntax.
+
+## Expected Understanding
+
+ARGUS understands:
+
+    explicit Commander directive
+        ->
+    Start Biological Sweep
+
+This is not:
+
+- `CommanderObjective.BiologicalSearch`;
+- a remembered-location pin;
+- a return-location open loop;
+- a navigation request;
+- permission to visit biological bodies automatically.
+
+The sweep may coexist with another continuing Commander objective.
+
+## Expected Memory
+
+When no Biological Sweep is active:
+
+    create one active durable sweep
+        +
+    preserve StartedAtUtc
+
+Runtime storage:
+
+`%LOCALAPPDATA%\ARGUS\memory\biological-sweep.json`
+
+Starting an already-active sweep is idempotent.
+
+The repeated directive must not reset the original `StartedAtUtc`.
+
+The repeated directive must not rewrite durable state merely because it was
+repeated.
+
+Persistence failure must roll semantic Memory back.
+
+ARGUS must not claim successful durable Memory when persistence failed.
+
+## Expected Knowledge
+
+BSR-01 stores no biological body truth.
+
+`BiologicalSurveyKnowledge` remains authoritative.
+
+Candidate capture belongs to BSR-02.
+
+## Expected Context
+
+Biological Sweep and Commander objective remain separate concepts.
+
+For example:
+
+    OpenExploration
+        +
+    active Biological Sweep
+        ->
+    both may remain true
+
+## Expected Judgement
+
+This is an explicit bounded Commander directive.
+
+No autonomous opportunity Judgement is required merely to establish the sweep.
+
+No navigation or target-selection authority is implied.
+
+## Expected Behaviour Mode
+
+Crewmate.
+
+## Communication
+
+After a newly durable sweep is established:
+
+> Got it. I'll keep track of biological finds.
+
+When the same start directive is repeated while already active:
+
+> I'm already keeping track of biological finds.
+
+These are Expression fixtures, not permanent personality wording.
+
+## Action
+
+Persist the active Biological Sweep.
+
+Do not:
+
+- alter Commander State;
+- alter `CommanderObjective`;
+- select a body;
+- alter Elite navigation;
+- capture BSR-02 candidates yet;
+- route the ship;
+- grant broader execution authority.
+
+## Restart Acceptance
+
+Accepted runtime behaviour requires:
+
+    start sweep
+        ->
+    durable Memory exists
+        ->
+    close ARGUS completely
+        ->
+    restart ARGUS
+        ->
+    same semantic directive
+        ->
+    ARGUS understands the sweep is already active
+
+The original `StartedAtUtc` must survive unchanged.
+
+A duplicate request after restart must not rewrite the durable file.
+
+The accepted BSR-01 live test was performed with Elite Dangerous completely
+off.
+
+## Why
+
+A competent crewmember can retain an ongoing instruction without requiring the
+Commander to restate it every time the crewmember returns to duty.
+
+The Memory must survive ARGUS process lifetime or the continuity is merely
+theatrical.
+
+Keeping Biological Sweep distinct from Commander objective also allows natural
+instructions such as:
+
+> We're heading elsewhere, but keep track of any bios we find on the way.
+
+ARGUS can retain both thoughts without collapsing them together.
+
+## Failure Conditions
+
+- losing the sweep when ARGUS restarts;
+- resetting `StartedAtUtc` on duplicate start;
+- rewriting durable state on an idempotent duplicate;
+- claiming persistence success when persistence failed;
+- converting the sweep into `CommanderObjective.BiologicalSearch`;
+- duplicating biological World Knowledge into sweep Memory;
+- treating the acceptance phrase as permanent command grammar;
+- requiring Elite to run merely to retain the directive;
+- capturing candidate bodies before BSR-02;
+- granting navigation or execution authority.
