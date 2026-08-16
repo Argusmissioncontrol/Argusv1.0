@@ -207,6 +207,46 @@ public sealed class CognitivePipeline
 
 
     /// <summary>
+    /// Processes Commander language while Mission Control supplies all
+    /// currently available externally owned Memory capabilities.
+    ///
+    /// Mission Control supplies capabilities.
+    ///
+    /// Cognition still owns semantic request routing.
+    ///
+    /// A null resource means that capability is unavailable for this process.
+    /// It does not mean the Commander did or did not request that capability.
+    /// </summary>
+    public CognitivePipelineResult
+        ProcessWithInformationKnowledgeAndMemoryResources(
+            string commanderText,
+            CommanderState state,
+            UnsoldBiologicalHoldingsKnowledge unsoldBiologicalHoldings,
+            LocationMemoryRequestResources?
+                locationMemoryResources,
+            BiologicalSweepRequestResources?
+                biologicalSweepResources)
+    {
+        ArgumentNullException.ThrowIfNull(
+            unsoldBiologicalHoldings);
+
+
+        if (locationMemoryResources is not null)
+        {
+            ArgumentNullException.ThrowIfNull(
+                locationMemoryResources.StatusFreshness);
+        }
+
+
+        return ProcessCore(
+            commanderText,
+            state,
+            unsoldBiologicalHoldings,
+            locationMemoryResources,
+            biologicalSweepResources);
+    }
+
+    /// <summary>
     /// Processes Commander language with access to the dedicated durable
     /// Biological Sweep Memory required by BSR-01.
     ///

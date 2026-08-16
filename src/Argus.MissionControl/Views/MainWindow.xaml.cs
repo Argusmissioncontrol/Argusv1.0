@@ -58,6 +58,17 @@ public partial class MainWindow : Window
     private readonly DurableRememberedLocationMemory?
         _rememberedLocationMemory;
 
+    // BSR-01:
+    //
+    // Application-lifetime durable Biological Sweep Memory.
+    //
+    // Mission Control supplies this capability only.
+    //
+    // Core Cognition owns whether Commander language means Start Sweep.
+    // The durable Memory owner owns semantic / persistence coherence.
+    private readonly DurableBiologicalSweepMemory?
+        _biologicalSweepMemory;
+
     private readonly JournalLocator _journalLocator = new();
     private readonly JournalReader _journalReader = new();
     private readonly DispatcherTimer _journalTimer = new();
@@ -256,6 +267,9 @@ new();
         string? rememberedLocationMemoryLoadFailure =
             null;
 
+        string? biologicalSweepMemoryLoadFailure =
+            null;
+
         try
         {
             _returnLocationMemory =
@@ -313,6 +327,32 @@ new();
                 exception.Message;
         }
 
+        try
+        {
+            _biologicalSweepMemory =
+                new DurableBiologicalSweepMemory(
+                    new BiologicalSweepMemoryFileStore(
+                        BiologicalSweepMemoryFileStore
+                            .GetDefaultFilePath()));
+        }
+        catch (Exception exception)
+            when (
+                exception is System.IO.IOException ||
+                exception is UnauthorizedAccessException ||
+                exception is System.IO.InvalidDataException)
+        {
+            // Fail closed independently from other Memory capabilities.
+            //
+            // Invalid durable sweep evidence is preserved for diagnosis rather
+            // than silently replaced with invented empty Memory.
+            _biologicalSweepMemory =
+                null;
+
+            biologicalSweepMemoryLoadFailure =
+                exception.Message;
+        }
+
+
         _speechOutput =
             new WindowsSpeechOutput();
         _journalHistoryReader =
@@ -369,6 +409,15 @@ new();
                 "MEM",
                 $"Remembered-location Memory unavailable: " +
                 $"{rememberedLocationMemoryLoadFailure}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(
+                biologicalSweepMemoryLoadFailure))
+        {
+            AddDevDiagnostic(
+                "MEM",
+                $"Biological Sweep Memory unavailable: " +
+                $"{biologicalSweepMemoryLoadFailure}");
         }
 
         CheckJournalDirectory();
@@ -855,28 +904,31 @@ new();
 
         try
         {
-            // Mission Control supplies application-lifetime capabilities and
-            // authoritative current State.
+            // Mission Control supplies available application-lifetime
+            // capabilities and authoritative current State.
             //
-            // Cognition owns request routing.
-            // Concrete durable Memory owners own Memory / persistence coherence.
+            // It does NOT decide which capability the Commander meant.
+            //
+            // Core Cognition owns semantic routing.
+            DateTimeOffset requestAtUtc =
+                DateTimeOffset.UtcNow;
+
+
+            LocationMemoryRequestResources?
+                locationMemoryResources =
+                    null;
+
+
             if (
                 _returnLocationMemory is not null ||
                 _rememberedLocationMemory is not null
             )
             {
-                DateTimeOffset requestAtUtc =
-                    DateTimeOffset.UtcNow;
-
-                // Read Status.json when the Commander actually makes
-                // the request.
+                // Status is request-time factual evidence used only if Core
+                // later resolves a semantic request that requires it.
                 //
-                // This exact snapshot and the freshness Context derived
-                // for it are supplied together for this request.
-                //
-                // EliteStatusReader owns acquisition.
-                // Core Context owns factual referent resolution.
-                // Cognition owns semantic request routing.
+                // Reading the snapshot does not make Mission Control the owner
+                // of the request meaning.
                 EliteStatus? currentStatus =
                     _eliteStatusReader.ReadCurrent();
 
@@ -885,7 +937,7 @@ new();
                         currentStatus,
                         requestAtUtc);
 
-                var locationMemoryResources =
+                locationMemoryResources =
                     new LocationMemoryRequestResources(
                         ReturnLocationMemory:
                             _returnLocationMemory,
@@ -897,23 +949,26 @@ new();
                             statusFreshness,
                         RequestAtUtc:
                             requestAtUtc);
-
-                cognitiveResult =
-                    _cognitivePipeline
-                        .ProcessWithInformationKnowledgeAndLocationMemory(
-                            commanderText,
-                            _briefingService.State,
-                            _briefingService.UnsoldBiologicalHoldings,
-                            locationMemoryResources);
             }
-            else
-            {
-                cognitiveResult =
-                    _cognitivePipeline.ProcessWithInformationKnowledge(
+
+
+            BiologicalSweepRequestResources?
+                biologicalSweepResources =
+                    _biologicalSweepMemory is null
+                        ? null
+                        : new BiologicalSweepRequestResources(
+                            _biologicalSweepMemory,
+                            requestAtUtc);
+
+
+            cognitiveResult =
+                _cognitivePipeline
+                    .ProcessWithInformationKnowledgeAndMemoryResources(
                         commanderText,
                         _briefingService.State,
-                        _briefingService.UnsoldBiologicalHoldings);
-            }
+                        _briefingService.UnsoldBiologicalHoldings,
+                        locationMemoryResources,
+                        biologicalSweepResources);
         }
         catch (Exception exception)
             when (
@@ -927,7 +982,7 @@ new();
             // the Commander request was durably remembered.
             AddDevDiagnostic(
                 "MEM",
-                $"Location Memory persistence failed: " +
+                $"Durable Memory persistence failed: " +
                 $"{exception.Message}");
 
             return;

@@ -239,6 +239,99 @@ public sealed class BiologicalSweepMemoryTests
     }
 
 
+    [Fact]
+    public void DefaultFilePath_TargetsArgusMemoryDirectory()
+    {
+        string path =
+            BiologicalSweepMemoryFileStore
+                .GetDefaultFilePath();
+
+
+        Assert.EndsWith(
+            Path.Combine(
+                "ARGUS",
+                "memory",
+                "biological-sweep.json"),
+            path,
+            StringComparison.OrdinalIgnoreCase);
+    }
+
+
+    [Fact]
+    public void Load_MalformedJson_ThrowsInvalidDataException()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string path =
+                Path.Combine(
+                    directory,
+                    "biological-sweep.json");
+
+            File.WriteAllText(
+                path,
+                "{");
+
+            var store =
+                new BiologicalSweepMemoryFileStore(
+                    path);
+
+
+            Assert.Throws<InvalidDataException>(
+                () =>
+                    store.Load());
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
+
+
+    [Fact]
+    public void Load_MissingStartTime_ThrowsInvalidDataException()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string path =
+                Path.Combine(
+                    directory,
+                    "biological-sweep.json");
+
+            File.WriteAllText(
+                path,
+                """
+                {
+                  "StartedAtUtc": "0001-01-01T00:00:00+00:00"
+                }
+                """);
+
+            var store =
+                new BiologicalSweepMemoryFileStore(
+                    path);
+
+
+            Assert.Throws<InvalidDataException>(
+                () =>
+                    store.Load());
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
+
     private static string CreateTemporaryDirectory()
     {
         string directory =

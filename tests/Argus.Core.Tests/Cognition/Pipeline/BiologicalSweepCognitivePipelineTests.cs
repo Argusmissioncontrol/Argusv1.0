@@ -1,6 +1,8 @@
 using Argus.Core;
 using Argus.Core.Cognition;
 using Argus.Core.Cognition.Concepts;
+using Argus.Core.Cognition.Context;
+using Argus.Core.Cognition.Perception;
 using Argus.Core.Memory;
 
 namespace Argus.Core.Tests.Cognition;
@@ -226,6 +228,191 @@ public sealed class BiologicalSweepCognitivePipelineTests
         }
     }
 
+
+    [Fact]
+    public void UnifiedResources_SweepDirectiveRoutesOnlyToSweepMemory()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            var sweepMemory =
+                new DurableBiologicalSweepMemory(
+                    new BiologicalSweepMemoryFileStore(
+                        Path.Combine(
+                            directory,
+                            "biological-sweep.json")));
+
+            var rememberedMemory =
+                new DurableRememberedLocationMemory(
+                    new RememberedLocationMemoryFileStore(
+                        Path.Combine(
+                            directory,
+                            "remembered-locations.json")));
+
+            var pipeline =
+                new CognitivePipeline();
+
+            var locationResources =
+                new LocationMemoryRequestResources(
+                    ReturnLocationMemory:
+                        null,
+                    RememberedLocationMemory:
+                        rememberedMemory,
+                    Status:
+                        null,
+                    StatusFreshness:
+                        new EliteStatusFreshnessContext(
+                            HasSnapshot:
+                                false,
+                            IsFresh:
+                                false,
+                            Age:
+                                null),
+                    RequestAtUtc:
+                        StartedAt);
+
+            var sweepResources =
+                new BiologicalSweepRequestResources(
+                    sweepMemory,
+                    StartedAt);
+
+
+            CognitivePipelineResult result =
+                pipeline
+                    .ProcessWithInformationKnowledgeAndMemoryResources(
+                        "Keep track of bios while we're out here.",
+                        new CommanderState(),
+                        new UnsoldBiologicalHoldingsKnowledge(),
+                        locationResources,
+                        sweepResources);
+
+
+            Assert.NotNull(
+                sweepMemory.ActiveSweep);
+
+            Assert.Empty(
+                rememberedMemory.Locations);
+
+            Assert.Equal(
+                "Got it. I'll keep track of biological finds.",
+                result.Communication);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
+
+
+    [Fact]
+    public void UnifiedResources_LocationRequestStillRoutesOnlyToLocationMemory()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            var sweepMemory =
+                new DurableBiologicalSweepMemory(
+                    new BiologicalSweepMemoryFileStore(
+                        Path.Combine(
+                            directory,
+                            "biological-sweep.json")));
+
+            var rememberedMemory =
+                new DurableRememberedLocationMemory(
+                    new RememberedLocationMemoryFileStore(
+                        Path.Combine(
+                            directory,
+                            "remembered-locations.json")));
+
+            var pipeline =
+                new CognitivePipeline();
+
+            var state =
+                new CommanderState
+                {
+                    CurrentSystemAddress =
+                        111,
+
+                    CurrentSystem =
+                        "Test System"
+                };
+
+            var status =
+                new EliteStatus(
+                    Timestamp:
+                        StartedAt.AddSeconds(-2),
+                    SelectedWeapon:
+                        null,
+                    SelectedWeaponLocalised:
+                        null,
+                    Destination:
+                        null);
+
+            var locationResources =
+                new LocationMemoryRequestResources(
+                    ReturnLocationMemory:
+                        null,
+                    RememberedLocationMemory:
+                        rememberedMemory,
+                    Status:
+                        status,
+                    StatusFreshness:
+                        new EliteStatusFreshnessContext(
+                            HasSnapshot:
+                                true,
+                            IsFresh:
+                                true,
+                            Age:
+                                TimeSpan.FromSeconds(2)),
+                    RequestAtUtc:
+                        StartedAt);
+
+            var sweepResources =
+                new BiologicalSweepRequestResources(
+                    sweepMemory,
+                    StartedAt);
+
+
+            CognitivePipelineResult result =
+                pipeline
+                    .ProcessWithInformationKnowledgeAndMemoryResources(
+                        "Remember this system.",
+                        state,
+                        new UnsoldBiologicalHoldingsKnowledge(),
+                        locationResources,
+                        sweepResources);
+
+
+            RememberedLocation location =
+                Assert.Single(
+                    rememberedMemory.Locations);
+
+            Assert.Equal(
+                111,
+                location.SystemAddress);
+
+            Assert.Null(
+                sweepMemory.ActiveSweep);
+
+            Assert.Equal(
+                "Got it. I've pinned Test System.",
+                result.Communication);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
 
     private static string CreateTemporaryDirectory()
     {
