@@ -1411,6 +1411,8 @@ _eliteStatusReader.ReadCurrent();
             _briefingService.Build(
                 journalLines);
 
+        CaptureBiologicalSweepCandidates();
+
         CommanderState currentState =
             _briefingService.State;
 
