@@ -480,72 +480,93 @@ becomes the deliberate capability.
 
 # Exact Immediate Continuation Point
 
-The remembered-location Memory-control slice remains complete and live accepted.
+Operation BIOLOGICAL SWEEP / ROUTE GUIDANCE is the accepted current development
+arc.
 
-The Memory / Explorer direction gate is resolved.
-
-Accepted next arc:
-
-**OPERATION BIOLOGICAL SWEEP / ROUTE GUIDANCE**
-
-The complete planned slice order and progress states are owned by:
-
-`docs/TODO.md`
-
-Current active planning state:
+Current slice:
 
 `BSR-01 - Explicit Biological Sweep Directive`
 
-**PLANNED**
+**IN PROGRESS**
 
-No BSR implementation has started.
+Read-only BSR-01 repository reconnaissance is complete.
 
-All example Commander phrases in the BSR plan are representative semantic
-examples rather than rigid command syntax.
+Reconnaissance checkpoint:
 
-Future natural-language machinery may map varied Commander wording onto bounded
-semantic intents.
+`36dbca7411aebd5ecfd8daa086ada470b19e2409`
 
-It must not own factual target identity, game truth, route feasibility,
-authority or deterministic consequence.
+The accepted smallest BSR-01 architecture is:
+
+    Commander language
+        ->
+    bounded Biological Sweep directive Understanding
+        ->
+    dedicated Biological Sweep Memory
+        ->
+    durable active-sweep state
+
+Biological Sweep is deliberately distinct from:
+
+- `CommanderObjective`;
+- remembered-location pins;
+- return-location unfinished business;
+- biological World Knowledge.
+
+`BiologicalSurveyKnowledge` remains authoritative for biological body truth.
+
+BSR-01 must not duplicate:
+
+- biological signal counts;
+- body environmental facts;
+- candidate rankings;
+- route data;
+- ship capability.
+
+The smallest durable BSR-01 state is:
+
+    ActiveSweep
+        ->
+    StartedAtUtc
+
+Presence of the record means the sweep is active.
+
+Starting an already-active sweep must be idempotent and must preserve the
+original start time.
+
+The directive must not automatically force the continuing Commander objective to
+`BiologicalSearch`.
+
+Exact deterministic language introduced for tests / live acceptance remains a
+semantic fixture, not permanent command syntax.
 
 The exact next engineering action is:
 
-**perform read-only BSR-01 repository reconnaissance.**
+**implement the BSR-01 Core vertical slice.**
 
-Inspect:
+Expected implementation responsibilities:
 
-1. current Commander objective / directive Understanding;
-2. existing durable Memory patterns;
-3. biological survey World Knowledge;
-4. stable body identity;
-5. live FSS biological update flow;
-6. Mission Control composition of the relevant owners.
+1. bounded Biological Sweep directive vocabulary / interpreter;
+2. semantic Biological Sweep Memory;
+3. file store under ARGUS durable Memory;
+4. durable wrapper with rollback on persistence failure;
+5. CognitivePipeline routing;
+6. brief deterministic acknowledgement downstream of successful durable state;
+7. Core regression coverage for:
+   - new sweep;
+   - duplicate start;
+   - restart recovery;
+   - persistence failure rollback;
+   - objective independence;
+8. Mission Control composition only after the Core path is green.
 
-Determine the smallest truthful representation of:
+Do not implement candidate capture yet.
 
-    explicit biological-sweep directive
-        ->
-    durable sweep scope
-        ->
-    existing biological Knowledge remains factual owner
+Candidate capture belongs to BSR-02.
 
-Do not implement route planning yet.
+Do not implement routing, coordinates, ship jump capability or external
+providers yet.
 
-Do not implement jump-capability modelling yet.
-
-Do not implement external galaxy-provider integration yet.
-
-When BSR-01 implementation starts, change:
-
-    PLANNED
-        ->
-    IN PROGRESS
-
-Mark BSR-01 COMPLETED only after required automated and live acceptance evidence
-exists.
-
-Then promote the next accepted slice.
+Those remain later accepted BSR slices.
 
 Truth outranks fluency.
 

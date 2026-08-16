@@ -205,7 +205,7 @@ Update this TODO as each slice changes state.
 
 Status:
 
-**PLANNED**
+**IN PROGRESS**
 
 Commander gain:
 
@@ -235,6 +235,50 @@ The active sweep should ultimately survive ARGUS restart.
 Do not create a generic expedition framework.
 
 Do not grant navigation authority.
+
+#### BSR-01 reconnaissance conclusion
+
+Repository reconnaissance completed at:
+
+`36dbca7411aebd5ecfd8daa086ada470b19e2409`
+
+Accepted implementation boundary:
+
+- Biological Sweep is a dedicated Memory concept.
+- It is not `CommanderObjective`.
+- It is not remembered-location pin Memory.
+- It is not biological World Knowledge.
+- Mission Control may compose its application lifetime but must not own its
+  semantics.
+- `BiologicalSurveyKnowledge` remains authoritative for biological body facts.
+- Exact future body identity remains `SystemAddress + BodyID`.
+- BSR-01 will not store biological candidates yet.
+- BSR-01 will not introduce route planning, ship capability or galaxy data.
+
+Smallest BSR-01 durable semantic state:
+
+    active Biological Sweep
+        +
+    StartedAtUtc
+
+Presence of that durable record means a sweep is active.
+
+Starting an already-active sweep must be idempotent.
+
+A repeated start directive must not silently reset the original start time.
+
+This protects future accumulated sweep context from accidental reinitialisation.
+
+The first implementation may use exact deterministic Commander wording as a
+semantic test fixture.
+
+That wording is not permanent product command syntax.
+
+The sweep directive does not automatically establish
+`CommanderObjective.BiologicalSearch`.
+
+A Commander may request biological tracking while pursuing another continuing
+objective.
 
 ---
 
