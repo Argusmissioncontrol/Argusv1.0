@@ -45,6 +45,13 @@ public sealed class CognitivePipeline
     private readonly CommanderObjectiveInterpreter _objectiveInterpreter =
         new();
 
+    private readonly BiologicalSweepDirectiveInterpreter
+        _biologicalSweepDirectiveInterpreter =
+            new();
+
+    private readonly BiologicalSweepExpression _biologicalSweepExpression =
+        new();
+
     private readonly CommanderObjectiveContextResolver _objectiveContextResolver =
         new();
 
@@ -199,13 +206,52 @@ public sealed class CognitivePipeline
     }
 
 
+    /// <summary>
+    /// Processes Commander language with access to the dedicated durable
+    /// Biological Sweep Memory required by BSR-01.
+    ///
+    /// The supplied Memory remains externally owned.
+    ///
+    /// The sweep directive is independent from continuing CommanderObjective.
+    /// </summary>
+    public CognitivePipelineResult ProcessWithBiologicalSweepMemory(
+        string commanderText,
+        CommanderState state,
+        DurableBiologicalSweepMemory biologicalSweepMemory,
+        DateTimeOffset requestAtUtc)
+    {
+        ArgumentNullException.ThrowIfNull(
+            biologicalSweepMemory);
+
+
+        var sweepResources =
+            new BiologicalSweepRequestResources(
+                biologicalSweepMemory,
+                requestAtUtc);
+
+
+        return ProcessCore(
+            commanderText,
+            state,
+            unsoldBiologicalHoldings:
+                null,
+            locationMemoryResources:
+                null,
+            biologicalSweepResources:
+                sweepResources);
+    }
+
+
     private CognitivePipelineResult ProcessCore(
         string commanderText,
         CommanderState state,
         UnsoldBiologicalHoldingsKnowledge?
             unsoldBiologicalHoldings,
         LocationMemoryRequestResources?
-            locationMemoryResources)
+            locationMemoryResources,
+        BiologicalSweepRequestResources?
+            biologicalSweepResources =
+                null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(
             commanderText);
@@ -249,6 +295,19 @@ public sealed class CognitivePipeline
                 requestInterpretation.MemoryRequest,
                 state,
                 locationMemoryResources);
+        }
+
+
+        BiologicalSweepDirective sweepDirective =
+            _biologicalSweepDirectiveInterpreter.Interpret(
+                utterance);
+
+        if (
+            sweepDirective ==
+                BiologicalSweepDirective.Start)
+        {
+            return ProcessBiologicalSweepDirective(
+                biologicalSweepResources);
         }
 
 
@@ -579,6 +638,31 @@ return HandledSilence();
                 null);
     }
 
+    private CognitivePipelineResult
+        ProcessBiologicalSweepDirective(
+            BiologicalSweepRequestResources? resources)
+    {
+        if (resources is null)
+        {
+            return HandledSilence();
+        }
+
+
+        bool started =
+            resources.Memory.TryStart(
+                resources.RequestAtUtc);
+
+
+        return new CognitivePipelineResult(
+            Communication:
+                _biologicalSweepExpression
+                    .ExpressStart(
+                        started),
+            Judgement:
+                null);
+    }
+
+
     private static CognitivePipelineResult HandledSilence()
     {
         return new CognitivePipelineResult(
@@ -657,6 +741,20 @@ return HandledSilence();
             return ProcessMemoryRequest(
                 requestInterpretation.MemoryRequest,
                 state,
+                resources:
+                    null);
+        }
+
+
+        BiologicalSweepDirective sweepDirective =
+            _biologicalSweepDirectiveInterpreter.Interpret(
+                utterance);
+
+        if (
+            sweepDirective ==
+                BiologicalSweepDirective.Start)
+        {
+            return ProcessBiologicalSweepDirective(
                 resources:
                     null);
         }
