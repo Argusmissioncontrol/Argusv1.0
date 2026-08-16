@@ -4655,3 +4655,142 @@ routing, jump-count optimization, ship capability, NavRoute integration or
 external coordinate providers.
 
 Those remain later work and must be separately earned.
+
+---
+
+# FM-054 - Biological Sweep Closest Candidate Query
+
+## Scenario
+
+A Biological Sweep exists and ARGUS has retained one or more candidate body
+identities.
+
+The Commander asks which retained biological candidate is closest.
+
+Representative meaning:
+
+> Which bio is closest to us?
+
+## Accepted Behaviour
+
+ARGUS treats the request as an explicit factual information query.
+
+Biological Sweep Memory supplies retained operation membership through stable
+body identity:
+
+SystemAddress + BodyID
+
+Commander State supplies the current system identity.
+
+`SystemPositionKnowledge` supplies authoritative Frontier star-system
+coordinates.
+
+The closest-candidate resolver owns geometric comparison, completeness,
+Unknown handling and ties.
+
+Expression receives an already-resolved semantic result and owns wording only.
+
+Judgement remains uninvolved for this explicit factual query.
+
+## Spatial Meaning
+
+"Closest" means geometric distance between authoritative star-system
+coordinates.
+
+Preserve:
+
+    closest by system geometric distance
+        !=
+    fewest jumps
+        !=
+    lowest fuel cost
+        !=
+    current reachability
+        !=
+    best biological opportunity
+
+System-scale distance is not body-surface distance.
+
+A retained candidate in the Commander's current system is therefore at zero
+star-system separation, but ARGUS must not translate that into invented metres,
+surface distance or local planetary proximity.
+
+Multiple retained bodies in the same nearest system remain tied.
+
+Equal geometric distances between different systems also remain ties.
+
+## Unknown / Incomplete Contract
+
+Missing current-system position truth does not become an invented origin.
+
+Missing candidate-system position truth does not become zero distance.
+
+If only part of the retained candidate set has authoritative position truth,
+ARGUS may report the closest among known positions only when it explicitly
+qualifies the comparison as incomplete.
+
+Unknown remains Unknown.
+
+## Read-Only Query Contract
+
+Asking the question does not mutate Biological Sweep Memory.
+
+The query must not rewrite:
+
+- `StartedAtUtc`;
+- retained candidate membership;
+- the durable Biological Sweep Memory file merely because it was read.
+
+## Runtime Boundary
+
+Mission Control may recover available system-position journal history and supply
+`SystemPositionKnowledge` to Core Cognition.
+
+Mission Control does not calculate the closest candidate.
+
+It does not own route feasibility, jump count or navigation truth.
+
+## Live Acceptance Evidence
+
+Live acceptance used the genuine retained sweep candidate:
+
+673373496833|5
+
+Frontier journal and direct in-game evidence identified the body as:
+
+Praea Euq UC-J b0 A 1
+
+Observed Commander query:
+
+> Which bio is closest to us?
+
+Observed ARGUS reply:
+
+> Praea Euq UC-J b0 A 1 is in our current system, so it's closest by system distance.
+
+The response correctly remained at system-distance semantics.
+
+It did not invent body-surface distance, metres, jump count, route, fuel cost or
+reachability.
+
+The durable Sweep Memory SHA-256 remained identical before and after the query:
+
+EF33B24DFC72BF08B63B82921473158811D7B4531F30C3DB2C9D2B486868B5D5
+
+StartedAtUtc remained:
+
+2026-08-16T02:53:26.8496226+00:00
+
+Candidate membership remained exactly:
+
+673373496833|5
+
+BSR-04 is therefore live accepted.
+
+## Boundary
+
+This scenario does not authorize or implement BSR-05 ship-capability modelling,
+fewest-jump routing, NavRoute integration, external route providers, automatic
+destination selection or ship-control authority.
+
+Those remain later work and must be separately earned.

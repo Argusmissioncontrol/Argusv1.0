@@ -61,7 +61,7 @@ Selected-body, acknowledgement, duplicate and forget-last behaviour are all:
 
 Status:
 
-**ACCEPTED ENGINEERING ARC / BSR-01 PLANNED**
+**ACCEPTED ENGINEERING ARC / COMPLETED THROUGH BSR-04 / BSR-05 PLANNED**
 
 The previous Memory / Explorer direction gate is resolved.
 
@@ -435,11 +435,11 @@ Signal count must not be misrepresented as:
 Completion evidence:
 
 - factual resolver checkpoint:
-  951804a - eat: resolve biological sweep maximum signals;
+  951804a - feat: resolve biological sweep maximum signals;
 - cognition/query checkpoint:
-  9db7cfd - eat: answer biological sweep maximum signals;
+  9db7cfd - feat: answer biological sweep maximum signals;
 - Mission Control runtime checkpoint:
-  ccaf990 - eat: wire biological sweep query runtime;
+  ccaf990 - feat: wire biological sweep query runtime;
 - complete Core regression:
   **713 / 713 GREEN / GIG**;
 - complete Windows solution:
@@ -477,13 +477,40 @@ Truth semantics are regression-proven:
 
 Status:
 
-**PLANNED**
+**COMPLETED**
 
 Representative meaning:
 
 `Which bio is closest to us?`
 
-Use authoritative galactic coordinates for current system and candidate systems.
+ARGUS compares retained Biological Sweep candidates using authoritative
+star-system geometric distance.
+
+`CommanderState.CurrentSystemAddress` supplies the Commander's current system
+identity.
+
+`SystemPositionKnowledge` owns authoritative Frontier star-system coordinate
+truth keyed by `SystemAddress`.
+
+Biological Sweep Memory continues to own candidate membership only through:
+
+    SystemAddress
+        +
+    BodyID
+
+Sweep Memory does not copy coordinate truth.
+
+The closest-candidate factual resolver owns:
+
+- retained-candidate filtering;
+- geometric distance comparison;
+- incomplete comparisons;
+- Unknown position handling;
+- ties.
+
+Expression owns wording only.
+
+Judgement does not own or alter this explicit factual answer.
 
 Preserve:
 
@@ -495,7 +522,94 @@ Preserve:
         !=
     best biological opportunity
 
-Spatial truth must remain deterministic.
+Also preserve:
+
+    star-system geometric distance
+        !=
+    body-surface distance
+
+Multiple retained bodies in the same nearest system therefore remain tied at
+the same system-scale distance.
+
+ARGUS must not invent metres or local planetary proximity.
+
+Missing current-system coordinate truth or missing candidate-system coordinate
+truth remains Unknown / incomplete rather than being guessed.
+
+Completion evidence:
+
+- system-position World Knowledge checkpoint:
+  `791a6df` - `feat: establish system position knowledge`;
+- closest-candidate factual resolver checkpoint:
+  `63b3020` - `feat: resolve biological sweep closest candidate`;
+- Commander cognition/query checkpoint:
+  `bc67872` - `feat: answer biological sweep closest candidate`;
+- Mission Control runtime checkpoint:
+  `d33c0e8` - `feat: wire biological sweep closest query runtime`;
+- BSR-04 Commander Understanding:
+  **1 / 1 GREEN / GIG**;
+- BSR-04 CognitivePipeline:
+  **4 / 4 GREEN / GIG**;
+- BSR-03 pipeline regression:
+  **3 / 3 GREEN / GIG**;
+- complete Core regression:
+  **735 / 735 GREEN / GIG**;
+- complete Windows solution:
+  **GREEN / GIG**;
+- warnings:
+  **0**.
+
+Mission Control runtime now:
+
+- recovers `SystemPositionKnowledge` from full available Frontier journal
+  history at startup;
+- continues feeding position evidence through normal
+  `CommanderBriefingService.Build(...)`;
+- supplies `_briefingService.SystemPositions` to Core Cognition;
+- does not calculate closest, route feasibility or jump count itself.
+
+Live acceptance used the genuine retained sweep candidate:
+
+`673373496833|5`
+
+Frontier journal and direct in-game evidence identify the body as:
+
+`Praea Euq UC-J b0 A 1`
+
+Observed Commander query:
+
+`Which bio is closest to us?`
+
+Observed ARGUS reply:
+
+`Praea Euq UC-J b0 A 1 is in our current system, so it's closest by system distance.`
+
+The same-system answer correctly remained system-scale.
+
+It did not claim:
+
+- body-surface distance;
+- metres;
+- jump count;
+- route;
+- fuel cost;
+- reachability.
+
+The factual query remained read-only.
+
+Durable Biological Sweep Memory SHA-256 before and after remained exactly:
+
+`EF33B24DFC72BF08B63B82921473158811D7B4531F30C3DB2C9D2B486868B5D5`
+
+`StartedAtUtc` remained:
+
+`2026-08-16T02:53:26.8496226+00:00`
+
+Candidate membership remained exactly one retained body:
+
+`673373496833|5`
+
+BSR-04 is live accepted.
 
 ---
 

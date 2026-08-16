@@ -28,138 +28,137 @@ Model last.
 
 Branch:
 
-eature/explorer-open-loop-continuity
+`feature/explorer-open-loop-continuity`
 
 Current accepted implementation checkpoint:
 
-ccaf99047d6986ce71cf9f3bde5eb98e26365797
+`d33c0e8e070c88d86414631c9f32f3054f4a8f65`
 
 Commit:
 
-eat: wire biological sweep query runtime
+`feat: wire biological sweep closest query runtime`
 
-Core cognition/query checkpoint immediately beneath it:
+Commander cognition/query checkpoint immediately beneath it:
 
-9db7cfd
-
-Commit:
-
-eat: answer biological sweep maximum signals
-
-Pure factual comparison checkpoint beneath that:
-
-951804a
+`bc67872`
 
 Commit:
 
-eat: resolve biological sweep maximum signals
+`feat: answer biological sweep closest candidate`
 
-The BSR-03 documentation handover is intentionally recorded above those
-implementation checkpoints rather than pretending the documentation commit is
-the implementation owner.
+Pure closest-candidate resolver checkpoint beneath that:
 
-Local and upstream were verified identical before BSR-03 documentation
-reconciliation.
+`63b3020`
 
-Tracked product/document state was clean. The known root evidence files remain
-deliberately untracked and must not be staged casually:
+Commit:
 
-- ARGUS_SOURCE_BUNDLE.txt;
-- rgus-live-console.txt;
-- cartography-manifest.csv;
-- cartography-mine.jsonl.
+`feat: resolve biological sweep closest candidate`
+
+System-position World Knowledge foundation beneath that:
+
+`791a6df`
+
+Commit:
+
+`feat: establish system position knowledge`
+
+Local and upstream were verified identical at the BSR-04 runtime checkpoint.
+
+Tracked product state was clean before continuity reconciliation.
+
+The known root evidence files remain deliberately untracked and must not be
+staged casually:
+
+- `ARGUS_SOURCE_BUNDLE.txt`;
+- `argus-live-console.txt`;
+- `cartography-manifest.csv`;
+- `cartography-mine.jsonl`.
+
+Do not use:
+
+`git add .`
 
 ---
+
 # Verification
 
 Complete Windows solution:
 
 **GREEN / GIG**
 
+Warnings:
+
+**0**
+
 Core regression:
 
-**713 / 713 GREEN / GIG**
+**735 / 735 GREEN / GIG**
+
+BSR-04 Commander Understanding:
+
+**1 / 1 GREEN / GIG**
+
+BSR-04 CognitivePipeline:
+
+**4 / 4 GREEN / GIG**
+
+BSR-03 pipeline regression during BSR-04 verification:
+
+**3 / 3 GREEN / GIG**
 
 BSR-01 live restart acceptance:
 
 **PASS**
 
-The active Biological Sweep directive remains durable across ARGUS restart and
-preserves its original StartedAtUtc.
-
 BSR-02 candidate-capture live acceptance:
 
 **PASS**
 
-The active sweep start remains:
-
-2026-08-16T02:53:26.8496226+00:00
-
-The genuine retained candidate remains:
-
-673373496833|5
-
-BSR-03 focused factual/cognition verification:
+BSR-03 most-biosignals live acceptance:
 
 **PASS**
 
-Regression-proven semantics include:
+BSR-04 closest-candidate live acceptance:
 
-- only retained sweep candidates participate;
-- authoritative body/count truth comes from BiologicalSurveyKnowledge;
-- the highest known biological signal count is resolved deterministically;
-- equal maximum counts remain a tie;
-- unknown count is never treated as zero;
-- known results with unresolved candidates remain explicitly incomplete;
-- all-unknown comparison is unavailable;
-- an empty candidate set remains distinct from missing candidate truth;
-- the query leaves Judgement uninvolved;
-- Expression receives already-resolved semantic truth rather than owning the
-  comparison.
-
-BSR-03 live acceptance:
-
-**PASS / GREEN / GIG**
+**PASS**
 
 Observed Commander query:
 
-> Which one had the most biosignals?
+> Which bio is closest to us?
 
-Authoritative Frontier journal and in-game evidence:
+Observed ARGUS reply:
 
-- stable body identity:
-  673373496833|5;
-- body:
-  Praea Euq UC-J b0 A 1;
-- biological signal count:
-  5.
+> Praea Euq UC-J b0 A 1 is in our current system, so it's closest by system distance.
 
-ARGUS returned the same retained body and known count.
+The accepted result is geometric star-system proximity.
 
-Durable Sweep Memory was verified byte-for-byte unchanged by the factual query.
+It does not claim body-surface distance, metres, fewest jumps, fuel cost,
+route feasibility or current reachability.
 
-SHA-256 before:
+The active sweep remained read-only during the query.
 
-EF33B24DFC72BF08B63B82921473158811D7B4531F30C3DB2C9D2B486868B5D5
+Sweep Memory SHA-256 before and after:
 
-SHA-256 after:
-
-EF33B24DFC72BF08B63B82921473158811D7B4531F30C3DB2C9D2B486868B5D5
+`EF33B24DFC72BF08B63B82921473158811D7B4531F30C3DB2C9D2B486868B5D5`
 
 StartedAtUtc before and after:
 
-2026-08-16T02:53:26.8496226+00:00
+`2026-08-16T02:53:26.8496226+00:00`
+
+Candidate membership before and after:
+
+`673373496833|5`
 
 Candidate count before and after:
 
-1
+`1`
 
-The apparent Euq / Equ discrepancy seen during screenshot review was not a
-product defect. Frontier journal evidence and direct in-game evidence both
-confirm Praea Euq UC-J b0 A 1; the screenshot was initially misread during
-review.
+Frontier journal and direct in-game evidence identify that candidate as:
+
+`Praea Euq UC-J b0 A 1`
 
 ---
+
 # Current Development Arc
 
 Operation:
@@ -170,29 +169,43 @@ Completed slices:
 
 - BSR-01 - Explicit Biological Sweep Directive;
 - BSR-02 - Durable Sweep Candidate Capture;
-- BSR-03 - Query: Most Biosignals.
+- BSR-03 - Query: Most Biosignals;
+- BSR-04 - Query: Closest Biological Candidate.
 
 Status:
 
-**COMPLETED THROUGH BSR-03**
+**COMPLETED THROUGH BSR-04**
 
 Next slice:
 
-BSR-04 - Query: Closest Biological Candidate
+BSR-05 - Ship Jump Capability
 
 Status:
 
 **PLANNED**
 
-Do not skip directly to routing, ship capability, NavRoute, external providers,
+BSR-04 established deterministic star-system geometric proximity without
+granting routing or navigation semantics.
+
+Preserve:
+
+    geometric proximity
+        !=
+    fewest jumps
+        !=
+    current reachability
+        !=
+    route strategy
+
+Do not skip directly to NavRoute, external route providers, route optimization
 or broad autonomous navigation.
 
-BSR-04 must first establish the truthful semantic meaning of "closest" from
-authoritative coordinates while preserving:
-
-closest by geometric distance != fewest jumps
+BSR-05 must first determine what trustworthy ship-jump capability already exists
+in the repository and what smallest additional model later route reasoning
+actually earns.
 
 ---
+
 # BSR-01 Accepted Semantic Boundary
 
 Biological Sweep is dedicated operational Memory.
@@ -294,15 +307,40 @@ Unknown remains Unknown.
 
 # Current Runtime Biological Sweep
 
-The live acceptance created legitimate active runtime Memory at:
+Legitimate active runtime Memory exists at:
 
 `%LOCALAPPDATA%\ARGUS\memory\biological-sweep.json`
 
 Do not casually delete or rewrite it.
 
-BSR-01 currently provides no Commander-facing end / clear operation.
+Current accepted sweep start:
 
-Do not invent one opportunistically inside BSR-02.
+`2026-08-16T02:53:26.8496226+00:00`
+
+Current retained candidate membership:
+
+`673373496833|5`
+
+Current retained candidate count:
+
+`1`
+
+Authoritative body identity resolved from World Knowledge / Frontier evidence:
+
+`Praea Euq UC-J b0 A 1`
+
+Sweep Memory SHA-256 at BSR-04 live acceptance:
+
+`EF33B24DFC72BF08B63B82921473158811D7B4531F30C3DB2C9D2B486868B5D5`
+
+BSR-04 live acceptance proved the closest-candidate query did not rewrite this
+Memory.
+
+Sweep Memory owns operation membership.
+
+It does not own biological facts or galactic coordinate truth.
+
+There is still no accepted Commander-facing sweep end / clear operation.
 
 If sweep termination becomes necessary for correct lifecycle semantics, earn and
 document that capability explicitly.
@@ -326,38 +364,48 @@ Continue to preserve:
 
 # Exact Immediate Continuation Point
 
-BSR-03 is complete and live accepted.
+BSR-04 is complete and live accepted.
 
 The exact next engineering action is:
 
-**read-only BSR-04 repository reconnaissance.**
+**read-only BSR-05 Ship Jump Capability repository reconnaissance.**
 
-BSR-04 owns:
+BSR-05 must begin by inspecting current repository evidence rather than
+inventing a new ship-capability subsystem.
 
-Query: Closest Biological Candidate
+Reconnaissance must determine:
 
-Representative meaning:
+1. what current Loadout, ship, FSD and jump-range evidence already enters ARGUS;
+2. which existing owner, if any, holds authoritative ship-capability facts;
+3. which facts describe reported / rated maximum jump capability versus
+   presently executable reachability;
+4. which relevant fuel, cargo, mass, loadout, boost or transient conditions are
+   currently known, Unknown or deliberately unmodelled;
+5. what historical successful jumps can legitimately establish without treating
+   them as proof that the same leg is currently executable;
+6. what smallest deterministic capability model later route reasoning actually
+   earns;
+7. whether any new persistent Knowledge, sidecar, provider or abstraction is
+   justified by concrete gain.
 
-> Which bio is closest to us?
+Do not implement NavRoute, external routing providers, route optimization,
+fewest-jump planning, automatic destination selection or ship-control authority
+during reconnaissance.
 
-Reconnaissance must determine, from current repository evidence:
+BSR-05 remains:
 
-1. which existing owner exposes authoritative galactic coordinates for the
-   Commander's current system;
-2. which existing owner exposes authoritative coordinates for systems
-   containing retained Biological Sweep candidates;
-3. how retained SystemAddress + BodyID membership maps to candidate-system
-   identity without copying coordinate truth into Sweep Memory;
-4. how unknown/missing coordinate truth is represented without guessing;
-5. where geometric-distance comparison belongs in Cognition;
-6. how equal geometric distances are represented without arbitrary tie-breaking;
-7. how the result remains explicitly different from route planning, jump count,
-   ship range, reachability and navigation authority;
-8. whether the current repository already has sufficient coordinate truth before
-   any new provider, sidecar, cache or abstraction is earned.
+**PLANNED**
 
-Do not implement NavRoute, routing, jump optimization, external providers or
-ship-capability reasoning as part of reconnaissance merely because they may be
-useful later.
+until reconnaissance establishes the truthful implementation boundary.
 
----
+The Commander remains the protagonist.
+
+Truth outranks fluency.
+
+Unknown outranks invention.
+
+Capability never automatically grants authority.
+
+Brain first.
+
+Model last.
