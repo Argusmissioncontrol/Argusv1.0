@@ -411,7 +411,7 @@ Do not overclaim that precision question.
 
 Status:
 
-**PLANNED**
+**COMPLETED**
 
 Representative meaning:
 
@@ -431,6 +431,45 @@ Signal count must not be misrepresented as:
 - probability;
 - guaranteed landing value;
 - best overall opportunity.
+
+Completion evidence:
+
+- factual resolver checkpoint:
+  951804a - eat: resolve biological sweep maximum signals;
+- cognition/query checkpoint:
+  9db7cfd - eat: answer biological sweep maximum signals;
+- Mission Control runtime checkpoint:
+  ccaf990 - eat: wire biological sweep query runtime;
+- complete Core regression:
+  **713 / 713 GREEN / GIG**;
+- complete Windows solution:
+  **GREEN / GIG**;
+- live accepted against the genuine retained sweep candidate:
+  673373496833|5;
+- authoritative Frontier/in-game body identity:
+  Praea Euq UC-J b0 A 1;
+- authoritative known biological signal count:
+  5;
+- observed live Commander query:
+  Which one had the most biosignals?;
+- ARGUS returned the correct retained body and count;
+- durable Sweep Memory SHA-256 remained byte-for-byte unchanged:
+  EF33B24DFC72BF08B63B82921473158811D7B4531F30C3DB2C9D2B486868B5D5;
+- StartedAtUtc remained:
+  2026-08-16T02:53:26.8496226+00:00;
+- candidate membership remained exactly one retained body.
+
+Truth semantics are regression-proven:
+
+- only retained sweep candidates participate;
+- BiologicalSurveyKnowledge remains authoritative for body/count truth;
+- unknown biological signal count is not zero;
+- incomplete comparisons remain explicitly incomplete;
+- equal maxima remain ties;
+- the factual query does not mutate Sweep Memory;
+- Judgement does not own or alter this explicit factual answer;
+- signal count is not represented as rarity, monetary value, probability,
+  landing value or best overall opportunity.
 
 ---
 

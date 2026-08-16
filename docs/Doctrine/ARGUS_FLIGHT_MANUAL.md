@@ -4520,3 +4520,138 @@ Required and accepted behaviour:
     duplicate reconciliation causes no rewrite
 
 The original `StartedAtUtc` remained unchanged.
+
+---
+
+# FM-053 - Biological Sweep Most Biosignals Query
+
+## Scenario
+
+A Biological Sweep exists and ARGUS has retained one or more candidate body
+identities.
+
+The Commander asks for the candidate with the most biosignals.
+
+Representative meaning:
+
+> Which one had the most biosignals?
+
+## Accepted Behaviour
+
+ARGUS treats the request as an explicit factual information query.
+
+The request does not grant navigation authority and does not itself create
+Judgement or autonomous speech.
+
+Biological Sweep Memory supplies operation membership only through stable body
+identity:
+
+SystemAddress + BodyID
+
+BiologicalSurveyKnowledge remains authoritative for body identity/name and
+biological signal-count truth.
+
+ARGUS compares only retained sweep candidates.
+
+A body outside the active sweep cannot win the comparison merely because ARGUS
+knows that body has a larger biological signal count.
+
+When every retained candidate has a known count, ARGUS returns the retained body
+or bodies with the highest authoritative known biological signal count.
+
+The semantic answer preserves:
+
+- exact stable body identity;
+- authoritative body name when known;
+- authoritative known biological signal count.
+
+Equal maximum counts remain a tie.
+
+ARGUS must not arbitrarily choose one tied body.
+
+Unknown biological signal count is not zero.
+
+If at least one retained candidate has a known count while another retained
+candidate has unknown count truth, ARGUS may report the highest known result only
+with an explicit incomplete-comparison qualification.
+
+It must not claim that the known leader is definitively the overall maximum.
+
+If all retained candidate counts are unknown, the comparison is unavailable.
+
+If there are no retained sweep candidates, that known-empty condition remains
+distinct from missing signal-count truth.
+
+## Architectural Contract
+
+The factual comparison belongs to ARGUS-owned Cognition.
+
+Sweep Memory does not absorb biological World Knowledge.
+
+Mission Control supplies runtime capabilities and presentation only; it does not
+rank bodies or invent the semantic answer.
+
+Expression receives an already-resolved semantic result and owns wording only.
+
+Judgement remains uninvolved for this explicit factual query.
+
+Signal count must not be represented as:
+
+- biological rarity;
+- monetary value;
+- probability;
+- guaranteed landing value;
+- best overall opportunity;
+- route quality;
+- reachability;
+- fewest jumps.
+
+## Read-Only Query Contract
+
+Asking the question does not mutate the Biological Sweep.
+
+The query must not rewrite:
+
+- StartedAtUtc;
+- retained candidate membership;
+- the durable Biological Sweep Memory file merely because it was read.
+
+## Live Acceptance Evidence
+
+Live acceptance used the genuine retained sweep candidate:
+
+673373496833|5
+
+Frontier journal and direct in-game evidence identified the body as:
+
+Praea Euq UC-J b0 A 1
+
+Authoritative known biological signal count:
+
+5
+
+Observed live Commander query:
+
+> Which one had the most biosignals?
+
+ARGUS returned the retained body and count correctly.
+
+The durable Sweep Memory SHA-256 remained identical before and after the query:
+
+EF33B24DFC72BF08B63B82921473158811D7B4531F30C3DB2C9D2B486868B5D5
+
+StartedAtUtc remained:
+
+2026-08-16T02:53:26.8496226+00:00
+
+Candidate membership remained exactly one retained body.
+
+BSR-03 is therefore live accepted.
+
+## Boundary
+
+This scenario does not authorize or implement BSR-04 closest-body reasoning,
+routing, jump-count optimization, ship capability, NavRoute integration or
+external coordinate providers.
+
+Those remain later work and must be separately earned.
