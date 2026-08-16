@@ -1391,6 +1391,9 @@ new();
                     surveyHistory);
 
             _briefingService
+                .RecoverShipJumpCapability(
+                    surveyHistory);
+            _briefingService
                 .RecoverOrganicSales(
                     surveyHistory);
             _briefingService

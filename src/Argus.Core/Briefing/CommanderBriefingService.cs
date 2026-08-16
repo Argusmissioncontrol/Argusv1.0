@@ -23,6 +23,8 @@ public class CommanderBriefingService
     private readonly SystemPositionKnowledge _systemPositionKnowledge =
         new();
 
+    private readonly ShipJumpCapabilityKnowledge _shipJumpCapabilityKnowledge =
+        new();
     private readonly OrganicSaleKnowledge _organicSaleKnowledge =
         new();
     private readonly UnsoldBiologicalHoldingsKnowledge
@@ -93,6 +95,17 @@ public class CommanderBriefingService
     public SystemPositionKnowledge SystemPositions =>
         _systemPositionKnowledge;
 
+    /// <summary>
+    /// BSR-05:
+    ///
+    /// Latest authoritative Frontier-reported ordinary ship jump capability
+    /// recovered from Loadout evidence.
+    ///
+    /// This is reported capability Knowledge, not guaranteed current
+    /// reachability, neutron-supercharged reach or route feasibility.
+    /// </summary>
+    public ShipJumpCapabilityKnowledge ShipJumpCapability =>
+        _shipJumpCapabilityKnowledge;
 
     /// <summary>
     /// Operation CODEX V:
@@ -171,6 +184,23 @@ public class CommanderBriefingService
             journalLines);
     }
 
+    /// <summary>
+    /// BSR-05:
+    ///
+    /// Recover the latest authoritative Frontier-reported ordinary ship jump
+    /// capability from available historical Loadout evidence.
+    ///
+    /// Frontier journal replay remains authority.
+    ///
+    /// This does not mutate CommanderState and does not calculate current
+    /// reachability.
+    /// </summary>
+    public void RecoverShipJumpCapability(
+        IEnumerable<string> journalLines)
+    {
+        _shipJumpCapabilityKnowledge.Observe(
+            journalLines);
+    }
 
     /// <summary>
     /// Operation CODEX V:
@@ -226,6 +256,8 @@ public class CommanderBriefingService
         _systemPositionKnowledge.Observe(
             history);
 
+        _shipJumpCapabilityKnowledge.Observe(
+            history);
         _organicSaleKnowledge.Observe(
             history);
         _unsoldBiologicalHoldingsKnowledge.Observe(
