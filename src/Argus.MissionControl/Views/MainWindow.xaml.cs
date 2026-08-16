@@ -970,7 +970,9 @@ new();
                         locationMemoryResources,
                         biologicalSweepResources,
                             biologicalSurvey:
-                                _briefingService.BiologicalSurvey);
+                                _briefingService.BiologicalSurvey,
+                            systemPositions:
+                                _briefingService.SystemPositions);
         }
         catch (Exception exception)
             when (
@@ -1382,6 +1384,10 @@ new();
 
             _briefingService
                 .RecoverSystemSurvey(
+                    surveyHistory);
+
+            _briefingService
+                .RecoverSystemPositions(
                     surveyHistory);
 
             _briefingService
