@@ -6,15 +6,58 @@ namespace Argus.Core.Cognition.Guidance;
 
 
 /// <summary>
-/// BSR-07C.
+/// Outcome of presenting one authoritative system arrival to an active
+/// known-route guidance procedure.
+///
+/// These are procedure-state meanings only.
+///
+/// They are not Commander-facing wording or Judgement.
+/// </summary>
+public enum KnownRouteGuidanceAdvanceKind
+{
+    IgnoredInactive,
+
+    Duplicate,
+
+    Advanced,
+
+    Completed,
+
+    Deviated
+}
+
+
+/// <summary>
+/// Semantic result of processing one authoritative arrival.
+///
+/// ExpectedSystemAddress is the waypoint ARGUS expected immediately before
+/// processing the evidence.
+///
+/// ObservedSystemAddress is the authoritative arrived system.
+///
+/// A deviation deliberately preserves this distinction instead of rewriting
+/// the established route.
+/// </summary>
+public sealed record KnownRouteGuidanceAdvanceResult(
+    KnownRouteGuidanceAdvanceKind Kind,
+    long? ExpectedSystemAddress,
+    long ObservedSystemAddress,
+    KnownRouteGuidanceArrival Arrival);
+
+
+/// <summary>
+/// BSR-07C / BSR-07D.
 ///
 /// Process-local state for one explicitly delegated known-route guidance
 /// procedure.
 ///
-/// This procedure begins only from an already-established
+/// The procedure begins only from an already-established
 /// KnownRouteGuidanceRouteResolution.
 ///
 /// It owns procedural progress through that established sequence.
+///
+/// BSR-07D allows that progress to change only from authoritative system-arrival
+/// facts resolved from fresh FSDJump observations.
 ///
 /// It does not own:
 ///
@@ -30,12 +73,15 @@ namespace Argus.Core.Cognition.Guidance;
 /// - Galaxy Map control;
 /// - ship-control authority.
 ///
-/// Persistence across ARGUS restart is deliberately not earned by BSR-07C.
+/// Persistence across ARGUS restart is deliberately not earned yet.
 /// </summary>
 public sealed class KnownRouteGuidanceProcedure
 {
     private IReadOnlyList<HistoricalBacktrackLeg> _legs =
         Array.Empty<HistoricalBacktrackLeg>();
+
+
+    private KnownRouteGuidanceArrival? _lastAcceptedArrival;
 
 
     /// <summary>
@@ -66,10 +112,6 @@ public sealed class KnownRouteGuidanceProcedure
 
     /// <summary>
     /// Index of the next unresolved leg.
-    ///
-    /// BSR-07C creates the procedure only.
-    /// Authoritative FSDJump-driven advancement is earned separately by
-    /// BSR-07D.
     /// </summary>
     public int NextLegIndex { get; private set; }
 
@@ -139,6 +181,9 @@ public sealed class KnownRouteGuidanceProcedure
         NextLegIndex =
             0;
 
+        _lastAcceptedArrival =
+            null;
+
 
         HistoricalBacktrackLeg[] legs =
             route.HistoricalBacktrack
@@ -167,6 +212,172 @@ public sealed class KnownRouteGuidanceProcedure
     }
 
 
+    /// <summary>
+    /// Applies one authoritative arrived-system fact to the current delegated
+    /// guidance procedure.
+    ///
+    /// Progress rules:
+    ///
+    /// - exact replay of the last accepted arrival is Duplicate;
+    /// - inactive procedure ignores unrelated new arrival evidence;
+    /// - direct authoritative arrival at the final target completes;
+    /// - arrival at the expected next waypoint advances exactly one leg;
+    /// - arrival anywhere else is a deviation and fails the procedure closed.
+    ///
+    /// A deviation does not rewrite or search for a replacement route.
+    ///
+    /// Route re-resolution, if later earned, must be explicit.
+    /// </summary>
+    public KnownRouteGuidanceAdvanceResult Advance(
+        KnownRouteGuidanceArrival arrival)
+    {
+        ArgumentNullException.ThrowIfNull(
+            arrival);
+
+
+        long? expectedSystemAddress =
+            NextWaypointSystemAddress;
+
+
+        // Fresh-journal plumbing may later replay the same already-accepted
+        // Frontier observation.
+        //
+        // Exact evidence replay is idempotent rather than becoming either
+        // another advancement or a false deviation.
+
+        if (
+            _lastAcceptedArrival is not null &&
+            IsSameArrivalEvidence(
+                _lastAcceptedArrival,
+                arrival)
+        )
+        {
+            return Result(
+                KnownRouteGuidanceAdvanceKind.Duplicate,
+                expectedSystemAddress,
+                arrival);
+        }
+
+
+        if (!IsActive)
+        {
+            return Result(
+                KnownRouteGuidanceAdvanceKind.IgnoredInactive,
+                expectedSystemAddress,
+                arrival);
+        }
+
+
+        // The Commander may legitimately arrive directly at the final target
+        // without traversing every previously established intermediate
+        // waypoint.
+        //
+        // The FSDJump proves final arrival. It does NOT prove the skipped
+        // intermediate systems were visited.
+
+        if (
+            FinalTargetSystemAddress.HasValue &&
+            arrival.SystemAddress ==
+                FinalTargetSystemAddress.Value
+        )
+        {
+            _lastAcceptedArrival =
+                arrival;
+
+            NextLegIndex =
+                _legs.Count;
+
+            IsActive =
+                false;
+
+
+            return Result(
+                KnownRouteGuidanceAdvanceKind.Completed,
+                expectedSystemAddress,
+                arrival);
+        }
+
+
+        if (
+            expectedSystemAddress.HasValue &&
+            arrival.SystemAddress ==
+                expectedSystemAddress.Value
+        )
+        {
+            _lastAcceptedArrival =
+                arrival;
+
+            NextLegIndex++;
+
+
+            if (NextLegIndex >= _legs.Count)
+            {
+                IsActive =
+                    false;
+
+
+                return Result(
+                    KnownRouteGuidanceAdvanceKind.Completed,
+                    expectedSystemAddress,
+                    arrival);
+            }
+
+
+            return Result(
+                KnownRouteGuidanceAdvanceKind.Advanced,
+                expectedSystemAddress,
+                arrival);
+        }
+
+
+        // Authoritative arrival somewhere other than the expected waypoint or
+        // final target means the established procedure no longer describes the
+        // Commander's actual travel.
+        //
+        // Fail closed. Do not silently repair, reroute, or search.
+
+        IsActive =
+            false;
+
+
+        return Result(
+            KnownRouteGuidanceAdvanceKind.Deviated,
+            expectedSystemAddress,
+            arrival);
+    }
+
+
+    private static bool IsSameArrivalEvidence(
+        KnownRouteGuidanceArrival accepted,
+        KnownRouteGuidanceArrival candidate)
+    {
+        return
+            accepted.SystemAddress ==
+                candidate.SystemAddress &&
+            accepted.ObservedAtUtc ==
+                candidate.ObservedAtUtc &&
+            accepted.Evidence ==
+                candidate.Evidence;
+    }
+
+
+    private static KnownRouteGuidanceAdvanceResult Result(
+        KnownRouteGuidanceAdvanceKind kind,
+        long? expectedSystemAddress,
+        KnownRouteGuidanceArrival arrival)
+    {
+        return new KnownRouteGuidanceAdvanceResult(
+            Kind:
+                kind,
+            ExpectedSystemAddress:
+                expectedSystemAddress,
+            ObservedSystemAddress:
+                arrival.SystemAddress,
+            Arrival:
+                arrival);
+    }
+
+
     private void Clear()
     {
         IsActive =
@@ -177,6 +388,9 @@ public sealed class KnownRouteGuidanceProcedure
 
         NextLegIndex =
             0;
+
+        _lastAcceptedArrival =
+            null;
 
         _legs =
             Array.Empty<HistoricalBacktrackLeg>();
