@@ -25,6 +25,9 @@ public class CommanderBriefingService
 
     private readonly ShipJumpCapabilityKnowledge _shipJumpCapabilityKnowledge =
         new();
+
+    private readonly HistoricalTraversalKnowledge _historicalTraversalKnowledge =
+        new();
     private readonly OrganicSaleKnowledge _organicSaleKnowledge =
         new();
     private readonly UnsoldBiologicalHoldingsKnowledge
@@ -106,6 +109,20 @@ public class CommanderBriefingService
     /// </summary>
     public ShipJumpCapabilityKnowledge ShipJumpCapability =>
         _shipJumpCapabilityKnowledge;
+
+    /// <summary>
+    /// BSR-06:
+    ///
+    /// Authoritative historical directed traversal observations reconstructed
+    /// from Frontier journal evidence.
+    ///
+    /// This is historical Knowledge only.
+    ///
+    /// It does not establish current reachability, reverse traversal, route
+    /// recommendation or navigation authority.
+    /// </summary>
+    public HistoricalTraversalKnowledge HistoricalTraversals =>
+        _historicalTraversalKnowledge;
 
     /// <summary>
     /// Operation CODEX V:
@@ -203,6 +220,24 @@ public class CommanderBriefingService
     }
 
     /// <summary>
+    /// BSR-06:
+    ///
+    /// Recover directed historical traversal Knowledge from available
+    /// chronological Frontier journal history.
+    ///
+    /// Frontier journals remain durable authority.
+    ///
+    /// This does not mutate CommanderState and does not establish current
+    /// route feasibility or navigation authority.
+    /// </summary>
+    public void RecoverHistoricalTraversals(
+        IEnumerable<string> journalLines)
+    {
+        _historicalTraversalKnowledge.Observe(
+            journalLines);
+    }
+
+    /// <summary>
     /// Operation CODEX V:
     ///
     /// Recover realized biological transaction Knowledge from available
@@ -257,6 +292,9 @@ public class CommanderBriefingService
             history);
 
         _shipJumpCapabilityKnowledge.Observe(
+            history);
+
+        _historicalTraversalKnowledge.Observe(
             history);
         _organicSaleKnowledge.Observe(
             history);
