@@ -968,7 +968,9 @@ new();
                         _briefingService.State,
                         _briefingService.UnsoldBiologicalHoldings,
                         locationMemoryResources,
-                        biologicalSweepResources);
+                        biologicalSweepResources,
+                            biologicalSurvey:
+                                _briefingService.BiologicalSurvey);
         }
         catch (Exception exception)
             when (
