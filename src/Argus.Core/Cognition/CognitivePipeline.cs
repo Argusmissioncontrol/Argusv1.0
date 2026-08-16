@@ -44,6 +44,14 @@ public sealed class CognitivePipeline
         _biologicalSweepMostSignalsExpression =
             new();
 
+    private readonly BiologicalSweepClosestCandidateResolver
+        _biologicalSweepClosestCandidateResolver =
+            new();
+
+    private readonly BiologicalSweepClosestCandidateExpression
+        _biologicalSweepClosestCandidateExpression =
+            new();
+
     private readonly LocationMemoryExpression _locationMemoryExpression =
         new();
 
@@ -235,7 +243,9 @@ public sealed class CognitivePipeline
             BiologicalSweepRequestResources?
                 biologicalSweepResources,
             BiologicalSurveyKnowledge?
-                biologicalSurvey = null)
+                biologicalSurvey = null,
+            SystemPositionKnowledge?
+                systemPositions = null)
     {
         ArgumentNullException.ThrowIfNull(
             unsoldBiologicalHoldings);
@@ -254,7 +264,8 @@ public sealed class CognitivePipeline
             unsoldBiologicalHoldings,
             locationMemoryResources,
             biologicalSweepResources,
-            biologicalSurvey);
+            biologicalSurvey,
+            systemPositions);
     }
 
     /// <summary>
@@ -305,6 +316,9 @@ public sealed class CognitivePipeline
                 null,
         BiologicalSurveyKnowledge?
             biologicalSurvey =
+                null,
+        SystemPositionKnowledge?
+            systemPositions =
                 null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(
@@ -334,6 +348,19 @@ public sealed class CognitivePipeline
                 return ProcessBiologicalSweepMostSignalsInformation(
                     biologicalSweepResources,
                     biologicalSurvey);
+            }
+
+
+            if (
+                requestInterpretation.InformationSubject ==
+                InformationSubject.BiologicalSweepClosestCandidate
+            )
+            {
+                return ProcessBiologicalSweepClosestCandidateInformation(
+                    state,
+                    biologicalSweepResources,
+                    biologicalSurvey,
+                    systemPositions);
             }
 
 
@@ -702,6 +729,86 @@ return HandledSilence();
             Judgement:
                 null);
     }
+
+    private CognitivePipelineResult
+        ProcessBiologicalSweepClosestCandidateInformation(
+            CommanderState state,
+            BiologicalSweepRequestResources?
+                biologicalSweepResources,
+            BiologicalSurveyKnowledge?
+                biologicalSurvey,
+            SystemPositionKnowledge?
+                systemPositions)
+    {
+        BiologicalSweepClosestCandidateResolution resolution;
+
+
+        if (
+            biologicalSweepResources is null ||
+            systemPositions is null
+        )
+        {
+            resolution =
+                new BiologicalSweepClosestCandidateResolution(
+                    IsAvailable:
+                        false,
+                    IsComplete:
+                        false,
+                    DistanceLy:
+                        null,
+                    Bodies:
+                        Array.Empty<BiologicalSweepClosestCandidateBody>());
+        }
+        else
+        {
+            resolution =
+                _biologicalSweepClosestCandidateResolver.Resolve(
+                    currentSystemAddress:
+                        state.CurrentSystemAddress,
+                    candidateBodyKeys:
+                        biologicalSweepResources.Memory.CandidateBodyKeys,
+                    positions:
+                        systemPositions);
+        }
+
+
+        var bodyNames =
+            new Dictionary<BodyBiologyKey, string>();
+
+
+        foreach (
+            BiologicalSweepClosestCandidateBody body
+            in resolution.Bodies)
+        {
+            var bodyKnowledge =
+                biologicalSurvey?.Find(
+                    body.BodyKey.SystemAddress,
+                    body.BodyKey.BodyId);
+
+
+            if (
+                bodyKnowledge is not null &&
+                !string.IsNullOrWhiteSpace(
+                    bodyKnowledge.BodyName) &&
+                bodyKnowledge.BodyName !=
+                    CommanderBriefing.Unknown
+            )
+            {
+                bodyNames[body.BodyKey] =
+                    bodyKnowledge.BodyName;
+            }
+        }
+
+
+        return new CognitivePipelineResult(
+            Communication:
+                _biologicalSweepClosestCandidateExpression.Express(
+                    resolution,
+                    bodyNames),
+            Judgement:
+                null);
+    }
+
 
     private CognitivePipelineResult
         ProcessBiologicalSweepMostSignalsInformation(

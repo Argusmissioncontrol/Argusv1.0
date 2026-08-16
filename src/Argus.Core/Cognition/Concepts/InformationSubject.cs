@@ -17,5 +17,6 @@ public enum InformationSubject
     Unknown,
     ExobiologySampleProgress,
     UnsoldExobiologyExpectedBaseValue,
-    BiologicalSweepMostSignals
+    BiologicalSweepMostSignals,
+    BiologicalSweepClosestCandidate
 }
