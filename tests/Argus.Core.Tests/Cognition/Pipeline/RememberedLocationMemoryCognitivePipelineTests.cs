@@ -101,7 +101,8 @@ public sealed class RememberedLocationMemoryCognitivePipelineTests
                 File.Exists(
                     returnPath));
 
-            Assert.Null(
+            Assert.Equal(
+                "Got it. I've pinned Test System.",
                 result.Communication);
 
             Assert.Null(
@@ -577,7 +578,8 @@ public sealed class RememberedLocationMemoryCognitivePipelineTests
                 File.Exists(
                     returnPath));
 
-            Assert.Null(
+            Assert.Equal(
+                "Got it. I've pinned Selected Body.",
                 result.Communication);
 
             Assert.Null(

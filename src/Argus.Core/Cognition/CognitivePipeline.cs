@@ -36,6 +36,9 @@ public sealed class CognitivePipeline
     private readonly InformationExpression _informationExpression =
         new();
 
+    private readonly LocationMemoryExpression _locationMemoryExpression =
+        new();
+
     private readonly IntentInterpreter _intentInterpreter =
         new();
 
@@ -422,14 +425,24 @@ return HandledSilence();
         // Duplicate stable identity is a valid no-op.
         //
         // Persistence failure is deliberately allowed to surface.
-        _ =
+        bool created =
             rememberedLocationMemory.TryRememberSystem(
                 referent.SystemAddress.Value,
                 referent.Label,
                 resources.RequestAtUtc);
 
 
-        return HandledSilence();
+        return new CognitivePipelineResult(
+            Communication:
+                _locationMemoryExpression
+                    .Express(
+                        referent.SystemAddress.Value,
+                        bodyId:
+                            null,
+                        referent.Label,
+                        created),
+            Judgement:
+                null);
     }
 
 
@@ -483,7 +496,7 @@ return HandledSilence();
         // Duplicate stable identity is a valid no-op.
         //
         // Persistence failure is deliberately allowed to surface.
-        _ =
+        bool created =
             rememberedLocationMemory.TryRememberBody(
                 referent.SystemAddress.Value,
                 referent.BodyId.Value,
@@ -491,7 +504,16 @@ return HandledSilence();
                 resources.RequestAtUtc);
 
 
-        return HandledSilence();
+        return new CognitivePipelineResult(
+            Communication:
+                _locationMemoryExpression
+                    .Express(
+                        referent.SystemAddress.Value,
+                        referent.BodyId.Value,
+                        referent.Label,
+                        created),
+            Judgement:
+                null);
     }
 
     private static CognitivePipelineResult HandledSilence()
