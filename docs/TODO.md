@@ -57,40 +57,555 @@ Selected-body, acknowledgement, duplicate and forget-last behaviour are all:
 
 **LIVE ACCEPTED**
 
-## Priority 0 - Memory / Explorer direction gate
+## Priority 0 - Operation BIOLOGICAL SWEEP / ROUTE GUIDANCE
 
 Status:
 
-**ACTIVE DECISION GATE / NO NEW CODE CAPABILITY SELECTED**
+**ACCEPTED ENGINEERING ARC / BSR-01 PLANNED**
 
-The current remembered-location control slice is complete.
+The previous Memory / Explorer direction gate is resolved.
 
-Before extending it, choose one concrete Commander-facing scenario.
+The accepted Commander-facing capability is an exobiology sweep that can retain
+useful biological opportunities across multiple systems, compare those
+opportunities later, and eventually provide bounded on-demand navigation
+guidance.
 
-Potential candidates already discussed include:
+Representative end-to-end interaction:
 
-- list / inspect current pins;
-- forget one specifically identified pin;
-- flexible language mapping such as `pin that`;
-- retaining destinations with biologically interesting evidence;
-- another concrete prospective reminder.
+    Commander establishes a biological sweep
+        ->
+    ARGUS tracks relevant biological discoveries across multiple systems
+        ->
+    Commander asks which candidate is closest / richest / strongest
+        ->
+    ARGUS compares authoritative evidence
+        ->
+    Commander chooses navigation assistance
+        ->
+    ARGUS plans or guides a bounded route
+        ->
+    Commander remains the pilot
 
-These are candidates only.
+The feature may span Memory, Knowledge, Context, Understanding, Judgement,
+ship capability and Navigation because the concrete capability earns those
+responsibilities.
 
-Do not implement several at once.
+Do not collapse their ownership.
 
-Do not create a generic Memory framework merely because several candidates share
-the word Memory.
+---
 
-The selected scenario must first answer:
+## BSR Language Interpretation Law
 
-1. What does the Commander gain?
-2. What evidence establishes factual identity?
-3. What ARGUS-owned semantic Memory or Context is required?
-4. Does the scenario require Judgement, or is it a direct Commander request?
-5. What authority is explicitly granted?
-6. What live acceptance proves the behaviour?
-7. What complexity passes the Gain Test?
+All Commander phrases written in this plan are:
+
+**REPRESENTATIVE BEHAVIOURAL EXAMPLES**
+
+They are not a permanent command grammar.
+
+Examples such as:
+
+`Keep track of all biosignals we detect.`
+
+`Which one had the most biosignals?`
+
+`Which one is closest?`
+
+`Which looks like the best hit?`
+
+`Take me back there.`
+
+describe semantic intent, not the only accepted wording.
+
+Future natural-language machinery may interpret varied Commander phrasing and
+propose a bounded semantic intent.
+
+Examples may eventually include natural variants such as:
+
+- keep an eye out for bios while we jump around;
+- log the bio worlds we find;
+- what had the biggest bio count;
+- what was the closest decent one;
+- which one looks most promising;
+- get me back to that one.
+
+Language flexibility must never broaden factual truth.
+
+The language/model layer may help determine:
+
+    what semantic request the Commander probably expressed
+
+It must not independently decide:
+
+- which systems or bodies really exist;
+- which sweep candidates are valid;
+- stable system or body identity;
+- biological signal counts;
+- environmental facts;
+- ship capability;
+- route feasibility;
+- authority to act.
+
+Core resolves bounded authoritative candidates after language interpretation.
+
+Ambiguous factual referents must clarify or fail closed rather than letting a
+model invent the target.
+
+Preserve:
+
+    flexible conversation
+        +
+    bounded referents
+        +
+    deterministic consequences
+        +
+    explicit confirmation where consequential
+
+Brain first.
+
+Model never owns game truth.
+
+---
+
+## BSR Progress State Law
+
+Every BSR slice uses one of four states:
+
+`PLANNED`
+
+Accepted work exists but implementation has not started.
+
+`IN PROGRESS`
+
+The slice is actively being implemented or validated.
+
+`COMPLETED`
+
+Implementation is finished, regression evidence is green, and required live
+Elite acceptance has passed.
+
+`DEFERRED`
+
+The slice remains accepted but has an explicit reason not to proceed yet.
+
+State progression is normally:
+
+    PLANNED
+        ->
+    IN PROGRESS
+        ->
+    COMPLETED
+
+Do not mark a slice COMPLETED merely because code exists.
+
+Update this TODO as each slice changes state.
+
+---
+
+### BSR-01 - Explicit Biological Sweep Directive
+
+Status:
+
+**PLANNED**
+
+Commander gain:
+
+ARGUS understands that the Commander has started a bounded biological-search
+sweep and wants relevant biological opportunities retained for later comparison.
+
+Representative language:
+
+`Keep track of all biosignals we detect.`
+
+This wording is a placeholder for the semantic directive, not a rigid parser
+contract.
+
+Preserve:
+
+    BiologicalSearch objective
+        !=
+    active Biological Sweep Memory
+
+The objective describes what the Commander is trying to accomplish.
+
+The sweep describes which observations belong to this particular requested
+operation.
+
+The active sweep should ultimately survive ARGUS restart.
+
+Do not create a generic expedition framework.
+
+Do not grant navigation authority.
+
+---
+
+### BSR-02 - Durable Sweep Candidate Capture
+
+Status:
+
+**PLANNED**
+
+During an active sweep, authoritative biological body discoveries must remain
+available for later sweep queries.
+
+Stable body identity remains:
+
+    SystemAddress
+        +
+    BodyID
+
+Sweep Memory must not become a second owner of biological world truth.
+
+Existing biological World Knowledge remains authoritative for facts such as:
+
+- biological signal count;
+- supported environmental evidence;
+- known genera / species where already owned;
+- other established exobiology facts.
+
+Sweep Memory should retain only the smallest durable operation scope and
+candidate identities required for later reasoning.
+
+Candidate tracking must survive ARGUS restart before this slice is COMPLETED.
+
+---
+
+### BSR-03 - Query: Most Biosignals
+
+Status:
+
+**PLANNED**
+
+Representative meaning:
+
+`Which one had the most biosignals?`
+
+ARGUS compares authoritative known biological signal counts for sweep
+candidates.
+
+Return the exact body identity and known count.
+
+Do not arbitrarily break ties.
+
+Signal count must not be misrepresented as:
+
+- rarity;
+- monetary value;
+- probability;
+- guaranteed landing value;
+- best overall opportunity.
+
+---
+
+### BSR-04 - Query: Closest Biological Candidate
+
+Status:
+
+**PLANNED**
+
+Representative meaning:
+
+`Which bio is closest to us?`
+
+Use authoritative galactic coordinates for current system and candidate systems.
+
+Preserve:
+
+    closest by geometric distance
+        !=
+    fewest jumps
+        !=
+    lowest fuel cost
+        !=
+    best biological opportunity
+
+Spatial truth must remain deterministic.
+
+---
+
+### BSR-05 - Ship Jump Capability
+
+Status:
+
+**PLANNED**
+
+Route reasoning requires trustworthy knowledge of relevant jump capability.
+
+Preserve:
+
+    reported / rated maximum jump range
+        !=
+    guaranteed current reachable jump distance
+
+Investigate existing Loadout / jump / ship evidence before choosing the model.
+
+Historical successful jumps may inform knowledge but do not prove a leg remains
+currently executable after fuel, cargo, loadout or boost conditions change.
+
+Do not create a giant ship capability subsystem.
+
+Add only what route planning earns.
+
+---
+
+### BSR-06 - Shared Travel Graph / Backtracking
+
+Status:
+
+**PLANNED**
+
+ARGUS should retain useful travel knowledge from authoritative jump evidence.
+
+A journey:
+
+    A -> B -> C -> D -> E
+
+may provide a known historical route back toward:
+
+    E -> D -> C
+
+when current ship capability supports those legs.
+
+Useful retained evidence may include:
+
+- stable system identity;
+- galactic coordinates;
+- actual observed jump connection;
+- jump distance;
+- relevant boost provenance.
+
+Preserve:
+
+    previously flown
+        !=
+    guaranteed currently flyable
+
+This capability should support the crewmate truth:
+
+`We've been there before. I know the way back.`
+
+---
+
+### BSR-07 - On-Demand Known-Route Guidance
+
+Status:
+
+**PLANNED**
+
+Representative meaning:
+
+`Take me back there.`
+
+For a route ARGUS can truthfully establish, guidance may proceed waypoint by
+waypoint.
+
+Candidate flow:
+
+    ARGUS establishes next waypoint
+        ->
+    copies system name to Windows clipboard
+        ->
+    Commander manually uses Galaxy Map
+        ->
+    Commander jumps
+        ->
+    authoritative FSDJump confirms arrival
+        ->
+    ARGUS advances route
+
+This feature is explicitly on demand.
+
+ARGUS must not:
+
+- inject into Elite;
+- automate Galaxy Map input;
+- simulate Commander keyboard/mouse control;
+- fly the ship;
+- silently change strategic destination.
+
+---
+
+### BSR-08 - Exobiology Opportunity Ranking / Best Hit
+
+Status:
+
+**PLANNED**
+
+Representative meanings include:
+
+`Which one looks like the best hit?`
+
+`What was our best biological prospect?`
+
+ARGUS may combine already-owned authoritative evidence such as:
+
+- biological signal count;
+- body environment;
+- supported occurrence candidates;
+- deterministic value knowledge;
+- specialist uncertainty.
+
+This is Judgement.
+
+Current occurrence eligibility is not a statistically calibrated probability
+model.
+
+Do not manufacture numeric probability.
+
+Preserve:
+
+    strongest evidence-supported opportunity
+        !=
+    highest signal count
+        !=
+    closest candidate
+
+Unknown and Partial remain valid results.
+
+---
+
+### BSR-09 - Dense Exploration Route Strategy
+
+Status:
+
+**PLANNED**
+
+The Commander may prefer discovery density over fastest transit.
+
+Representative language:
+
+`Keep the jumps short.`
+
+The semantic strategy is:
+
+- remain within trustworthy ship capability;
+- favour shorter useful hops;
+- favour systems not already covered by the sweep where possible;
+- continue making reasonable progress toward destination;
+- avoid neutron / boost optimisation unless explicitly requested.
+
+Preserve:
+
+    ship capability
+        !=
+    Commander route strategy
+
+Do not define dense exploration as mathematically minimum jump distance.
+
+Exact tuning must be earned from real Commander gameplay.
+
+---
+
+### BSR-10 - External Stellar Map / Route Provider Gate
+
+Status:
+
+**PLANNED**
+
+ARGUS's shared travel Knowledge can route through systems / connections it
+already knows.
+
+Planning novel routes through unknown intermediate stars requires legitimate
+external galactic knowledge or a route provider.
+
+Research later:
+
+- stellar catalogue options;
+- coordinates;
+- route calculation;
+- dense-exploration needs;
+- local cache;
+- provider availability and failure;
+- provenance and updates.
+
+Do not maintain a giant local galaxy database merely because one exists.
+
+External providers supply data or candidate routes.
+
+ARGUS retains ownership of:
+
+- objective;
+- route strategy;
+- target selection;
+- Judgement;
+- authority;
+- communication.
+
+---
+
+### BSR-11 - Elite NavRoute Awareness
+
+Status:
+
+**PLANNED**
+
+When the Commander manually plots an Elite route, ARGUS may consume legitimate
+read-only NavRoute / journal evidence.
+
+Potential gain:
+
+- understand Elite's actual plotted route;
+- know remaining route systems;
+- observe progress;
+- detect route changes;
+- reconcile ARGUS guidance with the route the Commander actually chose.
+
+This is route Understanding.
+
+It does not grant authority to alter the Galaxy Map.
+
+---
+
+## Operation BIOLOGICAL SWEEP hard boundaries
+
+Preserve:
+
+    biological World Knowledge
+        !=
+    sweep Memory
+
+    current Commander objective
+        !=
+    sweep scope
+
+    most biosignals
+        !=
+    closest candidate
+        !=
+    best opportunity
+
+    geometric proximity
+        !=
+    route feasibility
+
+    ship capability
+        !=
+    route strategy
+
+    historical route
+        !=
+    currently executable route
+
+    route recommendation
+        !=
+    execution authority
+
+    external provider
+        !=
+    ARGUS cognition
+
+    flexible language
+        !=
+    flexible truth
+
+The Commander chooses intent.
+
+ARGUS may understand, remember, compare, judge, plan and guide.
+
+ARGUS does not become the pilot.
+
+Brain first.
+
+Model last.
 
 ## Intentional restraint - Bulk pin deletion
 

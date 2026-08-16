@@ -480,74 +480,78 @@ becomes the deliberate capability.
 
 # Exact Immediate Continuation Point
 
-The current Memory-control slice is complete and live accepted at:
+The remembered-location Memory-control slice remains complete and live accepted.
 
-`c59e84d`
+The Memory / Explorer direction gate is resolved.
 
-Do not reopen:
+Accepted next arc:
 
-- selected-body durable identity;
-- exact acknowledgement;
-- duplicate suppression;
-- `Forget last pin.`;
-- empty-pin handling;
+**OPERATION BIOLOGICAL SWEEP / ROUTE GUIDANCE**
 
-without new evidence of a defect.
+The complete planned slice order and progress states are owned by:
+
+`docs/TODO.md`
+
+Current active planning state:
+
+`BSR-01 - Explicit Biological Sweep Directive`
+
+**PLANNED**
+
+No BSR implementation has started.
+
+All example Commander phrases in the BSR plan are representative semantic
+examples rather than rigid command syntax.
+
+Future natural-language machinery may map varied Commander wording onto bounded
+semantic intents.
+
+It must not own factual target identity, game truth, route feasibility,
+authority or deterministic consequence.
 
 The exact next engineering action is:
 
-**perform a bounded Memory / Explorer direction gate and select one concrete
-Commander-facing scenario before adding more capability.**
+**perform read-only BSR-01 repository reconnaissance.**
 
-Potential ideas already discussed include:
+Inspect:
 
-- list / inspect current pins;
-- forget a specifically identified pin;
-- flexible language mapping such as `pin that`;
-- retaining biologically interesting destinations;
-- another concrete prospective reminder.
+1. current Commander objective / directive Understanding;
+2. existing durable Memory patterns;
+3. biological survey World Knowledge;
+4. stable body identity;
+5. live FSS biological update flow;
+6. Mission Control composition of the relevant owners.
 
-These are candidates, not commitments.
+Determine the smallest truthful representation of:
 
-Do not build a generic Memory framework to serve hypothetical future cases.
+    explicit biological-sweep directive
+        ->
+    durable sweep scope
+        ->
+    existing biological Knowledge remains factual owner
 
-The next scenario must establish:
+Do not implement route planning yet.
 
-1. what the Commander gains;
-2. what authoritative evidence owns its truth;
-3. which existing ARGUS responsibility owns the semantic result;
-4. what bounded authority, if any, exists;
-5. what live acceptance would prove success.
+Do not implement jump-capability modelling yet.
 
-Preserve:
+Do not implement external galaxy-provider integration yet.
 
-    State
-        !=
-    Context
+When BSR-01 implementation starts, change:
 
-    Context
-        !=
-    Judgement
+    PLANNED
+        ->
+    IN PROGRESS
 
-    semantic referent
-        !=
-    factual identity
+Mark BSR-01 COMPLETED only after required automated and live acceptance evidence
+exists.
 
-    selected destination
-        !=
-    current physical location
-
-    remembered thing
-        !=
-    unfinished business
-
-    Memory
-        !=
-    execution authority
+Then promote the next accepted slice.
 
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+Flexible language does not create flexible truth.
 
 Capability never automatically grants authority.
 
