@@ -90,4 +90,34 @@ public sealed class LocationMemoryExpressionTests
             "Got it. I've pinned system 111.",
             result);
     }
+    [Fact]
+    public void ForgottenBody_WithLabel_NamesExactRemovedTarget()
+    {
+        string result =
+            _expression.ExpressForgotten(
+                systemAddress:
+                    111,
+                bodyId:
+                    9,
+                label:
+                    " Selected Body ");
+
+
+        Assert.Equal(
+            "Removed Selected Body from your pins.",
+            result);
+    }
+
+
+    [Fact]
+    public void NoPins_ReportsEmptyPinCollection()
+    {
+        string result =
+            _expression.ExpressNoPins();
+
+
+        Assert.Equal(
+            "You don't have any pinned locations.",
+            result);
+    }
 }

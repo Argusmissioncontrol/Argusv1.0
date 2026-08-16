@@ -36,6 +36,30 @@ public sealed class LocationMemoryExpression
     }
 
 
+    public string ExpressForgotten(
+        long systemAddress,
+        int? bodyId,
+        string? label)
+    {
+        string target =
+            DescribeTarget(
+                systemAddress,
+                bodyId,
+                label);
+
+
+        return
+            $"Removed {target} from your pins.";
+    }
+
+
+    public string ExpressNoPins()
+    {
+        return
+            "You don't have any pinned locations.";
+    }
+
+
     private static string DescribeTarget(
         long systemAddress,
         int? bodyId,

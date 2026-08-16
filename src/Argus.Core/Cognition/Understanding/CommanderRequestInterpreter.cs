@@ -97,6 +97,17 @@ public sealed class CommanderRequestInterpreter
         }
 
 
+        if (
+            text == "forget last pin." ||
+            text == "forget last pin" ||
+            text == "forget the last pin." ||
+            text == "forget the last pin")
+        {
+            return ForgetMemoryRequest(
+                CommanderMemoryReferent.LastPinnedLocation);
+        }
+
+
         return new CommanderRequestInterpretation(
             CommanderRequestKind.Unknown,
             InformationSubject.Unknown);
@@ -115,5 +126,18 @@ public sealed class CommanderRequestInterpreter
                 CommanderMemoryAction.Remember,
                 referent,
                 significance));
+    }
+
+
+    private static CommanderRequestInterpretation ForgetMemoryRequest(
+        CommanderMemoryReferent referent)
+    {
+        return new CommanderRequestInterpretation(
+            CommanderRequestKind.MemoryRequest,
+            InformationSubject.Unknown,
+            new CommanderMemoryRequest(
+                CommanderMemoryAction.Forget,
+                referent,
+                CommanderMemorySignificance.Unknown));
     }
 }

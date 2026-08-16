@@ -669,6 +669,168 @@ public sealed class RememberedLocationMemoryCognitivePipelineTests
         }
     }
 
+
+    [Fact]
+    public void ForgetLastPin_RemovesNewestDurablePinWithoutStatus()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string rememberedPath =
+                Path.Combine(
+                    directory,
+                    "remembered-locations.json");
+
+            var rememberedMemory =
+                RememberedMemory(
+                    rememberedPath);
+
+            Assert.True(
+                rememberedMemory.TryRememberSystem(
+                    111,
+                    "First System",
+                    RequestAt.AddMinutes(-2)));
+
+            Assert.True(
+                rememberedMemory.TryRememberBody(
+                    111,
+                    9,
+                    "Newest Body",
+                    RequestAt.AddMinutes(-1)));
+
+            var pipeline =
+                new CognitivePipeline();
+
+
+            CognitivePipelineResult result =
+                pipeline
+                    .ProcessWithInformationKnowledgeAndLocationMemory(
+                        "Forget last pin.",
+                        State(
+                            111,
+                            "Test System"),
+                        new UnsoldBiologicalHoldingsKnowledge(),
+                        Resources(
+                            returnMemory:
+                                null,
+                            rememberedMemory,
+                            status:
+                                null,
+                            NoStatus()));
+
+
+            RememberedLocation remaining =
+                Assert.Single(
+                    rememberedMemory.Locations);
+
+            Assert.Equal(
+                111,
+                remaining.SystemAddress);
+
+            Assert.Null(
+                remaining.BodyId);
+
+            Assert.Equal(
+                "First System",
+                remaining.Label);
+
+            Assert.Equal(
+                "Removed Newest Body from your pins.",
+                result.Communication);
+
+            Assert.Null(
+                result.Judgement);
+
+
+            var reloaded =
+                new DurableRememberedLocationMemory(
+                    new RememberedLocationMemoryFileStore(
+                        rememberedPath));
+
+            RememberedLocation durableRemaining =
+                Assert.Single(
+                    reloaded.Locations);
+
+            Assert.Equal(
+                111,
+                durableRemaining.SystemAddress);
+
+            Assert.Null(
+                durableRemaining.BodyId);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
+
+
+    [Fact]
+    public void ForgetLastPin_NoPins_ReportsNothingToRemove()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string rememberedPath =
+                Path.Combine(
+                    directory,
+                    "remembered-locations.json");
+
+            var rememberedMemory =
+                RememberedMemory(
+                    rememberedPath);
+
+            var pipeline =
+                new CognitivePipeline();
+
+
+            CognitivePipelineResult result =
+                pipeline
+                    .ProcessWithInformationKnowledgeAndLocationMemory(
+                        "Forget last pin.",
+                        State(
+                            111,
+                            "Test System"),
+                        new UnsoldBiologicalHoldingsKnowledge(),
+                        Resources(
+                            returnMemory:
+                                null,
+                            rememberedMemory,
+                            status:
+                                null,
+                            NoStatus()));
+
+
+            Assert.Empty(
+                rememberedMemory.Locations);
+
+            Assert.False(
+                File.Exists(
+                    rememberedPath));
+
+            Assert.Equal(
+                "You don't have any pinned locations.",
+                result.Communication);
+
+            Assert.Null(
+                result.Judgement);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
+
     private static DurableRememberedLocationMemory RememberedMemory(
         string path)
     {

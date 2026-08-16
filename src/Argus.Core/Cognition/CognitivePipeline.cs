@@ -338,6 +338,19 @@ public sealed class CognitivePipeline
                 resources);
         }
 
+        if (
+            memoryRequest.Action ==
+                CommanderMemoryAction.Forget &&
+            memoryRequest.Referent ==
+                CommanderMemoryReferent.LastPinnedLocation &&
+            memoryRequest.Significance ==
+                CommanderMemorySignificance.Unknown
+        )
+        {
+            return ProcessForgetLastRememberedLocationRequest(
+                resources);
+        }
+
         // The Memory request was understood but no currently accepted concrete
         // capability fulfils this semantic combination.
         //
@@ -512,6 +525,56 @@ return HandledSilence();
                         referent.BodyId.Value,
                         referent.Label,
                         created),
+            Judgement:
+                null);
+    }
+
+    private CognitivePipelineResult
+        ProcessForgetLastRememberedLocationRequest(
+            LocationMemoryRequestResources? resources)
+    {
+        DurableRememberedLocationMemory? rememberedLocationMemory =
+            resources?
+                .RememberedLocationMemory;
+
+
+        if (rememberedLocationMemory is null)
+        {
+            return HandledSilence();
+        }
+
+
+        // DurableRememberedLocationMemory owns semantic / persistence
+        // coherence.
+        //
+        // Persistence failure is deliberately allowed to surface. Cognition
+        // must not claim removal unless durable Memory actually changed.
+        bool removed =
+            rememberedLocationMemory.TryForgetLast(
+                out RememberedLocation? forgotten);
+
+
+        if (
+            !removed ||
+            forgotten is null
+        )
+        {
+            return new CognitivePipelineResult(
+                Communication:
+                    _locationMemoryExpression
+                        .ExpressNoPins(),
+                Judgement:
+                    null);
+        }
+
+
+        return new CognitivePipelineResult(
+            Communication:
+                _locationMemoryExpression
+                    .ExpressForgotten(
+                        forgotten.SystemAddress,
+                        forgotten.BodyId,
+                        forgotten.Label),
             Judgement:
                 null);
     }

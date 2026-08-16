@@ -16,6 +16,8 @@ namespace Argus.Core.Memory;
 /// This class owns:
 ///
 /// - stable-identity duplicate suppression;
+/// - accepted creation order of retained pins;
+/// - bounded removal of the most recently created pin;
 /// - retained remembered-location semantics.
 ///
 /// It does not interpret Commander language, resolve factual referents, persist
@@ -119,6 +121,42 @@ public sealed class RememberedLocationMemory
 
         return true;
     }
+
+
+    /// <summary>
+    /// Attempts to forget exactly one pin: the most recently successfully
+    /// created remembered-location entry.
+    ///
+    /// Duplicate remember requests do not change this ordering because they do
+    /// not create or rewrite a record.
+    ///
+    /// False means no remembered-location pins exist.
+    /// </summary>
+    public bool TryForgetLast(
+        out RememberedLocation? forgotten)
+    {
+        if (_locations.Count == 0)
+        {
+            forgotten =
+                null;
+
+            return false;
+        }
+
+
+        int index =
+            _locations.Count - 1;
+
+        forgotten =
+            _locations[index];
+
+        _locations.RemoveAt(
+            index);
+
+
+        return true;
+    }
+
 
     internal static RememberedLocationMemory Restore(
         IEnumerable<RememberedLocation> locations)

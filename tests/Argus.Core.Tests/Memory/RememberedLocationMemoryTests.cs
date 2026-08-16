@@ -182,4 +182,97 @@ public sealed class RememberedLocationMemoryTests
             firstAt,
             location.RememberedAtUtc);
     }
+    [Fact]
+    public void TryForgetLast_RemovesNewestCreatedPin_AndDuplicateDoesNotReorder()
+    {
+        var memory =
+            new RememberedLocationMemory();
+
+        DateTimeOffset firstAt =
+            DateTimeOffset.Parse(
+                "2026-08-15T18:00:00Z");
+
+        DateTimeOffset secondAt =
+            firstAt.AddMinutes(5);
+
+
+        Assert.True(
+            memory.TryRememberSystem(
+                111,
+                "First System",
+                firstAt));
+
+        Assert.True(
+            memory.TryRememberBody(
+                111,
+                9,
+                "Newest Body",
+                secondAt));
+
+        Assert.False(
+            memory.TryRememberBody(
+                111,
+                9,
+                "Duplicate Rename",
+                secondAt.AddHours(1)));
+
+
+        Assert.True(
+            memory.TryForgetLast(
+                out RememberedLocation? forgotten));
+
+        Assert.NotNull(
+            forgotten);
+
+        Assert.Equal(
+            111,
+            forgotten!.SystemAddress);
+
+        Assert.Equal(
+            9,
+            forgotten.BodyId);
+
+        Assert.Equal(
+            "Newest Body",
+            forgotten.Label);
+
+        Assert.Equal(
+            secondAt,
+            forgotten.RememberedAtUtc);
+
+
+        RememberedLocation remaining =
+            Assert.Single(
+                memory.Locations);
+
+        Assert.Equal(
+            111,
+            remaining.SystemAddress);
+
+        Assert.Null(
+            remaining.BodyId);
+
+        Assert.Equal(
+            "First System",
+            remaining.Label);
+    }
+
+
+    [Fact]
+    public void TryForgetLast_EmptyMemory_ReturnsFalse()
+    {
+        var memory =
+            new RememberedLocationMemory();
+
+
+        Assert.False(
+            memory.TryForgetLast(
+                out RememberedLocation? forgotten));
+
+        Assert.Null(
+            forgotten);
+
+        Assert.Empty(
+            memory.Locations);
+    }
 }

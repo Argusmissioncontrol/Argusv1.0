@@ -90,6 +90,7 @@ public sealed class DurableRememberedLocationMemory
         }
     }
 
+
     /// <summary>
     /// Attempts to durably remember one selected body.
     ///
@@ -140,4 +141,55 @@ public sealed class DurableRememberedLocationMemory
 
             throw;
         }
-    }}
+    }
+
+
+    /// <summary>
+    /// Attempts to durably forget exactly the most recently successfully
+    /// created remembered-location pin.
+    ///
+    /// False means there are no pins to remove.
+    ///
+    /// Persistence failure is surfaced and the full previous semantic
+    /// collection is restored.
+    /// </summary>
+    public bool TryForgetLast(
+        out RememberedLocation? forgotten)
+    {
+        RememberedLocation[] previous =
+            _memory
+                .Locations
+                .ToArray();
+
+
+        bool removed =
+            _memory.TryForgetLast(
+                out forgotten);
+
+
+        if (!removed)
+        {
+            return false;
+        }
+
+
+        try
+        {
+            _store.Save(
+                _memory);
+
+            return true;
+        }
+        catch
+        {
+            _memory =
+                RememberedLocationMemory.Restore(
+                    previous);
+
+            forgotten =
+                null;
+
+            throw;
+        }
+    }
+}
