@@ -32,15 +32,24 @@ Branch:
 
 Current accepted implementation checkpoint:
 
-`3646cd1f32c86b5c486a4954a0ef8f4a2619f74e`
+`2e439a3d6b05c84c0ab4e1709d13a4431aebe1d9`
 
 Commit:
 
-`feat: integrate biological sweep memory runtime`
+`feat: wire biological sweep candidate capture runtime`
 
-Local and upstream were verified identical.
+Core capability checkpoint immediately beneath it:
 
-Tracked working tree was clean after live acceptance.
+`6e33bbd2b262d7b3d342b67afb446a935c365b93`
+
+Commit:
+
+`feat: establish durable biological sweep candidate capture`
+
+Local and upstream were verified identical before BSR-02 documentation
+reconciliation.
+
+Tracked working tree was clean.
 
 Known deliberate untracked root evidence / research files remain:
 
@@ -56,7 +65,6 @@ Do not use:
 `git add .`
 
 ---
-
 # Verification
 
 Complete Windows solution:
@@ -65,65 +73,88 @@ Complete Windows solution:
 
 Core regression:
 
-**696 / 696 GREEN / GIG**
+**704 / 704 GREEN / GIG**
 
 BSR-01 live restart acceptance:
 
 **PASS**
 
-Elite Dangerous was completely off.
+The active Biological Sweep directive remained durable across ARGUS restart,
+preserved its original `StartedAtUtc`, and repeated semantic start remained
+idempotent.
 
-Accepted first start:
+BSR-02 zero-candidate live startup acceptance:
 
-> Keep track of bios while we're out here.
+**PASS**
 
-ARGUS:
+Active sweep start:
 
-> Got it. I'll keep track of biological finds.
+`2026-08-16T02:53:26.8496226+00:00`
 
-ARGUS was then closed completely and restarted.
+Read-only journal preflight found no qualifying biological evidence at or after
+the sweep start.
 
-Elite remained off.
+ARGUS startup recovery then proved:
 
-Repeating the same semantic fixture produced:
+- historical biological World Knowledge did not contaminate the active sweep;
+- zero candidates were captured;
+- the legacy BSR-01 durable JSON remained byte-for-byte unchanged.
 
-> I'm already keeping track of biological finds.
+BSR-02 positive live + restart acceptance:
+
+**PASS**
+
+Genuine Frontier biological evidence produced durable sweep candidate:
+
+`673373496833|5`
 
 Forensic verification proved:
 
-- `biological-sweep.json` existed after the first start;
-- durable Memory survived ARGUS restart;
+- the correct stable `SystemAddress + BodyID` identity entered Sweep Memory;
 - the original `StartedAtUtc` remained unchanged;
-- the duplicate start did not rewrite the durable file.
+- the candidate survived complete ARGUS restart;
+- duplicate restart reconciliation did not rewrite durable state.
+
+BSR-02 therefore satisfies its explicit completion requirement that candidate
+tracking survive ARGUS restart.
+
+The exact same-second boundary between Frontier journal timestamp precision and
+ARGUS sweep-start precision remains unproven by live field evidence.
+
+The deterministic implementation currently uses:
+
+    ObservedAtUtc >= StartedAtUtc
+
+Do not claim stronger clock-precision semantics than the evidence proves.
 
 ---
-
 # Current Development Arc
 
 Operation:
 
 **BIOLOGICAL SWEEP / ROUTE GUIDANCE**
 
-Completed slice:
+Completed slices:
 
-`BSR-01 - Explicit Biological Sweep Directive`
+- `BSR-01 - Explicit Biological Sweep Directive`;
+- `BSR-02 - Durable Sweep Candidate Capture`.
 
 Status:
 
-**COMPLETED**
+**COMPLETED THROUGH BSR-02**
 
 Next slice:
 
-`BSR-02 - Durable Sweep Candidate Capture`
+`BSR-03 - Query: Most Biosignals`
 
 Status:
 
 **PLANNED**
 
-Do not skip directly to routing, ship capability, NavRoute or external providers.
+Do not skip directly to closest-body reasoning, routing, ship capability,
+NavRoute or external providers.
 
 ---
-
 # BSR-01 Accepted Semantic Boundary
 
 Biological Sweep is dedicated operational Memory.
@@ -257,34 +288,45 @@ Continue to preserve:
 
 # Exact Immediate Continuation Point
 
-BSR-01 is complete.
+BSR-02 is complete and live accepted.
 
 The exact next engineering action is:
 
-**read-only BSR-02 repository reconnaissance.**
+**read-only BSR-03 repository reconnaissance.**
 
-The reconnaissance should determine:
+BSR-03 owns:
 
-1. how fresh `FSSBodySignals` / DSS biological evidence reaches
-   `BiologicalSurveyKnowledge`;
-2. what authoritative timestamps exist for relating evidence to
-   `StartedAtUtc`;
-3. how `SystemAddress + BodyID` candidate membership can be retained without
-   copying biological truth;
-4. whether candidate membership should be reconstructed, explicitly persisted,
-   or use the smallest justified hybrid;
-5. what repeated observations of the same body mean;
-6. how restart recovery prevents pre-sweep biology becoming new sweep evidence;
-7. how later queries resolve current authoritative World Knowledge for retained
-   candidate identities.
+`Query: Most Biosignals`
 
-BSR-02 remains:
+Representative meaning:
+
+> Which one had the most biosignals?
+
+Reconnaissance should determine:
+
+1. how retained `SystemAddress + BodyID` sweep identities resolve into current
+   authoritative `BiologicalSurveyKnowledge`;
+2. which existing API exposes authoritative known biological signal count for a
+   retained body;
+3. how unknown or absent signal-count truth must be represented rather than
+   guessed;
+4. how equal maximum counts are represented without arbitrarily breaking ties;
+5. where the semantic query belongs in Cognition without moving factual ranking
+   into Expression or Mission Control;
+6. how the result preserves exact body identity and known count;
+7. how tests prove signal count is not misrepresented as rarity, monetary
+   value, probability, guaranteed landing value or best overall opportunity.
+
+BSR-03 remains:
 
 **PLANNED**
 
-until reconnaissance is complete and implementation begins.
+until that repository reconnaissance is complete.
 
-Do not implement BSR-03 or later routing/query slices during BSR-02.
+Do not implement BSR-04 or later routing/navigation slices during BSR-03.
+
+The current active sweep and candidate `673373496833|5` are legitimate runtime
+Memory and must not be reset merely to manufacture tests.
 
 The Commander remains the protagonist.
 

@@ -4383,3 +4383,140 @@ ARGUS can retain both thoughts without collapsing them together.
 - requiring Elite to run merely to retain the directive;
 - capturing candidate bodies before BSR-02;
 - granting navigation or execution authority.
+
+---
+
+<!-- FM_052_BIOLOGICAL_SWEEP_CANDIDATE_CAPTURE -->
+
+# FM-052 - Durable Biological Sweep Candidate Capture
+
+## Situation
+
+A Biological Sweep is already active.
+
+While travelling, authoritative Frontier biological evidence identifies a body
+during the active sweep.
+
+ARGUS must remember that the body belongs to this sweep without becoming a
+second owner of biological world truth.
+
+## Stimulus
+
+Accepted biological World Knowledge receives authoritative evidence such as
+`FSSBodySignals` or `SAASignalsFound`.
+
+Stable body identity is:
+
+    SystemAddress
+        +
+    BodyID
+
+## Expected Understanding
+
+ARGUS distinguishes:
+
+    biological evidence observed during active sweep
+        ->
+    candidate membership
+
+from:
+
+    biological evidence observed only before sweep
+        ->
+    not candidate membership
+
+The current deterministic temporal rule is:
+
+    ObservedAtUtc >= StartedAtUtc
+
+The exact same-second cross-clock precision boundary has not yet been
+field-proven.
+
+## Expected Memory
+
+Biological Sweep Memory retains candidate membership using only:
+
+    SystemAddress
+        +
+    BodyID
+
+It must not copy biological world truth for convenience.
+
+Repeated membership is idempotent.
+
+Persistence failure must roll semantic Memory back.
+
+Legacy BSR-01 durable files containing only `StartedAtUtc` remain loadable.
+
+## Expected Knowledge
+
+`BiologicalSurveyKnowledge` remains authoritative for biological facts.
+
+Later reasoning resolves retained candidate identities back against current
+World Knowledge.
+
+## Expected Judgement
+
+Candidate capture alone does not mean:
+
+- this is the best biological opportunity;
+- this body is closest;
+- this body is most valuable;
+- ARGUS should communicate;
+- ARGUS should navigate;
+- ARGUS has execution authority.
+
+## Communication
+
+No Commander-facing communication is required merely because candidate
+membership was retained.
+
+Silence is valid.
+
+## Action
+
+Persist qualifying candidate identity into the active Biological Sweep.
+
+Do not:
+
+- copy biological truth into Sweep Memory;
+- select a destination;
+- alter Elite navigation;
+- rank candidates;
+- grant ship-control authority.
+
+## Historical Recovery Acceptance
+
+When no biological evidence exists at or after the active sweep start:
+
+    recover historical World Knowledge
+        ->
+    reconcile active sweep
+        ->
+    zero new candidates
+        ->
+    no durable rewrite
+
+This behaviour was live accepted.
+
+## Positive Restart Acceptance
+
+Accepted live evidence produced candidate:
+
+`673373496833|5`
+
+Required and accepted behaviour:
+
+    genuine Frontier biological evidence
+        ->
+    candidate membership persisted
+        ->
+    close ARGUS
+        ->
+    restart ARGUS
+        ->
+    same candidate remains
+        ->
+    duplicate reconciliation causes no rewrite
+
+The original `StartedAtUtc` remained unchanged.

@@ -358,33 +358,55 @@ deleted or rewritten by unrelated engineering work.
 
 Status:
 
-**PLANNED**
+**COMPLETED**
 
-During an active sweep, authoritative biological body discoveries must remain
+During an active sweep, authoritative biological body discoveries remain
 available for later sweep queries.
 
-Stable body identity remains:
+Stable candidate identity remains:
 
     SystemAddress
         +
     BodyID
 
-Sweep Memory must not become a second owner of biological world truth.
+Sweep Memory owns operation membership only.
 
-Existing biological World Knowledge remains authoritative for facts such as:
+`BiologicalSurveyKnowledge` remains authoritative for biological world truth.
 
-- biological signal count;
-- supported environmental evidence;
-- known genera / species where already owned;
-- other established exobiology facts.
+Accepted implementation behaviour:
 
-Sweep Memory should retain only the smallest durable operation scope and
-candidate identities required for later reasoning.
+- candidate membership is determined from authoritative biological evidence;
+- evidence observed only before the active sweep is excluded;
+- candidate identity is durably persisted without copying biological facts;
+- duplicate candidate membership is idempotent and does not rewrite durable
+  state;
+- legacy BSR-01 `StartedAtUtc`-only JSON remains loadable;
+- candidate persistence failure rolls semantic Memory back;
+- startup recovery may reconcile recovered World Knowledge without converting
+  pre-sweep history into current sweep membership.
 
-Candidate tracking must survive ARGUS restart before this slice is COMPLETED.
+Accepted verification:
+
+- Core regression: **704 / 704 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**;
+- zero-candidate startup acceptance proved historical recovery produced no
+  candidate and no durable rewrite when no qualifying post-sweep evidence
+  existed;
+- positive live Elite acceptance captured candidate `673373496833|5`;
+- the original `StartedAtUtc` remained unchanged;
+- the candidate survived complete ARGUS restart;
+- duplicate restart reconciliation caused no durable rewrite.
+
+The deterministic temporal rule currently uses:
+
+    ObservedAtUtc >= StartedAtUtc
+
+The exact same-second boundary between Frontier journal timestamp precision and
+ARGUS sweep-start precision has not been field-proven.
+
+Do not overclaim that precision question.
 
 ---
-
 ### BSR-03 - Query: Most Biosignals
 
 Status:
