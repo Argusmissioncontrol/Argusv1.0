@@ -20,6 +20,9 @@ public class CommanderBriefingService
     private readonly SystemSurveyKnowledge _systemSurveyKnowledge =
         new();
 
+    private readonly SystemPositionKnowledge _systemPositionKnowledge =
+        new();
+
     private readonly OrganicSaleKnowledge _organicSaleKnowledge =
         new();
     private readonly UnsoldBiologicalHoldingsKnowledge
@@ -82,6 +85,13 @@ public class CommanderBriefingService
     /// </summary>
     public SystemSurveyKnowledge SystemSurvey =>
         _systemSurveyKnowledge;
+
+    /// <summary>
+    /// Accumulated authoritative Frontier star-system position World Knowledge.
+    /// SystemAddress is the stable correlation key.
+    /// </summary>
+    public SystemPositionKnowledge SystemPositions =>
+        _systemPositionKnowledge;
 
 
     /// <summary>
@@ -150,6 +160,17 @@ public class CommanderBriefingService
             journalLines);
     }
 
+    /// <summary>
+    /// Recover system-position World Knowledge from historical Frontier journals.
+    /// This does not mutate CommanderState.
+    /// </summary>
+    public void RecoverSystemPositions(
+        IEnumerable<string> journalLines)
+    {
+        _systemPositionKnowledge.Observe(
+            journalLines);
+    }
+
 
     /// <summary>
     /// Operation CODEX V:
@@ -200,6 +221,9 @@ public class CommanderBriefingService
             history);
 
         _systemSurveyKnowledge.Observe(
+            history);
+
+        _systemPositionKnowledge.Observe(
             history);
 
         _organicSaleKnowledge.Observe(
