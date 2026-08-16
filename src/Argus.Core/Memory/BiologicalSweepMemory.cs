@@ -1,26 +1,44 @@
+using Argus.Core;
+
 namespace Argus.Core.Memory;
 
 /// <summary>
 /// Semantic owner of the currently active Biological Sweep.
 ///
-/// BSR-01 owns only whether a sweep is active and when it began.
+/// Biological Sweep Memory owns:
+///
+/// - whether a sweep is active;
+/// - when that sweep began;
+/// - stable biological body identities that belong to that sweep.
+///
+/// Candidate identity is SystemAddress + BodyID through BodyBiologyKey.
 ///
 /// This Memory deliberately does not own:
 ///
 /// - biological body facts;
 /// - biological signal counts;
+/// - surveyed genera or species;
+/// - environmental facts;
+/// - biological value;
 /// - candidate rankings;
 /// - CommanderObjective;
 /// - route planning;
 /// - ship capability;
 /// - dialogue.
 ///
-/// Later BSR slices may add additional earned Memory semantics without moving
-/// biological World Knowledge into this component.
+/// Biological World Knowledge remains authoritative for biological facts.
 /// </summary>
 public sealed class BiologicalSweepMemory
 {
+    private readonly List<BodyBiologyKey> _candidateBodyKeys =
+        new();
+
+
     public BiologicalSweep? ActiveSweep { get; private set; }
+
+
+    public IReadOnlyList<BodyBiologyKey> CandidateBodyKeys =>
+        _candidateBodyKeys.AsReadOnly();
 
 
     /// <summary>
@@ -50,21 +68,70 @@ public sealed class BiologicalSweepMemory
     }
 
 
+    /// <summary>
+    /// Attempts to retain one stable biological body identity as a member of
+    /// the active sweep.
+    ///
+    /// False means either:
+    ///
+    /// - no sweep is active; or
+    /// - that exact SystemAddress + BodyID identity is already retained.
+    ///
+    /// This method stores identity only.
+    ///
+    /// Biological facts remain owned by BiologicalSurveyKnowledge.
+    /// </summary>
+    public bool TryAddCandidate(
+        BodyBiologyKey bodyKey)
+    {
+        if (ActiveSweep is null)
+        {
+            return false;
+        }
+
+
+        if (_candidateBodyKeys.Contains(
+                bodyKey))
+        {
+            return false;
+        }
+
+
+        _candidateBodyKeys.Add(
+            bodyKey);
+
+
+        return true;
+    }
+
+
     internal static BiologicalSweepMemory Restore(
-        BiologicalSweep? activeSweep)
+        BiologicalSweep? activeSweep,
+        IEnumerable<BodyBiologyKey>? candidateBodyKeys =
+            null)
     {
         var memory =
             new BiologicalSweepMemory();
 
 
-        if (activeSweep is not null)
+        if (activeSweep is null)
         {
-            memory.ActiveSweep =
-                new BiologicalSweep(
-                    StartedAtUtc:
-                        activeSweep
-                            .StartedAtUtc
-                            .ToUniversalTime());
+            return memory;
+        }
+
+
+        memory.ActiveSweep =
+            new BiologicalSweep(
+                StartedAtUtc:
+                    activeSweep
+                        .StartedAtUtc
+                        .ToUniversalTime());
+
+
+        if (candidateBodyKeys is not null)
+        {
+            memory._candidateBodyKeys.AddRange(
+                candidateBodyKeys);
         }
 
 

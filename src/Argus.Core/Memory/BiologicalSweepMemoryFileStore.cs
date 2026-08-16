@@ -1,20 +1,26 @@
 using System.Text.Json;
+using Argus.Core;
 
 namespace Argus.Core.Memory;
 
 /// <summary>
 /// Byte persistence for Biological Sweep Memory.
 ///
-/// This component does not decide whether a sweep should start.
-///
 /// BiologicalSweepMemory owns semantic meaning.
+///
+/// This store owns only serialization, restoration and durable-file mechanics.
 ///
 /// Missing durable state means no active sweep.
 ///
 /// Corrupt or incomplete durable state is rejected rather than silently
 /// becoming invented empty Memory.
+///
+/// The persistence document deliberately keeps CandidateBodyKeys optional so
+/// the original BSR-01 JSON shape containing only StartedAtUtc remains
+/// readable.
 /// </summary>
 public sealed class BiologicalSweepMemoryFileStore
+    : IBiologicalSweepMemoryStore
 {
     private static readonly JsonSerializerOptions JsonOptions =
         new()
@@ -80,27 +86,41 @@ public sealed class BiologicalSweepMemoryFileStore
 
         try
         {
-            BiologicalSweep? sweep =
+            BiologicalSweepMemoryDocument? stored =
                 JsonSerializer.Deserialize<
-                    BiologicalSweep>(
+                    BiologicalSweepMemoryDocument>(
                         json,
                         JsonOptions);
 
 
-            if (sweep is null)
+            if (stored is null)
             {
                 throw new InvalidDataException(
                     "Biological Sweep Memory file contained no active sweep record.");
             }
 
 
-            Validate(
-                sweep);
+            ValidateStartTime(
+                stored.StartedAtUtc);
+
+
+            BodyBiologyKey[] candidates =
+                stored.CandidateBodyKeys ??
+                Array.Empty<BodyBiologyKey>();
+
+
+            ValidateCandidateIdentities(
+                candidates);
 
 
             return
                 BiologicalSweepMemory.Restore(
-                    sweep);
+                    new BiologicalSweep(
+                        StartedAtUtc:
+                            stored
+                                .StartedAtUtc
+                                .ToUniversalTime()),
+                    candidates);
         }
         catch (JsonException exception)
         {
@@ -136,8 +156,23 @@ public sealed class BiologicalSweepMemoryFileStore
         }
 
 
-        Validate(
-            sweep);
+        ValidateStartTime(
+            sweep.StartedAtUtc);
+
+        ValidateCandidateIdentities(
+            memory.CandidateBodyKeys);
+
+
+        var stored =
+            new BiologicalSweepMemoryDocument(
+                StartedAtUtc:
+                    sweep
+                        .StartedAtUtc
+                        .ToUniversalTime(),
+                CandidateBodyKeys:
+                    memory
+                        .CandidateBodyKeys
+                        .ToArray());
 
 
         string? directory =
@@ -164,7 +199,7 @@ public sealed class BiologicalSweepMemoryFileStore
         {
             string json =
                 JsonSerializer.Serialize(
-                    sweep,
+                    stored,
                     JsonOptions);
 
 
@@ -191,15 +226,38 @@ public sealed class BiologicalSweepMemoryFileStore
     }
 
 
-    private static void Validate(
-        BiologicalSweep sweep)
+    private static void ValidateStartTime(
+        DateTimeOffset startedAtUtc)
     {
-        if (
-            sweep.StartedAtUtc ==
-                default)
+        if (startedAtUtc == default)
         {
             throw new InvalidDataException(
                 "Biological Sweep Memory contained no valid start time.");
         }
     }
+
+
+    private static void ValidateCandidateIdentities(
+        IEnumerable<BodyBiologyKey> candidates)
+    {
+        var seen =
+            new HashSet<BodyBiologyKey>();
+
+
+        foreach (BodyBiologyKey candidate in candidates)
+        {
+            if (!seen.Add(
+                    candidate))
+            {
+                throw new InvalidDataException(
+                    "Biological Sweep Memory contained duplicate candidate body identity.");
+            }
+        }
+    }
+
+
+    private sealed record BiologicalSweepMemoryDocument(
+        DateTimeOffset StartedAtUtc,
+        BodyBiologyKey[]? CandidateBodyKeys =
+            null);
 }

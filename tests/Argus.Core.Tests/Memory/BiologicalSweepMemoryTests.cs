@@ -1,3 +1,4 @@
+using Argus.Core;
 using Argus.Core.Memory;
 
 namespace Argus.Core.Tests.Memory;
@@ -54,6 +55,40 @@ public sealed class BiologicalSweepMemoryTests
             memory.ActiveSweep!.StartedAtUtc);
     }
 
+
+    [Fact]
+    public void TryAddCandidate_ActiveSweep_RetainsStableBodyIdentityOnce()
+    {
+        var memory =
+            new BiologicalSweepMemory();
+
+        Assert.True(
+            memory.TryStart(
+                StartedAt));
+
+        var bodyKey =
+            new BodyBiologyKey(
+                1458376676066,
+                15);
+
+
+        Assert.True(
+            memory.TryAddCandidate(
+                bodyKey));
+
+        Assert.False(
+            memory.TryAddCandidate(
+                bodyKey));
+
+
+        BodyBiologyKey candidate =
+            Assert.Single(
+                memory.CandidateBodyKeys);
+
+        Assert.Equal(
+            bodyKey,
+            candidate);
+    }
 
     [Fact]
     public void Load_MissingFile_HasNoActiveSweep()
@@ -137,6 +172,72 @@ public sealed class BiologicalSweepMemoryTests
         }
     }
 
+
+    [Fact]
+    public void TryAddCandidate_DurableMemory_PersistsAndReloads()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string path =
+                Path.Combine(
+                    directory,
+                    "biological-sweep.json");
+
+            var durable =
+                new DurableBiologicalSweepMemory(
+                    new BiologicalSweepMemoryFileStore(
+                        path));
+
+
+            Assert.True(
+                durable.TryStart(
+                    StartedAt));
+
+
+            var bodyKey =
+                new BodyBiologyKey(
+                    1458376676066,
+                    15);
+
+
+            Assert.True(
+                durable.TryAddCandidate(
+                    bodyKey));
+
+
+            var reloaded =
+                new DurableBiologicalSweepMemory(
+                    new BiologicalSweepMemoryFileStore(
+                        path));
+
+
+            Assert.NotNull(
+                reloaded.ActiveSweep);
+
+            Assert.Equal(
+                StartedAt.ToUniversalTime(),
+                reloaded.ActiveSweep!.StartedAtUtc);
+
+
+            BodyBiologyKey candidate =
+                Assert.Single(
+                    reloaded.CandidateBodyKeys);
+
+            Assert.Equal(
+                bodyKey,
+                candidate);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
 
     [Fact]
     public void TryStart_Duplicate_DoesNotRewriteDurableMemory()
@@ -240,6 +341,116 @@ public sealed class BiologicalSweepMemoryTests
 
 
     [Fact]
+    public void Load_LegacyBsr01Json_RestoresSweepWithNoCandidates()
+    {
+        string directory =
+            CreateTemporaryDirectory();
+
+        try
+        {
+            string path =
+                Path.Combine(
+                    directory,
+                    "biological-sweep.json");
+
+            File.WriteAllText(
+                path,
+                """
+                {
+                  "StartedAtUtc": "2026-08-16T01:00:00+00:00"
+                }
+                """);
+
+
+            var memory =
+                new DurableBiologicalSweepMemory(
+                    new BiologicalSweepMemoryFileStore(
+                        path));
+
+
+            Assert.NotNull(
+                memory.ActiveSweep);
+
+            Assert.Equal(
+                StartedAt.ToUniversalTime(),
+                memory.ActiveSweep!.StartedAtUtc);
+
+            Assert.Empty(
+                memory.CandidateBodyKeys);
+        }
+        finally
+        {
+            Directory.Delete(
+                directory,
+                recursive:
+                    true);
+        }
+    }
+
+
+    [Fact]
+    public void TryAddCandidate_PersistenceFailure_RollsBackToPreviouslyDurableState()
+    {
+        var store =
+            new ControllableBiologicalSweepMemoryStore();
+
+        var memory =
+            new DurableBiologicalSweepMemory(
+                store);
+
+
+        Assert.True(
+            memory.TryStart(
+                StartedAt));
+
+
+        var bodyKey =
+            new BodyBiologyKey(
+                1458376676066,
+                15);
+
+
+        store.FailSaves =
+            true;
+
+
+        Assert.Throws<IOException>(
+            () =>
+                memory.TryAddCandidate(
+                    bodyKey));
+
+
+        Assert.NotNull(
+            memory.ActiveSweep);
+
+        Assert.Equal(
+            StartedAt.ToUniversalTime(),
+            memory.ActiveSweep!.StartedAtUtc);
+
+        Assert.Empty(
+            memory.CandidateBodyKeys);
+
+
+        store.FailSaves =
+            false;
+
+        var reloaded =
+            new DurableBiologicalSweepMemory(
+                store);
+
+
+        Assert.NotNull(
+            reloaded.ActiveSweep);
+
+        Assert.Equal(
+            StartedAt.ToUniversalTime(),
+            reloaded.ActiveSweep!.StartedAtUtc);
+
+        Assert.Empty(
+            reloaded.CandidateBodyKeys);
+    }
+
+    [Fact]
     public void DefaultFilePath_TargetsArgusMemoryDirectory()
     {
         string path =
@@ -329,6 +540,77 @@ public sealed class BiologicalSweepMemoryTests
                 directory,
                 recursive:
                     true);
+        }
+    }
+
+    private sealed class ControllableBiologicalSweepMemoryStore
+        : IBiologicalSweepMemoryStore
+    {
+        private BiologicalSweepMemory _durable =
+            new();
+
+
+        public bool FailSaves { get; set; }
+
+
+        public BiologicalSweepMemory Load()
+        {
+            return
+                Clone(
+                    _durable);
+        }
+
+
+        public void Save(
+            BiologicalSweepMemory memory)
+        {
+            if (FailSaves)
+            {
+                throw new IOException(
+                    "Expected BSR-02 test persistence failure.");
+            }
+
+
+            _durable =
+                Clone(
+                    memory);
+        }
+
+
+        private static BiologicalSweepMemory Clone(
+            BiologicalSweepMemory source)
+        {
+            var clone =
+                new BiologicalSweepMemory();
+
+
+            if (source.ActiveSweep is null)
+            {
+                return clone;
+            }
+
+
+            if (!clone.TryStart(
+                    source.ActiveSweep.StartedAtUtc))
+            {
+                throw new InvalidOperationException(
+                    "Could not clone Biological Sweep start state.");
+            }
+
+
+            foreach (BodyBiologyKey candidate in
+                     source.CandidateBodyKeys)
+            {
+                if (!clone.TryAddCandidate(
+                        candidate))
+                {
+                    throw new InvalidOperationException(
+                        "Could not clone Biological Sweep candidate state.");
+                }
+            }
+
+
+            return clone;
         }
     }
 
