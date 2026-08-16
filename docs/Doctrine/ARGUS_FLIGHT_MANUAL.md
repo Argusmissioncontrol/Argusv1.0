@@ -4794,3 +4794,158 @@ fewest-jump routing, NavRoute integration, external route providers, automatic
 destination selection or ship-control authority.
 
 Those remain later work and must be separately earned.
+---
+
+# FM-055 - Reported Ship Jump Capability Knowledge
+
+## Scenario
+
+ARGUS requires trustworthy ship jump-capability Knowledge before later route
+reasoning can be earned.
+
+Frontier `Loadout` journals provide:
+
+- `ShipID`;
+- `Ship`;
+- `MaxJumpRange`;
+- timestamp.
+
+Historical journals may also contain much larger successful `FSDJump` distances
+and transient boost evidence such as `JetConeBoost`.
+
+ARGUS must not collapse those meanings.
+
+## Accepted Behaviour
+
+`ShipJumpCapabilityKnowledge` owns the latest accepted authoritative ordinary
+jump-capability fact from complete timestamped Frontier `Loadout` evidence.
+
+The fact contains:
+
+- ShipID metadata;
+- ship type;
+- Frontier-reported `MaxJumpRange`;
+- `ObservedAtUtc`;
+- `ChangedAtUtc`.
+
+Repeated identical newer evidence advances observation time without inventing a
+semantic change.
+
+Newer changed evidence advances both timestamps.
+
+Stale evidence cannot roll back newer accepted truth.
+
+Incomplete or malformed evidence remains Unknown.
+
+## Identity Boundary
+
+Numeric Frontier `ShipID` is metadata on the current observation.
+
+ARGUS does not treat it as an eternal globally unique historical ship identity.
+
+Genuine history demonstrated numeric ShipID reuse across different ship types.
+
+`ShipID = 0` is also legitimate.
+
+BSR-05 therefore does not create a per-ship historical capability database.
+
+## Capability Meaning
+
+Preserve:
+
+    Frontier Loadout.MaxJumpRange
+        =
+    reported ordinary maximum jump capability
+
+but:
+
+    reported ordinary maximum jump capability
+        !=
+    guaranteed present reachable jump distance
+
+Also preserve:
+
+    ordinary Loadout capability
+        !=
+    neutron / jet-cone boosted capability
+        !=
+    historical successful jump distance
+        !=
+    route feasibility
+        !=
+    navigation authority
+
+Historical successful jumps do not overwrite ordinary Loadout capability.
+
+Transient boost history does not become ordinary rated capability.
+
+## Runtime Ownership
+
+`CommanderBriefingService` owns `ShipJumpCapabilityKnowledge`.
+
+Available Frontier journal history recovers the fact at process startup.
+
+Normal `Build(...)` observation continues feeding the same Knowledge owner.
+
+Mission Control orchestrates recovery only.
+
+No new durable sidecar is required because Frontier journals remain authority.
+
+## Genuine-Journal Acceptance Evidence
+
+Recovered through real ARGUS Core/runtime composition:
+
+    ARGUS_SHIP_ID=8
+    ARGUS_SHIP_TYPE=mandalay
+    ARGUS_RANGE=42.519173
+    ARGUS_OBSERVED=2026-08-16T14:41:47.0000000+00:00
+    ARGUS_CHANGED=2026-08-11T01:48:29.0000000+00:00
+
+The newest genuine Loadout therefore reported:
+
+- ShipID `8`;
+- ship `mandalay`;
+- ordinary maximum jump range `42.519173 ly`.
+
+The different observation and change timestamps correctly demonstrate evidence
+refresh without invented semantic change.
+
+Historical `FSDJump` and `JetConeBoost` evidence did not contaminate ordinary
+Loadout capability truth.
+
+## Verification Evidence
+
+Knowledge foundation:
+
+`48bcc126bbea67d52e401df732f738f1c273753d`
+
+Runtime wiring:
+
+`a9600e4535d4e6801b6ab58d5975590f446c2254`
+
+Verification:
+
+- Knowledge: **13 / 13 GREEN / GIG**;
+- runtime integration: **5 / 5 GREEN / GIG**;
+- Core regression: **753 / 753 GREEN / GIG**;
+- Windows solution: **GREEN / GIG**;
+- genuine Frontier journals: **PASS / GREEN / GIG**.
+
+## Boundary
+
+FM-055 does not authorize or implement:
+
+- current fuel-limited reachability;
+- neutron-supercharged capability state;
+- synthesis capability;
+- FSD performance simulation;
+- historical travel graph reconstruction;
+- route planning;
+- fewest-jump optimization;
+- waypoint guidance;
+- NavRoute ownership;
+- external route providers;
+- Galaxy Map automation;
+- ship-control authority.
+
+BSR-06 is the next planned slice.

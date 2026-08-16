@@ -61,7 +61,7 @@ Selected-body, acknowledgement, duplicate and forget-last behaviour are all:
 
 Status:
 
-**ACCEPTED ENGINEERING ARC / COMPLETED THROUGH BSR-04 / BSR-05 PLANNED**
+**ACCEPTED ENGINEERING ARC / COMPLETED THROUGH BSR-05 / BSR-06 PLANNED**
 
 The previous Memory / Explorer direction gate is resolved.
 
@@ -617,9 +617,22 @@ BSR-04 is live accepted.
 
 Status:
 
-**PLANNED**
+**COMPLETED / GENUINE-JOURNAL ACCEPTED**
 
-Route reasoning requires trustworthy knowledge of relevant jump capability.
+Route reasoning now has a deliberately narrow authoritative ship-capability
+fact:
+
+    latest accepted Frontier Loadout
+        ->
+    ShipJumpCapabilityKnowledge.Current
+
+Accepted fact:
+
+- Frontier `ShipID` from the accepted Loadout;
+- Frontier ship type from the accepted Loadout;
+- Frontier-reported `MaxJumpRange`;
+- `ObservedAtUtc`;
+- `ChangedAtUtc`.
 
 Preserve:
 
@@ -627,17 +640,88 @@ Preserve:
         !=
     guaranteed current reachable jump distance
 
-Investigate existing Loadout / jump / ship evidence before choosing the model.
+Also preserve:
 
-Historical successful jumps may inform knowledge but do not prove a leg remains
-currently executable after fuel, cargo, loadout or boost conditions change.
+    reported ordinary Loadout capability
+        !=
+    neutron / jet-cone boosted capability
+        !=
+    historically achieved jump distance
+        !=
+    route feasibility
 
-Do not create a giant ship capability subsystem.
+`ShipID` remains metadata on the current observation.
 
-Add only what route planning earns.
+ARGUS does not assume numeric `ShipID` is an eternal globally unique historical
+ship identity.
+
+Genuine Frontier journal history demonstrated numeric ShipID reuse across
+different ship types, while `ShipID = 0` is also legitimate.
+
+The accepted BSR-05 model is therefore current-fact Knowledge rather than a
+per-ship historical capability database.
+
+Freshness semantics:
+
+- first valid timestamped Loadout establishes `Current`;
+- newer identical evidence advances `ObservedAtUtc` only;
+- newer semantically changed evidence advances both observation and change time;
+- stale evidence cannot roll back newer truth;
+- incomplete or malformed Loadout evidence does not invent capability;
+- unrelated events do not erase capability.
+
+Neutron / jet-cone history and large historical `FSDJump` distances do not alter
+ordinary Loadout capability truth.
+
+Knowledge foundation:
+
+`48bcc126bbea67d52e401df732f738f1c273753d`
+
+`feat: establish ship jump capability knowledge`
+
+Runtime wiring:
+
+`a9600e4535d4e6801b6ab58d5975590f446c2254`
+
+Verification:
+
+- BSR-05 Knowledge: **13 / 13 GREEN / GIG**;
+- BSR-05 runtime integration: **5 / 5 GREEN / GIG**;
+- Core regression: **753 / 753 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**;
+- genuine Frontier journal acceptance: **PASS / GREEN / GIG**.
+
+Genuine-journal acceptance:
+
+    ARGUS_SHIP_ID=8
+    ARGUS_SHIP_TYPE=mandalay
+    ARGUS_RANGE=42.519173
+    ARGUS_OBSERVED=2026-08-16T14:41:47.0000000+00:00
+    ARGUS_CHANGED=2026-08-11T01:48:29.0000000+00:00
+
+Accepted current fact:
+
+    Mandalay
+    ShipID 8
+    Frontier-reported ordinary MaxJumpRange 42.519173 ly
+
+The later observation time and earlier change time correctly show repeated
+identical authoritative Loadout evidence refreshing observation without
+inventing semantic change.
+
+BSR-05 does not establish:
+
+- guaranteed present executable jump distance;
+- current fuel-limited reachability;
+- neutron-supercharged reach;
+- synthesis capability;
+- route feasibility;
+- fewest-jump routing;
+- navigation authority.
+
+Do not enlarge this into a general ship simulation subsystem.
 
 ---
-
 ### BSR-06 - Shared Travel Graph / Backtracking
 
 Status:

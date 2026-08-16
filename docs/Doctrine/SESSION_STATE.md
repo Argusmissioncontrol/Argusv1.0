@@ -32,37 +32,27 @@ Branch:
 
 Current accepted implementation checkpoint:
 
-`d33c0e8e070c88d86414631c9f32f3054f4a8f65`
+`a9600e4535d4e6801b6ab58d5975590f446c2254`
 
 Commit:
 
-`feat: wire biological sweep closest query runtime`
+`feat: wire ship jump capability runtime`
 
-Commander cognition/query checkpoint immediately beneath it:
+Ship Jump Capability Knowledge foundation immediately beneath it:
 
-`bc67872`
-
-Commit:
-
-`feat: answer biological sweep closest candidate`
-
-Pure closest-candidate resolver checkpoint beneath that:
-
-`63b3020`
+`48bcc126bbea67d52e401df732f738f1c273753d`
 
 Commit:
 
-`feat: resolve biological sweep closest candidate`
+`feat: establish ship jump capability knowledge`
 
-System-position World Knowledge foundation beneath that:
+BSR-05 is complete and genuine-journal accepted.
 
-`791a6df`
+Implementation truth lives in the implementation checkpoints above.
 
-Commit:
+The continuity checkpoint created after reconciliation records handover state.
 
-`feat: establish system position knowledge`
-
-Local and upstream were verified identical at the BSR-04 runtime checkpoint.
+Local and upstream were verified identical at the BSR-05 runtime checkpoint.
 
 Tracked product state was clean before continuity reconciliation.
 
@@ -79,7 +69,6 @@ Do not use:
 `git add .`
 
 ---
-
 # Verification
 
 Complete Windows solution:
@@ -92,73 +81,46 @@ Warnings:
 
 Core regression:
 
-**735 / 735 GREEN / GIG**
+**753 / 753 GREEN / GIG**
 
-BSR-04 Commander Understanding:
+BSR-05 Ship Jump Capability Knowledge:
 
-**1 / 1 GREEN / GIG**
+**13 / 13 GREEN / GIG**
 
-BSR-04 CognitivePipeline:
+BSR-05 runtime integration:
 
-**4 / 4 GREEN / GIG**
+**5 / 5 GREEN / GIG**
 
-BSR-03 pipeline regression during BSR-04 verification:
+BSR-05 genuine Frontier journal acceptance:
 
-**3 / 3 GREEN / GIG**
+**PASS / GREEN / GIG**
 
-BSR-01 live restart acceptance:
+Accepted recovered values:
 
-**PASS**
+    ARGUS_SHIP_ID=8
+    ARGUS_SHIP_TYPE=mandalay
+    ARGUS_RANGE=42.519173
+    ARGUS_OBSERVED=2026-08-16T14:41:47.0000000+00:00
+    ARGUS_CHANGED=2026-08-11T01:48:29.0000000+00:00
 
-BSR-02 candidate-capture live acceptance:
+Accepted interpretation:
 
-**PASS**
+- newest genuine timestamped Loadout was recovered;
+- ordinary Frontier `MaxJumpRange` is `42.519173 ly`;
+- newer identical Loadout evidence advanced `ObservedAtUtc`;
+- `ChangedAtUtc` remained at the last semantic change;
+- historical `FSDJump` distance did not become ordinary capability truth;
+- neutron / `JetConeBoost` history did not contaminate ordinary range;
+- guaranteed present reachable distance remains Unknown.
 
-BSR-03 most-biosignals live acceptance:
+Earlier Biological Sweep acceptance remains valid:
 
-**PASS**
-
-BSR-04 closest-candidate live acceptance:
-
-**PASS**
-
-Observed Commander query:
-
-> Which bio is closest to us?
-
-Observed ARGUS reply:
-
-> Praea Euq UC-J b0 A 1 is in our current system, so it's closest by system distance.
-
-The accepted result is geometric star-system proximity.
-
-It does not claim body-surface distance, metres, fewest jumps, fuel cost,
-route feasibility or current reachability.
-
-The active sweep remained read-only during the query.
-
-Sweep Memory SHA-256 before and after:
-
-`EF33B24DFC72BF08B63B82921473158811D7B4531F30C3DB2C9D2B486868B5D5`
-
-StartedAtUtc before and after:
-
-`2026-08-16T02:53:26.8496226+00:00`
-
-Candidate membership before and after:
-
-`673373496833|5`
-
-Candidate count before and after:
-
-`1`
-
-Frontier journal and direct in-game evidence identify that candidate as:
-
-`Praea Euq UC-J b0 A 1`
+- BSR-01: **PASS**;
+- BSR-02: **PASS**;
+- BSR-03: **PASS**;
+- BSR-04: **PASS**.
 
 ---
-
 # Current Development Arc
 
 Operation:
@@ -170,42 +132,47 @@ Completed slices:
 - BSR-01 - Explicit Biological Sweep Directive;
 - BSR-02 - Durable Sweep Candidate Capture;
 - BSR-03 - Query: Most Biosignals;
-- BSR-04 - Query: Closest Biological Candidate.
+- BSR-04 - Query: Closest Biological Candidate;
+- BSR-05 - Ship Jump Capability.
 
 Status:
 
-**COMPLETED THROUGH BSR-04**
+**COMPLETED THROUGH BSR-05**
 
 Next slice:
 
-BSR-05 - Ship Jump Capability
+BSR-06 - Shared Travel Graph / Backtracking
 
 Status:
 
 **PLANNED**
 
-BSR-04 established deterministic star-system geometric proximity without
-granting routing or navigation semantics.
+BSR-05 established narrow authoritative Knowledge for Frontier-reported ordinary
+maximum jump capability.
 
 Preserve:
 
-    geometric proximity
+    ordinary reported maximum range
         !=
-    fewest jumps
+    transient boosted capability
         !=
-    current reachability
+    guaranteed present reachable distance
         !=
-    route strategy
+    route feasibility
 
-Do not skip directly to NavRoute, external route providers, route optimization
-or broad autonomous navigation.
+BSR-06 may investigate historical travel Knowledge from authoritative jump
+evidence.
 
-BSR-05 must first determine what trustworthy ship-jump capability already exists
-in the repository and what smallest additional model later route reasoning
-actually earns.
+Preserve:
+
+    previously flown
+        !=
+    guaranteed currently flyable
+
+Do not skip directly to BSR-07 guidance, NavRoute, external route providers,
+route optimization, Galaxy Map automation or ship-control authority.
 
 ---
-
 # BSR-01 Accepted Semantic Boundary
 
 Biological Sweep is dedicated operational Memory.
@@ -364,39 +331,53 @@ Continue to preserve:
 
 # Exact Immediate Continuation Point
 
-BSR-04 is complete and live accepted.
+BSR-05 is complete and genuine-journal accepted.
 
 The exact next engineering action is:
 
-**read-only BSR-05 Ship Jump Capability repository reconnaissance.**
+**read-only BSR-06 Shared Travel Graph / Backtracking repository reconnaissance.**
 
-BSR-05 must begin by inspecting current repository evidence rather than
-inventing a new ship-capability subsystem.
+BSR-06 must begin with repository and genuine-journal evidence.
 
-Reconnaissance must determine:
+Determine:
 
-1. what current Loadout, ship, FSD and jump-range evidence already enters ARGUS;
-2. which existing owner, if any, holds authoritative ship-capability facts;
-3. which facts describe reported / rated maximum jump capability versus
-   presently executable reachability;
-4. which relevant fuel, cargo, mass, loadout, boost or transient conditions are
-   currently known, Unknown or deliberately unmodelled;
-5. what historical successful jumps can legitimately establish without treating
-   them as proof that the same leg is currently executable;
-6. what smallest deterministic capability model later route reasoning actually
-   earns;
-7. whether any new persistent Knowledge, sidecar, provider or abstraction is
-   justified by concrete gain.
+1. how authoritative `FSDJump` evidence currently enters ARGUS;
+2. whether any existing owner already retains historical travel;
+3. what stable system identities exist for both ends of an actual jump;
+4. whether existing `SystemPositionKnowledge` already owns all coordinate truth;
+5. what `FSDJump.JumpDist` can truthfully establish about a flown leg;
+6. what temporal/session boundaries prevent invented adjacency;
+7. what neutron / jet-cone provenance can legitimately establish historically;
+8. whether historical traversal evidence should be directional;
+9. how BSR-05 ordinary reported capability may later constrain reasoning without
+   becoming guaranteed present reachability;
+10. whether any new persistent graph or sidecar passes the Gain Test.
 
-Do not implement NavRoute, external routing providers, route optimization,
-fewest-jump planning, automatic destination selection or ship-control authority
-during reconnaissance.
+Preserve:
 
-BSR-05 remains:
+    previously flown
+        !=
+    guaranteed currently flyable
 
-**PLANNED**
+and:
 
-until reconnaissance establishes the truthful implementation boundary.
+    known historical path
+        !=
+    current route recommendation
+        !=
+    execution authority
+
+Do not implement during reconnaissance:
+
+- BSR-07 waypoint guidance;
+- clipboard guidance;
+- NavRoute ownership;
+- external route providers;
+- route optimization;
+- automatic destination selection;
+- Galaxy Map automation;
+- input injection;
+- ship-control authority.
 
 The Commander remains the protagonist.
 
