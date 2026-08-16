@@ -12,6 +12,7 @@ namespace Argus.Core.Cognition.Understanding;
 ///
 /// - current exobiology sample progress;
 /// - expected base value of completed unsold exobiology holdings.
+/// - highest known biological signal count among active Sweep candidates.
 ///
 /// Current bounded Memory language separates:
 ///
@@ -47,6 +48,14 @@ public sealed class CommanderRequestInterpreter
             return new CommanderRequestInterpretation(
                 CommanderRequestKind.InformationRequest,
                 InformationSubject.ExobiologySampleProgress);
+        }
+
+
+        if (text == "which one had the most biosignals?")
+        {
+            return new CommanderRequestInterpretation(
+                CommanderRequestKind.InformationRequest,
+                InformationSubject.BiologicalSweepMostSignals);
         }
 
 

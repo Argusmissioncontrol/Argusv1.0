@@ -16,5 +16,6 @@ public enum InformationSubject
 {
     Unknown,
     ExobiologySampleProgress,
-    UnsoldExobiologyExpectedBaseValue
+    UnsoldExobiologyExpectedBaseValue,
+    BiologicalSweepMostSignals
 }
