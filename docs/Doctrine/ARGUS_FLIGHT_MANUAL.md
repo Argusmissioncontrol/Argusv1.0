@@ -3822,32 +3822,28 @@ becoming invented location truth.
 
 ## Situation
 
-ARGUS has already understood an explicit Commander Memory request.
+The Commander explicitly asks ARGUS to remember a bounded location without
+expressing future significance.
 
-The request expresses:
+This remains distinct from FM-047.
+
+FM-047 expresses:
 
     Remember
         +
-    a bounded location referent
+    ContextualPlace
         +
-    no future significance
+    ReturnLater
 
-The requested location can be factually resolved from currently admissible
-evidence.
-
-This scenario is distinct from FM-047.
-
-FM-047 includes explicit future significance:
-
-`ReturnLater`
-
-FM-049 does not.
+FM-049 expresses plain remembered-location Memory.
 
 ## Stimulus A - Current System
 
 The Commander says:
 
 > "Remember this system."
+
+## Expected Understanding A
 
 Understanding establishes:
 
@@ -3857,33 +3853,32 @@ Understanding establishes:
         +
     no future significance
 
-Fresh live Status Context and authoritative Commander State establish the
-current system identity.
-
 ## Expected Memory A
 
-ARGUS durably remembers the system identity.
+Fresh admissible evidence establishes the current system.
 
-Stable Frontier `SystemAddress` owns identity.
+Stable identity is:
 
-A descriptive system name may be retained as metadata.
+`SystemAddress`
 
-The display name does not outrank or replace `SystemAddress`.
+A descriptive system name is metadata only.
 
-The remembered system does not become:
+ARGUS durably retains the system pin.
 
-- a continuing Commander objective;
+The pin does not become:
+
+- a return-location open loop;
+- a continuing objective;
 - a navigation target;
-- unfinished return business;
-- visit priority;
-- authority to route;
-- evidence that the Commander wants to return.
+- authority to act.
 
 ## Stimulus B - Contextual Body
 
-The Commander says:
+The Commander deliberately selects a body and says:
 
 > "Remember this planet."
+
+## Expected Understanding B
 
 Understanding establishes:
 
@@ -3893,8 +3888,15 @@ Understanding establishes:
         +
     no future significance
 
-The currently accepted factual resolver may establish a selected body identity
-from:
+For this bounded Memory interaction, `planet` is accepted as conversational
+language for the selected contextual body.
+
+ARGUS does not require planet-versus-moon astronomical taxonomy validation for
+this operation.
+
+## Expected Context B
+
+Current admissible factual resolution may use:
 
     fresh Status Destination
         +
@@ -3904,121 +3906,42 @@ from:
         +
     Destination.Body
 
-That establishes a factual body referent.
-
-It does not, by itself, establish that the body is a planet.
-
-The Destination remains selected-navigation evidence.
-
-It does not become Commander current-location State.
-
-## Expected Memory B
-
-ARGUS must not claim durable fulfilment of the specific word `planet` unless
-authoritative evidence establishes that the resolved body satisfies that
-requested meaning.
-
-`BodyID` alone is insufficient astronomical classification.
-
-A descriptive Destination label is also insufficient classification.
-
-Therefore the first FM-049 implementation may leave:
-
-    Remember
-        +
-    ContextualBody
-        +
-    no future significance
-
-understood but unfulfilled when body classification is not authoritatively
-established.
-
-That is not language misunderstanding.
-
-Unknown outranks invention.
-
-When a later accepted capability can establish the requested body semantics,
-the durable identity should use:
+Stable body identity is:
 
     SystemAddress
         +
     BodyID
 
-with descriptive metadata and factual provenance retained separately.
+The Destination label is descriptive metadata.
 
-Remembering a selected body must never prove:
+Selected Destination does not become Commander current-location State.
 
-> the Commander physically visited this body
-
-or:
-
-> this body is part of shared ARGUS / Commander expedition history
-
-unless separate authoritative evidence establishes those facts.
+Remembering the body does not prove physical visit, shared discovery, return
+intent or navigation authority.
 
 ## Expected Memory Collection Behaviour
 
-FM-049 is not a one-slot Memory.
+FM-049 is not one-slot Memory.
 
-The Commander may explicitly ask ARGUS to remember more than one distinct
-location across time.
+Multiple distinct remembered locations may coexist.
 
-Distinct stable identities may therefore coexist in durable remembered-location
-Memory.
+System-scoped and body-scoped identities in the same system are distinct.
 
-A remembered system and a remembered body inside that same system are distinct
-location identities and may coexist.
+Repeating an already remembered stable identity must:
 
-Repeating the same resolved stable identity must not create duplicate Memory
-records.
-
-A duplicate explicit request may leave the existing Memory unchanged.
-
-No requirement exists in this scenario to infer additional significance from
-repetition.
-
-The implementation must not silently discard an earlier distinct remembered
-location merely because a later location was remembered.
-
-## Expected Context
-
-Remembered location and unfinished business remain separate concepts.
-
-    remembered location
-        !=
-    return-location open loop
-
-A remembered location may remain valid indefinitely after creation until a
-future accepted lifecycle rule explicitly removes or changes it.
-
-FM-049 does not create a departure / return lifecycle.
-
-FM-049 does not become armed when the Commander leaves.
-
-FM-049 does not become resolved when the Commander later returns.
-
-Those concepts belong to return-location unfinished business.
-
-The provenance of the factual referent must remain truthful enough that later
-cognition cannot silently convert:
-
-    selected navigation destination
-
-into:
-
-    historical physical visit
+- create no duplicate;
+- preserve the original record;
+- preserve creation order;
+- avoid rewriting durable storage.
 
 ## Expected Judgement
 
 This is a direct Commander Memory request.
 
-Creating the Memory does not require autonomous opportunity Judgement.
+No autonomous opportunity Judgement is required to decide whether the explicit
+bounded request was made.
 
-No strategic recommendation is created.
-
-No future reminder is implied.
-
-No return intention is inferred.
+The request creates no strategic recommendation or authority.
 
 ## Expected Behaviour Mode
 
@@ -4026,80 +3949,174 @@ Crewmate.
 
 ## Communication
 
-A concise acknowledgement may eventually be appropriate because the Commander
-made a direct request.
+After durable creation succeeds, acknowledge the exact resolved target.
 
-Exact acknowledgement wording is downstream Expression.
+Accepted deterministic shape:
 
-This scenario does not require final acknowledgement wording before the Memory
-semantics may be implemented.
+> "Got it. I've pinned <target>."
 
-Silence must not be converted into language misunderstanding.
+When the exact stable identity is already remembered, acknowledge the existing
+pin without claiming a new creation.
+
+Accepted deterministic shape:
+
+> "<target> is already pinned."
+
+Expression receives the already-established factual target and Memory outcome.
+
+Expression must not select or invent the target.
 
 ## Action
 
-Persist the remembered location only when the factual evidence is sufficient to
-fulfil the Commander-requested referent semantics.
-
-For the first FM-049 implementation:
-
-    Remember
-        +
-    CurrentSystem
-        +
-    no future significance
-        ->
-    eligible for durable remembered-location Memory
-
-A resolved `ContextualBody` identity remains unfulfilled when the requested body
-semantics, such as `planet`, have not been authoritatively established.
-
-Do not convert partial factual resolution into false Memory fulfilment.
+Persist exactly the resolved remembered-location identity.
 
 Do not:
 
-- change Commander State;
-- change the continuing Commander objective;
-- change the Elite navigation destination;
-- create a return-location open loop;
-- route the ship;
-- grant delegated authority.
+- alter Commander State;
+- alter navigation;
+- create FM-047 unfinished business;
+- infer return intention;
+- create a generic reminder;
+- grant execution authority.
 
 ## Why
 
-A competent crewmate must be able to retain an explicitly requested place
-without pretending that every remembered thing is unfinished business.
+A competent crewmate should retain explicitly requested places without turning
+every remembered thing into unfinished business.
 
-The Commander may simply want ARGUS to know:
+Stable identity prevents display wording from becoming false game truth.
 
-> remember this
-
-That is useful durable Memory even when no future action, return, reminder or
-task has been requested.
-
-Supporting more than one explicit remembered location prevents later Memory
-from silently destroying earlier Commander-requested Memory.
-
-Preserving stable identity and factual provenance prevents selected navigation
-evidence from becoming fabricated shared history.
+Exact acknowledgement lets the Commander know what ARGUS actually changed.
 
 ## Failure Conditions
 
-- creating an FM-047 return-location open loop without `ReturnLater`
-  significance;
-- treating every remembered location as unfinished business;
-- silently replacing an earlier distinct remembered location with a later one;
-- storing duplicate records for the same stable location identity;
-- using a display label as stronger identity than `SystemAddress` / `BodyID`;
-- treating selected Destination body evidence as Commander current-location
-  State;
-- claiming the Commander visited a body merely because it was selected and
-  remembered;
-- converting remembered location into a continuing objective or navigation
-  target;
-- inferring return intent from a plain Remember request;
-- granting navigation, buying, selling or other execution authority;
-- automatically generalising this capability into `Memory<T>`, a generic
-  `MemoryManager`, task engine, relationship graph or vector store;
-- allowing Mission Control, persistence plumbing or a generative model to own
-  the semantic meaning of remembered-location Memory.
+- creating a return-location open loop without ReturnLater significance;
+- storing duplicate records for one stable identity;
+- rewriting a duplicate merely because it was mentioned again;
+- allowing Expression or a model to choose factual target identity;
+- treating selected Destination as physical-presence truth;
+- treating a remembered body as shared expedition history without evidence;
+- changing navigation or objectives;
+- granting execution authority;
+- generalising FM-049 into a generic Memory framework without an earned
+  capability.
+
+---
+
+<!-- FM_050_FORGET_LAST_PIN -->
+
+# FM-050 - Forget Last Pin Removes Exactly One Remembered Location
+
+## Situation
+
+ARGUS may have zero or more remembered-location pins.
+
+The Commander wants to remove the most recently created pin without risking the
+rest of the collection.
+
+## Stimulus
+
+The Commander says:
+
+> "Forget last pin."
+
+## Expected Understanding
+
+Understanding establishes:
+
+    Forget
+        +
+    LastPinnedLocation
+        +
+    no future significance
+
+`LastPinnedLocation` means the most recently successfully created
+remembered-location record.
+
+It does not mean:
+
+- current Elite target;
+- most recently mentioned location;
+- most recent duplicate request;
+- FM-047 return-location Memory;
+- another Memory domain.
+
+## Expected Memory
+
+When at least one pin exists:
+
+remove exactly the last-created remembered-location record.
+
+Duplicate remember requests do not reorder this collection because duplicates do
+not create or rewrite records.
+
+The removal is durable.
+
+Persistence failure restores the previous semantic collection and must not be
+reported as success.
+
+This operation does not require Elite Dangerous, Status.json or current
+Commander location evidence.
+
+## Expected Empty Behaviour
+
+When no remembered-location pins exist:
+
+do not mutate any Memory.
+
+Communicate:
+
+> "You don't have any pinned locations."
+
+## Expected Judgement
+
+This is a direct bounded Commander Memory-control request.
+
+It does not grant broader authority.
+
+## Expected Behaviour Mode
+
+Crewmate.
+
+## Communication
+
+On successful removal, name the exact removed pin.
+
+Accepted deterministic shape:
+
+> "Removed <target> from your pins."
+
+Do not claim success before durable persistence succeeds.
+
+## Action
+
+Remove exactly one pin.
+
+Do not:
+
+- clear the collection;
+- remove an arbitrary selected target;
+- remove a return-location open loop;
+- remove other Memory domains;
+- change navigation;
+- change Commander objectives.
+
+## Why
+
+Single-step deletion gives the Commander useful Memory control while keeping the
+blast radius bounded.
+
+It also provides a safe correction path for recently created pins without
+requiring direct JSON editing.
+
+## Failure Conditions
+
+- implementing the request as `Forget all`;
+- deleting more than one record;
+- deleting the most recently mentioned rather than most recently created pin;
+- allowing duplicate requests to reorder creation history;
+- requiring fresh game telemetry for ARGUS-owned stored Memory;
+- reporting a removed target that does not match the record actually removed;
+- claiming removal after persistence failure;
+- touching FM-047 / FM-048 return-location Memory;
+- granting broader Memory deletion authority from this command.

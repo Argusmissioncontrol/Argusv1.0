@@ -26,7 +26,7 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current implementation checkpoint:
 
-`f44502c - feat: wire live system return lifecycle`
+`c59e84d - feat: forget last remembered location`
 
 Current working branch:
 
@@ -34,93 +34,88 @@ Current working branch:
 
 Current Core regression:
 
-**661 / 661 GREEN / GIG**
+**679 / 679 GREEN / GIG**
 
 Complete Windows solution build:
 
 **GREEN / GIG**
 
-FM-049 remembered-system live acceptance:
+The following remembered-location work is complete and must not remain disguised
+as active backlog:
 
-**PASS / PASS**
+- remembered current-system pinning;
+- selected contextual-body pinning;
+- stable SystemAddress + BodyID body identity;
+- exact new-pin acknowledgement;
+- duplicate acknowledgement;
+- duplicate durable no-rewrite behaviour;
+- `Forget last pin.`;
+- durable rollback on failed removal;
+- no-pins response.
 
-FM-048 system-scoped live lifecycle acceptance:
+Selected-body, acknowledgement, duplicate and forget-last behaviour are all:
 
-**PASS / PASS / PASS**
+**LIVE ACCEPTED**
 
-Verified live sequence:
-
-    different-system FSDJump
-        ->
-    durable arm
-        ->
-    ARGUS restart while away
-        ->
-    armed state survives unchanged
-        ->
-    return FSDJump
-        ->
-    durable resolution
-
-System-scoped FM-048 is complete and is no longer active backlog.
-
-Body-scoped FM-048 remains deferred behind the accepted `CurrentBodyId`
-lifecycle evidence debt.
-
-## Priority 0 - ContextualBody / planet fulfilment
+## Priority 0 - Memory / Explorer direction gate
 
 Status:
 
-**ACTIVE EVIDENCE INVESTIGATION / IMPLEMENTATION NOT YET EARNED**
+**ACTIVE DECISION GATE / NO NEW CODE CAPABILITY SELECTED**
 
-`Remember this planet.` is already understood as:
+The current remembered-location control slice is complete.
 
-    Remember
-        +
-    ContextualBody
-        +
-    no future significance
+Before extending it, choose one concrete Commander-facing scenario.
 
-The next task is to establish the authoritative factual evidence chain required
-to fulfil that request truthfully.
+Potential candidates already discussed include:
 
-Investigate:
+- list / inspect current pins;
+- forget one specifically identified pin;
+- flexible language mapping such as `pin that`;
+- retaining destinations with biologically interesting evidence;
+- another concrete prospective reminder.
 
-1. authoritative Frontier body identity evidence;
-2. authoritative astronomical body classification evidence;
-3. current ARGUS retention of that evidence;
-4. selected Destination versus current-location semantics;
-5. whether the requested word `planet` can be proven without relying on stale
-   `CurrentBodyId`.
+These are candidates only.
 
-A fresh same-system selected Destination may establish body identity.
+Do not implement several at once.
 
-That does not prove current physical presence.
+Do not create a generic Memory framework merely because several candidates share
+the word Memory.
 
-`BodyID` does not prove astronomical classification.
+The selected scenario must first answer:
 
-A descriptive body or Destination label does not prove astronomical
-classification.
+1. What does the Commander gain?
+2. What evidence establishes factual identity?
+3. What ARGUS-owned semantic Memory or Context is required?
+4. Does the scenario require Judgement, or is it a direct Commander request?
+5. What authority is explicitly granted?
+6. What live acceptance proves the behaviour?
+7. What complexity passes the Gain Test?
 
-Do not persist a remembered planet until the requested semantics are proven.
-
-Unknown outranks invention.
-
-## Priority 1 - Prospective Memory after another concrete scenario
+## Intentional restraint - Bulk pin deletion
 
 Status:
 
-**ACCEPTED DIRECTION / NOT YET IMPLEMENTATION**
+**NOT IMPLEMENTED BY PRODUCT CHOICE**
 
-Possible future cases include:
+Do not add conversational:
 
-- station-triggered reminders;
-- retained module-update intentions;
-- retained buy / sell intentions.
+- `Forget all pins.`
+- `Clear all pins.`
 
-Another concrete scenario must earn any shared abstraction.
+The blast radius is too large for the current casual conversational surface.
 
-Remembered intent does not automatically grant execution authority.
+The accepted bounded deletion command is:
+
+`Forget last pin.`
+
+It removes exactly one most-recently-created remembered-location pin.
+
+Reconsider bulk deletion only if a future UX provides sufficiently explicit
+scope and confirmation.
+
+Mission Control may eventually be a better surface for destructive collection
+management.
 
 ## Body-scoped FM-048 runtime continuity
 
@@ -130,7 +125,8 @@ Status:
 
 Core already understands body-scoped return semantics.
 
-Live runtime observation is deliberately not wired for body-scoped open loops.
+Live runtime observation remains deliberately unwired for body-scoped open
+loops.
 
 Reason:
 
@@ -148,18 +144,51 @@ Do not weaken FM-048 truth boundaries merely to claim broader completion.
 
 Status:
 
-**DEFERRED WATCH ITEM / NO CURRENT DEFECT**
+**DEFERRED WATCH ITEM / NO ACCEPTED CODE DEFECT**
 
-The 2026-08-15 ARGUS-before-Elite investigation did not prove a startup-order
-State acquisition defect.
+The ten-second location-Memory Status freshness lease remains unchanged.
 
-The current ten-second location-Memory Status freshness lease remains unchanged.
+An earlier delayed duplicate-body test produced silence.
 
-Reconsider only if normal gameplay or future Voice interaction demonstrates a
-real false-negative current-location request.
+That attempt was not separately instrumented to prove that Status freshness
+expiry caused the silence.
 
-If that occurs, reconsider the appropriate liveness / freshness model rather
-than simply allowing stale evidence to look current.
+Its timing was consistent with the current ten-second freshness lease.
+
+Reselecting the same body provided fresh evidence and the duplicate path then
+passed live.
+
+Reconsider if ordinary gameplay or future Voice interaction demonstrates
+repeated false-negative requests.
+
+If reconsidered, investigate the correct evidence-liveness model rather than
+simply allowing stale telemetry to look current.
+
+## Status Destination provenance
+
+Status:
+
+**WATCH ITEM / NO CURRENT DEFECT CLAIM**
+
+Elite may expose an existing Destination before the Commander deliberately
+selects the intended body.
+
+The corrected live acceptance harness therefore required an actual Destination
+identity change before accepting the test target.
+
+Current remembered-body Core consumes fresh same-system Destination evidence.
+
+It does not independently preserve proof of the Commander's target-selection
+gesture.
+
+Reconsider only if normal Commander interaction demonstrates ambiguous or
+incorrect target capture.
+
+Do not convert selected Destination into:
+
+- physical presence;
+- shared-history evidence;
+- navigation authority.
 
 ## CurrentBodyId lifecycle debt
 
@@ -176,10 +205,32 @@ Therefore:
         !=
     proven current body-local presence
 
-Do not use `CurrentBodyId` alone to fulfil a live contextual-body Memory request.
+Do not use CurrentBodyId alone for body-scoped FM-048 live observation.
 
 Reconsider through a deliberate State lifecycle investigation with authoritative
 journal evidence and regression tests.
+
+## Prospective Memory
+
+Status:
+
+**ACCEPTED DIRECTION / NO GENERIC IMPLEMENTATION**
+
+Potential future cases include:
+
+- station-triggered reminders;
+- module-update intentions;
+- buy / sell intentions;
+- biologically interesting revisit candidates.
+
+Another concrete Commander-facing scenario must earn implementation.
+
+Remembered intent does not grant execution authority.
+
+Automatic retention based on biosignals would additionally require an explicit
+Memory / Initiative policy.
+
+Do not silently promote observed biosignals into Commander objectives.
 
 ## Current hard boundaries
 
@@ -189,17 +240,17 @@ Preserve:
         !=
     factual identity
 
-    resolved body identity
-        !=
-    proven planet semantics
-
     selected Destination
         !=
-    current physical location
+    Commander current physical location
 
-    remembered thing
+    remembered location
         !=
-    unfinished business
+    unfinished return business
+
+    direct Commander Memory control
+        !=
+    autonomous Initiative
 
     Memory
         !=
