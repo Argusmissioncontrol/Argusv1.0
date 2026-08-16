@@ -1,26 +1,23 @@
-# ARGUS Current Session State
+# ARGUS Session State
 
 ---
 
 ## Document Purpose
 
-This document records the current volatile engineering checkpoint.
+This document records one current engineering reality.
 
-It should let a new Mission Control determine:
+It is deliberately volatile.
+
+It should tell a new Mission Control:
 
 - where the repository is;
-- what is actually implemented;
+- what has actually been implemented;
 - what has been verified;
-- what remains unfinished;
-- what the exact next action is.
+- what is currently unfinished;
+- what the exact immediate next step is.
 
-Truth outranks fluency.
-
-Unknown outranks invention.
-
-Brain first.
-
-Model last.
+Historical development belongs in Git history and the appropriate specialist or
+frozen records.
 
 ---
 
@@ -32,54 +29,16 @@ Branch:
 
 Current accepted implementation checkpoint:
 
-`afab1ce062f7fec6f13695da22a48342265cd943`
+`7b370d85dbd2965449d1c0bb61aa07296b8a97f0`
 
 Commit:
 
-`feat: resolve historical backtracking`
+`feat: resolve known-route guidance waypoint`
 
-BSR-06 implementation checkpoints beneath it:
+Local HEAD and upstream were verified identical before the current continuity
+reconciliation.
 
-Historical traversal Knowledge:
-
-`0abbcdaf2d04b69e344088ac57d5e675c953bbb1`
-
-`feat: establish historical traversal knowledge`
-
-Core runtime composition:
-
-`15abb5e4a344c102c5071e252b9ec06228567aa6`
-
-`feat: compose historical traversal runtime`
-
-Mission Control startup recovery:
-
-`eba44d4b24c071fd11624b38012874662d815d5b`
-
-`feat: recover historical traversals at startup`
-
-Historical backtracking resolver:
-
-`afab1ce062f7fec6f13695da22a48342265cd943`
-
-`feat: resolve historical backtracking`
-
-BSR-06 - Shared Travel Graph / Backtracking is:
-
-**COMPLETE AND GENUINE-JOURNAL ACCEPTED**
-
-Implementation truth lives in the implementation checkpoints above.
-
-The continuity checkpoint created after this reconciliation records handover
-state rather than replacing implementation ownership.
-
-Local and upstream were verified identical at the BSR-06 backtracking
-implementation checkpoint.
-
-Tracked product state was clean before continuity reconciliation.
-
-The known root evidence files remain deliberately untracked and must not be
-staged casually:
+The known root evidence files remain deliberately untracked:
 
 - `ARGUS_SOURCE_BUNDLE.txt`;
 - `argus-live-console.txt`;
@@ -100,344 +59,328 @@ Complete Windows solution:
 
 Core regression:
 
-**788 / 788 GREEN / GIG**
+**828 / 828 GREEN / GIG**
 
-BSR-06 Historical Traversal Knowledge:
+Current BSR regression evidence:
 
-**17 / 17 GREEN / GIG**
+- BSR-07E1 semantic waypoint resolver: **6 / 6 GREEN / GIG**
+- BSR-07D authoritative arrival progression: **10 / 10 GREEN / GIG**
+- BSR-07C active guidance procedure: **7 / 7 GREEN / GIG**
+- BSR-07B historical route establishment: **8 / 8 GREEN / GIG**
+- BSR-06 Historical Backtrack Resolver: **12 / 12 GREEN / GIG**
 
-BSR-06 runtime integration:
-
-**6 / 6 GREEN / GIG**
-
-BSR-06 Historical Backtrack Resolver:
-
-**12 / 12 GREEN / GIG**
-
-Genuine Frontier journal traversal recovery:
-
-**PASS / GREEN / GIG**
-
-Genuine Frontier historical backtracking:
-
-**PASS / GREEN / GIG**
+BSR-06 genuine Frontier traversal recovery and historical backtracking were
+previously live accepted.
 
 ---
 
 # Current Engineering State
 
-The Biological Sweep / Route Guidance engineering arc is now:
+The Biological Sweep / Explorer continuity arc has established connected
+capability across Memory, World Knowledge, State, Understanding and bounded
+navigation assistance.
 
-**COMPLETED THROUGH BSR-06**
+Implemented and verified capability includes:
 
-Completed accepted slices:
+## BSR-01 - Biological Sweep Directive
 
-- BSR-01 - Durable Biological Sweep Directive;
-- BSR-02 - Durable Biological Sweep Candidate Capture;
-- BSR-03 - Biological Sweep Most Biosignals;
-- BSR-04 - Biological Sweep Closest Candidate;
-- BSR-05 - Ship Jump Capability;
-- BSR-06 - Shared Travel Graph / Backtracking.
+ARGUS can establish and persist a bounded biological sweep.
 
-Next accepted slice:
+Duplicate start is idempotent.
 
-- BSR-07 - On-Demand Known-Route Guidance.
+The original `StartedAtUtc` is preserved.
 
-BSR-07 remains:
+## BSR-02 - Durable Sweep Candidate Capture
 
-**PLANNED**
+Bodies with authoritative biological evidence observed during the active sweep
+can become durable sweep candidates.
 
----
+Sweep Memory owns candidate membership only.
 
-# BSR-06 â€” Accepted Historical Travel Knowledge
+`BiologicalSurveyKnowledge` remains authoritative for biological truth.
 
-`HistoricalTraversalKnowledge` now owns authoritative retained historical
-traversal observations reconstructed from Frontier journal evidence.
+## BSR-03 - Most Biosignals
 
-Each fact records one observed directed traversal:
+ARGUS can compare retained sweep candidates by authoritative known biological
+signal count.
 
-    FromSystemAddress
-        ->
-    ToSystemAddress
+Signal count is not represented as rarity, value, probability or best overall
+opportunity.
 
-with:
+## BSR-04 - Closest Biological Candidate
 
-- Frontier `JumpDist`;
-- nullable `Taxi`;
-- nullable `Multicrew`;
-- nullable `BoostUsed`;
-- observation timestamp.
+ARGUS can compare retained candidates by known star-system geometric distance.
 
-The fact deliberately does not mean:
+System distance is not jump count, fuel cost or body-surface distance.
 
-- the reverse direction was historically observed;
-- the same leg is guaranteed presently executable;
-- the leg is currently recommended;
-- ARGUS has navigation authority.
+## BSR-05 - Ship Jump Capability
 
-`SystemPositionKnowledge` remains the owner of galactic coordinate truth.
+ARGUS retains current ordinary maximum jump capability from authoritative
+`Loadout.MaxJumpRange` evidence.
 
-Coordinates are not copied into traversal facts.
+Historical boost evidence does not become current boost capability.
 
-Frontier journals remain durable authority.
+## BSR-06 - Shared Historical Travel / Backtracking
 
-No BSR-06 travel sidecar or private route database was added.
+ARGUS reconstructs historical star-system traversals from authoritative Frontier
+journal evidence.
 
----
+ARGUS can establish a conservative historical backtrack where:
 
-# BSR-06 â€” Runtime Ownership
+- the retained traversal sequence is contiguous;
+- the latest retained traversal terminates at the current system;
+- each required leg is supported by historical evidence;
+- current ordinary reported jump capability supports the leg.
 
-`CommanderBriefingService` owns `HistoricalTraversalKnowledge`.
+ARGUS does not invent reverse observations, graph stitching, alternate routes,
+fuel sufficiency or current boost capability.
 
-At startup:
+## BSR-07A - Guidance Understanding
 
-    JournalHistoryReader.ReadAllHistory()
-        ->
-    RecoverHistoricalTraversals(...)
-        ->
-    HistoricalTraversalKnowledge
+ARGUS understands the bounded representative meaning:
 
-During normal runtime:
+`Take me back there.`
 
-    bounded overlapping journal history
-        ->
-    CommanderBriefingService.Build(...)
-        ->
-    HistoricalTraversalKnowledge.Observe(...)
+The currently accepted meaning of `there` is deliberately narrow and may resolve
+the current unresolved ReturnLocation Memory.
 
-Exact evidence replay is idempotent.
+## BSR-07B - Historical Route Establishment
 
-Each `Observe(...)` batch establishes its own historical origin continuity.
+ARGUS can establish whether the BSR-06 historical backtrack supports reaching
+the selected target.
 
-Origin is not silently carried across separate observation batches.
+The guidance layer does not repair, reroute or search alternate paths.
 
-Mission Control performs orchestration only.
+## BSR-07C - Active Guidance Procedure
 
-It does not own historical travel truth or backtracking reasoning.
+ARGUS can hold process-local progress through an established historical route.
 
----
+This procedure is not durable Memory and does not grant navigation authority.
 
-# BSR-06 â€” Backtracking Semantics
+## BSR-07D - Authoritative Arrival Progression
 
-`HistoricalBacktrackResolver` owns deterministic factual backtracking
-interpretation.
+Fresh authoritative `FSDJump` evidence may advance the active procedure.
 
-A historical observed sequence:
+Accepted progression rules include:
 
-    A -> B -> C -> D -> E
+- expected waypoint arrival advances;
+- final-target arrival completes;
+- unexpected arrival fails closed;
+- duplicate accepted arrival does not advance twice.
 
-may support the reverse semantic backtrack:
+## BSR-07E1 - Semantic Waypoint Resolution
 
-    E -> D -> C
+ARGUS can resolve the current next waypoint from stable SystemAddress identity
+and SystemPosition World Knowledge.
 
-while every original directed `HistoricalTraversalFact` remains unchanged.
+This is semantic destination information.
 
-Preserve:
-
-    reverse semantic leg
-        !=
-    reverse historical observation
-
-The resolver follows the most recent contiguous historical sequence only.
-
-It does not:
-
-- perform general graph search;
-- stitch unrelated old edges together;
-- search alternative paths;
-- optimize route length;
-- use `NavRoute`;
-- use an external route provider.
-
-Current Frontier-reported ordinary `MaxJumpRange` from
-`ShipJumpCapabilityKnowledge` gates each historical separation.
-
-A leg fitting inside that rating means only:
-
-**supported by the current reported ordinary rating**
-
-It does not mean:
-
-**guaranteed presently executable**
-
-Current fuel-limited reachability remains unmodelled.
-
-Historical neutron or other boost provenance remains historical evidence.
-
-It does not grant present boosted capability.
+It is not clipboard state.
 
 ---
 
-# BSR-06 â€” Genuine Frontier Acceptance
+# BSR-07 Product-Flow Pivot
 
-Genuine journal recovery produced:
+The originally proposed default Commander experience was:
 
-- historical traversal observations: `312`;
-- distinct directed edges: `286`;
-- unsafe origins: `0`;
-- exact independent-oracle fact-set agreement: `True`;
-- overlapping full `Build(...)` replay remained `312 -> 312`.
+    establish historical waypoint
+        ->
+    copy waypoint
+        ->
+    Commander plots single leg
+        ->
+    jump
+        ->
+    repeat
 
-Current accepted Commander system during backtracking acceptance:
+That workflow is no longer the preferred default experience.
 
-`Praea Euq UC-J b0`
+It creates unnecessary Commander workload when Elite can already calculate and
+plot an ordinary route to a final destination.
 
-SystemAddress:
+The accepted practical direction is now:
 
-`673373496833`
+    ARGUS identifies or resolves a useful final destination
+        ->
+    ARGUS owns stable semantic destination truth
+        ->
+    Presentation copies the final known system name once
+        ->
+    Commander manually opens Galaxy Map
+        ->
+    Commander pastes / selects the system
+        ->
+    Elite performs route plotting
 
-Current Frontier-reported ordinary maximum jump range:
+Historical waypoint-by-waypoint guidance remains implemented bounded capability.
 
-`42.519173 ly`
+It may still be meaningful for an explicit request such as:
 
-ARGUS established a genuine historical backtrack from:
+`Take me back the way we came.`
 
-`Praea Euq UC-J b0`
+It is not the default product path.
 
-to:
+No further clipboard-per-waypoint implementation is currently justified.
 
-`HIP 64317`
+Clipboard remains Presentation only.
 
-Result:
+Clipboard must never become:
 
-- `IsKnownRoute=True`;
-- `StopReason=None`;
-- `12` reverse semantic legs.
-
-Each reverse semantic leg retained its original opposite-direction historical
-evidence.
-
-The next historical edge was genuinely observed as:
-
-`HIP 65660 -> HIP 64317`
-
-Frontier evidence:
-
-- `JumpDist=156.417 ly`;
-- `BoostUsed=4`.
-
-That separation exceeds the current reported ordinary rating.
-
-When asked to backtrack farther to `HIP 65660`, ARGUS correctly returned:
-
-- `IsKnownRoute=False`;
-- `StopReason=BeyondReportedOrdinaryRange`;
-- supported prefix: `12` legs ending at `HIP 64317`.
-
-The neutron traversal remained historical evidence.
-
-It did not become current ordinary capability.
-
-BSR-06 is therefore genuine-history accepted.
+- destination truth;
+- route truth;
+- procedure truth;
+- Commander intent;
+- navigation authority.
 
 ---
 
-# Architectural Boundaries Preserved
+# Exobiology Prediction Foundation
 
-Continue to preserve:
+ARGUS already owns a deterministic exobiology occurrence prediction foundation.
 
-    authoritative historical fact
-        !=
-    derived backtracking interpretation
+Authoritative body/environment evidence can support biological prediction before
+DSS.
 
-    reverse backtrack direction
-        !=
-    reverse historical observation
+Relevant environmental dimensions may include established facts such as:
 
-    previously flown
-        !=
-    guaranteed currently flyable
+- body class;
+- atmosphere;
+- temperature;
+- gravity;
+- volcanism;
+- galactic region;
+- other proven occurrence conditions.
 
-    reported ordinary maximum
-        !=
-    current fuel-limited reachability
+The intended evidence progression is:
 
-    historical boost provenance
-        !=
-    present boost capability
+    FSS / body environment
+        ->
+    environmental occurrence prediction
+        ->
+    DSS genus evidence narrows the possibilities
+        ->
+    organic scan evidence establishes stronger biological identity
 
-    known historical path
-        !=
-    route recommendation
-        !=
-    execution authority
+DSS is not the origin of the prediction.
 
-    external provider
-        !=
-    ARGUS cognition
+DSS provides stronger genus evidence that can narrow an existing environmental
+prediction.
 
-Other existing restraints remain active:
+---
 
-- selected Destination is not physical presence;
-- `CommanderState.CurrentBodyId` lifecycle debt remains unresolved;
-- remembered-location Memory remains distinct from Biological Sweep Memory;
-- Status freshness remains bounded evidence;
-- Broad Voice remains downstream;
-- bounded Visual Observation remains deferred;
-- external route providers do not own ARGUS cognition;
-- no BSR capability grants automatic navigation or ship control.
+# Current Exobiology Knowledge Gap
 
-The Commander remains the protagonist.
+The prediction engine exists.
 
-Capability never automatically grants authority.
+The specialist occurrence catalogue is intentionally incomplete.
+
+This is now a concrete blocker for BSR-08 comparative biological-opportunity
+Judgement.
+
+The key failure to prevent is knowledge-coverage bias.
+
+Example:
+
+    Candidate A matches biology ARGUS has modelled extensively.
+
+    Candidate B matches biology whose occurrence paths ARGUS has not yet
+    represented.
+
+ARGUS must not rank Candidate A higher merely because ARGUS knows more about A.
+
+That would measure catalogue coverage rather than biological opportunity.
+
+Therefore the immediate prerequisite is completion of the earned specialist
+occurrence knowledge foundation.
+
+Unknown and Partial remain valid outcomes.
+
+Missing catalogue knowledge must never silently become biological impossibility.
+
+The occurrence engine is not considered broken.
+
+The active problem is specialist knowledge coverage.
+
+---
+
+# Accepted Development Order
+
+Current accepted order:
+
+    audit current occurrence catalogue
+        ->
+    complete provenance-backed Odyssey exobiology occurrence coverage
+        ->
+    regression-test FSS/environment-driven prediction broadly
+        ->
+    verify DSS genus evidence narrows prediction correctly
+        ->
+    BSR-08 comparative biological-opportunity Judgement
+        ->
+    Commander selects a candidate
+        ->
+    one-shot destination clipboard handoff
+        ->
+    Commander manually plots destination in Elite
+
+Read-only `NavRoute` awareness remains later work.
+
+When earned, NavRoute may allow ARGUS to observe and understand the route the
+Commander actually plotted.
+
+It must not become Galaxy Map automation or route-planning authority.
+
+---
+
+# Explicitly Not Active
+
+Do not currently implement:
+
+- clipboard-per-waypoint as the default BSR-07 experience;
+- automatic Galaxy Map interaction;
+- keyboard or mouse simulation;
+- Elite input injection;
+- autonomous ship flight;
+- broad NavRoute integration;
+- a generic navigation framework;
+- statistically invented biological probabilities;
+- BSR-08 ranking over knowingly incomplete occurrence coverage;
+- durable guidance-procedure persistence without a concrete requirement.
 
 ---
 
 # Exact Immediate Continuation Point
 
-BSR-06 is complete and genuine-journal accepted.
+The next engineering task is:
 
-The exact next engineering action is:
+**Complete the specialist exobiology occurrence catalogue foundation required for
+fair BSR-08 opportunity ranking.**
 
-**read-only BSR-07 On-Demand Known-Route Guidance repository reconnaissance.**
+The Commander has indicated that a source exists which may allow the catalogue
+to be completed or nearly completed in one focused pass.
 
-BSR-07 representative meaning remains:
+Next-session procedure:
 
-`Take me back there.`
+1. inspect the Commander-provided source;
+2. inspect the current occurrence catalogue implementation;
+3. inspect the current occurrence regression tests;
+4. produce a covered-versus-missing matrix;
+5. identify every environmental dimension required by the source;
+6. preserve provenance;
+7. preserve Partial / Unknown semantics where warranted;
+8. implement the smallest complete evidence-supported catalogue expansion;
+9. verify FSS/environment-only prediction;
+10. verify DSS genus evidence narrows rather than creates prediction.
 
-Before implementation, reconnaissance must establish the smallest truthful
-runtime boundary for using already-earned route/backtracking Knowledge on
-explicit Commander request.
+Do not implement BSR-08 comparative Judgement until this prerequisite is
+reconciled.
 
-Inspect:
-
-1. how the current language / Understanding path can represent an explicit
-   request for known-route guidance;
-2. how the requested destination is resolved to a bounded authoritative system
-   identity rather than guessed;
-3. how BSR-06 `HistoricalBacktrackResolution` can be consumed without moving
-   route truth into Mission Control or Expression;
-4. what component should own active waypoint-guidance progress;
-5. how one next waypoint is established and exposed;
-6. where Windows clipboard presentation belongs without making the clipboard
-   authoritative state;
-7. how authoritative `FSDJump` arrival advances an active guidance procedure;
-8. how deviation, missing evidence, stale capability or an unavailable next leg
-   fail closed;
-9. what requires Judgement versus what remains deterministic procedure state;
-10. whether any new abstraction, persistence or external provider actually
-    passes the Gain Test.
-
-Do not implement during reconnaissance:
-
-- automatic Galaxy Map input;
-- keyboard or mouse injection;
-- automatic ship control;
-- automatic destination selection;
-- broad route optimization;
-- `NavRoute` ownership merely because the sidecar exists;
-- external routing providers without a concrete earned need.
-
-BSR-07 is explicitly on demand.
-
-The Commander chooses the destination and remains the pilot.
-
-Truth outranks fluency.
-
-Unknown outranks invention.
-
-Capability never automatically grants authority.
+Do not resume clipboard-per-waypoint work as the default BSR-07 path.
 
 Brain first.
 
 Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.

@@ -24,72 +24,57 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-$1`afab1ce - feat: resolve historical backtracking`
+Current accepted implementation checkpoint:
+
+`7b370d85dbd2965449d1c0bb61aa07296b8a97f0`
+
+`feat: resolve known-route guidance waypoint`
 
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
-$1**788 / 788 GREEN / GIG**
+Core regression:
+
+**828 / 828 GREEN / GIG**
 
 Complete Windows solution build:
 
 **GREEN / GIG**
 
-The following remembered-location work is complete and must not remain disguised
-as active backlog:
-
-- remembered current-system pinning;
-- selected contextual-body pinning;
-- stable SystemAddress + BodyID body identity;
-- exact new-pin acknowledgement;
-- duplicate acknowledgement;
-- duplicate durable no-rewrite behaviour;
-- `Forget last pin.`;
-- durable rollback on failed removal;
-- no-pins response.
-
-Selected-body, acknowledgement, duplicate and forget-last behaviour are all:
-
-**LIVE ACCEPTED**
-
-## Priority 0 - Operation BIOLOGICAL SWEEP / ROUTE GUIDANCE
+## Priority 0 - Operation BIOLOGICAL SWEEP / DESTINATION ASSISTANCE
 
 Status:
 
-**ACCEPTED ENGINEERING ARC / COMPLETED THROUGH BSR-05 / BSR-06 PLANNED**
+**ACCEPTED ENGINEERING ARC / IMPLEMENTED THROUGH BSR-07E1 / PRODUCT FLOW PIVOTED**
 
-The previous Memory / Explorer direction gate is resolved.
+The Biological Sweep arc now supports retained biological candidates,
+comparison by known signal count and distance, historical travel knowledge,
+bounded known-route guidance foundations and semantic waypoint resolution.
 
-The accepted Commander-facing capability is an exobiology sweep that can retain
-useful biological opportunities across multiple systems, compare those
-opportunities later, and eventually provide bounded on-demand navigation
-guidance.
+The practical Commander-facing direction has changed.
 
-Representative end-to-end interaction:
+The default useful navigation experience is not repeated manual plotting of
+historical waypoints.
 
-    Commander establishes a biological sweep
-        ->
-    ARGUS tracks relevant biological discoveries across multiple systems
-        ->
-    Commander asks which candidate is closest / richest / strongest
-        ->
-    ARGUS compares authoritative evidence
-        ->
-    Commander chooses navigation assistance
-        ->
-    ARGUS plans or guides a bounded route
-        ->
-    Commander remains the pilot
+Preferred destination handoff is:
 
-The feature may span Memory, Knowledge, Context, Understanding, Judgement,
-ship capability and Navigation because the concrete capability earns those
-responsibilities.
+    ARGUS identifies or resolves a useful destination
+        ->
+    ARGUS establishes stable system identity
+        ->
+    Presentation copies the final known system name once
+        ->
+    Commander manually plots the destination in Elite
 
-Do not collapse their ownership.
+Historical waypoint-by-waypoint guidance remains bounded implemented capability,
+but is not the default product experience.
+
+The next active prerequisite is completion of specialist exobiology occurrence
+knowledge so BSR-08 can compare biological prospects without catalogue-coverage
+bias.
 
 ---
-
 ## BSR Language Interpretation Law
 
 All Commander phrases written in this plan are:
@@ -883,34 +868,50 @@ It does not authorize or implement:
 - ship-control authority.
 
 ---
-### BSR-07 - On-Demand Known-Route Guidance
+### BSR-07 - On-Demand Destination / Known-Route Guidance
 
 Status:
 
-**PLANNED**
+**IMPLEMENTED THROUGH E1 / PRODUCT FLOW PIVOTED**
 
 Representative meaning:
 
 `Take me back there.`
 
-For a route ARGUS can truthfully establish, guidance may proceed waypoint by
-waypoint.
+Implemented foundations include:
 
-Candidate flow:
+- bounded guidance-request understanding;
+- ReturnLocation referent resolution;
+- truthful historical backtrack establishment;
+- current ordinary jump-capability gating;
+- process-local active guidance procedure state;
+- authoritative `FSDJump`-driven progression;
+- semantic next-waypoint resolution from stable SystemAddress identity.
 
-    ARGUS establishes next waypoint
-        ->
-    copies system name to Windows clipboard
-        ->
-    Commander manually uses Galaxy Map
-        ->
-    Commander jumps
-        ->
-    authoritative FSDJump confirms arrival
-        ->
-    ARGUS advances route
+These capabilities remain valid.
 
-This feature is explicitly on demand.
+However, repeated clipboard-per-waypoint plotting is no longer the preferred
+default Commander experience.
+
+For ordinary destination return, prefer:
+
+    ARGUS resolves final destination
+        ->
+    copies final system name once
+        ->
+    Commander manually plots it in Galaxy Map
+        ->
+    Elite owns the route it calculates
+
+Historical waypoint-by-waypoint guidance remains useful only when the historical
+path itself matters, for example:
+
+`Take me back the way we came.`
+
+Clipboard is Presentation only.
+
+It must not own destination truth, route truth, procedure truth or navigation
+authority.
 
 ARGUS must not:
 
@@ -920,13 +921,15 @@ ARGUS must not:
 - fly the ship;
 - silently change strategic destination.
 
+Read-only NavRoute awareness remains separate future work.
+
 ---
 
 ### BSR-08 - Exobiology Opportunity Ranking / Best Hit
 
 Status:
 
-**PLANNED**
+**PLANNED / BLOCKED ON OCCURRENCE-KNOWLEDGE COMPLETION**
 
 Representative meanings include:
 
@@ -934,20 +937,46 @@ Representative meanings include:
 
 `What was our best biological prospect?`
 
-ARGUS may combine already-owned authoritative evidence such as:
+The predictive foundation already exists.
+
+Authoritative body/environment facts can support deterministic biological
+occurrence prediction before DSS.
+
+DSS genus evidence narrows and strengthens that prediction.
+
+Organic scan evidence provides stronger biological identity again.
+
+Current blocker:
+
+The specialist occurrence catalogue is intentionally incomplete.
+
+A cross-candidate ranking must not prefer one body merely because ARGUS has
+better catalogue coverage for that body's possible biology.
+
+Before BSR-08 comparative Judgement is accepted, complete the earned
+provenance-backed occurrence catalogue sufficiently for fair comparison across
+relevant Odyssey surface exobiology.
+
+Required sequence:
+
+    audit current occurrence coverage
+        ->
+    complete missing provenance-backed occurrence rules
+        ->
+    regression-test FSS/environment-driven prediction broadly
+        ->
+    preserve explicit Unknown / Partial where necessary
+        ->
+    implement comparative biological-opportunity Judgement
+
+ARGUS may then combine:
 
 - biological signal count;
 - body environment;
 - supported occurrence candidates;
 - deterministic value knowledge;
+- evidence strength;
 - specialist uncertainty.
-
-This is Judgement.
-
-Current occurrence eligibility is not a statistically calibrated probability
-model.
-
-Do not manufacture numeric probability.
 
 Preserve:
 
@@ -956,11 +985,17 @@ Preserve:
     highest signal count
         !=
     closest candidate
+        !=
+    best-covered candidate in ARGUS's catalogue
+
+Do not manufacture numeric probability.
 
 Unknown and Partial remain valid results.
 
----
+After the Commander selects a candidate, preferred practical integration is a
+one-shot system-name clipboard handoff followed by manual Galaxy Map plotting.
 
+---
 ### BSR-09 - Dense Exploration Route Strategy
 
 Status:
@@ -1692,13 +1727,35 @@ Warehouse first.
 
 Status:
 
-**ACTIVE KNOWLEDGE FOUNDATION EXISTS / FURTHER EXPANSION EARNED PER CAPABILITY**
+**ACTIVE / IMMEDIATE PREREQUISITE FOR BSR-08**
+
+The deterministic occurrence engine and an initial specialist knowledge
+foundation already exist.
 
 Current occurrence knowledge is intentionally partial.
 
-Continue provenance-backed research where it supports a concrete Commander
-capability.
+Expansion is now concretely earned by the Biological Sweep / BSR-08 capability.
 
+Immediate obligation:
+
+- audit current occurrence coverage;
+- identify missing Odyssey surface exobiology genera, species and occurrence
+  paths;
+- complete provenance-backed occurrence rules;
+- represent every environmental dimension genuinely required by the source;
+- preserve supported-path versus complete-coverage semantics;
+- preserve Unknown / Partial when knowledge remains incomplete;
+- regression-test environmental prediction broadly enough to expose omissions
+  and incorrect filtering.
+
+FSS / authoritative body environment must remain capable of supporting
+prediction before DSS where the rules permit it.
+
+DSS genus evidence narrows the candidate field.
+
+Organic scan evidence establishes stronger biological identity.
+
+Incomplete catalogue coverage must not masquerade as biological Judgement.
 Potential dimensions include:
 
 - atmosphere;
