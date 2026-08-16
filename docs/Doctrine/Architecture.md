@@ -452,6 +452,122 @@ Where evidence is insufficient, Understanding may remain Unknown or ambiguous.
 
 ---
 
+# Natural Language Interpretation
+
+The Commander should be able to speak naturally.
+
+ARGUS must not require the Commander to memorize a hidden command grammar in
+order to access capabilities that ARGUS already understands.
+
+Exact phrases used by:
+
+- automated tests;
+- Flight Manual scenarios;
+- live acceptance harnesses;
+- current deterministic interpreters;
+- development diagnostics;
+
+are semantic fixtures unless a specific scenario explicitly exists to test
+literal wording.
+
+They prove that a semantic path works.
+
+They do not automatically define the permanent product language contract.
+
+A future natural-language interpretation layer may use deterministic parsing,
+bounded specialised model assistance or another suitable technique to map varied
+Commander wording onto ARGUS-owned semantic concepts.
+
+Its responsibility is approximately:
+
+    Commander language
+        ->
+    bounded semantic candidate or candidates
+
+It may help answer:
+
+> What does the Commander probably mean?
+
+It must not independently answer:
+
+> What facts are true?
+
+> Which factual referent is authoritative?
+
+> What action is permitted?
+
+> What consequence should occur?
+
+Those remain owned by the appropriate ARGUS responsibilities.
+
+Language flexibility may broaden the ways a Commander can express the same
+meaning.
+
+It must never broaden the set of systems, bodies, targets, facts, permissions
+or consequences ARGUS treats as real.
+
+The governing distinction is:
+
+    flexible language
+        !=
+    flexible truth
+
+After language interpretation, authoritative ARGUS cognition must resolve and
+validate the semantic meaning and any required referent.
+
+If one bounded meaning and referent are sufficiently established, ARGUS may
+continue normally.
+
+If ARGUS understands the general request but a consequential detail or referent
+remains ambiguous, clarification is the correct cognitive result.
+
+For example:
+
+    "save that"
+        +
+    more than one legitimate contextual referent
+        ->
+    Clarify
+
+not:
+
+    choose one because a language model found it plausible
+
+A competent clarification is successful cognition.
+
+It demonstrates that ARGUS understands enough of the request to recognise what
+remains unresolved.
+
+Where meaning genuinely cannot be established, ARGUS should preserve Unknown or
+ask naturally for more information rather than forcing the utterance through a
+hidden command grammar.
+
+Conversational follow-up may eventually use ARGUS-owned dialogue Context.
+
+For example:
+
+    ARGUS:
+        "Do you mean the closest one or the highest-value prospect?"
+
+    Commander:
+        "Closest."
+
+The short reply may resolve the pending bounded question because ARGUS already
+owns what is being clarified.
+
+The language layer may interpret the word.
+
+It does not invent the pending semantic question or its candidate referents.
+
+This boundary applies across ARGUS capabilities, including capabilities that
+predate this section.
+
+Brain first.
+
+Model last.
+
+---
+
 # Intent
 
 Intent is an interpretation of what the Commander appears to want or pursue.

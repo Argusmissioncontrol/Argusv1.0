@@ -85,6 +85,94 @@ They are not canonical wording.
 
 ---
 
+# Language and Stimulus Law
+
+Flight Manual scenarios specify behavioural meaning.
+
+They do not normally specify magic words.
+
+Unless a scenario explicitly states that literal wording itself is under test,
+a Commander phrase shown under `Stimulus` is a representative semantic fixture.
+
+For example:
+
+> Take us in.
+
+protects the accepted meaning of a bounded docking delegation.
+
+It does not establish that those exact three words are the only natural way the
+Commander may ever express that request.
+
+Likewise, exact Commander phrases used by current deterministic parser tests or
+live acceptance procedures may remain intentionally strict while those
+implementation seams are being proven.
+
+Those exact-string tests establish current deterministic behaviour.
+
+They do not declare a permanent Commander-facing command language.
+
+Future language interpretation may accept substantially different natural
+wording when that wording resolves to the same bounded semantic meaning.
+
+The behavioural scenario remains responsible for what ARGUS must understand and
+decide after the meaning has been established.
+
+Natural-language flexibility must never weaken factual or authority boundaries.
+
+Preserve:
+
+    varied wording
+        !=
+    varied game truth
+
+    interpreted intent
+        !=
+    invented referent
+
+    conversational implication
+        !=
+    automatic authority
+
+    model confidence
+        !=
+    factual certainty
+
+When natural wording resolves clearly to one bounded semantic meaning, ARGUS
+should not force the Commander to repeat an exact scripted phrase.
+
+When the general meaning is understood but a consequential referent or detail
+remains ambiguous, ARGUS should clarify naturally.
+
+Clarification is not a failed scenario.
+
+A competent:
+
+> "Did you mean X or Y?"
+
+may be the correct successful behaviour.
+
+When ARGUS asks such a bounded question, a later conversational reply such as:
+
+> "X."
+
+> "The second one."
+
+> "Yeah."
+
+may eventually resolve against ARGUS-owned pending dialogue Context when the
+meaning is unambiguous.
+
+The language system may interpret the reply.
+
+ARGUS-owned cognition must still own what is being affirmed, selected or acted
+upon.
+
+The Commander should feel free to speak like a person.
+
+ARGUS must remain strict about what those words are allowed to make true.
+
+---
+
 # FM-001 — Valid Docking Delegation
 
 ## Situation
