@@ -24,17 +24,13 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current implementation checkpoint:
-
-`c59e84d - feat: forget last remembered location`
+$1`afab1ce - feat: resolve historical backtracking`
 
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
-Current Core regression:
-
-**679 / 679 GREEN / GIG**
+$1**788 / 788 GREEN / GIG**
 
 Complete Windows solution build:
 
@@ -726,40 +722,167 @@ Do not enlarge this into a general ship simulation subsystem.
 
 Status:
 
-**PLANNED**
+**COMPLETED / GENUINE-JOURNAL ACCEPTED**
 
-ARGUS should retain useful travel knowledge from authoritative jump evidence.
+ARGUS now retains useful historical travel Knowledge reconstructed from
+authoritative Frontier jump evidence.
 
-A journey:
+Implemented factual foundation:
+
+- `HistoricalTraversalKnowledge` retains authoritative completed historical
+  `FSDJump` traversal observations;
+- each retained observation preserves directed
+  `FromSystemAddress -> ToSystemAddress` truth;
+- `JumpDist`, nullable `Taxi`, nullable `Multicrew`, timestamp and nullable
+  `BoostUsed` provenance are retained;
+- stable `SystemAddress` values identify both ends;
+- galactic coordinates remain owned by `SystemPositionKnowledge` rather than
+  being copied into traversal facts;
+- exact replay is idempotent while genuinely repeated traversals at different
+  times remain distinct observations;
+- lifecycle discontinuities conservatively break traversal reconstruction;
+- each observation batch reconstructs its own origin continuity and does not
+  silently inherit an origin from an earlier `Observe(...)` call.
+
+Runtime composition:
+
+- `CommanderBriefingService` owns `HistoricalTraversalKnowledge`;
+- full available journal history recovers traversal Knowledge at process startup;
+- normal overlapping `Build(...)` history continues feeding the same owner;
+- Mission Control orchestrates recovery only;
+- Frontier journals remain durable authority;
+- no additional sidecar, travel database or cursor was required.
+
+Backtracking semantics:
+
+A historical sequence:
 
     A -> B -> C -> D -> E
 
-may provide a known historical route back toward:
+may support a semantic backtrack:
 
     E -> D -> C
 
-when current ship capability supports those legs.
+without rewriting history to pretend the reverse directions were observed.
 
-Useful retained evidence may include:
+`HistoricalBacktrackResolver` uses only the most recent contiguous historical
+sequence.
 
-- stable system identity;
-- galactic coordinates;
-- actual observed jump connection;
-- jump distance;
-- relevant boost provenance.
+It does not perform general graph search, alternate-route search, route
+optimization or shortest-path planning.
+
+For each reverse semantic leg, the original directed
+`HistoricalTraversalFact` remains attached as evidence.
+
+Current `ShipJumpCapabilityKnowledge` provides the Frontier-reported ordinary
+`MaxJumpRange` used to determine whether the historical system separation fits
+inside the current reported ordinary rating.
 
 Preserve:
 
-    previously flown
+    reverse semantic backtrack leg
         !=
-    guaranteed currently flyable
+    reverse historical observation
 
-This capability should support the crewmate truth:
+and:
+
+    historically traversed
+        !=
+    guaranteed presently executable
+
+and:
+
+    historical BoostUsed
+        !=
+    present boost capability
+
+A historical leg beyond the current reported ordinary range stops ordinary-rated
+backtracking.
+
+Historical neutron provenance does not inflate current ordinary capability.
+
+Genuine-journal recovery acceptance used the real available Frontier history:
+
+- `312` historical traversal observations;
+- `286` distinct directed edges;
+- `0` unsafe reconstructed origins;
+- exact factual-set agreement with an independent conservative oracle;
+- full overlapping `Build(...)` replay remained idempotent at `312` facts.
+
+Genuine backtracking acceptance established:
+
+    Praea Euq UC-J b0
+        ->
+    HIP 64317
+
+as a known 12-leg historical backtrack supported by the current reported
+ordinary rating of:
+
+`42.519173 ly`
+
+The next historical boundary was the genuine observed traversal:
+
+    HIP 65660 -> HIP 64317
+
+with:
+
+- `JumpDist = 156.417 ly`;
+- `BoostUsed = 4`.
+
+Attempting to extend the ordinary-rated backtrack to `HIP 65660` correctly
+returned:
+
+`BeyondReportedOrdinaryRange`
+
+while preserving the valid 12-leg prefix ending at `HIP 64317`.
+
+Production checkpoints:
+
+- historical traversal Knowledge:
+  `0abbcdaf2d04b69e344088ac57d5e675c953bbb1`;
+- Core runtime composition:
+  `15abb5e4a344c102c5071e252b9ec06228567aa6`;
+- Mission Control startup recovery:
+  `eba44d4b24c071fd11624b38012874662d815d5b`;
+- historical backtracking:
+  `afab1ce062f7fec6f13695da22a48342265cd943`.
+
+Verification:
+
+- `HistoricalTraversalKnowledgeTests`: **17 / 17 GREEN / GIG**;
+- `HistoricalTraversalBriefingIntegrationTests`: **6 / 6 GREEN / GIG**;
+- `HistoricalBacktrackResolverTests`: **12 / 12 GREEN / GIG**;
+- Core regression: **788 / 788 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**;
+- genuine Frontier history recovery: **PASS / GREEN / GIG**;
+- genuine historical backtracking: **PASS / GREEN / GIG**.
+
+This capability now supports the truthful crewmate understanding:
 
 `We've been there before. I know the way back.`
 
----
+That statement describes ARGUS-owned semantic capability.
 
+BSR-06 does not yet implement Commander-facing wording or route-guidance
+execution.
+
+It does not authorize or implement:
+
+- BSR-07 waypoint guidance;
+- clipboard guidance;
+- current fuel-limited reachability;
+- neutron-supercharged current capability;
+- synthesis capability;
+- general graph route search;
+- fewest-jump or shortest-route optimization;
+- `NavRoute` ownership;
+- external route providers;
+- automatic destination selection;
+- Galaxy Map automation;
+- input injection;
+- ship-control authority.
+
+---
 ### BSR-07 - On-Demand Known-Route Guidance
 
 Status:

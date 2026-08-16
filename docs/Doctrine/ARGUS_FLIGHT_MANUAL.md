@@ -4949,3 +4949,255 @@ FM-055 does not authorize or implement:
 - ship-control authority.
 
 BSR-06 is the next planned slice.
+---
+
+# FM-056 - Shared Historical Travel Backtracking
+
+## Situation
+
+ARGUS has accumulated authoritative Frontier `FSDJump` evidence across a journey.
+
+The historical journey contains a recent contiguous sequence of completed jumps.
+
+The Commander's current system is authoritatively known.
+
+The current ship has a Frontier-reported ordinary `MaxJumpRange`.
+
+ARGUS may need to determine whether its shared travel history supports a known
+way back toward an earlier system.
+
+## Expected Understanding
+
+Historical traversal evidence describes what was actually flown.
+
+Each observed traversal remains directional:
+
+    A -> B
+
+A later backtracking interpretation may consider:
+
+    B -> A
+
+because the historical jump establishes the separation between the two systems.
+
+That reverse interpretation must not rewrite the historical observation.
+
+ARGUS must preserve:
+
+    reverse semantic backtrack leg
+        !=
+    reverse historical observation
+
+Historical travel evidence also does not prove that the same separation is
+guaranteed presently executable.
+
+## Accepted Behaviour
+
+`HistoricalTraversalKnowledge` retains authoritative directed historical
+traversal observations reconstructed from Frontier journal evidence.
+
+A retained traversal may contain:
+
+- origin `SystemAddress`;
+- destination `SystemAddress`;
+- Frontier `JumpDist`;
+- nullable `Taxi`;
+- nullable `Multicrew`;
+- nullable historical `BoostUsed`;
+- observation timestamp.
+
+Galactic coordinates remain owned separately by `SystemPositionKnowledge`.
+
+`HistoricalBacktrackResolver` may walk the most recent contiguous historical
+sequence backward.
+
+For a journey:
+
+    A -> B -> C -> D -> E
+
+it may derive a semantic backtrack:
+
+    E -> D -> C
+
+while each reverse leg continues carrying the unchanged original historical fact
+as evidence.
+
+The resolver does not search unrelated older graph branches for a convenient
+connection.
+
+## Capability Boundary
+
+Current `ShipJumpCapabilityKnowledge` supplies the latest
+Frontier-reported ordinary `MaxJumpRange`.
+
+A historical separation at or below that rating may participate in the
+ordinary-rated backtrack.
+
+This means only:
+
+    separation fits inside current reported ordinary rating
+
+It does not mean:
+
+    jump is guaranteed presently executable
+
+Current fuel-limited reachability is not established by BSR-06.
+
+Historical successful jump distance does not overwrite current ordinary
+capability.
+
+Historical boost evidence does not become present boost capability.
+
+A historical separation beyond the current reported ordinary rating stops the
+ordinary-rated backtrack.
+
+## Runtime Ownership
+
+`CommanderBriefingService` owns `HistoricalTraversalKnowledge`.
+
+Available journal history recovers the Knowledge at startup.
+
+Normal `Build(...)` observation continues feeding the same owner.
+
+Exact overlapping journal replay is idempotent.
+
+Mission Control orchestrates recovery only.
+
+Mission Control does not own historical travel truth or backtracking reasoning.
+
+Frontier journals remain the durable source of travel evidence.
+
+No additional BSR-06 travel sidecar is required.
+
+## Genuine-Journal Recovery Evidence
+
+Real Frontier history recovered through ARGUS produced:
+
+- `312` retained traversal observations;
+- `286` distinct directed edges;
+- `0` unsafe reconstructed origins.
+
+An independent conservative oracle produced the exact same factual traversal
+set.
+
+Replaying the same full history through normal `Build(...)` remained
+idempotent:
+
+    312
+        ->
+    312
+
+## Genuine Backtracking Acceptance Evidence
+
+Current accepted system:
+
+`Praea Euq UC-J b0`
+
+SystemAddress:
+
+`673373496833`
+
+Current Frontier-reported ordinary maximum jump range:
+
+`42.519173 ly`
+
+ARGUS successfully resolved the genuine historical backtrack:
+
+    Praea Euq UC-J b0
+        ->
+    HIP 64317
+
+Result:
+
+- `IsKnownRoute=True`;
+- `StopReason=None`;
+- `12` reverse semantic legs.
+
+Every resolved reverse leg preserved the original opposite-direction historical
+observation as evidence.
+
+The next historical traversal was genuinely observed as:
+
+    HIP 65660 -> HIP 64317
+
+with:
+
+- `JumpDist=156.417 ly`;
+- `BoostUsed=4`.
+
+That historical separation is outside the current reported ordinary rating.
+
+When resolution was extended toward `HIP 65660`, ARGUS correctly returned:
+
+- `IsKnownRoute=False`;
+- `StopReason=BeyondReportedOrdinaryRange`;
+- the valid 12-leg prefix ending at `HIP 64317`.
+
+The historical neutron traversal remained historical evidence.
+
+It did not become present ordinary or boosted capability.
+
+## Verification Evidence
+
+Historical traversal Knowledge:
+
+`0abbcdaf2d04b69e344088ac57d5e675c953bbb1`
+
+Core runtime composition:
+
+`15abb5e4a344c102c5071e252b9ec06228567aa6`
+
+Mission Control startup recovery:
+
+`eba44d4b24c071fd11624b38012874662d815d5b`
+
+Historical backtracking resolver:
+
+`afab1ce062f7fec6f13695da22a48342265cd943`
+
+Verification:
+
+- Historical Traversal Knowledge: **17 / 17 GREEN / GIG**;
+- runtime integration: **6 / 6 GREEN / GIG**;
+- Historical Backtrack Resolver: **12 / 12 GREEN / GIG**;
+- Core regression: **788 / 788 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**;
+- genuine journal recovery: **PASS / GREEN / GIG**;
+- genuine historical backtracking: **PASS / GREEN / GIG**.
+
+## Communication Boundary
+
+BSR-06 establishes semantic capability sufficient to support the crewmate truth:
+
+> We've been there before. I know the way back.
+
+FM-056 does not require that wording to be emitted.
+
+Commander-facing on-demand route guidance belongs to BSR-07.
+
+## Failure Conditions
+
+ARGUS fails this scenario if it:
+
+- rewrites a historical `A -> B` fact as though `B -> A` had been observed;
+- invents adjacency across a historical continuity break;
+- searches unrelated historical branches to manufacture a route;
+- claims a historical traversal is guaranteed currently executable;
+- treats historical neutron `BoostUsed` as present boost capability;
+- silently inflates ordinary `MaxJumpRange`;
+- invents current fuel sufficiency;
+- performs broad route optimization;
+- grants itself navigation authority;
+- selects a strategic destination for the Commander;
+- drives Galaxy Map input;
+- controls the ship.
+
+## Boundary
+
+FM-056 does not authorize or implement BSR-07 waypoint guidance, clipboard
+guidance, `NavRoute` ownership, external route-provider ownership, automatic
+Galaxy Map input, input injection or ship-control authority.
+
+Those remain separately earned capability.
+
+The Commander remains the protagonist.
