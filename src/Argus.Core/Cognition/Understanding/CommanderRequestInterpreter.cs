@@ -43,6 +43,18 @@ public sealed class CommanderRequestInterpreter
                 .ToLowerInvariant();
 
 
+        if (
+            text == "take me back there." ||
+            text == "take me back there")
+        {
+            return new CommanderRequestInterpretation(
+                CommanderRequestKind.GuidanceRequest,
+                InformationSubject.Unknown,
+                CommanderMemoryRequest.Unknown,
+                CommanderGuidanceReferent.ReturnLocation);
+        }
+
+
         if (text == "how many samples left?")
         {
             return new CommanderRequestInterpretation(

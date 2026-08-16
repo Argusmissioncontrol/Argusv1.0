@@ -17,5 +17,6 @@ public enum CommanderRequestKind
     Unknown,
     OperationalIntent,
     InformationRequest,
-    MemoryRequest
+    MemoryRequest,
+    GuidanceRequest
 }
