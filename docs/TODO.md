@@ -996,6 +996,330 @@ After the Commander selects a candidate, preferred practical integration is a
 one-shot system-name clipboard handoff followed by manual Galaxy Map plotting.
 
 ---
+### Operation CODEX - BSR-08 Occurrence Catalogue Completion
+
+Status:
+
+**ACTIVE NEXT CHAPTER / REQUIRED BEFORE BSR-08 JUDGEMENT**
+
+Purpose:
+
+Complete the specialist exobiology occurrence knowledge needed for ARGUS to
+compare Biological Sweep candidates fairly.
+
+This is primarily a Knowledge-completion operation.
+
+Do not rebuild the prediction architecture merely because the catalogue is
+incomplete.
+
+The existing deterministic occurrence engine is the starting point unless
+repository reconnaissance proves that a concrete capability is missing.
+
+## Why this work is required
+
+ARGUS already has environmental occurrence prediction.
+
+Current catalogue coverage is deliberately partial.
+
+That creates a specific risk for BSR-08:
+
+    Candidate A
+        has biology represented well in ARGUS Knowledge
+
+    Candidate B
+        has biology whose occurrence paths are missing or weakly represented
+
+        ->
+
+    ARGUS ranks A higher because ARGUS knows more about A
+
+That is catalogue-coverage bias.
+
+It is not biological Judgement.
+
+BSR-08 must not proceed while that bias is knowingly present.
+
+## Source set
+
+The existing specialist research seed is:
+
+`https://elite-dangerous.fandom.com/wiki/Category:Species`
+
+The Commander has additionally supplied:
+
+`https://github.com/EDDiscovery/EliteDangerousCore`
+
+`https://github.com/EDDiscovery/EDDiscovery`
+
+Also inspect maintained specialist exobiology sources where provenance,
+freshness and licence permit their legitimate use as research/cross-reference
+material.
+
+`SCAVENGER_RESEARCH.md` A8 remains the specialist research instruction set for
+occurrence-condition research.
+
+Do not treat any external community source as live Frontier observation.
+
+Preserve:
+
+    authoritative live Frontier evidence
+        !=
+    trusted specialist occurrence Knowledge
+        !=
+    inference
+        !=
+    Judgement
+
+Mature Elite community knowledge may be treated as strong specialist evidence
+when corroborated, but disagreements must remain visible rather than being
+silently reconciled.
+
+## Definition of success
+
+Do not define success as:
+
+`add whatever species are currently missing from the source code`
+
+The existing represented rules must also be audited.
+
+A currently represented species may still have an occurrence rule that is too
+coarse for fair cross-candidate prediction.
+
+The desired end state is:
+
+- every currently relevant Odyssey exobiology species is represented, or has an
+  explicit documented reason why it cannot yet be represented;
+- existing occurrence paths are audited against the research sources;
+- supported body classes are represented correctly;
+- supported atmospheres are represented correctly;
+- temperature constraints are represented where supported;
+- gravity constraints are represented where supported;
+- volcanism constraints are represented where supported;
+- atmospheric composition constraints are represented where supported;
+- regional restrictions are represented where supported;
+- stellar/environmental restrictions are represented where supported;
+- unusual system/location restrictions are represented where supported;
+- known source disagreements remain explicit;
+- known incomplete empirical rules remain Partial rather than falsely Complete;
+- missing Knowledge remains Unknown rather than false impossibility.
+
+Do not hard-code a remembered species count into the architecture.
+
+Establish the current biological field from the source audit.
+
+## First mandatory step - repository reconnaissance
+
+Before changing production code, inspect the exact repository state descended
+from checkpoint:
+
+`5afad14 - docs: pivot biological sweep destination flow`
+
+Inspect at minimum:
+
+- `ExobiologyOccurrenceCatalogue`;
+- every existing genus/species occurrence shelf;
+- occurrence conditions and evaluator semantics;
+- `BodyEnvironmentFacts`;
+- `BodyEnvironmentKnowledge`;
+- GalacticRegion representation and plumbing;
+- DSS genus evidence handling;
+- current occurrence regression tests;
+- journal fields already observed but not yet retained.
+
+Produce a covered-versus-missing matrix before catalogue implementation.
+
+The matrix must distinguish:
+
+    species absent entirely
+        !=
+    species represented with incomplete paths
+        !=
+    species represented with strongly supported paths
+        !=
+    source disagreement / unresolved rule
+
+## Potential model gaps to verify
+
+Research performed before this checkpoint identified several possible
+requirements that the current occurrence model may not yet express cleanly.
+
+These are reconnaissance questions, not pre-approved architecture.
+
+Verify whether the full catalogue actually earns support for:
+
+- excluded galactic regions as well as allowed regions;
+- distance from arrival star / stellar parent context;
+- parent-star type or luminosity context;
+- nebula proximity;
+- exact-system restrictions;
+- any other source-backed environmental dimension discovered during the audit.
+
+Do not add fields or services merely because this TODO lists them.
+
+Apply the Gain Test.
+
+If existing ARGUS Knowledge can express a rule truthfully, reuse it.
+
+If a new authoritative observation is required, determine whether Frontier
+journal evidence already supplies it before introducing another provider.
+
+## Evidence progression to preserve
+
+Environmental occurrence Knowledge supports prediction before DSS.
+
+Preserve:
+
+    FSS / authoritative body environment
+        ->
+    environmental occurrence prediction
+        ->
+    DSS genus evidence narrows the candidate field
+        ->
+    ScanOrganic establishes stronger biological identity
+
+DSS must not be treated as the origin of environmental prediction.
+
+Environmental prediction must not be represented as presence proof.
+
+## Implementation slices
+
+Proceed in controlled checkpoints.
+
+### CODEX-01 - Catalogue and Source Audit
+
+- inspect current production rules;
+- establish the current species/genus field;
+- build the covered-versus-missing matrix;
+- record source provenance;
+- record disagreements;
+- identify genuinely missing model dimensions.
+
+No catalogue rewrite before this audit is complete.
+
+### CODEX-02 - Earned Evidence / Condition Model Extensions
+
+Only if CODEX-01 proves they are required:
+
+- extend authoritative environment/stellar knowledge;
+- extend occurrence-condition vocabulary;
+- preserve Unknown semantics;
+- add focused condition-evaluator regression tests.
+
+Do not populate the giant catalogue in the same commit as unrelated foundation
+changes.
+
+### CODEX-03 - Existing Rule Audit
+
+Review every currently represented occurrence rule.
+
+Refine overly broad paths where stronger source-backed restrictions are known.
+
+Do not assume an existing rule is correct merely because its species already
+appears in the catalogue.
+
+### CODEX-04 - Missing Species / Occurrence Paths
+
+Populate the remaining provenance-backed occurrence field.
+
+Prefer clear data-oriented specialist Knowledge over species-specific procedural
+code where the existing architecture supports it.
+
+Do not import another project's cognition or architecture.
+
+Respect source licences.
+
+### CODEX-05 - Broad Prediction Regression
+
+Replace Planet-A-heavy confidence with deliberately varied synthetic
+environments.
+
+Exercise materially different combinations such as:
+
+- body classes;
+- atmospheric families;
+- hot/cold temperature bands;
+- gravity boundaries;
+- volcanism;
+- atmospheric composition;
+- galactic regions;
+- stellar restrictions;
+- unusual spatial/system restrictions where earned.
+
+Test both positive and negative cases.
+
+Test Unknown separately from NotEligible.
+
+### CODEX-06 - DSS Narrowing Regression
+
+Prove that:
+
+    environment predicts possibilities
+        ->
+    DSS confirms genus evidence
+        ->
+    possibilities narrow truthfully
+
+DSS must not manufacture environmental eligibility.
+
+### CODEX-07 - Field Verification
+
+Use genuine Frontier journal evidence where practical to validate assumptions
+that depend on actual Elite telemetry or source vocabulary.
+
+Do not require the Commander to personally discover every species before
+specialist Knowledge may be used.
+
+Live observation outranks conflicting derived knowledge when a conflict exists.
+
+## BSR-08 gate
+
+Only after the occurrence field is sufficiently reconciled may BSR-08 implement:
+
+`Which one looks like the best hit?`
+
+BSR-08 may compare evidence-supported opportunity.
+
+It must not manufacture calibrated probability.
+
+It must not reward a candidate merely because its biology has better catalogue
+coverage.
+
+Unknown and Partial remain legitimate.
+
+After BSR-08:
+
+    Commander chooses candidate
+        ->
+    ARGUS resolves final system destination
+        ->
+    Presentation may copy the final known system name once
+        ->
+    Commander manually plots in Elite
+
+Do not resume clipboard-per-waypoint as the default navigation experience.
+
+## Handover rule
+
+If a session ends during Operation CODEX:
+
+1. checkpoint completed work in Git;
+2. update `SESSION_STATE.md` with the exact completed CODEX slice;
+3. update this TODO with current status;
+4. preserve the covered-versus-missing matrix or research evidence in an
+   appropriate durable specialist document;
+5. state the exact next species/rule/model question;
+6. never make the next Mission Control reconstruct this operation from chat
+   history.
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.
+
+---
 ### BSR-09 - Dense Exploration Route Strategy
 
 Status:
