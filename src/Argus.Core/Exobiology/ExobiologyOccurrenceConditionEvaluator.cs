@@ -60,6 +60,15 @@ public sealed record ExobiologyOccurrenceConditionSet
     public IReadOnlyList<int> GalacticRegionIds { get; init; } =
         Array.Empty<int>();
 
+    /// <summary>
+    /// Elite Dangerous Codex galactic-region identifiers explicitly excluded
+    /// by this represented occurrence path.
+    ///
+    /// Empty means this occurrence path has no represented region exclusion.
+    /// </summary>
+    public IReadOnlyList<int> ExcludedGalacticRegionIds { get; init; } =
+        Array.Empty<int>();
+
 
     public ExobiologyNumericConstraint? SurfaceTemperatureK { get; init; }
 
@@ -295,6 +304,30 @@ public static class ExobiologyOccurrenceConditionEvaluator
             }
         }
 
+
+        if (conditionSet.ExcludedGalacticRegionIds.Count > 0)
+        {
+            // Region knowledge is usable only when it belongs to this
+            // authoritative system identity.
+            if (
+                context.GalacticRegion is null ||
+                context.GalacticRegion.SystemAddress !=
+                    body.Key.SystemAddress
+            )
+            {
+                AddMissing(
+                    missingFacts,
+                    nameof(
+                        ExobiologyOccurrenceContext.GalacticRegion));
+            }
+            else if (
+                conditionSet.ExcludedGalacticRegionIds.Contains(
+                    context.GalacticRegion.RegionId)
+            )
+            {
+                return Ineligible();
+            }
+        }
 
         if (conditionSet.AtmosphereTypes.Count > 0)
         {

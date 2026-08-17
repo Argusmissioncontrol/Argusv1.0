@@ -190,6 +190,162 @@ public sealed class ExobiologyOccurrenceGalacticContextTests
     }
 
 
+    [Fact]
+    public void KnownExcludedRegion_FailsExcludedRegionCondition()
+    {
+        var condition =
+            ExcludedRegionCondition(
+                18);
+
+
+        ExobiologyOccurrenceConditionEvaluation result =
+            ExobiologyOccurrenceConditionEvaluator.Evaluate(
+                Context(
+                    new GalacticRegion(
+                        SystemAddress:
+                            PlanetSystemAddress,
+                        RegionId:
+                            18,
+                        RegionName:
+                            "Excluded Test Region")),
+                condition);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Ineligible,
+            result.Status);
+
+        Assert.Empty(
+            result.MissingFacts);
+    }
+
+
+    [Fact]
+    public void KnownDifferentRegion_SatisfiesExcludedRegionCondition()
+    {
+        var condition =
+            ExcludedRegionCondition(
+                18);
+
+
+        ExobiologyOccurrenceConditionEvaluation result =
+            ExobiologyOccurrenceConditionEvaluator.Evaluate(
+                Context(
+                    new GalacticRegion(
+                        SystemAddress:
+                            PlanetSystemAddress,
+                        RegionId:
+                            7,
+                        RegionName:
+                            "Different Test Region")),
+                condition);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Eligible,
+            result.Status);
+
+        Assert.Empty(
+            result.MissingFacts);
+    }
+
+
+    [Fact]
+    public void MissingRegionKnowledge_ExcludedConditionRemainsIndeterminate()
+    {
+        var condition =
+            ExcludedRegionCondition(
+                18);
+
+
+        ExobiologyOccurrenceConditionEvaluation result =
+            ExobiologyOccurrenceConditionEvaluator.Evaluate(
+                Context(
+                    region:
+                        null),
+                condition);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            result.Status);
+
+        Assert.Equal(
+            new[]
+            {
+                "GalacticRegion"
+            },
+            result.MissingFacts);
+    }
+
+
+    [Fact]
+    public void ExcludedRegion_UnderPartialCoverageIsUnsupportedButNotDisproven()
+    {
+        var condition =
+            ExcludedRegionCondition(
+                18);
+
+
+        ExobiologyOccurrenceConditionEvaluation result =
+            ExobiologyOccurrenceConditionEvaluator.EvaluateAny(
+                Context(
+                    new GalacticRegion(
+                        SystemAddress:
+                            PlanetSystemAddress,
+                        RegionId:
+                            18,
+                        RegionName:
+                            "Excluded Test Region")),
+                new[]
+                {
+                    condition
+                },
+                ExobiologyOccurrenceCoverage.Partial);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            result.Status);
+
+        Assert.Empty(
+            result.MissingFacts);
+    }
+
+
+    [Fact]
+    public void ExcludedRegionFromDifferentSystem_IsNeverUsedAsBodyEvidence()
+    {
+        var condition =
+            ExcludedRegionCondition(
+                18);
+
+
+        ExobiologyOccurrenceConditionEvaluation result =
+            ExobiologyOccurrenceConditionEvaluator.Evaluate(
+                Context(
+                    new GalacticRegion(
+                        SystemAddress:
+                            999999999,
+                        RegionId:
+                            18,
+                        RegionName:
+                            "Excluded Region Wrong System")),
+                condition);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            result.Status);
+
+        Assert.Equal(
+            new[]
+            {
+                "GalacticRegion"
+            },
+            result.MissingFacts);
+    }
+
     private const long PlanetSystemAddress =
         84256101090;
 
@@ -204,6 +360,16 @@ public sealed class ExobiologyOccurrenceGalacticContextTests
         };
     }
 
+
+    private static ExobiologyOccurrenceConditionSet ExcludedRegionCondition(
+        params int[] regionIds)
+    {
+        return new ExobiologyOccurrenceConditionSet
+        {
+            ExcludedGalacticRegionIds =
+                regionIds
+        };
+    }
 
     private static ExobiologyOccurrenceContext Context(
         GalacticRegion? region)
