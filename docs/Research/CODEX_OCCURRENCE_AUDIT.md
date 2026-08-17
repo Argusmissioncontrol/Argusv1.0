@@ -1226,6 +1226,262 @@ Bacterium remains explicitly Partial.
 CODEX-01 continues with the remaining represented production shelves.
 
 ---
+## Batch 6 - Fungoida
+
+Audit status:
+
+**4 / 4 SPECIES AUDITED**
+
+Production occurrence state at audit checkpoint:
+
+**4 / 4 REPRESENTED / PARTIAL**
+
+All four Fungoida production records remain Partial.
+
+This batch audits existing ARGUS Knowledge.
+
+It does not authorize production-rule changes.
+
+### Research Cross-Reference
+
+Sources reviewed for this batch:
+
+- Deep Space Network Fungoida occurrence material;
+- current Canonn Fungoida research material using biological records through
+  30 September 3311;
+- maintained EDMC-BioScan criteria and release history as an empirical
+  cross-reference only.
+
+EDMC-BioScan is not copied into ARGUS.
+
+It is useful corroborating or conflicting evidence.
+
+It is not an additional authority layer.
+
+Observed empirical minima, maxima and population percentages describe the
+underlying community dataset.
+
+They are not automatically universal biological eligibility boundaries.
+
+### Fungoida
+
+| Species | Production rule | Current specialist audit | Classification | CODEX action |
+| --- | --- | --- | --- | --- |
+| Fungoida Setisis | Ammonia, Methane or Methane-rich atmosphere with represented maximum gravity 0.27 g. Planet-A path is field corroborated. | Deep Space Network supports the represented atmosphere and gravity core. Canonn observations are dominated by Ammonia with a smaller Methane population and include High Metal Content, Rocky and a small Rocky-Ice population. Maintained BioScan research records later volcanism-criteria refinement. | REPRESENTED / STRONG CORE / COARSE | Preserve the conservative represented path and Planet-A corroboration. Keep Partial. Audit body, numeric and volcanism refinements during CODEX-03 without treating empirical extrema as universal limits. |
+| Fungoida Stabitis | Water or Water-rich up to 0.27 g, or Carbon Dioxide / Carbon Dioxide-rich at 180-195 K up to 0.27 g. | Deep Space Network supports the represented Water and Carbon Dioxide core. Canonn reports a positive Orion-Cygnus regional preference including Odin's Hold and Galactic Centre. Maintained BioScan research also reports Argon and Argon-rich occurrence paths. | REPRESENTED / COARSE / INCOMPLETE / REGION GAP | Preserve existing paths as Partial. CODEX-03 must investigate the positive regional condition and additional atmosphere paths with explicit provenance. |
+| Fungoida Bullarum | Argon or Argon-rich atmosphere with represented maximum gravity 0.27 g. | Deep Space Network supports the represented Argon and Argon-rich core. Canonn's current population includes a small Nitrogen component and contains observations slightly above the represented 0.27 g maximum. | REPRESENTED / STRONG CORE / INCOMPLETE / NUMERIC DISAGREEMENT | Preserve the Argon core. Investigate the Nitrogen occurrence path and gravity-boundary disagreement without converting empirical extrema directly into biological law. |
+| Fungoida Gelata | Water or Water-rich up to 0.27 g, or Carbon Dioxide / Carbon Dioxide-rich at 180-195 K up to 0.27 g. | Deep Space Network supports the represented Water and Carbon Dioxide core. Canonn reports no strong regional preference and characterizes volcanism as insignificant in its population analysis. Maintained BioScan criteria instead describe a strong major-volcanism relationship. These sources are not presently aligned. | REPRESENTED / COARSE / DISPUTED / INCOMPLETE | Preserve the current conservative paths as Partial. Keep the volcanism disagreement explicit. Do not silently select or average the competing specialist models. |
+
+---
+
+## Batch 6 Architecture Findings
+
+### Fungoida earns no new evaluator primitive
+
+Nothing exposed by this batch requires a wholly new occurrence-condition
+mechanism.
+
+Existing ARGUS condition concepts can already express:
+
+- atmosphere;
+- body class;
+- temperature;
+- gravity;
+- pressure;
+- volcanism;
+- positive galactic-region support;
+- alternative condition paths.
+
+The audit exposes missing, coarse or disputed Knowledge.
+
+It does not justify a new abstraction.
+
+### Stabitis exposes a positive-region completeness gap
+
+The current production Stabitis rule contains no galactic-region condition.
+
+Canonn reports positive regional support centred on the Orion-Cygnus family,
+including Odin's Hold and Galactic Centre.
+
+ARGUS already owns positive GalacticRegion matching.
+
+Therefore this is primarily a CODEX-03 Knowledge-refinement question.
+
+It is not evidence for a new evaluator feature.
+
+Coverage remains Partial.
+
+An unmatched region must therefore not become an unsupported claim that
+Stabitis is biologically impossible there.
+
+### Stabitis also exposes additional atmosphere paths
+
+The current production Stabitis rule represents Water and Carbon Dioxide
+families.
+
+Maintained empirical research also reports Argon and Argon-rich occurrence.
+
+The existing alternative-condition-set mechanism is sufficient in shape.
+
+Any later production addition must preserve the provenance of the additional
+path rather than flattening every atmosphere observation into an unexplained
+universal list.
+
+### Bullarum exposes an additional atmosphere path
+
+The represented Bullarum rule currently owns Argon and Argon-rich paths.
+
+Current Canonn population evidence also includes Nitrogen observations.
+
+That does not authorize an immediate production-rule expansion.
+
+It does establish that the represented shelf is not exhaustive and that a
+Nitrogen path deserves explicit CODEX-03 investigation.
+
+### Bullarum also exposes a numeric-boundary disagreement
+
+The conservative represented rule uses a 0.27 g maximum.
+
+Current empirical observations contain Bullarum slightly above that boundary.
+
+That evidence must not be ignored.
+
+It also must not be converted automatically into a replacement universal
+maximum.
+
+The proper CODEX-03 question is:
+
+    what does each source claim the bound means?
+
+not:
+
+    what is the largest number in the dataset?
+
+### Gelata is a volcanism disagreement canary
+
+Current specialist sources do not describe Gelata volcanism consistently.
+
+Canonn's population analysis treats volcanism as insignificant.
+
+Maintained BioScan criteria instead describe Gelata as strongly associated with
+major volcanism appropriate to the atmosphere path.
+
+ARGUS must preserve that disagreement.
+
+Do not silently normalize it into one definitive occurrence condition.
+
+Do not mark Gelata Complete.
+
+The safe rule remains:
+
+    source disagreement
+        !=
+    permission to average sources
+        !=
+    permission to invent certainty
+
+### Empirical extrema remain observations, not universal boundaries
+
+Community datasets provide useful observed ranges for:
+
+- temperature;
+- gravity;
+- pressure;
+- body class;
+- atmosphere;
+- volcanism;
+- region.
+
+Those observations are valuable research evidence.
+
+They do not automatically establish that:
+
+    observed minimum = biological minimum
+
+or:
+
+    observed maximum = biological maximum
+
+Numeric production conditions require defensible source semantics, not merely
+precise-looking numbers.
+
+### Material variant determinant is not occurrence eligibility
+
+Canonn identifies planetary Material as an important determinant for Fungoida
+variant appearance.
+
+That concerns which variant may appear after the organism exists.
+
+It does not independently establish whether the species itself is eligible to
+occur.
+
+ARGUS must preserve:
+
+    occurrence eligibility
+        !=
+    confirmed species presence
+        !=
+    variant determination
+
+Do not add a material-based occurrence requirement merely because material
+helps determine colour variation.
+
+### Planet-A Setisis corroboration remains bounded evidence
+
+Fungoida Setisis retains direct ARGUS field corroboration on the existing
+Planet-A canary path.
+
+That proves the observed organism and represented environmental path were
+compatible in that field case.
+
+It does not prove:
+
+- every Setisis occurrence condition;
+- every possible Setisis body class;
+- every Setisis volcanism relationship;
+- complete Fungoida genus coverage.
+
+The production rule remains Partial during CODEX-01.
+
+---
+
+## Batch 6 Completion State
+
+Fungoida:
+
+**4 / 4 AUDITED**
+
+Batch total:
+
+**4 / 4 AUDITED**
+
+Cumulative audited original-Odyssey species:
+
+**61 / 90 AUDITED**
+
+Existing production occurrence rules audited:
+
+**17 / 46 AUDITED**
+
+Previously absent occurrence field:
+
+**44 / 44 AUDITED**
+
+Remaining represented production rules:
+
+    Osseus       6
+    Stratum      8
+    Tussock     15
+               ---
+                29
+
+Production implementation remains unchanged.
+
+Fungoida remains explicitly Partial.
+
+CODEX-01 continues with the remaining represented production shelves.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
