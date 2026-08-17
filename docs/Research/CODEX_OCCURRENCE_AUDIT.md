@@ -2033,6 +2033,371 @@ Only the Tussock production shelf remains in the original 90-species
 CODEX-01 audit.
 
 ---
+## Batch 9 - Tussock
+
+Audit status:
+
+**15 / 15 SPECIES AUDITED**
+
+Production occurrence state at audit checkpoint:
+
+**15 / 15 REPRESENTED / PARTIAL**
+
+All fifteen Tussock production records remain Partial.
+
+This batch audits existing ARGUS Knowledge.
+
+It does not authorize production-rule changes.
+
+### Research Cross-Reference
+
+Sources reviewed for this batch:
+
+- Deep Space Network Tussock occurrence material;
+- Canonn Tussock population and occurrence analysis using recorded data through
+  30 September 3311;
+- Canonn Odyssey Family data-quality and outlier guidance;
+- existing ARGUS Tussock production rules and regression canaries.
+
+Deep Space Network supplies the conservative represented occurrence baseline.
+
+Canonn supplies broader empirical body-class, regional, environmental and
+edge-case evidence.
+
+Canonn explicitly warns that some low-count body, temperature, pressure and
+gravity observations may be erroneous or require re-verification.
+
+Therefore precise-looking empirical extrema are not automatically promoted into
+universal biological boundaries.
+
+Source disagreement remains disagreement until sufficiently strong evidence
+earns a production decision.
+
+### Tussock
+
+| Species | Production rule | Current specialist audit | Classification | CODEX action |
+| --- | --- | --- | --- | --- |
+| Tussock Pennata | Rocky; Carbon Dioxide or Carbon Dioxide-rich; 145-155 K; represented gravity below 0.27 g. | Deep Space Network supports the represented atmosphere, body and temperature band. Canonn records Carbon Dioxide on mostly Rocky bodies with a small HMC population, 145.72-154.00 K, and Sagittarius-Carina plus Perseus-family regional support while excluding Galactic Centre from the latter pattern. | REPRESENTED / STRONG CORE / BODY AND REGION GAP | Preserve the temperature/atmosphere core as Partial. Investigate HMC and regional refinement without treating Canonn population percentages as eligibility law. |
+| Tussock Ventusa | Rocky; Carbon Dioxide or Carbon Dioxide-rich; 155-160 K; represented gravity below 0.27 g. | Deep Space Network supports 155-160 K. Canonn records mostly Rocky plus some HMC, but its empirical temperature population spans 56.47-187.16 K. It reports Sagittarius-Carina and Perseus-family support with Galactic Centre exclusion. | REPRESENTED / STRONG CORE / MAJOR TEMPERATURE DISAGREEMENT / BODY AND REGION GAP | Preserve the conservative DSN rule. Treat the extreme empirical temperature spread as a truth canary requiring re-verification, not permission to widen the production band automatically. |
+| Tussock Ignis | Rocky; Carbon Dioxide or Carbon Dioxide-rich; 160-170 K; represented gravity below 0.27 g. | Deep Space Network supports 160-170 K. Canonn records Rocky and HMC bodies with Carbon Dioxide but reports 150.96-187.16 K, substantially wider than the DSN band, plus Sagittarius-Carina and Perseus-family regional structure excluding Galactic Centre. | REPRESENTED / STRONG CORE / TEMPERATURE DISAGREEMENT / BODY AND REGION GAP | Keep Partial. Preserve the DSN band until CODEX-03 determines whether the empirical breadth is genuine occurrence evidence, data error or another edge condition. |
+| Tussock Cultro | Rocky; Ammonia; represented positive GalacticRegion IDs 1, 2, 4, 16 and 18; gravity below 0.27 g; FieldCorroborated. | Deep Space Network supports Ammonia on Rocky bodies. Canonn records a substantial HMC population, gravity observations reaching about 0.28 g, and Orion-Cygnus support including Odin's Hold, Empyrean Straits and Galactic Centre. | REPRESENTED / FIELD-CORROBORATED CORE / BODY AND GRAVITY GAP | Preserve the existing field-corroborated path and positive regional Knowledge. Investigate HMC and gravity semantics during CODEX-03 without converting empirical maxima directly into hard limits. |
+| Tussock Catena | Rocky; Ammonia; represented positive GalacticRegion IDs 9 and 26; gravity below 0.27 g. | Deep Space Network supports the Rocky/Ammonia core. Canonn records HMC as well as Rocky, gravity observations reaching about 0.28 g, Scutum-Centaurus preference, and exclusion of Galactic Central regions. | REPRESENTED / STRONG CORE / BODY AND GRAVITY GAP / EXCLUDED-REGION GAP | Preserve existing positive regional support as Partial. Carry HMC, gravity and negative central-region evidence into provenance-aware refinement. |
+| Tussock Pennatis | Rocky; Carbon Dioxide or Carbon Dioxide-rich; represented gravity below 0.27 g; no production temperature condition. | Deep Space Network gives a less-than-195 K condition that production does not currently encode. Canonn records Rocky plus HMC, 146.61-195.40 K, and Outer Arm support including Empyrean Straits and Galactic Centre. | REPRESENTED / COARSE / TEMPERATURE AND REGION GAP / BODY GAP | CODEX-03 should investigate the missing source-backed temperature ceiling, HMC path and regional condition. Do not simply copy the empirical 195.40 K maximum into production. |
+| Tussock Serrati | Rocky; Carbon Dioxide or Carbon Dioxide-rich; 170-175 K; represented gravity below 0.27 g. | Deep Space Network supports 170-175 K. Canonn closely corroborates the temperature core at 171-174 K, while recording HMC as well as Rocky and Sagittarius-Carina plus Perseus-family regional support with Galactic Centre exclusion. | REPRESENTED / STRONG CORE / BODY AND REGION GAP | Preserve the temperature core as Partial. Investigate HMC and regional refinement using existing condition shapes. |
+| Tussock Albata | Rocky; Carbon Dioxide or Carbon Dioxide-rich; 175-180 K; represented gravity below 0.27 g. | Deep Space Network supports 175-180 K. Canonn records HMC as well as Rocky and reports 172.71-180.00 K, placing empirical observations below the represented lower boundary. It also reports Sagittarius-Carina plus Perseus-family support with Galactic Centre exclusion. | REPRESENTED / STRONG CORE / MINOR TEMPERATURE DISAGREEMENT / BODY AND REGION GAP | Preserve the DSN path. Record the sub-175 K observations for CODEX-03 rather than lowering the boundary merely to fit the dataset. |
+| Tussock Propagito | Rocky; Carbon Dioxide or Carbon Dioxide-rich; represented gravity below 0.27 g; no production temperature condition. | Deep Space Network describes Propagito below 195 K, which production does not currently encode. Canonn records HMC as well as Rocky, 145.59-196.25 K, and Scutum-Centaurus support including Odin's Hold and Galactic Centre. | REPRESENTED / COARSE / TEMPERATURE DISAGREEMENT / BODY AND REGION GAP | Investigate the missing DSN temperature condition and the empirical observations above 195 K together. Do not fabricate a blended threshold. |
+| Tussock Divisa | Rocky; Ammonia; represented positive GalacticRegion IDs 3 and 30; gravity below 0.27 g. | Deep Space Network supports the Rocky/Ammonia core. Canonn records a large HMC population, gravity observations reaching about 0.28 g, Perseus Arm support including Ryker's Hope, and exclusion of Galactic Centre. | REPRESENTED / STRONG REGIONAL CORE / BODY AND GRAVITY GAP / EXCLUDED-REGION GAP | Preserve the current positive regional path as Partial. Carry HMC, gravity and Galactic Centre exclusion into CODEX-03 refinement. |
+| Tussock Caputus | Rocky; Carbon Dioxide or Carbon Dioxide-rich; 180-190 K; represented gravity below 0.27 g. | Deep Space Network supports 180-190 K. Canonn records Rocky plus HMC but contains a 158.67 K empirical minimum, while the population mode remains within the represented band. It reports Sagittarius-Carina and Perseus-family regional support with Galactic Centre exclusion. | REPRESENTED / STRONG CORE / TEMPERATURE CANARY / BODY AND REGION GAP | Keep the DSN band Partial. The 158.67 K observation must remain visible but requires re-verification before it can alter specialist production Knowledge. |
+| Tussock Triticum | Rocky; Carbon Dioxide or Carbon Dioxide-rich; 190-195 K; represented gravity below 0.27 g. | Deep Space Network supports 190-195 K. Canonn records Rocky plus substantial HMC, 191.00-196.74 K, and Sagittarius-Carina plus Perseus-family regional support with Galactic Centre exclusion. | REPRESENTED / STRONG CORE / UPPER TEMPERATURE EDGE / BODY AND REGION GAP | Preserve the source-backed band. Investigate the empirical observations above 195 K without treating the highest observed value as a universal replacement ceiling. |
+| Tussock Stigmasis | Rocky; Sulphur Dioxide; represented gravity below 0.27 g. | Deep Space Network supports the Sulphur Dioxide Rocky path. Canonn records a small HMC population, broad empirical temperatures, gravity observations reaching about 0.28 g, insignificant volcanism and no regional preference. | REPRESENTED / STRONG CORE / BODY AND GRAVITY GAP | Preserve the atmospheric core as Partial. HMC and gravity refinement are earned; no regional restriction is supported by this dataset. |
+| Tussock Virgam | Rocky; Water or Water-rich; represented gravity below 0.27 g. | Deep Space Network supports Water and Water-rich. Canonn's recorded population is Water on Rocky and substantial HMC bodies, with insignificant volcanism, very low gravity and no regional preference. | REPRESENTED / STRONG CORE / BODY GAP | Preserve the source-backed Water-family core. Investigate HMC as an additional body-class path. Canonn's absence of Water-rich observations does not invalidate the DSN Water-rich path. |
+| Tussock Capillum | Rocky; Argon or Argon-rich, or Methane or Methane-rich; represented gravity below 0.27 g. | Deep Space Network supports the represented atmosphere families on Rocky bodies. Canonn instead records Capillum overwhelmingly on Rocky-Ice, with a small Rocky population, Argon or Methane, gravity reaching about 0.28 g, varied volcanism and no regional preference. | REPRESENTED / STRONG ATMOSPHERE CORE / MAJOR BODY-CLASS GAP / GRAVITY GAP | Capillum is the clearest Tussock body-class completeness canary. CODEX-03 must investigate a Rocky-Ice path explicitly rather than preserving a misleading Rocky-only shelf. |
+
+---
+
+## Batch 9 Architecture Findings
+
+### Tussock earns no wholly new evaluator primitive
+
+The final original-production shelf uses occurrence dimensions ARGUS already
+owns or has already earned for CODEX-02 investigation:
+
+- atmosphere;
+- body class;
+- temperature;
+- gravity;
+- pressure;
+- volcanism;
+- positive galactic region;
+- excluded galactic region;
+- alternative condition paths.
+
+Tussock therefore does not justify another occurrence abstraction.
+
+The batch earns substantial Knowledge refinement.
+
+### Rocky-only production coverage is demonstrably incomplete
+
+Every current Tussock production condition uses Rocky body.
+
+Canonn reports High Metal Content observations for most species.
+
+Capillum is stronger still:
+
+    Rocky-Ice:
+        dominant recorded body class
+
+    Rocky:
+        small recorded minority
+
+This does not mean every empirical body class should be copied directly into
+production.
+
+It does prove that the existing Rocky-only shelf is not exhaustive.
+
+That conclusion is consistent with the rules remaining Partial.
+
+### Capillum is the strongest Tussock body-class canary
+
+The production Capillum rule owns:
+
+    Rocky
+    +
+    Argon / Argon-rich
+
+or:
+
+    Rocky
+    +
+    Methane / Methane-rich
+
+Canonn's recorded Capillum population is overwhelmingly Rocky-Ice while
+retaining Argon and Methane as the principal atmosphere families.
+
+The atmosphere Knowledge therefore remains useful while the body-class
+Knowledge is materially incomplete.
+
+This is exactly why occurrence dimensions must remain independently owned.
+
+### Pennatis and Propagito expose missing DSN temperature semantics
+
+Deep Space Network describes both:
+
+    Tussock Pennatis
+    Tussock Propagito
+
+with a less-than-195 K condition.
+
+The current production rules represent their atmosphere, Rocky body class and
+gravity but do not encode that temperature ceiling.
+
+Canonn then introduces a second problem:
+
+    Pennatis:
+        empirical observations slightly above 195 K
+
+    Propagito:
+        empirical observations above 195 K
+
+CODEX-03 therefore must not blindly add the DSN limit or blindly replace it
+with the empirical maximum.
+
+The source disagreement must remain visible.
+
+### Ventusa and Ignis are major temperature canaries
+
+Deep Space Network gives narrow bands:
+
+    Ventusa:
+        155-160 K
+
+    Ignis:
+        160-170 K
+
+Canonn's empirical population includes observations substantially outside both
+bands.
+
+Ventusa is especially extreme.
+
+Canonn's broader Odyssey analysis explicitly warns that low-count temperature
+and other environmental outliers may require re-verification.
+
+Therefore these records are research canaries.
+
+They are not automatic production corrections.
+
+### Caputus, Albata and Triticum add boundary disagreement evidence
+
+Canonn also contains less dramatic boundary conflicts:
+
+    Caputus:
+        observations below the 180 K production minimum
+
+    Albata:
+        observations below the 175 K production minimum
+
+    Triticum:
+        observations above the 195 K production maximum
+
+These should remain separate from the more extreme Ventusa and Ignis cases.
+
+Not every disagreement has equal evidential strength.
+
+CODEX-03 should preserve that distinction.
+
+### Tussock strongly corroborates excluded-region Knowledge
+
+Multiple Tussock species show positive arm preferences combined with explicit
+absence from Galactic Centre or broader Galactic Central regions.
+
+Examples include:
+
+    Catena
+    Divisa
+    Pennata
+    Ignis
+    Serrati
+    Albata
+    Caputus
+    Triticum
+    Ventusa
+
+Negative-region semantics were already earned earlier in Operation CODEX.
+
+Tussock now supplies broad independent corroboration across a large genus.
+
+No new abstraction is needed.
+
+The existing model gap is real and should be addressed in CODEX-02.
+
+### Existing Catena, Cultro and Divisa positive-region paths remain useful
+
+ARGUS already represents bounded positive GalacticRegion support for:
+
+    Catena
+    Cultro
+    Divisa
+
+Canonn continues to report strong regional structure for all three.
+
+The production representation therefore has useful specialist signal.
+
+Because coverage remains Partial, positive support must not be transformed into
+unsupported universal exclusion outside those represented regions.
+
+### The 0.27 g boundary remains provenance-sensitive
+
+The current production Tussock shelf represents gravity below 0.27 g.
+
+Deep Space Network gives a 0.27 g maximum.
+
+Canonn's genus analysis describes recorded occurrence below approximately
+0.29 g and contains individual observations near 0.28 g for species including:
+
+    Catena
+    Cultro
+    Divisa
+    Stigmasis
+    Capillum
+
+This is genuine numeric disagreement evidence.
+
+Possible explanations include:
+
+- source boundary semantics;
+- rounding;
+- empirical edge cases;
+- body-data quality;
+- incomplete occurrence knowledge.
+
+CODEX-03 must establish what the boundary means before changing production
+truth.
+
+### Stellar class remains a variant determinant
+
+Tussock variant research identifies stellar class as the determinant of colour
+variation.
+
+That concerns organism appearance after occurrence.
+
+It does not independently establish biological eligibility.
+
+ARGUS must continue to preserve:
+
+    occurrence eligibility
+        !=
+    species confirmation
+        !=
+    variant determination
+
+No stellar occurrence condition is earned by Tussock.
+
+### Cultro field corroboration remains bounded
+
+Tussock Cultro remains FieldCorroborated in ARGUS for its represented
+Commander-observed path.
+
+That strengthens that path.
+
+It does not prove:
+
+- every Cultro body class;
+- every Cultro gravity limit;
+- every Cultro region;
+- complete Tussock occurrence coverage.
+
+The production rule remains Partial.
+
+### Empirical extrema remain observations
+
+Canonn explicitly warns that its biological dataset may contain erroneous body
+data and low-count environmental outliers requiring re-verification.
+
+Therefore ARGUS must not equate:
+
+    dataset minimum
+        =
+    biological minimum
+
+or:
+
+    dataset maximum
+        =
+    biological maximum
+
+Precision is not authority.
+
+Truth outranks convenient numerics.
+
+---
+
+## Batch 9 Completion State
+
+Tussock:
+
+**15 / 15 AUDITED**
+
+Batch total:
+
+**15 / 15 AUDITED**
+
+Cumulative audited original-Odyssey species:
+
+**90 / 90 AUDITED**
+
+Existing production occurrence rules audited:
+
+**46 / 46 AUDITED**
+
+Previously absent original occurrence field:
+
+**44 / 44 AUDITED**
+
+Remaining original-90 species:
+
+**0**
+
+Production implementation remains unchanged.
+
+Every represented production occurrence rule remains Partial.
+
+The original 90-species Odyssey occurrence audit phase is now complete.
+
+This does not by itself declare all of CODEX-01 closed.
+
+Before CODEX-02 begins, the audit must still perform a cross-batch exit review:
+
+- consolidate earned evaluator/model gaps;
+- consolidate source disagreements and truth canaries;
+- distinguish strong refinements from provisional empirical leads;
+- preserve all Partial / Unknown boundaries;
+- explicitly account for Radicoida Unica as a newer special case without
+  changing the original 90-species arithmetic;
+- confirm the CODEX-01 exit criteria against the completed evidence base.
+
+Only after that review should production condition-model changes begin.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
