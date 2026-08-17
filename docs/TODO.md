@@ -1000,7 +1000,7 @@ one-shot system-name clipboard handoff followed by manual Galaxy Map plotting.
 
 Status:
 
-**ACTIVE NEXT CHAPTER / REQUIRED BEFORE BSR-08 JUDGEMENT**
+**ACTIVE / CODEX-01 COMPLETE / CODEX-02 NEXT / REQUIRED BEFORE BSR-08 JUDGEMENT**
 
 Purpose:
 
@@ -1187,26 +1187,66 @@ Proceed in controlled checkpoints.
 
 ### CODEX-01 - Catalogue and Source Audit
 
-- inspect current production rules;
-- establish the current species/genus field;
-- build the covered-versus-missing matrix;
-- record source provenance;
-- record disagreements;
-- identify genuinely missing model dimensions.
+Status:
 
-No catalogue rewrite before this audit is complete.
+**COMPLETE**
+
+Completion checkpoint:
+
+`86477829b93da3e39d0c2d9d69a7e68f2bbaa94a`
+
+Verified result:
+
+- 90 / 90 original Odyssey species audited;
+- 46 / 46 existing production occurrence rules audited;
+- 44 / 44 species absent from production at audit start audited;
+- Radicoida Unica audited separately as a newer special case;
+- all 8 / 8 CODEX-01 exit criteria passed;
+- source provenance and disagreements preserved;
+- required model/evidence dimensions identified;
+- no production architecture expanded speculatively.
+
+Durable evidence:
+
+`docs/Research/CODEX_OCCURRENCE_AUDIT.md`
+
+CODEX-01 made no production-code changes.
 
 ### CODEX-02 - Earned Evidence / Condition Model Extensions
 
-Only if CODEX-01 proves they are required:
+Status:
 
-- extend authoritative environment/stellar knowledge;
-- extend occurrence-condition vocabulary;
+**ACTIVE NEXT SLICE**
+
+CODEX-01 proved six model/evidence needs worthy of repository-level
+investigation:
+
+1. excluded atmosphere semantics;
+2. excluded galactic-region semantics;
+3. parent-star / orbital relationship evidence;
+4. stellar-context Knowledge;
+5. nebula-proximity Knowledge;
+6. exact-system scope.
+
+These are earned needs, not six pre-approved abstractions.
+
+Before implementation:
+
+- inspect current State / Knowledge ownership;
+- inspect the occurrence context, condition model and evaluator;
+- determine which needs can reuse existing authoritative facts;
+- extend authoritative environment / stellar / spatial Knowledge only where
+  concretely required;
+- extend occurrence-condition vocabulary only where concretely required;
 - preserve Unknown semantics;
-- add focused condition-evaluator regression tests.
+- add focused regression tests for every implemented extension;
+- apply the Gain Test.
 
-Do not populate the giant catalogue in the same commit as unrelated foundation
-changes.
+Do not populate the giant catalogue in the same commit as foundation changes.
+
+Existing represented-rule refinement remains CODEX-03.
+
+Missing-species population remains CODEX-04.
 
 ### CODEX-03 - Existing Rule Audit
 

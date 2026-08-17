@@ -27,16 +27,35 @@ Branch:
 
 `feature/explorer-open-loop-continuity`
 
-Current accepted implementation checkpoint:
+Current repository checkpoint:
 
-`7b370d85dbd2965449d1c0bb61aa07296b8a97f0`
+`86477829b93da3e39d0c2d9d69a7e68f2bbaa94a`
 
 Commit:
 
+`docs: complete codex 01 audit`
+
+CODEX-01 is complete and verified against all eight exit criteria.
+
+The completed audit covers:
+
+- 90 / 90 original Odyssey species;
+- 46 / 46 existing production occurrence rules;
+- 44 / 44 species absent from production at audit start;
+- Radicoida Unica as a separate newer special case.
+
+CODEX-01 made no production-code or production-architecture changes.
+
+Latest production implementation checkpoint:
+
+`7b370d85dbd2965449d1c0bb61aa07296b8a97f0`
+
+Production implementation commit:
+
 `feat: resolve known-route guidance waypoint`
 
-Local HEAD and upstream were verified identical before the current continuity
-reconciliation.
+Local HEAD and upstream were verified identical at the CODEX-01 completion
+checkpoint.
 
 The known root evidence files remain deliberately untracked:
 
@@ -353,27 +372,51 @@ Do not currently implement:
 
 The next engineering task is:
 
-**Complete the specialist exobiology occurrence catalogue foundation required for
-fair BSR-08 opportunity ranking.**
+**Begin CODEX-02 with repository-level reconnaissance of the six evidence /
+condition-model needs earned by CODEX-01.**
 
-The Commander has indicated that a source exists which may allow the catalogue
-to be completed or nearly completed in one focused pass.
+CODEX-01 is complete.
+
+Do not begin by rewriting occurrence rules or populating missing species.
+
+The six earned CODEX-02 investigation needs are:
+
+1. excluded atmosphere semantics;
+2. excluded galactic-region semantics;
+3. parent-star / orbital relationship evidence;
+4. stellar-context Knowledge;
+5. nebula-proximity Knowledge;
+6. exact-system scope.
 
 Next-session procedure:
 
-1. inspect the Commander-provided source;
-2. inspect the current occurrence catalogue implementation;
-3. inspect the current occurrence regression tests;
-4. produce a covered-versus-missing matrix;
-5. identify every environmental dimension required by the source;
-6. preserve provenance;
-7. preserve Partial / Unknown semantics where warranted;
-8. implement the smallest complete evidence-supported catalogue expansion;
-9. verify FSS/environment-only prediction;
-10. verify DSS genus evidence narrows rather than creates prediction.
+1. verify the repository checkpoint and working-tree status;
+2. inspect the current occurrence-condition model and evaluator;
+3. inspect authoritative State / Knowledge ownership relevant to each earned
+   need;
+4. inspect current tests before proposing model changes;
+5. determine which earned needs can reuse existing authoritative facts;
+6. identify the smallest genuinely necessary model extensions;
+7. keep unresolved semantics Unknown rather than inventing fields or numbers;
+8. apply the Gain Test before adding any abstraction;
+9. implement CODEX-02 in controlled, independently verified checkpoints;
+10. leave existing-rule refinement to CODEX-03 and missing-species population
+    to CODEX-04.
 
-Do not implement BSR-08 comparative Judgement until this prerequisite is
-reconciled.
+Special cautions carried forward from CODEX-01:
+
+- do not assume `DistanceFromArrivalLS` means distance from the biological
+  parent star;
+- do not invent a numeric nebula-proximity radius;
+- do not convert stellar or material colour-variant determinants into
+  occurrence rules;
+- do not turn empirical minima or maxima into universal biological limits;
+- preserve Radicoida Unica as an exact-system special case while its broader
+  environmental bounds and colony-separation distance remain Unknown;
+- preserve Partial occurrence semantics.
+
+Do not implement BSR-08 comparative Judgement until Operation CODEX removes
+enough catalogue-coverage bias.
 
 Do not resume clipboard-per-waypoint work as the default BSR-07 path.
 
