@@ -399,26 +399,147 @@ reconciled.
 
 # Per-Species Matrix
 
-This section will be populated during CODEX-01.
+Each audited species is classified as:
 
-Required columns:
+- `ABSENT`;
+- `REPRESENTED / COARSE`;
+- `REPRESENTED / STRONG`;
+- `DISPUTED / SPECIAL`.
 
-| Species | Genus | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Composition | Region | Stellar/spatial context | Source agreement | Proposed action |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+`REPRESENTED / STRONG` does not automatically mean
+`ExobiologyOccurrenceCoverage.Complete`.
 
-Do not begin production catalogue population until this matrix is sufficiently
-complete to distinguish:
+The matrix records specialist Knowledge and research disagreement.
 
-    absent knowledge
-        !=
-    coarse existing knowledge
-        !=
-    strong existing knowledge
-        !=
-    disputed knowledge
+It does not establish live organism presence.
 
 ---
 
+## Batch 1 - Aleoida / Cactoida / Clypeus
+
+Audit status:
+
+**13 / 13 SPECIES RESEARCHED**
+
+Production occurrence state at audit checkpoint:
+
+**13 / 13 ABSENT**
+
+No Aleoida, Cactoida or Clypeus occurrence shelf currently exists in production.
+
+### Aleoida
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Composition | Region | Stellar/spatial context | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Aleoida Arcus | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 175-180 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | Canonn/BioScan: None | None represented | Everywhere | None established | Core conditions broadly agree; BioScan adds min gravity/pressure | Add provenance-backed rule; keep richer empirical refinements explicit |
+| Aleoida Coronamus | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 180-190 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | Canonn/BioScan: None | None represented | Everywhere | None established | Core conditions broadly agree; BioScan adds min gravity/pressure | Add provenance-backed rule; keep richer empirical refinements explicit |
+| Aleoida Gravis | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 190-195 K; BioScan extends to 197 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | Canonn/BioScan: None | None represented | Everywhere | None established | Upper temperature boundary differs | Add conservative supported path; preserve temperature disagreement |
+| Aleoida Laminiae | ABSENT / DISPUTED | Rocky / HMC | Ammonia | BioScan: 152-177 K; DSN summary does not provide species band | DSN: below ~0.27 g | Empirical maximum exists; not yet baseline | No stable special requirement established | None represented | Canonn: Scutum-Centaurus Arm; BioScan mapping differs | None established | Regional sources disagree | Add only after region mapping is reconciled or explicitly Partial |
+| Aleoida Spica | ABSENT / DISPUTED | Rocky / HMC | Ammonia | BioScan: 170-177 K; DSN summary does not provide species band | DSN: below ~0.27 g | Empirical maximum exists; not yet baseline | No stable special requirement established | None represented | Canonn: everywhere except Scutum-Centaurus Arm; BioScan mapping differs | None established | Regional sources disagree | Requires excluded-region support plus explicit disagreement handling |
+
+### Cactoida
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Composition | Region | Stellar/spatial context | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cactoida Cortexum | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 180-195 K; BioScan to 197 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | None | None represented | Orion-Cygnus Arm | None established | Region agrees; upper empirical temperature differs slightly | Add provenance-backed regional rule; preserve empirical refinements separately |
+| Cactoida Lapis | ABSENT / DISPUTED | Rocky / HMC | Ammonia | BioScan: 160-177 K | DSN: below ~0.27 g | Empirical maximum exists; not yet baseline | No stable special requirement established | None represented | Canonn: Scutum-Centaurus Arm; BioScan: Sagittarius-Carina | None established | Direct regional disagreement | Do not choose a region silently; remain Partial pending reconciliation |
+| Cactoida Peperatis | ABSENT / DISPUTED | Rocky / HMC | Ammonia | BioScan: 160-177 K | DSN: below ~0.27 g | Empirical maximum exists; not yet baseline | No stable special requirement established | None represented | Canonn: Norma / Outer Arm; BioScan: Scutum-Centaurus | None established | Direct regional disagreement | Do not choose a region silently; remain Partial pending reconciliation |
+| Cactoida Pullulanta | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 180-195 K; BioScan to 197 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | None | None represented | Perseus Arm | None established | Core conditions and region broadly agree | Add provenance-backed regional rule; preserve richer empirical refinements |
+| Cactoida Vermis | ABSENT / SPECIAL | Rocky / HMC baseline | Water baseline; empirical SO2 path also reported | No stable baseline species window | DSN: below ~0.27 g | Empirical SO2 path adds narrow pressure constraint | Canonn: None or Minor Water Magma; empirical paths distinguish Water volcanism | None represented | Everywhere | None established | Water baseline agrees; empirical SO2 path is additional and unusual | Represent strong Water path first; retain empirical SO2 branch as separately sourced Partial knowledge |
+
+### Clypeus
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Composition | Region | Stellar/spatial context | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clypeus Lacrimam | ABSENT | Canonn/BioScan: Rocky | Carbon Dioxide / Water | DSN: above 190 K for CO2 grouping; BioScan CO2 minimum 190 K | DSN/BioScan: below ~0.27 g | BioScan CO2 path has empirical minimum | Canonn: None; BioScan also has Water-volcanism path | None represented | Everywhere | None established | Canonn/BioScan body class agrees; DSN summary is broader | Add conservative Rocky paths; keep empirical pressure/Water-volcanism refinement explicit |
+| Clypeus Margaritus | ABSENT | Canonn/BioScan: HMC | Carbon Dioxide / Water | DSN: above 190 K for CO2 grouping; BioScan CO2 190-197 K | DSN/BioScan: below ~0.27 g | BioScan CO2 path has empirical minimum | None | None represented | Everywhere | None established | Canonn/BioScan body class agrees; DSN summary is broader | Add conservative HMC paths; preserve empirical refinements |
+| Clypeus Speculumi | ABSENT / DISPUTED / SPECIAL | Canonn/BioScan: Rocky | Carbon Dioxide / Water | DSN: above 190 K for CO2 grouping; BioScan CO2 190-197 K | DSN/BioScan: below ~0.27 g | BioScan CO2 path has empirical minimum | Canonn: None; BioScan also has Water-volcanism path | None represented | Everywhere | Parent-star distance requirement | Canonn: parent star >5 AU; DSN: >2500 ls; BioScan rule uses 2000.0 distance | Do not implement distance threshold or telemetry derivation until parent-star semantics are proven |
+
+---
+
+## Batch 1 Architecture Findings
+
+### Excluded galactic region is now concretely earned
+
+Aleoida Spica requires a naturally negative regional expression in the Canonn
+research model:
+
+    everywhere except Scutum-Centaurus Arm
+
+The current occurrence evaluator only owns positive allowed-region lists.
+
+This is a concrete CODEX-02 candidate.
+
+It is not yet implementation approval.
+
+### Clypeus Speculumi requires parent-star reasoning
+
+Do not reduce the specialist requirement to:
+
+    DistanceFromArrivalLS > threshold
+
+The research requirement is expressed relative to the parent star.
+
+Frontier body hierarchy and orbital evidence must be inspected before ARGUS
+claims it can derive that fact truthfully.
+
+Relevant concepts may include:
+
+- body parent hierarchy;
+- orbital semi-major axis;
+- stellar parent identity;
+- arrival-point distance only where proven equivalent.
+
+No one telemetry field is pre-approved as the answer.
+
+### Speculumi threshold remains disputed
+
+Current source forms include:
+
+- Codex/Canonn: parent-star distance greater than 5 AU;
+- DSN summary: greater than approximately 2500 ls;
+- maintained empirical BioScan rule: `distance = 2000.0`.
+
+These must not be silently normalized into one authoritative threshold.
+
+### Empirical pressure and minimum-gravity refinements remain separate
+
+The maintained prediction implementation contains useful additional pressure,
+minimum-gravity and sometimes volcanism constraints.
+
+Those refinements are valuable corroborating evidence.
+
+They are not automatically promoted above the broader specialist baseline.
+
+CODEX must preserve provenance per path rather than blending different sources
+into an apparently certain rule.
+
+---
+
+## Batch 1 Completion State
+
+Aleoida:
+
+**5 / 5 AUDITED**
+
+Cactoida:
+
+**5 / 5 AUDITED**
+
+Clypeus:
+
+**3 / 3 AUDITED**
+
+Batch total:
+
+**13 / 13 AUDITED**
+
+Production implementation remains unchanged.
+
+Next research batch should continue the per-species matrix rather than begin
+catalogue population prematurely.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
