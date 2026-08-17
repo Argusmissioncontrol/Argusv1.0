@@ -70,6 +70,14 @@ public sealed record ExobiologyOccurrenceConditionSet
         Array.Empty<int>();
 
 
+    /// <summary>
+    /// Exact authoritative Elite system identity required by this
+    /// represented occurrence path.
+    ///
+    /// Null means this path has no exact-system restriction.
+    /// </summary>
+    public long? RequiredSystemAddress { get; init; }
+
     public ExobiologyNumericConstraint? SurfaceTemperatureK { get; init; }
 
 
@@ -275,6 +283,15 @@ public static class ExobiologyOccurrenceConditionEvaluator
         var missingFacts =
             new List<string>();
 
+
+        if (
+            conditionSet.RequiredSystemAddress.HasValue &&
+            body.Key.SystemAddress !=
+                conditionSet.RequiredSystemAddress.Value
+        )
+        {
+            return Ineligible();
+        }
 
         if (conditionSet.GalacticRegionIds.Count > 0)
         {
