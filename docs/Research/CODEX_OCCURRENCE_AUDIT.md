@@ -540,6 +540,169 @@ Next research batch should continue the per-species matrix rather than begin
 catalogue population prematurely.
 
 ---
+## Batch 2 - Concha / Electricae / Fonticulua
+
+Audit status:
+
+**12 / 12 SPECIES RESEARCHED**
+
+Production occurrence state at audit checkpoint:
+
+**12 / 12 ABSENT**
+
+No Concha, Electricae or Fonticulua occurrence shelf currently exists in
+production.
+
+### Concha
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Region | Stellar/spatial context | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Concha Renibus | ABSENT / EMPIRICAL EXTENSIONS | DSN does not establish body class; BioScan uses Rocky / HMC | DSN: Carbon Dioxide or Water | DSN: CO2 path 180-195 K | DSN: <= ~0.27 g | Empirical paths add pressure limits | Empirical paths distinguish none / water / silicate / metallic | No stable regional restriction established | None established | Strong DSN baseline; BioScan contains additional Ammonia and Methane empirical paths | Represent strong DSN CO2/Water baseline first; keep additional empirical branches separately sourced and Partial |
+| Concha Aureolas | ABSENT / DISPUTED | DSN does not establish body class; BioScan uses Rocky / HMC | DSN occurrence condition: Ammonia; DSN description says nitrogen-based | BioScan: 152-177 K | DSN: <= ~0.27 g | BioScan adds maximum pressure | No stable special requirement established | No stable regional restriction established | None established | Direct contradiction exists inside specialist source material | Preserve disagreement explicitly; do not mark Complete |
+| Concha Labiata | ABSENT / DISPUTED | DSN does not establish body class; BioScan uses Rocky / HMC | Carbon Dioxide | DSN: below 190 K; BioScan: 150-200 K | DSN: <= ~0.27 g | BioScan adds minimum pressure | DSN baseline does not add volcanism; BioScan requires none | No stable regional restriction established | None established | Temperature boundary differs materially | Add conservative source-attributed path; preserve empirical disagreement |
+| Concha Biconcavis | ABSENT | DSN does not establish body class; BioScan uses Rocky / HMC | Nitrogen | BioScan: 42-52 K empirical | DSN: <= ~0.27 g | BioScan adds maximum pressure | BioScan: none | No stable regional restriction established | None established | Baseline atmosphere/gravity agree; empirical model adds narrower environmental bounds | Add strong baseline with separately sourced empirical refinements |
+
+### Electricae
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Region | Stellar/spatial context | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Electricae Pluma | ABSENT / DISPUTED / SPECIAL | Icy | DSN: Helium / Neon / Argon; BioScan currently represents Argon / Neon | BioScan adds gas-specific empirical ranges | DSN: <= ~0.27 g | BioScan adds Neon-path maximum pressure | No stable volcanism requirement established | No stable galactic-region restriction established | Parent-star requirement | Both sources require stellar context, but exact accepted star set differs | CODEX-02 must investigate stellar World Knowledge; do not encode an exhaustive star set yet |
+| Electricae Radialem | ABSENT / SPECIAL | Icy | DSN: Helium / Neon / Argon; BioScan currently represents Argon / Neon | BioScan adds gas-specific empirical ranges | DSN: <= ~0.27 g | BioScan adds Neon-path maximum pressure | No stable volcanism requirement established | No stable galactic-region restriction established | Nebula proximity | Sources agree nebula context matters, but no sufficiently defended ARGUS proximity definition exists yet | CODEX-02 must investigate nebula spatial Knowledge and provenance before implementation |
+
+### Fonticulua
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Region | Stellar/spatial context | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fonticulua Segmentatus | ABSENT / DISPUTED REFINEMENT | DSN: Icy / Rocky Ice; BioScan: Icy only | Neon / Neon-rich | BioScan: 50-75 K | DSN: <= ~0.27 g; BioScan adds high empirical minimum | BioScan adds maximum pressure | BioScan: none | No stable restriction established | None required for occurrence | Baseline atmosphere agrees; body-class breadth differs | Add DSN-supported baseline as Partial; preserve empirical narrowing separately |
+| Fonticulua Campestris | ABSENT | Icy / Rocky Ice | Argon | BioScan: 50-150 K | DSN: <= ~0.27 g; BioScan adds minimum | No baseline pressure requirement established | No stable special requirement established | No stable restriction established | None required for occurrence | Strong baseline agreement; empirical model adds narrower numeric bounds | Add provenance-backed baseline plus attributable refinements |
+| Fonticulua Upupam | ABSENT | Icy / Rocky Ice | Argon-rich | BioScan: 61-125 K | DSN: <= ~0.27 g; BioScan adds minimum | BioScan adds minimum pressure | No stable special requirement established | No stable restriction established | None required for occurrence | Strong baseline agreement with richer empirical bounds | Add provenance-backed baseline plus attributable refinements |
+| Fonticulua Lapida | ABSENT | Icy / Rocky Ice | Nitrogen | BioScan: 50-81 K | DSN: <= ~0.27 g; BioScan adds minimum | No stable baseline pressure requirement established | No stable special requirement established | No stable restriction established | None required for occurrence | Strong baseline agreement with richer empirical bounds | Add provenance-backed baseline plus attributable refinements |
+| Fonticulua Fluctus | ABSENT / DISPUTED REFINEMENT | DSN: Icy / Rocky Ice; BioScan: Icy only | Oxygen | BioScan: 143-200 K | DSN: <= ~0.27 g; BioScan adds high empirical minimum | BioScan adds minimum pressure | No stable special requirement established | No stable restriction established | None required for occurrence | Atmosphere agrees; body-class breadth differs | Add DSN-supported baseline as Partial; preserve empirical narrowing separately |
+| Fonticulua Digitos | ABSENT / DISPUTED REFINEMENT | Icy / Rocky Ice | DSN: Methane / Methane-rich; BioScan currently represents Methane | BioScan: 83-109 K | DSN: <= ~0.27 g; BioScan adds narrow empirical maximum | BioScan adds minimum pressure | No stable special requirement established | No stable restriction established | None required for occurrence | Body class agrees; atmosphere breadth differs | Add broader supported baseline as Partial; preserve empirical narrowing separately |
+
+---
+
+## Batch 2 Architecture Findings
+
+### Stellar World Knowledge is concretely earned for investigation
+
+Electricae Pluma cannot be represented truthfully from body-local environment
+alone.
+
+The specialist occurrence model depends on the stellar parent context.
+
+Current ARGUS production reconnaissance found no stellar World Knowledge owner
+for `StarType` or `Luminosity`.
+
+Do not place stellar facts inside `BodyEnvironmentFacts`.
+
+CODEX-02 should inspect:
+
+- authoritative star Scan evidence;
+- stable stellar identity;
+- parent relationship requirements;
+- `StarType`;
+- luminosity / luminosity-class evidence;
+- whether the actual biological rule refers to the immediate parent star or
+  another system-level stellar relationship.
+
+No new stellar abstraction is approved until that ownership question is
+resolved.
+
+### Electricae Pluma remains disputed
+
+Deep Space Network currently supports:
+
+    A-type parent with luminosity class V or more
+        OR
+    Neutron star
+
+and identifies additional bright/compact star classes as requiring
+confirmation.
+
+The maintained empirical predictor uses a broader, different parent-star set.
+
+ARGUS must not silently merge those into an apparently authoritative list.
+
+### Nebula proximity is concretely earned for investigation
+
+Electricae Radialem requires nebula context.
+
+This is not body-local environmental truth.
+
+Current ARGUS production reconnaissance found no nebula spatial Knowledge owner.
+
+The research sources do not yet give ARGUS a sufficiently defended universal
+meaning for:
+
+    near a nebula
+
+CODEX-02 must determine:
+
+- provenance for a nebula catalogue;
+- spatial identity;
+- coordinates or region representation;
+- proximity threshold semantics;
+- whether different nebula classes require different treatment.
+
+Do not invent a numeric radius merely because another predictor has one.
+
+### Fonticulua does not earn a new condition type
+
+The broad Fonticulua model uses dimensions the current evaluator already knows:
+
+- atmosphere;
+- body class;
+- gravity;
+- temperature;
+- pressure;
+- volcanism where an empirical refinement requires it.
+
+Its missing capability is catalogue Knowledge, not a new occurrence engine.
+
+### Concha Aureolas remains a source-conflict canary
+
+The specialist source itself contains conflicting atmosphere language.
+
+This row is valuable because it proves the CODEX audit must preserve provenance
+at species/path level.
+
+Do not resolve the contradiction merely to make the catalogue neat.
+
+---
+
+## Batch 2 Completion State
+
+Concha:
+
+**4 / 4 AUDITED**
+
+Electricae:
+
+**2 / 2 AUDITED**
+
+Fonticulua:
+
+**6 / 6 AUDITED**
+
+Batch total:
+
+**12 / 12 AUDITED**
+
+Cumulative audited original-Odyssey species:
+
+**25 / 90 AUDITED**
+
+Production implementation remains unchanged.
+
+CODEX-02 now has two additional concrete evidence questions:
+
+- stellar parent context;
+- nebula proximity.
+
+The per-species audit must continue before production catalogue population.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
