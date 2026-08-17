@@ -703,6 +703,178 @@ CODEX-02 now has two additional concrete evidence questions:
 The per-species audit must continue before production catalogue population.
 
 ---
+## Batch 3 - Frutexa / Fumerola / Recepta
+
+Audit status:
+
+**14 / 14 SPECIES RESEARCHED**
+
+Production occurrence state at audit checkpoint:
+
+**14 / 14 ABSENT**
+
+No Frutexa, Fumerola or Recepta occurrence shelf currently exists in
+production.
+
+### Frutexa
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Region | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Frutexa Acus | ABSENT / STRONG BASELINE | Rocky | Carbon Dioxide | DSN: below 195 K; BioScan: 146-197 K | DSN: <= ~0.27 g; BioScan narrower max | BioScan adds minimum | Canonn/BioScan: None | Orion-Cygnus Arm | Core atmosphere/body/region agree; empirical numeric boundaries differ slightly | Add provenance-backed regional path as Partial; retain empirical bounds separately |
+| Frutexa Collum | ABSENT / DISPUTED REFINEMENT | Canonn/BioScan: Rocky / HMC; DSN: Rocky | Sulphur Dioxide | BioScan adds narrow empirical bands | DSN: <= ~0.27 g | BioScan adds maximum | No stable universal requirement | Everywhere | Rocky path agrees; HMC breadth is not represented consistently across sources | Add strong Rocky baseline; keep HMC empirical path separately sourced and Partial |
+| Frutexa Fera | ABSENT / STRONG BASELINE | Rocky | Carbon Dioxide | DSN: below 195 K; BioScan: 146-197 K | DSN: <= ~0.27 g | BioScan adds minimum | Canonn/BioScan: None | Outer Arm | Core occurrence and region agree | Add provenance-backed Outer-Arm path as Partial |
+| Frutexa Flabellum | ABSENT / NEGATIVE REGION | Rocky | Ammonia | BioScan: 152-177 K | DSN: <= ~0.27 g | BioScan adds maximum | No stable special requirement | Everywhere except Scutum-Centaurus Arm | Canonn and BioScan agree on excluded region | Requires excluded-region support; strong CODEX-02 evidence |
+| Frutexa Flammasis | ABSENT / STRONG BASELINE | Rocky | Ammonia | BioScan: 152-177 K | DSN: <= ~0.27 g | BioScan adds maximum | No stable special requirement | Scutum-Centaurus Arm | Canonn and BioScan agree on region | Add provenance-backed regional path as Partial |
+| Frutexa Metallicum | ABSENT / SOURCE BREADTH DIFFERENCE | HMC | DSN: Ammonia / Carbon Dioxide; Canonn also Water; BioScan additionally has small empirical Methane/Water paths | DSN: CO2 below 195 K; BioScan adds broader empirical ranges | DSN: <= ~0.27 g | BioScan adds path-specific bounds | Canonn: None; BioScan mostly None | Everywhere | HMC identity agrees; atmosphere breadth differs by source | Represent strong Ammonia/CO2 baseline first; keep Water/Methane additions source-attributed and Partial |
+| Frutexa Sponsae | ABSENT / STRONG BASELINE | Rocky | Water | No stable baseline temperature band | DSN: <= ~0.27 g; BioScan has much lower empirical maximum | No stable baseline requirement | Canonn: None or Minor Water Magma; BioScan supports None or Water volcanism | Everywhere | Main occurrence agrees; empirical gravity is substantially narrower | Add Water/Rocky baseline with explicit alternative volcanism paths; retain narrower empirical gravity separately |
+
+### Fumerola
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Region | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Fumerola Aquatis | ABSENT / SPECIAL / SOURCE BREADTH DIFFERENCE | DSN: Icy / Rocky Ice; Canonn and empirical paths also support Rocky | Canonn: any except Helium | Path-specific empirical ranges | DSN: <= ~0.27 g | Empirical paths add bounds | Water-based | Everywhere | Volcanism agrees; body-class breadth differs | Requires excluded-atmosphere support; encode source-backed Water-volcanism paths as Partial |
+| Fumerola Carbosis | ABSENT / DISPUTED REFINEMENT | DSN: Icy / Rocky Ice; Canonn: Icy / Rocky; empirical paths vary | Canonn: any except Helium | Path-specific empirical ranges | DSN: <= ~0.27 g | Empirical paths add bounds | Carbon / Methane based | Everywhere | Volcanism family agrees; body-class/path breadth differs | Requires excluded-atmosphere support; preserve body-class disagreement per path |
+| Fumerola Extremus | ABSENT / DISPUTED / SPECIAL | DSN: Rocky / HMC; Canonn also Rocky Ice; empirical paths vary | Canonn: any except Helium | Path-specific empirical ranges | DSN: <= ~0.27 g | Empirical paths add bounds | DSN/BioScan: Silicate / Iron-Metallic / Rocky; Canonn row reports ammonia/nitrogen-magma wording | Everywhere | Direct volcanism-source conflict | Do not normalize conflicting volcanism families; keep Partial and source-attributed |
+| Fumerola Nitris | ABSENT / DISPUTED REFINEMENT | DSN: Icy / Rocky Ice; Canonn/BioScan: Icy | Canonn: any except Helium | Path-specific empirical ranges | DSN: <= ~0.27 g | Empirical paths add bounds | Nitrogen / Ammonia based | Everywhere | Volcanism agrees; Rocky-Ice breadth differs | Requires excluded-atmosphere support; keep body-class breadth explicitly Partial |
+
+### Recepta
+
+| Species | Current state | Body class | Primary atmosphere / composition | Temperature | Gravity | Pressure | Volcanism | Region | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Recepta Conditivus | ABSENT / DISPUTED | DSN: Icy / Rocky Ice; Canonn: Rocky / Icy; BioScan paths broader | DSN/Codex: Sulphur Dioxide; Canonn/BioScan also CO2/Oxygen cases | BioScan adds path-specific ranges | DSN: <= ~0.27 g | BioScan adds path-specific bounds | Canonn: None; BioScan contains None and Water paths | Everywhere | Primary-atmosphere and body-class models differ | Preserve DSN SO2 baseline and separately sourced empirical composition paths; do not mark Complete |
+| Recepta Deltahedronix | ABSENT / DISPUTED / BUGGED | DSN: Rocky / HMC; Canonn also Icy; BioScan paths vary | Codex/DSN: Sulphur Dioxide; Canonn explicitly marks CO2 occurrence as bugged; BioScan models CO2 and SO2 with SO2 component threshold | BioScan adds path-specific ranges | DSN: <= ~0.27 g | BioScan adds path-specific bounds | Mostly None; empirical Water path exists | Everywhere | Known game/Codex discrepancy | Preserve discrepancy explicitly; atmospheric composition machinery can represent empirical branch without redefining Frontier truth |
+| Recepta Umbrux | ABSENT / DISPUTED REFINEMENT | DSN spans Rocky/HMC/Icy/Rocky Ice; Canonn and BioScan differ in detailed paths | Codex/DSN: Sulphur Dioxide; Canonn/BioScan also CO2 and Oxygen-related empirical paths | BioScan adds path-specific ranges | DSN: <= ~0.27 g | BioScan adds path-specific bounds | Path-dependent empirical treatment | Everywhere | SO2 relationship is strong; primary-atmosphere breadth differs | Add strong SO2 baseline as Partial; retain non-SO2 primary-atmosphere paths with explicit composition provenance |
+
+---
+
+## Batch 3 Architecture Findings
+
+### Excluded atmosphere support is concretely earned
+
+The Canonn occurrence model describes all four Fumerola species using an
+atmospheric relationship equivalent to:
+
+    any qualifying thin atmosphere
+    except Helium
+
+The current occurrence condition vocabulary supports allowed atmosphere lists
+but not excluded atmosphere lists.
+
+Enumerating every currently known non-Helium atmosphere would make the rule
+depend on ARGUS knowing the complete atmosphere vocabulary.
+
+CODEX-02 should therefore investigate a narrow:
+
+    ExcludedAtmosphereTypes
+
+condition.
+
+This extension is now earned by multiple concrete species rather than by
+architectural speculation.
+
+### Excluded region support receives independent corroboration
+
+Frutexa Flabellum is represented by Canonn and the maintained empirical model
+as occurring everywhere except the Scutum-Centaurus Arm.
+
+This independently corroborates the negative-region requirement already found
+for Aleoida Spica.
+
+CODEX-02 should prefer explicit excluded-region semantics over enumerating every
+other galactic region.
+
+### Recepta validates existing atmosphere-composition support
+
+The maintained empirical Recepta model contains occurrence branches where the
+primary atmosphere is not Sulphur Dioxide but a sulphur-dioxide constituent
+threshold is represented.
+
+ARGUS already owns:
+
+    MinimumAtmosphereComponentPercent
+
+with explicit Unknown handling.
+
+Recepta therefore does not currently earn a new atmospheric-composition
+condition type.
+
+Before importing any empirical numeric threshold, CODEX must verify the source
+unit and provenance.
+
+### Recepta must preserve primary-atmosphere disagreement
+
+Deep Space Network describes Recepta as sulphur-dioxide-atmosphere biology.
+
+Canonn records observed Carbon Dioxide and Oxygen paths for some species while
+retaining Sulphur Dioxide as the Codex atmosphere description.
+
+The maintained empirical model attempts to reconcile some of those observations
+through atmospheric constituent requirements.
+
+ARGUS must preserve those as separately sourced specialist paths.
+
+Do not rewrite the disagreement into a single invented biological law.
+
+### Fumerola does not require a new volcanism mechanism
+
+The current occurrence evaluator already supports:
+
+- no volcanism;
+- any volcanism;
+- volcanism containing selected specialist terms.
+
+That is sufficient in shape for the known Fumerola families.
+
+The difficult part is specialist rule accuracy and source disagreement, not a
+new volcanism engine.
+
+### Fumerola Extremus remains a truth canary
+
+Deep Space Network and the maintained empirical model associate Extremus with
+silicate, iron/metallic or rocky volcanism.
+
+The current Canonn requirements row reports different ammonia/nitrogen-magma
+wording while noting the Codex itself describes an arbitrary preference.
+
+Do not mark Extremus Complete merely to finish the catalogue.
+
+---
+
+## Batch 3 Completion State
+
+Frutexa:
+
+**7 / 7 AUDITED**
+
+Fumerola:
+
+**4 / 4 AUDITED**
+
+Recepta:
+
+**3 / 3 AUDITED**
+
+Batch total:
+
+**14 / 14 AUDITED**
+
+Cumulative audited original-Odyssey species:
+
+**39 / 90 AUDITED**
+
+Production implementation remains unchanged.
+
+CODEX-02 condition-model candidates now have repeated species evidence for:
+
+- excluded atmosphere types;
+- excluded galactic regions.
+
+Existing atmospheric-composition and volcanism support remain adequate in
+shape for the Batch-3 species.
+
+The per-species audit must continue before production catalogue population.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
