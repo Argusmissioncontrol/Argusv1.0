@@ -1017,6 +1017,215 @@ Do not assume existing representation means correct or exhaustive occurrence
 Knowledge.
 
 ---
+## Batch 5 - Bacterium
+
+Audit status:
+
+**13 / 13 SPECIES AUDITED**
+
+Production occurrence state at audit checkpoint:
+
+**13 / 13 REPRESENTED / PARTIAL**
+
+All Bacterium records remain Partial.
+
+This batch audits existing ARGUS Knowledge.
+
+It does not authorize production-rule changes.
+
+### Research Cross-Reference
+
+Sources reviewed for this batch:
+
+- Deep Space Network Bacterium genus and occurrence material;
+- current Canonn Bacteria research page, data stated as at
+  30 September 3311;
+- historical Canonn "Where Bacteria Roam" material where it preserves
+  explicit uncertainty around rare volcanic Bacterium;
+- current EDMC-BioScan project and release notes as an empirical
+  cross-reference only.
+
+EDMC-BioScan is not copied into ARGUS.
+
+Its maintained criteria are useful corroborating or conflicting evidence,
+not an additional authority layer.
+
+Observed empirical minima and maxima below describe the source dataset.
+
+They are not automatically universal biological eligibility boundaries.
+
+### Bacterium
+
+| Species | Production rule | Current specialist audit | Classification | CODEX action |
+|---|---|---|---|---|
+| Bacterium Aurasus | Carbon Dioxide or Carbon Dioxide Rich | DSN summary supports both CO2 and CO2-rich, while its detailed species entry names thin CO2. Current Canonn observations are HMC/Rocky with CO2; observed 115.22-399.83 K and up to 0.61 g. | REPRESENTED / STRONG CORE / BREADTH REVIEW | Preserve CO2 core. Keep CO2-rich provenance-sensitive until the source disagreement is intentionally resolved. Do not promote observed extrema to hard universal limits. |
+| Bacterium Nebulus | Helium | DSN supports thin Helium. Current Canonn population is Icy with Helium; observed 20.00-20.79 K and 0.39-0.56 g. | REPRESENTED / STRONG CORE / COARSE | Retain Partial. Body and empirical numeric refinement may be considered later without claiming exhaustive bounds. |
+| Bacterium Scopulum | Neon or Neon Rich plus Carbon/Methane volcanism | DSN matches the represented Neon/Neon-rich plus Carbon/Methane-volcanism baseline. Current Canonn observations also include Argon, Helium, Methane and other atmosphere cases while retaining carbon/methane volcanic association. | REPRESENTED / COARSE / INCOMPLETE | Existing rule is a defensible conservative DSN path, not an exhaustive occurrence model. Future refinement should use alternative condition paths rather than widening one flat atmosphere list without provenance. |
+| Bacterium Acies | Neon or Neon Rich | DSN supports Neon/Neon-rich. Current Canonn observations are overwhelmingly Icy with a small Rocky-Ice population and report Neon; observed 20.00-138.48 K. | REPRESENTED / STRONG CORE / COARSE | Keep Partial. Neon-rich remains source-supported even though the current empirical population shown by Canonn is Neon. |
+| Bacterium Vesicula | Argon or Argon Rich | DSN summary supports Argon/Argon-rich. Current Canonn observations report Argon across predominantly Icy and Rocky-Ice bodies; observed 45.18-266.21 K and up to 0.51 g. | REPRESENTED / STRONG CORE / COARSE | Preserve current atmospheric baseline. Treat body and numeric observations as empirical refinement evidence. |
+| Bacterium Alcyoneum | Ammonia plus Rocky or HMC | DSN supports thin Ammonia. Current Canonn observations are Rocky/HMC with Ammonia; observed 57.61-187.16 K and up to 0.38 g. ARGUS also owns direct Planet-A field corroboration for the represented path. | REPRESENTED / STRONG / FIELD-CORROBORATED CORE | Preserve the Planet-A canary and current conservative body/atmosphere path. Local Frontier corroboration does not prove universal catalogue completeness. |
+| Bacterium Tela | Known thin atmospheres plus Helium/Iron/Silicate/Ammonia volcanism | DSN describes an any-thin-atmosphere volcanic baseline. Canonn explicitly reports Tela across multiple atmosphere and volcanism combinations and also on bodies with no evident volcanic activity. Historical Canonn research already warned that the volcanism relationship was unresolved. | DISPUTED / SPECIAL | Treat Tela as a truth canary. Do not strengthen mandatory-volcanism semantics. CODEX-03 must preserve source disagreement and investigate separate volcanic and no-volcanism paths before refinement. |
+| Bacterium Informem | Nitrogen | DSN and current Canonn agree on Nitrogen. Current Canonn observations span HMC, Icy, Rocky and Rocky-Ice bodies; observed 42.76-167.28 K and up to 0.62 g. Maintained BioScan research separately records a volcanism/body-type nuance. | REPRESENTED / STRONG CORE / COARSE | Keep Nitrogen core. Audit body-specific volcanism nuance during refinement rather than treating all observed volcanism as one universal rule. |
+| Bacterium Volu | Oxygen | DSN and current Canonn agree on Oxygen. Current Canonn observations span HMC, Icy, Rocky and Rocky-Ice bodies; observed 143.80-245.82 K and up to 0.60 g. | REPRESENTED / STRONG CORE / COARSE | Retain Partial and preserve Oxygen core. Numeric/body refinements require provenance-aware implementation. |
+| Bacterium Bullaris | Methane or Methane Rich | DSN supports both Methane and Methane-rich. Current Canonn observations strongly support Methane across several body classes; observed 50.49-140.78 K and up to 0.61 g. | REPRESENTED / STRONG CORE / COARSE | Preserve both source-supported atmospheric paths while keeping empirical limits non-authoritative. |
+| Bacterium Omentum | Neon or Neon Rich plus Nitrogen/Ammonia volcanism | DSN matches the represented Neon/Neon-rich volcanic baseline. Current Canonn observations include Argon, Helium, Methane and Neon while retaining Nitrogen/Ammonia volcanic association. Maintained BioScan release evidence also records Nitrogen-atmosphere occurrence. | REPRESENTED / COARSE / INCOMPLETE | Existing production path is conservative but not exhaustive. CODEX-03 should model supported alternative atmosphere paths explicitly and preserve provenance. |
+| Bacterium Cerbrus | Water, Water Rich or Sulphur Dioxide | DSN summary supports Water, Water-rich and Sulphur Dioxide. Current Canonn observations are overwhelmingly Sulphur Dioxide with a smaller Water population across HMC, Rocky and Rocky-Ice bodies; observed 132.00-499.99 K and up to 0.61 g. | REPRESENTED / STRONG CORE / COARSE | Preserve current atmospheric baseline. Do not convert empirical population proportions or extrema into hard occurrence truth. |
+| Bacterium Verrata | Neon or Neon Rich plus Water volcanism | DSN matches the represented Neon/Neon-rich plus Water-volcanism baseline. Current Canonn observations include Ammonia, Argon, Helium, Neon and other atmospheres while retaining Water magma/geyser association. | REPRESENTED / COARSE / INCOMPLETE | Keep the current DSN path as Partial specialist Knowledge. Future refinement should add independently supported alternative atmosphere paths rather than silently replacing the baseline. |
+
+---
+
+## Batch 5 Architecture Findings
+
+### Bacterium earns no new evaluator primitive
+
+The divergences exposed by this audit use condition shapes ARGUS already owns:
+
+- atmosphere;
+- body class;
+- temperature;
+- gravity;
+- pressure;
+- volcanism;
+- alternative condition paths.
+
+Bacterium therefore does not justify a new occurrence abstraction.
+
+The work earned by this batch is Knowledge refinement.
+
+### Conservative representation is not exhaustive truth
+
+Several existing production rules intentionally encode a conservative DSN
+baseline.
+
+Current specialist empirical evidence shows broader occurrence for some
+species, especially:
+
+- Bacterium Scopulum;
+- Bacterium Omentum;
+- Bacterium Verrata;
+- Bacterium Tela.
+
+That does not make every existing rule false.
+
+Because these records remain Partial, an unmatched represented path must not
+be interpreted as proof of biological impossibility.
+
+CODEX-03 should refine supported paths without destroying this epistemic
+boundary.
+
+### Bacterium Tela is a direct source-conflict canary
+
+Tela is the strongest Bacterium disagreement.
+
+The represented DSN baseline requires qualifying volcanism.
+
+Canonn research reports Tela both near varied volcanic activity and on bodies
+with no evident volcanic activity.
+
+ARGUS must preserve that disagreement.
+
+Do not silently normalize the sources into one mandatory condition.
+
+Do not mark Tela Complete.
+
+### Omentum, Scopulum and Verrata expose alternative atmosphere paths
+
+The current production rules preserve narrow DSN atmospheric baselines.
+
+Current empirical research reports additional atmosphere types for all three.
+
+The existing OR condition-set model is sufficient in shape.
+
+Any later additions must retain per-path provenance rather than flattening all
+observed atmospheres into an unexplained universal list.
+
+### Empirical extrema are not universal biological boundaries
+
+Canonn supplies useful observed body, temperature, pressure and gravity ranges.
+
+Those values prove observations in the dataset.
+
+They do not automatically prove that:
+
+    observed minimum = biological minimum
+
+or:
+
+    observed maximum = biological maximum
+
+CODEX-03 may adopt numeric boundaries only where the source semantics and
+cross-source evidence justify them.
+
+### Variant determinant is not occurrence eligibility
+
+Bacterium variant research includes both:
+
+- parent-star class determinants;
+- planetary-material determinants.
+
+Those facts describe colour variation.
+
+They do not independently establish whether a species may occur.
+
+Do not introduce stellar occurrence requirements merely because stellar class
+selects an Aurasus, Alcyoneum or Cerbrus colour variant.
+
+### Planet-A corroboration remains bounded evidence
+
+Bacterium Alcyoneum retains direct ARGUS field corroboration on the established
+Planet-A canary path.
+
+That proves the observed organism and represented path were compatible in that
+field case.
+
+It does not prove:
+
+- every Alcyoneum occurrence condition;
+- every possible Alcyoneum body class;
+- Bacterium genus completeness.
+
+The production rule must remain Partial during CODEX-01.
+
+---
+
+## Batch 5 Completion State
+
+Bacterium:
+
+**13 / 13 AUDITED**
+
+Batch total:
+
+**13 / 13 AUDITED**
+
+Cumulative audited original-Odyssey species:
+
+**57 / 90 AUDITED**
+
+Existing production occurrence field:
+
+**13 / 46 AUDITED**
+
+Previously absent occurrence field:
+
+**44 / 44 AUDITED**
+
+Remaining represented production rules:
+
+    Fungoida     4
+    Osseus       6
+    Stratum      8
+    Tussock     15
+                --
+                33
+
+Production implementation remains unchanged.
+
+Bacterium remains explicitly Partial.
+
+CODEX-01 continues with the remaining represented production shelves.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
