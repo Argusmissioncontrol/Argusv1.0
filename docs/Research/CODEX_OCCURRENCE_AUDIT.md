@@ -1735,6 +1735,304 @@ Osseus remains explicitly Partial.
 CODEX-01 continues with the remaining represented production shelves.
 
 ---
+## Batch 8 - Stratum
+
+Audit status:
+
+**8 / 8 SPECIES AUDITED**
+
+Production occurrence state at audit checkpoint:
+
+**8 / 8 REPRESENTED / PARTIAL**
+
+All eight Stratum production records remain Partial.
+
+This batch audits existing ARGUS Knowledge.
+
+It does not authorize production-rule changes.
+
+### Research Cross-Reference
+
+Sources reviewed for this batch:
+
+- Deep Space Network Stratum occurrence material;
+- current Canonn Stratum population and occurrence analysis using biological
+  records through 30 September 3311;
+- existing ARGUS Stratum production rules and regression canaries.
+
+Deep Space Network remains the source of the conservative represented
+body-local occurrence shelf.
+
+Canonn provides useful empirical distribution, region and edge-case evidence.
+
+Observed empirical minima and maxima remain observations.
+
+They do not automatically become universal biological eligibility boundaries.
+
+Where the specialist sources disagree, ARGUS records the disagreement rather
+than silently selecting or averaging a result.
+
+### Stratum
+
+| Species | Production rule | Current specialist audit | Classification | CODEX action |
+| --- | --- | --- | --- | --- |
+| Stratum Excutitus | Rocky; Carbon Dioxide, Carbon Dioxide-rich or Sulphur Dioxide; 165-190 K. | Deep Space Network supports the represented body, atmosphere and temperature band. Canonn closely corroborates it with a recorded 165.00-190.00 K population and reports Orion-Cygnus Arm preference including Odin's Hold and Galactic Centre. | REPRESENTED / STRONG CORE / POSITIVE-REGION GAP | Preserve the current environmental path as Partial. CODEX-03 should investigate the positive regional refinement using the existing GalacticRegion condition shape. |
+| Stratum Paleas | Rocky; Ammonia, Water, Water-rich, Carbon Dioxide or Carbon Dioxide-rich; above 165 K. ARGUS currently carries FieldCorroborated confidence for this represented path. | Deep Space Network supports the represented body, atmosphere and greater-than-165 K model. Canonn reports the same principal atmosphere families and no galactic-arm preference, but its empirical population contains a minimum of 158.67 K. | REPRESENTED / FIELD-CORROBORATED CORE / TEMPERATURE DISAGREEMENT | Preserve the current source-backed path and FieldCorroborated status. Keep Partial. Investigate the sub-165 K observation without turning one empirical edge into a replacement universal threshold. |
+| Stratum Laminamus | Rocky; Ammonia; above 165 K. | Deep Space Network supports the represented path. Canonn strongly supports Rocky plus Ammonia but contains a 57.61 K empirical minimum despite a mode near 169 K. Canonn describes its regional tendency only as probably Sagittarius-Carina including Odin's Hold and Galactic Centre, with significant presence in Izanami. | REPRESENTED / STRONG CORE / DISPUTED TEMPERATURE / TENTATIVE REGION | Preserve the conservative rule. Treat the low-temperature observation and qualified regional hypothesis as research evidence, not immediate production truth. |
+| Stratum Araneamus | Rocky; Sulphur Dioxide; above 165 K. | Deep Space Network supports the represented path. Canonn reports Rocky, Sulphur Dioxide, a minimum of 165.01 K and no galactic-arm preference. | REPRESENTED / STRONG | Preserve the represented path as Partial. No additional occurrence condition is presently earned strongly enough to alter production. |
+| Stratum Limaxus | Rocky; Carbon Dioxide, Carbon Dioxide-rich or Sulphur Dioxide; 165-190 K. | Deep Space Network supports the represented body, atmosphere and temperature band. Canonn closely corroborates 165.00-190.00 K and reports Scutum-Centaurus Arm preference while excluding Odin's Hold and Galactic Centre. | REPRESENTED / STRONG CORE / REGION AND EXCLUSION GAP | Preserve the current environmental path. Carry both positive and excluded regional evidence into CODEX-02/03 using provenance-aware region semantics. |
+| Stratum Cucumisis | Rocky; Carbon Dioxide, Carbon Dioxide-rich or Sulphur Dioxide; above 190 K. | Deep Space Network supports the represented greater-than-190 K model. Canonn reports Rocky with Carbon Dioxide and Sulphur Dioxide but contains a 174.78 K empirical minimum, while its mode is above 190 K. Canonn reports Sagittarius-Carina Arm preference including Odin's Hold and Galactic Centre. | REPRESENTED / STRONG CORE / DISPUTED TEMPERATURE / POSITIVE-REGION GAP | Preserve the conservative DSN path as Partial. Investigate the sub-190 K observation and positive regional evidence without inventing a blended threshold. |
+| Stratum Tectonicas | High Metal Content; Oxygen, Ammonia, Water, Water-rich, Carbon Dioxide, Carbon Dioxide-rich or Sulphur Dioxide; above 165 K. | Deep Space Network supports the High Metal Content body class, broad thin-atmosphere family and greater-than-165 K model. Canonn confirms HMC and the principal Ammonia, Carbon Dioxide, Sulphur Dioxide and Water populations but contains a 61.48 K empirical minimum and a small residual group labelled only as other atmospheres. No galactic-arm preference is reported. | REPRESENTED / STRONG CORE / DISPUTED TEMPERATURE / EMPIRICAL BREADTH | Preserve the represented DSN shelf. Do not turn an anonymous other-atmosphere bucket into a wildcard production condition. Investigate the low-temperature evidence separately. |
+| Stratum Frigus | Rocky; Carbon Dioxide, Carbon Dioxide-rich or Sulphur Dioxide; above 190 K. | Deep Space Network supports the represented body, atmosphere and greater-than-190 K model. Canonn closely corroborates it with a recorded minimum of 191.01 K and reports Perseus Arm preference including Ryker's Hope while excluding Galactic Centre. | REPRESENTED / STRONG CORE / REGION AND EXCLUSION GAP | Preserve the current environmental path as Partial. Carry both positive Perseus-family and excluded Galactic Centre evidence into provenance-aware regional refinement. |
+
+---
+
+## Batch 8 Architecture Findings
+
+### Stratum earns no wholly new evaluator primitive
+
+The audit uses condition dimensions ARGUS already owns or has already earned
+for CODEX-02 investigation:
+
+- atmosphere;
+- body class;
+- temperature;
+- gravity;
+- pressure;
+- volcanism;
+- positive galactic region;
+- excluded galactic region;
+- alternative condition paths.
+
+Stratum therefore does not justify a new occurrence abstraction.
+
+Its remaining work is primarily specialist Knowledge refinement and
+disagreement handling.
+
+### Excutitus validates positive-region refinement
+
+Canonn reports Excutitus with an Orion-Cygnus Arm preference including:
+
+    Odin's Hold
+    Galactic Centre
+
+The production rule currently owns only body-local environmental conditions.
+
+ARGUS already has a positive GalacticRegion condition shape.
+
+Therefore this is an earned CODEX-03 Knowledge refinement rather than a new
+architectural capability.
+
+Coverage remains Partial.
+
+A body outside the represented region must not become unsupported proof of
+impossibility until the regional semantics are sufficiently defended.
+
+### Limaxus and Frigus independently corroborate excluded-region Knowledge
+
+Canonn reports Limaxus as associated with:
+
+    Scutum-Centaurus Arm
+
+while excluding:
+
+    Odin's Hold
+    Galactic Centre
+
+Canonn reports Frigus as associated with:
+
+    Perseus Arm
+    Ryker's Hope
+
+while excluding:
+
+    Galactic Centre
+
+Negative region semantics were already earned earlier in Operation CODEX.
+
+Stratum independently confirms that this need is not confined to one genus or
+species family.
+
+Implementation remains deferred to CODEX-02.
+
+### Cucumisis adds another positive-region path
+
+Canonn reports Cucumisis with Sagittarius-Carina preference including:
+
+    Odin's Hold
+    Galactic Centre
+
+The current production rule has no regional component.
+
+The existing positive-region model is sufficient in shape.
+
+The remaining question is Knowledge provenance and confidence, not evaluator
+architecture.
+
+### Laminamus regional evidence is deliberately weaker
+
+Canonn describes Laminamus regional distribution using qualified language:
+
+    probably Sagittarius-Carina
+
+with significant presence in:
+
+    Izanami
+
+ARGUS must preserve that uncertainty.
+
+A probabilistic or qualified community conclusion must not silently become an
+authoritative hard exclusion elsewhere.
+
+No hard regional production condition is authorized by CODEX-01.
+
+### Temperature disagreements must remain visible
+
+Four species contain empirical observations below the conservative Deep Space
+Network temperature threshold represented by ARGUS:
+
+    Stratum Paleas
+    Stratum Laminamus
+    Stratum Cucumisis
+    Stratum Tectonicas
+
+The disagreement strength is not identical for all four.
+
+Laminamus and Tectonicas contain especially extreme low observations compared
+with the source rule.
+
+Cucumisis contains a smaller but still material conflict.
+
+Paleas contains a more modest sub-threshold observation.
+
+ARGUS must not resolve these by:
+
+    choosing the largest dataset automatically
+
+or:
+
+    averaging the temperatures
+
+or:
+
+    changing the production rule to the lowest observed value
+
+Observed data may contain genuine biological discoveries, data quality issues,
+representation effects or exceptional cases.
+
+CODEX-03 must determine what the evidence means before changing authoritative
+specialist Knowledge.
+
+### Tectonicas residual atmosphere data is not a wildcard
+
+Canonn's Tectonicas population contains a small category labelled only as:
+
+    Other Atmospheres
+
+That proves the dataset contains records outside its named principal
+atmosphere groups.
+
+It does not identify which atmosphere types are biologically valid.
+
+ARGUS therefore must not implement:
+
+    any thin atmosphere
+
+merely to absorb an anonymous residual category.
+
+Unknown outranks invention.
+
+### Canonn gravity evidence is refinement evidence, not automatic law
+
+Canonn summarizes recorded Stratum occurrence at less than approximately
+0.62 g.
+
+Its species populations remain below that level in the current dataset.
+
+This is useful empirical evidence for later refinement.
+
+It is not by itself proof that:
+
+    0.62 g = universal biological maximum
+
+The current Stratum production shelf does not need to acquire a hard gravity
+rule during CODEX-01.
+
+### Stellar class remains a variant determinant
+
+Canonn identifies Stellar Class as the Stratum variant determinant.
+
+Deep Space Network likewise describes coloured variants in relation to parent
+star type.
+
+That concerns appearance after biological occurrence.
+
+It does not independently establish whether a Stratum species may occur.
+
+ARGUS must preserve:
+
+    occurrence eligibility
+        !=
+    confirmed species presence
+        !=
+    variant determination
+
+No stellar occurrence condition is earned by this batch.
+
+### Paleas field corroboration remains bounded
+
+ARGUS currently carries Stratum Paleas as FieldCorroborated specialist
+Knowledge for its represented path.
+
+That strengthens the path observed by ARGUS.
+
+It does not prove:
+
+- every Paleas temperature boundary;
+- every possible atmosphere path;
+- every regional distribution;
+- complete Stratum genus coverage.
+
+The rule remains Partial during CODEX-01.
+
+---
+
+## Batch 8 Completion State
+
+Stratum:
+
+**8 / 8 AUDITED**
+
+Batch total:
+
+**8 / 8 AUDITED**
+
+Cumulative audited original-Odyssey species:
+
+**75 / 90 AUDITED**
+
+Existing production occurrence rules audited:
+
+**31 / 46 AUDITED**
+
+Previously absent occurrence field:
+
+**44 / 44 AUDITED**
+
+Remaining represented production rules:
+
+    Tussock     15
+               ---
+                15
+
+Production implementation remains unchanged.
+
+Stratum remains explicitly Partial.
+
+Only the Tussock production shelf remains in the original 90-species
+CODEX-01 audit.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
