@@ -353,7 +353,101 @@ public sealed class ExobiologyOccurrenceConditionEvaluatorTests
                 condition).Status);
     }
 
+    [Fact]
+    public void ExcludedAtmosphere_KnownExcludedType_IsIneligible()
+    {
+        var condition =
+            new ExobiologyOccurrenceConditionSet
+            {
+                ExcludedAtmosphereTypes =
+                    new[]
+                    {
+                        "Helium"
+                    }
+            };
 
+
+        ExobiologyOccurrenceConditionEvaluation result =
+            ExobiologyOccurrenceConditionEvaluator.Evaluate(
+                PlanetA() with
+                {
+                    AtmosphereType =
+                        "Helium"
+                },
+                condition);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Ineligible,
+            result.Status);
+
+        Assert.Empty(
+            result.MissingFacts);
+    }
+
+
+    [Fact]
+    public void ExcludedAtmosphere_KnownDifferentType_IsEligible()
+    {
+        var condition =
+            new ExobiologyOccurrenceConditionSet
+            {
+                ExcludedAtmosphereTypes =
+                    new[]
+                    {
+                        "Helium"
+                    }
+            };
+
+
+        ExobiologyOccurrenceConditionEvaluation result =
+            ExobiologyOccurrenceConditionEvaluator.Evaluate(
+                PlanetA(),
+                condition);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Eligible,
+            result.Status);
+
+        Assert.Empty(
+            result.MissingFacts);
+    }
+
+
+    [Fact]
+    public void ExcludedAtmosphere_MissingAtmosphereType_IsIndeterminate()
+    {
+        var condition =
+            new ExobiologyOccurrenceConditionSet
+            {
+                ExcludedAtmosphereTypes =
+                    new[]
+                    {
+                        "Helium"
+                    }
+            };
+
+
+        ExobiologyOccurrenceConditionEvaluation result =
+            ExobiologyOccurrenceConditionEvaluator.Evaluate(
+                PlanetA() with
+                {
+                    AtmosphereType =
+                        null
+                },
+                condition);
+
+
+        Assert.Equal(
+            ExobiologyOccurrenceMatchStatus.Indeterminate,
+            result.Status);
+
+        Assert.Contains(
+            nameof(
+                BodyEnvironmentFacts.AtmosphereType),
+            result.MissingFacts);
+    }
     private static BodyEnvironmentFacts PlanetA()
     {
         return new BodyEnvironmentFacts(

@@ -41,6 +41,9 @@ public sealed record ExobiologyOccurrenceConditionSet
     public IReadOnlyList<string> AtmosphereTypes { get; init; } =
         Array.Empty<string>();
 
+    public IReadOnlyList<string> ExcludedAtmosphereTypes { get; init; } =
+        Array.Empty<string>();
+
 
     public IReadOnlyList<string> PlanetClasses { get; init; } =
         Array.Empty<string>();
@@ -312,6 +315,23 @@ public static class ExobiologyOccurrenceConditionEvaluator
             }
         }
 
+
+        if (conditionSet.ExcludedAtmosphereTypes.Count > 0)
+        {
+            if (body.AtmosphereType is null)
+            {
+                AddMissing(
+                    missingFacts,
+                    nameof(body.AtmosphereType));
+            }
+            else if (
+                ContainsText(
+                    conditionSet.ExcludedAtmosphereTypes,
+                    body.AtmosphereType))
+            {
+                return Ineligible();
+            }
+        }
 
         if (conditionSet.PlanetClasses.Count > 0)
         {
