@@ -1482,6 +1482,259 @@ Fungoida remains explicitly Partial.
 CODEX-01 continues with the remaining represented production shelves.
 
 ---
+## Batch 7 - Osseus
+
+Audit status:
+
+**6 / 6 SPECIES AUDITED**
+
+Production occurrence state at audit checkpoint:
+
+**6 / 6 REPRESENTED / PARTIAL**
+
+All six Osseus production records remain Partial.
+
+This batch audits existing ARGUS Knowledge.
+
+It does not authorize production-rule changes.
+
+### Research Cross-Reference
+
+Sources reviewed for this batch:
+
+- Deep Space Network Osseus occurrence material;
+- current Canonn Osseus population and occurrence analysis using biological
+  records through 30 September 3311;
+- the existing ARGUS production rules and regression canaries.
+
+Observed population extrema remain empirical observations.
+
+They are not automatically universal biological eligibility limits.
+
+Source disagreement is retained explicitly rather than silently reconciled.
+
+### Osseus
+
+| Species | Production rule | Current specialist audit | Classification | CODEX action |
+| --- | --- | --- | --- | --- |
+| Osseus Fractus | Carbon Dioxide or Carbon Dioxide-rich; Rocky or High Metal Content; maximum represented gravity 0.27 g. No production temperature or region restriction. | Deep Space Network's summary gives 180-190 K while its detailed Fractus section gives 180-195 K. Canonn's current population is Carbon Dioxide on Rocky/HMC bodies, reaches 190 K at the upper end, contains a low empirical temperature outlier below the DSN summary range, and reports NOT Perseus Arm while including Odin's Hold and Empyrean Straits. | REPRESENTED / STRONG CORE / DISPUTED TEMPERATURE / EXCLUDED-REGION GAP | Preserve the conservative body/atmosphere core and keep Partial. Do not invent one temperature band from conflicting source text. Carry the not-Perseus finding into the already-earned excluded-region investigation. |
+| Osseus Discus | Water or Water-rich; Rocky or High Metal Content; maximum represented gravity 0.27 g. | Deep Space Network supports the Water-family baseline. Canonn reports a predominantly Water population but also Methane, Ammonia and a small unclassified other-atmosphere population, plus a small Rocky-Ice population. Volcanism appears tolerated across several states rather than establishing one simple requirement. | REPRESENTED / STRONG CORE / COARSE / INCOMPLETE | Preserve the Water path. CODEX-03 should investigate named alternate atmosphere and Rocky-Ice paths with explicit provenance. Do not create an unexplained catch-all "other atmosphere" rule. |
+| Osseus Spiralis | Ammonia; Rocky or High Metal Content; maximum represented gravity 0.27 g. Direct Planet-A field corroboration retained. | Deep Space Network supports Ammonia, Rocky/HMC and the 0.27 g specialist ceiling. Canonn confirms the same atmosphere/body core but contains empirical observations reaching approximately 0.28 g and reports no galactic-arm preference. | REPRESENTED / STRONG / FIELD-CORROBORATED CORE / NUMERIC DISAGREEMENT | Preserve the Planet-A canary and current conservative path. Keep Partial. Investigate the 0.27-versus-0.28 g evidence without converting an observed maximum directly into a universal biological limit. |
+| Osseus Pumice | Argon or Argon-rich, Methane or Methane-rich, or Nitrogen; Rocky, High Metal Content or Rocky-Ice; maximum represented gravity 0.27 g. | Deep Space Network supports the represented atmosphere families and uniquely includes Rocky-Ice for Pumice. Canonn strongly corroborates Argon, Methane and Nitrogen across Rocky/HMC/Rocky-Ice bodies, reports no galactic-arm preference, and contains empirical gravity observations reaching approximately 0.28 g. | REPRESENTED / STRONG CORE / NUMERIC DISAGREEMENT | Preserve the broad represented source-backed paths. Keep Partial. Investigate the gravity boundary later while retaining DSN versus empirical provenance. |
+| Osseus Cornibus | Carbon Dioxide or Carbon Dioxide-rich; Rocky or High Metal Content; 180-195 K; maximum represented gravity 0.27 g; positive Galactic Centre, Ryker's Hope and Perseus Arm support. | Deep Space Network supports the CO2-family Rocky/HMC core and 180-195 K interval. Canonn reports Carbon Dioxide, no volcanism, and a Perseus Arm preference including Ryker's Hope and Galactic Centre. Its empirical temperature population extends slightly beyond the represented upper boundary. | REPRESENTED / STRONG / REGION-CORROBORATED / MINOR NUMERIC EDGE | Preserve the existing positive regional and temperature path as Partial specialist Knowledge. Do not promote an empirical edge observation into a revised hard limit without stronger semantics. |
+| Osseus Pellebantus | Carbon Dioxide or Carbon Dioxide-rich; Rocky or High Metal Content; maximum represented gravity 0.27 g. No production temperature or region restriction. | Deep Space Network's summary gives 190-195 K while its detailed Pellebantus section gives 180-195 K. Canonn's population is Carbon Dioxide on Rocky/HMC bodies, concentrated around the low 190s but extending above 195 K, and reports NOT Perseus Arm while including Odin's Hold and Empyrean Straits. | REPRESENTED / STRONG CORE / DISPUTED TEMPERATURE / EXCLUDED-REGION GAP | Preserve the conservative core and intentional absence of a narrow production temperature rule. Carry the not-Perseus finding into excluded-region research without silently declaring every non-listed region impossible. |
+
+---
+
+## Batch 7 Architecture Findings
+
+### Osseus earns no wholly new evaluator primitive
+
+The six-species audit uses occurrence dimensions ARGUS already owns or has
+already earned for CODEX-02 investigation:
+
+- atmosphere;
+- body class;
+- temperature;
+- gravity;
+- volcanism;
+- positive galactic region;
+- alternative condition paths;
+- excluded galactic region.
+
+Fractus and Pellebantus independently strengthen the previously identified need
+to represent negative regional Knowledge.
+
+They do not create a new category of condition.
+
+### Fractus and Pellebantus are temperature-source canaries
+
+Deep Space Network is internally inconsistent for both species.
+
+Its summary table gives:
+
+    Fractus:
+        180-190 K
+
+    Pellebantus:
+        190-195 K
+
+while the detailed species entries state:
+
+    Fractus:
+        180-195 K
+
+    Pellebantus:
+        180-195 K
+
+Canonn adds empirical evidence that does not cleanly remove the ambiguity.
+
+Therefore the current ARGUS decision to omit narrow temperature conditions for
+Fractus and Pellebantus remains epistemically defensible during CODEX-01.
+
+ARGUS must not manufacture certainty by averaging or selecting whichever range
+is most convenient.
+
+### Fractus and Pellebantus corroborate excluded-region Knowledge
+
+Canonn reports both species as:
+
+    NOT Perseus Arm
+
+while also recording them in areas including:
+
+    Odin's Hold
+    Empyrean Straits
+
+This is a negative occurrence constraint.
+
+The current production evaluator owns positive GalacticRegion support but does
+not yet own excluded-region semantics.
+
+That model gap was already earned by earlier CODEX research.
+
+Osseus now provides independent corroboration that the gap is not species-local.
+
+Implementation remains deferred to CODEX-02.
+
+### Cornibus validates the existing positive-region shape
+
+Cornibus already carries represented positive support for:
+
+    Galactic Centre
+    Ryker's Hope
+    Perseus Arm
+
+Canonn continues to describe the species as preferring the Perseus family,
+including Ryker's Hope and Galactic Centre.
+
+The current condition shape is therefore useful.
+
+Coverage still remains Partial.
+
+A region outside that represented set must not be translated into unsupported
+proof that Cornibus cannot occur there.
+
+### Discus exposes additional occurrence paths
+
+The production Discus path is deliberately conservative:
+
+    Water / Water-rich
+    Rocky / HMC
+
+Canonn's population also contains:
+
+    Methane
+    Ammonia
+    Rocky-Ice
+
+and a small residual group described only as other atmospheres.
+
+The named paths deserve later provenance-backed investigation.
+
+The residual "other" category does not justify a wildcard production rule.
+
+Unknown outranks invention.
+
+### Spiralis and Pumice expose a gravity-boundary disagreement
+
+Deep Space Network states a maximum gravity of 0.27 g for Osseus.
+
+Current Canonn population data contains observations reaching approximately
+0.28 g for both Spiralis and Pumice.
+
+That is genuine disagreement evidence.
+
+It is not automatic permission to replace 0.27 with 0.28.
+
+Possible causes include:
+
+- source semantics;
+- rounding;
+- measurement representation;
+- empirical edge cases;
+- incomplete specialist knowledge.
+
+CODEX-03 must determine what the numbers mean before changing production truth.
+
+### Variant determinant remains separate from occurrence eligibility
+
+Osseus contains two variant-determinant families.
+
+Cornibus, Fractus, Pellebantus and Spiralis use stellar-class relationships for
+colour variation.
+
+Discus and Pumice use planetary-material relationships for colour variation.
+
+Those relationships concern variant appearance.
+
+They do not independently prove biological occurrence eligibility.
+
+ARGUS must preserve:
+
+    occurrence eligibility
+        !=
+    confirmed species presence
+        !=
+    variant determination
+
+No stellar-class or material occurrence requirement is earned by this batch.
+
+### Planet-A Spiralis corroboration remains bounded
+
+Osseus Spiralis retains direct ARGUS field corroboration on the established
+Planet-A path.
+
+That proves the observed organism and represented environmental path were
+compatible in that field case.
+
+It does not prove:
+
+- every Spiralis temperature;
+- every Spiralis pressure;
+- every gravity boundary;
+- complete Osseus occurrence coverage.
+
+The production rule remains Partial.
+
+---
+
+## Batch 7 Completion State
+
+Osseus:
+
+**6 / 6 AUDITED**
+
+Batch total:
+
+**6 / 6 AUDITED**
+
+Cumulative audited original-Odyssey species:
+
+**67 / 90 AUDITED**
+
+Existing production occurrence rules audited:
+
+**23 / 46 AUDITED**
+
+Previously absent occurrence field:
+
+**44 / 44 AUDITED**
+
+Remaining represented production rules:
+
+    Stratum      8
+    Tussock     15
+               ---
+                23
+
+Production implementation remains unchanged.
+
+Osseus remains explicitly Partial.
+
+CODEX-01 continues with the remaining represented production shelves.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
