@@ -875,6 +875,148 @@ shape for the Batch-3 species.
 The per-species audit must continue before production catalogue population.
 
 ---
+## Batch 4 - Tubus
+
+Audit status:
+
+**5 / 5 SPECIES RESEARCHED**
+
+Production occurrence state at audit checkpoint:
+
+**5 / 5 ABSENT**
+
+No Tubus occurrence shelf currently exists in production.
+
+### Tubus
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Region | Source agreement | Proposed action |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Tubus Cavas | ABSENT / STRONG CORE / NUMERIC DISAGREEMENT | Rocky | Carbon Dioxide | DSN: 160-190 K; Canonn observed 160-196.25 K; BioScan: 160-197 K | DSN max 0.15 g; Canonn observed 0.04-0.15 g; BioScan max 0.152 g | Canonn/BioScan support empirical minimum near 0.003 atm | None | Scutum-Centaurus family including Odin's Hold / Galactic Centre | Body, atmosphere, volcanism and region strongly agree; upper numeric boundaries differ | Add provenance-backed regional rule as Partial; preserve empirical numeric refinements separately |
+| Tubus Compagibus | ABSENT / DISPUTED TEMPERATURE BOUNDARY | Rocky | Carbon Dioxide | DSN: 160-190 K; Canonn observed ~150.96-196.74 K; BioScan: 160-197 K | DSN max 0.15 g; Canonn observed to ~0.16 g; BioScan max 0.153 g | Canonn/BioScan support empirical minimum near 0.003 atm | None | Sagittarius-Carina family including Odin's Hold / Galactic Centre | Core identity and region agree; observed temperature/gravity extend beyond simplified baseline | Add strong regional/environmental path as Partial; do not encode disputed lower/upper boundary as exhaustive |
+| Tubus Conifer | ABSENT / DISPUTED TEMPERATURE BOUNDARY | Rocky | Carbon Dioxide | DSN: 160-190 K; Canonn observed ~150.96-196.10 K; BioScan: 160-197 K | DSN max 0.15 g; Canonn observed 0.04-0.15 g; BioScan max 0.153 g | Canonn/BioScan support empirical minimum near 0.003 atm | None | Perseus family including Ryker's Hope / Galactic Centre | Core identity and region agree; observed temperature extends below DSN summary | Add strong regional/environmental path as Partial; preserve boundary disagreement |
+| Tubus Rosarium | ABSENT / STRONG CORE / VOLCANISM NUANCE | Rocky | Ammonia | DSN: above 160 K; Canonn observed 160-176.67 K; BioScan: 160-177 K | DSN max 0.15 g; Canonn observed 0.04-0.16 g; BioScan max 0.153 g | Canonn/BioScan support empirical maximum near 0.0135 atm | Canonn reports low numbers with mainly particulate volcanism, suggesting tolerance rather than preference | No preference | Core body/atmosphere/temperature model broadly agrees; volcanism is tolerance nuance rather than a simple requirement | Add Ammonia/Rocky baseline as Partial; do not convert observed volcanic tolerance into mandatory volcanism |
+| Tubus Sororibus | ABSENT / STRONG MULTI-PATH BASELINE | HMC | Ammonia or Carbon Dioxide | DSN: 160-190 K; Canonn observed 160-194.61 K; BioScan splits Ammonia 160-177 K and CO2 160-195 K | DSN max 0.15 g; Canonn observed 0.05-0.15 g; BioScan max ~0.152 g | BioScan adds path-specific pressure refinement | Canonn calls volcanism insignificant; BioScan CO2 path uses None | No preference | Body and atmosphere paths strongly agree; path-specific numeric refinement differs | Represent separate Ammonia and CO2 paths as Partial; preserve empirical numeric/volcanism refinements by provenance |
+
+---
+
+## Batch 4 Architecture Findings
+
+### Tubus does not earn a new occurrence-condition type
+
+Every Tubus occurrence dimension found in the current research is already
+expressible by the ARGUS condition evaluator:
+
+- body class;
+- atmosphere;
+- temperature;
+- gravity;
+- pressure;
+- volcanism;
+- positive galactic region.
+
+The missing capability is specialist occurrence Knowledge.
+
+Do not create new architecture for this genus.
+
+### Tubus reinforces provenance-sensitive numeric boundaries
+
+The simplified DSN occurrence summary commonly uses:
+
+    160 K - 190 K
+    maximum gravity approximately 0.15 g
+
+Canonn's newer empirical observations include examples outside parts of that
+simplified temperature range and small differences around the gravity ceiling.
+
+The maintained empirical predictor also uses somewhat different numeric
+boundaries.
+
+ARGUS must not blend those into one falsely authoritative number.
+
+Where the broad biological path is well supported but an exact numeric boundary
+is disputed, keep the path Partial and preserve source provenance.
+
+### Tubus regional restrictions are strongly corroborated
+
+Three Tubus species have stable regional relationships across the current
+specialist cross-reference set:
+
+    Tubus Cavas
+        -> Scutum-Centaurus family
+
+    Tubus Compagibus
+        -> Sagittarius-Carina family
+
+    Tubus Conifer
+        -> Perseus family
+
+Tubus Rosarium and Tubus Sororibus currently have no represented regional
+preference.
+
+These requirements use the existing positive GalacticRegion condition shape.
+
+### Stellar class is a variant determinant, not occurrence truth
+
+Specialist Tubus material maps colour variants to stellar class.
+
+That does not establish a stellar-class requirement for Tubus occurrence.
+
+Operation CODEX is currently auditing occurrence eligibility.
+
+Do not add stellar context to Tubus occurrence rules merely because stellar
+class influences colour variation.
+
+Variant Knowledge is a separate future capability if earned.
+
+---
+
+## Batch 4 Completion State
+
+Tubus:
+
+**5 / 5 AUDITED**
+
+Batch total:
+
+**5 / 5 AUDITED**
+
+Cumulative audited original-Odyssey species:
+
+**44 / 90 AUDITED**
+
+Previously absent occurrence field:
+
+**44 / 44 AUDITED**
+
+This is a CODEX-01 milestone.
+
+Every species absent from the production occurrence catalogue at the audit
+start now has a research row.
+
+Production implementation remains unchanged.
+
+The remaining original-Odyssey audit work is the existing production field:
+
+    Bacterium   13
+    Fungoida     4
+    Osseus       6
+    Stratum      8
+    Tussock     15
+                --
+                46
+
+Those 46 existing rules must now be classified as:
+
+- REPRESENTED / COARSE;
+- REPRESENTED / STRONG;
+- DISPUTED / SPECIAL;
+
+before CODEX-01 can close.
+
+Do not assume existing representation means correct or exhaustive occurrence
+Knowledge.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
