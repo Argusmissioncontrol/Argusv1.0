@@ -2398,6 +2398,779 @@ Before CODEX-02 begins, the audit must still perform a cross-batch exit review:
 Only after that review should production condition-model changes begin.
 
 ---
+## CODEX-01 Cross-Batch Exit Review
+
+**CODEX-01 EXIT VERDICT: PASS**
+
+**CODEX-01: COMPLETE**
+
+This verdict closes the catalogue-and-source audit layer.
+
+It does not authorize speculative production expansion.
+
+It does not make Partial occurrence Knowledge Complete.
+
+It does not change the original Odyssey 90-species arithmetic.
+
+It does not begin CODEX-02 automatically.
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.
+
+---
+
+## Audit Scope Reconciliation
+
+The original Odyssey occurrence field audited by Operation CODEX remains:
+
+**90 / 90 original species audited**
+
+Of those:
+
+**46 / 46 existing production occurrence rules audited**
+
+and:
+
+**44 / 44 originally absent species audited**
+
+The original field therefore has:
+
+**0 original species remaining**
+
+Radicoida Unica is a newer current biological special case.
+
+It is audited separately below.
+
+It does not retroactively transform the original 90-species working baseline
+into an architectural constant.
+
+For current audit bookkeeping only:
+
+    original Odyssey field:
+        90
+
+    newer Radicoida special species:
+         1
+
+    current working species field:
+        91
+
+The number 91 is not an architectural constant.
+
+Future Frontier discoveries may change the relevant biological field.
+
+---
+
+## Radicoida Unica - Separate Current Species Audit
+
+Radicoida is already a distinct semantic genus in ARGUS research.
+
+Radicoida Unica is the currently known species requiring separate treatment
+from assumptions built around the original Odyssey occurrence field.
+
+| Species | Current production occurrence state | Strong current occurrence evidence | Classification | CODEX action |
+| --- | --- | --- | --- | --- |
+| Radicoida Unica | No normal production occurrence rule. | Official Frontier reporting describes Radicoida Unica as found exclusively within HIP 87621. Canonn independently records Radicoida as currently containing one known species and reports Unica only within HIP 87621. Canonn also records body/environment observations from four known bodies but explicitly cautions that those observations may not represent the organism's general growing conditions. | SPECIAL / CURRENT / EXACT-SYSTEM RESTRICTION / GENERAL ENVIRONMENTAL BOUNDS UNKNOWN | Preserve HIP 87621 system scope as strong specialist Knowledge. Do not promote the observed four-body temperature, gravity, pressure, atmosphere, body-class or volcanism extrema into universal occurrence bounds. CODEX-02 may establish only the minimal system-scope evidence/condition model that this case actually requires. CODEX-04 may later add the missing occurrence record once the earned model exists. |
+
+### Radicoida provenance
+
+Official source:
+
+    Frontier Developments
+    GalNet:
+    Radicoida Unica Begins Blooming as New Research Initiative Announced
+    02 April 3312
+
+    https://www.elitedangerous.com/news/galnet/radicoida-unica-begins-blooming-new-research-initiative-announced
+
+The official source describes Radicoida Unica as exclusive to HIP 87621.
+
+Specialist cross-reference:
+
+    Canonn Research
+    Radicoida
+    initial research dated 16 November 3311
+    later updated with 3312 reproductive-phase observations
+
+    https://canonn.science/codex/radicoida/
+
+Canonn records one currently known Radicoida species and reports Unica only
+within HIP 87621.
+
+Canonn also records the known bodies as including High Metal Content and Rocky
+worlds with hot thin Carbon Dioxide atmospheres and a range of temperature,
+gravity, pressure and volcanism observations.
+
+Those environmental observations come from only four known bodies in one
+system.
+
+Canonn explicitly cautions that they may not accurately describe the species'
+general growing conditions.
+
+Therefore ARGUS must preserve:
+
+    exact-system occurrence evidence:
+        STRONG
+
+while preserving:
+
+    universal Radicoida body-class eligibility:
+        UNKNOWN
+
+    universal Radicoida atmosphere eligibility:
+        UNKNOWN
+
+    universal Radicoida temperature bounds:
+        UNKNOWN
+
+    universal Radicoida gravity bounds:
+        UNKNOWN
+
+    universal Radicoida pressure bounds:
+        UNKNOWN
+
+    universal Radicoida volcanism requirements:
+        UNKNOWN
+
+### Radicoida exact-system restriction is concretely earned
+
+Radicoida Unica supplies a concrete occurrence rule requiring system identity.
+
+The occurrence question is not merely:
+
+    does this body environment look compatible?
+
+It also includes:
+
+    is this body in HIP 87621?
+
+That requirement is supported directly by official Frontier reporting and
+independently by specialist research.
+
+This earns exact-system scope as a CODEX-02 condition/evidence requirement.
+
+It does not pre-decide its implementation.
+
+CODEX-02 must inspect existing State, Knowledge and occurrence-context ownership
+before deciding whether the minimal implementation is:
+
+- a condition over existing authoritative system identity;
+- an extension to occurrence context;
+- a specialist Knowledge field;
+- or another smaller representation already justified by repository evidence.
+
+Do not introduce a generic location framework merely because one exact-system
+case exists.
+
+### Radicoida colony-separation distance remains Unknown
+
+Occurrence eligibility and genetic-sample separation distance are different
+facts.
+
+The current ARGUS TODO deliberately preserves Radicoida separation distance as
+Unknown unless authoritative or sufficiently strong newer evidence establishes
+it.
+
+This audit does not manufacture a separation number.
+
+The rule remains:
+
+    Unknown
+        >
+    invented precision
+
+---
+
+## Consolidated Existing Occurrence Capability
+
+Before CODEX-02, the existing ARGUS occurrence evaluator already owns condition
+shapes for:
+
+- allowed atmosphere type;
+- body class;
+- minimum temperature;
+- maximum temperature;
+- minimum gravity;
+- maximum gravity;
+- minimum pressure;
+- maximum pressure;
+- volcanism:
+  - None;
+  - Any;
+  - ContainsAny;
+- minimum atmospheric component percentage;
+- positive GalacticRegion identity;
+- multiple conditions combined as AND;
+- alternative condition paths combined as OR;
+- MissingFacts / Indeterminate behaviour.
+
+Those existing mechanisms remain useful.
+
+A large majority of the audit refinements fit those existing shapes.
+
+The audit therefore does not justify replacing the evaluator with a broader
+generic rule engine.
+
+---
+
+## Consolidated Earned CODEX-02 Requirements
+
+CODEX-01 has identified six occurrence/evidence needs that are not safely
+covered by the current production model.
+
+Each has at least one concrete species rule that earns investigation.
+
+### 1. Excluded atmosphere type
+
+Primary concrete earners:
+
+    Fumerola Aquatis
+    Fumerola Carbosis
+    Fumerola Extremus
+    Fumerola Nitris
+
+The Fumerola field repeatedly uses:
+
+    any supported atmosphere
+        except Helium
+
+This cannot be represented faithfully by only a positive allowed-atmosphere
+list without either enumeration or negative semantics.
+
+CODEX-02 may investigate a minimal excluded-atmosphere condition.
+
+### 2. Excluded galactic region
+
+Initial concrete earners include:
+
+    Aleoida Spica
+    Frutexa Flabellum
+
+Independent corroboration later appears across:
+
+    Osseus Fractus
+    Osseus Pellebantus
+    Stratum Limaxus
+    Stratum Frigus
+    multiple Tussock species
+
+The audit therefore establishes negative regional Knowledge as a recurring
+occurrence concept rather than a one-species curiosity.
+
+CODEX-02 may investigate a minimal excluded-region condition.
+
+### 3. Parent-star / orbital relationship
+
+Concrete earner:
+
+    Clypeus Speculumi
+
+Specialist sources describe Speculumi using distance from the relevant parent
+star.
+
+The reported numerical threshold is disputed.
+
+More importantly, the correct referent cannot safely be assumed to be
+journal DistanceFromArrivalLS.
+
+For planets or moons associated with secondary stars, distance from system
+arrival and distance from biological parent star are not necessarily the same
+fact.
+
+CODEX-02 must investigate authoritative hierarchy/orbital evidence before
+choosing a field or calculation.
+
+No specific journal property is pre-approved by CODEX-01.
+
+### 4. Stellar context
+
+Concrete earner:
+
+    Electricae Pluma
+
+Pluma occurrence research requires stellar-context reasoning beyond body-local
+environment facts.
+
+The exact qualifying stellar set remains disputed between specialist sources.
+
+CODEX-02 may investigate the minimal authoritative stellar World Knowledge
+required to express the supported relationship.
+
+Do not import a broad stellar taxonomy merely because one species requires
+bounded stellar context.
+
+### 5. Nebula proximity
+
+Concrete earner:
+
+    Electricae Radialem
+
+Radialem occurrence research includes proximity to a nebula.
+
+The audit does not possess a sufficiently defended universal numerical meaning
+for:
+
+    near a nebula
+
+CODEX-02 may investigate how ARGUS could represent authoritative nebula spatial
+Knowledge.
+
+It must not invent a radius.
+
+The occurrence condition remains unusable as a hard production rule until its
+spatial semantics are defensible.
+
+### 6. Exact-system scope
+
+Concrete earner:
+
+    Radicoida Unica
+
+Official Frontier evidence and specialist research independently restrict the
+currently known species to:
+
+    HIP 87621
+
+This is stronger than an empirical environmental correlation.
+
+It is a location-scope occurrence fact.
+
+CODEX-02 may investigate the smallest authoritative way to express a required
+system identity.
+
+---
+
+## Requirements That Do Not Need New Occurrence Primitives
+
+Several important audit findings are substantial Knowledge work but already fit
+existing evaluator shapes.
+
+These include:
+
+- additional allowed atmosphere paths;
+- additional body-class paths;
+- revised or disputed temperature bounds;
+- revised or disputed gravity bounds;
+- pressure refinements;
+- volcanism refinements using existing None / Any / ContainsAny semantics;
+- minimum atmospheric composition thresholds;
+- additional positive galactic regions;
+- alternative environmental paths.
+
+These belong primarily to CODEX-03 and CODEX-04 once CODEX-02 has supplied only
+the genuinely missing model capability.
+
+---
+
+## Explicitly Un-Earned Architecture
+
+CODEX-01 does not justify:
+
+- a generic biological rules scripting engine;
+- a generic Explorer framework;
+- a universal spatial-relation framework;
+- automatic import of community predictor code;
+- a universal stellar occurrence requirement;
+- a universal material occurrence requirement;
+- a wildcard rule for unnamed "other atmospheres";
+- universal temperature bounds derived from observed dataset extrema;
+- universal gravity bounds derived from observed dataset extrema;
+- automatic treatment of DistanceFromArrivalLS as parent-star distance;
+- an invented numeric nebula-proximity radius;
+- a new volcanism abstraction beyond the current mechanism;
+- converting all Partial occurrence rules to Complete;
+- making Mission Control authoritative game truth;
+- moving occurrence cognition into a generative model.
+
+The Gain Test remains active.
+
+Every CODEX-02 addition must solve one of the concrete earned requirements
+above.
+
+---
+
+## Consolidated Truth Canaries and Source Disagreements
+
+The following cases must remain visible during later implementation.
+
+### Clypeus Speculumi
+
+The parent-star distance threshold is disputed across specialist sources.
+
+The referent itself also matters.
+
+Do not flatten:
+
+    parent-star distance
+
+into:
+
+    DistanceFromArrivalLS
+
+without authoritative evidence.
+
+### Concha Aureolas
+
+Specialist source material contains an ammonia-versus-nitrogen occurrence
+conflict.
+
+Preserve the disagreement.
+
+### Concha Labiata
+
+Temperature ranges disagree between specialist sources.
+
+Do not average them into invented precision.
+
+### Electricae Pluma
+
+The qualifying stellar-context set differs between specialist models.
+
+Stellar context is earned.
+
+One universal star list is not yet earned.
+
+### Electricae Radialem
+
+Nebula proximity is supported conceptually.
+
+A universal numerical definition of "near" is not established.
+
+### Fumerola Extremus
+
+Volcanism/body-path descriptions disagree materially between specialist
+sources.
+
+Preserve separate provenance.
+
+### Recepta
+
+Specialist sources disagree over primary Sulphur Dioxide occurrence versus
+other primary atmospheres with Sulphur Dioxide composition relationships.
+
+Do not collapse primary atmosphere and atmospheric composition into one fact.
+
+### Bacterium Tela
+
+Specialist evidence conflicts over whether qualifying volcanism is mandatory.
+
+Tela remains a direct truth canary.
+
+### Fungoida Gelata
+
+Specialist evidence disagrees over volcanism significance.
+
+Do not silently pick one model.
+
+### Osseus Fractus and Pellebantus
+
+Deep Space Network contains internal summary-versus-detail temperature
+differences for both species.
+
+The absence of narrow production temperature rules remains defensible until
+the source conflict is resolved.
+
+### Stratum temperature cases
+
+Empirical observations conflict with conservative source thresholds for
+species including:
+
+    Paleas
+    Laminamus
+    Cucumisis
+    Tectonicas
+
+Especially extreme observations require re-verification rather than automatic
+production changes.
+
+### Tussock temperature cases
+
+Major and minor disagreements include:
+
+    Ventusa
+    Ignis
+    Caputus
+    Albata
+    Triticum
+    Pennatis
+    Propagito
+
+The strength of disagreement differs by species.
+
+Do not treat every outlier as equally authoritative.
+
+### Gravity around the 0.27 g boundary
+
+Several community observations appear around approximately 0.28 g where
+specialist occurrence summaries use a 0.27 g ceiling.
+
+This occurs across more than one genus.
+
+The audit therefore treats the numeric boundary as provenance-sensitive.
+
+Do not simply replace 0.27 with the largest observed number.
+
+---
+
+## Strong Findings Versus Provisional Leads
+
+### Strong enough to carry into CODEX-02
+
+The following model needs have concrete recurring evidence:
+
+- excluded atmosphere semantics;
+- excluded galactic-region semantics;
+- parent-star/orbital relationship reasoning;
+- stellar-context Knowledge;
+- nebula-proximity Knowledge;
+- exact-system scope.
+
+"Strong enough to carry into CODEX-02" means:
+
+    investigate and implement only if the repository confirms a minimal
+    necessary representation
+
+It does not mean:
+
+    every proposed class, field or interface is already approved
+
+### Strong enough for later rule refinement
+
+Examples include:
+
+- named additional body-class paths repeatedly observed and source-supported;
+- named additional atmosphere paths with explicit provenance;
+- existing positive regional conditions receiving independent corroboration;
+- existing atmospheric-composition support validated by Recepta research.
+
+These belong primarily to CODEX-03 or CODEX-04.
+
+### Provisional empirical leads
+
+These remain research evidence rather than production truth:
+
+- isolated dataset minima or maxima;
+- very-low-count temperature outliers;
+- approximate gravity edges;
+- tentative regional language such as "probably";
+- unnamed residual "other atmosphere" buckets;
+- unverified body-data anomalies;
+- colour-variant determinant relationships;
+- unresolved numerical nebula proximity;
+- unresolved Speculumi threshold;
+- Radicoida four-body environmental extrema.
+
+Unknown remains a valid result.
+
+---
+
+## Variant Determinants Remain Separate
+
+Multiple genera use relationships such as:
+
+- stellar class;
+- planetary material;
+
+to determine organism colour or variant appearance.
+
+Those facts do not automatically establish occurrence eligibility.
+
+ARGUS must preserve:
+
+    environmental occurrence prediction
+        !=
+    DSS genus confirmation
+        !=
+    ScanOrganic species confirmation
+        !=
+    colour / variant determination
+
+A stellar or material variant relationship does not become an occurrence rule
+without independent occurrence evidence.
+
+---
+
+## Evidence Authority Remains Layered
+
+The completed audit preserves distinct evidence roles.
+
+### Frontier observation
+
+Live or historical Frontier journal evidence may establish what the Commander
+actually observed.
+
+That is not interchangeable with specialist occurrence Knowledge.
+
+### Specialist occurrence Knowledge
+
+Curated community research may describe occurrence conditions and uncertainty.
+
+That is predictive Knowledge.
+
+It is not a live observation that an organism is present on the current body.
+
+### Environmental prediction
+
+ARGUS may evaluate body/environment facts against specialist Knowledge.
+
+A positive prediction means:
+
+    candidate supported by known conditions
+
+It does not mean:
+
+    organism confirmed present
+
+### DSS narrowing
+
+DSS genus confirmation may narrow candidate interpretation.
+
+It must not manufacture environmental eligibility.
+
+### ScanOrganic species confirmation
+
+A genuine ScanOrganic species observation is authoritative confirmation of the
+observed organism.
+
+Later prediction logic must not contradict confirmed Frontier observation merely
+because a Partial community rule failed.
+
+---
+
+## Partial Coverage Remains Deliberate
+
+Every current production occurrence rule remains Partial.
+
+That is not unfinished bookkeeping to be erased casually.
+
+It encodes an epistemic boundary.
+
+For a Partial rule:
+
+    represented path matched
+        ->
+    positive specialist support
+
+but:
+
+    represented path not matched
+        -/->
+    biological impossibility
+
+This distinction must survive CODEX-02, CODEX-03 and CODEX-04.
+
+Complete genus coverage may only be claimed when evidence actually earns it.
+
+---
+
+## CODEX-01 Exit Criteria Verdict
+
+| Criterion | Verdict | Evidence |
+| --- | --- | --- |
+| 1 | PASS | All 90 original Odyssey species have species-level audit coverage, and the newer currently relevant Radicoida Unica now has a separate species matrix row without corrupting the original-90 arithmetic. |
+| 2 | PASS | All five existing production occurrence shelves have been audited: Bacterium 13, Fungoida 4, Osseus 6, Stratum 8 and Tussock 15, totalling 46 / 46 represented production rules. |
+| 3 | PASS | The originally absent genera/species field was enumerated and researched, reaching 44 / 44 originally absent species. Radicoida is separately enumerated as a newer special genus/species. |
+| 4 | PASS | Each research batch records source provenance and explicitly distinguishes Frontier evidence, specialist research and empirical cross-reference material. |
+| 5 | PASS | Known source disagreements and truth canaries are recorded rather than silently reconciled, including Speculumi, Concha, Electricae, Fumerola, Recepta, Tela, Gelata, Osseus temperature cases, Stratum cases and Tussock cases. |
+| 6 | PASS | Every occurrence/evidence dimension required by the currently audited field has been identified: existing body-local dimensions plus excluded atmosphere, excluded region, parent-star/orbital relationship, stellar context, nebula proximity and exact-system scope. |
+| 7 | PASS | Every proposed CODEX-02 model/evidence extension has at least one concrete species rule that earns it; recurring gaps have independent corroboration where available. |
+| 8 | PASS | CODEX-01 changed research documentation only. Production occurrence architecture and production occurrence rules were not expanded during the audit. |
+
+**EXIT CRITERIA PASSED: 8 / 8**
+
+---
+
+## CODEX-01 Closure Declaration
+
+**CODEX-01: COMPLETE**
+
+The catalogue-and-source audit has completed its owned responsibility.
+
+Its durable result is not:
+
+    a finished biological predictor
+
+Its durable result is:
+
+    a provenance-aware map of what ARGUS knows,
+    what ARGUS does not know,
+    where existing occurrence Knowledge is incomplete,
+    where sources disagree,
+    and exactly which missing evidence/condition dimensions have earned
+    architectural investigation
+
+No production rule has become authoritative merely because it appears in a
+community dataset.
+
+No model gap has been filled speculatively.
+
+No unresolved source conflict has been silently normalized.
+
+The next strategic slice is:
+
+    CODEX-02
+        =
+    Earned Evidence / Condition Model Extensions
+
+CODEX-02 may address only the minimal model/evidence gaps established by this
+audit.
+
+It must not begin by rewriting the 46 represented rules.
+
+That remains CODEX-03.
+
+It must not begin by populating all missing species.
+
+That remains CODEX-04.
+
+---
+
+## CODEX-02 Entry Contract
+
+Before changing production code, CODEX-02 must inspect current repository
+ownership and determine the smallest correct representation for each earned
+need.
+
+The allowed investigation field is:
+
+1. excluded atmosphere semantics;
+2. excluded galactic-region semantics;
+3. parent-star / orbital relationship evidence;
+4. stellar-context Knowledge;
+5. nebula-proximity Knowledge;
+6. exact-system scope.
+
+This list identifies earned needs.
+
+It does not pre-approve six new classes or six new abstractions.
+
+Some needs may reuse existing authoritative State or Knowledge.
+
+Some may require a small extension.
+
+Some may remain deferred if the available evidence cannot support correct
+semantics.
+
+For each proposed change apply the Gain Test:
+
+    meaningful capability
+        or
+    clearer ownership
+        or
+    stronger reliability
+        or
+    reduced ambiguity
+
+must exceed its added complexity.
+
+Production code begins only after that repository-level review.
+
+---
 # CODEX-01 Exit Criteria
 
 CODEX-01 is complete only when:
