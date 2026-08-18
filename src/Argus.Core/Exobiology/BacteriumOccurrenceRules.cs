@@ -78,6 +78,53 @@ internal static class BacteriumOccurrenceRules
                         "carbon",
                         "methane"
                     }
+            },
+
+            // CODEX-03:
+            //
+            // BioScan v2.9.1 represents an Argon Scopulum path on
+            // Icy / Rocky-Ice bodies with carbon-dioxide or methane
+            // volcanism.
+            //
+            // Current Canonn population research independently reports
+            // Argon occurrence, the same body family and the same
+            // volcanic relationship.
+            //
+            // Empirical numeric extrema remain unpromoted.
+
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Argon"
+                    },
+
+                PlanetClasses =
+                    new[]
+                    {
+                        "Icy body",
+                        "Rocky ice body"
+                    },
+
+                VolcanismRequirement =
+                    ExobiologyVolcanismRequirement.ContainsAny,
+
+                VolcanismContainsAny =
+                    new[]
+                    {
+                        "carbon dioxide",
+                        "methane"
+                    },
+
+                ProvenanceSource =
+                    "EDMC-BioScan + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "BioScan v2.9.1; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "BioScan and Canonn independently support Argon Scopulum on Icy/Rocky-Ice bodies with carbon-dioxide or methane volcanism. Empirical numeric bounds remain unpromoted."
             }),
 
         AtmosphereRule(
