@@ -36,7 +36,30 @@ internal static class StratumOccurrenceRules
                     Rocky(),
 
                 SurfaceTemperatureK =
-                    Between165And190()
+                    Between165And190(),
+
+                // Canonn Research reports positive Orion-Cygnus-family
+                // support including Odin's Hold and Galactic Centre.
+                //
+                // Coverage remains Partial: a different known region is
+                // unsupported by this represented path, not impossible.
+
+                GalacticRegionIds =
+                    new[]
+                    {
+                        1,  // Galactic Centre
+                        4,  // Odin's Hold
+                        16  // Orion-Cygnus Arm
+                    },
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "DSN owns the represented Rocky/atmosphere/165-190 K core; Canonn adds bounded positive support for Orion-Cygnus Arm, Odin's Hold and Galactic Centre. Coverage remains Partial."
             }),
 
         Rule(
