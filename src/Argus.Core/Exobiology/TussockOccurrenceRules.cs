@@ -209,9 +209,75 @@ internal static class TussockOccurrenceRules
             "$Codex_Ent_Tussocks_14",
             "Tussock Virgam",
             ExobiologyOccurrenceConfidence.SpecialistReference,
-            RockyAtmosphere(
-                "Water",
-                "WaterRich")),
+
+            // Preserve the existing conservative DSN Rocky path.
+            //
+            // Canonn's absence of Water-rich observations does not
+            // invalidate the source-backed Water-rich branch.
+
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Water",
+                        "WaterRich"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceGravityG =
+                    BelowMaximumGravity(),
+
+                ProvenanceSource =
+                    "Deep Space Network",
+
+                ProvenanceVersionOrDate =
+                    "researched 2026-08-12",
+
+                ProvenanceNotes =
+                    "Preserves the existing conservative Rocky/Water-family/below-0.27-g specialist path. Canonn's recorded absence of Water-rich Virgam does not invalidate the DSN Water-rich branch."
+            },
+
+            // Canonn records a substantial High Metal Content population
+            // in Water atmospheres at very low gravity.
+            //
+            // This path deliberately keeps only the conservative
+            // intersection with the existing DSN <0.27-g specialist
+            // ceiling. It does not claim higher-gravity HMC Virgam is
+            // impossible; coverage remains Partial.
+            //
+            // Water-rich is not copied onto this HMC path because the
+            // empirical evidence cited for the body-class refinement is
+            // specifically Water.
+
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Water"
+                    },
+
+                PlanetClasses =
+                    new[]
+                    {
+                        "High metal content body"
+                    },
+
+                SurfaceGravityG =
+                    BelowMaximumGravity(),
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "Canonn records substantial High Metal Content Virgam occurrence in Water atmospheres at very low gravity. This represented path conservatively intersects that body/atmosphere evidence with the existing DSN below-0.27-g specialist ceiling. It does not resolve genus-wide gravity disagreement or claim higher-gravity HMC occurrence impossible. Coverage remains Partial."
+            }),
 
         Rule(
             "$Codex_Ent_Tussocks_15",
