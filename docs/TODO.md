@@ -26,16 +26,16 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`b7713f7`
+`7e1ff32`
 
-`feat: add sourced Osseus Perseus exclusions`
+`feat: add sourced Cucumisis regional occurrence support`
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
 Core regression:
 
-**889 / 889 GREEN / GIG**
+**914 / 914 GREEN / GIG**
 Complete Windows solution build:
 
 **GREEN / GIG**
@@ -1271,7 +1271,7 @@ Missing-species population remains CODEX-04.
 
 Status:
 
-**ACTIVE / BACTERIUM + FUNGOIDA + OSSEUS SHELVES COMPLETE / STRATUM NEXT**
+**ACTIVE / BACTERIUM + FUNGOIDA + OSSEUS + STRATUM SHELVES COMPLETE / TUSSOCK NEXT**
 
 Bacterium shelf closure:
 
@@ -1350,6 +1350,49 @@ Production checkpoint:
 
 - Fractus / Pellebantus exclusions:
   `b7713f7 - feat: add sourced Osseus Perseus exclusions`.
+Stratum shelf closure:
+
+- **8 / 8** represented Stratum rules reconciled;
+- all remain `Partial`;
+- Excutitus gained sourced Galactic Centre / Odin's Hold /
+  Orion-Cygnus positive regional support;
+- Frigus gained sourced Ryker's Hope / Perseus Arm positive support and a
+  Galactic Centre exclusion;
+- Limaxus gained sourced Inner + Outer Scutum-Centaurus positive support and
+  Galactic Centre / Odin's Hold exclusions;
+- Cucumisis gained sourced Galactic Centre / Odin's Hold /
+  Sagittarius-Carina positive support while preserving its greater-than-190 K
+  DSN path;
+- Paleas, Laminamus, Cucumisis and Tectonicas temperature disagreements remain
+  explicit rather than being normalized to empirical extrema;
+- Laminamus's qualified regional hypothesis was not promoted into hard
+  production Knowledge;
+- Tectonicas's anonymous "other atmospheres" category was not converted into a
+  wildcard;
+- Araneamus required no production refinement;
+- empirical Stratum gravity observations were not converted into universal
+  biological limits;
+- stellar-class variant relationships remain separate from occurrence
+  eligibility;
+- Stratum required no new occurrence evaluator primitive;
+- warning cleanup for the regional test slices was sealed separately;
+- Stratum regression: **32 / 32 GREEN / GIG**;
+- Core regression: **914 / 914 GREEN / GIG**;
+- compiler warnings: **0**;
+- complete Windows solution: **GREEN / GIG**.
+
+Production checkpoints:
+
+- Excutitus:
+  `fd847ba - feat: add sourced Excutitus regional occurrence support`;
+- Frigus:
+  `0810d0e - feat: add sourced Frigus regional occurrence support`;
+- regional test nullability cleanup:
+  `0ebaf85 - test: remove stratum regional nullability warnings`;
+- Limaxus:
+  `3a0cd5e - feat: add sourced Limaxus regional occurrence support`;
+- Cucumisis:
+  `7e1ff32 - feat: add sourced Cucumisis regional occurrence support`.
 CODEX-03 owns provenance-aware refinement of the 46 currently represented
 occurrence rules.
 
@@ -1359,10 +1402,10 @@ Representation does not prove completeness or universal correctness.
 
 Exact next action:
 
-**Perform a read-only rule-to-audit reconciliation of the Stratum shelf before
-changing Stratum production code.**
+**Perform a read-only rule-to-audit reconciliation of the Tussock shelf before
+changing Tussock production code.**
 
-For each represented Stratum rule:
+For each represented Tussock rule:
 
 1. inspect the exact production condition path;
 2. map it to the corresponding CODEX audit row and source disagreement notes;

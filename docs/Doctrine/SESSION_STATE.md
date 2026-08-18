@@ -29,16 +29,16 @@ Branch:
 
 Latest CODEX-03 production implementation checkpoint:
 
-`b7713f7`
+`7e1ff32`
 
 Commit:
 
-`feat: add sourced Osseus Perseus exclusions`
+`feat: add sourced Cucumisis regional occurrence support`
 
-CODEX-03 has completed and verified the Bacterium, Fungoida and Osseus
+CODEX-03 has completed and verified the Bacterium, Fungoida, Osseus and Stratum
 existing-rule shelves.
 
-The documentation-only Osseus shelf closure commit containing this handover
+The documentation-only Stratum shelf closure commit containing this handover
 follows that implementation checkpoint.
 
 Its final Git hash cannot truthfully be embedded inside itself.
@@ -69,15 +69,18 @@ Complete Windows solution:
 
 Core regression:
 
-**889 / 889 GREEN / GIG**
+**914 / 914 GREEN / GIG**
 
-Focused CODEX-03 Osseus verification:
+Focused CODEX-03 Stratum verification:
 
-- **6 / 6** production Osseus species present;
-- sourced Fractus / Pellebantus Perseus exclusions: **6 / 6 GREEN / GIG**;
-- complete Osseus regression: **14 / 14 GREEN / GIG**.
-The complete Core suite and Windows solution are green at the Osseus
-CODEX-03 shelf-closure checkpoint.
+- **8 / 8** production Stratum species remain represented;
+- Excutitus regional refinement: **6 / 6 GREEN / GIG**;
+- Frigus regional refinement: **6 / 6 GREEN / GIG**;
+- Limaxus regional refinement: **7 / 7 GREEN / GIG**;
+- Cucumisis regional refinement: **6 / 6 GREEN / GIG**;
+- complete Stratum regression: **32 / 32 GREEN / GIG**;
+- forced test-project rebuild: **0 compiler warnings**;
+- complete Windows solution: **GREEN / GIG**.
 ---
 
 # Current Engineering State
@@ -94,7 +97,7 @@ Current operation state:
         COMPLETE
 
     CODEX-03:
-        ACTIVE / BACTERIUM + FUNGOIDA + OSSEUS SHELVES COMPLETE / STRATUM NEXT
+        ACTIVE / BACTERIUM + FUNGOIDA + OSSEUS + STRATUM SHELVES COMPLETE / TUSSOCK NEXT
 
     CODEX-04:
         PLANNED AFTER CODEX-03
@@ -284,52 +287,71 @@ Completed represented shelves:
 
 - Bacterium: **13 / 13** reconciled;
 - Fungoida: **4 / 4** reconciled;
-- Osseus: **6 / 6** reconciled.
+- Osseus: **6 / 6** reconciled;
+- Stratum: **8 / 8** reconciled.
 
-The Osseus shelf is complete:
+The Stratum shelf is complete:
 
-- all six represented Osseus rules remain `Partial`;
-- Fractus retained its conservative Carbon-Dioxide / Rocky-or-HMC / gravity
-  core and gained a sourced `NOT Perseus Arm` excluded-region condition;
-- Pellebantus retained the same conservative environmental core and gained the
-  same sourced `NOT Perseus Arm` excluded-region condition;
-- Fractus and Pellebantus still intentionally contain no narrow temperature
-  condition because the specialist source contains internal summary-versus-
-  detail disagreement;
-- Discus retains the conservative Water / Water-rich Rocky-or-HMC baseline;
-- broader Discus atmosphere/body observations remain research evidence rather
-  than an unexplained wildcard or flattened universal production path;
-- Spiralis retains its direct Planet-A field corroboration and conservative
-  represented gravity ceiling;
-- Pumice retains its broad source-backed atmosphere/body path;
-- the empirical approximately-0.28 g Spiralis/Pumice observations were not
-  promoted into replacement universal gravity limits;
-- Cornibus retains its existing positive Perseus-family regional support and
-  represented 180-195 K path;
-- Osseus earned no new occurrence evaluator primitive;
-- complete Osseus regression is **14 / 14 GREEN / GIG**;
-- complete Core regression is **889 / 889 GREEN / GIG**;
+- all eight represented Stratum occurrence rules remain `Partial`;
+- Excutitus retained its Rocky / CO2-family / SO2 / 165-190 K environmental
+  core and gained sourced positive regional support for Galactic Centre,
+  Odin's Hold and Orion-Cygnus Arm;
+- Frigus retained its Rocky / CO2-family / SO2 / greater-than-190 K
+  environmental core and gained sourced positive support for Ryker's Hope and
+  Perseus Arm plus an explicit Galactic Centre exclusion;
+- Limaxus retained its 165-190 K environmental core and gained positive support
+  for the canonical Inner and Outer Scutum-Centaurus regions plus exclusions
+  for Galactic Centre and Odin's Hold;
+- Cucumisis retained its greater-than-190 K environmental core and gained
+  sourced positive support for Galactic Centre, Odin's Hold and
+  Sagittarius-Carina Arm;
+- the empirical 174.78 K Cucumisis observation remains disagreement evidence
+  and was not promoted into production;
+- Paleas retains its source-backed greater-than-165 K FieldCorroborated path;
+  the sub-165 K empirical observation remains unresolved;
+- Laminamus remains conservative: its extreme low-temperature observation and
+  qualified "probably Sagittarius-Carina" regional evidence were not promoted
+  into hard production conditions;
+- Araneamus remains unchanged because its represented path is strongly
+  corroborated and no further condition is presently earned;
+- Tectonicas retains its conservative HMC / named-atmosphere /
+  greater-than-165 K path; its extreme low-temperature observation remains
+  unresolved and the anonymous "other atmospheres" dataset bucket did not
+  become a wildcard;
+- empirical Stratum gravity extrema were not promoted into a universal gravity
+  law;
+- stellar-class variant relationships were not converted into occurrence
+  eligibility;
+- Stratum earned no new occurrence evaluator primitive;
+- complete Stratum regression is **32 / 32 GREEN / GIG**;
+- complete Core regression is **914 / 914 GREEN / GIG**;
+- forced test-project rebuild is **0 compiler warnings**;
 - complete Windows solution is **GREEN / GIG**.
 
 The next engineering task is:
 
-**Perform a read-only CODEX-03 reconciliation of the eight represented Stratum
-production rules against the completed specialist audit.**
+**Perform a read-only CODEX-03 reconciliation of the fifteen represented
+Tussock production rules against the completed specialist audit.**
 
-For each represented Stratum rule:
+For each represented Tussock rule:
 
 1. inspect the exact current production condition path;
 2. map it to the corresponding CODEX audit row and provenance;
-3. classify it as keep, refinement candidate, or disputed;
+3. classify it as keep, provenance-backed refinement candidate, or disputed;
 4. preserve `Partial` semantics;
-5. preserve source disagreements instead of selecting convenient numeric bounds;
-6. identify whether existing condition shapes already express any earned
-   refinement;
-7. only then begin the smallest defensible test-first production checkpoint.
+5. separate body-class, region, temperature and gravity evidence rather than
+   flattening them into one apparently certain rule;
+6. preserve empirical extrema as observations unless their semantics are
+   independently strong enough for production;
+7. identify the smallest defensible test-first production checkpoint only after
+   the whole fifteen-rule shelf has been reconciled.
 
-The specialist audit already records multiple Stratum temperature disagreements.
+Capillum is the strongest documented Tussock body-class canary because current
+production is Rocky-only while the specialist population is dominated by
+Rocky-Ice.
 
-Do not silently normalize those disagreements into one definitive boundary.
+That does not authorize skipping the other fourteen rules or copying empirical
+population proportions directly into production.
 
 Do not begin CODEX-04 missing-species population.
 

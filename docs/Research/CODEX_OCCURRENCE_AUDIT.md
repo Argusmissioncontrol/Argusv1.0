@@ -3777,14 +3777,202 @@ Production checkpoint:
     b7713f7
         feat: add sourced Osseus Perseus exclusions
 
-The next CODEX-03 shelf is Stratum.
+### CODEX-03 Stratum Shelf Closure
 
-Begin with a read-only comparison of the eight represented Stratum production
+The represented Stratum shelf has now completed its CODEX-03 reconciliation.
+
+Verified production state:
+
+- **8 / 8** Stratum species remain represented;
+- all eight Stratum occurrence records remain `Partial`;
+- conservative source-backed environmental baselines were preserved;
+- no new occurrence evaluator primitive was required.
+
+Production refinements accepted during the shelf:
+
+#### Stratum Excutitus
+
+The represented:
+
+    Rocky
+    +
+    Carbon Dioxide / Carbon Dioxide-rich / Sulphur Dioxide
+    +
+    165-190 K
+
+environmental core was preserved.
+
+Added sourced positive regional support for:
+
+    Galactic Centre
+    Odin's Hold
+    Orion-Cygnus Arm
+
+Production checkpoint:
+
+    fd847ba
+        feat: add sourced Excutitus regional occurrence support
+
+#### Stratum Frigus
+
+The represented:
+
+    Rocky
+    +
+    Carbon Dioxide / Carbon Dioxide-rich / Sulphur Dioxide
+    +
+    >190 K
+
+environmental core was preserved.
+
+Added positive regional support for:
+
+    Ryker's Hope
+    Perseus Arm
+
+and explicit exclusion of:
+
+    Galactic Centre
+
+Production checkpoint:
+
+    0810d0e
+        feat: add sourced Frigus regional occurrence support
+
+#### Stratum Limaxus
+
+The represented 165-190 K environmental path was preserved.
+
+Canonn's broad Scutum-Centaurus wording was reconciled against ARGUS's
+authoritative Elite region vocabulary and established production precedent.
+
+Added positive support for:
+
+    Inner Scutum-Centaurus Arm
+    Outer Scutum-Centaurus Arm
+
+and exclusions for:
+
+    Galactic Centre
+    Odin's Hold
+
+Production checkpoint:
+
+    3a0cd5e
+        feat: add sourced Limaxus regional occurrence support
+
+#### Stratum Cucumisis
+
+The represented greater-than-190 K environmental path was preserved.
+
+Added positive regional support for:
+
+    Galactic Centre
+    Odin's Hold
+    Sagittarius-Carina Arm
+
+The empirical 174.78 K observation remains explicit disagreement evidence.
+
+It was not converted into a new production threshold.
+
+Production checkpoint:
+
+    7e1ff32
+        feat: add sourced Cucumisis regional occurrence support
+
+### Preserved Stratum Disagreements and Non-Changes
+
+#### Stratum Paleas
+
+The source-backed greater-than-165 K FieldCorroborated path was preserved.
+
+The empirical 158.67 K observation remains research evidence rather than a
+replacement universal threshold.
+
+#### Stratum Laminamus
+
+The conservative Rocky / Ammonia / greater-than-165 K path was preserved.
+
+The extreme low-temperature observation remains unresolved.
+
+The qualified regional wording:
+
+    probably Sagittarius-Carina
+
+was not promoted into a hard production condition.
+
+#### Stratum Araneamus
+
+No production refinement was accepted.
+
+The represented Rocky / Sulphur Dioxide / greater-than-165 K path remains
+strong source-backed Partial Knowledge.
+
+#### Stratum Tectonicas
+
+The conservative High Metal Content / named-atmosphere /
+greater-than-165 K path was preserved.
+
+The extreme low-temperature observation remains unresolved.
+
+The anonymous Canonn category:
+
+    Other Atmospheres
+
+was not converted into a wildcard production condition.
+
+Unknown outranks invention.
+
+### Other Stratum Evidence Boundaries
+
+Empirical gravity observations were not promoted into one universal biological
+gravity limit.
+
+Stellar-class variant relationships remain variant Knowledge rather than
+occurrence eligibility.
+
+Stratum therefore required Knowledge refinement, not a new occurrence engine.
+
+Test-hygiene checkpoint:
+
+    0ebaf85
+        test: remove stratum regional nullability warnings
+
+Shelf verification:
+
+- Stratum production species: **8 / 8**;
+- complete Stratum regression: **32 / 32 GREEN / GIG**;
+- complete Core regression: **914 / 914 GREEN / GIG**;
+- forced test-project rebuild: **0 compiler warnings**;
+- complete Windows solution: **GREEN / GIG**.
+
+Latest Stratum production checkpoint:
+
+    7e1ff32
+        feat: add sourced Cucumisis regional occurrence support
+
+The next CODEX-03 shelf is Tussock.
+
+Begin with a read-only comparison of all fifteen represented Tussock production
 rules against the completed specialist audit before changing production code.
 
-The existing audit already preserves multiple Stratum temperature disagreements.
+The audit already establishes several important Tussock truth canaries:
 
-Do not silently normalize those disagreements into one definitive boundary.
+- Rocky-only production coverage is demonstrably incomplete;
+- Capillum is the strongest body-class canary because recorded occurrence is
+  dominated by Rocky-Ice;
+- Pennatis and Propagito have missing or disputed less-than-195 K semantics;
+- Ventusa and Ignis contain major temperature disagreement;
+- Caputus, Albata and Triticum contain additional boundary disagreement;
+- multiple species corroborate positive and excluded regional Knowledge;
+- the represented 0.27 g boundary remains provenance-sensitive.
+
+Do not copy population proportions or dataset extrema directly into production.
+
+Do not assume Capillum is automatically the first implementation change merely
+because it is the clearest canary.
+
+Reconcile the whole fifteen-rule shelf first.
 
 CODEX-04 remains responsible for missing-species population.
 
