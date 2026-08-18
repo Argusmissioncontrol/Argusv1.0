@@ -13,7 +13,7 @@ It should tell a new Mission Control:
 - where the repository is;
 - what has actually been implemented;
 - what has been verified;
-- what is currently unfinished;
+- what remains unresolved;
 - what the exact immediate next step is.
 
 Historical development belongs in Git history and the appropriate specialist or
@@ -27,37 +27,26 @@ Branch:
 
 `feature/explorer-open-loop-continuity`
 
-Current repository checkpoint:
+Final CODEX-02 production implementation checkpoint:
 
-`86477829b93da3e39d0c2d9d69a7e68f2bbaa94a`
+`74815df`
 
 Commit:
 
-`docs: complete codex 01 audit`
+`feat: compose stellar relationship knowledge`
 
-CODEX-01 is complete and verified against all eight exit criteria.
+The documentation-only CODEX-02 closure commit containing this handover follows
+that implementation checkpoint.
 
-The completed audit covers:
+Its final Git hash cannot truthfully be embedded inside itself.
 
-- 90 / 90 original Odyssey species;
-- 46 / 46 existing production occurrence rules;
-- 44 / 44 species absent from production at audit start;
-- Radicoida Unica as a separate newer special case.
+At resume, verify current HEAD with:
 
-CODEX-01 made no production-code or production-architecture changes.
+`git log -1 --oneline --decorate`
 
-Latest production implementation checkpoint:
+No production code is changed by the continuity closure.
 
-`7b370d85dbd2965449d1c0bb61aa07296b8a97f0`
-
-Production implementation commit:
-
-`feat: resolve known-route guidance waypoint`
-
-Local HEAD and upstream were verified identical at the CODEX-01 completion
-checkpoint.
-
-The known root evidence files remain deliberately untracked:
+Known intentional untracked root evidence files remain:
 
 - `ARGUS_SOURCE_BUNDLE.txt`;
 - `argus-live-console.txt`;
@@ -78,293 +67,217 @@ Complete Windows solution:
 
 Core regression:
 
-**828 / 828 GREEN / GIG**
+**856 / 856 GREEN / GIG**
 
-Current BSR regression evidence:
+Focused CODEX-02 stellar integration at final implementation checkpoint:
 
-- BSR-07E1 semantic waypoint resolver: **6 / 6 GREEN / GIG**
-- BSR-07D authoritative arrival progression: **10 / 10 GREEN / GIG**
-- BSR-07C active guidance procedure: **7 / 7 GREEN / GIG**
-- BSR-07B historical route establishment: **8 / 8 GREEN / GIG**
-- BSR-06 Historical Backtrack Resolver: **12 / 12 GREEN / GIG**
+- briefing/runtime composition: **4 / 4 GREEN / GIG**;
+- all stellar relationship tests: **16 / 16 GREEN / GIG**.
 
-BSR-06 genuine Frontier traversal recovery and historical backtracking were
-previously live accepted.
+The complete Core suite and Windows solution were green after
+`StellarRelationshipKnowledge` runtime composition.
+
+An occasional generated WPF temporary-project warning has been observed during
+Windows builds.
+
+When the complete solution exits successfully, that warning is treated as
+generated build-artifact noise rather than an ARGUS capability failure.
 
 ---
 
 # Current Engineering State
 
-The Biological Sweep / Explorer continuity arc has established connected
-capability across Memory, World Knowledge, State, Understanding and bounded
-navigation assistance.
+Operation CODEX exists because BSR-08 comparative biological Judgement cannot
+be trusted while specialist occurrence coverage remains knowingly uneven.
 
-Implemented and verified capability includes:
+Current operation state:
 
-## BSR-01 - Biological Sweep Directive
+    CODEX-01:
+        COMPLETE
 
-ARGUS can establish and persist a bounded biological sweep.
+    CODEX-02:
+        COMPLETE
 
-Duplicate start is idempotent.
+    CODEX-03:
+        ACTIVE NEXT SLICE
 
-The original `StartedAtUtc` is preserved.
+    CODEX-04:
+        PLANNED AFTER CODEX-03
 
-## BSR-02 - Durable Sweep Candidate Capture
+    CODEX-05+:
+        later broad prediction, DSS narrowing and field verification
 
-Bodies with authoritative biological evidence observed during the active sweep
-can become durable sweep candidates.
+    BSR-08:
+        BLOCKED until catalogue-coverage bias is sufficiently removed
 
-Sweep Memory owns candidate membership only.
+CODEX-01 established the research/provenance audit.
 
-`BiologicalSurveyKnowledge` remains authoritative for biological truth.
-
-## BSR-03 - Most Biosignals
-
-ARGUS can compare retained sweep candidates by authoritative known biological
-signal count.
-
-Signal count is not represented as rarity, value, probability or best overall
-opportunity.
-
-## BSR-04 - Closest Biological Candidate
-
-ARGUS can compare retained candidates by known star-system geometric distance.
-
-System distance is not jump count, fuel cost or body-surface distance.
-
-## BSR-05 - Ship Jump Capability
-
-ARGUS retains current ordinary maximum jump capability from authoritative
-`Loadout.MaxJumpRange` evidence.
-
-Historical boost evidence does not become current boost capability.
-
-## BSR-06 - Shared Historical Travel / Backtracking
-
-ARGUS reconstructs historical star-system traversals from authoritative Frontier
-journal evidence.
-
-ARGUS can establish a conservative historical backtrack where:
-
-- the retained traversal sequence is contiguous;
-- the latest retained traversal terminates at the current system;
-- each required leg is supported by historical evidence;
-- current ordinary reported jump capability supports the leg.
-
-ARGUS does not invent reverse observations, graph stitching, alternate routes,
-fuel sufficiency or current boost capability.
-
-## BSR-07A - Guidance Understanding
-
-ARGUS understands the bounded representative meaning:
-
-`Take me back there.`
-
-The currently accepted meaning of `there` is deliberately narrow and may resolve
-the current unresolved ReturnLocation Memory.
-
-## BSR-07B - Historical Route Establishment
-
-ARGUS can establish whether the BSR-06 historical backtrack supports reaching
-the selected target.
-
-The guidance layer does not repair, reroute or search alternate paths.
-
-## BSR-07C - Active Guidance Procedure
-
-ARGUS can hold process-local progress through an established historical route.
-
-This procedure is not durable Memory and does not grant navigation authority.
-
-## BSR-07D - Authoritative Arrival Progression
-
-Fresh authoritative `FSDJump` evidence may advance the active procedure.
-
-Accepted progression rules include:
-
-- expected waypoint arrival advances;
-- final-target arrival completes;
-- unexpected arrival fails closed;
-- duplicate accepted arrival does not advance twice.
-
-## BSR-07E1 - Semantic Waypoint Resolution
-
-ARGUS can resolve the current next waypoint from stable SystemAddress identity
-and SystemPosition World Knowledge.
-
-This is semantic destination information.
-
-It is not clipboard state.
+CODEX-02 then investigated the six evidence/model needs earned by that audit and
+implemented only the smallest representations supported by repository and
+Frontier evidence.
 
 ---
 
-# BSR-07 Product-Flow Pivot
+# CODEX-02 Completed Capability
 
-The originally proposed default Commander experience was:
+## Excluded atmosphere semantics
 
-    establish historical waypoint
-        ->
-    copy waypoint
-        ->
-    Commander plots single leg
-        ->
-    jump
-        ->
-    repeat
+Implemented and regression protected.
 
-That workflow is no longer the preferred default experience.
+Occurrence conditions may now express explicitly excluded atmosphere types
+without enumerating every other atmosphere.
 
-It creates unnecessary Commander workload when Elite can already calculate and
-plot an ordinary route to a final destination.
+Missing authoritative atmosphere evidence remains Indeterminate.
 
-The accepted practical direction is now:
+Implementation checkpoint:
 
-    ARGUS identifies or resolves a useful final destination
-        ->
-    ARGUS owns stable semantic destination truth
-        ->
-    Presentation copies the final known system name once
-        ->
-    Commander manually opens Galaxy Map
-        ->
-    Commander pastes / selects the system
-        ->
-    Elite performs route plotting
+`4bafa2d`
 
-Historical waypoint-by-waypoint guidance remains implemented bounded capability.
+## Excluded galactic-region semantics
 
-It may still be meaningful for an explicit request such as:
+Implemented and regression protected.
 
-`Take me back the way we came.`
+Occurrence conditions may express explicitly excluded galactic regions.
 
-It is not the default product path.
+Galactic-region evidence is accepted only when it belongs to the same
+`SystemAddress` as the evaluated body.
 
-No further clipboard-per-waypoint implementation is currently justified.
+Partial occurrence coverage remains Partial.
 
-Clipboard remains Presentation only.
+Implementation checkpoint:
 
-Clipboard must never become:
+`603f9a0`
 
-- destination truth;
-- route truth;
-- procedure truth;
-- Commander intent;
-- navigation authority.
+## Exact-system occurrence scope
 
----
+Implemented and regression protected.
 
-# Exobiology Prediction Foundation
+Occurrence conditions may require an exact authoritative `SystemAddress`.
 
-ARGUS already owns a deterministic exobiology occurrence prediction foundation.
+The implementation reuses existing stable system identity.
 
-Authoritative body/environment evidence can support biological prediction before
-DSS.
+No generic location framework was introduced.
 
-Relevant environmental dimensions may include established facts such as:
+Implementation checkpoint:
 
-- body class;
-- atmosphere;
-- temperature;
-- gravity;
-- volcanism;
-- galactic region;
-- other proven occurrence conditions.
+`db2658d`
 
-The intended evidence progression is:
+## Stellar / parent relationship World Knowledge
 
-    FSS / body environment
-        ->
-    environmental occurrence prediction
-        ->
-    DSS genus evidence narrows the possibilities
-        ->
-    organic scan evidence establishes stronger biological identity
+Implemented and regression protected.
 
-DSS is not the origin of the prediction.
+`StellarRelationshipKnowledge` retains bounded Frontier `Scan` evidence for:
 
-DSS provides stronger genus evidence that can narrow an existing environmental
-prediction.
+- ordered `Parents` hierarchy;
+- body `SemiMajorAxis` when supplied;
+- stellar `StarType`;
+- stellar `Luminosity`;
+- stable `SystemAddress + BodyID` correlation.
+
+It can resolve the nearest explicitly represented stellar ancestor when the
+required Frontier evidence is actually known.
+
+It does not invent missing parents or missing stellar scans.
+
+It does not reinterpret `DistanceFromArrivalLS` as parent-star distance.
+
+Implementation checkpoints:
+
+- `c0e59ff` - factual World Knowledge owner;
+- `2b7bd38` - relationship hardening;
+- `74815df` - runtime composition and historical recovery.
+
+The Knowledge remains separate from Commander State, planetary
+`BodyEnvironmentKnowledge`, biological occurrence decisions and Judgement.
 
 ---
 
-# Current Exobiology Knowledge Gap
+# Frontier Warehouse Evidence
 
-The prediction engine exists.
+CODEX-02 used the Commander's genuine Elite Dangerous journal archive as the
+primary empirical warehouse for parent/stellar evidence.
 
-The specialist occurrence catalogue is intentionally incomplete.
+Read-only reconnaissance covered:
 
-This is now a concrete blocker for BSR-08 comparative biological-opportunity
-Judgement.
+- 105 journal files;
+- 3,266 `Scan` events;
+- 0 malformed matching lines.
 
-The key failure to prevent is knowledge-coverage bias.
+The latest-body relationship audit found:
 
-Example:
+- 1,946 unique planetary bodies;
+- 1,842 with an explicit stellar ancestor;
+- 1,834 referenced stellar scans resolved;
+- all 1,834 resolved stellar scans supplied `StarType`;
+- all 1,834 supplied `Luminosity`;
+- 702 bodies with immediate `Planet` parent;
+- 699 parent planets resolved;
+- all 699 resolved parent planets had `SemiMajorAxis`;
+- all 699 agreed with the moon's represented stellar ancestor;
+- 35 examples contained multiple represented stellar ancestors;
+- 8 stellar references could not be resolved from retained scan evidence;
+- 3 immediate planet parents could not be resolved.
 
-    Candidate A matches biology ARGUS has modelled extensively.
+Those incomplete cases are deliberate Unknown boundaries.
 
-    Candidate B matches biology whose occurrence paths ARGUS has not yet
-    represented.
-
-ARGUS must not rank Candidate A higher merely because ARGUS knows more about A.
-
-That would measure catalogue coverage rather than biological opportunity.
-
-Therefore the immediate prerequisite is completion of the earned specialist
-occurrence knowledge foundation.
-
-Unknown and Partial remain valid outcomes.
-
-Missing catalogue knowledge must never silently become biological impossibility.
-
-The occurrence engine is not considered broken.
-
-The active problem is specialist knowledge coverage.
+They are not permission to infer missing hierarchy.
 
 ---
 
-# Accepted Development Order
+# CODEX-02 Explicit Deferrals
 
-Current accepted order:
+CODEX-02 is complete without manufacturing unsupported biological semantics.
 
-    audit current occurrence catalogue
-        ->
-    complete provenance-backed Odyssey exobiology occurrence coverage
-        ->
-    regression-test FSS/environment-driven prediction broadly
-        ->
-    verify DSS genus evidence narrows prediction correctly
-        ->
-    BSR-08 comparative biological-opportunity Judgement
-        ->
-    Commander selects a candidate
-        ->
-    one-shot destination clipboard handoff
-        ->
-    Commander manually plots destination in Elite
+## Clypeus Speculumi
 
-Read-only `NavRoute` awareness remains later work.
+Authoritative parent/orbital evidence now has an ARGUS-owned factual home.
 
-When earned, NavRoute may allow ARGUS to observe and understand the route the
-Commander actually plotted.
+The biological parent-star distance rule remains unresolved.
 
-It must not become Galaxy Map automation or route-planning authority.
+The specialist threshold is disputed.
+
+`DistanceFromArrivalLS` must not be substituted for parent-star distance.
+
+No Speculumi hard occurrence condition was added.
+
+## Electricae Pluma
+
+Authoritative stellar context now has an ARGUS-owned factual home.
+
+The qualifying biological stellar set remains disputed between specialist
+sources.
+
+No universal Pluma star list was invented.
+
+## Electricae Radialem
+
+Nebula proximity remains a legitimate specialist concept.
+
+Available evidence does not establish a defensible universal numerical meaning
+for "near a nebula".
+
+No nebula radius, `NebulaKnowledge` owner or generic spatial framework was
+introduced merely to make the requirement look complete.
+
+Unknown outranks invention.
 
 ---
 
-# Explicitly Not Active
+# Architectural Result
 
-Do not currently implement:
+CODEX-02 did not replace the occurrence evaluator with a generic rules engine.
 
-- clipboard-per-waypoint as the default BSR-07 experience;
-- automatic Galaxy Map interaction;
-- keyboard or mouse simulation;
-- Elite input injection;
-- autonomous ship flight;
-- broad NavRoute integration;
-- a generic navigation framework;
-- statistically invented biological probabilities;
-- BSR-08 ranking over knowingly incomplete occurrence coverage;
-- durable guidance-procedure persistence without a concrete requirement.
+It did not collapse stellar facts into planetary environment Knowledge.
+
+It did not make Mission Control authoritative game truth.
+
+It did not give a generative model ownership of occurrence truth.
+
+It added complexity only where concrete capability and evidence earned it.
+
+Brain first.
+
+Model last.
 
 ---
 
@@ -372,57 +285,30 @@ Do not currently implement:
 
 The next engineering task is:
 
-**Begin CODEX-02 with repository-level reconnaissance of the six evidence /
-condition-model needs earned by CODEX-01.**
+**Begin CODEX-03 with a read-only reconciliation of the 46 existing represented
+production occurrence rules against the completed specialist audit.**
 
-CODEX-01 is complete.
+Start with the Bacterium shelf.
 
-Do not begin by rewriting occurrence rules or populating missing species.
+For each represented Bacterium rule:
 
-The six earned CODEX-02 investigation needs are:
+1. locate the exact current production condition path;
+2. locate its corresponding CODEX audit row and provenance;
+3. classify the rule as:
+   - keep as currently represented;
+   - provenance-backed refinement candidate;
+   - disputed / preserve without change;
+4. preserve `Partial` semantics;
+5. do not convert empirical minima/maxima into universal biological limits;
+6. identify the smallest first refinement whose semantics are actually
+   defensible;
+7. only then begin a test-first production checkpoint.
 
-1. excluded atmosphere semantics;
-2. excluded galactic-region semantics;
-3. parent-star / orbital relationship evidence;
-4. stellar-context Knowledge;
-5. nebula-proximity Knowledge;
-6. exact-system scope.
+Do not begin CODEX-04 missing-species population.
 
-Next-session procedure:
+Do not begin BSR-08 comparative biological Judgement.
 
-1. verify the repository checkpoint and working-tree status;
-2. inspect the current occurrence-condition model and evaluator;
-3. inspect authoritative State / Knowledge ownership relevant to each earned
-   need;
-4. inspect current tests before proposing model changes;
-5. determine which earned needs can reuse existing authoritative facts;
-6. identify the smallest genuinely necessary model extensions;
-7. keep unresolved semantics Unknown rather than inventing fields or numbers;
-8. apply the Gain Test before adding any abstraction;
-9. implement CODEX-02 in controlled, independently verified checkpoints;
-10. leave existing-rule refinement to CODEX-03 and missing-species population
-    to CODEX-04.
-
-Special cautions carried forward from CODEX-01:
-
-- do not assume `DistanceFromArrivalLS` means distance from the biological
-  parent star;
-- do not invent a numeric nebula-proximity radius;
-- do not convert stellar or material colour-variant determinants into
-  occurrence rules;
-- do not turn empirical minima or maxima into universal biological limits;
-- preserve Radicoida Unica as an exact-system special case while its broader
-  environmental bounds and colony-separation distance remain Unknown;
-- preserve Partial occurrence semantics.
-
-Do not implement BSR-08 comparative Judgement until Operation CODEX removes
-enough catalogue-coverage bias.
-
-Do not resume clipboard-per-waypoint work as the default BSR-07 path.
-
-Brain first.
-
-Model last.
+Do not resurrect clipboard-per-waypoint navigation as the default route flow.
 
 Truth outranks fluency.
 

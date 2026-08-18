@@ -3219,3 +3219,212 @@ Model last.
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+---
+
+# CODEX-02 Closure Addendum - 2026-08-18
+
+**CODEX-02 VERDICT: COMPLETE**
+
+CODEX-02 has completed the repository/evidence responsibility earned by the
+CODEX-01 audit.
+
+Its completion does not mean every biological disagreement has been converted
+into a production rule.
+
+Its completion means every one of the six earned needs was investigated and
+either:
+
+- implemented with the smallest defensible representation; or
+- deliberately deferred because available evidence does not support truthful
+  production semantics.
+
+## Implemented minimal extensions
+
+### Excluded atmosphere
+
+Implemented at:
+
+`4bafa2d`
+
+ARGUS now owns explicit excluded-atmosphere occurrence semantics.
+
+Missing atmosphere evidence remains Indeterminate.
+
+No generic negation language was introduced.
+
+### Excluded galactic region
+
+Implemented at:
+
+`603f9a0`
+
+ARGUS now owns explicit excluded-region occurrence semantics.
+
+Region evidence is protected by authoritative system identity.
+
+Partial occurrence coverage remains Partial.
+
+### Exact-system scope
+
+Implemented at:
+
+`db2658d`
+
+ARGUS now owns minimal exact-system occurrence scope using existing stable
+`SystemAddress`.
+
+No generic spatial/location framework was introduced.
+
+### Parent / stellar World Knowledge
+
+Implemented through:
+
+- `c0e59ff` - stellar relationship World Knowledge;
+- `2b7bd38` - relationship hardening;
+- `74815df` - runtime composition and recovery.
+
+The implemented factual owner preserves bounded Frontier evidence for:
+
+- ordered `Parents`;
+- body `SemiMajorAxis` when supplied;
+- stellar `StarType`;
+- stellar `Luminosity`;
+- `SystemAddress + BodyID` correlation.
+
+It may resolve the first explicit stellar ancestor represented by Frontier when
+the referenced stellar scan is actually known.
+
+It does not invent missing scans or missing parents.
+
+It does not treat `DistanceFromArrivalLS` as parent-star distance.
+
+It does not decide biological occurrence.
+
+## Frontier Warehouse evidence
+
+Read-only investigation of the Commander's genuine Frontier journal archive
+covered:
+
+- 105 journal files;
+- 3,266 `Scan` events;
+- 0 malformed matching lines.
+
+The latest-body family-tree audit found:
+
+- 1,946 planetary bodies;
+- 1,842 with an explicit stellar ancestor;
+- 1,834 referenced stellar scans resolved;
+- 1,834 / 1,834 resolved stars supplied `StarType`;
+- 1,834 / 1,834 resolved stars supplied `Luminosity`;
+- 702 immediate `Planet` parent cases;
+- 699 parent planets resolved;
+- 699 / 699 resolved parent planets supplied `SemiMajorAxis`;
+- 699 / 699 resolved parent planets agreed with the represented stellar
+  ancestor;
+- 35 multiple-stellar-ancestor cases;
+- 8 unresolved stellar references;
+- 3 unresolved immediate planet parents.
+
+The unresolved cases establish an important production boundary:
+
+    hierarchy reference exists
+        !=
+    referenced body evidence is known
+
+ARGUS must preserve Unknown when the referenced observation is unavailable.
+
+## Clypeus Speculumi
+
+CODEX-02 successfully established authoritative hierarchy/orbital evidence
+ownership.
+
+It did not establish a defensible hard Speculumi biological distance rule.
+
+The specialist parent-star distance threshold remains disputed.
+
+The distance referent remains important.
+
+Do not substitute:
+
+`DistanceFromArrivalLS`
+
+for:
+
+`parent-star distance`
+
+without stronger authoritative semantics.
+
+The occurrence condition remains deferred.
+
+## Electricae Pluma
+
+CODEX-02 successfully established bounded stellar World Knowledge for
+`StarType`, `Luminosity` and represented stellar ancestry.
+
+The qualifying biological stellar set remains disputed between specialist
+sources.
+
+No universal hard-coded Pluma star list is authorized.
+
+The occurrence refinement remains deferred pending stronger semantics.
+
+## Electricae Radialem
+
+Nebula proximity remains conceptually supported specialist occurrence evidence.
+
+Available research still does not establish a defensible universal numerical
+meaning for:
+
+`near a nebula`
+
+CODEX-02 therefore did not introduce:
+
+- an invented proximity radius;
+- speculative nebula World Knowledge;
+- a generic spatial-relation framework.
+
+This is a deliberate Gain-Test result.
+
+Unknown outranks invented geometry.
+
+## CODEX-02 verification
+
+Final production implementation checkpoint:
+
+`74815df`
+
+Complete Core regression:
+
+**856 / 856 GREEN / GIG**
+
+Complete Windows solution:
+
+**GREEN / GIG**
+
+## CODEX-02 exit boundary
+
+CODEX-02 is complete.
+
+The next engineering slice is:
+
+    CODEX-03
+        =
+    provenance-aware reconciliation and refinement of the 46 represented
+    occurrence rules
+
+Begin with a read-only comparison of the Bacterium production shelf against the
+completed specialist audit.
+
+CODEX-04 remains responsible for missing-species population.
+
+BSR-08 remains blocked until occurrence coverage is sufficiently reconciled that
+comparative Judgement will not merely compare catalogue completeness.
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.

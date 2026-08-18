@@ -26,9 +26,9 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`7b370d85dbd2965449d1c0bb61aa07296b8a97f0`
+`74815df`
 
-`feat: resolve known-route guidance waypoint`
+`feat: compose stellar relationship knowledge`
 
 Current working branch:
 
@@ -36,11 +36,25 @@ Current working branch:
 
 Core regression:
 
-**828 / 828 GREEN / GIG**
+**856 / 856 GREEN / GIG**
 
 Complete Windows solution build:
 
 **GREEN / GIG**
+
+Current active engineering slice:
+
+**CODEX-03 - Existing Rule Audit**
+
+CODEX-02 is complete.
+
+CODEX-03 now owns provenance-aware refinement of the existing 46 represented
+occurrence rules.
+
+CODEX-04 remains the later missing-species population slice.
+
+BSR-08 remains blocked until occurrence coverage is sufficiently reconciled that
+comparative biological Judgement will not merely reward catalogue coverage.
 
 ## Priority 0 - Operation BIOLOGICAL SWEEP / DESTINATION ASSISTANCE
 
@@ -1000,7 +1014,7 @@ one-shot system-name clipboard handoff followed by manual Galaxy Map plotting.
 
 Status:
 
-**ACTIVE / CODEX-01 COMPLETE / CODEX-02 NEXT / REQUIRED BEFORE BSR-08 JUDGEMENT**
+**ACTIVE / CODEX-02 COMPLETE / CODEX-03 NEXT / REQUIRED BEFORE BSR-08 JUDGEMENT**
 
 Purpose:
 
@@ -1216,46 +1230,95 @@ CODEX-01 made no production-code changes.
 
 Status:
 
-**ACTIVE NEXT SLICE**
+**COMPLETE**
 
-CODEX-01 proved six model/evidence needs worthy of repository-level
-investigation:
+Completion implementation checkpoint:
 
-1. excluded atmosphere semantics;
-2. excluded galactic-region semantics;
-3. parent-star / orbital relationship evidence;
-4. stellar-context Knowledge;
-5. nebula-proximity Knowledge;
-6. exact-system scope.
+`74815df`
 
-These are earned needs, not six pre-approved abstractions.
+Verified result:
 
-Before implementation:
+- excluded atmosphere condition semantics implemented;
+- excluded galactic-region condition semantics implemented;
+- exact-system occurrence scope implemented using existing authoritative
+  `SystemAddress`;
+- bounded stellar/body relationship World Knowledge implemented;
+- Frontier `Parents`, `SemiMajorAxis`, `StarType` and `Luminosity` evidence
+  retained without collapsing it into planetary environment Knowledge;
+- runtime composition and historical recovery implemented;
+- missing relationship evidence remains Unknown;
+- complete Core regression: **856 / 856 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**.
 
-- inspect current State / Knowledge ownership;
-- inspect the occurrence context, condition model and evaluator;
-- determine which needs can reuse existing authoritative facts;
-- extend authoritative environment / stellar / spatial Knowledge only where
-  concretely required;
-- extend occurrence-condition vocabulary only where concretely required;
-- preserve Unknown semantics;
-- add focused regression tests for every implemented extension;
-- apply the Gain Test.
+Explicit CODEX-02 deferrals:
 
-Do not populate the giant catalogue in the same commit as foundation changes.
+- Clypeus Speculumi parent-star distance threshold / referent semantics remain
+  disputed;
+- Electricae Pluma qualifying stellar occurrence set remains disputed;
+- Electricae Radialem nebula proximity has no defensible universal numeric
+  radius.
 
-Existing represented-rule refinement remains CODEX-03.
+Those deferrals are deliberate truth boundaries.
+
+CODEX-02 does not require invented semantics merely to claim all six research
+needs produced production conditions.
+
+Detailed implementation/research closure evidence lives in:
+
+`docs/Research/CODEX_OCCURRENCE_AUDIT.md`
 
 Missing-species population remains CODEX-04.
 
 ### CODEX-03 - Existing Rule Audit
 
-Review every currently represented occurrence rule.
+Status:
 
-Refine overly broad paths where stronger source-backed restrictions are known.
+**ACTIVE NEXT SLICE**
+
+CODEX-03 owns provenance-aware refinement of the 46 currently represented
+occurrence rules.
+
+The existing rules are useful Partial specialist Knowledge.
+
+Representation does not prove completeness or universal correctness.
+
+Exact first action:
+
+**Perform a read-only rule-to-audit reconciliation beginning with the Bacterium
+shelf before changing production code.**
+
+For each represented Bacterium rule:
+
+1. inspect the exact production condition path;
+2. map it to the corresponding CODEX audit row and source disagreement notes;
+3. classify it as:
+   - keep;
+   - strong refinement candidate;
+   - disputed / no production change;
+4. preserve source provenance;
+5. preserve `Partial` coverage semantics;
+6. do not convert empirical extrema into universal limits;
+7. identify one smallest defensible refinement;
+8. protect that refinement test-first before implementation.
+
+Examples of CODEX-03 work include:
+
+- additional provenance-backed atmosphere paths;
+- additional body-class paths;
+- positive-region refinements;
+- now-supported excluded-region refinements;
+- temperature disagreement investigation;
+- gravity disagreement investigation;
+- pressure refinements;
+- existing volcanism refinement;
+- provenance-aware alternative paths.
 
 Do not assume an existing rule is correct merely because its species already
 appears in the catalogue.
+
+Do not silently resolve source disagreements.
+
+Do not begin CODEX-04 population in the same checkpoint.
 
 ### CODEX-04 - Missing Species / Occurrence Paths
 
