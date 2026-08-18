@@ -17,9 +17,15 @@ public sealed class StratumExcutitusOccurrenceRulesTests
             Rule();
 
 
+        IReadOnlyList<ExobiologyOccurrenceConditionSet> paths =
+            Assert.IsAssignableFrom<
+                IReadOnlyList<ExobiologyOccurrenceConditionSet>>(
+                    rule.ConditionSets);
+
+
         ExobiologyOccurrenceConditionSet path =
             Assert.Single(
-                rule.ConditionSets);
+                paths);
 
 
         Assert.Equal(
