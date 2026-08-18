@@ -78,6 +78,26 @@ public sealed record ExobiologyOccurrenceConditionSet
     /// </summary>
     public long? RequiredSystemAddress { get; init; }
 
+    /// <summary>
+    /// Optional provenance attached to this individual occurrence path.
+    ///
+    /// These fields are descriptive Knowledge metadata only.
+    ///
+    /// The deterministic occurrence evaluator must never use provenance
+    /// as biological eligibility evidence.
+    ///
+    /// Null means this path does not represent provenance more specifically
+    /// than its containing occurrence rule.
+    /// </summary>
+    public string? ProvenanceSource { get; init; }
+
+
+    public string? ProvenanceVersionOrDate { get; init; }
+
+
+    public string? ProvenanceNotes { get; init; }
+
+
     public ExobiologyNumericConstraint? SurfaceTemperatureK { get; init; }
 
 
