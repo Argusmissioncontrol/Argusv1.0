@@ -29,17 +29,23 @@ Branch:
 
 Latest CODEX-03 production implementation checkpoint:
 
-`7e1ff32`
+`62f1bb8`
 
 Commit:
 
-`feat: add sourced Cucumisis regional occurrence support`
+`feat: add sourced Capillum Rocky-Ice occurrence path`
 
-CODEX-03 has completed and verified the Bacterium, Fungoida, Osseus and Stratum
-existing-rule shelves.
+CODEX-03 has now completed and verified all five represented existing-rule
+shelves:
 
-The documentation-only Stratum shelf closure commit containing this handover
-follows that implementation checkpoint.
+- Bacterium;
+- Fungoida;
+- Osseus;
+- Stratum;
+- Tussock.
+
+The documentation-only Tussock / CODEX-03 closure commit containing this
+handover follows that implementation checkpoint.
 
 Its final Git hash cannot truthfully be embedded inside itself.
 At resume, verify current HEAD with:
@@ -69,16 +75,16 @@ Complete Windows solution:
 
 Core regression:
 
-**914 / 914 GREEN / GIG**
+**939 / 939 GREEN / GIG**
 
-Focused CODEX-03 Stratum verification:
+Focused CODEX-03 Tussock verification:
 
-- **8 / 8** production Stratum species remain represented;
-- Excutitus regional refinement: **6 / 6 GREEN / GIG**;
-- Frigus regional refinement: **6 / 6 GREEN / GIG**;
-- Limaxus regional refinement: **7 / 7 GREEN / GIG**;
-- Cucumisis regional refinement: **6 / 6 GREEN / GIG**;
-- complete Stratum regression: **32 / 32 GREEN / GIG**;
+- **15 / 15** production Tussock species remain represented;
+- Divisa sourced Galactic Centre exclusion: **6 / 6 GREEN / GIG**;
+- Serrati sourced regional support: **7 / 7 GREEN / GIG**;
+- Virgam sourced HMC / Water refinement: **6 / 6 GREEN / GIG**;
+- Capillum sourced Rocky-Ice path: **6 / 6 GREEN / GIG**;
+- complete Tussock regression: **36 / 36 GREEN / GIG**;
 - forced test-project rebuild: **0 compiler warnings**;
 - complete Windows solution: **GREEN / GIG**.
 ---
@@ -97,10 +103,10 @@ Current operation state:
         COMPLETE
 
     CODEX-03:
-        ACTIVE / BACTERIUM + FUNGOIDA + OSSEUS + STRATUM SHELVES COMPLETE / TUSSOCK NEXT
+        COMPLETE
 
     CODEX-04:
-        PLANNED AFTER CODEX-03
+        ACTIVE NEXT
 
     CODEX-05+:
         later broad prediction, DSS narrowing and field verification
@@ -281,81 +287,81 @@ Model last.
 
 # Exact Immediate Continuation Point
 
-CODEX-03 remains active.
+CODEX-03 is complete.
 
-Completed represented shelves:
+All five represented production occurrence shelves have completed
+provenance-aware reconciliation:
 
-- Bacterium: **13 / 13** reconciled;
-- Fungoida: **4 / 4** reconciled;
-- Osseus: **6 / 6** reconciled;
-- Stratum: **8 / 8** reconciled.
+- Bacterium: **13 / 13**;
+- Fungoida: **4 / 4**;
+- Osseus: **6 / 6**;
+- Stratum: **8 / 8**;
+- Tussock: **15 / 15**.
 
-The Stratum shelf is complete:
+All represented occurrence rules remain `Partial`.
 
-- all eight represented Stratum occurrence rules remain `Partial`;
-- Excutitus retained its Rocky / CO2-family / SO2 / 165-190 K environmental
-  core and gained sourced positive regional support for Galactic Centre,
-  Odin's Hold and Orion-Cygnus Arm;
-- Frigus retained its Rocky / CO2-family / SO2 / greater-than-190 K
-  environmental core and gained sourced positive support for Ryker's Hope and
-  Perseus Arm plus an explicit Galactic Centre exclusion;
-- Limaxus retained its 165-190 K environmental core and gained positive support
-  for the canonical Inner and Outer Scutum-Centaurus regions plus exclusions
-  for Galactic Centre and Odin's Hold;
-- Cucumisis retained its greater-than-190 K environmental core and gained
-  sourced positive support for Galactic Centre, Odin's Hold and
-  Sagittarius-Carina Arm;
-- the empirical 174.78 K Cucumisis observation remains disagreement evidence
-  and was not promoted into production;
-- Paleas retains its source-backed greater-than-165 K FieldCorroborated path;
-  the sub-165 K empirical observation remains unresolved;
-- Laminamus remains conservative: its extreme low-temperature observation and
-  qualified "probably Sagittarius-Carina" regional evidence were not promoted
-  into hard production conditions;
-- Araneamus remains unchanged because its represented path is strongly
-  corroborated and no further condition is presently earned;
-- Tectonicas retains its conservative HMC / named-atmosphere /
-  greater-than-165 K path; its extreme low-temperature observation remains
-  unresolved and the anonymous "other atmospheres" dataset bucket did not
-  become a wildcard;
-- empirical Stratum gravity extrema were not promoted into a universal gravity
-  law;
-- stellar-class variant relationships were not converted into occurrence
-  eligibility;
-- Stratum earned no new occurrence evaluator primitive;
-- complete Stratum regression is **32 / 32 GREEN / GIG**;
-- complete Core regression is **914 / 914 GREEN / GIG**;
-- forced test-project rebuild is **0 compiler warnings**;
-- complete Windows solution is **GREEN / GIG**.
+The final Tussock implementation checkpoint is:
+
+`62f1bb8 - feat: add sourced Capillum Rocky-Ice occurrence path`
+
+Final verified Tussock regression:
+
+**36 / 36 GREEN / GIG**
+
+Final verified Core regression:
+
+**939 / 939 GREEN / GIG**
+
+Forced test-project rebuild:
+
+**0 compiler warnings**
+
+Complete Windows solution:
+
+**GREEN / GIG**
 
 The next engineering task is:
 
-**Perform a read-only CODEX-03 reconciliation of the fifteen represented
-Tussock production rules against the completed specialist audit.**
+**Begin CODEX-04 with a read-only entry reconciliation of the researched
+missing-species occurrence field against the current post-CODEX-03 production
+model.**
 
-For each represented Tussock rule:
+CODEX-04 owns missing-species / missing-occurrence-path population.
 
-1. inspect the exact current production condition path;
-2. map it to the corresponding CODEX audit row and provenance;
-3. classify it as keep, provenance-backed refinement candidate, or disputed;
-4. preserve `Partial` semantics;
-5. separate body-class, region, temperature and gravity evidence rather than
-   flattening them into one apparently certain rule;
-6. preserve empirical extrema as observations unless their semantics are
-   independently strong enough for production;
-7. identify the smallest defensible test-first production checkpoint only after
-   the whole fifteen-rule shelf has been reconciled.
+Before adding catalogue production records:
 
-Capillum is the strongest documented Tussock body-class canary because current
-production is Rocky-only while the specialist population is dominated by
-Rocky-Ice.
+1. use the completed CODEX audit as the research/provenance source;
+2. inspect the current post-CODEX-03 occurrence catalogue and condition shapes;
+3. confirm the researched absent-species field still maps truthfully onto the
+   current evaluator;
+4. preserve every recorded source disagreement and Unknown boundary;
+5. identify the smallest defensible first genus/species population slice;
+6. keep new catalogue Knowledge data-oriented where the existing architecture
+   supports it;
+7. protect the first accepted population slice test-first;
+8. do not introduce another occurrence framework merely because CODEX-04 is
+   larger in catalogue breadth.
 
-That does not authorize skipping the other fourteen rules or copying empirical
-population proportions directly into production.
+Important Tussock deferrals carried forward as research evidence include:
 
-Do not begin CODEX-04 missing-species population.
+- Ventusa and Ignis temperature disagreement;
+- Catena's unresolved "Galactic Central regions" exclusion semantics;
+- Pennatis and Propagito `<195 K` source disagreement;
+- the provenance-sensitive Tussock 0.27-g boundary;
+- HMC/body-class observations not strong enough to justify broader automatic
+  production expansion;
+- Pennata, Albata, Caputus and Triticum regional/body leads not promoted merely
+  to exhaust the empirical dataset.
 
-Do not begin BSR-08 comparative biological Judgement.
+BSR-08 remains blocked.
+
+CODEX-03 completion removes represented-rule reconciliation as a blocker, but
+CODEX-04 must still remove enough missing-catalogue bias for comparative
+biological Judgement to be fair.
+
+Do not manufacture calibrated biological probability.
+
+Do not resurrect clipboard-per-waypoint navigation as the default route flow.
 
 Brain first.
 

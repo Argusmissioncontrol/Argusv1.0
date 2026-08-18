@@ -35,21 +35,21 @@ Current working branch:
 
 Core regression:
 
-**914 / 914 GREEN / GIG**
+**939 / 939 GREEN / GIG**
 Complete Windows solution build:
 
 **GREEN / GIG**
 
 Current active engineering slice:
 
-**CODEX-03 - Existing Rule Audit**
+**CODEX-04 - Missing Species / Occurrence Paths**
 
-CODEX-02 is complete.
+CODEX-02 and CODEX-03 are complete.
 
-CODEX-03 now owns provenance-aware refinement of the existing 46 represented
-occurrence rules.
+CODEX-03 completed provenance-aware reconciliation of all 46 represented
+production occurrence rules.
 
-CODEX-04 remains the later missing-species population slice.
+CODEX-04 now owns population of the researched missing-species occurrence field.
 
 BSR-08 remains blocked until occurrence coverage is sufficiently reconciled that
 comparative biological Judgement will not merely reward catalogue coverage.
@@ -1012,7 +1012,7 @@ one-shot system-name clipboard handoff followed by manual Galaxy Map plotting.
 
 Status:
 
-**ACTIVE / CODEX-03 IN PROGRESS / REQUIRED BEFORE BSR-08 JUDGEMENT**
+**ACTIVE / CODEX-03 COMPLETE / CODEX-04 NEXT / REQUIRED BEFORE BSR-08 JUDGEMENT**
 
 Purpose:
 
@@ -1271,174 +1271,66 @@ Missing-species population remains CODEX-04.
 
 Status:
 
-**ACTIVE / BACTERIUM + FUNGOIDA + OSSEUS + STRATUM SHELVES COMPLETE / TUSSOCK NEXT**
+**COMPLETE / ALL FIVE REPRESENTED SHELVES RECONCILED**
 
-Bacterium shelf closure:
+CODEX-03 completed provenance-aware reconciliation of the 46 represented
+production occurrence rules.
 
-- **13 / 13** represented Bacterium rules reconciled;
-- all remain `Partial`;
-- Omentum received one separately sourced Nitrogen alternative path;
-- Scopulum received one separately sourced Argon alternative path;
-- Verrata received one separately sourced Argon alternative path;
-- Tela remains deliberately disputed and unchanged;
-- empirical dataset extrema were not promoted into universal biological
-  boundaries;
-- Core regression: **872 / 872 GREEN / GIG**;
-- complete Windows solution: **GREEN / GIG**.
+All represented rules remain `Partial`.
 
-Production checkpoints:
+Accepted Tussock production refinements:
 
-- path provenance metadata:
-  `5481b8c - feat: add occurrence path provenance metadata`;
-- Omentum:
-  `5432ae3 - feat: add sourced Omentum nitrogen occurrence path`;
-- Scopulum:
-  `d158a22 - feat: add sourced Scopulum argon occurrence path`;
-- Verrata:
-  `5b43fda - feat: add sourced Verrata argon occurrence path`.
+- Divisa:
+  `e2577b6 - feat: add sourced Divisa Galactic Centre exclusion`;
+- Serrati:
+  `a4ac2e3 - feat: add sourced Serrati regional occurrence support`;
+- Virgam:
+  `f8fc131 - feat: add sourced Virgam occurrence refinement`;
+- Capillum:
+  `62f1bb8 - feat: add sourced Capillum Rocky-Ice occurrence path`.
 
-Fungoida shelf closure:
+Tussock closure state:
 
-- **4 / 4** represented Fungoida rules reconciled;
-- all remain `Partial`;
-- Setisis retained its conservative represented path and bounded Planet-A
-  corroboration without production refinement;
-- Bullarum received one separately sourced Nitrogen / Rocky-Ice / no-volcanism
-  alternative path;
-- the Bullarum 0.27 g representation was preserved rather than replacing it
-  with empirical extrema;
-- Stabitis retained both DSN body-local paths and gained bounded positive
-  regional support for Galactic Centre, Odin's Hold and Orion-Cygnus Arm;
-- Stabitis Argon / Argon-rich research remains a documented lead rather than a
-  production condition because the available specialist evidence does not yet
-  support one sufficiently aligned condition path;
-- Gelata remains deliberately disputed and unchanged because specialist sources
-  disagree over volcanism significance;
-- Fungoida required no new occurrence evaluator primitive;
-- Fungoida regression: **17 / 17 GREEN / GIG**;
-- Core regression: **883 / 883 GREEN / GIG**;
-- complete Windows solution: **GREEN / GIG**.
+- **15 / 15** represented Tussock rules reconciled;
+- complete Tussock regression: **36 / 36 GREEN / GIG**;
+- complete Core regression: **939 / 939 GREEN / GIG**;
+- forced test-project rebuild: **0 compiler warnings**;
+- complete Windows solution: **GREEN / GIG**;
+- no new occurrence evaluator primitive was required.
 
-Production checkpoints:
+No additional Tussock production change was accepted merely to exhaust the
+empirical dataset.
 
-- Bullarum:
-  `6c48bd6 - feat: add sourced Bullarum nitrogen occurrence path`;
-- Stabitis:
-  `61b69b2 - feat: add sourced Stabitis regional occurrence support`.
-Osseus shelf closure:
+Deliberate retained disagreements / deferrals include:
 
-- **6 / 6** represented Osseus rules reconciled;
-- all remain `Partial`;
-- Fractus gained one sourced `NOT Perseus Arm` excluded-region condition;
-- Pellebantus gained the same sourced excluded-region condition;
-- neither Fractus nor Pellebantus gained a narrow temperature rule because the
-  specialist source contains unresolved summary-versus-detail disagreement;
-- Discus retained its conservative Water-family Rocky/HMC baseline; broader
-  atmosphere/body observations remain research leads rather than a wildcard;
-- Spiralis retained direct Planet-A field corroboration;
-- Pumice retained its broad source-backed path;
-- empirical gravity observations around 0.28 g were not promoted into replacement
-  universal limits for Spiralis or Pumice;
-- Cornibus retained its existing positive Perseus-family regional support and
-  180-195 K represented path;
-- Osseus required no new occurrence evaluator primitive;
-- Osseus regression: **14 / 14 GREEN / GIG**;
-- Core regression: **889 / 889 GREEN / GIG**;
-- complete Windows solution: **GREEN / GIG**.
+- Ventusa and Ignis temperature breadth;
+- Catena "Galactic Central regions" exclusion semantics;
+- Pennatis and Propagito `<195 K` disagreement;
+- the Tussock 0.27-g gravity boundary;
+- weaker HMC/body-class observations;
+- remaining regional/body empirical leads where production semantics are not
+  stronger than preserving the current Partial core.
 
-Production checkpoint:
+Detailed evidence and closure reasoning live in:
 
-- Fractus / Pellebantus exclusions:
-  `b7713f7 - feat: add sourced Osseus Perseus exclusions`.
-Stratum shelf closure:
+`docs/Research/CODEX_OCCURRENCE_AUDIT.md`
 
-- **8 / 8** represented Stratum rules reconciled;
-- all remain `Partial`;
-- Excutitus gained sourced Galactic Centre / Odin's Hold /
-  Orion-Cygnus positive regional support;
-- Frigus gained sourced Ryker's Hope / Perseus Arm positive support and a
-  Galactic Centre exclusion;
-- Limaxus gained sourced Inner + Outer Scutum-Centaurus positive support and
-  Galactic Centre / Odin's Hold exclusions;
-- Cucumisis gained sourced Galactic Centre / Odin's Hold /
-  Sagittarius-Carina positive support while preserving its greater-than-190 K
-  DSN path;
-- Paleas, Laminamus, Cucumisis and Tectonicas temperature disagreements remain
-  explicit rather than being normalized to empirical extrema;
-- Laminamus's qualified regional hypothesis was not promoted into hard
-  production Knowledge;
-- Tectonicas's anonymous "other atmospheres" category was not converted into a
-  wildcard;
-- Araneamus required no production refinement;
-- empirical Stratum gravity observations were not converted into universal
-  biological limits;
-- stellar-class variant relationships remain separate from occurrence
-  eligibility;
-- Stratum required no new occurrence evaluator primitive;
-- warning cleanup for the regional test slices was sealed separately;
-- Stratum regression: **32 / 32 GREEN / GIG**;
-- Core regression: **914 / 914 GREEN / GIG**;
-- compiler warnings: **0**;
-- complete Windows solution: **GREEN / GIG**.
+CODEX-03 is not a claim of complete biological truth.
 
-Production checkpoints:
+Its completion means the existing represented shelf has been reconciled
+truthfully and unresolved evidence remains explicit rather than silently
+normalized.
+### CODEX-04 - Missing Species / Occurrence Paths
 
-- Excutitus:
-  `fd847ba - feat: add sourced Excutitus regional occurrence support`;
-- Frigus:
-  `0810d0e - feat: add sourced Frigus regional occurrence support`;
-- regional test nullability cleanup:
-  `0ebaf85 - test: remove stratum regional nullability warnings`;
-- Limaxus:
-  `3a0cd5e - feat: add sourced Limaxus regional occurrence support`;
-- Cucumisis:
-  `7e1ff32 - feat: add sourced Cucumisis regional occurrence support`.
-CODEX-03 owns provenance-aware refinement of the 46 currently represented
-occurrence rules.
+Status:
 
-The existing rules are useful Partial specialist Knowledge.
-
-Representation does not prove completeness or universal correctness.
+**ACTIVE NEXT SLICE**
 
 Exact next action:
 
-**Perform a read-only rule-to-audit reconciliation of the Tussock shelf before
-changing Tussock production code.**
-
-For each represented Tussock rule:
-
-1. inspect the exact production condition path;
-2. map it to the corresponding CODEX audit row and source disagreement notes;
-3. classify it as:
-   - keep;
-   - strong refinement candidate;
-   - disputed / no production change;
-4. preserve source provenance;
-5. preserve `Partial` coverage semantics;
-6. do not convert empirical extrema into universal limits;
-7. identify one smallest defensible refinement;
-8. protect that refinement test-first before implementation.
-
-Examples of CODEX-03 work include:
-
-- additional provenance-backed atmosphere paths;
-- additional body-class paths;
-- positive-region refinements;
-- now-supported excluded-region refinements;
-- temperature disagreement investigation;
-- gravity disagreement investigation;
-- pressure refinements;
-- existing volcanism refinement;
-- provenance-aware alternative paths.
-
-Do not assume an existing rule is correct merely because its species already
-appears in the catalogue.
-
-Do not silently resolve source disagreements.
-
-Do not begin CODEX-04 population in the same checkpoint.
-
-### CODEX-04 - Missing Species / Occurrence Paths
+**Perform a read-only CODEX-04 entry reconciliation of the researched absent
+species field against the current post-CODEX-03 occurrence model, then identify
+the smallest defensible first population slice.**
 
 Populate the remaining provenance-backed occurrence field.
 

@@ -3986,3 +3986,271 @@ Model last.
 Truth outranks fluency.
 
 Unknown outranks invention.
+### CODEX-03 Tussock Shelf Closure
+
+The represented Tussock shelf has completed its CODEX-03 reconciliation.
+
+Verified production state:
+
+- **15 / 15** Tussock species remain represented;
+- all fifteen Tussock occurrence records remain `Partial`;
+- existing conservative DSN baselines were preserved where source disagreement
+  prevents stronger truth;
+- no new occurrence evaluator primitive was required.
+
+Accepted production refinements:
+
+#### Tussock Divisa
+
+Production checkpoint:
+
+`e2577b6 - feat: add sourced Divisa Galactic Centre exclusion`
+
+The existing Rocky / Ammonia / Ryker's Hope / Perseus Arm path was preserved.
+
+Canonn's explicit Galactic Centre exclusion is now represented with
+path-level provenance.
+
+HMC and approximately-0.28-g evidence remain unresolved.
+
+#### Tussock Serrati
+
+Production checkpoint:
+
+`a4ac2e3 - feat: add sourced Serrati regional occurrence support`
+
+The source-backed Rocky / Carbon-Dioxide-family / 170-175 K core was preserved.
+
+Added sourced positive support for:
+
+- Sagittarius-Carina Arm;
+- Ryker's Hope;
+- Perseus Arm.
+
+Added sourced exclusion for:
+
+- Galactic Centre.
+
+HMC evidence remains separate unresolved body-class evidence.
+
+#### Tussock Virgam
+
+Production checkpoint:
+
+`f8fc131 - feat: add sourced Virgam occurrence refinement`
+
+The existing DSN Rocky / Water / Water-rich / below-0.27-g path was preserved.
+
+A separately sourced HMC / Water path was added.
+
+Water-rich was not copied onto the HMC path without evidence.
+
+The conservative gravity intersection does not claim higher-gravity Virgam is
+impossible because coverage remains `Partial`.
+
+#### Tussock Capillum
+
+Production checkpoint:
+
+`62f1bb8 - feat: add sourced Capillum Rocky-Ice occurrence path`
+
+The existing DSN Rocky / Argon-family and Rocky / Methane-family paths were
+preserved with their represented below-0.27-g ceiling.
+
+A separate Canonn path now represents:
+
+- Rocky ice body;
+- Argon or Methane.
+
+The new empirical Rocky-Ice path deliberately has no hard gravity condition.
+
+Canonn's approximately-0.28-g observation and DSN's 0.27-g Tussock ceiling
+remain a recorded disagreement rather than being averaged or silently replaced.
+
+Argon-rich and Methane-rich were not copied onto the empirical Rocky-Ice path
+without source support.
+
+### Tussock Rules Preserved Without Further Production Change
+
+#### Pennata
+
+No additional production refinement was accepted.
+
+The represented DSN atmosphere / body / temperature core remains strong.
+
+The small HMC population and regional-distribution evidence remain useful
+research leads, but the current evidence does not require another production
+path to complete CODEX-03 reconciliation.
+
+#### Ventusa
+
+No production refinement was accepted.
+
+The DSN 155-160 K band remains represented.
+
+The much broader empirical temperature population remains a major truth canary.
+
+#### Ignis
+
+No production refinement was accepted.
+
+The DSN 160-170 K band remains represented.
+
+The broader empirical temperature population remains unresolved.
+
+#### Cultro
+
+No production refinement was accepted.
+
+The existing FieldCorroborated Rocky / Ammonia / positive-region path remains
+bounded useful Knowledge.
+
+HMC and approximately-0.28-g evidence remain unresolved.
+
+#### Catena
+
+No production refinement was accepted.
+
+Existing Scutum-Centaurus positive support remains useful.
+
+The specialist phrase:
+
+`Galactic Central regions`
+
+does not currently have a sufficiently defended finite mapping to Elite region
+IDs.
+
+ARGUS therefore does not invent an exclusion set.
+
+HMC and gravity disagreement also remain visible.
+
+#### Pennatis
+
+No production refinement was accepted.
+
+DSN describes a below-195-K relationship that is absent from production, while
+the empirical population contains observations slightly above 195 K.
+
+That conflict remains explicit.
+
+#### Albata
+
+No production refinement was accepted.
+
+The represented 175-180 K DSN path remains Partial.
+
+Sub-175-K empirical observations remain boundary-disagreement evidence.
+
+#### Propagito
+
+No production refinement was accepted.
+
+DSN below-195-K semantics conflict with empirical observations above that
+boundary.
+
+No blended threshold was invented.
+
+#### Caputus
+
+No production refinement was accepted.
+
+The represented 180-190 K DSN path remains Partial.
+
+The 158.67-K empirical observation remains a temperature truth canary.
+
+#### Triticum
+
+No production refinement was accepted.
+
+The represented 190-195 K DSN path remains Partial.
+
+Empirical observations above 195 K remain an unresolved upper-edge case.
+
+#### Stigmasis
+
+No production refinement was accepted.
+
+The Rocky / Sulphur-Dioxide core remains represented.
+
+The small HMC population and approximately-0.28-g gravity evidence are not
+promoted into a new universal production path.
+
+### Tussock CODEX-03 Architecture Result
+
+Tussock earned no new occurrence evaluator primitive.
+
+The accepted work uses existing ARGUS concepts:
+
+- alternative condition paths;
+- body class;
+- atmosphere;
+- temperature;
+- gravity;
+- positive region;
+- excluded region;
+- path-level provenance.
+
+The shelf preserves the central CODEX law:
+
+    empirical observation
+        !=
+    universal biological boundary
+
+and:
+
+    Partial unmatched path
+        !=
+    biological impossibility
+
+Final verification:
+
+- Tussock production species: **15 / 15**;
+- complete Tussock regression: **36 / 36 GREEN / GIG**;
+- complete Core regression: **939 / 939 GREEN / GIG**;
+- forced test-project rebuild: **0 compiler warnings**;
+- complete Windows solution: **GREEN / GIG**.
+
+### CODEX-03 Closure Declaration
+
+**CODEX-03: COMPLETE**
+
+All five represented production occurrence shelves have completed
+provenance-aware reconciliation:
+
+- Bacterium: 13 / 13;
+- Fungoida: 4 / 4;
+- Osseus: 6 / 6;
+- Stratum: 8 / 8;
+- Tussock: 15 / 15.
+
+Total represented production field reconciled:
+
+**46 / 46**
+
+CODEX-03 completion does not mean all occurrence Knowledge is Complete.
+
+Every represented production rule remains `Partial`.
+
+Known disagreement remains disagreement.
+
+Unknown remains preferable to invention.
+
+The next Operation CODEX slice is:
+
+    CODEX-04
+        =
+    missing-species / missing-occurrence-path population
+
+Begin CODEX-04 with a read-only entry reconciliation against the current
+post-CODEX-03 production model before selecting the first population slice.
+
+BSR-08 remains blocked until CODEX-04 removes enough catalogue-coverage bias for
+comparative biological Judgement to be meaningful.
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.
