@@ -29,15 +29,16 @@ Branch:
 
 Latest CODEX-03 production implementation checkpoint:
 
-`5b43fda`
+`61b69b2`
 
 Commit:
 
-`feat: add sourced Verrata argon occurrence path`
+`feat: add sourced Stabitis regional occurrence support`
 
-CODEX-03 has completed and verified the Bacterium existing-rule shelf.
+CODEX-03 has completed and verified the Bacterium and Fungoida existing-rule
+shelves.
 
-The documentation-only Bacterium shelf closure commit containing this handover
+The documentation-only Fungoida shelf closure commit containing this handover
 follows that implementation checkpoint.
 
 Its final Git hash cannot truthfully be embedded inside itself.
@@ -68,17 +69,15 @@ Complete Windows solution:
 
 Core regression:
 
-**872 / 872 GREEN / GIG**
+**883 / 883 GREEN / GIG**
 
-Focused CODEX-03 Bacterium verification:
+Focused CODEX-03 Fungoida verification:
 
-- **13 / 13** production Bacterium species present;
-- Bacterium-focused regression: **GREEN / GIG**;
-- Omentum sourced Nitrogen refinement: **GREEN / GIG**;
-- Scopulum sourced Argon refinement: **GREEN / GIG**;
-- Verrata sourced Argon refinement: **GREEN / GIG**.
-
-The complete Core suite and Windows solution are green at the Bacterium
+- **4 / 4** production Fungoida species present;
+- Bullarum sourced Nitrogen refinement: **5 / 5 GREEN / GIG**;
+- Stabitis sourced regional support: **6 / 6 GREEN / GIG**;
+- all Fungoida regression: **17 / 17 GREEN / GIG**.
+The complete Core suite and Windows solution are green at the Fungoida
 CODEX-03 shelf-closure checkpoint.
 ---
 
@@ -96,7 +95,7 @@ Current operation state:
         COMPLETE
 
     CODEX-03:
-        ACTIVE / BACTERIUM SHELF COMPLETE / FUNGOIDA NEXT
+        ACTIVE / BACTERIUM + FUNGOIDA SHELVES COMPLETE / OSSEUS NEXT
 
     CODEX-04:
         PLANNED AFTER CODEX-03
@@ -282,30 +281,42 @@ Model last.
 
 CODEX-03 remains active.
 
-The Bacterium shelf is complete:
+Completed represented shelves:
 
-- **13 / 13** represented production rules reconciled;
-- all Bacterium rules remain `Partial`;
-- nine represented species were preserved without production refinement;
-- Bacterium Tela remains deliberately disputed and unchanged;
-- condition-path provenance metadata was added without changing evaluator
-  behaviour;
-- Bacterium Omentum gained one separately sourced Nitrogen / Icy /
-  Nitrogen-or-Ammonia-volcanism alternative path;
-- Bacterium Scopulum gained one separately sourced Argon / Icy-or-Rocky-Ice /
-  Carbon-Dioxide-or-Methane-volcanism alternative path;
-- Bacterium Verrata gained one separately sourced Argon / Icy-or-Rocky-Ice /
-  Water-volcanism alternative path;
-- empirical numeric extrema were not promoted into universal occurrence truth;
-- complete Core regression is **872 / 872 GREEN / GIG**;
+- Bacterium: **13 / 13** reconciled;
+- Fungoida: **4 / 4** reconciled.
+
+The Fungoida shelf is complete:
+
+- all four represented Fungoida rules remain `Partial`;
+- Fungoida Setisis retains its conservative represented path and bounded
+  Planet-A corroboration without new production refinement;
+- Fungoida Bullarum gained one separately sourced Nitrogen / Rocky-Ice /
+  no-volcanism alternative path;
+- the existing Bullarum Argon / Argon-rich baseline and represented 0.27 g
+  maximum were preserved;
+- empirical Bullarum numeric extrema were not promoted into universal
+  biological limits;
+- both represented Fungoida Stabitis paths gained bounded positive regional
+  support for Galactic Centre, Odin's Hold and Orion-Cygnus Arm;
+- a known Stabitis region outside those supported regions remains unsupported,
+  not disproven, because coverage remains `Partial`;
+- Stabitis Argon / Argon-rich research was not promoted into production because
+  the available specialist evidence did not provide a sufficiently aligned,
+  independently supported condition path;
+- Fungoida Gelata remains deliberately disputed and unchanged because specialist
+  evidence disagrees over volcanism significance;
+- Fungoida earned no new occurrence evaluator primitive;
+- complete Fungoida regression is **17 / 17 GREEN / GIG**;
+- complete Core regression is **883 / 883 GREEN / GIG**;
 - complete Windows solution is **GREEN / GIG**.
 
 The next engineering task is:
 
-**Perform a read-only CODEX-03 reconciliation of the four represented Fungoida
+**Perform a read-only CODEX-03 reconciliation of the six represented Osseus
 production rules against the completed specialist audit.**
 
-For each represented Fungoida rule:
+For each represented Osseus rule:
 
 1. locate the exact current production condition path;
 2. locate its corresponding CODEX audit row and provenance;
@@ -315,16 +326,14 @@ For each represented Fungoida rule:
    - disputed / preserve without change;
 4. preserve `Partial` semantics;
 5. distinguish empirical observations from defensible biological boundaries;
-6. identify whether an existing condition shape already expresses any earned
+6. identify whether existing condition shapes already express any earned
    refinement;
 7. only then begin the smallest defensible test-first production checkpoint.
 
-Known Fungoida questions already carried by the completed audit include:
+The completed specialist audit already records a direct temperature-source
+disagreement for Osseus Fractus and Osseus Pellebantus.
 
-- Stabitis positive-region support and additional atmosphere paths;
-- Bullarum Nitrogen-path evidence and the disputed 0.27 g boundary;
-- Gelata volcanism disagreement;
-- Setisis body / numeric / volcanism refinement evidence.
+Do not silently resolve that disagreement.
 
 Do not begin CODEX-04 missing-species population.
 

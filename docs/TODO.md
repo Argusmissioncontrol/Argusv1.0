@@ -26,16 +26,16 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`5b43fda`
+`61b69b2`
 
-`feat: add sourced Verrata argon occurrence path`
+`feat: add sourced Stabitis regional occurrence support`
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
 Core regression:
 
-**872 / 872 GREEN / GIG**
+**883 / 883 GREEN / GIG**
 Complete Windows solution build:
 
 **GREEN / GIG**
@@ -1012,7 +1012,7 @@ one-shot system-name clipboard handoff followed by manual Galaxy Map plotting.
 
 Status:
 
-**ACTIVE / CODEX-02 COMPLETE / CODEX-03 NEXT / REQUIRED BEFORE BSR-08 JUDGEMENT**
+**ACTIVE / CODEX-03 IN PROGRESS / REQUIRED BEFORE BSR-08 JUDGEMENT**
 
 Purpose:
 
@@ -1271,7 +1271,7 @@ Missing-species population remains CODEX-04.
 
 Status:
 
-**ACTIVE / BACTERIUM SHELF COMPLETE / FUNGOIDA NEXT**
+**ACTIVE / BACTERIUM + FUNGOIDA SHELVES COMPLETE / OSSEUS NEXT**
 
 Bacterium shelf closure:
 
@@ -1297,6 +1297,34 @@ Production checkpoints:
 - Verrata:
   `5b43fda - feat: add sourced Verrata argon occurrence path`.
 
+Fungoida shelf closure:
+
+- **4 / 4** represented Fungoida rules reconciled;
+- all remain `Partial`;
+- Setisis retained its conservative represented path and bounded Planet-A
+  corroboration without production refinement;
+- Bullarum received one separately sourced Nitrogen / Rocky-Ice / no-volcanism
+  alternative path;
+- the Bullarum 0.27 g representation was preserved rather than replacing it
+  with empirical extrema;
+- Stabitis retained both DSN body-local paths and gained bounded positive
+  regional support for Galactic Centre, Odin's Hold and Orion-Cygnus Arm;
+- Stabitis Argon / Argon-rich research remains a documented lead rather than a
+  production condition because the available specialist evidence does not yet
+  support one sufficiently aligned condition path;
+- Gelata remains deliberately disputed and unchanged because specialist sources
+  disagree over volcanism significance;
+- Fungoida required no new occurrence evaluator primitive;
+- Fungoida regression: **17 / 17 GREEN / GIG**;
+- Core regression: **883 / 883 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**.
+
+Production checkpoints:
+
+- Bullarum:
+  `6c48bd6 - feat: add sourced Bullarum nitrogen occurrence path`;
+- Stabitis:
+  `61b69b2 - feat: add sourced Stabitis regional occurrence support`.
 CODEX-03 owns provenance-aware refinement of the 46 currently represented
 occurrence rules.
 
@@ -1306,10 +1334,10 @@ Representation does not prove completeness or universal correctness.
 
 Exact next action:
 
-**Perform a read-only rule-to-audit reconciliation of the Fungoida shelf before
-changing Fungoida production code.**
+**Perform a read-only rule-to-audit reconciliation of the Osseus shelf before
+changing Osseus production code.**
 
-For each represented Fungoida rule:
+For each represented Osseus rule:
 
 1. inspect the exact production condition path;
 2. map it to the corresponding CODEX audit row and source disagreement notes;

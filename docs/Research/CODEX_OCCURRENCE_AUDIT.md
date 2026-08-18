@@ -3532,10 +3532,146 @@ Production checkpoints:
     5b43fda
         feat: add sourced Verrata argon occurrence path
 
-The next CODEX-03 shelf is Fungoida.
+### CODEX-03 Fungoida Shelf Closure
 
-Begin with a read-only comparison of the four represented Fungoida production
+The represented Fungoida shelf has now completed its CODEX-03 reconciliation.
+
+Verified production state:
+
+- **4 / 4** Fungoida species remain represented;
+- all four Fungoida occurrence records remain `Partial`;
+- existing conservative DSN baselines were preserved;
+- no new occurrence evaluator primitive was required.
+
+Production refinements accepted during the shelf:
+
+#### Fungoida Bullarum
+
+Existing DSN path preserved:
+
+    Argon / ArgonRich
+        +
+    represented maximum gravity 0.27 g
+
+Added separately sourced alternative:
+
+    Nitrogen atmosphere
+        +
+    Rocky ice body
+        +
+    no volcanism
+
+Path provenance:
+
+    EDMC-BioScan + Canonn Research
+
+Empirical temperature and gravity extrema were not promoted into universal
+biological boundaries.
+
+The existing 0.27 g represented baseline remains a source-backed Partial path,
+not a claim that every occurrence above that value is impossible.
+
+#### Fungoida Stabitis
+
+Both existing DSN paths were preserved:
+
+    Water / WaterRich
+        +
+    represented maximum gravity 0.27 g
+
+and:
+
+    CarbonDioxide / CarbonDioxideRich
+        +
+    180-195 K represented temperature window
+        +
+    represented maximum gravity 0.27 g
+
+Both represented paths gained bounded positive regional support for:
+
+    1   Galactic Centre
+    4   Odin's Hold
+    16  Orion-Cygnus Arm
+
+Path provenance records the DSN body-local occurrence core separately from the
+Canonn positive-region support.
+
+Because coverage remains `Partial`, another known region means:
+
+    unsupported by the represented path
+
+not:
+
+    biologically impossible
+
+The separately researched Stabitis Argon / Argon-rich evidence was not promoted
+into production during this shelf.
+
+The maintained specialist criteria and current population evidence do not yet
+provide one sufficiently aligned, independently supported condition path that
+ARGUS can encode without manufacturing certainty.
+
+Preserve that evidence as a research lead.
+
+#### Fungoida Setisis
+
+No CODEX-03 production refinement was accepted.
+
+The conservative represented path and direct Planet-A field corroboration remain
+bounded evidence.
+
+They do not establish exhaustive Setisis occurrence truth.
+
+#### Fungoida Gelata
+
+No production refinement was accepted.
+
+Gelata remains a source-conflict canary because specialist evidence disagrees
+over volcanism significance.
+
+Do not silently select or average the competing models.
+
+Do not mark Gelata Complete.
+
+### Fungoida CODEX-03 Architecture Result
+
+Fungoida earned no new occurrence evaluator primitive.
+
+The accepted refinements use condition concepts ARGUS already owns:
+
+- atmosphere;
+- body class;
+- volcanism;
+- positive galactic-region support;
+- alternative condition paths;
+- path-level provenance metadata.
+
+Shelf verification:
+
+- Fungoida production species: **4 / 4**;
+- Bullarum focused regression: **5 / 5 GREEN / GIG**;
+- Stabitis focused regression: **6 / 6 GREEN / GIG**;
+- complete Fungoida regression: **17 / 17 GREEN / GIG**;
+- complete Core regression: **883 / 883 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**.
+
+Production checkpoints:
+
+    6c48bd6
+        feat: add sourced Bullarum nitrogen occurrence path
+
+    61b69b2
+        feat: add sourced Stabitis regional occurrence support
+
+The next CODEX-03 shelf is Osseus.
+
+Begin with a read-only comparison of the six represented Osseus production
 rules against the completed specialist audit before changing production code.
+
+The existing audit already preserves the Fractus / Pellebantus temperature
+source disagreement.
+
+Do not silently resolve it.
 
 CODEX-04 remains responsible for missing-species population.
 
