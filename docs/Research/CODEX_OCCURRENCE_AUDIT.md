@@ -3663,15 +3663,128 @@ Production checkpoints:
     61b69b2
         feat: add sourced Stabitis regional occurrence support
 
-The next CODEX-03 shelf is Osseus.
+### CODEX-03 Osseus Shelf Closure
 
-Begin with a read-only comparison of the six represented Osseus production
+The represented Osseus shelf has now completed its CODEX-03 reconciliation.
+
+Verified production state:
+
+- **6 / 6** Osseus species remain represented;
+- all six Osseus occurrence records remain `Partial`;
+- existing conservative source-backed baselines were preserved;
+- no new occurrence evaluator primitive was required.
+
+Production refinement accepted during the shelf:
+
+#### Osseus Fractus
+
+Existing environmental core preserved:
+
+    CarbonDioxide / CarbonDioxideRich
+        +
+    Rocky / High Metal Content
+        +
+    represented maximum gravity 0.27 g
+
+Added:
+
+    NOT Perseus Arm
+
+using:
+
+    ExcludedGalacticRegionIds = [30]
+
+The exclusion is separately provenance-backed.
+
+The conflicting specialist temperature ranges remain deliberately unrepresented.
+
+#### Osseus Pellebantus
+
+Existing environmental core preserved:
+
+    CarbonDioxide / CarbonDioxideRich
+        +
+    Rocky / High Metal Content
+        +
+    represented maximum gravity 0.27 g
+
+Added:
+
+    NOT Perseus Arm
+
+using:
+
+    ExcludedGalacticRegionIds = [30]
+
+The conflicting specialist temperature ranges remain deliberately unrepresented.
+
+#### Osseus Discus
+
+No CODEX-03 production refinement was accepted.
+
+The conservative Water / Water-rich Rocky/HMC path remains production Knowledge.
+
+Broader atmosphere and Rocky-Ice observations remain research evidence.
+
+They do not justify an unexplained wildcard or flattened universal path.
+
+#### Osseus Spiralis
+
+No production refinement was accepted.
+
+The direct Planet-A canary remains bounded field corroboration.
+
+The approximately-0.28 g empirical observations do not automatically replace
+the represented 0.27 g source-backed ceiling.
+
+#### Osseus Pumice
+
+No production refinement was accepted.
+
+The broad source-backed atmosphere/body path remains intact.
+
+The gravity-boundary disagreement remains research evidence rather than an
+automatic new hard limit.
+
+#### Osseus Cornibus
+
+No production refinement was accepted.
+
+The existing positive regional support for Galactic Centre, Ryker's Hope and
+Perseus Arm remains represented.
+
+The existing 180-195 K path remains source-backed Partial Knowledge.
+
+Minor empirical edge observations were not promoted into a replacement limit.
+
+### Osseus CODEX-03 Architecture Result
+
+Osseus earned no new occurrence evaluator primitive.
+
+The accepted refinement uses excluded-region semantics already introduced during
+CODEX-02.
+
+Shelf verification:
+
+- Osseus production species: **6 / 6**;
+- focused exclusion regression: **6 / 6 GREEN / GIG**;
+- complete Osseus regression: **14 / 14 GREEN / GIG**;
+- complete Core regression: **889 / 889 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**.
+
+Production checkpoint:
+
+    b7713f7
+        feat: add sourced Osseus Perseus exclusions
+
+The next CODEX-03 shelf is Stratum.
+
+Begin with a read-only comparison of the eight represented Stratum production
 rules against the completed specialist audit before changing production code.
 
-The existing audit already preserves the Fractus / Pellebantus temperature
-source disagreement.
+The existing audit already preserves multiple Stratum temperature disagreements.
 
-Do not silently resolve it.
+Do not silently normalize those disagreements into one definitive boundary.
 
 CODEX-04 remains responsible for missing-species population.
 

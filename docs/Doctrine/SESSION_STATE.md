@@ -29,16 +29,16 @@ Branch:
 
 Latest CODEX-03 production implementation checkpoint:
 
-`61b69b2`
+`b7713f7`
 
 Commit:
 
-`feat: add sourced Stabitis regional occurrence support`
+`feat: add sourced Osseus Perseus exclusions`
 
-CODEX-03 has completed and verified the Bacterium and Fungoida existing-rule
-shelves.
+CODEX-03 has completed and verified the Bacterium, Fungoida and Osseus
+existing-rule shelves.
 
-The documentation-only Fungoida shelf closure commit containing this handover
+The documentation-only Osseus shelf closure commit containing this handover
 follows that implementation checkpoint.
 
 Its final Git hash cannot truthfully be embedded inside itself.
@@ -69,15 +69,14 @@ Complete Windows solution:
 
 Core regression:
 
-**883 / 883 GREEN / GIG**
+**889 / 889 GREEN / GIG**
 
-Focused CODEX-03 Fungoida verification:
+Focused CODEX-03 Osseus verification:
 
-- **4 / 4** production Fungoida species present;
-- Bullarum sourced Nitrogen refinement: **5 / 5 GREEN / GIG**;
-- Stabitis sourced regional support: **6 / 6 GREEN / GIG**;
-- all Fungoida regression: **17 / 17 GREEN / GIG**.
-The complete Core suite and Windows solution are green at the Fungoida
+- **6 / 6** production Osseus species present;
+- sourced Fractus / Pellebantus Perseus exclusions: **6 / 6 GREEN / GIG**;
+- complete Osseus regression: **14 / 14 GREEN / GIG**.
+The complete Core suite and Windows solution are green at the Osseus
 CODEX-03 shelf-closure checkpoint.
 ---
 
@@ -95,7 +94,7 @@ Current operation state:
         COMPLETE
 
     CODEX-03:
-        ACTIVE / BACTERIUM + FUNGOIDA SHELVES COMPLETE / OSSEUS NEXT
+        ACTIVE / BACTERIUM + FUNGOIDA + OSSEUS SHELVES COMPLETE / STRATUM NEXT
 
     CODEX-04:
         PLANNED AFTER CODEX-03
@@ -284,62 +283,57 @@ CODEX-03 remains active.
 Completed represented shelves:
 
 - Bacterium: **13 / 13** reconciled;
-- Fungoida: **4 / 4** reconciled.
+- Fungoida: **4 / 4** reconciled;
+- Osseus: **6 / 6** reconciled.
 
-The Fungoida shelf is complete:
+The Osseus shelf is complete:
 
-- all four represented Fungoida rules remain `Partial`;
-- Fungoida Setisis retains its conservative represented path and bounded
-  Planet-A corroboration without new production refinement;
-- Fungoida Bullarum gained one separately sourced Nitrogen / Rocky-Ice /
-  no-volcanism alternative path;
-- the existing Bullarum Argon / Argon-rich baseline and represented 0.27 g
-  maximum were preserved;
-- empirical Bullarum numeric extrema were not promoted into universal
-  biological limits;
-- both represented Fungoida Stabitis paths gained bounded positive regional
-  support for Galactic Centre, Odin's Hold and Orion-Cygnus Arm;
-- a known Stabitis region outside those supported regions remains unsupported,
-  not disproven, because coverage remains `Partial`;
-- Stabitis Argon / Argon-rich research was not promoted into production because
-  the available specialist evidence did not provide a sufficiently aligned,
-  independently supported condition path;
-- Fungoida Gelata remains deliberately disputed and unchanged because specialist
-  evidence disagrees over volcanism significance;
-- Fungoida earned no new occurrence evaluator primitive;
-- complete Fungoida regression is **17 / 17 GREEN / GIG**;
-- complete Core regression is **883 / 883 GREEN / GIG**;
+- all six represented Osseus rules remain `Partial`;
+- Fractus retained its conservative Carbon-Dioxide / Rocky-or-HMC / gravity
+  core and gained a sourced `NOT Perseus Arm` excluded-region condition;
+- Pellebantus retained the same conservative environmental core and gained the
+  same sourced `NOT Perseus Arm` excluded-region condition;
+- Fractus and Pellebantus still intentionally contain no narrow temperature
+  condition because the specialist source contains internal summary-versus-
+  detail disagreement;
+- Discus retains the conservative Water / Water-rich Rocky-or-HMC baseline;
+- broader Discus atmosphere/body observations remain research evidence rather
+  than an unexplained wildcard or flattened universal production path;
+- Spiralis retains its direct Planet-A field corroboration and conservative
+  represented gravity ceiling;
+- Pumice retains its broad source-backed atmosphere/body path;
+- the empirical approximately-0.28 g Spiralis/Pumice observations were not
+  promoted into replacement universal gravity limits;
+- Cornibus retains its existing positive Perseus-family regional support and
+  represented 180-195 K path;
+- Osseus earned no new occurrence evaluator primitive;
+- complete Osseus regression is **14 / 14 GREEN / GIG**;
+- complete Core regression is **889 / 889 GREEN / GIG**;
 - complete Windows solution is **GREEN / GIG**.
 
 The next engineering task is:
 
-**Perform a read-only CODEX-03 reconciliation of the six represented Osseus
+**Perform a read-only CODEX-03 reconciliation of the eight represented Stratum
 production rules against the completed specialist audit.**
 
-For each represented Osseus rule:
+For each represented Stratum rule:
 
-1. locate the exact current production condition path;
-2. locate its corresponding CODEX audit row and provenance;
-3. classify it as:
-   - keep as currently represented;
-   - provenance-backed refinement candidate;
-   - disputed / preserve without change;
+1. inspect the exact current production condition path;
+2. map it to the corresponding CODEX audit row and provenance;
+3. classify it as keep, refinement candidate, or disputed;
 4. preserve `Partial` semantics;
-5. distinguish empirical observations from defensible biological boundaries;
+5. preserve source disagreements instead of selecting convenient numeric bounds;
 6. identify whether existing condition shapes already express any earned
    refinement;
 7. only then begin the smallest defensible test-first production checkpoint.
 
-The completed specialist audit already records a direct temperature-source
-disagreement for Osseus Fractus and Osseus Pellebantus.
+The specialist audit already records multiple Stratum temperature disagreements.
 
-Do not silently resolve that disagreement.
+Do not silently normalize those disagreements into one definitive boundary.
 
 Do not begin CODEX-04 missing-species population.
 
 Do not begin BSR-08 comparative biological Judgement.
-
-Do not resurrect clipboard-per-waypoint navigation as the default route flow.
 
 Brain first.
 

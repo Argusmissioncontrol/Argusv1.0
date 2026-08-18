@@ -26,16 +26,16 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`61b69b2`
+`b7713f7`
 
-`feat: add sourced Stabitis regional occurrence support`
+`feat: add sourced Osseus Perseus exclusions`
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
 Core regression:
 
-**883 / 883 GREEN / GIG**
+**889 / 889 GREEN / GIG**
 Complete Windows solution build:
 
 **GREEN / GIG**
@@ -1271,7 +1271,7 @@ Missing-species population remains CODEX-04.
 
 Status:
 
-**ACTIVE / BACTERIUM + FUNGOIDA SHELVES COMPLETE / OSSEUS NEXT**
+**ACTIVE / BACTERIUM + FUNGOIDA + OSSEUS SHELVES COMPLETE / STRATUM NEXT**
 
 Bacterium shelf closure:
 
@@ -1325,6 +1325,31 @@ Production checkpoints:
   `6c48bd6 - feat: add sourced Bullarum nitrogen occurrence path`;
 - Stabitis:
   `61b69b2 - feat: add sourced Stabitis regional occurrence support`.
+Osseus shelf closure:
+
+- **6 / 6** represented Osseus rules reconciled;
+- all remain `Partial`;
+- Fractus gained one sourced `NOT Perseus Arm` excluded-region condition;
+- Pellebantus gained the same sourced excluded-region condition;
+- neither Fractus nor Pellebantus gained a narrow temperature rule because the
+  specialist source contains unresolved summary-versus-detail disagreement;
+- Discus retained its conservative Water-family Rocky/HMC baseline; broader
+  atmosphere/body observations remain research leads rather than a wildcard;
+- Spiralis retained direct Planet-A field corroboration;
+- Pumice retained its broad source-backed path;
+- empirical gravity observations around 0.28 g were not promoted into replacement
+  universal limits for Spiralis or Pumice;
+- Cornibus retained its existing positive Perseus-family regional support and
+  180-195 K represented path;
+- Osseus required no new occurrence evaluator primitive;
+- Osseus regression: **14 / 14 GREEN / GIG**;
+- Core regression: **889 / 889 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**.
+
+Production checkpoint:
+
+- Fractus / Pellebantus exclusions:
+  `b7713f7 - feat: add sourced Osseus Perseus exclusions`.
 CODEX-03 owns provenance-aware refinement of the 46 currently represented
 occurrence rules.
 
@@ -1334,10 +1359,10 @@ Representation does not prove completeness or universal correctness.
 
 Exact next action:
 
-**Perform a read-only rule-to-audit reconciliation of the Osseus shelf before
-changing Osseus production code.**
+**Perform a read-only rule-to-audit reconciliation of the Stratum shelf before
+changing Stratum production code.**
 
-For each represented Osseus rule:
+For each represented Stratum rule:
 
 1. inspect the exact production condition path;
 2. map it to the corresponding CODEX audit row and source disagreement notes;
