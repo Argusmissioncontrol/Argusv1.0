@@ -65,11 +65,63 @@ internal static class TussockOccurrenceRules
                 "CarbonDioxide",
                 "CarbonDioxideRich")),
 
-        CarbonDioxideTemperatureRule(
+        Rule(
             "$Codex_Ent_Tussocks_07",
             "Tussock Serrati",
-            170.0,
-            175.0),
+            ExobiologyOccurrenceConfidence.SpecialistReference,
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "CarbonDioxide",
+                        "CarbonDioxideRich"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceTemperatureK =
+                    new ExobiologyNumericConstraint(
+                        Minimum:
+                            170.0,
+                        Maximum:
+                            175.0),
+
+                // Canonn closely corroborates the represented temperature
+                // core and reports Sagittarius-Carina plus Perseus-family
+                // support including Ryker's Hope while excluding
+                // Galactic Centre.
+                //
+                // HMC observations remain separate body-class evidence and
+                // are not silently folded into this Rocky path.
+
+                GalacticRegionIds =
+                    new[]
+                    {
+                        21,  // Sagittarius-Carina Arm
+                        3,   // Ryker's Hope
+                        30   // Perseus Arm
+                    },
+
+                ExcludedGalacticRegionIds =
+                    new[]
+                    {
+                        1  // Galactic Centre
+                    },
+
+                SurfaceGravityG =
+                    BelowMaximumGravity(),
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "Preserves the represented Rocky/Carbon-Dioxide-family/170-175-K/below-0.27-g core. Canonn closely corroborates the temperature core and adds Sagittarius-Carina plus Perseus-family support including Ryker's Hope while excluding Galactic Centre. HMC evidence remains a separate unresolved body-class refinement. Coverage remains Partial."
+            }),
 
         CarbonDioxideTemperatureRule(
             "$Codex_Ent_Tussocks_08",
