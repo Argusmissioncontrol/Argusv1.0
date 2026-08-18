@@ -17,6 +17,9 @@ public class CommanderBriefingService
     private readonly BodyEnvironmentKnowledge _bodyEnvironmentKnowledge =
         new();
 
+    private readonly StellarRelationshipKnowledge _stellarRelationshipKnowledge =
+        new();
+
     private readonly SystemSurveyKnowledge _systemSurveyKnowledge =
         new();
 
@@ -78,6 +81,18 @@ public class CommanderBriefingService
     /// </summary>
     public BodyEnvironmentKnowledge BodyEnvironment =>
         _bodyEnvironmentKnowledge;
+
+    /// <summary>
+    /// CODEX-02:
+    ///
+    /// Authoritative stellar/body relationship World Knowledge from
+    /// Frontier Scan evidence.
+    ///
+    /// This remains independent from planetary environment,
+    /// biological occurrence, Commander State and Judgement.
+    /// </summary>
+    public StellarRelationshipKnowledge StellarRelationships =>
+        _stellarRelationshipKnowledge;
 
 
     /// <summary>
@@ -173,6 +188,22 @@ public class CommanderBriefingService
         IEnumerable<string> journalLines)
     {
         _bodyEnvironmentKnowledge.Observe(
+            journalLines);
+    }
+
+    /// <summary>
+    /// CODEX-02:
+    ///
+    /// Recover stellar/body relationship World Knowledge from
+    /// historical Frontier Scan evidence.
+    ///
+    /// This does not mutate CommanderState and does not infer
+    /// biological eligibility.
+    /// </summary>
+    public void RecoverStellarRelationships(
+        IEnumerable<string> journalLines)
+    {
+        _stellarRelationshipKnowledge.Observe(
             journalLines);
     }
 
@@ -283,6 +314,9 @@ public class CommanderBriefingService
             history);
 
         _bodyEnvironmentKnowledge.Observe(
+            history);
+
+        _stellarRelationshipKnowledge.Observe(
             history);
 
         _systemSurveyKnowledge.Observe(
