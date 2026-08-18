@@ -89,9 +89,50 @@ internal static class TussockOccurrenceRules
             "$Codex_Ent_Tussocks_10",
             "Tussock Divisa",
             ExobiologyOccurrenceConfidence.SpecialistReference,
-            RockyAmmoniaInRegions(
-                3,
-                30)),
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Ammonia"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                GalacticRegionIds =
+                    new[]
+                    {
+                        3,   // Ryker's Hope
+                        30   // Perseus Arm
+                    },
+
+                // Canonn independently corroborates the represented
+                // Perseus-family support and explicitly excludes
+                // Galactic Centre.
+                //
+                // Coverage remains Partial. This negative evidence does
+                // not turn other unmatched regions into proof of
+                // biological impossibility.
+
+                ExcludedGalacticRegionIds =
+                    new[]
+                    {
+                        1  // Galactic Centre
+                    },
+
+                SurfaceGravityG =
+                    BelowMaximumGravity(),
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "Preserves the represented Rocky/Ammonia/below-0.27-g and Ryker's Hope/Perseus Arm path. Canonn independently corroborates the Perseus-family support and explicitly excludes Galactic Centre. HMC observations and the approximately 0.28-g gravity disagreement remain unresolved. Coverage remains Partial."
+            }),
 
         CarbonDioxideTemperatureRule(
             "$Codex_Ent_Tussocks_11",
