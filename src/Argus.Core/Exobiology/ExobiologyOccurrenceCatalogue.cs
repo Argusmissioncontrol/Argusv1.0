@@ -108,6 +108,8 @@ public static class ExobiologyOccurrenceCatalogue
 
     private static readonly ExobiologyOccurrenceRule[] Rules =
     [
+        .. AleoidaOccurrenceRules.All,
+
         .. BacteriumOccurrenceRules.All,
 
         .. FungoidaOccurrenceRules.All,
