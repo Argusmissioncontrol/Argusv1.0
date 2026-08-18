@@ -48,7 +48,32 @@ internal static class FungoidaOccurrenceRules
                     },
 
                 SurfaceGravityG =
-                    MaximumGravity()
+                    MaximumGravity(),
+
+                // Canonn Research reports positive Orion-Cygnus-family
+                // support including Odin's Hold and Galactic Centre.
+                //
+                // These are bounded positive support only.
+                //
+                // Coverage remains Partial, so another known region means
+                // unsupported by this represented path, not impossible.
+
+                GalacticRegionIds =
+                    new[]
+                    {
+                        1,  // Galactic Centre
+                        4,  // Odin's Hold
+                        16  // Orion-Cygnus Arm
+                    },
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "DSN owns the represented body-local atmosphere/numeric core; Canonn adds bounded positive support for Orion-Cygnus Arm, Odin's Hold and Galactic Centre. Coverage remains Partial."
             },
 
             new ExobiologyOccurrenceConditionSet
@@ -64,7 +89,32 @@ internal static class FungoidaOccurrenceRules
                     CarbonDioxideTemperatureWindow(),
 
                 SurfaceGravityG =
-                    MaximumGravity()
+                    MaximumGravity(),
+
+                // Canonn Research reports positive Orion-Cygnus-family
+                // support including Odin's Hold and Galactic Centre.
+                //
+                // These are bounded positive support only.
+                //
+                // Coverage remains Partial, so another known region means
+                // unsupported by this represented path, not impossible.
+
+                GalacticRegionIds =
+                    new[]
+                    {
+                        1,  // Galactic Centre
+                        4,  // Odin's Hold
+                        16  // Orion-Cygnus Arm
+                    },
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "DSN owns the represented body-local atmosphere/numeric core; Canonn adds bounded positive support for Orion-Cygnus Arm, Odin's Hold and Galactic Centre. Coverage remains Partial."
             }),
 
         Rule(
