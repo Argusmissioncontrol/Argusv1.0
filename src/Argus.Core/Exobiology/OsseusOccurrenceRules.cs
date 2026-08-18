@@ -36,7 +36,29 @@ internal static class OsseusOccurrenceRules
                     RockyPlanetClasses(),
 
                 SurfaceGravityG =
-                    MaximumGravity()
+                    MaximumGravity(),
+
+                // Canonn Research reports this species as
+                // NOT Perseus Arm.
+                //
+                // Coverage remains Partial, so this is a
+                // bounded negative support condition rather
+                // than exhaustive occurrence truth.
+
+                ExcludedGalacticRegionIds =
+                    new[]
+                    {
+                        30  // Perseus Arm
+                    },
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "DSN owns the represented atmosphere/body/gravity core; Canonn adds the NOT Perseus Arm exclusion. Conflicting temperature ranges remain deliberately unrepresented."
             }),
 
         Rule(
@@ -175,7 +197,29 @@ internal static class OsseusOccurrenceRules
                     RockyPlanetClasses(),
 
                 SurfaceGravityG =
-                    MaximumGravity()
+                    MaximumGravity(),
+
+                // Canonn Research reports this species as
+                // NOT Perseus Arm.
+                //
+                // Coverage remains Partial, so this is a
+                // bounded negative support condition rather
+                // than exhaustive occurrence truth.
+
+                ExcludedGalacticRegionIds =
+                    new[]
+                    {
+                        30  // Perseus Arm
+                    },
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "DSN owns the represented atmosphere/body/gravity core; Canonn adds the NOT Perseus Arm exclusion. Conflicting temperature ranges remain deliberately unrepresented."
 
                 // A narrower temperature range is intentionally NOT encoded.
                 //
