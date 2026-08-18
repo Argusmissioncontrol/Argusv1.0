@@ -194,7 +194,33 @@ internal static class StratumOccurrenceRules
                     Rocky(),
 
                 SurfaceTemperatureK =
-                    Above190()
+                    Above190(),
+
+                // Canonn Research reports Sagittarius-Carina preference
+                // including Odin's Hold and Galactic Centre.
+                //
+                // The empirical 174.78 K observation remains disagreement
+                // evidence and does not alter the source-backed >190 K path.
+                //
+                // Coverage remains Partial. Another known region is therefore
+                // unsupported by this represented path, not impossible.
+
+                GalacticRegionIds =
+                    new[]
+                    {
+                        1,   // Galactic Centre
+                        4,   // Odin's Hold
+                        21   // Sagittarius-Carina Arm
+                    },
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "DSN owns the represented Rocky/atmosphere/greater-than-190-K core. Canonn adds bounded Sagittarius-Carina regional support including Odin's Hold and Galactic Centre. The empirical 174.78 K observation remains unresolved disagreement evidence and is not promoted into production."
             }),
 
         Rule(
