@@ -82,6 +82,41 @@ internal static class FungoidaOccurrenceRules
 
                 SurfaceGravityG =
                     MaximumGravity()
+            },
+
+            // CODEX-03:
+            //
+            // BioScan v2.9.1 and current Canonn research
+            // independently support a Nitrogen Bullarum path
+            // on Rocky-Ice bodies without volcanism.
+            //
+            // Empirical numeric extrema remain unpromoted.
+
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Nitrogen"
+                    },
+
+                PlanetClasses =
+                    new[]
+                    {
+                        "Rocky ice body"
+                    },
+
+                VolcanismRequirement =
+                    ExobiologyVolcanismRequirement.None,
+
+                ProvenanceSource =
+                    "EDMC-BioScan + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "BioScan v2.9.1; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "BioScan and Canonn independently support Nitrogen Bullarum on Rocky-Ice bodies without volcanism. Empirical numeric bounds remain unpromoted."
             }),
 
         Rule(
