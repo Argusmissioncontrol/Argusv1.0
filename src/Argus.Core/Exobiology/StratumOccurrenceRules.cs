@@ -211,7 +211,35 @@ internal static class StratumOccurrenceRules
                     Rocky(),
 
                 SurfaceTemperatureK =
-                    Above190()
+                    Above190(),
+
+                // Canonn Research reports positive Perseus-family support
+                // including Ryker's Hope and excludes Galactic Centre.
+                //
+                // Coverage remains Partial. Other known regions therefore
+                // remain unsupported by this represented path, not impossible.
+
+                GalacticRegionIds =
+                    new[]
+                    {
+                        3,  // Ryker's Hope
+                        30  // Perseus Arm
+                    },
+
+                ExcludedGalacticRegionIds =
+                    new[]
+                    {
+                        1  // Galactic Centre
+                    },
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "DSN owns the represented Rocky/atmosphere/greater-than-190-K core; Canonn adds bounded positive Perseus-family support and excludes Galactic Centre. Coverage remains Partial."
             })
     };
 
