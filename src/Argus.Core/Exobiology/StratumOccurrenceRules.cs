@@ -141,7 +141,39 @@ internal static class StratumOccurrenceRules
                     Rocky(),
 
                 SurfaceTemperatureK =
-                    Between165And190()
+                    Between165And190(),
+
+                // Canonn Research reports a Scutum-Centaurus Arm
+                // preference while excluding Odin's Hold and Galactic Centre.
+                //
+                // ARGUS already represents the same Scutum-Centaurus family
+                // wording as the canonical Inner and Outer region pair.
+                //
+                // Coverage remains Partial. Other known regions are therefore
+                // unsupported by this represented path, not impossible.
+
+                GalacticRegionIds =
+                    new[]
+                    {
+                        9,   // Inner Scutum-Centaurus Arm
+                        26   // Outer Scutum-Centaurus Arm
+                    },
+
+                ExcludedGalacticRegionIds =
+                    new[]
+                    {
+                        1,  // Galactic Centre
+                        4   // Odin's Hold
+                    },
+
+                ProvenanceSource =
+                    "Deep Space Network + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "DSN researched 2026-08-12; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "DSN owns the represented Rocky/atmosphere/165-190 K core; Canonn adds Scutum-Centaurus regional support and excludes Galactic Centre and Odin's Hold. ARGUS maps the broad Scutum-Centaurus family to canonical region IDs 9 and 26, consistent with existing production precedent. Coverage remains Partial."
             }),
 
         Rule(
