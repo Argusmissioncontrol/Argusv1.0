@@ -284,13 +284,99 @@ internal static class TussockOccurrenceRules
             "Tussock Capillum",
             ExobiologyOccurrenceConfidence.SpecialistReference,
 
-            RockyAtmosphere(
-                "Argon",
-                "ArgonRich"),
+            // Preserve the two existing conservative DSN Rocky paths
+            // exactly in behaviour.
 
-            RockyAtmosphere(
-                "Methane",
-                "MethaneRich"))
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Argon",
+                        "ArgonRich"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceGravityG =
+                    BelowMaximumGravity(),
+
+                ProvenanceSource =
+                    "Deep Space Network",
+
+                ProvenanceVersionOrDate =
+                    "researched 2026-08-12",
+
+                ProvenanceNotes =
+                    "Preserves the represented Rocky/Argon-family/below-0.27-g specialist path. Coverage remains Partial."
+            },
+
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Methane",
+                        "MethaneRich"
+                    },
+
+                PlanetClasses =
+                    Rocky(),
+
+                SurfaceGravityG =
+                    BelowMaximumGravity(),
+
+                ProvenanceSource =
+                    "Deep Space Network",
+
+                ProvenanceVersionOrDate =
+                    "researched 2026-08-12",
+
+                ProvenanceNotes =
+                    "Preserves the represented Rocky/Methane-family/below-0.27-g specialist path. Coverage remains Partial."
+            },
+
+            // Canonn records Capillum overwhelmingly on Rocky-Ice
+            // bodies while retaining Argon and Methane as the principal
+            // atmosphere families.
+            //
+            // The Canonn population also reaches approximately 0.28 g,
+            // while DSN gives the represented Tussock ceiling as 0.27 g.
+            //
+            // That numeric disagreement is deliberately NOT resolved on
+            // this path. Omitting SurfaceGravityG preserves the positive
+            // body/atmosphere evidence without promoting either numeric
+            // boundary into new universal biological truth.
+            //
+            // Argon-rich and Methane-rich are not copied onto this
+            // empirical path because the cited Canonn evidence names
+            // Argon and Methane.
+
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Argon",
+                        "Methane"
+                    },
+
+                PlanetClasses =
+                    new[]
+                    {
+                        "Rocky ice body"
+                    },
+
+                ProvenanceSource =
+                    "Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "data through 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "Canonn records Capillum overwhelmingly on Rocky-Ice bodies with Argon and Methane as the principal atmosphere families. Recorded gravity reaches approximately 0.28 g while DSN represents a 0.27-g Tussock ceiling; that disagreement remains unresolved and no gravity boundary is promoted on this empirical path. Coverage remains Partial."
+            })
     };
 
 
