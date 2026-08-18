@@ -26,18 +26,16 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`74815df`
+`5b43fda`
 
-`feat: compose stellar relationship knowledge`
-
+`feat: add sourced Verrata argon occurrence path`
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
 Core regression:
 
-**856 / 856 GREEN / GIG**
-
+**872 / 872 GREEN / GIG**
 Complete Windows solution build:
 
 **GREEN / GIG**
@@ -1273,7 +1271,31 @@ Missing-species population remains CODEX-04.
 
 Status:
 
-**ACTIVE NEXT SLICE**
+**ACTIVE / BACTERIUM SHELF COMPLETE / FUNGOIDA NEXT**
+
+Bacterium shelf closure:
+
+- **13 / 13** represented Bacterium rules reconciled;
+- all remain `Partial`;
+- Omentum received one separately sourced Nitrogen alternative path;
+- Scopulum received one separately sourced Argon alternative path;
+- Verrata received one separately sourced Argon alternative path;
+- Tela remains deliberately disputed and unchanged;
+- empirical dataset extrema were not promoted into universal biological
+  boundaries;
+- Core regression: **872 / 872 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**.
+
+Production checkpoints:
+
+- path provenance metadata:
+  `5481b8c - feat: add occurrence path provenance metadata`;
+- Omentum:
+  `5432ae3 - feat: add sourced Omentum nitrogen occurrence path`;
+- Scopulum:
+  `d158a22 - feat: add sourced Scopulum argon occurrence path`;
+- Verrata:
+  `5b43fda - feat: add sourced Verrata argon occurrence path`.
 
 CODEX-03 owns provenance-aware refinement of the 46 currently represented
 occurrence rules.
@@ -1282,12 +1304,12 @@ The existing rules are useful Partial specialist Knowledge.
 
 Representation does not prove completeness or universal correctness.
 
-Exact first action:
+Exact next action:
 
-**Perform a read-only rule-to-audit reconciliation beginning with the Bacterium
-shelf before changing production code.**
+**Perform a read-only rule-to-audit reconciliation of the Fungoida shelf before
+changing Fungoida production code.**
 
-For each represented Bacterium rule:
+For each represented Fungoida rule:
 
 1. inspect the exact production condition path;
 2. map it to the corresponding CODEX audit row and source disagreement notes;

@@ -27,19 +27,20 @@ Branch:
 
 `feature/explorer-open-loop-continuity`
 
-Final CODEX-02 production implementation checkpoint:
+Latest CODEX-03 production implementation checkpoint:
 
-`74815df`
+`5b43fda`
 
 Commit:
 
-`feat: compose stellar relationship knowledge`
+`feat: add sourced Verrata argon occurrence path`
 
-The documentation-only CODEX-02 closure commit containing this handover follows
-that implementation checkpoint.
+CODEX-03 has completed and verified the Bacterium existing-rule shelf.
+
+The documentation-only Bacterium shelf closure commit containing this handover
+follows that implementation checkpoint.
 
 Its final Git hash cannot truthfully be embedded inside itself.
-
 At resume, verify current HEAD with:
 
 `git log -1 --oneline --decorate`
@@ -67,22 +68,18 @@ Complete Windows solution:
 
 Core regression:
 
-**856 / 856 GREEN / GIG**
+**872 / 872 GREEN / GIG**
 
-Focused CODEX-02 stellar integration at final implementation checkpoint:
+Focused CODEX-03 Bacterium verification:
 
-- briefing/runtime composition: **4 / 4 GREEN / GIG**;
-- all stellar relationship tests: **16 / 16 GREEN / GIG**.
+- **13 / 13** production Bacterium species present;
+- Bacterium-focused regression: **GREEN / GIG**;
+- Omentum sourced Nitrogen refinement: **GREEN / GIG**;
+- Scopulum sourced Argon refinement: **GREEN / GIG**;
+- Verrata sourced Argon refinement: **GREEN / GIG**.
 
-The complete Core suite and Windows solution were green after
-`StellarRelationshipKnowledge` runtime composition.
-
-An occasional generated WPF temporary-project warning has been observed during
-Windows builds.
-
-When the complete solution exits successfully, that warning is treated as
-generated build-artifact noise rather than an ARGUS capability failure.
-
+The complete Core suite and Windows solution are green at the Bacterium
+CODEX-03 shelf-closure checkpoint.
 ---
 
 # Current Engineering State
@@ -99,7 +96,7 @@ Current operation state:
         COMPLETE
 
     CODEX-03:
-        ACTIVE NEXT SLICE
+        ACTIVE / BACTERIUM SHELF COMPLETE / FUNGOIDA NEXT
 
     CODEX-04:
         PLANNED AFTER CODEX-03
@@ -283,32 +280,61 @@ Model last.
 
 # Exact Immediate Continuation Point
 
+CODEX-03 remains active.
+
+The Bacterium shelf is complete:
+
+- **13 / 13** represented production rules reconciled;
+- all Bacterium rules remain `Partial`;
+- nine represented species were preserved without production refinement;
+- Bacterium Tela remains deliberately disputed and unchanged;
+- condition-path provenance metadata was added without changing evaluator
+  behaviour;
+- Bacterium Omentum gained one separately sourced Nitrogen / Icy /
+  Nitrogen-or-Ammonia-volcanism alternative path;
+- Bacterium Scopulum gained one separately sourced Argon / Icy-or-Rocky-Ice /
+  Carbon-Dioxide-or-Methane-volcanism alternative path;
+- Bacterium Verrata gained one separately sourced Argon / Icy-or-Rocky-Ice /
+  Water-volcanism alternative path;
+- empirical numeric extrema were not promoted into universal occurrence truth;
+- complete Core regression is **872 / 872 GREEN / GIG**;
+- complete Windows solution is **GREEN / GIG**.
+
 The next engineering task is:
 
-**Begin CODEX-03 with a read-only reconciliation of the 46 existing represented
-production occurrence rules against the completed specialist audit.**
+**Perform a read-only CODEX-03 reconciliation of the four represented Fungoida
+production rules against the completed specialist audit.**
 
-Start with the Bacterium shelf.
-
-For each represented Bacterium rule:
+For each represented Fungoida rule:
 
 1. locate the exact current production condition path;
 2. locate its corresponding CODEX audit row and provenance;
-3. classify the rule as:
+3. classify it as:
    - keep as currently represented;
    - provenance-backed refinement candidate;
    - disputed / preserve without change;
 4. preserve `Partial` semantics;
-5. do not convert empirical minima/maxima into universal biological limits;
-6. identify the smallest first refinement whose semantics are actually
-   defensible;
-7. only then begin a test-first production checkpoint.
+5. distinguish empirical observations from defensible biological boundaries;
+6. identify whether an existing condition shape already expresses any earned
+   refinement;
+7. only then begin the smallest defensible test-first production checkpoint.
+
+Known Fungoida questions already carried by the completed audit include:
+
+- Stabitis positive-region support and additional atmosphere paths;
+- Bullarum Nitrogen-path evidence and the disputed 0.27 g boundary;
+- Gelata volcanism disagreement;
+- Setisis body / numeric / volcanism refinement evidence.
 
 Do not begin CODEX-04 missing-species population.
 
 Do not begin BSR-08 comparative biological Judgement.
 
 Do not resurrect clipboard-per-waypoint navigation as the default route flow.
+
+Brain first.
+
+Model last.
 
 Truth outranks fluency.
 

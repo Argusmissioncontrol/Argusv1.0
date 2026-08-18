@@ -3413,8 +3413,129 @@ The next engineering slice is:
     provenance-aware reconciliation and refinement of the 46 represented
     occurrence rules
 
-Begin with a read-only comparison of the Bacterium production shelf against the
-completed specialist audit.
+### CODEX-03 Bacterium Shelf Closure
+
+The represented Bacterium shelf has now completed its CODEX-03 reconciliation.
+
+Verified production state:
+
+- **13 / 13** Bacterium species remain represented;
+- all Bacterium occurrence records remain `Partial`;
+- existing conservative DSN baselines were preserved;
+- condition-path provenance metadata is now available without changing
+  evaluator eligibility semantics.
+
+Production refinements accepted during the shelf:
+
+#### Bacterium Omentum
+
+Existing DSN path preserved:
+
+    Neon / NeonRich
+        +
+    Nitrogen / Ammonia volcanism
+
+Added separately sourced alternative:
+
+    Nitrogen atmosphere
+        +
+    Icy body
+        +
+    Nitrogen / Ammonia volcanism
+
+Path provenance:
+
+    EDMC-BioScan + Canonn Research
+
+No empirical numeric extrema were promoted.
+
+#### Bacterium Scopulum
+
+Existing DSN path preserved:
+
+    Neon / NeonRich
+        +
+    Carbon / Methane volcanism
+
+Added separately sourced alternative:
+
+    Argon atmosphere
+        +
+    Icy body / Rocky ice body
+        +
+    Carbon Dioxide / Methane volcanism
+
+Path provenance:
+
+    EDMC-BioScan + Canonn Research
+
+No empirical numeric extrema were promoted.
+
+#### Bacterium Verrata
+
+Existing DSN path preserved:
+
+    Neon / NeonRich
+        +
+    Water volcanism
+
+Added separately sourced alternative:
+
+    Argon atmosphere
+        +
+    Icy body / Rocky ice body
+        +
+    Water volcanism
+
+Path provenance:
+
+    EDMC-BioScan + Canonn Research
+
+No empirical numeric extrema were promoted.
+
+#### Bacterium Tela
+
+No production refinement was accepted.
+
+Tela remains a direct source-conflict canary because specialist evidence does
+not establish one defensible universal mandatory-volcanism model.
+
+Preserve the disagreement.
+
+Do not mark Tela Complete.
+
+#### Remaining Bacterium rules
+
+The other represented Bacterium rules were retained without CODEX-03 production
+change.
+
+Conservative representation remains distinct from exhaustive biological truth.
+
+Shelf verification:
+
+- Bacterium production species: **13 / 13**;
+- Bacterium-focused regression: **GREEN / GIG**;
+- complete Core regression: **872 / 872 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**.
+
+Production checkpoints:
+
+    5481b8c
+        feat: add occurrence path provenance metadata
+
+    5432ae3
+        feat: add sourced Omentum nitrogen occurrence path
+
+    d158a22
+        feat: add sourced Scopulum argon occurrence path
+
+    5b43fda
+        feat: add sourced Verrata argon occurrence path
+
+The next CODEX-03 shelf is Fungoida.
+
+Begin with a read-only comparison of the four represented Fungoida production
+rules against the completed specialist audit before changing production code.
 
 CODEX-04 remains responsible for missing-species population.
 
