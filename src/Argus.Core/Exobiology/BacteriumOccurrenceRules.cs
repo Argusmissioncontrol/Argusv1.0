@@ -184,6 +184,51 @@ internal static class BacteriumOccurrenceRules
                         "nitrogen",
                         "ammonia"
                     }
+            },
+
+            // CODEX-03:
+            //
+            // BioScan v2.9.1 explicitly records Omentum occurrence
+            // in Nitrogen atmosphere.
+            //
+            // Current Canonn Omentum research independently supports
+            // the Icy-body and nitrogen/ammonia volcanic relationship.
+            //
+            // Narrower empirical numeric predictor bounds are not
+            // promoted here as universal biological limits.
+
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Nitrogen"
+                    },
+
+                PlanetClasses =
+                    new[]
+                    {
+                        "Icy body"
+                    },
+
+                VolcanismRequirement =
+                    ExobiologyVolcanismRequirement.ContainsAny,
+
+                VolcanismContainsAny =
+                    new[]
+                    {
+                        "nitrogen",
+                        "ammonia"
+                    },
+
+                ProvenanceSource =
+                    "EDMC-BioScan + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "BioScan v2.9.1 / 9673d0b; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "BioScan explicitly adds Nitrogen-atmosphere occurrence; Canonn independently corroborates Icy Omentum with nitrogen/ammonia volcanism. Numeric empirical bounds remain unpromoted."
             }),
 
         AtmosphereRule(
