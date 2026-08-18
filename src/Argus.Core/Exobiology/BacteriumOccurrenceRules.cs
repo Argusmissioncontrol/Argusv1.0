@@ -306,6 +306,51 @@ internal static class BacteriumOccurrenceRules
                     {
                         "water"
                     }
+            },
+
+            // CODEX-03:
+            //
+            // BioScan v2.9.1 represents an Argon Verrata path on
+            // Icy / Rocky-Ice bodies with water volcanism.
+            //
+            // Current Canonn research independently reports Argon
+            // Verrata predominantly on the same body family and
+            // identifies water magma/geysers as the volcanic relation.
+            //
+            // Empirical numeric extrema remain unpromoted.
+
+            new ExobiologyOccurrenceConditionSet
+            {
+                AtmosphereTypes =
+                    new[]
+                    {
+                        "Argon"
+                    },
+
+                PlanetClasses =
+                    new[]
+                    {
+                        "Icy body",
+                        "Rocky ice body"
+                    },
+
+                VolcanismRequirement =
+                    ExobiologyVolcanismRequirement.ContainsAny,
+
+                VolcanismContainsAny =
+                    new[]
+                    {
+                        "water"
+                    },
+
+                ProvenanceSource =
+                    "EDMC-BioScan + Canonn Research",
+
+                ProvenanceVersionOrDate =
+                    "BioScan v2.9.1; Canonn data 30 Sep 3311",
+
+                ProvenanceNotes =
+                    "BioScan and Canonn independently support an Argon Verrata path on Icy/Rocky-Ice bodies with water volcanism. Empirical numeric bounds remain unpromoted."
             })
     };
 
