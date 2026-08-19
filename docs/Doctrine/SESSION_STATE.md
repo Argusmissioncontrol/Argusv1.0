@@ -415,7 +415,13 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a read-only CODEX-04 remaining-field selection pass.
+Implement Frutexa Acus test-first.
+
+Current hard continuity checkpoint entering this docs seal:
+
+`a129004`
+
+`docs: seal Tubus Compagibus production boundary`
 
 Current hard implementation checkpoint:
 
@@ -423,108 +429,131 @@ Current hard implementation checkpoint:
 
 `feat: add field-corroborated Tubus Compagibus occurrence rule`
 
-Incoming continuity checkpoint will be the docs-only Git checkpoint created by
-this Compagibus production seal.
+This Frutexa reconciliation seal will create the next docs-only continuity
+checkpoint.
 
-Verified boundary:
-
-    Compagibus:
-        27 / 27 GREEN
-
-    complete Tubus:
-        102 / 102 GREEN
+Verified current boundary:
 
     Core:
-        1227 / 1227 GREEN
+        1227 / 1227 GREEN / GIG
 
-    full serial solution rebuild:
-        GREEN
+    original-Odyssey field:
+        66 / 90 represented
 
-    compiler warnings:
-        0
-
-Current Tubus representation:
-
-    5 / 5 represented
-
-Tubus epistemic coverage:
-
-    Partial
-
-Tubus Complete genus coverage:
-
-    false
-
-Current original-Odyssey working coverage:
-
-    represented:
-        66 / 90
-
-    missing normal production occurrence records:
+    missing:
         24 / 90
 
-Compagibus current production state:
+    Frutexa:
+        0 / 7 represented
+
+Current-source Frutexa reconciliation completed read-only on 2026-08-19.
+
+Sources reconciled:
+
+    Deep Space Network
+    current Canonn Frutexa
+    current EDMC-BioScan Frutexa ruleset
+    Commander Frontier Warehouse
+
+Exact next production species:
+
+    Frutexa Acus
+
+Identity:
+
+    $Codex_Ent_Shrubs_02
+    Frutexa Acus
+    7,774,700 Cr
+
+Approved confidence:
 
     FieldCorroborated
+
+Approved coverage:
+
     Partial
 
-Represented path:
+Approved single conservative path:
 
     Rocky body
         +
     CarbonDioxide
         +
-    160 - 190 K inclusive
+    temperature < 195 K
         +
-    maximum gravity 0.15 g inclusive
-        +
-    GalacticRegionIds [1,4,18,21]
+    gravity <= 0.27 g
 
-Commander Frontier evidence directly corroborates region 18 / Inner Orion Spur
-through three distinct Compagibus body keys.
+Temperature maximum is exclusive.
 
-Do not reinterpret Tubus 5 / 5 representation as Complete occurrence coverage.
+Gravity maximum is inclusive.
 
-The next engineering action is NOT to blindly choose the next alphabetic
-species.
+Do not add:
 
-Instead inspect the remaining 24 original-Odyssey missing production records
-and select the next CODEX-04 slice using:
+- minimum temperature;
+- minimum gravity;
+- pressure;
+- mandatory volcanism;
+- CarbonDioxideRich;
+- any regional requirement;
+- stellar-class occurrence.
 
-1. evidence quality;
-2. architecture fit;
-3. expected catalogue-bias reduction;
-4. unresolved source conflict;
-5. testability;
-6. whether the species can use existing occurrence semantics without inventing
-   unjustified machinery.
+Commander Frontier corroboration:
 
-The selection pass is read-only.
+    HIP 60247 8 a
+        182309701995 | BodyID 13
+        region 18 / Inner Orion Spur
+        Rocky
+        CarbonDioxide
+        178.259674 K
+        approximately 0.049504877 g
 
-It must identify:
+    Wregoe QH-G c25-8 1 a
+        2283211657946 | BodyID 9
+        region 18 / Inner Orion Spur
+        Rocky
+        CarbonDioxide
+        162.598724 K
+        approximately 0.094282043 g
 
-- the remaining missing species;
-- their genera;
-- which already have strong reconciled evidence;
-- which are blocked by known unresolved semantics;
-- which species would provide the best next production slice;
-- whether a small genus-level batch is preferable to another one-species slice;
-- whether any candidate requires fresh current-source reconciliation before
-  approval.
+Both bodies lie inside the approved conservative environmental path.
 
-Do not implement a new species during the selection pass.
+Current Canonn's arm wording is tentative.
 
-Do not mark any genus Complete merely because all known species are represented
-unless epistemic completeness is separately earned.
+Current BioScan's Orion-Cygnus family rule is empirical foreign predictor
+semantics.
 
-Known deferred truth-canary work must remain deferred unless new evidence
-resolves it.
+Neither becomes an Acus regional production requirement.
+
+Expected Acus implementation shape:
+
+- add the Frutexa production shelf only when the Acus rule is introduced;
+- add a dedicated Acus test file;
+- establish test-first RED before the production rule;
+- prove <195-K upper temperature semantics;
+- prove <=0.27-g maximum-gravity semantics;
+- prove both Commander exact-body environments Eligible;
+- prove region 18 is not rejected;
+- prove unrelated regions are not rejected merely because BioScan carries a
+  region-family rule;
+- prove missing required body facts remain Indeterminate;
+- prove nonmatching Partial conditions remain Indeterminate;
+- keep Frutexa genus Complete coverage false;
+- introduce no new evaluator primitive;
+- run focused Frutexa tests;
+- run complete Core;
+- run a serial full solution rebuild with zero warnings;
+- explicitly stage only the Acus production slice.
+
+Do not implement Collum, Fera, Flabellum, Flammasis, Metallicum or Sponsae in
+the Acus commit.
+
+Flabellum remains deferred because exact negative Scutum-Centaurus canonical-ID
+scope is unresolved.
+
+The other Frutexa candidates require their own focused production dispositions
+after Acus.
 
 Do not begin BSR-08.
-
-BSR-08 remains blocked until catalogue coverage bias is sufficiently reduced.
-
-Do not begin broad Voice expansion.
 
 Brain first.
 
