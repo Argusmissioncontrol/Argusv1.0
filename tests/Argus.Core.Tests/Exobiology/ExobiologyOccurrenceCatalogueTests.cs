@@ -31,7 +31,8 @@ public sealed class ExobiologyOccurrenceCatalogueTests
                 "Fungoida Setisis",
                 "Osseus Spiralis",
                 "Stratum Paleas",
-                "Stratum Laminamus"
+                "Stratum Laminamus",
+                "Tubus Rosarium"
             },
             eligible);
     }
