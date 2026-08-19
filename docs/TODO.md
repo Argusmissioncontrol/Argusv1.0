@@ -26,14 +26,15 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`740de23`
+`b37ff08`
 
-`feat: add sourced Cactoida Vermis occurrence rule`
+`feat: add sourced Fonticulua Lapida occurrence rule`
 
-This is the latest completed production implementation checkpoint.
+This is the latest completed production implementation boundary.
 
-The documentation-only Cactoida boundary closure follows it; its final Git hash
-must be verified from HEAD rather than embedded inside itself.
+The documentation-only Fonticulua continuity closure follows that production
+checkpoint; verify its final Git hash from current HEAD rather than attempting
+to embed a self-referential hash inside the document.
 
 Current working branch:
 
@@ -41,15 +42,19 @@ Current working branch:
 
 Core regression:
 
-**1047 / 1047 GREEN / GIG**
+**1125 / 1125 GREEN / GIG**
 
-Cactoida regression:
+Fonticulua regression:
 
-**66 / 66 GREEN / GIG**
+**78 / 78 GREEN / GIG**
 
-Complete Windows solution build:
+Complete Windows solution rebuild:
 
 **GREEN / GIG**
+
+Compiler warnings:
+
+**0**
 
 Current active engineering slice:
 
@@ -61,30 +66,35 @@ CODEX-04 remains active.
 
 Current original-Odyssey working coverage:
 
-- **55 / 90 represented**;
-- **35 / 90 still missing normal production occurrence records**.
+- **61 / 90 represented**;
+- **29 / 90 still missing normal production occurrence records**.
 
 Accepted CODEX-04 population:
 
 - Aleoida: **4 / 5 represented / Partial**;
-- Cactoida: **5 / 5 represented / Partial**.
+- Cactoida: **5 / 5 represented / Partial**;
+- Fonticulua: **6 / 6 represented / Partial**.
 
 Aleoida Spica remains deliberately deferred because its exact canonical
 excluded-region breadth is not yet defended.
 
-All five Cactoida species are represented, but every rule remains `Partial`.
+Every accepted CODEX-04 rule remains `Partial`.
 
-Therefore Cactoida representation does not imply Complete genus occurrence
+Therefore represented genus membership does not imply Complete occurrence
 truth.
 
-No new occurrence evaluator primitive was introduced by the Cactoida slice.
+No new occurrence evaluator primitive was introduced by the Fonticulua slice.
 
 Exact next engineering action:
 
-**Implement Fonticulua Campestris as the first Fonticulua CODEX-04 production slice, test-first, after confirming the existing ARGUS 0.27-g boundary convention.**
+**Perform a read-only current-source reconciliation of Tubus before selecting
+or implementing any Tubus production rule.**
 
-BSR-08 remains blocked until occurrence coverage is sufficiently reconciled that
-comparative biological Judgement will not merely reward catalogue coverage.
+No Tubus species is pre-approved.
+
+BSR-08 remains blocked until occurrence coverage is sufficiently reconciled
+that comparative biological Judgement will not merely reward catalogue
+coverage.
 
 ## Priority 0 - Operation BIOLOGICAL SWEEP / DESTINATION ASSISTANCE
 
@@ -1356,22 +1366,24 @@ normalized.
 
 Status:
 
-**ACTIVE / ALEOIDA + CACTOIDA POPULATION SLICES ACCEPTED / 35 ORIGINAL SPECIES REMAIN**
+**ACTIVE / ALEOIDA + CACTOIDA + FONTICULUA POPULATION SLICES ACCEPTED / 29 ORIGINAL SPECIES REMAIN**
 
-Current production checkpoint:
+Current production implementation checkpoint:
 
-`740de23 - feat: add sourced Cactoida Vermis occurrence rule`
+`b37ff08 - feat: add sourced Fonticulua Lapida occurrence rule`
 
 Current working coverage of the original Odyssey audit field:
 
     represented:
-        55 / 90
+        61 / 90
 
     missing normal production occurrence records:
-        35 / 90
+        29 / 90
 
 The 90-species figure remains audit bookkeeping rather than an architectural
 constant.
+
+Radicoida Unica remains separate from that original-90 arithmetic.
 
 Accepted CODEX-04 work so far:
 
@@ -1390,44 +1402,80 @@ Cactoida:
 - Pullulanta represented Partial;
 - Cortexum represented Partial;
 - Vermis represented Partial;
-- complete Cactoida regression: **66 / 66 GREEN / GIG**;
-- complete Core regression: **1047 / 1047 GREEN / GIG**;
-- complete Windows solution: **GREEN / GIG**;
-- no new occurrence evaluator primitive required;
-- Cactoida genus Complete coverage remains false.
+- **5 / 5 represented / Partial**;
+- genus Complete coverage remains false.
 
-Cactoida source disagreements remain explicit.
+Fonticulua:
+
+- Campestris represented Partial;
+- Segmentatus represented Partial;
+- Fluctus represented Partial;
+- Digitos represented Partial;
+- Upupam represented Partial;
+- Lapida represented Partial;
+- complete Fonticulua regression: **78 / 78 GREEN / GIG**;
+- complete Core regression: **1125 / 1125 GREEN / GIG**;
+- complete Windows solution rebuild: **GREEN / GIG**;
+- compiler warnings: **0**;
+- **6 / 6 represented / Partial**;
+- genus Complete coverage remains false;
+- no new occurrence evaluator primitive required.
+
+Fonticulua source disagreements remain durable specialist provenance in
+`docs/Research/CODEX_OCCURRENCE_AUDIT.md`.
 
 Do not convert:
 
-    five species represented
+    six species represented
         ->
-    exhaustive Cactoida biological truth
+    exhaustive Fonticulua biological truth
 
 A failed Partial path remains unsupported / Indeterminate rather than proof of
-impossibility.
+biological impossibility.
+
+Next accepted genus:
+
+**Tubus**
+
+Why Tubus is next:
+
+- 5 / 5 original species already audited;
+- no new occurrence-condition type is currently required;
+- body / atmosphere cores are generally strong;
+- Cavas, Compagibus and Conifer have strongly corroborated positive regional
+  relationships that fit the existing ARGUS `GalacticRegion` condition shape;
+- Rosarium and Sororibus offer strong non-regional environmental baselines;
+- the principal uncertainty is source-sensitive numeric refinement rather than
+  missing architecture.
+
+Frutexa and Concha remain accepted later CODEX-04 work.
+
+Frutexa is more heterogeneous and includes negative-region and source-breadth
+cases.
+
+Concha retains direct source disagreements, including the Aureolas atmosphere
+conflict.
 
 Exact next action:
 
-**Implement Fonticulua Campestris as the first Fonticulua CODEX-04 production slice, test-first.**
+**Perform a read-only maintained-source reconciliation of the entire Tubus genus
+before choosing a first production species.**
 
-Current-source reconciliation is complete.
+Before production:
 
-Accepted Campestris core:
+1. verify Tubus Codex identities and values from repository truth;
+2. recheck current Deep Space Network evidence;
+3. recheck current Canonn evidence;
+4. recheck current maintained EDMC-BioScan evidence where appropriate;
+5. distinguish defended biological baseline from empirical numeric extrema;
+6. map regional evidence through ARGUS-owned canonical region semantics;
+7. keep stellar colour-variant relationships separate from occurrence
+   eligibility;
+8. preserve disagreement and Unknown;
+9. confirm no new evaluator primitive is genuinely required;
+10. only then select the smallest defensible test-first production checkpoint.
 
-- Argon;
-- Icy / Rocky-Ice;
-- conservative specialist gravity boundary;
-- `Partial` coverage.
-
-Do not promote empirical temperature, pressure, minimum-gravity, volcanism or
-regional refinements into the first path.
-
-Before writing production, confirm the existing ARGUS comparator convention for
-the DSN-style 0.27-g maximum.
-
-The remaining five Fonticulua species retain separately documented disagreement
-or refinement questions in `docs/Research/CODEX_OCCURRENCE_AUDIT.md`.
+No Tubus species is pre-approved.
 
 Prefer clear data-oriented specialist Knowledge over species-specific procedural
 code where the existing architecture supports it.

@@ -1125,7 +1125,92 @@ CODEX-02 now has two additional concrete evidence questions:
 The per-species audit must continue before production catalogue population.
 
 ---
-## Batch 3 - Frutexa / Fumerola / Recepta
+#### CODEX-04 Fonticulua production boundary - 2026-08-19
+
+Fonticulua production population is now complete at the representation level:
+
+**6 / 6 REPRESENTED / PARTIAL**
+
+Accepted production checkpoints:
+
+    439fec0
+        feat: add sourced Fonticulua Campestris occurrence rule
+
+    7af2467
+        feat: add sourced Fonticulua Segmentatus occurrence rule
+
+    08a2854
+        feat: add sourced Fonticulua Fluctus occurrence rule
+
+    7f971b8
+        feat: add sourced Fonticulua Digitos occurrence rule
+
+    fd6a553
+        feat: add sourced Fonticulua Upupam occurrence rule
+
+    b37ff08
+        feat: add sourced Fonticulua Lapida occurrence rule
+
+Boundary verification:
+
+    Fonticulua:
+        78 / 78 GREEN / GIG
+
+    Core:
+        1125 / 1125 GREEN / GIG
+
+    complete Windows solution rebuild:
+        GREEN / GIG
+
+    compiler warnings:
+        0
+
+All six production occurrence records remain:
+
+    Partial
+
+Fonticulua genus Complete coverage remains:
+
+    false
+
+Therefore:
+
+    six represented species
+        !=
+    exhaustive Fonticulua occurrence truth
+
+Known source-sensitive evidence remains explicit rather than being normalized
+away:
+
+- Segmentatus Rocky-Ice body breadth;
+- Fluctus Rocky-Ice body breadth;
+- Digitos MethaneRich breadth and narrow empirical gravity population;
+- Upupam's Canonn internal Argon versus ArgonRich conflict;
+- Lapida's live Bioforge extreme-tail gravity / pressure aggregates;
+- empirical temperature, gravity and pressure refinements throughout the genus.
+
+The Upupam and Lapida focused autopsies above remain durable provenance.
+
+The earlier Batch-2 and pre-production Fonticulua reconciliation statements
+above are historical research checkpoints where they describe Fonticulua as
+unrepresented or Campestris as the next production candidate.
+
+They must not be read as the current implementation state after `b37ff08`.
+
+Current implementation truth is the six-rule
+`FonticuluaOccurrenceRules` production shelf.
+
+No new occurrence evaluator primitive was introduced.
+
+Current original-Odyssey working coverage after this boundary is:
+
+    represented:
+        61 / 90
+
+    missing:
+        29 / 90
+
+Radicoida Unica remains separate from the original-90 arithmetic.## Batch 3 - Frutexa / Fumerola / Recepta
 
 Audit status:
 

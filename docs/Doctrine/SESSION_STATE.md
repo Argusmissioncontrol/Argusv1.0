@@ -1,23 +1,12 @@
 # ARGUS Session State
 
----
+This document owns the volatile current engineering checkpoint.
 
-## Document Purpose
+It describes the repository as it exists now.
 
-This document records one current engineering reality.
-
-It is deliberately volatile.
-
-It should tell a new Mission Control:
-
-- where the repository is;
-- what has actually been implemented;
-- what has been verified;
-- what remains unresolved;
-- what the exact immediate next step is.
-
-Historical development belongs in Git history and the appropriate specialist or
-frozen records.
+Historical reasoning belongs in Git history, specialist research records and
+frozen historical documents rather than being retained here as a second current
+state.
 
 ---
 
@@ -27,49 +16,30 @@ Branch:
 
 `feature/explorer-open-loop-continuity`
 
-Latest completed CODEX-04 production implementation checkpoint:
+Latest completed CODEX-04 production implementation boundary:
 
-`740de23`
+`b37ff08`
 
 Commit:
 
-`feat: add sourced Cactoida Vermis occurrence rule`
+`feat: add sourced Fonticulua Lapida occurrence rule`
 
-That checkpoint completes the first two CODEX-04 population slices:
+That checkpoint completes the current Fonticulua production slice.
 
-- Aleoida: **4 / 5 represented / Partial**;
-- Cactoida: **5 / 5 represented / Partial**.
+The documentation-only Fonticulua boundary closure follows that implementation
+checkpoint.
 
-Aleoida Spica remains deliberately deferred.
+Its own Git hash cannot be embedded inside itself; verify the continuity closure
+from current HEAD with `git log -1`.
 
-All five Cactoida species are now represented, but every Cactoida rule remains
-`Partial`.
+Known intentional untracked evidence files:
 
-Therefore:
+- `ARGUS_SOURCE_BUNDLE.txt`
+- `argus-live-console.txt`
+- `cartography-manifest.csv`
+- `cartography-mine.jsonl`
 
-    five species represented
-        !=
-    exhaustive genus occurrence truth
-        !=
-    ExobiologyOccurrenceCoverage.Complete
-
-The documentation-only Cactoida boundary closure follows the production
-checkpoint above.
-
-Its final Git hash cannot truthfully be embedded inside itself.
-
-At resume, verify current HEAD with:
-
-`git log -1 --oneline --decorate`
-
-Known intentional untracked root evidence files remain:
-
-- `ARGUS_SOURCE_BUNDLE.txt`;
-- `argus-live-console.txt`;
-- `cartography-manifest.csv`;
-- `cartography-mine.jsonl`.
-
-Do not stage or remove them as part of normal continuity work.
+Do not stage, remove or rewrite those merely to make `git status` empty.
 
 Do not use `git add .`.
 
@@ -77,37 +47,44 @@ Do not use `git add .`.
 
 # Verification
 
+Fresh boundary reconnaissance at implementation checkpoint `b37ff08` verified:
+
 Complete Windows solution:
 
 **GREEN / GIG**
 
+Compiler warnings:
+
+**0**
+
 Core regression:
 
-**1047 / 1047 GREEN / GIG**
+**1125 / 1125 GREEN / GIG**
 
-Cactoida verification:
+Fonticulua regression:
 
-- Lapis implementation slice: sealed;
-- Peperatis implementation slice: sealed;
-- Pullulanta implementation slice: sealed;
-- Cortexum implementation slice: sealed;
-- Vermis focused verification: **14 / 14 GREEN / GIG**;
-- complete Cactoida regression: **66 / 66 GREEN / GIG**;
-- complete Cactoida represented field: **5 / 5**;
-- every Cactoida occurrence rule remains `Partial`;
-- Cactoida genus Complete coverage remains false;
-- forced production rebuilds completed with **0 compiler warnings**;
-- complete Windows solution remained **GREEN / GIG**.
+**78 / 78 GREEN / GIG**
 
-No new occurrence evaluator primitive was introduced by the Cactoida population
-slice.
+Fonticulua production field:
+
+**6 / 6 represented / Partial**
+
+Every Fonticulua occurrence rule remains:
+
+`ExobiologyOccurrenceCoverage.Partial`
+
+Fonticulua genus Complete coverage remains:
+
+**FALSE**
+
+No new occurrence evaluator primitive was introduced by the Fonticulua slice.
 
 ---
 
 # Current Engineering State
 
-Operation CODEX exists because BSR-08 comparative biological Judgement cannot
-be trusted while specialist occurrence coverage remains knowingly uneven.
+Operation CODEX remains the active prerequisite for trustworthy BSR-08
+comparative biological Judgement.
 
 Current operation state:
 
@@ -129,42 +106,40 @@ Current operation state:
     BSR-08:
         BLOCKED until catalogue-coverage bias is sufficiently removed
 
-CODEX-04 owns missing-species / missing-occurrence-path population.
+CODEX-04 owns missing-species and missing-occurrence-path population.
 
-Its goal is not to maximize a species counter.
+It remains Knowledge-completion work.
 
-Its goal is to reduce catalogue-coverage bias using provenance-backed Partial
-Knowledge while preserving disagreements and Unknown boundaries.
+Do not create architecture merely to make catalogue population faster.
 
 ---
 
-# CODEX-04 Current Coverage
+# Current Original-Odyssey Working Coverage
 
-Historical CODEX bookkeeping for the original Odyssey field:
+Original production field before CODEX-04:
 
-    original audited field:
-        90 species
+    46 / 90 represented
 
-    represented after CODEX-03:
-        46 species
-
-CODEX-04 accepted population so far:
+Accepted CODEX-04 additions:
 
     Aleoida:
-        4 represented
+        4
 
     Cactoida:
-        5 represented
+        5
+
+    Fonticulua:
+        6
 
 Therefore the current original-Odyssey working field is:
 
     represented:
-        55 / 90
+        61 / 90
 
     still missing normal production occurrence records:
-        35 / 90
+        29 / 90
 
-The number 90 remains historical/current audit bookkeeping.
+The number 90 remains audit bookkeeping.
 
 It is not an architectural constant.
 
@@ -173,208 +148,248 @@ folded into the original-90 arithmetic.
 
 ---
 
-# Completed CODEX-04 Aleoida Slice
+# Accepted CODEX-04 Production Slices
+
+## Aleoida
 
 Represented Partial:
 
-- Aleoida Arcus;
-- Aleoida Coronamus;
-- Aleoida Gravis;
-- Aleoida Laminiae.
+- Aleoida Arcus
+- Aleoida Coronamus
+- Aleoida Gravis
+- Aleoida Laminiae
 
 Deliberately deferred:
 
-- Aleoida Spica.
+- Aleoida Spica
 
 Spica's current specialist evidence agrees on the negative named-family
-direction but the exact canonical excluded-region breadth remains unresolved.
+direction, but exact canonical excluded-region breadth remains unresolved.
 
-ARGUS must not copy another predictor's broad computational region-family map
-merely to claim Aleoida completion.
+Do not import a foreign implementation's broad computational region-family map
+as ARGUS truth merely to finish Aleoida.
 
----
+## Cactoida
 
-# Completed CODEX-04 Cactoida Slice
+Represented Partial:
 
-All five species now have provenance-backed production occurrence Knowledge:
+- Cactoida Lapis
+- Cactoida Peperatis
+- Cactoida Pullulanta
+- Cactoida Cortexum
+- Cactoida Vermis
 
-- Cactoida Lapis;
-- Cactoida Peperatis;
-- Cactoida Pullulanta;
-- Cactoida Cortexum;
-- Cactoida Vermis.
+Cactoida:
 
-Implementation checkpoints:
+**5 / 5 represented / Partial**
 
-- `04a8eba` - Lapis;
-- `50beeee` - Peperatis;
-- `d59aa77` - Pullulanta;
-- `1775faf` - Cortexum;
-- `740de23` - Vermis.
+Cactoida genus Complete coverage remains false.
 
-Current-source reconciliation checkpoints preceding production:
+## Fonticulua
 
-- `9b57943` - reconcile Cactoida occurrence evidence;
-- `19062cb` - deduplicate the Cactoida reconciliation note.
+Represented Partial:
 
-The Cactoida slice deliberately preserved source disagreements rather than
-normalizing them:
+- Fonticulua Campestris
+- Fonticulua Segmentatus
+- Fonticulua Fluctus
+- Fonticulua Digitos
+- Fonticulua Upupam
+- Fonticulua Lapida
 
-- Lapis:
-  bounded Sagittarius-Carina support; gravity/pressure edges remain
-  provenance-sensitive;
-- Peperatis:
-  bounded Scutum-Centaurus support; broader foreign computational family maps
-  are not imported;
-- Pullulanta:
-  conservative Carbon Dioxide path; CarbonDioxideRich and 195.39 / 197 K
-  extensions remain unpromoted;
-- Cortexum:
-  conservative 180-195 K Carbon Dioxide path; the 158.67 K low-temperature
-  canary, upper-temperature extensions and CarbonDioxideRich breadth remain
-  explicit evidence rather than replacement law;
-- Vermis:
-  strong Water / Rocky-HMC baseline; no universal temperature, region or
-  volcanism requirement was invented; the separately sourced Sulphur Dioxide
-  branch remains unpromoted.
+Fonticulua:
 
-All remain `Partial`.
+**6 / 6 represented / Partial**
 
-A failed represented path therefore does not prove biological impossibility.
+Fonticulua genus Complete coverage remains false.
+
+A failed represented Fonticulua path does not prove biological impossibility.
+
+Known nonmatching cases remain Indeterminate while coverage is Partial.
 
 ---
 
-# Retained CODEX Truth Boundaries
+# Fonticulua Boundary Decisions
 
-Important deferrals remain legitimate.
+The maintained Fonticulua field was reconciled against Deep Space Network,
+current Canonn research / Bioforge evidence and current EDMC-BioScan research
+where relevant.
 
-## Aleoida Spica
+Accepted production boundaries preserve source disagreement rather than
+silently averaging or normalizing it.
 
-Exact canonical excluded-region breadth remains unresolved.
+Important retained cases include:
 
-Do not import EDMC-BioScan family expansion wholesale.
+## Segmentatus
 
-## Clypeus Speculumi
+Represented:
 
-Parent-star relationship Knowledge exists.
+- Icy body
+- Neon / NeonRich
+- strict gravity below 0.27 g
 
-The biological distance threshold and exact referent semantics remain disputed.
+DSN-only Rocky-Ice breadth remains provenance rather than represented
+production breadth.
 
-Do not substitute `DistanceFromArrivalLS` for parent-star orbital distance.
+## Campestris
 
-## Electricae Pluma
+Represented:
 
-Stellar relationship Knowledge exists.
+- Argon
+- Icy / Rocky-Ice
+- strict gravity below 0.27 g
 
-The qualifying biological stellar set remains disputed.
+Empirical temperature, pressure and numeric extrema remain provenance.
 
-Do not invent one universal star list.
+## Fluctus
 
-## Electricae Radialem
+Represented:
 
-Nebula proximity is a legitimate specialist concept.
+- Oxygen
+- Icy
+- strict gravity below 0.27 g
 
-No sufficiently defended universal numeric proximity radius exists.
+DSN-only Rocky-Ice breadth remains provenance.
 
-Do not invent one.
+## Digitos
 
-## Cactoida empirical refinements
+Represented:
 
-Unpromoted Cactoida empirical temperature, gravity, pressure, atmosphere and
-volcanism refinements remain durable specialist evidence.
+- Methane
+- Icy / Rocky-Ice
+- strict gravity below 0.27 g
 
-They may earn future additional Partial paths.
+MethaneRich remains source-sensitive provenance.
 
-They do not retroactively make the conservative represented paths Complete.
+The much narrower empirical gravity population does not replace the specialist
+baseline.
+
+## Upupam
+
+Represented:
+
+- ArgonRich
+- Icy / Rocky-Ice
+- strict gravity below 0.27 g
+
+Deep Space Network and current BioScan independently support ArgonRich.
+
+Current Canonn descriptive prose agrees, while its structured atmosphere field
+says plain Argon.
+
+ARGUS preserves that contradiction.
+
+Plain Argon is not promoted and Argon / ArgonRich are not treated as synonyms.
+
+## Lapida
+
+Represented:
+
+- Nitrogen
+- Icy / Rocky-Ice
+- strict gravity below 0.27 g
+
+Live Canonn Bioforge reproduces an extreme-tail aggregate around 0.620059549 g
+and an extreme pressure aggregate around 1492.063913 atm.
+
+Those aggregate extrema are retained as evidence.
+
+ARGUS does not invent that they belong to the same underlying body.
+
+ARGUS does not promote a second high-gravity path or a replacement universal
+ceiling from those aggregate extrema.
+
+Known higher-gravity cases remain Indeterminate under Partial coverage.
+
+No direct Commander-owned Frontier Lapida observation was found in the local
+journal Warehouse during the focused autopsy.
 
 ---
 
-# Architectural Result
+# Remaining Important Deferred Evidence
 
-CODEX-04 has so far expanded specialist Knowledge rather than rebuilding the
-occurrence architecture.
+The following remain deliberately unresolved or deferred rather than being
+forced into production truth:
 
-No generic biological rule scripting engine was introduced.
+- Aleoida Spica exact excluded-region breadth;
+- Clypeus Speculumi parent-star distance threshold disagreement;
+- Electricae Pluma exact parent-star / stellar-class occurrence set;
+- Electricae Radialem nebula-proximity semantics;
+- other missing-species source disagreements documented in
+  `docs/Research/CODEX_OCCURRENCE_AUDIT.md`.
 
-No foreign cognition was imported.
+Unknown outranks invented precision.
 
-No generative model owns occurrence truth.
+---
 
-Mission Control remains presentation/orchestration.
+# Next Accepted CODEX-04 Genus
 
-Authoritative State and Knowledge remain upstream.
+The next accepted research slice is:
 
-Unknown remains distinct from impossible.
+**Tubus**
 
-Brain first.
+This selection is based on the current repository/audit boundary, not genus
+size alone.
 
-Model last.
+Tubus is attractive because:
+
+- all five original Tubus species are already audited;
+- the required condition dimensions are already expressible by ARGUS;
+- no new occurrence evaluator primitive is currently earned;
+- Cavas, Compagibus and Conifer have strongly corroborated positive regional
+  relationships;
+- Rosarium and Sororibus have useful strong environmental cores;
+- the major remaining questions are provenance-sensitive numeric boundaries
+  and exact current-source semantics.
+
+Frutexa remains valid later work but has a broader mixture of positive region,
+negative region, body-breadth and atmosphere-breadth cases.
+
+Concha remains valid later work but contains direct source-conflict cases,
+including Aureolas.
+
+No Tubus species is pre-approved for production.
 
 ---
 
 # Exact Immediate Continuation Point
 
-CODEX-04 remains active.
+Perform a:
 
-The full maintained-source Fonticulua reconciliation is complete.
+**read-only current-source Tubus reconciliation**
 
-Repository truth confirms:
+before writing any Tubus production rule.
 
-- Fonticulua has no production occurrence shelf yet;
-- Campestris is `$Codex_Ent_Fonticulus_02`;
-- Campestris base value is **1,000,000 Cr**;
-- existing occurrence conditions already express the required environmental
-  dimensions;
-- no new occurrence evaluator primitive is required.
+The reconciliation must:
 
-The next engineering task is:
+1. verify the five Tubus identities and values against repository truth;
+2. recheck maintained Deep Space Network Tubus evidence;
+3. recheck current Canonn Tubus evidence;
+4. recheck current maintained EDMC-BioScan Tubus evidence where licence and
+   provenance permit;
+5. reconcile body class, atmosphere, temperature, gravity, pressure and
+   volcanism claims per species;
+6. map positive regional relationships through ARGUS-owned canonical
+   `GalacticRegion` semantics rather than copying foreign region-family
+   expansions;
+7. preserve numeric boundary disagreement rather than averaging it;
+8. keep stellar colour-variant determinants separate from occurrence
+   eligibility;
+9. confirm again that no new occurrence primitive is actually required;
+10. only then select the smallest defensible first Tubus production slice.
 
-**Implement Fonticulua Campestris as the first Fonticulua CODEX-04 production
-slice, test-first.**
+Current research candidates include:
 
-Accepted first-slice semantic core:
+- Tubus Cavas
+- Tubus Compagibus
+- Tubus Conifer
+- Tubus Rosarium
+- Tubus Sororibus
 
-    Argon
-        AND
-    Icy or Rocky-Ice body
-        AND
-    defended conservative gravity boundary
+None is pre-approved.
 
-Do not promote:
+Do not begin BSR-08.
 
-- the empirical 50-150 K BioScan range;
-- the Canonn 50.00-158.73 K observed range;
-- empirical minimum gravity;
-- empirical pressure extrema;
-- a volcanism requirement;
-- a regional restriction.
-
-Before writing the rule, confirm the exact existing ARGUS convention for the
-DSN-style 0.27-g maximum so inclusive/exclusive boundary semantics are not
-invented.
-
-Campestris remains `Partial`.
-
-An unmatched Partial rule remains unsupported / Indeterminate rather than proof
-of biological impossibility.
-
-The remaining Fonticulua species retain explicit source-sensitive questions:
-
-- Segmentatus: Rocky-Ice body breadth;
-- Upupam: current Canonn Argon versus argon-rich internal wording conflict;
-- Lapida: major 0.27 / 0.276 / 0.62-g disagreement;
-- Fluctus: Rocky-Ice body breadth;
-- Digitos: Methane-rich breadth and much narrower empirical gravity model.
-
-Current original-Odyssey working coverage remains:
-
-    represented:
-        55 / 90
-
-    missing:
-        35 / 90
-
-BSR-08 remains blocked.
+Do not begin broad Voice work.
 
 Brain first.
 
