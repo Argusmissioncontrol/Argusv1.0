@@ -415,65 +415,64 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Implement Frutexa Acus test-first.
-
-Current hard continuity checkpoint entering this docs seal:
-
-`a129004`
-
-`docs: seal Tubus Compagibus production boundary`
+Perform a read-only focused Frutexa Collum current-source disposition.
 
 Current hard implementation checkpoint:
 
-`e16623e`
+`da8aef0`
 
-`feat: add field-corroborated Tubus Compagibus occurrence rule`
+`feat: add field-corroborated Frutexa Acus occurrence rule`
 
-This Frutexa reconciliation seal will create the next docs-only continuity
-checkpoint.
+Previous continuity checkpoint:
 
-Verified current boundary:
+`d1e26c3`
 
-    Core:
-        1227 / 1227 GREEN / GIG
+`docs: reconcile Frutexa and approve Acus path`
 
-    original-Odyssey field:
-        66 / 90 represented
+This Acus production seal will create the next docs-only continuity checkpoint.
 
-    missing:
-        24 / 90
+Verified Acus production boundary:
+
+    original test-first RED:
+        0 pass / 25 fail
+
+    Acus:
+        25 / 25 GREEN
 
     Frutexa:
-        0 / 7 represented
+        25 / 25 GREEN
 
-Current-source Frutexa reconciliation completed read-only on 2026-08-19.
+    Core:
+        1252 / 1252 GREEN / GIG
 
-Sources reconciled:
+    full serial solution rebuild:
+        GREEN
 
-    Deep Space Network
-    current Canonn Frutexa
-    current EDMC-BioScan Frutexa ruleset
-    Commander Frontier Warehouse
+    compiler warnings:
+        0
 
-Exact next production species:
+Current original-Odyssey field:
 
-    Frutexa Acus
+    represented:
+        67 / 90
 
-Identity:
+    missing:
+        23 / 90
 
-    $Codex_Ent_Shrubs_02
-    Frutexa Acus
-    7,774,700 Cr
+Current Frutexa representation:
 
-Approved confidence:
+    1 / 7 represented
+
+Frutexa Complete genus coverage:
+
+    false
+
+Acus production state:
 
     FieldCorroborated
-
-Approved coverage:
-
     Partial
 
-Approved single conservative path:
+Represented Acus path:
 
     Rocky body
         +
@@ -483,75 +482,57 @@ Approved single conservative path:
         +
     gravity <= 0.27 g
 
-Temperature maximum is exclusive.
+No Acus regional occurrence condition is represented.
 
-Gravity maximum is inclusive.
+Commander Frontier evidence directly corroborates two Acus bodies in canonical
+region 18 / Inner Orion Spur.
 
-Do not add:
+Those observations establish compatibility and do not become universal
+regional requirements.
 
-- minimum temperature;
-- minimum gravity;
-- pressure;
-- mandatory volcanism;
-- CarbonDioxideRich;
-- any regional requirement;
-- stellar-class occurrence.
+Exact next research species:
 
-Commander Frontier corroboration:
+    Frutexa Collum
 
-    HIP 60247 8 a
-        182309701995 | BodyID 13
-        region 18 / Inner Orion Spur
-        Rocky
-        CarbonDioxide
-        178.259674 K
-        approximately 0.049504877 g
+Identity:
 
-    Wregoe QH-G c25-8 1 a
-        2283211657946 | BodyID 9
-        region 18 / Inner Orion Spur
-        Rocky
-        CarbonDioxide
-        162.598724 K
-        approximately 0.094282043 g
+    $Codex_Ent_Shrubs_07
+    Frutexa Collum
+    1,639,800 Cr
 
-Both bodies lie inside the approved conservative environmental path.
+Current conservative Collum research baseline:
 
-Current Canonn's arm wording is tentative.
+    Rocky body
+        +
+    SulphurDioxide
+        +
+    maximum gravity 0.27 g
 
-Current BioScan's Orion-Cygnus family rule is empirical foreign predictor
-semantics.
+The next operation is read-only.
 
-Neither becomes an Acus regional production requirement.
+It must reconcile current Deep Space Network, current Canonn, current
+EDMC-BioScan and Commander Warehouse evidence for Collum.
 
-Expected Acus implementation shape:
+It must answer:
 
-- add the Frutexa production shelf only when the Acus rule is introduced;
-- add a dedicated Acus test file;
-- establish test-first RED before the production rule;
-- prove <195-K upper temperature semantics;
-- prove <=0.27-g maximum-gravity semantics;
-- prove both Commander exact-body environments Eligible;
-- prove region 18 is not rejected;
-- prove unrelated regions are not rejected merely because BioScan carries a
-  region-family rule;
-- prove missing required body facts remain Indeterminate;
-- prove nonmatching Partial conditions remain Indeterminate;
-- keep Frutexa genus Complete coverage false;
-- introduce no new evaluator primitive;
-- run focused Frutexa tests;
-- run complete Core;
-- run a serial full solution rebuild with zero warnings;
-- explicitly stage only the Acus production slice.
+- whether the production baseline should remain Rocky-only;
+- whether HMC earns a separately sourced production path;
+- whether empirical temperature ranges remain provenance-only;
+- whether empirical pressure bounds remain provenance-only;
+- whether empirical minimum gravity remains provenance-only;
+- whether Insignificant / no-volcanism evidence establishes compatibility only
+  or a mandatory condition;
+- whether any Commander-owned Collum evidence exists;
+- whether a new evaluator primitive is required;
+- the narrowest defensible Partial path or paths.
 
-Do not implement Collum, Fera, Flabellum, Flammasis, Metallicum or Sponsae in
-the Acus commit.
+Do not implement Collum during that disposition.
 
-Flabellum remains deferred because exact negative Scutum-Centaurus canonical-ID
-scope is unresolved.
+Do not implement Fera, Flabellum, Flammasis, Metallicum or Sponsae.
 
-The other Frutexa candidates require their own focused production dispositions
-after Acus.
+Flabellum remains deferred pending defended excluded-region scope.
+
+Do not mark Frutexa Complete.
 
 Do not begin BSR-08.
 
