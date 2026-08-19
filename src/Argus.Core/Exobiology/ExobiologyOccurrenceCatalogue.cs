@@ -110,6 +110,8 @@ public static class ExobiologyOccurrenceCatalogue
     [
         .. AleoidaOccurrenceRules.All,
 
+        .. CactoidaOccurrenceRules.All,
+
         .. BacteriumOccurrenceRules.All,
 
         .. FungoidaOccurrenceRules.All,
