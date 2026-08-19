@@ -434,9 +434,89 @@ No Aleoida, Cactoida or Clypeus occurrence shelf currently exists in production.
 | Aleoida Arcus | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 175-180 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | Canonn/BioScan: None | None represented | Everywhere | None established | Core conditions broadly agree; BioScan adds min gravity/pressure | Add provenance-backed rule; keep richer empirical refinements explicit |
 | Aleoida Coronamus | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 180-190 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | Canonn/BioScan: None | None represented | Everywhere | None established | Core conditions broadly agree; BioScan adds min gravity/pressure | Add provenance-backed rule; keep richer empirical refinements explicit |
 | Aleoida Gravis | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 190-195 K; BioScan extends to 197 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | Canonn/BioScan: None | None represented | Everywhere | None established | Upper temperature boundary differs | Add conservative supported path; preserve temperature disagreement |
-| Aleoida Laminiae | ABSENT / DISPUTED | Rocky / HMC | Ammonia | BioScan: 152-177 K; DSN summary does not provide species band | DSN: below ~0.27 g | Empirical maximum exists; not yet baseline | No stable special requirement established | None represented | Canonn: Scutum-Centaurus Arm; BioScan mapping differs | None established | Regional sources disagree | Add only after region mapping is reconciled or explicitly Partial |
-| Aleoida Spica | ABSENT / DISPUTED | Rocky / HMC | Ammonia | BioScan: 170-177 K; DSN summary does not provide species band | DSN: below ~0.27 g | Empirical maximum exists; not yet baseline | No stable special requirement established | None represented | Canonn: everywhere except Scutum-Centaurus Arm; BioScan mapping differs | None established | Regional sources disagree | Requires excluded-region support plus explicit disagreement handling |
+| Aleoida Laminiae | ABSENT / CURRENT SOURCES ALIGNED / PARTIAL CANDIDATE | Rocky / HMC | Ammonia | Current Canonn population: 152.00-176.66 K; current BioScan rule: 152-177 K | DSN summary: below ~0.27 g; current Canonn observations reach ~0.28 g; BioScan rule uses 0.276 g | Current Canonn observed maximum ~0.01334 atm; empirical, not promoted as universal | Current Canonn: volcanism insignificant; BioScan imposes no volcanism condition | None represented | Current Canonn: Orion-Cygnus Arm and Sagittarius-Carina Arm including Odin's Hold / Galactic Centre; current BioScan: `orion-cygnus` plus `sagittarius-carina` | None established | Current Canonn and BioScan now agree on the named regional families. The earlier CODEX-01 Scutum-Centaurus/BioScan disagreement is retained below as historical research evidence rather than current-source truth. Gravity and pressure boundaries remain provenance-sensitive. | Add a provenance-backed Partial path using existing ARGUS canonical regional precedent. Do not import BioScan's broader computational region-family expansion wholesale. Preserve the ~0.27/0.28-g edge and pressure extrema as non-universal evidence. |
+| Aleoida Spica | ABSENT / CURRENT FAMILY DIRECTION ALIGNED / EXCLUSION SCOPE STILL PARTIAL | Rocky / HMC | Ammonia | Current Canonn population: 170.00-176.56 K; current BioScan rule: 170-177 K | DSN summary: below ~0.27 g; current Canonn observations reach ~0.28 g; BioScan rule uses 0.276 g | Current Canonn observed maximum ~0.01311 atm; empirical, not promoted as universal | Current Canonn: volcanism insignificant; BioScan imposes no volcanism condition | None represented | Current Canonn: NOT Orion-Cygnus Arm or Sagittarius-Carina Arm; current BioScan: `!orion-cygnus-core` plus `!sagittarius-carina-core` | None established | Current Canonn and BioScan now agree on the negative named-family direction, superseding the earlier CODEX-01 Scutum-Centaurus disagreement as current-source truth. Exact canonical exclusion breadth remains unresolved because BioScan expands those families across many Codex region IDs while ARGUS deliberately uses narrower canonical region semantics. | Defer production until the exact excluded-region scope is defended. Do not copy BioScan's region-family expansion wholesale merely to complete Aleoida. |
 
+#### CODEX-04 Aleoida regional source reconciliation - 2026-08-19
+
+CODEX-04 rechecked the two disputed Aleoida regional rows against current
+specialist sources before production population.
+
+The CODEX-01 audit had recorded:
+
+    Aleoida Laminiae:
+        Canonn -> Scutum-Centaurus Arm
+        BioScan -> differing mapping
+
+    Aleoida Spica:
+        Canonn -> everywhere except Scutum-Centaurus Arm
+        BioScan -> differing mapping
+
+That remains historical audit evidence, but it is no longer an accurate
+description of the current specialist-source state.
+
+Current Canonn Aleoida research reports:
+
+    Laminiae:
+        Orion-Cygnus Arm
+        Sagittarius-Carina Arm
+        including Odin's Hold and Galactic Centre
+
+    Spica:
+        NOT Orion-Cygnus Arm
+        NOT Sagittarius-Carina Arm
+
+Current EDMC-BioScan master independently expresses the same named-family
+direction:
+
+    Laminiae:
+        regions = ['orion-cygnus', 'sagittarius-carina']
+
+    Spica:
+        regions = ['!orion-cygnus-core', '!sagittarius-carina-core']
+
+Sources rechecked:
+
+    Canonn Research:
+    https://canonn.science/codex/aleoida-2/
+
+    EDMC-BioScan current Aleoida rules:
+    https://github.com/Silarn/EDMC-BioScan/blob/master/src/bio_scan/bio_data/rulesets/aleoida.py
+
+    EDMC-BioScan region-family expansion:
+    https://github.com/Silarn/EDMC-BioScan/blob/master/src/bio_scan/bio_data/regions.py
+
+This reconciliation does not authorize ARGUS to copy BioScan's region-family
+implementation.
+
+ARGUS already owns narrower canonical GalacticRegion semantics and production
+precedents.
+
+For Laminiae, the aligned positive named-family evidence is sufficient to
+proceed with a provenance-backed Partial CODEX-04 population path using those
+existing ARGUS semantics.
+
+For Spica, negative family direction is now corroborated, but exact exclusion
+breadth remains unresolved because BioScan's computational `*-core` groups span
+many Codex region IDs.
+
+Spica therefore remains deferred rather than converting another project's
+region grouping into authoritative ARGUS Knowledge.
+
+Current numeric evidence also retains a gravity-edge disagreement:
+
+    older DSN baseline:
+        below approximately 0.27 g
+
+    current Canonn populations:
+        observations reaching approximately 0.28 g
+
+    current BioScan:
+        0.276 g maximum rule
+
+Do not average those into an invented universal number.
+
+Laminiae and Spica remain Partial Knowledge candidates.
 ### Cactoida
 
 | Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Composition | Region | Stellar/spatial context | Source agreement | Proposed action |
