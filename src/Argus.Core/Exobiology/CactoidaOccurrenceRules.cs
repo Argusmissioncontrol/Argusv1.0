@@ -433,6 +433,105 @@ internal static class CactoidaOccurrenceRules
                         ProvenanceNotes =
                             "Current Canonn and EDMC-BioScan align on the CarbonDioxide / Rocky-HMC / Orion-Cygnus core. Deep Space Network supplies the conservative 180-195 K baseline and also carries CarbonDioxideRich breadth; CarbonDioxideRich is preserved as source evidence but is not promoted into this first cross-source Partial path. Current Canonn observations extend from approximately 158.67 K to 196.74 K while BioScan represents 180-197 K. Those temperature observations are not promoted into a replacement universal range. ARGUS represents only Galactic Centre (1), Odin's Hold (4) and Orion-Cygnus Arm (16). The conservative below-0.27-g boundary is retained while BioScan's 0.276 g and the current Canonn gravity edge remain provenance-sensitive evidence. Empirical pressure refinements and observed no-volcanism characteristics are not promoted. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Cactoid_03",
+            SpeciesName:
+                "Cactoida Vermis",
+            Genus:
+                ExobiologyGenus.Cactoida,
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Canonn Research + EDMC-BioScan + Deep Space Network",
+            SourceVersionOrDate:
+                "Canonn/BioScan rechecked 2026-08-19; DSN baseline researched 2026-08-12",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Strong Cactoida Vermis Water / Rocky-HMC baseline. No universal Water-path temperature, region or volcanism condition is promoted. The separately modelled Sulphur Dioxide branch and empirical numeric/volcanism refinements remain source-sensitive future Partial paths.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Water on Rocky / HMC is the strong
+                        // cross-source baseline.
+                        //
+                        // The reconciled Cactoida evidence does not defend
+                        // WaterRich as part of this baseline, so it is not
+                        // inferred merely from other genera.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Water"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body",
+                                "High metal content body"
+                            },
+
+                        // There is no stable universal Water-path
+                        // temperature window.
+                        //
+                        // Current Canonn's observed Water population spans
+                        // approximately 160.04-449.99 K.
+                        //
+                        // Those observed extrema remain evidence rather than
+                        // invented universal boundaries.
+
+                        // Preserve the conservative DSN below-0.27-g
+                        // baseline.
+                        //
+                        // Current Canonn observations reach approximately
+                        // 0.28 g and BioScan Water paths use 0.276 g.
+                        //
+                        // The disagreement is not averaged.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    false),
+
+                        // No GalacticRegionIds:
+                        //
+                        // current Canonn reports no regional preference and
+                        // BioScan carries no Vermis regional restriction.
+                        //
+                        // No volcanism requirement is promoted:
+                        //
+                        // Canonn describes volcanism as insignificant while
+                        // BioScan separates None and Water-volcanism paths.
+                        //
+                        // Flattening either interpretation into one
+                        // mandatory volcanism condition would invent truth.
+
+                        ProvenanceSource =
+                            "Canonn Research + EDMC-BioScan + Deep Space Network",
+
+                        ProvenanceVersionOrDate =
+                            "Canonn/BioScan rechecked 2026-08-19; DSN baseline researched 2026-08-12",
+
+                        ProvenanceNotes =
+                            "Deep Space Network, current Canonn and current EDMC-BioScan support the Cactoida Vermis Water / Rocky-HMC baseline. No stable universal Water-path temperature band is represented; Canonn's observed Water population spans approximately 160.04-449.99 K. The conservative below-0.27-g baseline is retained while current Canonn reaches approximately 0.28 g and BioScan Water paths use 0.276 g. Canonn reports no regional preference and BioScan carries no region restriction. Canonn characterizes volcanism as insignificant while BioScan distinguishes None and Water-volcanism paths, so no universal volcanism condition is promoted. BioScan additionally carries a separately modelled Rocky/SulphurDioxide branch with an empirical 160-210 K window and narrow gravity/pressure conditions; that branch is preserved as source-sensitive evidence but is not promoted into this first baseline path. WaterRich is likewise not inferred without defended Cactoida-specific evidence. Coverage remains Partial."
+                    }
                 })
     };
 
