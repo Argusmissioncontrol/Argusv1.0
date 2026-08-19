@@ -1600,160 +1600,29 @@ Therefore no mandatory volcanism condition is promoted.
 
 ### Rosarium
 
-Current production boundary:
+Current production state:
 
     Tubus Cavas
         REPRESENTED / PARTIAL
-        commit 1a92ed4
+        implementation commit 1a92ed4
 
     Tubus Rosarium
-        ABSENT / APPROVED NEXT PRODUCTION SLICE
+        REPRESENTED / FIELD-CORROBORATED / PARTIAL
+        implementation commit 64524fe
 
-Repository working coverage at this checkpoint:
+Current Tubus production coverage:
 
-    Tubus:
-        1 / 5 represented
+    2 / 5 represented
 
-    original Odyssey field:
-        62 / 90 represented
-        28 / 90 missing normal production occurrence records
+Current original-Odyssey working coverage:
 
-Current maintained specialist evidence continues to support the strong
-Rosarium environmental core:
+    represented:
+        63 / 90
 
-    Rocky body
-        +
-    Ammonia atmosphere
+    missing normal production occurrence records:
+        27 / 90
 
-Deep Space Network additionally describes:
-
-    temperature:
-        superior to 160 K
-
-    maximum gravity:
-        0.15 g
-
-Current empirical sources contain edge disagreement:
-
-    Canonn / Bioforge:
-        recorded population includes the 160-K edge
-        recorded gravity extends above 0.15 g
-
-    current EDMC-BioScan:
-        models approximately 160-177 K
-        models maximum gravity approximately 0.153 g
-
-ARGUS must not average or silently normalize those conflicting numeric
-semantics.
-
-#### Commander Frontier field corroboration - 2026-08-12
-
-The Commander-owned Frontier journal Warehouse contains direct same-body
-Rosarium evidence.
-
-Authoritative key:
-
-    System:
-        Wregoe LY-H c26-0
-
-    SystemAddress:
-        84256101090
-
-    Body:
-        Wregoe LY-H c26-0 4 d
-
-    BodyID:
-        30
-
-Frontier biological evidence:
-
-    CodexEntry:
-        Tubus Rosarium - Maroon
-
-    ScanOrganic:
-        Tubus Rosarium
-
-The exact same authoritative body key has two Frontier Detailed Scan records.
-
-Both scans agree on the compared environmental facts:
-
-    PlanetClass:
-        Rocky body
-
-    AtmosphereType:
-        Ammonia
-
-    Atmosphere:
-        thin ammonia atmosphere
-
-    SurfaceTemperature:
-        162.611588 K
-
-    SurfaceGravity:
-        1.381755 m/s^2
-        approximately 0.140899798 g
-
-    SurfacePressure:
-        122.718399
-
-    Volcanism:
-        none recorded / empty Frontier value
-
-    Landable:
-        true
-
-The duplicate Scan records disagree on none of those compared environmental
-facts.
-
-Journal evidence locations:
-
-    Journal.2026-08-11T195710.01.log
-        Detailed Scan at timestamp 2026-08-11T19:16:33Z
-
-    Journal.2026-08-12T181227.01.log
-        Detailed Scan at timestamp 2026-08-12T17:19:42Z
-        Rosarium CodexEntry at timestamp 2026-08-12T17:34:10Z
-        Rosarium ScanOrganic at timestamp 2026-08-12T17:34:10Z
-
-This establishes direct Commander-owned field corroboration that Rosarium
-occurred on a body satisfying:
-
-    Rocky
-        +
-    Ammonia
-        +
-    temperature above 160 K
-        +
-    gravity below 0.15 g
-
-It does not establish:
-
-- a universal 160-K inclusive edge;
-- a universal upper-temperature ceiling;
-- a universal maximum-gravity truth beyond the represented conservative path;
-- a universal pressure requirement;
-- mandatory absence of volcanism;
-- a regional restriction;
-- stellar-class occurrence eligibility;
-- Complete Rosarium occurrence coverage.
-
-The field observation strengthens the represented path.
-
-It does not turn one body into universal biological law.
-
-#### Rosarium production decision
-
-Rosarium is approved as the next CODEX-04 Tubus production slice.
-
-Approved confidence:
-
-    FieldCorroborated
-
-Approved coverage:
-
-    Partial
-
-Approved first path:
+Rosarium's represented production path is:
 
     Rocky body
         +
@@ -1763,44 +1632,165 @@ Approved first path:
         +
     maximum gravity 0.15 g inclusive
 
+Confidence:
+
+    FieldCorroborated
+
+Coverage:
+
+    Partial
+
 No upper-temperature ceiling is represented.
 
-The strict temperature floor preserves the maintained DSN "superior to
-160 K" semantics.
+No pressure condition is represented.
 
-The current empirical observations at exactly 160 K remain visible provenance
-rather than being used to rewrite that specialist comparator.
+No mandatory volcanism condition is represented.
 
-The conservative 0.15-g maximum preserves the DSN specialist boundary.
+No positive or negative GalacticRegion condition is represented.
 
-Current empirical observations above 0.15 g remain visible provenance rather
-than being averaged into a replacement limit.
+No stellar-class occurrence requirement is represented.
 
-Because coverage remains Partial:
+No Rosarium-specific evaluator primitive was required.
 
-    exactly 160 K
-        -> unsupported by the represented path / Indeterminate
+#### Commander Frontier field corroboration
 
-    above 0.15 g
-        -> unsupported by the represented path / Indeterminate
+Commander-owned Frontier journal evidence directly corroborates Rosarium on:
 
-not:
+    System:
+        Wregoe LY-H c26-0
 
-    biologically impossible
+    SystemAddress:
+        84256101090
 
-Do not promote:
+    BodyID:
+        30
 
-- an upper-temperature ceiling of 176.67 K or 177 K;
-- a replacement gravity ceiling of 0.153 g, 0.16 g or 0.17 g;
-- pressure extrema;
-- mandatory no-volcanism semantics;
-- any positive or negative galactic-region rule;
-- stellar-class colour-variant determinants.
+    species:
+        Tubus Rosarium
 
-No new occurrence evaluator primitive is required.
+    variant:
+        Maroon
 
-This is specialist occurrence Knowledge plus bounded direct field
-corroboration.
+The exact same body has two agreeing Frontier Detailed Scan records reporting:
+
+    PlanetClass:
+        Rocky body
+
+    AtmosphereType:
+        Ammonia
+
+    SurfaceTemperature:
+        162.611588 K
+
+    SurfaceGravity:
+        approximately 0.140899798 g
+
+    SurfacePressure:
+        122.718399
+
+    Volcanism:
+        none recorded / empty Frontier value
+
+That same-body observation directly strengthens compatibility of the
+represented Rosarium path.
+
+It does not establish universal temperature, gravity, pressure, volcanism,
+regional or stellar occurrence law.
+
+#### Preserved source disagreement
+
+Maintained Deep Space Network evidence describes:
+
+    temperature:
+        superior to 160 K
+
+    maximum gravity:
+        0.15 g
+
+Current empirical evidence includes:
+
+    temperature:
+        observations at the 160-K edge
+
+    gravity:
+        observations above 0.15 g
+        current BioScan approximately 0.153 g
+        broader maintained population evidence above that conservative edge
+
+ARGUS does not average those values.
+
+ARGUS does not silently change the maintained DSN comparator from:
+
+    greater than 160 K
+
+to:
+
+    greater than or equal to 160 K
+
+Known cases at exactly 160 K remain unsupported by this represented Partial
+path and therefore evaluate Indeterminate rather than biologically impossible.
+
+Known cases above 0.15 g likewise remain unsupported by this represented
+Partial path and therefore evaluate Indeterminate rather than biologically
+impossible.
+
+Empirical 176.67 / 177-K observations remain provenance.
+
+They are not promoted into a universal upper-temperature ceiling.
+
+Pressure observations remain provenance.
+
+Mixed no-volcanism / volcanic observations remain tolerance evidence rather
+than a mandatory volcanism condition.
+
+Stellar class remains colour-variant Knowledge rather than occurrence
+eligibility.
+
+#### Planet-A regression consequence
+
+Adding Rosarium legitimately widened the synthetic Planet-A eligible candidate
+set.
+
+The existing exact-list catalogue regression therefore required one expected
+candidate addition:
+
+    Tubus Rosarium
+
+ARGUS did not weaken or broaden the Rosarium rule to satisfy the old test.
+
+The regression was updated because authoritative catalogue Knowledge changed.
+
+Verification at implementation checkpoint 64524fe:
+
+    Planet-A catalogue regression:
+        1 / 1 GREEN
+
+    Rosarium:
+        16 / 16 GREEN
+
+    complete Tubus:
+        34 / 34 GREEN
+
+    Core:
+        1159 / 1159 GREEN
+
+    full serial solution rebuild:
+        GREEN
+
+    compiler warnings:
+        0
+
+Rosarium production is complete for this CODEX-04 slice.
+
+Remaining unrepresented Tubus species are:
+
+- Tubus Conifer;
+- Tubus Sororibus;
+- Tubus Compagibus.
+
+None is automatically approved for production by Rosarium completion.
+
+Tubus Sororibus is not yet production-approved.
 
 ### Sororibus
 

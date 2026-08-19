@@ -26,26 +26,31 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`1a92ed4`
+`64524fe`
 
-`feat: add sourced Tubus Cavas occurrence rule`
+`feat: add field-corroborated Tubus Rosarium occurrence rule`
 
-Current accepted continuity state before this Rosarium evidence seal:
+Previous Rosarium evidence checkpoint:
 
-`fc3a00f`
+`d112d49`
 
-`docs: reconcile Tubus occurrence evidence`
+`docs: reconcile Tubus Rosarium field evidence`
 
-The Rosarium evidence seal follows the Cavas implementation checkpoint and will
-establish its own continuity Git hash.
+This continuity seal follows implementation checkpoint `64524fe` and will
+establish its own docs-only Git checkpoint.
 
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
-Core regression:
+Verified implementation boundary:
 
-**1143 / 1143 GREEN / GIG**
+- Planet-A catalogue regression: **1 / 1 GREEN**;
+- Rosarium: **16 / 16 GREEN**;
+- complete Tubus: **34 / 34 GREEN**;
+- Core: **1159 / 1159 GREEN / GIG**;
+- serial solution rebuild: **GREEN**;
+- compiler warnings: **0**.
 
 Current active engineering slice:
 
@@ -57,58 +62,47 @@ CODEX-04 remains active.
 
 Current original-Odyssey working coverage:
 
-- **62 / 90 represented**;
-- **28 / 90 still missing normal production occurrence records**.
+- **63 / 90 represented**;
+- **27 / 90 still missing normal production occurrence records**.
 
-Accepted CODEX-04 population:
+Accepted CODEX-04 production population:
 
 - Aleoida: **4 / 5 represented / Partial**;
 - Cactoida: **5 / 5 represented / Partial**;
 - Fonticulua: **6 / 6 represented / Partial**;
-- Tubus: **1 / 5 represented / Partial**.
+- Tubus: **2 / 5 represented**.
 
 Current Tubus production:
 
 - Cavas: represented / Partial;
-- Rosarium: absent / approved next;
+- Rosarium: represented / FieldCorroborated / Partial;
+- Sororibus: absent / disposition next / not production-approved;
 - Conifer: absent / unapproved;
-- Sororibus: absent / unapproved;
 - Compagibus: absent / unapproved.
 
-Rosarium has direct Commander-owned Frontier field corroboration on:
+Rosarium production checkpoint:
 
-    Wregoe LY-H c26-0
-    SystemAddress 84256101090
-    BodyID 30
+`64524fe`
 
-The exact observed body is:
+Represented Rosarium path:
 
     Rocky
+        +
     Ammonia
-    162.611588 K
-    approximately 0.140899798 g
+        +
+    temperature > 160 K
+        +
+    gravity <= 0.15 g
 
-The field observation strengthens the path but does not create universal
-numeric truth.
-
-Approved next Rosarium production path:
-
-- `FieldCorroborated`;
-- `Partial`;
-- Rocky body;
-- Ammonia;
-- temperature strictly greater than 160 K;
-- maximum gravity 0.15 g inclusive;
-- no upper-temperature ceiling;
-- no pressure requirement;
-- no mandatory volcanism;
-- no regional condition;
-- no stellar-class occurrence condition.
+No upper-temperature ceiling, pressure rule, mandatory volcanism, region or
+stellar occurrence requirement was promoted.
 
 Exact next engineering action:
 
-**Implement Tubus Rosarium as the second Tubus CODEX-04 production slice,
-test-first.**
+**Perform a focused read-only source-sensitive Tubus Sororibus disposition.**
+
+Do not implement Sororibus until that disposition explicitly approves the
+production path or paths.
 
 BSR-08 remains blocked until occurrence coverage is sufficiently reconciled
 that comparative biological Judgement will not merely reward catalogue
@@ -1384,23 +1378,39 @@ normalized.
 
 Status:
 
-**ACTIVE / TUBUS 1 OF 5 REPRESENTED / ROSARIUM FIELD-CORROBORATED AND APPROVED NEXT**
+**ACTIVE / TUBUS 2 OF 5 REPRESENTED / SORORIBUS DISPOSITION NEXT**
 
 Current production implementation checkpoint:
 
-`1a92ed4 - feat: add sourced Tubus Cavas occurrence rule`
+`64524fe - feat: add field-corroborated Tubus Rosarium occurrence rule`
 
-Verified Core regression:
+Verified implementation boundary:
 
-**1143 / 1143 GREEN / GIG**
+    Planet-A regression:
+        1 / 1 GREEN
+
+    Rosarium:
+        16 / 16 GREEN
+
+    complete Tubus:
+        34 / 34 GREEN
+
+    Core:
+        1159 / 1159 GREEN / GIG
+
+    full serial solution rebuild:
+        GREEN
+
+    compiler warnings:
+        0
 
 Current working coverage of the original Odyssey audit field:
 
     represented:
-        62 / 90
+        63 / 90
 
     missing normal production occurrence records:
-        28 / 90
+        27 / 90
 
 The 90-species figure remains audit bookkeeping rather than an architectural
 constant.
@@ -1429,59 +1439,13 @@ Fonticulua:
 
 Tubus:
 
-- Cavas represented Partial;
-- **1 / 5 represented** before Rosarium implementation;
-- no new occurrence evaluator primitive required.
+- Cavas represented / SpecialistReference / Partial;
+- Rosarium represented / FieldCorroborated / Partial;
+- **2 / 5 represented**;
+- genus Complete coverage remains false;
+- no new occurrence evaluator primitive has been required.
 
-Rosarium maintained-source autopsy:
-
-- Rocky + Ammonia core is strong;
-- DSN states temperature superior to 160 K;
-- DSN states maximum gravity 0.15 g;
-- empirical current sources include the 160-K edge;
-- empirical current sources include gravity above 0.15 g;
-- those boundary disagreements must not be averaged.
-
-Rosarium Commander Frontier field correlation:
-
-    System:
-        Wregoe LY-H c26-0
-
-    SystemAddress:
-        84256101090
-
-    BodyID:
-        30
-
-    species:
-        Tubus Rosarium
-
-    body class:
-        Rocky body
-
-    atmosphere:
-        Ammonia
-
-    temperature:
-        162.611588 K
-
-    gravity:
-        approximately 0.140899798 g
-
-    pressure:
-        122.718399
-
-    volcanism:
-        none recorded
-
-Two Frontier Detailed Scan records agree on the compared environmental fields.
-
-This earns bounded `FieldCorroborated` confidence for the represented
-Rosarium path.
-
-It does not establish Complete occurrence truth or universal numeric limits.
-
-Approved Rosarium production path:
+Rosarium production semantics:
 
     Rocky body
         +
@@ -1491,43 +1455,68 @@ Approved Rosarium production path:
         +
     maximum gravity 0.15 g inclusive
 
-Confidence:
-
-    FieldCorroborated
-
-Coverage:
-
-    Partial
-
 No upper-temperature ceiling is represented.
 
-Do not promote:
+No pressure, mandatory-volcanism, regional or stellar occurrence condition is
+represented.
 
-- exactly 160 K into the represented path;
-- 176.67 K / 177 K as a universal upper ceiling;
-- 0.153 g / 0.16 g / 0.17 g as replacement gravity law;
-- pressure refinements;
-- mandatory no-volcanism semantics;
-- regional restrictions;
-- stellar-class colour-variant determinants.
+Commander Frontier field evidence directly corroborates the represented
+Rosarium path on Wregoe LY-H c26-0, SystemAddress 84256101090, BodyID 30.
 
-Known nonmatching numeric edge cases remain Indeterminate because coverage is
-Partial.
+Empirical observations at exactly 160 K and above 0.15 g remain explicit
+provenance.
 
-Exact next action:
+Under Partial coverage they remain Indeterminate when they fail the represented
+path rather than becoming biologically impossible.
 
-**Implement Tubus Rosarium test-first in the existing Tubus occurrence shelf,
-leave Cavas unchanged, and keep Rosarium FieldCorroborated / Partial.**
+Adding Rosarium legitimately widened the Planet-A eligible candidate set.
 
-Do not combine Sororibus, Compagibus or Conifer into the same production
+The exact-list catalogue regression was updated to include Rosarium rather than
+weakening the production rule.
+
+Next accepted CODEX-04 investigation:
+
+**Tubus Sororibus source-sensitive disposition.**
+
+Current reconciled Sororibus core:
+
+    High Metal Content
+        +
+    Ammonia
+
+OR:
+
+    High Metal Content
+        +
+    Carbon Dioxide
+
+Sororibus is not yet production-approved.
+
+The disposition must determine whether the two paths share or differ in:
+
+- temperature semantics;
+- gravity semantics;
+- pressure refinement;
+- volcanism semantics;
+- provenance.
+
+Do not average disputed numeric values.
+
+Do not invent a regional restriction.
+
+Do not promote stellar colour-variant Knowledge into occurrence truth.
+
+Do not add a new framework merely because Sororibus has two paths.
+
+Prefer the existing condition-set architecture unless evidence demonstrates a
+real missing semantic.
+
+Do not combine Sororibus, Compagibus and Conifer into one production
 checkpoint.
 
-Prefer clear data-oriented specialist Knowledge over species-specific
-procedural code where the existing architecture supports it.
-
-Do not import another project's cognition or architecture.
-
 Respect source licences.
+
+Do not import another project's cognition or semantic ownership.
 
 BSR-08 remains blocked.
 

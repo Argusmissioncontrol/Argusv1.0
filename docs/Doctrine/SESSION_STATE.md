@@ -329,174 +329,150 @@ The active CODEX-04 genus remains:
 
 Current hard implementation checkpoint:
 
-`1a92ed4`
+`64524fe`
 
-`feat: add sourced Tubus Cavas occurrence rule`
+`feat: add field-corroborated Tubus Rosarium occurrence rule`
 
-Verified Core regression at the Rosarium evidence boundary:
+Previous Rosarium evidence decision checkpoint:
 
-**1143 / 1143 GREEN / GIG**
+`d112d49`
+
+`docs: reconcile Tubus Rosarium field evidence`
+
+Verified implementation boundary:
+
+    Planet-A regression:
+        1 / 1 GREEN
+
+    Rosarium:
+        16 / 16 GREEN
+
+    complete Tubus:
+        34 / 34 GREEN
+
+    Core:
+        1159 / 1159 GREEN
+
+    full serial solution rebuild:
+        GREEN
+
+    compiler warnings:
+        0
 
 Current original-Odyssey working coverage:
 
     represented:
-        62 / 90
+        63 / 90
 
     missing normal production occurrence records:
-        28 / 90
+        27 / 90
 
 Current Tubus production coverage:
 
-    1 / 5 represented / Partial
+    2 / 5 represented
 
 Represented:
 
 - Tubus Cavas
+- Tubus Rosarium
 
 Unrepresented:
 
 - Tubus Conifer
 - Tubus Sororibus
-- Tubus Rosarium
 - Tubus Compagibus
 
-Tubus Cavas remains Partial.
+Cavas remains:
 
----
+    SpecialistReference
+    Partial
 
-# Rosarium Evidence Decision
+Rosarium is:
 
-A focused Rosarium maintained-source autopsy and Commander Frontier field
-correlation are complete.
+    FieldCorroborated
+    Partial
 
-The direct Commander-owned Frontier observation is:
+Rosarium represented path:
 
-    System:
-        Wregoe LY-H c26-0
-
-    SystemAddress:
-        84256101090
-
-    BodyID:
-        30
-
-    Species:
-        Tubus Rosarium
-
-    Variant:
-        Maroon
-
-The same body has two agreeing Frontier Detailed Scan records showing:
-
-    Rocky body
-    Ammonia
-    162.611588 K
-    approximately 0.140899798 g
-    pressure 122.718399
-    no recorded volcanism
-
-This is bounded direct field corroboration.
-
-It does not establish universal numeric limits.
-
-Current source disagreement remains:
-
-    temperature:
-        DSN says superior to 160 K
-        empirical sources include the 160-K edge
-
-    gravity:
-        DSN says maximum 0.15 g
-        empirical sources contain values above 0.15 g
-
-ARGUS must preserve that disagreement rather than averaging it.
-
-The next approved production candidate is:
-
-**Tubus Rosarium**
-
-Approved confidence:
-
-**FieldCorroborated**
-
-Approved coverage:
-
-**Partial**
-
-Approved represented path:
-
-    Rocky body
+    Rocky
         +
     Ammonia
         +
-    temperature strictly greater than 160 K
+    temperature > 160 K
         +
-    maximum gravity 0.15 g inclusive
+    gravity <= 0.15 g
 
-Do not represent an upper-temperature ceiling.
+No upper-temperature, pressure, mandatory-volcanism, regional or stellar
+occurrence condition was promoted.
 
-Do not promote:
+The source disagreement at exactly 160 K and above 0.15 g remains explicit
+provenance.
 
-- exactly 160 K as eligible;
-- 0.153 g / 0.16 g / 0.17 g as replacement gravity law;
-- pressure conditions;
-- mandatory no-volcanism semantics;
-- regional restrictions;
-- stellar-class occurrence requirements.
-
-Under Partial coverage:
-
-    exactly 160 K
-        -> Indeterminate
-
-    above 0.15 g
-        -> Indeterminate
-
-These are unsupported by the represented path, not proof of biological
-impossibility.
-
-No new occurrence evaluator primitive is required.
+Because coverage is Partial, those nonmatching known cases remain
+Indeterminate rather than impossible.
 
 ---
 
 # Exact Immediate Continuation Point
 
-Implement:
+Perform a focused, read-only, source-sensitive disposition of:
 
-**Tubus Rosarium as the second Tubus CODEX-04 production slice, test-first.**
+**Tubus Sororibus**
 
-The implementation must:
+Sororibus is not yet production-approved.
 
-1. verify the Rosarium evidence-seal Git checkpoint;
-2. protect the current clean worktree;
-3. add Rosarium to the existing `TubusOccurrenceRules` shelf;
-4. leave Cavas unchanged;
-5. add focused Rosarium behavior tests;
-6. prove the RED test-first boundary;
-7. use `ExobiologyOccurrenceConfidence.FieldCorroborated`;
-8. keep coverage `Partial`;
-9. represent Rocky body only;
-10. represent Ammonia only;
-11. represent a strictly-greater-than-160-K minimum;
-12. represent no upper-temperature ceiling;
-13. represent maximum gravity 0.15 g inclusive;
-14. prove the Commander field body is Eligible;
-15. prove exactly 160 K remains Indeterminate;
-16. prove a value above 0.15 g remains Indeterminate;
-17. prove pressure is not mandatory;
-18. prove volcanism is not mandatory;
-19. prove no galactic-region condition is introduced;
-20. preserve empirical boundary disagreements in provenance;
-21. run focused Rosarium, complete Tubus, Core and full solution verification;
-22. stage only the Tubus production and Rosarium test files;
-23. seal a hard Git checkpoint.
+The maintained reconciliation currently gives it the strongest remaining
+multi-path architectural core:
 
-Do not combine Sororibus, Compagibus or Conifer into the same production
-commit.
+    High Metal Content body
+        +
+    Ammonia
+
+OR:
+
+    High Metal Content body
+        +
+    Carbon Dioxide
+
+No regional restriction is currently represented by the maintained Tubus
+research.
+
+The next disposition must determine separately for the Ammonia and Carbon
+Dioxide paths:
+
+1. whether the body-class and atmosphere pairs remain independently defended;
+2. whether any temperature floor or ceiling is sufficiently source-aligned to
+   enter production;
+3. whether the approximately 0.15 / 0.152-g disagreement earns a conservative
+   represented boundary or should remain provenance;
+4. whether pressure evidence is occurrence law or empirical refinement only;
+5. whether no-volcanism evidence is mandatory, path-specific or provenance
+   only;
+6. whether the two atmosphere paths require distinct numeric semantics;
+7. whether current source evidence has changed since the Tubus reconciliation;
+8. whether any actual ARGUS evaluator primitive is missing.
+
+Do not average numeric disagreements.
+
+Do not collapse the Ammonia and Carbon Dioxide paths merely because they share
+a species name.
+
+Do not import EDMC-BioScan computation or foreign region semantics as ARGUS
+truth.
+
+Do not create a Sororibus-specific framework unless a real capability earns
+one.
+
+Do not implement Sororibus until the disposition explicitly approves a
+production path.
+
+Do not begin Compagibus or Conifer in the same slice.
 
 Do not begin BSR-08.
 
-Do not begin broad Voice work.
+BSR-08 remains blocked until catalogue coverage bias is sufficiently reduced.
+
+Do not begin broad Voice expansion.
 
 Brain first.
 
