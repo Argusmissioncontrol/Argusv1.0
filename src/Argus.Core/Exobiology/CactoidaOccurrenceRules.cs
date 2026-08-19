@@ -324,6 +324,115 @@ internal static class CactoidaOccurrenceRules
                         ProvenanceNotes =
                             "Current Canonn and EDMC-BioScan align on the CarbonDioxide / Rocky-HMC / Perseus-family core. Deep Space Network supplies the conservative 180-195 K baseline and also reports CarbonDioxideRich breadth; CarbonDioxideRich is preserved as source evidence but is not promoted into this first cross-source Partial path. Canonn observes Pullulanta to approximately 195.39 K while BioScan uses 197 K; those upper-temperature extensions are not promoted into a replacement universal boundary. ARGUS represents only Galactic Centre (1), Ryker's Hope (3) and Perseus Arm (30). The conservative below-0.27-g boundary is retained while BioScan's 0.276 g and the current Canonn gravity edge remain explicit disagreement evidence. Empirical pressure refinements and observed no-volcanism characteristics are not promoted. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Cactoid_01",
+            SpeciesName:
+                "Cactoida Cortexum",
+            Genus:
+                ExobiologyGenus.Cactoida,
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Canonn Research + EDMC-BioScan + Deep Space Network",
+            SourceVersionOrDate:
+                "Canonn/BioScan rechecked 2026-08-19; DSN baseline researched 2026-08-12",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative Cactoida Cortexum path representing the Carbon Dioxide / Rocky-HMC core, DSN 180-195 K baseline and bounded Orion-Cygnus support. CarbonDioxideRich breadth, current empirical temperature extensions, gravity edge and pressure refinements remain explicit but unpromoted.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Current Canonn and BioScan support the
+                        // Carbon Dioxide core.
+                        //
+                        // DSN also carries Carbon Dioxide-rich breadth.
+                        // That broader atmosphere remains evidence, not
+                        // cross-source production truth.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "CarbonDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body",
+                                "High metal content body"
+                            },
+
+                        // DSN supplies the conservative represented band.
+                        //
+                        // Current Canonn observations span approximately
+                        // 158.67-196.74 K.
+                        //
+                        // BioScan represents 180-197 K.
+                        //
+                        // Those edges are preserved as disagreement rather
+                        // than blended into an invented replacement range.
+
+                        SurfaceTemperatureK =
+                            new ExobiologyNumericConstraint(
+                                Minimum:
+                                    180.0,
+                                Maximum:
+                                    195.0),
+
+                        // Preserve the conservative below-0.27-g model.
+                        //
+                        // Current Canonn reaches the approximately 0.27-g
+                        // edge while BioScan uses 0.276 g.
+                        //
+                        // That refinement is not promoted here.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    false),
+
+                        // Canonn names Orion-Cygnus Arm and explicitly
+                        // includes Odin's Hold and Galactic Centre.
+                        //
+                        // BioScan independently agrees on the named family.
+                        //
+                        // ARGUS therefore uses its bounded canonical
+                        // Orion-Cygnus precedent only.
+
+                        GalacticRegionIds =
+                            new[]
+                            {
+                                1,   // Galactic Centre
+                                4,   // Odin's Hold
+                                16   // Orion-Cygnus Arm
+                            },
+
+                        ProvenanceSource =
+                            "Canonn Research + EDMC-BioScan + Deep Space Network",
+
+                        ProvenanceVersionOrDate =
+                            "Canonn/BioScan rechecked 2026-08-19; DSN baseline researched 2026-08-12",
+
+                        ProvenanceNotes =
+                            "Current Canonn and EDMC-BioScan align on the CarbonDioxide / Rocky-HMC / Orion-Cygnus core. Deep Space Network supplies the conservative 180-195 K baseline and also carries CarbonDioxideRich breadth; CarbonDioxideRich is preserved as source evidence but is not promoted into this first cross-source Partial path. Current Canonn observations extend from approximately 158.67 K to 196.74 K while BioScan represents 180-197 K. Those temperature observations are not promoted into a replacement universal range. ARGUS represents only Galactic Centre (1), Odin's Hold (4) and Orion-Cygnus Arm (16). The conservative below-0.27-g boundary is retained while BioScan's 0.276 g and the current Canonn gravity edge remain provenance-sensitive evidence. Empirical pressure refinements and observed no-volcanism characteristics are not promoted. Coverage remains Partial."
+                    }
                 })
     };
 
