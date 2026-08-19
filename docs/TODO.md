@@ -81,9 +81,7 @@ No new occurrence evaluator primitive was introduced by the Cactoida slice.
 
 Exact next engineering action:
 
-**Perform a read-only current-source reconciliation of Fonticulua, treating
-Fonticulua Campestris only as the provisional first production candidate until
-maintained specialist evidence is rechecked.**
+**Implement Fonticulua Campestris as the first Fonticulua CODEX-04 production slice, test-first, after confirming the existing ARGUS 0.27-g boundary convention.**
 
 BSR-08 remains blocked until occurrence coverage is sufficiently reconciled that
 comparative biological Judgement will not merely reward catalogue coverage.
@@ -1046,7 +1044,7 @@ one-shot system-name clipboard handoff followed by manual Galaxy Map plotting.
 
 Status:
 
-**ACTIVE / CODEX-03 COMPLETE / CODEX-04 NEXT / REQUIRED BEFORE BSR-08 JUDGEMENT**
+**ACTIVE / CODEX-04 IN PROGRESS / REQUIRED BEFORE BSR-08 JUDGEMENT**
 
 Purpose:
 
@@ -1411,32 +1409,25 @@ impossibility.
 
 Exact next action:
 
-**Perform a read-only current-source reconciliation of Fonticulua, with
-Fonticulua Campestris as the provisional first implementation candidate.**
+**Implement Fonticulua Campestris as the first Fonticulua CODEX-04 production slice, test-first.**
 
-The existing audit makes Campestris attractive because it records:
+Current-source reconciliation is complete.
 
-- Icy / Rocky-Ice baseline body classes;
-- Argon atmosphere;
-- strong baseline agreement;
-- no stable regional restriction;
-- no stellar/spatial occurrence requirement;
-- existing evaluator-compatible gravity semantics.
+Accepted Campestris core:
 
-Those are research coordinates, not automatic implementation approval.
+- Argon;
+- Icy / Rocky-Ice;
+- conservative specialist gravity boundary;
+- `Partial` coverage.
 
-Before production:
+Do not promote empirical temperature, pressure, minimum-gravity, volcanism or
+regional refinements into the first path.
 
-1. recheck current Canonn, Deep Space Network and maintained empirical
-   Fonticulua evidence;
-2. reconcile the whole genus sufficiently to avoid choosing from stale source
-   wording;
-3. confirm repository species identity and value;
-4. distinguish baseline biological conditions from empirical numeric
-   refinements;
-5. preserve disagreement and Unknown;
-6. confirm no new evaluator primitive is genuinely required;
-7. implement the smallest accepted path test-first.
+Before writing production, confirm the existing ARGUS comparator convention for
+the DSN-style 0.27-g maximum.
+
+The remaining five Fonticulua species retain separately documented disagreement
+or refinement questions in `docs/Research/CODEX_OCCURRENCE_AUDIT.md`.
 
 Prefer clear data-oriented specialist Knowledge over species-specific procedural
 code where the existing architecture supports it.

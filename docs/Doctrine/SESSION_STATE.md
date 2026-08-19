@@ -316,48 +316,65 @@ Model last.
 
 CODEX-04 remains active.
 
+The full maintained-source Fonticulua reconciliation is complete.
+
+Repository truth confirms:
+
+- Fonticulua has no production occurrence shelf yet;
+- Campestris is `$Codex_Ent_Fonticulus_02`;
+- Campestris base value is **1,000,000 Cr**;
+- existing occurrence conditions already express the required environmental
+  dimensions;
+- no new occurrence evaluator primitive is required.
+
 The next engineering task is:
 
-**Perform a read-only current-source reconciliation of the Fonticulua genus,
-using Fonticulua Campestris as the provisional first implementation candidate
-only if the maintained specialist evidence still supports the existing audit
-shape.**
+**Implement Fonticulua Campestris as the first Fonticulua CODEX-04 production
+slice, test-first.**
 
-Why Fonticulua is the next candidate:
+Accepted first-slice semantic core:
 
-- the current audit already records multiple ordinary environment-shaped
-  occurrence rules;
-- Fonticulua Campestris is recorded as a strong baseline candidate;
-- its known shape fits existing atmosphere, body-class and gravity semantics;
-- it does not currently depend on unresolved stellar, nebula, exact-system or
-  parent-star-distance semantics;
-- selecting it is based on evidence quality and architectural fit, not genus
-  size alone.
+    Argon
+        AND
+    Icy or Rocky-Ice body
+        AND
+    defended conservative gravity boundary
 
-Before changing production code:
+Do not promote:
 
-1. verify HEAD and repository cleanliness;
-2. recheck current Canonn / DSN / maintained empirical Fonticulua evidence;
-3. reconcile the full Fonticulua shelf rather than trusting stale research
-   wording blindly;
-4. confirm the exact Campestris Codex identity and value from current
-   repository truth;
-5. confirm the supported Icy / Rocky-Ice and Argon baseline;
-6. distinguish source-backed baseline conditions from empirical numeric
-   refinements;
-7. preserve every disagreement as provenance;
-8. confirm no new evaluator primitive is required;
-9. only then choose the smallest test-first production slice.
+- the empirical 50-150 K BioScan range;
+- the Canonn 50.00-158.73 K observed range;
+- empirical minimum gravity;
+- empirical pressure extrema;
+- a volcanism requirement;
+- a regional restriction.
 
-Fonticulua Campestris is a provisional candidate.
+Before writing the rule, confirm the exact existing ARGUS convention for the
+DSN-style 0.27-g maximum so inclusive/exclusive boundary semantics are not
+invented.
 
-It is not pre-approved production truth.
+Campestris remains `Partial`.
+
+An unmatched Partial rule remains unsupported / Indeterminate rather than proof
+of biological impossibility.
+
+The remaining Fonticulua species retain explicit source-sensitive questions:
+
+- Segmentatus: Rocky-Ice body breadth;
+- Upupam: current Canonn Argon versus argon-rich internal wording conflict;
+- Lapida: major 0.27 / 0.276 / 0.62-g disagreement;
+- Fluctus: Rocky-Ice body breadth;
+- Digitos: Methane-rich breadth and much narrower empirical gravity model.
+
+Current original-Odyssey working coverage remains:
+
+    represented:
+        55 / 90
+
+    missing:
+        35 / 90
 
 BSR-08 remains blocked.
-
-Do not manufacture calibrated biological probability.
-
-Do not resurrect clipboard-per-waypoint navigation as the default route flow.
 
 Brain first.
 

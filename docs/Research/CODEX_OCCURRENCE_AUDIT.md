@@ -785,14 +785,78 @@ production.
 
 ### Fonticulua
 
-| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Region | Stellar/spatial context | Source agreement | Proposed action |
+The Batch-2 production-state statement above remains historical evidence of the
+CODEX-01 audit checkpoint.
+
+The table below is the living CODEX-04 current-source state after rechecking the
+maintained Fonticulua sources on 2026-08-19.
+
+| Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Region | Stellar/spatial context | Current source agreement | CODEX-04 disposition |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Fonticulua Segmentatus | ABSENT / DISPUTED REFINEMENT | DSN: Icy / Rocky Ice; BioScan: Icy only | Neon / Neon-rich | BioScan: 50-75 K | DSN: <= ~0.27 g; BioScan adds high empirical minimum | BioScan adds maximum pressure | BioScan: none | No stable restriction established | None required for occurrence | Baseline atmosphere agrees; body-class breadth differs | Add DSN-supported baseline as Partial; preserve empirical narrowing separately |
-| Fonticulua Campestris | ABSENT | Icy / Rocky Ice | Argon | BioScan: 50-150 K | DSN: <= ~0.27 g; BioScan adds minimum | No baseline pressure requirement established | No stable special requirement established | No stable restriction established | None required for occurrence | Strong baseline agreement; empirical model adds narrower numeric bounds | Add provenance-backed baseline plus attributable refinements |
-| Fonticulua Upupam | ABSENT | Icy / Rocky Ice | Argon-rich | BioScan: 61-125 K | DSN: <= ~0.27 g; BioScan adds minimum | BioScan adds minimum pressure | No stable special requirement established | No stable restriction established | None required for occurrence | Strong baseline agreement with richer empirical bounds | Add provenance-backed baseline plus attributable refinements |
-| Fonticulua Lapida | ABSENT | Icy / Rocky Ice | Nitrogen | BioScan: 50-81 K | DSN: <= ~0.27 g; BioScan adds minimum | No stable baseline pressure requirement established | No stable special requirement established | No stable restriction established | None required for occurrence | Strong baseline agreement with richer empirical bounds | Add provenance-backed baseline plus attributable refinements |
-| Fonticulua Fluctus | ABSENT / DISPUTED REFINEMENT | DSN: Icy / Rocky Ice; BioScan: Icy only | Oxygen | BioScan: 143-200 K | DSN: <= ~0.27 g; BioScan adds high empirical minimum | BioScan adds minimum pressure | No stable special requirement established | No stable restriction established | None required for occurrence | Atmosphere agrees; body-class breadth differs | Add DSN-supported baseline as Partial; preserve empirical narrowing separately |
-| Fonticulua Digitos | ABSENT / DISPUTED REFINEMENT | Icy / Rocky Ice | DSN: Methane / Methane-rich; BioScan currently represents Methane | BioScan: 83-109 K | DSN: <= ~0.27 g; BioScan adds narrow empirical maximum | BioScan adds minimum pressure | No stable special requirement established | No stable restriction established | None required for occurrence | Body class agrees; atmosphere breadth differs | Add broader supported baseline as Partial; preserve empirical narrowing separately |
+| Fonticulua Segmentatus | ABSENT / CURRENT CORE ALIGNED / BODY-BREADTH DISAGREEMENT | DSN: Icy / Rocky Ice; current Canonn: Icy; current BioScan: Icy | DSN/BioScan: Neon / Neon-rich; current Canonn population: Neon | Current Canonn 50.23-74.67 K; BioScan 50-75 K; empirical | DSN max 0.27 g; current Canonn 0.25-0.28 g; BioScan 0.25-0.276 g | Current Canonn empirical range; BioScan uses empirical max 0.006 atm | Current Canonn: insignificant; BioScan: None | No defended restriction; Canonn says no apparent preference with low recorded volume | None required for occurrence | Strong Icy/Neon core. DSN alone retains Rocky-Ice breadth; Neon-rich remains supported by DSN plus BioScan. Numeric limits are refinement evidence. | Keep Partial candidate. Do not promote DSN-only Rocky-Ice breadth or empirical numeric limits without a deliberate path decision. |
+| Fonticulua Campestris | ABSENT / CURRENT SOURCES ALIGNED / STRONG BASELINE | DSN/BioScan: Icy / Rocky Ice; current Canonn population includes both | Argon across DSN, Canonn and BioScan | Current Canonn 50.00-158.73 K; BioScan 50-150 K; DSN does not require a species temperature band | DSN max 0.27 g; current Canonn reaches 0.28 g; BioScan uses 0.027-0.276 g | Current Canonn range is empirical; BioScan imposes no Campestris pressure condition | Current Canonn suggests tolerance rather than preference; BioScan imposes no volcanism condition | Current Canonn: no preference; BioScan: no restriction | None required for occurrence | Strong cross-source Argon + Icy/Rocky-Ice baseline. Numeric temperature/gravity extrema are not identical. | SELECTED FIRST. Represent only the defended Partial baseline after confirming ARGUS gravity-boundary convention. Do not promote temperature, pressure, volcanism or regional restrictions. |
+| Fonticulua Upupam | ABSENT / CURRENT CANONN INTERNAL ATMOSPHERE WORDING CONFLICT | Icy / Rocky Ice across DSN/BioScan and current Canonn population | DSN/BioScan: Argon-rich. Current Canonn prose says argon-rich but its atmosphere field says Argon. | Current Canonn 60.76-123.13 K; BioScan 61-125 K; empirical | DSN max 0.27 g; current Canonn 0.21-0.28 g; BioScan 0.209-0.276 g | Current Canonn empirical range; BioScan adds empirical minimum | Current Canonn: insignificant; BioScan imposes no universal requirement | Current Canonn: no preference; BioScan: no restriction | None required for occurrence | Body and numeric direction broadly align, but current Canonn contains an internal Argon versus argon-rich wording conflict. | Defer production until the atmosphere wording conflict is deliberately represented or resolved. Do not silently rewrite Argon into ArgonRich. |
+| Fonticulua Lapida | ABSENT / STRONG CORE / MAJOR GRAVITY DISAGREEMENT | Icy / Rocky Ice across DSN/BioScan and current Canonn population | Nitrogen | Current Canonn 50.00-89.50 K; BioScan 50-81 K; empirical | DSN max 0.27 g; current Canonn population reaches 0.62 g; BioScan uses 0.19-0.276 g | Current Canonn population contains broad empirical pressure data; no stable baseline pressure rule | Current Canonn: insignificant; BioScan imposes no universal requirement | Current Canonn: no preference; BioScan: no restriction | None required for occurrence | Strong body/atmosphere core but current empirical gravity extends far beyond the simplified DSN/BioScan ceiling. | Do not normalize 0.27 / 0.276 / 0.62 into one universal boundary. Preserve the strong baseline but investigate gravity semantics before production. |
+| Fonticulua Fluctus | ABSENT / BODY-BREADTH DISAGREEMENT | DSN: Icy / Rocky Ice; current Canonn: Icy only; BioScan: Icy only | Oxygen | Current Canonn 143.80-199.44 K; BioScan 143-200 K; empirical | DSN max 0.27 g; current Canonn 0.24-0.27 g; BioScan 0.235-0.276 g | Current Canonn empirical range; BioScan adds empirical minimum | Current Canonn: insignificant; BioScan imposes no universal requirement | No defended restriction; current Canonn notes no apparent preference with low discovery volume | None required for occurrence | Oxygen/Icy core aligns strongly. Rocky-Ice breadth is currently supported by DSN but not the maintained Canonn/BioScan species models. | Partial candidate later. Preserve Rocky-Ice breadth disagreement and empirical numeric refinements rather than widening automatically. |
+| Fonticulua Digitos | ABSENT / STRONG CORE / ATMOSPHERE-BREADTH + GRAVITY DISAGREEMENT | Icy / Rocky Ice across DSN/BioScan and current Canonn population | DSN: Methane / Methane-rich; current Canonn/BioScan: Methane | Current Canonn 82.71-108.60 K; BioScan 83-109 K; empirical | DSN max 0.27 g; current Canonn population 0.03-0.06 g; BioScan uses 0.025-0.07 g | Current Canonn empirical range; BioScan adds empirical minimum | Current Canonn suggests tolerance rather than preference; BioScan imposes no universal requirement | Current Canonn: no preference; BioScan: no restriction | None required for occurrence | Strong Methane + Icy/Rocky-Ice core. Methane-rich breadth is DSN-only in the maintained set and the empirical gravity model is dramatically narrower. | Represent the strong Methane core later; keep Methane-rich and narrow empirical gravity/pressure evidence separately sourced and Partial. |
+
+#### CODEX-04 Fonticulua current-source reconciliation - 2026-08-19
+
+Sources rechecked:
+
+    Canonn Research:
+    https://canonn.science/codex/fonticulua/
+
+    Deep Space Network:
+    https://ed-dsn.net/en/fonticulua_en/
+
+    EDMC-BioScan current Fonticulua rules:
+    https://github.com/Silarn/EDMC-BioScan/blob/master/src/bio_scan/bio_data/rulesets/fonticulua.py
+
+Current repository truth independently confirms:
+
+    Fonticulua Campestris:
+        $Codex_Ent_Fonticulus_02
+        base value 1,000,000 Cr
+
+and confirms that no Fonticulua occurrence shelf is yet composed into
+`ExobiologyOccurrenceCatalogue`.
+
+The current evaluator already owns every condition shape required by the
+Fonticulua research field.
+
+Fonticulua therefore still earns:
+
+    new specialist catalogue Knowledge
+
+not:
+
+    a new occurrence framework
+
+Campestris remains the smallest defensible first production slice because its
+cross-source core is unusually clean:
+
+    Argon
+        AND
+    Icy or Rocky-Ice body
+        AND
+    conservative specialist gravity boundary
+
+No universal Campestris temperature, pressure, volcanism, region, stellar or
+spatial condition is currently earned.
+
+The exact 0.27-g comparator semantics must follow defended ARGUS/source
+precedent rather than being guessed from typography.
+
+Observed Canonn and BioScan temperature, gravity and pressure extrema remain
+provenance-bearing empirical refinement evidence.
+
+They are not automatically universal biological law.
+
+Campestris is now approved as the first Fonticulua CODEX-04 implementation
+candidate.
+
+It remains Partial Knowledge.
 
 ---
 
