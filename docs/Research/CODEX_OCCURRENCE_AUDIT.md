@@ -796,7 +796,7 @@ maintained Fonticulua sources on 2026-08-19.
 | Fonticulua Segmentatus | REPRESENTED / PARTIAL / BODY-BREADTH DISAGREEMENT | DSN: Icy / Rocky Ice; current Canonn: Icy; current BioScan: Icy | DSN/BioScan: Neon / Neon-rich; current Canonn population: Neon | Current Canonn 50.23-74.67 K; BioScan 50-75 K; empirical | DSN max 0.27 g; current Canonn 0.25-0.28 g; BioScan 0.25-0.276 g | Current Canonn empirical range; BioScan uses empirical max 0.006 atm | Current Canonn: insignificant; BioScan: None | No defended restriction established | None required for occurrence | Strong Icy/Neon core. NeonRich has DSN + BioScan support; Rocky-Ice breadth remains DSN-only in the maintained species models. | Keep represented Icy + Neon/NeonRich + strict-below-0.27-g Partial path. Rocky-Ice and empirical numeric refinements remain provenance-only. |
 | Fonticulua Campestris | REPRESENTED / PARTIAL / STRONG BASELINE | Icy / Rocky Ice across maintained sources | Argon across DSN, Canonn and BioScan | Current Canonn 50.00-158.73 K; BioScan 50-150 K; empirical | DSN max 0.27 g; current Canonn reaches 0.28 g; BioScan uses 0.027-0.276 g | Empirical only | No mandatory requirement | No restriction | None required for occurrence | Strong cross-source Argon + Icy/Rocky-Ice baseline. | Keep represented Argon + Icy/Rocky-Ice + strict-below-0.27-g Partial path. Numeric refinements remain provenance-only. |
 | Fonticulua Upupam | REPRESENTED / PARTIAL / CANONN INTERNAL ATMOSPHERE FIELD CONFLICT | Icy / Rocky Ice across DSN/BioScan and current Canonn population | ARGUS production: ArgonRich only. DSN/BioScan: Argon-rich. Current Canonn prose says argon-rich while its structured atmosphere field says plain Argon. | Current Canonn 60.76-123.13 K; BioScan 61-125 K; empirical | DSN max 0.27 g; current Canonn 0.21-0.28 g; BioScan 0.209-0.276 g | Current Canonn empirical range; BioScan minimum 0.0175 atm | No mandatory requirement | No restriction | None required for occurrence | Two independent maintained sources support ArgonRich and Canonn prose agrees, while Canonn structured data conflicts. | Keep ArgonRich-only Partial path. Plain Argon remains unrepresented. Preserve the Canonn contradiction explicitly; do not treat Argon and ArgonRich as synonyms. |
-| Fonticulua Lapida | ABSENT / STRONG CORE / MAJOR GRAVITY DISAGREEMENT | Icy / Rocky Ice across DSN/BioScan and current Canonn population | Nitrogen | Current Canonn 50.00-89.50 K; BioScan 50-81 K; empirical | DSN max 0.27 g; current Canonn population reaches 0.62 g; BioScan uses 0.19-0.276 g | Current Canonn population contains broad empirical pressure data; no stable baseline pressure rule | Current Canonn: insignificant; BioScan imposes no universal requirement | Current Canonn: no preference; BioScan: no restriction | None required for occurrence | Strong body/atmosphere core but current empirical gravity extends far beyond the simplified DSN/BioScan ceiling. | Do not normalize 0.27 / 0.276 / 0.62 into one universal boundary. Preserve the strong baseline but investigate gravity semantics before production. |
+| Fonticulua Lapida | REPRESENTED / PARTIAL / LIVE BIOFORGE OUTLIER TAIL PRESERVED | Icy / Rocky Ice across maintained sources | Nitrogen across maintained core evidence | Current Canonn 50.00-89.50 K; BioScan 50-81 K; empirical and not promoted | DSN max 0.27 g; BioScan 0.19-0.276 g; live Bioforge population remains concentrated around the ordinary sub-0.28-g range while the Amethyst aggregate carries an isolated 0.620059549-g extreme | Live Bioforge ordinary variant pressure maxima are dramatically below the Amethyst aggregate 1492.063913-atm extreme; no production pressure rule is promoted | No mandatory requirement | No defended restriction | None required for occurrence | Strong Nitrogen / Icy-Rocky-Ice core. The live Bioforge distribution makes the 0.62-g value an extreme-tail observation rather than evidence that the whole Lapida population follows a broad high-gravity model. Aggregate data cannot prove whether the gravity and pressure extrema belong to the same body. | Keep represented Nitrogen + Icy/Rocky-Ice + strict-below-0.27-g Partial path. Higher-gravity known cases remain Indeterminate, not impossible. Do not add a second empirical path or promote temperature, pressure, volcanism or region. |
 | Fonticulua Fluctus | REPRESENTED / PARTIAL / BODY-BREADTH DISAGREEMENT | DSN: Icy / Rocky Ice; current Canonn/BioScan: Icy | Oxygen | Current Canonn 143.80-199.44 K; BioScan 143-200 K; empirical | DSN max 0.27 g; current Canonn 0.24-0.27 g; BioScan 0.235-0.276 g | Empirical refinements | No mandatory requirement | No defended restriction | None required for occurrence | Oxygen/Icy core aligns strongly; Rocky-Ice breadth remains DSN-only in maintained species models. | Keep represented Oxygen + Icy + strict-below-0.27-g Partial path. Rocky-Ice and empirical numeric refinements remain provenance-only. |
 | Fonticulua Digitos | REPRESENTED / PARTIAL / ATMOSPHERE-BREADTH + GRAVITY DISAGREEMENT | Icy / Rocky Ice across maintained evidence | DSN: Methane / Methane-rich; current Canonn/BioScan: Methane | Current Canonn 82.71-108.60 K; BioScan 83-109 K; empirical | DSN max 0.27 g; current Canonn 0.03-0.06 g; BioScan 0.025-0.07 g | Empirical refinements | No mandatory requirement | No restriction | None required for occurrence | Strong Methane + Icy/Rocky-Ice core; MethaneRich remains DSN-only and empirical gravity is much narrower. | Keep represented Methane + Icy/Rocky-Ice + strict-below-0.27-g Partial path. MethaneRich and narrow empirical refinements remain provenance-only. |
 
@@ -846,6 +846,104 @@ They are not promoted into universal eligibility law.
 No mandatory volcanism, region, stellar or spatial condition is earned.
 
 No new occurrence evaluator primitive is required.
+#### CODEX-04 Lapida gravity-outlier autopsy - 2026-08-19
+
+Repository truth:
+
+    $Codex_Ent_Fonticulus_04
+    Fonticulua Lapida
+    3,111,000 Cr
+
+The maintained evidence retains a strong occurrence core:
+
+    Nitrogen
+        +
+    Icy / Rocky-Ice
+
+Deep Space Network supplies the conservative specialist ceiling:
+
+    strictly below 0.27 g
+
+Current EDMC-BioScan independently supports the same body/atmosphere direction
+while representing an empirical gravity range of approximately:
+
+    0.19 - 0.276 g
+
+The live Canonn Bioforge query reproduces the apparent extreme recorded by the
+current Canonn summary.
+
+The Amethyst variant aggregate reports approximately:
+
+    maximum gravity:
+        0.620059549 g
+
+    maximum pressure:
+        1492.063913 atm
+
+The live response also exposes population distributions rather than only those
+extrema.
+
+The returned population remains concentrated around the ordinary sub-0.28-g
+range, and ordinary returned variant maxima are around the familiar 0.27-g
+edge rather than the Amethyst extreme.
+
+The Amethyst aggregate also contains a tiny number of noncanonical atmosphere
+categories alongside its dominant Thin Nitrogen population.
+
+That makes the extreme tail data-quality-sensitive evidence.
+
+It does not prove that an individual record is malformed.
+
+The Bioforge response is variant-level aggregate data.
+
+It therefore does not establish that:
+
+    the 0.620059549-g maximum
+
+and:
+
+    the 1492.063913-atm maximum
+
+belong to the same underlying body observation.
+
+ARGUS must not invent that association.
+
+No direct Commander-owned Frontier Fonticulua Lapida observation was found in
+the local journal Warehouse during this autopsy.
+
+Production disposition:
+
+    REPRESENT
+
+with the conservative Partial path:
+
+    Nitrogen
+        +
+    Icy / Rocky-Ice
+        +
+    gravity strictly below 0.27 g
+
+Do not promote:
+
+- a replacement 0.276-g or 0.62-g universal ceiling;
+- a second high-gravity empirical occurrence path;
+- temperature bounds;
+- pressure bounds;
+- mandatory volcanism;
+- galactic-region restrictions.
+
+The rule remains Partial.
+
+Therefore a known body above the represented gravity ceiling becomes:
+
+    Indeterminate
+
+not:
+
+    biologically impossible
+
+Lapida earns no new occurrence primitive.
+
 #### CODEX-04 Fonticulua current-source reconciliation - 2026-08-19
 
 Sources rechecked:

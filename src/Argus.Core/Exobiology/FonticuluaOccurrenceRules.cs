@@ -515,6 +515,117 @@ internal static class FonticuluaOccurrenceRules
                         ProvenanceNotes =
                             "Deep Space Network and current EDMC-BioScan independently support Fonticulua Upupam in ArgonRich atmosphere on Icy and Rocky ice body classes. Current Canonn descriptive prose also says argon-rich, but its structured atmosphere field says plain Argon. ARGUS preserves that internal Canonn conflict: plain Argon is not promoted and Argon/ArgonRich are not treated as synonyms. DSN supplies the conservative below-0.27-g specialist ceiling. Current Canonn observations span approximately 60.76-123.13 K and 0.21-0.28 g. BioScan represents approximately 61-125 K, 0.209-0.276 g and a minimum pressure around 0.0175 atm. Those empirical temperature, gravity and pressure refinements are not promoted into replacement universal eligibility law. No mandatory volcanism, galactic-region, stellar or spatial restriction is represented. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Fonticulus_04",
+            SpeciesName:
+                "Fonticulua Lapida",
+            Genus:
+                ExobiologyGenus.Fonticulua,
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Bioforge + EDMC-BioScan",
+            SourceVersionOrDate:
+                "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked and Bioforge gravity autopsied 2026-08-19",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative Fonticulua Lapida Nitrogen / Icy-Rocky-Ice Partial path. The source-backed strictly-below-0.27-g specialist ceiling is retained. Live Canonn Bioforge carries an isolated extreme gravity/pressure tail in the Amethyst aggregate; that evidence is preserved without converting aggregate extrema into replacement universal biological law.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // DSN, current Canonn population evidence and
+                        // current BioScan support the Nitrogen core.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Nitrogen"
+                            },
+
+                        // Icy and Rocky-Ice are supported across the
+                        // maintained Lapida evidence set.
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Icy body",
+                                "Rocky ice body"
+                            },
+
+                        // Preserve the established conservative specialist
+                        // convention: strictly below 0.27 g.
+                        //
+                        // DSN supplies the explicit 0.27-g specialist
+                        // ceiling.
+                        //
+                        // Current BioScan represents approximately
+                        // 0.19-0.276 g.
+                        //
+                        // The live Canonn Bioforge response contains
+                        // ordinary variant maxima around the familiar
+                        // approximately-0.27-g population, while its
+                        // Amethyst aggregate carries an isolated extreme
+                        // maximum of approximately 0.620059549 g.
+                        //
+                        // That extreme is retained as disagreement evidence.
+                        // It does not earn a replacement universal ceiling
+                        // or a second high-gravity occurrence path.
+                        //
+                        // Because coverage remains Partial, bodies outside
+                        // this represented path remain Indeterminate rather
+                        // than being declared biologically impossible.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    false),
+
+                        // No SurfaceTemperatureK:
+                        //
+                        // Current Canonn observations span approximately
+                        // 50.00-89.50 K and BioScan uses 50-81 K.
+                        //
+                        // Those are empirical population refinements, not
+                        // promoted universal eligibility law.
+                        //
+                        // No pressure condition:
+                        //
+                        // The live Bioforge Amethyst aggregate reports a
+                        // maximum pressure around 1492.063913 atm while
+                        // normal returned variant maxima are dramatically
+                        // lower. Variant-level aggregate statistics cannot
+                        // establish whether the extreme gravity and pressure
+                        // maxima belong to the same underlying observation.
+                        //
+                        // No mandatory volcanism, region, stellar or spatial
+                        // restriction is represented.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Bioforge + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked and Bioforge gravity autopsied 2026-08-19",
+
+                        ProvenanceNotes =
+                            "Maintained evidence supports Fonticulua Lapida with Nitrogen on Icy and Rocky ice body classes. Deep Space Network supplies the conservative strictly-below-0.27-g specialist ceiling; current EDMC-BioScan represents an empirical approximately 0.19-0.276-g model. Live Canonn Bioforge reproduces the anomalous Amethyst aggregate maximum gravity of approximately 0.620059549 g and maximum pressure of approximately 1492.063913 atm while the returned population distribution remains concentrated around the ordinary sub-0.28-g range. The Amethyst aggregate also contains a tiny number of noncanonical atmosphere categories alongside the dominant Thin Nitrogen population, making the extreme tail data-quality-sensitive without proving that any individual record is malformed. Variant-level aggregate statistics cannot establish whether the 0.620059549-g and 1492.063913-atm maxima belong to the same underlying observation. ARGUS therefore retains the source-backed below-0.27-g Partial path, does not invent a second high-gravity path, and does not promote empirical temperature, pressure, volcanism or regional conditions. Nonmatching known cases remain Indeterminate rather than impossible. Coverage remains Partial."
+                    }
                 })
     };
 
