@@ -317,6 +317,104 @@ internal static class FonticuluaOccurrenceRules
                         ProvenanceNotes =
                             "Current maintained evidence supports Fonticulua Fluctus with Oxygen on Icy bodies. Deep Space Network additionally supports Rocky ice body breadth, while current Canonn and BioScan are Icy-only at species level; Rocky ice body therefore remains source-sensitive evidence and is not promoted. Current Canonn observations span approximately 143.80-199.44 K and 0.24-0.27 g. BioScan represents approximately 143-200 K and 0.235-0.276 g and adds an empirical minimum-pressure refinement. Those numeric conditions are not promoted into universal eligibility law. Current Canonn describes volcanism as insignificant while BioScan imposes no universal volcanism requirement, so no mandatory volcanism condition is represented. No region, stellar or spatial restriction is currently represented. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Fonticulus_06",
+            SpeciesName:
+                "Fonticulua Digitos",
+            Genus:
+                ExobiologyGenus.Fonticulua,
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked 2026-08-19",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative Fonticulua Digitos Methane / Icy-Rocky-Ice Partial path. DSN additionally supports MethaneRich. Narrow empirical temperature, gravity and pressure models remain provenance rather than replacement universal eligibility law.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Methane is the maintained cross-source
+                        // atmospheric core.
+                        //
+                        // DSN additionally carries MethaneRich breadth.
+                        // Current Canonn and BioScan use Methane at the
+                        // species level, so MethaneRich remains provenance
+                        // rather than being promoted into this first path.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Methane"
+                            },
+
+                        // Icy and Rocky-Ice are supported across the
+                        // maintained Digitos evidence set.
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Icy body",
+                                "Rocky ice body"
+                            },
+
+                        // Preserve the established DSN specialist ceiling:
+                        // strictly below 0.27 g.
+                        //
+                        // Current Canonn observations cluster much lower at
+                        // approximately 0.03-0.06 g.
+                        //
+                        // BioScan represents approximately 0.025-0.07 g.
+                        //
+                        // Those narrower empirical models are preserved as
+                        // refinement evidence, not silently substituted for
+                        // the broader sourced specialist baseline.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    false),
+
+                        // No SurfaceTemperatureK:
+                        //
+                        // Current Canonn observations span approximately
+                        // 82.71-108.60 K and BioScan uses 83-109 K.
+                        //
+                        // Those ranges remain empirical refinements.
+                        //
+                        // Empirical pressure and volcanism observations are
+                        // likewise not promoted.
+                        //
+                        // No galactic-region, stellar or spatial restriction
+                        // is represented.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked 2026-08-19",
+
+                        ProvenanceNotes =
+                            "Current maintained evidence supports Fonticulua Digitos with Methane on Icy and Rocky ice body classes. Deep Space Network additionally supports MethaneRich; current Canonn and BioScan use Methane at species level, so MethaneRich remains source-sensitive breadth and is not promoted. DSN supplies the broad specialist below-0.27-g ceiling. Current Canonn observations cluster around 0.03-0.06 g while BioScan represents approximately 0.025-0.07 g. Current Canonn observations span approximately 82.71-108.60 K and BioScan uses 83-109 K. These narrower empirical temperature, gravity and pressure refinements are not promoted into replacement universal eligibility law. No mandatory volcanism, region, stellar or spatial restriction is currently represented. Coverage remains Partial."
+                    }
                 })
     };
 
