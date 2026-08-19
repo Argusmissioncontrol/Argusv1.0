@@ -114,6 +114,8 @@ public static class ExobiologyOccurrenceCatalogue
 
         .. BacteriumOccurrenceRules.All,
 
+        .. FonticuluaOccurrenceRules.All,
+
         .. FungoidaOccurrenceRules.All,
 
         .. OsseusOccurrenceRules.All,
