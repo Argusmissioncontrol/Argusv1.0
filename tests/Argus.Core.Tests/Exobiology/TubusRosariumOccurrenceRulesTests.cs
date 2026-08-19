@@ -471,7 +471,7 @@ public sealed class TubusRosariumOccurrenceRulesTests
 
 
     [Fact]
-    public void TubusCoverage_RemainsPartial_WithFourSpeciesRepresented()
+    public void TubusCoverage_RemainsPartial_WithFiveSpeciesRepresented()
     {
         ExobiologyOccurrenceRule[] rules =
             ExobiologyOccurrenceCatalogue.All
@@ -487,13 +487,14 @@ public sealed class TubusRosariumOccurrenceRulesTests
 
 
         Assert.Equal(
-            4,
+            5,
             rules.Length);
 
         Assert.Equal(
             new[]
             {
                 "Tubus Cavas",
+                "Tubus Compagibus",
                 "Tubus Conifer",
                 "Tubus Rosarium",
                 "Tubus Sororibus"
@@ -514,6 +515,12 @@ public sealed class TubusRosariumOccurrenceRulesTests
                 Assert.Equal(
                     ExobiologyOccurrenceCoverage.Partial,
                     rule.Coverage));
+
+        // Representation completeness is not epistemic completeness.
+        //
+        // All five Tubus species are represented after Compagibus, but
+        // every rule remains Partial and no separate evidence decision has
+        // promoted Tubus into CompleteGenusCoverage.
 
         Assert.False(
             ExobiologyOccurrenceCatalogue.IsGenusCoverageComplete(

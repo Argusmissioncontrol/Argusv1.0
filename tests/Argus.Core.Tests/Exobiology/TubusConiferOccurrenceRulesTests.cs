@@ -161,43 +161,11 @@ public sealed class TubusConiferOccurrenceRulesTests
             value.BaseValue);
 
 
-        ExobiologyOccurrenceRule[] tubusRules =
-            ExobiologyOccurrenceCatalogue.All
-                .Where(
-                    candidate =>
-                        candidate.Genus ==
-                        ExobiologyGenus.Tubus)
-                .ToArray();
-
-
-        Assert.Equal(
-            4,
-            tubusRules.Length);
-
-        Assert.Contains(
-            tubusRules,
-            candidate =>
-                candidate.SpeciesName ==
-                "Tubus Cavas");
-
-        Assert.Contains(
-            tubusRules,
-            candidate =>
-                candidate.SpeciesName ==
-                "Tubus Rosarium");
-
-        Assert.Contains(
-            tubusRules,
-            candidate =>
-                candidate.SpeciesName ==
-                "Tubus Sororibus");
-
-        Assert.Contains(
-            tubusRules,
-            candidate =>
-                candidate.SpeciesName ==
-                "Tubus Conifer");
-
+        // Exact Tubus catalogue membership/count belongs to the dedicated
+        // Tubus coverage regression.
+        //
+        // This Conifer species test owns only the important genus semantic:
+        // representation growth must not silently promote Complete coverage.
 
         Assert.False(
             ExobiologyOccurrenceCatalogue.IsGenusCoverageComplete(

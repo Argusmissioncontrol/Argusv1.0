@@ -189,6 +189,199 @@ internal static class TubusOccurrenceRules
                 }),
         new ExobiologyOccurrenceRule(
             SpeciesId:
+                "$Codex_Ent_Tubus_05",
+            SpeciesName:
+                "Tubus Compagibus",
+            Genus:
+                ExobiologyGenus.Tubus,
+
+            // Explicit ConditionSets own matching for this species.
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan + Canonn Bioforge + Commander Frontier journals",
+            SourceVersionOrDate:
+                "focused source-sensitive disposition 2026-08-19; Commander Frontier field evidence reconciled 2026-08-19",
+            Confidence:
+                ExobiologyOccurrenceConfidence.FieldCorroborated,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Field-corroborated conservative Tubus Compagibus Rocky / CarbonDioxide / 160-190-K / maximum-0.15-g / bounded-positive-region Partial occurrence Knowledge. Commander Frontier evidence directly adds Inner Orion Spur support while wider empirical temperature, gravity, pressure, volcanism and regional observations remain provenance rather than replacement universal occurrence truth.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Detailed maintained DSN evidence, current Canonn
+                        // species evidence and current BioScan independently
+                        // support:
+                        //
+                        //     Rocky body
+                        //         +
+                        //     Carbon Dioxide
+                        //
+                        // Three Commander-owned Frontier Compagibus bodies
+                        // independently corroborate that same environmental
+                        // core.
+                        //
+                        // DSN genus-level material also carries broader
+                        // Carbon Dioxide-rich breadth.
+                        //
+                        // That broader genus-level breadth is not promoted
+                        // into this species path.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "CarbonDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body"
+                            },
+
+                        // Deep Space Network supplies the conservative
+                        // maintained species interval:
+                        //
+                        //     160 - 190 K
+                        //
+                        // Current Canonn observations extend approximately:
+                        //
+                        //     150.96 - 196.74 K
+                        //
+                        // Current BioScan uses:
+                        //
+                        //     160 - 197 K
+                        //
+                        // ARGUS does not average these values.
+                        //
+                        // The maintained DSN interval is represented with
+                        // both boundaries inclusive.
+                        //
+                        // Three directly correlated Commander Frontier
+                        // Compagibus bodies lie inside this conservative
+                        // interval.
+                        //
+                        // Coverage remains Partial, so observations outside
+                        // the represented interval remain Indeterminate rather
+                        // than biologically impossible.
+
+                        SurfaceTemperatureK =
+                            new ExobiologyNumericConstraint(
+                                Minimum:
+                                    160.0,
+                                MinimumInclusive:
+                                    true,
+                                Maximum:
+                                    190.0,
+                                MaximumInclusive:
+                                    true),
+
+                        // Deep Space Network states maximum gravity 0.15 g.
+                        //
+                        // Current BioScan uses approximately 0.153 g.
+                        //
+                        // Current Canonn observations reach approximately
+                        // 0.16 g.
+                        //
+                        // The three Commander-owned exact-body correlations
+                        // are all below 0.15 g.
+                        //
+                        // ARGUS does not average or substitute the disputed
+                        // specialist extrema.
+                        //
+                        // The conservative represented path therefore retains
+                        // an inclusive 0.15-g maximum.
+                        //
+                        // Higher known observations remain Indeterminate under
+                        // Partial coverage.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.15,
+                                MaximumInclusive:
+                                    true),
+
+                        // Maintained specialist evidence positively supports:
+                        //
+                        //     Galactic Centre
+                        //     Odin's Hold
+                        //     Sagittarius-Carina Arm
+                        //
+                        // Three distinct Commander-owned Frontier Compagibus
+                        // Codex body keys independently establish:
+                        //
+                        //     Inner Orion Spur
+                        //
+                        // ARGUS therefore owns the bounded positive union:
+                        //
+                        //     1   Galactic Centre
+                        //     4   Odin's Hold
+                        //     18  Inner Orion Spur
+                        //     21  Sagittarius-Carina Arm
+                        //
+                        // This is positive represented support.
+                        //
+                        // It is NOT an exhaustive galactic distribution map.
+                        //
+                        // ARGUS does not import BioScan's foreign region-family
+                        // computation or Bioforge's full empirical region
+                        // population wholesale.
+
+                        GalacticRegionIds =
+                            new[]
+                            {
+                                1,
+                                4,
+                                18,
+                                21
+                            },
+
+                        // No SurfacePressurePa:
+                        //
+                        // Current Canonn/BioScan pressure figures are
+                        // empirical population refinements and are not
+                        // promoted into universal occurrence law.
+                        //
+                        // No VolcanismRequirement:
+                        //
+                        // Current specialist data and the Commander field
+                        // bodies contain no-volcanism observations.
+                        //
+                        // That corroborates compatibility.
+                        //
+                        // It does not establish mandatory universal
+                        // no-volcanism occurrence semantics.
+                        //
+                        // No stellar occurrence condition:
+                        //
+                        // Tubus stellar-class relationships determine colour
+                        // variants, not occurrence eligibility.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan + Canonn Bioforge + Commander Frontier journals",
+
+                        ProvenanceVersionOrDate =
+                            "focused source-sensitive disposition 2026-08-19; Commander Frontier field evidence reconciled 2026-08-19",
+
+                        ProvenanceNotes =
+                            "Maintained Deep Space Network detailed Compagibus evidence supports Rocky body / Carbon Dioxide / 160-190 K / maximum 0.15 g. Current Canonn independently supports Rocky / Carbon Dioxide with Sagittarius-Carina preference including Odin's Hold and Galactic Centre; its observed population extends approximately 150.96-196.74 K and reaches approximately 0.16 g. Current EDMC-BioScan uses Rocky / CarbonDioxide / 160-197 K / approximately 0.153 g, empirical minimum pressure near 0.003 atm, no-volcanism refinement and a sagittarius-carina relationship. Commander Frontier Warehouse evidence directly corroborates Compagibus on three distinct region-18 Inner Orion Spur body keys: HIP 60247 8 a at 178.259674 K and approximately 0.049504877 g; Wregoe QH-G c25-8 1 a at 162.598724 K and approximately 0.094282043 g; Wregoe NX-E c26-5 1 f at 165.779816 K and approximately 0.116184834 g. All three correlated bodies are Rocky / CarbonDioxide and lie inside the conservative represented environmental envelope. ARGUS therefore represents bounded positive GalacticRegion IDs 1, 4, 18 and 21. CarbonDioxideRich, 150.96 K, 196.74 K, 197 K, approximately 0.153 g, approximately 0.16 g, pressure, mandatory no-volcanism, wider Bioforge regional populations and foreign region-family computation are preserved as evidence and not promoted into replacement universal law. Coverage remains Partial."
+                    }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
                 "$Codex_Ent_Tubus_03",
             SpeciesName:
                 "Tubus Cavas",
