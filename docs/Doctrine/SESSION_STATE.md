@@ -415,58 +415,145 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a focused, read-only, source-sensitive disposition of:
+Implement:
 
-**Tubus Sororibus**
+**Tubus Sororibus as the third Tubus CODEX-04 production slice, test-first.**
 
-Sororibus is not yet production-approved.
+Sororibus disposition is complete.
 
-The maintained reconciliation currently gives it the strongest remaining
-multi-path architectural core:
+Incoming continuity checkpoint for implementation will be the docs-only Git
+checkpoint created by this disposition seal.
+
+Current implementation checkpoint remains:
+
+`64524fe`
+
+`feat: add field-corroborated Tubus Rosarium occurrence rule`
+
+Current verified Core boundary:
+
+**1159 / 1159 GREEN / GIG**
+
+Current Tubus production coverage before Sororibus implementation:
+
+    2 / 5 represented
+
+Current original-Odyssey working coverage:
+
+    represented:
+        63 / 90
+
+    missing normal production occurrence records:
+        27 / 90
+
+Sororibus production status:
+
+    approved
+    not yet implemented
+
+Approved species confidence:
+
+    SpecialistReference
+
+Approved species coverage:
+
+    Partial
+
+Approved ConditionSet A:
 
     High Metal Content body
         +
     Ammonia
+        +
+    temperature 160 - 190 K inclusive
+        +
+    maximum gravity 0.15 g inclusive
 
-OR:
+Approved ConditionSet B:
 
     High Metal Content body
         +
-    Carbon Dioxide
+    CarbonDioxide
+        +
+    temperature 160 - 190 K inclusive
+        +
+    maximum gravity 0.15 g inclusive
 
-No regional restriction is currently represented by the maintained Tubus
-research.
+The paths must remain separate.
 
-The next disposition must determine separately for the Ammonia and Carbon
-Dioxide paths:
+Do not flatten them into one atmosphere list merely because their initial
+conservative numeric baselines are identical.
 
-1. whether the body-class and atmosphere pairs remain independently defended;
-2. whether any temperature floor or ceiling is sufficiently source-aligned to
-   enter production;
-3. whether the approximately 0.15 / 0.152-g disagreement earns a conservative
-   represented boundary or should remain provenance;
-4. whether pressure evidence is occurrence law or empirical refinement only;
-5. whether no-volcanism evidence is mandatory, path-specific or provenance
-   only;
-6. whether the two atmosphere paths require distinct numeric semantics;
-7. whether current source evidence has changed since the Tubus reconciliation;
-8. whether any actual ARGUS evaluator primitive is missing.
+The implementation must preserve path-specific provenance.
 
-Do not average numeric disagreements.
+Do not promote:
 
-Do not collapse the Ammonia and Carbon Dioxide paths merely because they share
-a species name.
+- CarbonDioxideRich;
+- Rocky body;
+- pressure conditions;
+- minimum empirical gravity;
+- 177 K as the Ammonia universal upper ceiling;
+- 194.61 K or 195 K as a replacement universal upper ceiling;
+- approximately 0.152 g as replacement gravity law;
+- mandatory no-volcanism;
+- GalacticRegion conditions;
+- stellar-class occurrence requirements.
 
-Do not import EDMC-BioScan computation or foreign region semantics as ARGUS
-truth.
+Known bodies outside the represented conservative numeric boundaries remain
+Indeterminate under Partial coverage.
 
-Do not create a Sororibus-specific framework unless a real capability earns
-one.
+They are not biologically disproven.
 
-Do not implement Sororibus until the disposition explicitly approves a
-production path.
+No Commander-owned Sororibus field observation was found during the disposition.
 
-Do not begin Compagibus or Conifer in the same slice.
+Do not use:
+
+    FieldCorroborated
+
+for this slice.
+
+Use:
+
+    SpecialistReference
+
+No new occurrence evaluator primitive is required.
+
+Test-first implementation must prove at minimum:
+
+1. Sororibus identity is `$Codex_Ent_Tubus_02` / 5,727,600 Cr;
+2. confidence is SpecialistReference;
+3. coverage is Partial;
+4. exactly two ConditionSets exist;
+5. HMC + Ammonia is represented;
+6. HMC + CarbonDioxide is represented;
+7. 160 K is Eligible on both paths;
+8. 190 K is Eligible on both paths;
+9. below 160 K remains Indeterminate;
+10. above 190 K remains Indeterminate;
+11. 0.15 g is Eligible;
+12. approximately 0.152 g remains Indeterminate;
+13. Rocky body remains Indeterminate;
+14. CarbonDioxideRich remains Indeterminate;
+15. pressure is not mandatory;
+16. volcanism is not mandatory;
+17. GalacticRegion knowledge is not required;
+18. missing required facts remain explicitly Indeterminate;
+19. Cavas remains unchanged;
+20. Rosarium remains unchanged;
+21. Tubus genus coverage remains Partial.
+
+After focused Sororibus GREEN:
+
+- run the complete Tubus regression;
+- run complete Core;
+- run the full serial solution rebuild;
+- require zero compiler warnings;
+- inspect any full-Core regression before changing it;
+- do not weaken Sororibus merely to satisfy a stale exact-list expectation;
+- stage explicitly and narrowly;
+- commit and push a hard Sororibus implementation checkpoint.
+
+Do not combine Compagibus or Conifer into the same production commit.
 
 Do not begin BSR-08.
 

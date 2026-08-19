@@ -30,14 +30,14 @@ Current accepted implementation checkpoint:
 
 `feat: add field-corroborated Tubus Rosarium occurrence rule`
 
-Previous Rosarium evidence checkpoint:
+Current accepted continuity checkpoint before this Sororibus disposition seal:
 
-`d112d49`
+`093bd82`
 
-`docs: reconcile Tubus Rosarium field evidence`
+`docs: seal Tubus Rosarium production boundary`
 
-This continuity seal follows implementation checkpoint `64524fe` and will
-establish its own docs-only Git checkpoint.
+This Sororibus disposition seal will establish its own docs-only Git
+checkpoint.
 
 Current working branch:
 
@@ -49,7 +49,7 @@ Verified implementation boundary:
 - Rosarium: **16 / 16 GREEN**;
 - complete Tubus: **34 / 34 GREEN**;
 - Core: **1159 / 1159 GREEN / GIG**;
-- serial solution rebuild: **GREEN**;
+- full serial solution rebuild at the implementation boundary: **GREEN**;
 - compiler warnings: **0**.
 
 Current active engineering slice:
@@ -65,7 +65,7 @@ Current original-Odyssey working coverage:
 - **63 / 90 represented**;
 - **27 / 90 still missing normal production occurrence records**.
 
-Accepted CODEX-04 production population:
+Accepted CODEX-04 production population before Sororibus implementation:
 
 - Aleoida: **4 / 5 represented / Partial**;
 - Cactoida: **5 / 5 represented / Partial**;
@@ -74,35 +74,64 @@ Accepted CODEX-04 production population:
 
 Current Tubus production:
 
-- Cavas: represented / Partial;
+- Cavas: represented / SpecialistReference / Partial;
 - Rosarium: represented / FieldCorroborated / Partial;
-- Sororibus: absent / disposition next / not production-approved;
+- Sororibus: absent / **approved for test-first production**;
 - Conifer: absent / unapproved;
 - Compagibus: absent / unapproved.
 
-Rosarium production checkpoint:
+Approved Sororibus confidence:
 
-`64524fe`
+**SpecialistReference**
 
-Represented Rosarium path:
+Approved Sororibus coverage:
 
-    Rocky
+**Partial**
+
+Approved path A:
+
+    High Metal Content
         +
     Ammonia
         +
-    temperature > 160 K
+    160 - 190 K inclusive
         +
     gravity <= 0.15 g
 
-No upper-temperature ceiling, pressure rule, mandatory volcanism, region or
-stellar occurrence requirement was promoted.
+Approved path B:
+
+    High Metal Content
+        +
+    CarbonDioxide
+        +
+    160 - 190 K inclusive
+        +
+    gravity <= 0.15 g
+
+The two paths remain separate for provenance.
+
+No Commander-owned Sororibus biological observation was found across the
+focused 105-journal Warehouse search.
+
+Do not use FieldCorroborated.
+
+Do not promote:
+
+- CarbonDioxideRich;
+- Rocky body;
+- path-specific pressure refinement;
+- mandatory no-volcanism;
+- empirical upper-temperature extensions;
+- approximately 0.152-g replacement gravity semantics;
+- region restrictions;
+- stellar occurrence conditions.
 
 Exact next engineering action:
 
-**Perform a focused read-only source-sensitive Tubus Sororibus disposition.**
+**Implement Tubus Sororibus as the third Tubus CODEX-04 production slice,
+test-first.**
 
-Do not implement Sororibus until that disposition explicitly approves the
-production path or paths.
+Do not combine Compagibus or Conifer into the same production checkpoint.
 
 BSR-08 remains blocked until occurrence coverage is sufficiently reconciled
 that comparative biological Judgement will not merely reward catalogue
@@ -1378,31 +1407,19 @@ normalized.
 
 Status:
 
-**ACTIVE / TUBUS 2 OF 5 REPRESENTED / SORORIBUS DISPOSITION NEXT**
+**ACTIVE / TUBUS 2 OF 5 REPRESENTED / SORORIBUS APPROVED / PRODUCTION NEXT**
 
 Current production implementation checkpoint:
 
 `64524fe - feat: add field-corroborated Tubus Rosarium occurrence rule`
 
-Verified implementation boundary:
+Incoming continuity checkpoint before Sororibus disposition seal:
 
-    Planet-A regression:
-        1 / 1 GREEN
+`093bd82 - docs: seal Tubus Rosarium production boundary`
 
-    Rosarium:
-        16 / 16 GREEN
+Verified current Core boundary:
 
-    complete Tubus:
-        34 / 34 GREEN
-
-    Core:
-        1159 / 1159 GREEN / GIG
-
-    full serial solution rebuild:
-        GREEN
-
-    compiler warnings:
-        0
+**1159 / 1159 GREEN / GIG**
 
 Current working coverage of the original Odyssey audit field:
 
@@ -1441,78 +1458,144 @@ Tubus:
 
 - Cavas represented / SpecialistReference / Partial;
 - Rosarium represented / FieldCorroborated / Partial;
-- **2 / 5 represented**;
-- genus Complete coverage remains false;
-- no new occurrence evaluator primitive has been required.
+- Sororibus absent / approved for test-first production;
+- **2 / 5 represented before Sororibus implementation**;
+- genus Complete coverage remains false.
 
-Rosarium production semantics:
+Sororibus current-source disposition:
 
-    Rocky body
+Repository identity:
+
+    $Codex_Ent_Tubus_02
+    Tubus Sororibus
+    5,727,600 Cr
+
+Maintained Deep Space Network detailed species evidence supports:
+
+    High Metal Content
+        +
+    Ammonia OR Carbon Dioxide
+        +
+    160 - 190 K
+        +
+    maximum gravity 0.15 g
+
+Current Canonn independently corroborates:
+
+    High Metal Content
+    both atmosphere paths
+    observed temperature approximately 160 - 194.61 K
+    observed gravity approximately 0.05 - 0.15 g
+    insignificant volcanism
+    no Galactic Arm preference
+
+Current EDMC-BioScan preserves two separate empirical rulesets:
+
+Ammonia:
+
+    High Metal Content
+    160 - 177 K
+    approximately 0.045 - 0.152 g
+    empirical maximum pressure approximately 0.0135 atm
+
+Carbon Dioxide:
+
+    High Metal Content
+    160 - 195 K
+    approximately 0.045 - 0.152 g
+    no-volcanism refinement
+
+Those empirical refinements remain provenance.
+
+ARGUS does not import them wholesale as universal biological law.
+
+Focused Commander Warehouse search:
+
+    journals searched:
+        105
+
+    Sororibus biological hits:
+        0
+
+    exact-body correlations:
+        0
+
+    candidate-line parse failures:
+        0
+
+Therefore Sororibus remains:
+
+    SpecialistReference
+    Partial
+
+and does not earn FieldCorroborated.
+
+Approved production path A:
+
+    High Metal Content
         +
     Ammonia
         +
-    temperature strictly greater than 160 K
+    temperature 160 - 190 K inclusive
         +
     maximum gravity 0.15 g inclusive
 
-No upper-temperature ceiling is represented.
-
-No pressure, mandatory-volcanism, regional or stellar occurrence condition is
-represented.
-
-Commander Frontier field evidence directly corroborates the represented
-Rosarium path on Wregoe LY-H c26-0, SystemAddress 84256101090, BodyID 30.
-
-Empirical observations at exactly 160 K and above 0.15 g remain explicit
-provenance.
-
-Under Partial coverage they remain Indeterminate when they fail the represented
-path rather than becoming biologically impossible.
-
-Adding Rosarium legitimately widened the Planet-A eligible candidate set.
-
-The exact-list catalogue regression was updated to include Rosarium rather than
-weakening the production rule.
-
-Next accepted CODEX-04 investigation:
-
-**Tubus Sororibus source-sensitive disposition.**
-
-Current reconciled Sororibus core:
+Approved production path B:
 
     High Metal Content
         +
-    Ammonia
-
-OR:
-
-    High Metal Content
+    CarbonDioxide
         +
-    Carbon Dioxide
+    temperature 160 - 190 K inclusive
+        +
+    maximum gravity 0.15 g inclusive
 
-Sororibus is not yet production-approved.
+Keep the paths separate for path-specific provenance.
 
-The disposition must determine whether the two paths share or differ in:
+Do not promote:
 
-- temperature semantics;
-- gravity semantics;
-- pressure refinement;
-- volcanism semantics;
-- provenance.
+- CarbonDioxideRich;
+- Rocky;
+- pressure;
+- minimum gravity;
+- BioScan's 177-K Ammonia ceiling;
+- Canonn's 194.61-K population maximum;
+- BioScan's 195-K Carbon Dioxide ceiling;
+- approximately 0.152-g replacement gravity semantics;
+- mandatory no-volcanism;
+- any GalacticRegion restriction;
+- stellar colour-variant semantics.
 
-Do not average disputed numeric values.
+Known numeric edge cases outside the represented conservative path remain
+Indeterminate under Partial coverage.
 
-Do not invent a regional restriction.
+No new occurrence evaluator primitive is required.
 
-Do not promote stellar colour-variant Knowledge into occurrence truth.
+Existing ConditionSets already own the required alternative-path semantics.
 
-Do not add a new framework merely because Sororibus has two paths.
+Exact next action:
 
-Prefer the existing condition-set architecture unless evidence demonstrates a
-real missing semantic.
+**Implement Tubus Sororibus test-first in the existing Tubus occurrence shelf.**
 
-Do not combine Sororibus, Compagibus and Conifer into one production
-checkpoint.
+The production operation must:
+
+- leave Cavas unchanged;
+- leave Rosarium unchanged;
+- add exactly one Sororibus rule containing two ConditionSets;
+- preserve separate path provenance;
+- verify both inclusive temperature boundaries;
+- verify the inclusive 0.15-g boundary;
+- verify empirical extensions remain Indeterminate;
+- verify CarbonDioxideRich and Rocky are not silently invented;
+- verify pressure, volcanism and region are not mandatory;
+- keep Tubus genus coverage Partial;
+- run focused, Tubus, Core and full-solution verification;
+- require zero compiler warnings;
+- inspect any legitimate catalogue regression before repair;
+- stage explicitly and narrowly;
+- seal a hard implementation checkpoint.
+
+Do not combine Sororibus, Compagibus and Conifer into one production commit.
 
 Respect source licences.
 

@@ -1794,19 +1794,343 @@ Tubus Sororibus is not yet production-approved.
 
 ### Sororibus
 
-Sororibus retains the strong multi-path core:
+CODEX-04 focused source-sensitive disposition completed:
 
-    High Metal Content
+    2026-08-19
+
+Incoming continuity checkpoint:
+
+    093bd82
+        docs: seal Tubus Rosarium production boundary
+
+Current production state:
+
+    Tubus Cavas
+        REPRESENTED / SpecialistReference / Partial
+
+    Tubus Rosarium
+        REPRESENTED / FieldCorroborated / Partial
+
+    Tubus Sororibus
+        ABSENT / APPROVED NEXT PRODUCTION SLICE
+
+Current Tubus production coverage before Sororibus implementation:
+
+    2 / 5 represented
+
+Current original-Odyssey working coverage before Sororibus implementation:
+
+    represented:
+        63 / 90
+
+    missing normal production occurrence records:
+        27 / 90
+
+#### Current maintained source disposition
+
+Repository identity:
+
+    $Codex_Ent_Tubus_02
+        Tubus Sororibus
+        5,727,600 Cr
+
+Maintained Deep Space Network detailed species evidence states:
+
+    atmosphere:
+        thin Carbon Dioxide
+        OR
+        thin Ammonia
+
+    body class:
+        High Metal Content
+
+    maximum gravity:
+        0.15 g
+
+    mean temperature:
+        160 - 190 K
+
+Current Canonn species evidence states:
+
+    body class:
+        High Metal Content
+
+    atmosphere population:
+        Ammonia
+        OR
+        Carbon Dioxide
+
+    temperature population:
+        approximately 160 - 194.61 K
+
+    gravity population:
+        approximately 0.05 - 0.15 g
+
+    volcanism:
+        insignificant
+
+    Galactic Arm preference:
+        no preference
+
+Current EDMC-BioScan maintains two explicitly separate Sororibus rulesets.
+
+Ammonia ruleset:
+
+    High metal content body
         +
     Ammonia
-
-OR:
-
-    High Metal Content
         +
-    Carbon Dioxide
+    empirical temperature:
+        160 - 177 K
+        +
+    empirical gravity:
+        approximately 0.045 - 0.152 g
+        +
+    empirical maximum pressure:
+        approximately 0.0135 atm
 
-Its path-specific numeric refinements remain provenance-sensitive.
+Carbon Dioxide ruleset:
+
+    High metal content body
+        +
+    CarbonDioxide
+        +
+    empirical temperature:
+        160 - 195 K
+        +
+    empirical gravity:
+        approximately 0.045 - 0.152 g
+        +
+    no-volcanism refinement
+
+The maintained BioScan path-specific values are useful empirical refinement.
+
+They are not imported as ARGUS semantic ownership.
+
+Current Canonn Bioforge population evidence continues to corroborate:
+
+    High Metal Content body
+    both Ammonia and Carbon Dioxide populations
+
+and includes current observations slightly above the conservative 0.15-g
+specialist boundary.
+
+Those population extrema do not replace the maintained specialist baseline.
+
+#### Commander Frontier Warehouse
+
+The focused disposition searched:
+
+    105 Frontier journal files
+
+Results:
+
+    Sororibus biological hits:
+        0
+
+    distinct Sororibus body keys:
+        0
+
+    correlated exact-body planet scans:
+        0
+
+    candidate-line JSON parse failures:
+        0
+
+Therefore Sororibus does not earn:
+
+    FieldCorroborated
+
+from Commander-owned evidence at this checkpoint.
+
+Approved confidence remains:
+
+    SpecialistReference
+
+#### Approved production shape
+
+Sororibus is approved for CODEX-04 production as:
+
+    SpecialistReference
+    Partial
+
+Two separate ConditionSets are required.
+
+Path A:
+
+    High Metal Content body
+        +
+    Ammonia
+        +
+    temperature 160 - 190 K inclusive
+        +
+    maximum gravity 0.15 g inclusive
+
+Path B:
+
+    High Metal Content body
+        +
+    CarbonDioxide
+        +
+    temperature 160 - 190 K inclusive
+        +
+    maximum gravity 0.15 g inclusive
+
+The two paths remain structurally separate even though their first conservative
+numeric baseline is presently identical.
+
+This preserves path-specific provenance and permits later refinement without
+collapsing independently sourced atmosphere semantics.
+
+#### Numeric semantics
+
+ARGUS adopts the maintained DSN 160 - 190-K range as the conservative first
+Partial production interval for both paths.
+
+Both boundaries are represented as inclusive.
+
+Current Canonn observations above 190 K and current BioScan path-specific upper
+values remain provenance.
+
+ARGUS does not manufacture:
+
+    194.61 K
+
+or:
+
+    195 K
+
+as replacement universal Sororibus ceilings.
+
+ARGUS adopts the maintained DSN maximum gravity:
+
+    0.15 g inclusive
+
+as the conservative first Partial production boundary.
+
+Current maintained empirical evidence around approximately 0.152 g and other
+observations slightly above 0.15 g remain provenance.
+
+Those values are not averaged into a replacement production constant.
+
+Because coverage remains Partial:
+
+    temperature below 160 K
+        -> Indeterminate when otherwise known
+
+    temperature above 190 K
+        -> Indeterminate when otherwise known
+
+    gravity above 0.15 g
+        -> Indeterminate when otherwise known
+
+not:
+
+    biologically impossible
+
+#### Explicit non-promotions
+
+Do not promote:
+
+- CarbonDioxideRich;
+- Rocky body;
+- path-specific BioScan pressure thresholds;
+- minimum empirical gravity values;
+- the BioScan 177-K Ammonia ceiling;
+- the BioScan 195-K Carbon Dioxide ceiling;
+- Canonn's 194.61-K observed maximum;
+- mandatory no-volcanism semantics;
+- any positive GalacticRegion restriction;
+- any excluded GalacticRegion restriction;
+- stellar-class colour-variant determinants.
+
+CarbonDioxideRich appears in broader DSN genus-table material.
+
+The detailed maintained Sororibus species wording uses:
+
+    Carbon Dioxide
+    OR
+    Ammonia
+
+Current Canonn species evidence and current BioScan likewise use those plain
+atmosphere types.
+
+Therefore CarbonDioxideRich remains source-sensitive genus-level breadth and is
+not promoted into the first Sororibus production paths.
+
+Rocky body is likewise not promoted.
+
+The detailed DSN Sororibus species entry, current Canonn species evidence and
+current BioScan rules agree on High Metal Content.
+
+The broader Tubus genus statement does not justify widening this species path
+to Rocky.
+
+#### Pressure and volcanism
+
+No pressure condition is promoted.
+
+BioScan's Ammonia pressure ceiling is path-specific empirical refinement and is
+not independently established by DSN as universal occurrence law.
+
+No mandatory volcanism condition is promoted.
+
+Canonn describes Sororibus volcanism as insignificant.
+
+BioScan adds no-volcanism semantics to its Carbon Dioxide path.
+
+That evidence does not establish universal mandatory no-volcanism truth across
+both maintained Sororibus paths.
+
+#### Spatial and stellar semantics
+
+No GalacticRegion occurrence restriction is promoted.
+
+Canonn reports no Galactic Arm preference.
+
+Broad Bioforge regional population spread is observation evidence, not a
+reason to manufacture a region condition.
+
+Stellar-class evidence remains colour-variant Knowledge.
+
+It is not Sororibus occurrence eligibility.
+
+#### Architecture result
+
+Existing ExobiologyOccurrenceConditionSet semantics already represent the
+required two-path Sororibus Knowledge.
+
+Sororibus earns:
+
+    two alternative data-oriented occurrence paths
+
+It does not earn:
+
+    a Sororibus-specific evaluator
+    a new occurrence framework
+    a probability engine
+    imported BioScan semantic ownership
+
+No new evaluator primitive is required.
+
+#### Production decision
+
+Sororibus is now explicitly:
+
+    APPROVED FOR TEST-FIRST PRODUCTION
+
+but remains:
+
+    ABSENT FROM PRODUCTION
+
+until that implementation is completed and verified.
+
+Do not combine Sororibus with:
+
+- Tubus Compagibus;
+- Tubus Conifer.
+
+Do not treat this approval as evidence that Tubus genus coverage is Complete.
 
 ### Stellar-class evidence
 
