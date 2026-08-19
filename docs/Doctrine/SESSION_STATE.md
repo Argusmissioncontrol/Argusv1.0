@@ -415,230 +415,110 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Implement:
+Perform a read-only CODEX-04 remaining-field selection pass.
 
-**Tubus Compagibus as the fifth Tubus CODEX-04 production slice, test-first.**
+Current hard implementation checkpoint:
 
-The focused source-sensitive Compagibus disposition is complete.
+`e16623e`
 
-Incoming continuity checkpoint for implementation will be the docs-only Git
-checkpoint created by this disposition seal.
+`feat: add field-corroborated Tubus Compagibus occurrence rule`
 
-Current hard implementation checkpoint remains:
+Incoming continuity checkpoint will be the docs-only Git checkpoint created by
+this Compagibus production seal.
 
-`a68fdec`
+Verified boundary:
 
-`feat: add sourced Tubus Conifer occurrence rule`
+    Compagibus:
+        27 / 27 GREEN
 
-Current verified Core boundary:
+    complete Tubus:
+        102 / 102 GREEN
 
-**1200 / 1200 GREEN / GIG**
+    Core:
+        1227 / 1227 GREEN
 
-Current Tubus production coverage before Compagibus implementation:
+    full serial solution rebuild:
+        GREEN
 
-    4 / 5 represented
+    compiler warnings:
+        0
+
+Current Tubus representation:
+
+    5 / 5 represented
+
+Tubus epistemic coverage:
+
+    Partial
+
+Tubus Complete genus coverage:
+
+    false
 
 Current original-Odyssey working coverage:
 
     represented:
-        65 / 90
+        66 / 90
 
     missing normal production occurrence records:
-        25 / 90
+        24 / 90
 
-Compagibus production status:
-
-    approved
-    not yet implemented
-
-Approved identity:
-
-    $Codex_Ent_Tubus_05
-    Tubus Compagibus
-    7,774,700 Cr
-
-Approved confidence:
+Compagibus current production state:
 
     FieldCorroborated
-
-Approved coverage:
-
     Partial
 
-Approved ConditionSet:
+Represented path:
 
     Rocky body
         +
     CarbonDioxide
         +
-    temperature 160 - 190 K inclusive
+    160 - 190 K inclusive
         +
     maximum gravity 0.15 g inclusive
         +
-    GalacticRegionIds:
-        1
-        4
-        18
-        21
+    GalacticRegionIds [1,4,18,21]
 
-ARGUS canonical regional meaning:
+Commander Frontier evidence directly corroborates region 18 / Inner Orion Spur
+through three distinct Compagibus body keys.
 
-    1
-        Galactic Centre
+Do not reinterpret Tubus 5 / 5 representation as Complete occurrence coverage.
 
-    4
-        Odin's Hold
+The next engineering action is NOT to blindly choose the next alphabetic
+species.
 
-    18
-        Inner Orion Spur
+Instead inspect the remaining 24 original-Odyssey missing production records
+and select the next CODEX-04 slice using:
 
-    21
-        Sagittarius-Carina Arm
+1. evidence quality;
+2. architecture fit;
+3. expected catalogue-bias reduction;
+4. unresolved source conflict;
+5. testability;
+6. whether the species can use existing occurrence semantics without inventing
+   unjustified machinery.
 
-The earlier specialist-only candidate [1,4,21] was too narrow.
+The selection pass is read-only.
 
-Direct Commander Frontier Compagibus evidence establishes positive support in:
+It must identify:
 
-    region 18
-    Inner Orion Spur
+- the remaining missing species;
+- their genera;
+- which already have strong reconciled evidence;
+- which are blocked by known unresolved semantics;
+- which species would provide the best next production slice;
+- whether a small genus-level batch is preferable to another one-species slice;
+- whether any candidate requires fresh current-source reconciliation before
+  approval.
 
-Commander Warehouse disposition evidence:
+Do not implement a new species during the selection pass.
 
-    journals searched:
-        105
+Do not mark any genus Complete merely because all known species are represented
+unless epistemic completeness is separately earned.
 
-    biological Compagibus records:
-        18
-
-    distinct biological body keys:
-        3
-
-    correlated exact-body Scan records:
-        12
-
-    parse failures:
-        0
-
-Direct body correlations:
-
-    HIP 60247 8 a
-        SystemAddress 182309701995
-        BodyID 13
-        Rocky
-        CarbonDioxide
-        178.259674 K
-        approximately 0.049504877 g
-
-    Wregoe QH-G c25-8 1 a
-        SystemAddress 2283211657946
-        BodyID 9
-        Rocky
-        CarbonDioxide
-        162.598724 K
-        approximately 0.094282043 g
-
-    Wregoe NX-E c26-5 1 f
-        SystemAddress 1458376676066
-        BodyID 15
-        Rocky
-        CarbonDioxide
-        165.779816 K
-        approximately 0.116184834 g
-
-All three Commander field bodies corroborate the conservative represented
-environmental envelope.
-
-Use:
-
-    FieldCorroborated
-
-Do not promote:
-
-- CarbonDioxideRich;
-- approximately 150.96-K Canonn lower observation;
-- approximately 196.74-K Canonn upper observation;
-- BioScan's 197-K upper temperature;
-- empirical minimum gravity;
-- approximately 0.153-g replacement gravity semantics;
-- approximately 0.16-g replacement gravity semantics;
-- pressure conditions;
-- mandatory no-volcanism;
-- Bioforge's wider empirical region list as exhaustive law;
-- region-family computation imported from another project;
-- stellar-class occurrence requirements.
-
-Known bodies outside the represented numeric or bounded positive-region path
-remain Indeterminate under Partial coverage.
-
-They are not biologically disproven.
-
-No new occurrence evaluator primitive is required.
-
-Test-first implementation must prove at minimum:
-
-1. identity is `$Codex_Ent_Tubus_05` / 7,774,700 Cr;
-2. confidence is FieldCorroborated;
-3. coverage is Partial;
-4. exactly one Compagibus ConditionSet exists;
-5. Rocky + CarbonDioxide is represented;
-6. 160 K is Eligible;
-7. 190 K is Eligible;
-8. approximately 150.96 K remains Indeterminate;
-9. approximately 196.74 K remains Indeterminate;
-10. 197 K remains Indeterminate;
-11. 0.15 g is Eligible;
-12. approximately 0.153 g remains Indeterminate;
-13. approximately 0.16 g remains Indeterminate;
-14. Galactic Centre / region 1 is Eligible;
-15. Odin's Hold / region 4 is Eligible;
-16. Inner Orion Spur / region 18 is Eligible;
-17. Sagittarius-Carina Arm / region 21 is Eligible;
-18. an unrelated known region remains Indeterminate;
-19. all three Commander field body environments are Eligible in region 18;
-20. CarbonDioxideRich remains Indeterminate;
-21. High Metal Content remains Indeterminate;
-22. pressure is not mandatory;
-23. volcanism is not mandatory;
-24. missing required facts remain explicitly Indeterminate;
-25. Cavas remains unchanged;
-26. Rosarium remains unchanged;
-27. Sororibus remains unchanged;
-28. Conifer remains unchanged;
-29. Tubus catalogue becomes 5 / 5 represented;
-30. Tubus genus Complete coverage remains false.
-
-After focused Compagibus GREEN:
-
-- run complete Tubus regression;
-- run complete Core;
-- run the full serial solution rebuild;
-- require zero compiler warnings;
-- inspect legitimate stale exact-list regressions before repair;
-- do not weaken Compagibus to satisfy obsolete catalogue counts;
-- update the dedicated Tubus coverage regression to five represented species;
-- keep genus Complete coverage false;
-- stage explicitly and narrowly;
-- commit and push a hard Compagibus implementation checkpoint.
-
-Expected bookkeeping after successful implementation:
-
-    original field:
-        66 / 90 represented
-
-    missing:
-        24 / 90
-
-Do not interpret:
-
-    5 / 5 represented
-
-as:
-
-    Complete occurrence Knowledge
-
-unless a separate explicit evidence decision earns it.
-
-Do not begin the next genus in the same production slice.
+Known deferred truth-canary work must remain deferred unless new evidence
+resolves it.
 
 Do not begin BSR-08.
 
