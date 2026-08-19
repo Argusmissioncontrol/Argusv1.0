@@ -521,12 +521,112 @@ Laminiae and Spica remain Partial Knowledge candidates.
 
 | Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Composition | Region | Stellar/spatial context | Source agreement | Proposed action |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cactoida Cortexum | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 180-195 K; BioScan to 197 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | None | None represented | Orion-Cygnus Arm | None established | Region agrees; upper empirical temperature differs slightly | Add provenance-backed regional rule; preserve empirical refinements separately |
-| Cactoida Lapis | ABSENT / DISPUTED | Rocky / HMC | Ammonia | BioScan: 160-177 K | DSN: below ~0.27 g | Empirical maximum exists; not yet baseline | No stable special requirement established | None represented | Canonn: Scutum-Centaurus Arm; BioScan: Sagittarius-Carina | None established | Direct regional disagreement | Do not choose a region silently; remain Partial pending reconciliation |
-| Cactoida Peperatis | ABSENT / DISPUTED | Rocky / HMC | Ammonia | BioScan: 160-177 K | DSN: below ~0.27 g | Empirical maximum exists; not yet baseline | No stable special requirement established | None represented | Canonn: Norma / Outer Arm; BioScan: Scutum-Centaurus | None established | Direct regional disagreement | Do not choose a region silently; remain Partial pending reconciliation |
-| Cactoida Pullulanta | ABSENT | Rocky / HMC | Carbon Dioxide | DSN: 180-195 K; BioScan to 197 K | DSN: below ~0.27 g | Empirical minimum exists; not yet baseline | None | None represented | Perseus Arm | None established | Core conditions and region broadly agree | Add provenance-backed regional rule; preserve richer empirical refinements |
-| Cactoida Vermis | ABSENT / SPECIAL | Rocky / HMC baseline | Water baseline; empirical SO2 path also reported | No stable baseline species window | DSN: below ~0.27 g | Empirical SO2 path adds narrow pressure constraint | Canonn: None or Minor Water Magma; empirical paths distinguish Water volcanism | None represented | Everywhere | None established | Water baseline agrees; empirical SO2 path is additional and unusual | Represent strong Water path first; retain empirical SO2 branch as separately sourced Partial knowledge |
+| Cactoida Cortexum | ABSENT / CURRENT REGION ALIGNED / NUMERIC DISAGREEMENT | Rocky / HMC | Carbon Dioxide core; DSN summary also carries Carbon Dioxide-rich breadth | DSN: 180-195 K; current Canonn: 158.67-196.74 K; BioScan: 180-197 K | DSN: maximum ~0.27 g; current Canonn reaches 0.27 g; BioScan uses 0.276 g | Current Canonn observed range includes ~0.00119-0.09869 atm; BioScan uses an empirical minimum near 0.025 atm | Current Canonn/BioScan: None | None represented | Current Canonn: Orion-Cygnus Arm including Odin's Hold / Galactic Centre; BioScan: `orion-cygnus` | Current named regional direction aligns; numeric temperature and atmospheric-breadth evidence is not identical | Add only as Partial. A conservative DSN-backed CO2 path is defensible later, but preserve the Canonn low-temperature observation, BioScan upper extension, pressure refinement and CO2-rich breadth question rather than blending them. |
+| Cactoida Lapis | ABSENT / CURRENT SOURCES ALIGNED / PARTIAL CANDIDATE | Rocky / HMC | Ammonia | Current Canonn: 160.00-176.64 K; BioScan: 160-177 K; DSN summary does not provide a species-specific temperature band | DSN: maximum ~0.27 g; current Canonn reaches ~0.28 g; BioScan uses 0.276 g | Current Canonn maximum ~0.01326 atm; BioScan uses ~0.0135 atm; empirical, not promoted as universal | Current Canonn: volcanism insignificant; BioScan imposes no volcanism requirement | None represented | Current Canonn: Sagittarius-Carina Arm including Odin's Hold / Galactic Centre; BioScan: `sagittarius-carina` | Current Canonn and BioScan now agree on the named regional family, superseding the earlier CODEX-01 regional conflict | Strong CODEX-04 Partial candidate. Use bounded ARGUS canonical Sagittarius-Carina semantics rather than importing BioScan's full region-family expansion. Preserve the ~0.27/0.28/0.276-g and pressure edges as provenance-sensitive evidence. |
+| Cactoida Peperatis | ABSENT / CURRENT SOURCES ALIGNED / PARTIAL CANDIDATE | Rocky / HMC | Ammonia | Current Canonn: 160.00-176.66 K; BioScan: 160-177 K; DSN summary does not provide a species-specific temperature band | DSN: maximum ~0.27 g; current Canonn reaches ~0.28 g; BioScan uses 0.276 g | Current Canonn maximum ~0.01339 atm; BioScan uses ~0.0135 atm; empirical, not promoted as universal | Current Canonn: volcanism insignificant; BioScan imposes no volcanism requirement | None represented | Current Canonn: Scutum-Centaurus Arm including Odin's Hold / Galactic Centre; BioScan: `scutum-centaurus` | Current Canonn and BioScan now agree on the named regional family, superseding the earlier CODEX-01 regional conflict | Partial candidate after bounded ARGUS Scutum-Centaurus mapping is applied deliberately. Do not import BioScan's full computational family expansion. Preserve gravity and pressure edges as disagreement/refinement evidence. |
+| Cactoida Pullulanta | ABSENT / CURRENT REGION ALIGNED / PARTIAL CANDIDATE | Rocky / HMC | Carbon Dioxide core; DSN summary also carries Carbon Dioxide-rich breadth | DSN: 180-195 K; current Canonn: 180.00-195.39 K; BioScan: 180-197 K | DSN: maximum ~0.27 g; current Canonn reaches 0.27 g; BioScan uses 0.276 g | Current Canonn observed range includes ~0.02576-0.09869 atm; BioScan uses an empirical minimum near 0.025 atm | Current Canonn/BioScan: None | None represented | Current Canonn: Perseus Arm including Ryker's Hope / Galactic Centre; BioScan: `perseus` | Core body/atmosphere and named regional direction align; upper numeric boundary differs slightly | Add later as provenance-backed Partial using bounded ARGUS Perseus semantics. Preserve the 195/195.39/197 K and gravity/pressure refinements instead of inventing one authoritative replacement boundary. |
+| Cactoida Vermis | ABSENT / SPECIAL / STRONG WATER BASELINE | Rocky / HMC Water baseline; BioScan also carries a separately modelled Rocky SO2 branch | Water baseline; BioScan additionally models Sulphur Dioxide | No stable Water-path universal temperature band; current Canonn Water population spans 160.04-449.99 K; BioScan SO2 branch uses 160-210 K | DSN: maximum ~0.27 g; current Canonn reaches ~0.28 g; BioScan Water paths use 0.276 g while its SO2 branch has a narrow empirical gravity band | Current Canonn Water population has empirical pressure range; BioScan SO2 branch carries a narrow pressure maximum | Current Canonn: volcanism insignificant; BioScan Water paths distinguish None / Water volcanism while its SO2 path uses None | None represented | Current Canonn: no regional preference; BioScan carries no Cactoida Vermis regional restriction | Strong Water occurrence core agrees; unusual SO2 and volcanism branches are additional source-sensitive evidence | Represent the strong Water/Rocky-HMC baseline first when selected. Keep the SO2 branch and path-specific volcanism/numeric details separately sourced and Partial rather than merging them into one universal Vermis rule. |
 
+#### CODEX-04 Cactoida current-source reconciliation - 2026-08-19
+
+CODEX-04 rechecked the five Cactoida species against current specialist
+sources before beginning production population.
+
+The older CODEX-01 rows contained regional relationships that are no longer
+an accurate description of the current source set, particularly for Lapis
+and Peperatis.
+
+Current Canonn research reports the named regional preferences as:
+
+    Cortexum:
+        Orion-Cygnus Arm
+        including Odin's Hold and Galactic Centre
+
+    Lapis:
+        Sagittarius-Carina Arm
+        including Odin's Hold and Galactic Centre
+
+    Peperatis:
+        Scutum-Centaurus Arm
+        including Odin's Hold and Galactic Centre
+
+    Pullulanta:
+        Perseus Arm
+        including Ryker's Hope and Galactic Centre
+
+    Vermis:
+        no regional preference
+
+Current EDMC-BioScan independently uses:
+
+    Cortexum:
+        orion-cygnus
+
+    Lapis:
+        sagittarius-carina
+
+    Peperatis:
+        scutum-centaurus
+
+    Pullulanta:
+        perseus
+
+    Vermis:
+        no region restriction
+
+Sources rechecked:
+
+    Canonn Research:
+    https://canonn.science/codex/cactoida/
+
+    Deep Space Network:
+    https://ed-dsn.net/en/cactoida_en/
+
+    EDMC-BioScan current Cactoida rules:
+    https://github.com/Silarn/EDMC-BioScan/blob/master/src/bio_scan/bio_data/rulesets/cactoida.py
+
+    EDMC-BioScan region-family expansion:
+    https://github.com/Silarn/EDMC-BioScan/blob/master/src/bio_scan/bio_data/regions.py
+
+The current-source alignment does not authorize ARGUS to import BioScan's
+region-family implementation wholesale.
+
+BioScan expands named families across many Codex region IDs.
+
+ARGUS already owns deliberately bounded canonical GalacticRegion semantics and
+production precedents.
+
+CODEX-04 should therefore use current source agreement to identify the named
+regional relationship, then express only the bounded canonical IDs ARGUS can
+defend.
+
+Numeric observations remain provenance-sensitive.
+
+In particular, current Canonn and BioScan contain temperature, gravity and
+pressure edges that differ from or refine the older DSN summaries.
+
+Observed empirical extrema are evidence of observations.
+
+They are not automatically universal biological eligibility boundaries.
+
+Current implementation priority after this reconciliation:
+
+    Cactoida Lapis:
+        strongest small next candidate
+
+    Cactoida Peperatis:
+        strong candidate after bounded Scutum-Centaurus mapping
+
+    Cactoida Pullulanta:
+        strong candidate with minor numeric disagreement
+
+    Cactoida Cortexum:
+        defensible core but retains a substantial low-temperature canary
+
+    Cactoida Vermis:
+        strong Water baseline plus separately sourced unusual branches
+
+All remain Partial Knowledge candidates.
 ### Clypeus
 
 | Species | Current state | Body class | Atmosphere | Temperature | Gravity | Pressure | Volcanism | Composition | Region | Stellar/spatial context | Source agreement | Proposed action |
@@ -552,6 +652,106 @@ This is a concrete CODEX-02 candidate.
 
 It is not yet implementation approval.
 
+#### CODEX-04 Cactoida current-source reconciliation - 2026-08-19
+
+CODEX-04 rechecked the five Cactoida species against current specialist
+sources before beginning production population.
+
+The older CODEX-01 rows contained regional relationships that are no longer
+an accurate description of the current source set, particularly for Lapis
+and Peperatis.
+
+Current Canonn research reports the named regional preferences as:
+
+    Cortexum:
+        Orion-Cygnus Arm
+        including Odin's Hold and Galactic Centre
+
+    Lapis:
+        Sagittarius-Carina Arm
+        including Odin's Hold and Galactic Centre
+
+    Peperatis:
+        Scutum-Centaurus Arm
+        including Odin's Hold and Galactic Centre
+
+    Pullulanta:
+        Perseus Arm
+        including Ryker's Hope and Galactic Centre
+
+    Vermis:
+        no regional preference
+
+Current EDMC-BioScan independently uses:
+
+    Cortexum:
+        orion-cygnus
+
+    Lapis:
+        sagittarius-carina
+
+    Peperatis:
+        scutum-centaurus
+
+    Pullulanta:
+        perseus
+
+    Vermis:
+        no region restriction
+
+Sources rechecked:
+
+    Canonn Research:
+    https://canonn.science/codex/cactoida/
+
+    Deep Space Network:
+    https://ed-dsn.net/en/cactoida_en/
+
+    EDMC-BioScan current Cactoida rules:
+    https://github.com/Silarn/EDMC-BioScan/blob/master/src/bio_scan/bio_data/rulesets/cactoida.py
+
+    EDMC-BioScan region-family expansion:
+    https://github.com/Silarn/EDMC-BioScan/blob/master/src/bio_scan/bio_data/regions.py
+
+The current-source alignment does not authorize ARGUS to import BioScan's
+region-family implementation wholesale.
+
+BioScan expands named families across many Codex region IDs.
+
+ARGUS already owns deliberately bounded canonical GalacticRegion semantics and
+production precedents.
+
+CODEX-04 should therefore use current source agreement to identify the named
+regional relationship, then express only the bounded canonical IDs ARGUS can
+defend.
+
+Numeric observations remain provenance-sensitive.
+
+In particular, current Canonn and BioScan contain temperature, gravity and
+pressure edges that differ from or refine the older DSN summaries.
+
+Observed empirical extrema are evidence of observations.
+
+They are not automatically universal biological eligibility boundaries.
+
+Current implementation priority after this reconciliation:
+
+    Cactoida Lapis:
+        strongest small next candidate
+
+    Cactoida Peperatis:
+        strong candidate after bounded Scutum-Centaurus mapping
+
+    Cactoida Pullulanta:
+        strong candidate with minor numeric disagreement
+
+    Cactoida Cortexum:
+        defensible core but retains a substantial low-temperature canary
+
+    Cactoida Vermis:
+        strong Water baseline plus separately sourced unusual branches
+
+All remain Partial Knowledge candidates.
 ### Clypeus Speculumi requires parent-star reasoning
 
 Do not reduce the specialist requirement to:
@@ -2878,6 +3078,106 @@ above.
 
 The following cases must remain visible during later implementation.
 
+#### CODEX-04 Cactoida current-source reconciliation - 2026-08-19
+
+CODEX-04 rechecked the five Cactoida species against current specialist
+sources before beginning production population.
+
+The older CODEX-01 rows contained regional relationships that are no longer
+an accurate description of the current source set, particularly for Lapis
+and Peperatis.
+
+Current Canonn research reports the named regional preferences as:
+
+    Cortexum:
+        Orion-Cygnus Arm
+        including Odin's Hold and Galactic Centre
+
+    Lapis:
+        Sagittarius-Carina Arm
+        including Odin's Hold and Galactic Centre
+
+    Peperatis:
+        Scutum-Centaurus Arm
+        including Odin's Hold and Galactic Centre
+
+    Pullulanta:
+        Perseus Arm
+        including Ryker's Hope and Galactic Centre
+
+    Vermis:
+        no regional preference
+
+Current EDMC-BioScan independently uses:
+
+    Cortexum:
+        orion-cygnus
+
+    Lapis:
+        sagittarius-carina
+
+    Peperatis:
+        scutum-centaurus
+
+    Pullulanta:
+        perseus
+
+    Vermis:
+        no region restriction
+
+Sources rechecked:
+
+    Canonn Research:
+    https://canonn.science/codex/cactoida/
+
+    Deep Space Network:
+    https://ed-dsn.net/en/cactoida_en/
+
+    EDMC-BioScan current Cactoida rules:
+    https://github.com/Silarn/EDMC-BioScan/blob/master/src/bio_scan/bio_data/rulesets/cactoida.py
+
+    EDMC-BioScan region-family expansion:
+    https://github.com/Silarn/EDMC-BioScan/blob/master/src/bio_scan/bio_data/regions.py
+
+The current-source alignment does not authorize ARGUS to import BioScan's
+region-family implementation wholesale.
+
+BioScan expands named families across many Codex region IDs.
+
+ARGUS already owns deliberately bounded canonical GalacticRegion semantics and
+production precedents.
+
+CODEX-04 should therefore use current source agreement to identify the named
+regional relationship, then express only the bounded canonical IDs ARGUS can
+defend.
+
+Numeric observations remain provenance-sensitive.
+
+In particular, current Canonn and BioScan contain temperature, gravity and
+pressure edges that differ from or refine the older DSN summaries.
+
+Observed empirical extrema are evidence of observations.
+
+They are not automatically universal biological eligibility boundaries.
+
+Current implementation priority after this reconciliation:
+
+    Cactoida Lapis:
+        strongest small next candidate
+
+    Cactoida Peperatis:
+        strong candidate after bounded Scutum-Centaurus mapping
+
+    Cactoida Pullulanta:
+        strong candidate with minor numeric disagreement
+
+    Cactoida Cortexum:
+        defensible core but retains a substantial low-temperature canary
+
+    Cactoida Vermis:
+        strong Water baseline plus separately sourced unusual branches
+
+All remain Partial Knowledge candidates.
 ### Clypeus Speculumi
 
 The parent-star distance threshold is disputed across specialist sources.
