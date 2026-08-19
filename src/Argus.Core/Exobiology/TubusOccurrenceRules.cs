@@ -284,11 +284,251 @@ internal static class TubusOccurrenceRules
                         ProvenanceNotes =
                             "Deep Space Network supports the Rocky / Ammonia / superior-to-160-K / maximum-0.15-g Rosarium baseline. Current empirical evidence includes the 160 K edge and gravity extending above 0.15 g, including BioScan around 0.153 g; those disagreements are preserved and not promoted into replacement universal limits. Commander Frontier journals directly corroborate Tubus Rosarium - Maroon on Wregoe LY-H c26-0, SystemAddress 84256101090, BodyID 30. Two agreeing Detailed Scan records for that exact body report Rocky body, Ammonia, 162.611588 K and approximately 0.140899798 g, with pressure 122.718399 and no recorded volcanism. That same-key field observation strengthens compatibility of this represented path but does not establish universal temperature, gravity, pressure, volcanism, regional or stellar occurrence law. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Tubus_02",
+            SpeciesName:
+                "Tubus Sororibus",
+            Genus:
+                ExobiologyGenus.Tubus,
+
+            // Explicit ConditionSets own matching for this species.
+            //
+            // The two atmosphere paths remain structurally separate even
+            // though their first conservative numeric baseline is currently
+            // identical.
+            //
+            // That preserves path-specific provenance and permits later
+            // refinement without collapsing distinct source evidence.
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan + Canonn Bioforge",
+            SourceVersionOrDate:
+                "current sources reconciled and focused disposition 2026-08-19",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Two-path conservative Tubus Sororibus High-Metal-Content / Ammonia-or-CarbonDioxide / 160-190-K / maximum-0.15-g Partial occurrence Knowledge. Wider empirical temperature and gravity observations, pressure refinements, mandatory no-volcanism semantics, CarbonDioxideRich breadth, region and stellar colour-variant determinants remain provenance rather than replacement universal occurrence truth.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Maintained DSN detailed Sororibus evidence,
+                        // current Canonn species evidence and current
+                        // BioScan independently support:
+                        //
+                        //     High Metal Content
+                        //         +
+                        //     Ammonia
+                        //
+                        // Rocky body is genus-level breadth rather than the
+                        // defended Sororibus species body class.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Ammonia"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "High metal content body"
+                            },
+
+                        // DSN supplies the conservative species baseline:
+                        //
+                        //     160 - 190 K
+                        //
+                        // Current Canonn's combined Sororibus population
+                        // extends above 190 K.
+                        //
+                        // Current BioScan's Ammonia path instead uses
+                        // approximately 160 - 177 K.
+                        //
+                        // ARGUS does not replace the maintained specialist
+                        // range with either empirical refinement.
+                        //
+                        // Both DSN boundaries are represented inclusively.
+                        //
+                        // Coverage remains Partial, so known temperatures
+                        // outside the represented range remain Indeterminate
+                        // rather than biologically impossible.
+
+                        SurfaceTemperatureK =
+                            new ExobiologyNumericConstraint(
+                                Minimum:
+                                    160.0,
+                                MinimumInclusive:
+                                    true,
+                                Maximum:
+                                    190.0,
+                                MaximumInclusive:
+                                    true),
+
+                        // DSN states a maximum gravity of 0.15 g.
+                        //
+                        // Current Canonn reaches approximately that edge.
+                        //
+                        // Current BioScan's Ammonia path uses approximately
+                        // 0.152 g and current Bioforge populations contain
+                        // observations around / slightly above the
+                        // conservative specialist boundary.
+                        //
+                        // ARGUS does not average those values.
+                        //
+                        // The first Partial path therefore represents
+                        // 0.15 g inclusive.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.15,
+                                MaximumInclusive:
+                                    true),
+
+                        // No SurfacePressurePa:
+                        //
+                        // BioScan's approximately 0.0135-atm Ammonia maximum
+                        // is empirical path refinement rather than
+                        // independently defended universal law.
+                        //
+                        // No VolcanismRequirement:
+                        //
+                        // Canonn describes Sororibus volcanism as
+                        // insignificant. That does not establish a mandatory
+                        // universal volcanism state.
+                        //
+                        // No GalacticRegionIds:
+                        //
+                        // Canonn reports no Galactic Arm preference.
+                        //
+                        // No stellar occurrence condition:
+                        //
+                        // stellar class is colour-variant Knowledge, not
+                        // occurrence eligibility.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan + Canonn Bioforge",
+
+                        ProvenanceVersionOrDate =
+                            "focused Sororibus disposition 2026-08-19",
+
+                        ProvenanceNotes =
+                            "Maintained Deep Space Network detailed Sororibus evidence supports High Metal Content / Ammonia with 160-190 K and maximum 0.15 g. Current Canonn independently supports High Metal Content with an Ammonia-or-Carbon-Dioxide population, no Galactic Arm preference, and a combined empirical temperature population extending to approximately 194.61 K. Current EDMC-BioScan preserves a separate Ammonia path using 160-177 K, approximately 0.045-0.152 g and an empirical maximum pressure near 0.0135 atm. Those path-specific empirical temperature, gravity and pressure refinements are preserved but not promoted into replacement universal law. The focused Commander Frontier Warehouse search found no Sororibus field observation, so FieldCorroborated is not earned. Rocky body, CarbonDioxideRich, pressure, mandatory volcanism, region and stellar occurrence requirements are not promoted. Coverage remains Partial."
+                    },
+
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Maintained DSN detailed Sororibus evidence,
+                        // current Canonn species evidence and current
+                        // BioScan independently support:
+                        //
+                        //     High Metal Content
+                        //         +
+                        //     Carbon Dioxide
+                        //
+                        // CarbonDioxideRich remains broader genus-table
+                        // breadth and is not silently treated as equivalent.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "CarbonDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "High metal content body"
+                            },
+
+                        // DSN supplies the conservative species baseline:
+                        //
+                        //     160 - 190 K
+                        //
+                        // Current Canonn's combined Sororibus population
+                        // extends to approximately 194.61 K.
+                        //
+                        // Current BioScan's Carbon Dioxide path uses
+                        // approximately 160 - 195 K.
+                        //
+                        // Those empirical extensions remain provenance.
+                        //
+                        // Both represented DSN boundaries are inclusive.
+
+                        SurfaceTemperatureK =
+                            new ExobiologyNumericConstraint(
+                                Minimum:
+                                    160.0,
+                                MinimumInclusive:
+                                    true,
+                                Maximum:
+                                    190.0,
+                                MaximumInclusive:
+                                    true),
+
+                        // DSN states maximum gravity 0.15 g.
+                        //
+                        // Current BioScan's Carbon Dioxide path uses
+                        // approximately 0.152 g.
+                        //
+                        // ARGUS retains the conservative DSN boundary and
+                        // does not average or substitute the empirical edge.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.15,
+                                MaximumInclusive:
+                                    true),
+
+                        // No SurfacePressurePa:
+                        // no cross-source universal pressure law is defended.
+                        //
+                        // No mandatory no-volcanism rule:
+                        //
+                        // BioScan's Carbon Dioxide path uses no-volcanism,
+                        // while Canonn describes Sororibus volcanism more
+                        // broadly as insignificant.
+                        //
+                        // That refinement is not promoted into mandatory
+                        // occurrence semantics.
+                        //
+                        // No GalacticRegionIds:
+                        // no defended regional restriction.
+                        //
+                        // No stellar occurrence condition:
+                        // colour-variant Knowledge remains separate.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan + Canonn Bioforge",
+
+                        ProvenanceVersionOrDate =
+                            "focused Sororibus disposition 2026-08-19",
+
+                        ProvenanceNotes =
+                            "Maintained Deep Space Network detailed Sororibus evidence supports High Metal Content / Carbon Dioxide with 160-190 K and maximum 0.15 g. Current Canonn independently supports High Metal Content with an Ammonia-or-Carbon-Dioxide population and an observed combined upper temperature around 194.61 K. Current EDMC-BioScan preserves a separate Carbon Dioxide path using 160-195 K, approximately 0.045-0.152 g and a no-volcanism refinement. The 195-K upper value, approximately 0.152-g gravity edge and no-volcanism condition are preserved as path-specific empirical evidence and are not promoted into replacement universal law. CarbonDioxideRich remains broader DSN genus-level breadth and is not promoted. The focused Commander Frontier Warehouse search found no Sororibus field observation, so FieldCorroborated is not earned. Rocky body, pressure, region and stellar occurrence requirements are not promoted. Coverage remains Partial."
+                    }
                 })
     };
 
 
     public static IReadOnlyList<ExobiologyOccurrenceRule> All { get; } =
+
 
         Array.AsReadOnly(
             Rules);
