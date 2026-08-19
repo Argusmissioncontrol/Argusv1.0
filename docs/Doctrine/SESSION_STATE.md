@@ -323,62 +323,139 @@ Unknown outranks invented precision.
 
 # Next Accepted CODEX-04 Genus
 
-The active CODEX-04 genus is:
+The active CODEX-04 genus remains:
 
 **Tubus**
 
-The required maintained current-source reconciliation is complete.
+Current hard implementation checkpoint:
 
-It confirmed:
+`1a92ed4`
 
-- all five repository Tubus identities and values;
-- no Tubus production occurrence shelf currently exists;
-- no new occurrence evaluator primitive is required;
-- CarbonDioxideRich remains source-sensitive rather than initial cross-source
-  production truth;
-- exact gravity and temperature edges remain provenance-sensitive;
-- positive regional relationships fit existing ARGUS-owned canonical
-  `GalacticRegion` semantics;
-- stellar class remains a colour-variant determinant rather than occurrence
-  eligibility.
+`feat: add sourced Tubus Cavas occurrence rule`
 
-The first approved Tubus production candidate is:
+Verified Core regression at the Rosarium evidence boundary:
 
-**Tubus Cavas**
+**1143 / 1143 GREEN / GIG**
 
-Accepted conservative Partial path:
+Current original-Odyssey working coverage:
+
+    represented:
+        62 / 90
+
+    missing normal production occurrence records:
+        28 / 90
+
+Current Tubus production coverage:
+
+    1 / 5 represented / Partial
+
+Represented:
+
+- Tubus Cavas
+
+Unrepresented:
+
+- Tubus Conifer
+- Tubus Sororibus
+- Tubus Rosarium
+- Tubus Compagibus
+
+Tubus Cavas remains Partial.
+
+---
+
+# Rosarium Evidence Decision
+
+A focused Rosarium maintained-source autopsy and Commander Frontier field
+correlation are complete.
+
+The direct Commander-owned Frontier observation is:
+
+    System:
+        Wregoe LY-H c26-0
+
+    SystemAddress:
+        84256101090
+
+    BodyID:
+        30
+
+    Species:
+        Tubus Rosarium
+
+    Variant:
+        Maroon
+
+The same body has two agreeing Frontier Detailed Scan records showing:
+
+    Rocky body
+    Ammonia
+    162.611588 K
+    approximately 0.140899798 g
+    pressure 122.718399
+    no recorded volcanism
+
+This is bounded direct field corroboration.
+
+It does not establish universal numeric limits.
+
+Current source disagreement remains:
+
+    temperature:
+        DSN says superior to 160 K
+        empirical sources include the 160-K edge
+
+    gravity:
+        DSN says maximum 0.15 g
+        empirical sources contain values above 0.15 g
+
+ARGUS must preserve that disagreement rather than averaging it.
+
+The next approved production candidate is:
+
+**Tubus Rosarium**
+
+Approved confidence:
+
+**FieldCorroborated**
+
+Approved coverage:
+
+**Partial**
+
+Approved represented path:
 
     Rocky body
         +
-    CarbonDioxide
+    Ammonia
         +
-    temperature 160 - 190 K inclusive
+    temperature strictly greater than 160 K
         +
     maximum gravity 0.15 g inclusive
-        +
-    GalacticRegionIds:
-        1   Galactic Centre
-        4   Odin's Hold
-        9   Inner Scutum-Centaurus Arm
-        26  Outer Scutum-Centaurus Arm
+
+Do not represent an upper-temperature ceiling.
 
 Do not promote:
 
-- CarbonDioxideRich;
-- 0.152 g or 0.17 G as replacement production ceilings;
-- empirical minimum gravity;
-- empirical pressure refinements;
-- mandatory No Volcanism;
-- empirical 196.25 / 197-K upper-temperature extensions;
-- stellar colour-variant conditions.
+- exactly 160 K as eligible;
+- 0.153 g / 0.16 g / 0.17 g as replacement gravity law;
+- pressure conditions;
+- mandatory no-volcanism semantics;
+- regional restrictions;
+- stellar-class occurrence requirements.
 
-The Cavas production rule must remain `Partial`.
+Under Partial coverage:
 
-A known nonmatching case remains Indeterminate rather than proof of biological
+    exactly 160 K
+        -> Indeterminate
+
+    above 0.15 g
+        -> Indeterminate
+
+These are unsupported by the represented path, not proof of biological
 impossibility.
 
-Compagibus, Conifer, Rosarium and Sororibus remain unapproved for production
-until their own source-sensitive decisions are made.
+No new occurrence evaluator primitive is required.
 
 ---
 
@@ -386,28 +463,36 @@ until their own source-sensitive decisions are made.
 
 Implement:
 
-**Tubus Cavas as the first Tubus CODEX-04 production slice, test-first.**
+**Tubus Rosarium as the second Tubus CODEX-04 production slice, test-first.**
 
 The implementation must:
 
-1. verify the current Tubus reconciliation Git checkpoint;
-2. protect the existing clean worktree;
-3. add a dedicated `TubusOccurrenceRules` specialist shelf;
-4. compose that shelf into `ExobiologyOccurrenceCatalogue`;
-5. add focused Cavas behavior tests;
+1. verify the Rosarium evidence-seal Git checkpoint;
+2. protect the current clean worktree;
+3. add Rosarium to the existing `TubusOccurrenceRules` shelf;
+4. leave Cavas unchanged;
+5. add focused Rosarium behavior tests;
 6. prove the RED test-first boundary;
-7. represent only the approved Partial path;
-8. prove 160 K and 190 K are inside the represented path;
-9. prove 196.25 K remains Indeterminate;
-10. prove 0.15 g is inside the represented path;
-11. prove 0.152 g remains Indeterminate;
-12. prove CarbonDioxideRich remains unpromoted;
-13. prove an unrelated known galactic region remains Indeterminate;
-14. run focused, Tubus, Core and complete-solution verification;
-15. stage only the approved production and test files;
-16. seal a hard Git checkpoint.
+7. use `ExobiologyOccurrenceConfidence.FieldCorroborated`;
+8. keep coverage `Partial`;
+9. represent Rocky body only;
+10. represent Ammonia only;
+11. represent a strictly-greater-than-160-K minimum;
+12. represent no upper-temperature ceiling;
+13. represent maximum gravity 0.15 g inclusive;
+14. prove the Commander field body is Eligible;
+15. prove exactly 160 K remains Indeterminate;
+16. prove a value above 0.15 g remains Indeterminate;
+17. prove pressure is not mandatory;
+18. prove volcanism is not mandatory;
+19. prove no galactic-region condition is introduced;
+20. preserve empirical boundary disagreements in provenance;
+21. run focused Rosarium, complete Tubus, Core and full solution verification;
+22. stage only the Tubus production and Rosarium test files;
+23. seal a hard Git checkpoint.
 
-Do not combine another Tubus species into the Cavas implementation commit.
+Do not combine Sororibus, Compagibus or Conifer into the same production
+commit.
 
 Do not begin BSR-08.
 
