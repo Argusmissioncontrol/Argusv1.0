@@ -415,7 +415,7 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a read-only focused Frutexa Collum current-source disposition.
+Implement Frutexa Collum test-first.
 
 Current hard implementation checkpoint:
 
@@ -423,74 +423,33 @@ Current hard implementation checkpoint:
 
 `feat: add field-corroborated Frutexa Acus occurrence rule`
 
-Previous continuity checkpoint:
+Current hard continuity checkpoint entering this approval seal:
 
-`d1e26c3`
+`3b870a2`
 
-`docs: reconcile Frutexa and approve Acus path`
+`docs: seal Frutexa Acus production boundary`
 
-This Acus production seal will create the next docs-only continuity checkpoint.
+This Collum approval seal will establish the next docs-only continuity
+checkpoint.
 
-Verified Acus production boundary:
-
-    original test-first RED:
-        0 pass / 25 fail
-
-    Acus:
-        25 / 25 GREEN
-
-    Frutexa:
-        25 / 25 GREEN
+Verified current boundary:
 
     Core:
         1252 / 1252 GREEN / GIG
 
-    full serial solution rebuild:
-        GREEN
-
-    compiler warnings:
-        0
-
-Current original-Odyssey field:
-
-    represented:
-        67 / 90
+    original-Odyssey field:
+        67 / 90 represented
 
     missing:
         23 / 90
 
-Current Frutexa representation:
+    Frutexa:
+        1 / 7 represented
 
-    1 / 7 represented
+    Frutexa Complete coverage:
+        false
 
-Frutexa Complete genus coverage:
-
-    false
-
-Acus production state:
-
-    FieldCorroborated
-    Partial
-
-Represented Acus path:
-
-    Rocky body
-        +
-    CarbonDioxide
-        +
-    temperature < 195 K
-        +
-    gravity <= 0.27 g
-
-No Acus regional occurrence condition is represented.
-
-Commander Frontier evidence directly corroborates two Acus bodies in canonical
-region 18 / Inner Orion Spur.
-
-Those observations establish compatibility and do not become universal
-regional requirements.
-
-Exact next research species:
+Exact next production species:
 
     Frutexa Collum
 
@@ -500,39 +459,78 @@ Identity:
     Frutexa Collum
     1,639,800 Cr
 
-Current conservative Collum research baseline:
+Approved confidence:
+
+    SpecialistReference
+
+Approved coverage:
+
+    Partial
+
+Approved single conservative path:
 
     Rocky body
         +
     SulphurDioxide
         +
-    maximum gravity 0.27 g
+    gravity <= 0.27 g
 
-The next operation is read-only.
+Gravity maximum is inclusive.
 
-It must reconcile current Deep Space Network, current Canonn, current
-EDMC-BioScan and Commander Warehouse evidence for Collum.
+Do not add:
 
-It must answer:
+- High Metal Content body class;
+- minimum gravity;
+- temperature;
+- pressure;
+- mandatory volcanism;
+- regional conditions;
+- stellar occurrence conditions.
 
-- whether the production baseline should remain Rocky-only;
-- whether HMC earns a separately sourced production path;
-- whether empirical temperature ranges remain provenance-only;
-- whether empirical pressure bounds remain provenance-only;
-- whether empirical minimum gravity remains provenance-only;
-- whether Insignificant / no-volcanism evidence establishes compatibility only
-  or a mandatory condition;
-- whether any Commander-owned Collum evidence exists;
-- whether a new evaluator primitive is required;
-- the narrowest defensible Partial path or paths.
+Current Canonn's HMC population and BioScan's HMC path remain provenance.
 
-Do not implement Collum during that disposition.
+HMC compatibility is not denied.
 
-Do not implement Fera, Flabellum, Flammasis, Metallicum or Sponsae.
+It is unrepresented breadth under Partial coverage and therefore remains
+Indeterminate rather than Impossible.
 
-Flabellum remains deferred pending defended excluded-region scope.
+Commander Warehouse supplied no Collum field evidence:
 
-Do not mark Frutexa Complete.
+    105 journals searched
+    0 raw Collum hits
+    0 CodexEntry anchors
+    0 exact body keys
+
+Therefore Collum confidence remains SpecialistReference.
+
+Expected Collum implementation shape:
+
+- add Collum to the existing Frutexa production shelf;
+- add a dedicated Collum test file;
+- establish test-first RED before production;
+- prove Rocky + SulphurDioxide eligibility;
+- prove exactly 0.27 g is Eligible;
+- prove just above 0.27 g remains Indeterminate;
+- prove HMC remains Indeterminate rather than rejected;
+- prove missing required atmosphere/body/gravity facts remain Indeterminate;
+- prove temperature is not required;
+- prove pressure is not required;
+- prove volcanism is not required;
+- prove region Knowledge is not required;
+- keep confidence SpecialistReference;
+- keep coverage Partial;
+- keep Frutexa Complete coverage false;
+- introduce no new evaluator primitive;
+- run focused Collum tests;
+- run all Frutexa tests;
+- run complete Core;
+- run serial full solution rebuild with zero warnings;
+- explicitly stage only the Collum production slice.
+
+Do not implement Fera, Flabellum, Flammasis, Metallicum or Sponsae in the
+Collum commit.
+
+Flabellum remains deferred.
 
 Do not begin BSR-08.
 

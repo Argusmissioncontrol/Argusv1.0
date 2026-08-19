@@ -1579,7 +1579,7 @@ coverage is Partial.
 
 Acus production is complete for this CODEX-04 slice.
 
-### Frutexa Collum - NEXT FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED
+### Frutexa Collum - APPROVED FOR TEST-FIRST PRODUCTION
 
 Identity:
 
@@ -1587,7 +1587,15 @@ Identity:
     Frutexa Collum
     1,639,800 Cr
 
-Current conservative research baseline:
+Production confidence:
+
+    SpecialistReference
+
+Production coverage:
+
+    Partial
+
+Approved conservative ConditionSet:
 
     Rocky body
         +
@@ -1595,45 +1603,147 @@ Current conservative research baseline:
         +
     maximum gravity 0.27 g
 
-Deep Space Network detailed species material supports that Rocky baseline.
+Gravity semantics:
 
-Current Canonn population evidence contains approximately:
+    maximum:
+        0.27 g
 
-    90% Rocky
-    10% High Metal Content
+    maximum inclusive:
+        true
 
-Current EDMC-BioScan contains both:
+No minimum gravity is approved.
 
-    Rocky
-        and
-    High metal content
+No temperature condition is approved.
 
-The key focused disposition question is therefore:
+No pressure condition is approved.
 
-    Does current evidence justify one conservative Rocky-only production path,
-    or separately sourced Rocky and HMC paths?
+No volcanism requirement is approved.
 
-The focused Collum disposition must also determine whether any of the following
-should remain provenance-only:
+No galactic-region condition is approved.
 
-- empirical 132-K lower temperature;
-- empirical approximately 210-215-K upper temperature observations;
-- empirical pressure ceilings;
+No excluded-region condition is approved.
+
+No stellar occurrence condition is approved.
+
+No new evaluator primitive is required.
+
+Deep Space Network detailed Collum material supplies the maintained
+species-level baseline:
+
+    thin Sulphur dioxide atmosphere
+    Rocky body
+    maximum gravity 0.27
+
+The maintained wording states a maximum rather than "below 0.27", so ARGUS
+represents the 0.27-g ceiling inclusively.
+
+Current Canonn population evidence reports:
+
+    Rocky:
+        approximately 90%
+
+    High Metal Content:
+        approximately 10%
+
+    atmosphere:
+        Sulphur Dioxide
+
+    volcanism:
+        Insignificant
+
+    observed temperature:
+        approximately 132.00 - 210.31 K
+
+    observed gravity:
+        approximately 0.04 - 0.28 g
+
+    observed pressure:
+        approximately 0.000987051 - 0.024744836 atm
+
+    Galactic Arm Preference:
+        No Preference
+
+Current EDMC-BioScan contains two empirical paths.
+
+Rocky empirical path:
+
+    Rocky body
+    SulphurDioxide
+    approximately 132 - 215 K
+    approximately 0.04 - 0.276 g
+    empirical maximum pressure
+
+HMC empirical path:
+
+    High metal content body
+    SulphurDioxide
+    approximately 132 - 135 K
+    approximately 0.265 - 0.276 g
+    empirical maximum pressure
+    no volcanism
+
+The HMC population evidence is real specialist evidence of observed
+compatibility.
+
+It is not ignored.
+
+It also does not yet establish a sufficiently defended broad universal HMC
+occurrence law.
+
+ARGUS therefore does not merge HMC into the maintained DSN Rocky baseline.
+
+ARGUS also does not promote the narrow BioScan HMC empirical envelope into a
+universal biological boundary merely to increase catalogue coverage.
+
+Because Collum coverage is Partial, an HMC body that does not match the
+represented Rocky path remains Indeterminate rather than Impossible.
+
+Commander Frontier Warehouse reconciliation:
+
+    journals searched:
+        105
+
+    raw Collum token/name hits:
+        0
+
+    CodexEntry anchors:
+        0
+
+    exact Collum body keys:
+        0
+
+Therefore Collum does not earn FieldCorroborated confidence from Commander
+evidence.
+
+Explicit Collum provenance-only claims:
+
+- current Canonn HMC population breadth;
+- BioScan HMC path;
+- empirical temperature minima and maxima;
+- empirical pressure bounds;
 - empirical minimum gravity;
-- HMC's narrow empirical temperature/gravity population;
-- Insignificant / no-volcanism observations.
+- BioScan's approximately 0.276-g empirical maximum;
+- Canonn's approximately 0.28-g observed maximum;
+- Insignificant volcanism;
+- mandatory no-volcanism;
+- HMC narrow 132-135-K population envelope.
 
-No region condition is currently indicated.
+Explicit non-promotions:
 
-No new evaluator primitive is currently indicated.
+- High Metal Content as a production body class;
+- temperature requirement;
+- pressure requirement;
+- minimum-gravity requirement;
+- mandatory volcanism requirement;
+- regional requirement.
 
-Collum is not production-approved by the Acus boundary.
+Collum is approved for one conservative Rocky-only Partial production path.
 
 Exact next action:
 
-    perform a read-only focused Collum current-source disposition
+    implement Frutexa Collum test-first
 
-Do not implement Collum during that read-only disposition.
+Production has not yet changed.
 
 ### Frutexa Fera - CANDIDATE / REGIONAL DISPOSITION STILL REQUIRED
 

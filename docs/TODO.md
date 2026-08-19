@@ -30,60 +30,30 @@ Current accepted implementation checkpoint:
 
 `feat: add field-corroborated Frutexa Acus occurrence rule`
 
-Previous accepted continuity checkpoint:
+Current accepted continuity checkpoint entering this seal:
 
-`d1e26c3`
+`3b870a2`
 
-`docs: reconcile Frutexa and approve Acus path`
+`docs: seal Frutexa Acus production boundary`
 
-This Acus production seal will establish the next docs-only continuity
+This Collum approval seal will establish the next docs-only continuity
 checkpoint.
 
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
-Verified implementation boundary:
+Verified current boundary:
 
-- Acus: **25 / 25 GREEN**;
-- Frutexa: **25 / 25 GREEN**;
 - Core: **1252 / 1252 GREEN / GIG**;
-- full serial solution rebuild: **GREEN**;
-- compiler warnings: **0**.
+- original-Odyssey field: **67 / 90 represented**;
+- missing: **23 / 90**;
+- Frutexa: **1 / 7 represented**;
+- Frutexa Complete coverage: **FALSE**.
 
-Current original-Odyssey working coverage:
+Current active engineering slice:
 
-- **67 / 90 represented**;
-- **23 / 90 missing normal production occurrence records**.
-
-Current Frutexa representation:
-
-- **1 / 7 represented**;
-- Complete genus coverage: **FALSE**.
-
-Acus is production-complete for its current CODEX-04 slice:
-
-- `$Codex_Ent_Shrubs_02`;
-- `Frutexa Acus`;
-- `7,774,700 Cr`;
-- `FieldCorroborated`;
-- `Partial`.
-
-Represented Acus path:
-
-    Rocky
-        +
-    CarbonDioxide
-        +
-    temperature < 195 K
-        +
-    gravity <= 0.27 g
-
-No regional occurrence restriction is represented.
-
-Exact next engineering action:
-
-**Perform a read-only focused Frutexa Collum current-source disposition.**
+**CODEX-04 - Frutexa Collum test-first production**
 
 Collum identity:
 
@@ -91,7 +61,15 @@ Collum identity:
     Frutexa Collum
     1,639,800 Cr
 
-Current conservative research baseline:
+Approved confidence:
+
+    SpecialistReference
+
+Approved coverage:
+
+    Partial
+
+Approved path:
 
     Rocky
         +
@@ -99,17 +77,28 @@ Current conservative research baseline:
         +
     gravity <= 0.27 g
 
-The disposition must decide whether HMC earns a separate source-attributed
-Partial path and whether empirical temperature, pressure, minimum-gravity and
-volcanism refinements remain provenance-only.
+No HMC production path is approved.
 
-Do not implement Collum during that disposition.
+No temperature, pressure, volcanism or region condition is approved.
 
-Do not bundle other Frutexa species into the Collum research operation.
+Current Canonn/BioScan HMC evidence remains provenance and observed
+compatibility.
+
+Under Partial coverage an HMC nonmatch remains Indeterminate.
+
+Commander Warehouse supplied no Collum field evidence.
+
+Exact next engineering action:
+
+**Implement Frutexa Collum test-first.**
+
+Do not bundle other Frutexa species into the Collum implementation.
 
 Flabellum remains deferred.
 
 Do not begin BSR-08.
+
+BSR-08 remains blocked until occurrence catalogue bias is sufficiently reduced.
 
 ## Priority 0 - Operation BIOLOGICAL SWEEP / DESTINATION ASSISTANCE
 
@@ -1381,48 +1370,32 @@ normalized.
 
 Status:
 
-**ACTIVE / 67 OF 90 REPRESENTED / 23 MISSING / FRUTEXA COLLUM DISPOSITION NEXT**
+**ACTIVE / 67 OF 90 REPRESENTED / 23 MISSING / FRUTEXA COLLUM PRODUCTION NEXT**
 
 Current hard implementation checkpoint:
 
 `da8aef0 - feat: add field-corroborated Frutexa Acus occurrence rule`
 
-Previous Frutexa approval checkpoint:
+Current continuity checkpoint entering this seal:
 
-`d1e26c3 - docs: reconcile Frutexa and approve Acus path`
+`3b870a2 - docs: seal Frutexa Acus production boundary`
 
-Verified implementation boundary:
-
-    Acus:
-        25 / 25 GREEN
-
-    Frutexa:
-        25 / 25 GREEN
+Verified boundary:
 
     Core:
         1252 / 1252 GREEN / GIG
 
-    full serial solution rebuild:
-        GREEN
-
-    compiler warnings:
-        0
-
-Current original-Odyssey working coverage:
-
-    represented:
-        67 / 90
+    original-Odyssey field:
+        67 / 90 represented
 
     missing:
         23 / 90
 
-Current Frutexa representation:
+    Frutexa:
+        1 / 7 represented
 
-    1 / 7 represented
-
-Frutexa Complete genus coverage:
-
-    false
+    Frutexa Complete coverage:
+        false
 
 #### Acus
 
@@ -1430,19 +1403,13 @@ Status:
 
 **REPRESENTED / FIELD CORROBORATED / PARTIAL**
 
-Identity:
-
-    $Codex_Ent_Shrubs_02
-    Frutexa Acus
-    7,774,700 Cr
-
 Implementation checkpoint:
 
 `da8aef0`
 
 Represented path:
 
-    Rocky body
+    Rocky
         +
     CarbonDioxide
         +
@@ -1450,37 +1417,11 @@ Represented path:
         +
     gravity <= 0.27 g
 
-No regional condition.
-
-No pressure condition.
-
-No mandatory volcanism.
-
-No CarbonDioxideRich promotion.
-
-No new evaluator primitive.
-
-Commander Frontier corroboration:
-
-    HIP 60247 8 a
-        region 18 / Inner Orion Spur
-        178.259674 K
-        approximately 0.049504877 g
-
-    Wregoe QH-G c25-8 1 a
-        region 18 / Inner Orion Spur
-        162.598724 K
-        approximately 0.094282043 g
-
-Both are Eligible under the represented Acus path.
-
-Region 18 is compatibility evidence rather than a universal requirement.
-
 #### Collum
 
 Status:
 
-**FOCUSED READ-ONLY DISPOSITION NEXT / NOT PRODUCTION-APPROVED**
+**APPROVED / TEST-FIRST PRODUCTION NEXT**
 
 Identity:
 
@@ -1488,7 +1429,15 @@ Identity:
     Frutexa Collum
     1,639,800 Cr
 
-Current conservative research baseline:
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Approved path:
 
     Rocky body
         +
@@ -1496,41 +1445,48 @@ Current conservative research baseline:
         +
     gravity <= 0.27 g
 
-Current source tension:
+Gravity maximum is inclusive.
 
-    Deep Space Network:
-        detailed Rocky baseline
+Not approved:
 
-    current Canonn:
-        approximately 90% Rocky
-        approximately 10% HMC
+- HMC production body class;
+- minimum gravity;
+- temperature bounds;
+- pressure bounds;
+- mandatory no-volcanism;
+- any region condition.
 
-    current EDMC-BioScan:
-        Rocky path
-        HMC path
+Current Canonn confirms observed HMC Collum population.
 
-The focused disposition must determine:
+Current EDMC-BioScan also contains a separately shaped HMC empirical path.
 
-- Rocky-only conservative production baseline versus separate Rocky/HMC paths;
-- whether empirical temperatures belong only in provenance;
-- whether pressure bounds belong only in provenance;
-- whether empirical minimum gravity belongs only in provenance;
-- whether no-volcanism / Insignificant observations establish compatibility
-  only;
-- whether Commander field evidence exists;
-- the narrowest defensible Partial production shape;
-- whether any new evaluator primitive is actually earned.
+That evidence remains provenance.
 
-No region condition is currently expected.
+ARGUS does not declare HMC impossible.
 
-Do not implement Collum in the disposition operation.
+Because the represented rule is Partial, HMC remains Indeterminate outside the
+represented Rocky path.
+
+Commander Warehouse supplied:
+
+    0 Collum field hits
+    0 CodexEntry anchors
+    0 exact body keys
+
+Therefore confidence remains SpecialistReference.
+
+No new evaluator primitive is required.
+
+Exact next action:
+
+**Implement Frutexa Collum test-first.**
 
 #### Remaining Frutexa
 
 Fera:
 
     candidate
-    exact positive regional production semantics unresolved
+    regional production semantics unresolved
 
 Flabellum:
 
@@ -1540,24 +1496,19 @@ Flabellum:
 Flammasis:
 
     candidate
-    positive region architecture fit exists
-    focused production disposition still required
+    focused disposition still required
 
 Metallicum:
 
     candidate
-    HMC + Ammonia / CarbonDioxide baseline promising
-    empirical Methane / Water remain unapproved
+    focused disposition still required
 
 Sponsae:
 
     candidate
-    Rocky + Water baseline promising
-    mandatory volcanism remains unapproved
+    focused disposition still required
 
-Exact next action:
-
-**Perform a read-only focused Frutexa Collum disposition.**
+Do not implement these species in the Collum slice.
 
 Do not begin BSR-08.
 
