@@ -218,6 +218,105 @@ internal static class FonticuluaOccurrenceRules
                         ProvenanceNotes =
                             "Current maintained evidence supports Fonticulua Segmentatus on Icy bodies with Neon. DSN and current BioScan additionally support NeonRich, so that separately corroborated atmosphere is represented within this Partial path. DSN also carries Rocky ice body breadth, while current Canonn and BioScan are Icy-only at species level; Rocky ice body therefore remains source-sensitive evidence and is not promoted. Current Canonn observations span approximately 50.23-74.67 K and 0.25-0.28 g. BioScan represents approximately 50-75 K, 0.25-0.276 g and a maximum pressure around 0.006 atm. Those numeric refinements, empirical minimum gravity and observed volcanism characteristics are not promoted into universal eligibility conditions. No regional, stellar or spatial restriction is currently represented. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Fonticulus_05",
+            SpeciesName:
+                "Fonticulua Fluctus",
+            Genus:
+                ExobiologyGenus.Fonticulua,
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked 2026-08-19",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative Fonticulua Fluctus Oxygen / Icy Partial path. DSN additionally supports Rocky-Ice breadth, while maintained current Canonn and BioScan species evidence is Icy-only. Empirical temperature, gravity, pressure and volcanism refinements remain explicit but unpromoted.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Oxygen is the maintained cross-source
+                        // atmospheric core.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Oxygen"
+                            },
+
+                        // Icy body is the common maintained-source
+                        // body class.
+                        //
+                        // DSN additionally supports Rocky ice body.
+                        // Current Canonn and BioScan are Icy-only at the
+                        // species level, so the additional breadth remains
+                        // provenance rather than first-path production law.
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Icy body"
+                            },
+
+                        // Preserve ARGUS's established conservative
+                        // specialist convention: strictly below 0.27 g.
+                        //
+                        // Current Canonn observations span approximately
+                        // 0.24-0.27 g.
+                        //
+                        // BioScan represents approximately 0.235-0.276 g.
+                        //
+                        // Those empirical edges are not normalized into a
+                        // replacement universal threshold.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    false),
+
+                        // No SurfaceTemperatureK:
+                        //
+                        // Current Canonn observations span approximately
+                        // 143.80-199.44 K while BioScan uses 143-200 K.
+                        //
+                        // Those are empirical refinement ranges.
+                        //
+                        // Current pressure evidence and BioScan's empirical
+                        // minimum-pressure refinement are not promoted.
+                        //
+                        // Current Canonn calls volcanism insignificant while
+                        // BioScan imposes no universal volcanism condition.
+                        //
+                        // No galactic-region, stellar or spatial restriction
+                        // is represented.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked 2026-08-19",
+
+                        ProvenanceNotes =
+                            "Current maintained evidence supports Fonticulua Fluctus with Oxygen on Icy bodies. Deep Space Network additionally supports Rocky ice body breadth, while current Canonn and BioScan are Icy-only at species level; Rocky ice body therefore remains source-sensitive evidence and is not promoted. Current Canonn observations span approximately 143.80-199.44 K and 0.24-0.27 g. BioScan represents approximately 143-200 K and 0.235-0.276 g and adds an empirical minimum-pressure refinement. Those numeric conditions are not promoted into universal eligibility law. Current Canonn describes volcanism as insignificant while BioScan imposes no universal volcanism requirement, so no mandatory volcanism condition is represented. No region, stellar or spatial restriction is currently represented. Coverage remains Partial."
+                    }
                 })
     };
 
