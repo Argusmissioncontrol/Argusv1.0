@@ -111,6 +111,113 @@ internal static class FonticuluaOccurrenceRules
                         ProvenanceNotes =
                             "Deep Space Network, current Canonn and current EDMC-BioScan align on the Fonticulua Campestris Argon / Icy-Rocky-Ice core. ARGUS retains the existing conservative below-0.27-g specialist convention. Current Canonn observations span approximately 50.00-158.73 K and reach approximately 0.28 g; BioScan represents an empirical 50-150 K and approximately 0.027-0.276 g model. Those numeric refinements are not promoted into replacement universal eligibility boundaries. No pressure, volcanism, galactic-region, stellar or spatial requirement is currently promoted. ArgonRich is not inferred. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Fonticulus_01",
+            SpeciesName:
+                "Fonticulua Segmentatus",
+            Genus:
+                ExobiologyGenus.Fonticulua,
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked 2026-08-19",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative Fonticulua Segmentatus Icy / Neon-family Partial path. NeonRich is independently supported by DSN and BioScan. DSN-only Rocky-Ice breadth and empirical temperature, gravity, pressure and volcanism refinements remain explicit but unpromoted.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Neon is the maintained all-source atmospheric
+                        // core.
+                        //
+                        // NeonRich is additionally supported independently
+                        // by DSN and current BioScan.
+                        //
+                        // Current Canonn's retained population is Neon-only;
+                        // that does not prove NeonRich impossible, so the
+                        // separately corroborated NeonRich path remains
+                        // legitimate Partial specialist Knowledge.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Neon",
+                                "NeonRich"
+                            },
+
+                        // Icy body is the common maintained-source body
+                        // class.
+                        //
+                        // DSN additionally carries Rocky ice body breadth.
+                        // Current Canonn and BioScan do not currently
+                        // reproduce that species-level breadth, so ARGUS
+                        // preserves it in provenance rather than promoting
+                        // it into this first path.
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Icy body"
+                            },
+
+                        // Preserve the established conservative specialist
+                        // convention: strictly below 0.27 g.
+                        //
+                        // Current Canonn observations span approximately
+                        // 0.25-0.28 g.
+                        //
+                        // BioScan represents approximately 0.25-0.276 g.
+                        //
+                        // The empirical minimum and upper extensions are
+                        // refinements, not replacement biological law.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    false),
+
+                        // No SurfaceTemperatureK:
+                        //
+                        // Current Canonn observations span approximately
+                        // 50.23-74.67 K and BioScan uses 50-75 K.
+                        //
+                        // Those are empirical ranges rather than a defended
+                        // universal Segmentatus temperature requirement.
+                        //
+                        // BioScan's approximately 0.006 atm maximum pressure
+                        // and no-volcanism path are likewise not promoted.
+                        //
+                        // No galactic-region, stellar or spatial restriction
+                        // is represented.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked 2026-08-19",
+
+                        ProvenanceNotes =
+                            "Current maintained evidence supports Fonticulua Segmentatus on Icy bodies with Neon. DSN and current BioScan additionally support NeonRich, so that separately corroborated atmosphere is represented within this Partial path. DSN also carries Rocky ice body breadth, while current Canonn and BioScan are Icy-only at species level; Rocky ice body therefore remains source-sensitive evidence and is not promoted. Current Canonn observations span approximately 50.23-74.67 K and 0.25-0.28 g. BioScan represents approximately 50-75 K, 0.25-0.276 g and a maximum pressure around 0.006 atm. Those numeric refinements, empirical minimum gravity and observed volcanism characteristics are not promoted into universal eligibility conditions. No regional, stellar or spatial restriction is currently represented. Coverage remains Partial."
+                    }
                 })
     };
 
