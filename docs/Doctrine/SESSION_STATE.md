@@ -415,59 +415,73 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Implement Frutexa Collum test-first.
+Perform a read-only remaining-Frutexa next-slice selection.
 
 Current hard implementation checkpoint:
 
-`da8aef0`
+`2c5c4ad`
 
-`feat: add field-corroborated Frutexa Acus occurrence rule`
+`feat: add sourced Frutexa Collum occurrence rule`
 
-Current hard continuity checkpoint entering this approval seal:
+Previous Collum approval checkpoint:
 
-`3b870a2`
+`01452ed`
 
-`docs: seal Frutexa Acus production boundary`
+`docs: approve Frutexa Collum production path`
 
-This Collum approval seal will establish the next docs-only continuity
+This Collum production seal will establish the next docs-only continuity
 checkpoint.
 
-Verified current boundary:
+Verified Collum implementation boundary:
 
-    Core:
-        1252 / 1252 GREEN / GIG
+    original test-first RED:
+        0 pass / 20 fail
 
-    original-Odyssey field:
-        67 / 90 represented
+    Collum:
+        20 / 20 GREEN
 
-    missing:
-        23 / 90
+    Frutexa coverage ownership:
+        1 / 1 GREEN
 
     Frutexa:
-        1 / 7 represented
+        46 / 46 GREEN
 
-    Frutexa Complete coverage:
-        false
+    Core:
+        1273 / 1273 GREEN / GIG
 
-Exact next production species:
+    full serial solution rebuild:
+        GREEN
 
-    Frutexa Collum
+    compiler warnings:
+        0
 
-Identity:
+Current original-Odyssey field:
 
-    $Codex_Ent_Shrubs_07
-    Frutexa Collum
-    1,639,800 Cr
+    represented:
+        68 / 90
 
-Approved confidence:
+    missing:
+        22 / 90
 
-    SpecialistReference
+Current Frutexa representation:
 
-Approved coverage:
+    2 / 7 represented
 
-    Partial
+Frutexa Complete genus coverage:
 
-Approved single conservative path:
+    false
+
+Current represented Frutexa species:
+
+    Acus
+        FieldCorroborated
+        Partial
+
+    Collum
+        SpecialistReference
+        Partial
+
+Represented Collum path:
 
     Rocky body
         +
@@ -477,60 +491,37 @@ Approved single conservative path:
 
 Gravity maximum is inclusive.
 
-Do not add:
+HMC remains source-backed provenance rather than a represented production
+body class.
 
-- High Metal Content body class;
-- minimum gravity;
-- temperature;
-- pressure;
-- mandatory volcanism;
-- regional conditions;
-- stellar occurrence conditions.
+HMC is not declared impossible.
 
-Current Canonn's HMC population and BioScan's HMC path remain provenance.
+Because Collum coverage is Partial, HMC nonmatches remain Indeterminate.
 
-HMC compatibility is not denied.
+No Collum temperature, pressure, mandatory volcanism or regional condition is
+represented.
 
-It is unrepresented breadth under Partial coverage and therefore remains
-Indeterminate rather than Impossible.
+Commander Warehouse supplied no Collum field evidence.
 
-Commander Warehouse supplied no Collum field evidence:
+Exact next operation:
 
-    105 journals searched
-    0 raw Collum hits
-    0 CodexEntry anchors
-    0 exact body keys
+    read-only remaining-Frutexa next-slice selection
 
-Therefore Collum confidence remains SpecialistReference.
+Selection candidates:
 
-Expected Collum implementation shape:
+    Fera
+    Flammasis
+    Metallicum
+    Sponsae
 
-- add Collum to the existing Frutexa production shelf;
-- add a dedicated Collum test file;
-- establish test-first RED before production;
-- prove Rocky + SulphurDioxide eligibility;
-- prove exactly 0.27 g is Eligible;
-- prove just above 0.27 g remains Indeterminate;
-- prove HMC remains Indeterminate rather than rejected;
-- prove missing required atmosphere/body/gravity facts remain Indeterminate;
-- prove temperature is not required;
-- prove pressure is not required;
-- prove volcanism is not required;
-- prove region Knowledge is not required;
-- keep confidence SpecialistReference;
-- keep coverage Partial;
-- keep Frutexa Complete coverage false;
-- introduce no new evaluator primitive;
-- run focused Collum tests;
-- run all Frutexa tests;
-- run complete Core;
-- run serial full solution rebuild with zero warnings;
-- explicitly stage only the Collum production slice.
+Keep Flabellum deferred because exact excluded-region scope remains unresolved.
 
-Do not implement Fera, Flabellum, Flammasis, Metallicum or Sponsae in the
-Collum commit.
+The selection pass must choose the next research/production candidate using
+current evidence quality and architecture fit.
 
-Flabellum remains deferred.
+Do not implement any candidate during the selection pass.
+
+Do not mark Frutexa Complete.
 
 Do not begin BSR-08.
 

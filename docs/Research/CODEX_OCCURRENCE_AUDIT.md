@@ -1384,37 +1384,37 @@ The per-species audit must continue before production catalogue population.
 ---
 ## CODEX-04 Frutexa Current-Source Reconciliation - 2026-08-19
 
-This section is the living CODEX-04 Frutexa state.
+This section owns the living CODEX-04 Frutexa state.
 
-The historical Batch-3 matrix remains preserved as evidence of the earlier
-CODEX-01 audit checkpoint.
+Historical Batch-3 audit material remains preserved below as historical
+evidence and must not be rewritten to appear current.
 
-Where this section differs from that historical matrix, this section owns the
-current CODEX-04 research and production truth.
+Current hard implementation checkpoint:
 
-Current implementation checkpoint:
+    2c5c4ad
+        feat: add sourced Frutexa Collum occurrence rule
 
-    da8aef0
-        feat: add field-corroborated Frutexa Acus occurrence rule
+Previous Collum approval checkpoint:
 
-Previous Frutexa approval checkpoint:
+    01452ed
+        docs: approve Frutexa Collum production path
 
-    d1e26c3
-        docs: reconcile Frutexa and approve Acus path
-
-Verified production boundary:
+Verified Collum implementation boundary:
 
     original test-first RED:
-        0 pass / 25 fail
+        0 pass / 20 fail
 
-    Acus:
-        25 / 25 GREEN
+    Collum:
+        20 / 20 GREEN
 
-    Frutexa:
-        25 / 25 GREEN
+    Frutexa coverage ownership:
+        1 / 1 GREEN
+
+    complete Frutexa:
+        46 / 46 GREEN
 
     Core:
-        1252 / 1252 GREEN
+        1273 / 1273 GREEN / GIG
 
     full serial solution rebuild:
         GREEN
@@ -1422,21 +1422,21 @@ Verified production boundary:
     compiler warnings:
         0
 
+Current original-Odyssey working field:
+
+    represented:
+        68 / 90
+
+    missing:
+        22 / 90
+
 Current Frutexa representation:
 
-    1 / 7 represented
+    2 / 7 represented
 
 Frutexa epistemic Complete coverage:
 
     false
-
-Current original-Odyssey working field:
-
-    represented:
-        67 / 90
-
-    missing:
-        23 / 90
 
 No new occurrence evaluator primitive was required.
 
@@ -1448,19 +1448,11 @@ Identity:
     Frutexa Acus
     7,774,700 Cr
 
-Implementation commit:
+Implementation checkpoint:
 
     da8aef0
 
-Confidence:
-
-    FieldCorroborated
-
-Coverage:
-
-    Partial
-
-Exactly one conservative production ConditionSet is represented:
+Represented conservative path:
 
     Rocky body
         +
@@ -1470,116 +1462,15 @@ Exactly one conservative production ConditionSet is represented:
         +
     gravity <= 0.27 g
 
-Temperature semantics:
+No regional occurrence condition is represented.
 
-    maximum:
-        195 K
+Commander Frontier evidence directly corroborates two exact Acus bodies in
+canonical region 18 / Inner Orion Spur.
 
-    maximum inclusive:
-        false
+Those observations establish compatibility there rather than a universal
+regional requirement.
 
-Gravity semantics:
-
-    maximum:
-        0.27 g
-
-    maximum inclusive:
-        true
-
-No minimum temperature is represented.
-
-No minimum gravity is represented.
-
-No pressure condition is represented.
-
-No volcanism requirement is represented.
-
-No galactic-region condition is represented.
-
-No excluded-region condition is represented.
-
-No stellar occurrence condition is represented.
-
-Deep Space Network supplies the represented conservative species-level
-environmental baseline.
-
-Current Canonn and current EDMC-BioScan remain specialist provenance for their
-empirical population refinements.
-
-Current Canonn's arm relationship is explicitly tentative rather than defended
-as an exhaustive occurrence restriction.
-
-EDMC-BioScan's Orion-Cygnus family remains foreign predictor semantics rather
-than ARGUS-owned universal occurrence law.
-
-Commander Frontier evidence independently corroborates two exact Acus bodies.
-
-Body 1:
-
-    HIP 60247 8 a
-    SystemAddress:
-        182309701995
-    BodyID:
-        13
-    canonical region:
-        18 / Inner Orion Spur
-    body class:
-        Rocky body
-    atmosphere:
-        CarbonDioxide
-    temperature:
-        178.259674 K
-    gravity:
-        approximately 0.049504877 g
-
-Body 2:
-
-    Wregoe QH-G c25-8 1 a
-    SystemAddress:
-        2283211657946
-    BodyID:
-        9
-    canonical region:
-        18 / Inner Orion Spur
-    body class:
-        Rocky body
-    atmosphere:
-        CarbonDioxide
-    temperature:
-        162.598724 K
-    gravity:
-        approximately 0.094282043 g
-
-Both Commander bodies evaluate Eligible under the represented conservative
-Acus path.
-
-Their region-18 observations establish compatibility there.
-
-They do not establish a universal region-18 occurrence requirement.
-
-Acus production deliberately does not promote:
-
-- CarbonDioxideRich;
-- Canonn's empirical 56.47-K lower observation as a minimum;
-- Canonn's empirical 196.74-K upper observation;
-- BioScan's empirical 146-K minimum;
-- BioScan's empirical 197-K maximum;
-- empirical minimum gravity;
-- BioScan's approximately 0.237-g ceiling as replacement universal law;
-- Canonn's approximately 0.24-g observed ceiling as replacement universal law;
-- empirical pressure thresholds;
-- mandatory no-volcanism;
-- Orion-Cygnus regional requirement;
-- Sagittarius-Carina regional requirement;
-- Inner Orion Spur as universal positive requirement;
-- stellar class as occurrence eligibility.
-
-Nonmatching Acus environmental conditions remain Indeterminate because
-coverage is Partial.
-
-Acus production is complete for this CODEX-04 slice.
-
-### Frutexa Collum - APPROVED FOR TEST-FIRST PRODUCTION
+### Frutexa Collum - REPRESENTED / SPECIALIST REFERENCE / PARTIAL
 
 Identity:
 
@@ -1587,118 +1478,72 @@ Identity:
     Frutexa Collum
     1,639,800 Cr
 
-Production confidence:
+Implementation checkpoint:
+
+    2c5c4ad
+
+Confidence:
 
     SpecialistReference
 
-Production coverage:
+Coverage:
 
     Partial
 
-Approved conservative ConditionSet:
+Exactly one conservative production path is represented:
 
     Rocky body
         +
     SulphurDioxide
         +
-    maximum gravity 0.27 g
+    gravity <= 0.27 g
 
-Gravity semantics:
+Gravity maximum:
 
-    maximum:
-        0.27 g
+    0.27 g
 
-    maximum inclusive:
-        true
+Gravity maximum inclusive:
 
-No minimum gravity is approved.
+    true
 
-No temperature condition is approved.
+No minimum gravity is represented.
 
-No pressure condition is approved.
+No temperature condition is represented.
 
-No volcanism requirement is approved.
+No pressure condition is represented.
 
-No galactic-region condition is approved.
+No mandatory volcanism requirement is represented.
 
-No excluded-region condition is approved.
+No galactic-region condition is represented.
 
-No stellar occurrence condition is approved.
+No excluded-region condition is represented.
 
-No new evaluator primitive is required.
+No stellar occurrence condition is represented.
 
 Deep Space Network detailed Collum material supplies the maintained
-species-level baseline:
+species-level Rocky / SulphurDioxide / maximum-0.27-g baseline.
 
-    thin Sulphur dioxide atmosphere
-    Rocky body
-    maximum gravity 0.27
+Current Canonn reports observed Collum population breadth of approximately:
 
-The maintained wording states a maximum rather than "below 0.27", so ARGUS
-represents the 0.27-g ceiling inclusively.
+    90% Rocky
+    10% High Metal Content
 
-Current Canonn population evidence reports:
+Current EDMC-BioScan also contains a separately shaped HMC empirical path.
 
-    Rocky:
-        approximately 90%
+That HMC evidence remains explicit provenance.
 
-    High Metal Content:
-        approximately 10%
+High Metal Content is not represented as a production body class by this
+Collum slice.
 
-    atmosphere:
-        Sulphur Dioxide
+High Metal Content is also not declared impossible.
 
-    volcanism:
-        Insignificant
+Because Collum coverage remains Partial, HMC nonmatches remain Indeterminate.
 
-    observed temperature:
-        approximately 132.00 - 210.31 K
+Empirical Canonn/BioScan temperature, pressure, minimum-gravity, approximately
+0.276/0.28-g extensions and volcanism observations remain provenance rather
+than promoted universal biological law.
 
-    observed gravity:
-        approximately 0.04 - 0.28 g
-
-    observed pressure:
-        approximately 0.000987051 - 0.024744836 atm
-
-    Galactic Arm Preference:
-        No Preference
-
-Current EDMC-BioScan contains two empirical paths.
-
-Rocky empirical path:
-
-    Rocky body
-    SulphurDioxide
-    approximately 132 - 215 K
-    approximately 0.04 - 0.276 g
-    empirical maximum pressure
-
-HMC empirical path:
-
-    High metal content body
-    SulphurDioxide
-    approximately 132 - 135 K
-    approximately 0.265 - 0.276 g
-    empirical maximum pressure
-    no volcanism
-
-The HMC population evidence is real specialist evidence of observed
-compatibility.
-
-It is not ignored.
-
-It also does not yet establish a sufficiently defended broad universal HMC
-occurrence law.
-
-ARGUS therefore does not merge HMC into the maintained DSN Rocky baseline.
-
-ARGUS also does not promote the narrow BioScan HMC empirical envelope into a
-universal biological boundary merely to increase catalogue coverage.
-
-Because Collum coverage is Partial, an HMC body that does not match the
-represented Rocky path remains Indeterminate rather than Impossible.
-
-Commander Frontier Warehouse reconciliation:
+Commander Frontier Warehouse reconciliation found:
 
     journals searched:
         105
@@ -1712,177 +1557,117 @@ Commander Frontier Warehouse reconciliation:
     exact Collum body keys:
         0
 
-Therefore Collum does not earn FieldCorroborated confidence from Commander
-evidence.
+Therefore Collum remains SpecialistReference rather than FieldCorroborated.
 
-Explicit Collum provenance-only claims:
+Collum production is complete for this CODEX-04 slice.
 
-- current Canonn HMC population breadth;
-- BioScan HMC path;
-- empirical temperature minima and maxima;
-- empirical pressure bounds;
-- empirical minimum gravity;
-- BioScan's approximately 0.276-g empirical maximum;
-- Canonn's approximately 0.28-g observed maximum;
-- Insignificant volcanism;
-- mandatory no-volcanism;
-- HMC narrow 132-135-K population envelope.
+### Remaining Frutexa selection field
 
-Explicit non-promotions:
+Frutexa Fera:
 
-- High Metal Content as a production body class;
-- temperature requirement;
-- pressure requirement;
-- minimum-gravity requirement;
-- mandatory volcanism requirement;
-- regional requirement.
+    candidate
 
-Collum is approved for one conservative Rocky-only Partial production path.
+    strong environmental baseline:
+        Rocky
+        CarbonDioxide
+        temperature below 195 K
+        maximum gravity 0.27 g
 
-Exact next action:
+    unresolved:
+        exact ARGUS positive regional semantics
 
-    implement Frutexa Collum test-first
+Frutexa Flabellum:
 
-Production has not yet changed.
+    deferred
 
-### Frutexa Fera - CANDIDATE / REGIONAL DISPOSITION STILL REQUIRED
+    environmental core:
+        Rocky
+        Ammonia
+        maximum gravity 0.27 g
 
-Strong environmental baseline remains:
+    blocker:
+        exact canonical breadth of the named negative
+        Scutum-Centaurus relationship remains unresolved
 
-    Rocky
-        +
-    CarbonDioxide
-        +
-    temperature below 195 K
-        +
-    maximum gravity 0.27 g
+Frutexa Flammasis:
 
-The exact positive regional production semantics remain unapproved.
+    candidate
 
-Foreign region-family logic must not be copied wholesale.
+    strong environmental baseline:
+        Rocky
+        Ammonia
+        maximum gravity 0.27 g
 
-### Frutexa Flabellum - DEFER GENERAL PRODUCTION RULE
+    known architecture fit:
+        bounded positive Scutum-Centaurus canonical-region shape exists
 
-Strong environmental core remains:
+    still required:
+        focused source disposition before production approval
 
-    Rocky
-    Ammonia
-    maximum gravity 0.27 g
+Frutexa Metallicum:
 
-Current specialist sources agree on the named negative relationship:
+    candidate
 
-    NOT Scutum-Centaurus Arm
+    likely conservative branches:
+        High Metal Content + Ammonia + maximum gravity 0.27 g
+        High Metal Content + CarbonDioxide + temperature below 195 K
+            + maximum gravity 0.27 g
 
-Exact ARGUS canonical excluded-region breadth remains unresolved.
+    unresolved:
+        exact source-supported branch promotion
 
-Commander field observation in region 18 establishes compatibility there but
-does not resolve the exhaustive negative-family mapping.
+    BioScan Methane and Water branches remain empirical provenance.
 
-Flabellum general production remains deferred.
+Frutexa Sponsae:
 
-### Frutexa Flammasis - CANDIDATE / POSITIVE REGION SHAPE AVAILABLE
+    candidate
 
-Strong environmental baseline remains:
+    strong environmental baseline:
+        Rocky
+        Water
+        maximum gravity 0.27 g
 
-    Rocky
-        +
-    Ammonia
-        +
-    maximum gravity 0.27 g
+    unresolved:
+        focused source disposition
 
-A later focused disposition may consider the already-established bounded
-positive Scutum-Centaurus canonical set:
+    no mandatory volcanism requirement is currently earned.
 
-    [1,4,9,26]
+### Exact next action
 
-That is not production approval.
-
-### Frutexa Metallicum - CANDIDATE
-
-Current conservative source core remains:
-
-    High Metal Content
-        +
-    Ammonia
-        or
-    Carbon Dioxide
-        +
-    maximum gravity 0.27 g
-
-The Carbon Dioxide path also has the maintained DSN:
-
-    temperature below 195 K
-
-BioScan Methane and Water branches remain empirical provenance until separately
-approved.
-
-### Frutexa Sponsae - CANDIDATE
-
-Current conservative source core remains:
-
-    Rocky
-        +
-    Water
-        +
-    maximum gravity 0.27 g
-
-No mandatory volcanism requirement is currently earned.
-
-BioScan's much lower empirical gravity ceiling remains population refinement.
-
-### Frutexa production ordering after Acus
-
-Current state:
-
-    Acus
-        REPRESENTED
-        FieldCorroborated
-        Partial
-
-    Collum
-        FOCUSED DISPOSITION NEXT
-        not production-approved
+Perform a read-only remaining-Frutexa next-slice selection across:
 
     Fera
-        candidate
-        regional disposition required
-
-    Flabellum
-        deferred
-        excluded-region scope unresolved
-
     Flammasis
-        candidate
-        focused disposition required
-
     Metallicum
-        candidate
-        focused disposition required
-
     Sponsae
-        candidate
-        focused disposition required
 
-Frutexa representation:
+Keep Flabellum deferred.
 
-    1 / 7
+The selection pass must compare:
 
-Frutexa Complete coverage:
+- current-source evidence quality;
+- number and stability of unresolved semantics;
+- fit with existing ARGUS occurrence primitives;
+- Commander Warehouse evidence if any;
+- smallest defensible production slice;
+- risk of importing foreign predictor semantics as ARGUS truth.
 
-    false
+The selection pass is research only.
 
-Representation is not epistemic completeness.
+Do not implement any additional Frutexa species during that operation.
 
-Current original-Odyssey field:
+Do not mark Frutexa Complete.
 
-    67 / 90 represented
-    23 / 90 missing
+Current Frutexa representation remains:
+
+    2 / 7
+
+Current original-Odyssey field remains:
+
+    68 / 90 represented
+    22 / 90 missing
 
 CODEX-04 remains active.
-
-Exact next action:
-
-    read-only focused Frutexa Collum disposition
 
 Do not begin BSR-08.
 

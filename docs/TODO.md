@@ -26,50 +26,48 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`da8aef0`
+`2c5c4ad`
 
-`feat: add field-corroborated Frutexa Acus occurrence rule`
+`feat: add sourced Frutexa Collum occurrence rule`
 
-Current accepted continuity checkpoint entering this seal:
+Previous Collum approval checkpoint:
 
-`3b870a2`
+`01452ed`
 
-`docs: seal Frutexa Acus production boundary`
+`docs: approve Frutexa Collum production path`
 
-This Collum approval seal will establish the next docs-only continuity
+This Collum production seal will establish the next docs-only continuity
 checkpoint.
 
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
-Verified current boundary:
+Verified implementation boundary:
 
-- Core: **1252 / 1252 GREEN / GIG**;
-- original-Odyssey field: **67 / 90 represented**;
-- missing: **23 / 90**;
-- Frutexa: **1 / 7 represented**;
-- Frutexa Complete coverage: **FALSE**.
+- Collum: **20 / 20 GREEN**;
+- Frutexa coverage ownership: **1 / 1 GREEN**;
+- Frutexa: **46 / 46 GREEN**;
+- Core: **1273 / 1273 GREEN / GIG**;
+- full serial solution rebuild: **GREEN**;
+- compiler warnings: **0**.
 
-Current active engineering slice:
+Current original-Odyssey working coverage:
 
-**CODEX-04 - Frutexa Collum test-first production**
+- **68 / 90 represented**;
+- **22 / 90 missing**.
 
-Collum identity:
+Current Frutexa representation:
 
-    $Codex_Ent_Shrubs_07
-    Frutexa Collum
-    1,639,800 Cr
+- **2 / 7 represented**;
+- Complete genus coverage: **FALSE**.
 
-Approved confidence:
+Collum is production-complete for its current CODEX-04 slice:
 
     SpecialistReference
-
-Approved coverage:
-
     Partial
 
-Approved path:
+Represented path:
 
     Rocky
         +
@@ -77,28 +75,24 @@ Approved path:
         +
     gravity <= 0.27 g
 
-No HMC production path is approved.
-
-No temperature, pressure, volcanism or region condition is approved.
-
-Current Canonn/BioScan HMC evidence remains provenance and observed
-compatibility.
-
-Under Partial coverage an HMC nonmatch remains Indeterminate.
-
-Commander Warehouse supplied no Collum field evidence.
+HMC remains provenance rather than promoted production breadth.
 
 Exact next engineering action:
 
-**Implement Frutexa Collum test-first.**
+**Perform a read-only remaining-Frutexa next-slice selection.**
 
-Do not bundle other Frutexa species into the Collum implementation.
+Selection candidates:
 
-Flabellum remains deferred.
+- Fera;
+- Flammasis;
+- Metallicum;
+- Sponsae.
+
+Flabellum remains deferred pending defended excluded-region scope.
+
+Do not implement a candidate during the selection operation.
 
 Do not begin BSR-08.
-
-BSR-08 remains blocked until occurrence catalogue bias is sufficiently reduced.
 
 ## Priority 0 - Operation BIOLOGICAL SWEEP / DESTINATION ASSISTANCE
 
@@ -1370,42 +1364,57 @@ normalized.
 
 Status:
 
-**ACTIVE / 67 OF 90 REPRESENTED / 23 MISSING / FRUTEXA COLLUM PRODUCTION NEXT**
+**ACTIVE / 68 OF 90 REPRESENTED / 22 MISSING / REMAINING FRUTEXA SELECTION NEXT**
 
 Current hard implementation checkpoint:
 
-`da8aef0 - feat: add field-corroborated Frutexa Acus occurrence rule`
+`2c5c4ad - feat: add sourced Frutexa Collum occurrence rule`
 
-Current continuity checkpoint entering this seal:
+Previous Collum approval checkpoint:
 
-`3b870a2 - docs: seal Frutexa Acus production boundary`
+`01452ed - docs: approve Frutexa Collum production path`
 
-Verified boundary:
+Verified implementation boundary:
 
-    Core:
-        1252 / 1252 GREEN / GIG
+    Collum:
+        20 / 20 GREEN
 
-    original-Odyssey field:
-        67 / 90 represented
-
-    missing:
-        23 / 90
+    Frutexa coverage ownership:
+        1 / 1 GREEN
 
     Frutexa:
-        1 / 7 represented
+        46 / 46 GREEN
 
-    Frutexa Complete coverage:
-        false
+    Core:
+        1273 / 1273 GREEN / GIG
+
+    full serial solution rebuild:
+        GREEN
+
+    compiler warnings:
+        0
+
+Current original-Odyssey working coverage:
+
+    represented:
+        68 / 90
+
+    missing:
+        22 / 90
+
+Current Frutexa representation:
+
+    2 / 7 represented
+
+Frutexa Complete genus coverage:
+
+    false
 
 #### Acus
 
 Status:
 
 **REPRESENTED / FIELD CORROBORATED / PARTIAL**
-
-Implementation checkpoint:
-
-`da8aef0`
 
 Represented path:
 
@@ -1421,23 +1430,13 @@ Represented path:
 
 Status:
 
-**APPROVED / TEST-FIRST PRODUCTION NEXT**
+**REPRESENTED / SPECIALIST REFERENCE / PARTIAL**
 
-Identity:
+Implementation checkpoint:
 
-    $Codex_Ent_Shrubs_07
-    Frutexa Collum
-    1,639,800 Cr
+`2c5c4ad`
 
-Confidence:
-
-    SpecialistReference
-
-Coverage:
-
-    Partial
-
-Approved path:
+Represented path:
 
     Rocky body
         +
@@ -1447,68 +1446,66 @@ Approved path:
 
 Gravity maximum is inclusive.
 
-Not approved:
+Not represented:
 
-- HMC production body class;
+- High Metal Content production body class;
 - minimum gravity;
 - temperature bounds;
 - pressure bounds;
-- mandatory no-volcanism;
-- any region condition.
+- mandatory volcanism;
+- regional conditions.
 
-Current Canonn confirms observed HMC Collum population.
+HMC remains explicit specialist provenance.
 
-Current EDMC-BioScan also contains a separately shaped HMC empirical path.
+HMC is not declared impossible.
 
-That evidence remains provenance.
+Partial coverage keeps unrepresented HMC breadth Indeterminate.
 
-ARGUS does not declare HMC impossible.
+Commander Warehouse supplied no Collum field evidence.
 
-Because the represented rule is Partial, HMC remains Indeterminate outside the
-represented Rocky path.
+No new evaluator primitive was required.
 
-Commander Warehouse supplied:
-
-    0 Collum field hits
-    0 CodexEntry anchors
-    0 exact body keys
-
-Therefore confidence remains SpecialistReference.
-
-No new evaluator primitive is required.
-
-Exact next action:
-
-**Implement Frutexa Collum test-first.**
-
-#### Remaining Frutexa
+#### Remaining Frutexa selection
 
 Fera:
 
     candidate
-    regional production semantics unresolved
+    strong environmental baseline
+    regional semantics unresolved
 
 Flabellum:
 
     deferred
-    exact Scutum-Centaurus excluded-region ID breadth unresolved
+    excluded-region scope unresolved
 
 Flammasis:
 
     candidate
+    strong environmental baseline
+    bounded positive-region architecture exists
     focused disposition still required
 
 Metallicum:
 
     candidate
-    focused disposition still required
+    multiple promising HMC branches
+    branch promotion still requires focused disposition
 
 Sponsae:
 
     candidate
+    simple Rocky + Water baseline
     focused disposition still required
 
-Do not implement these species in the Collum slice.
+Exact next action:
+
+**Perform a read-only remaining-Frutexa next-slice selection across Fera, Flammasis, Metallicum and Sponsae.**
+
+Keep Flabellum deferred.
+
+The selection operation must not implement any species.
+
+Do not mark Frutexa Complete.
 
 Do not begin BSR-08.
 
