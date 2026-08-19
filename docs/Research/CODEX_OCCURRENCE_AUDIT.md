@@ -1406,6 +1406,286 @@ No Tubus occurrence shelf currently exists in production.
 
 ---
 
+#### CODEX-04 Tubus current-source reconciliation - 2026-08-19
+
+CODEX-04 rechecked the five Tubus species against the maintained specialist
+source set before production population.
+
+Sources rechecked:
+
+    Deep Space Network
+    Canonn Research
+    current EDMC-BioScan Tubus rules
+    current Canonn Bioforge aggregates where available
+
+Repository identities remain:
+
+    $Codex_Ent_Tubus_01
+        Tubus Conifer
+        2,415,500 Cr
+
+    $Codex_Ent_Tubus_02
+        Tubus Sororibus
+        5,727,600 Cr
+
+    $Codex_Ent_Tubus_03
+        Tubus Cavas
+        11,873,200 Cr
+
+    $Codex_Ent_Tubus_04
+        Tubus Rosarium
+        2,637,500 Cr
+
+    $Codex_Ent_Tubus_05
+        Tubus Compagibus
+        7,774,700 Cr
+
+No Tubus production occurrence shelf exists at this reconciliation checkpoint.
+
+### Atmosphere breadth
+
+The DSN genus-level material carries Carbon Dioxide-rich breadth around part of
+the Carbon-Dioxide Tubus grouping.
+
+The detailed DSN Cavas, Compagibus and Conifer entries describe Carbon Dioxide.
+
+Current Canonn species evidence likewise uses Carbon Dioxide.
+
+Current EDMC-BioScan species rules likewise use CarbonDioxide.
+
+Therefore the maintained cross-source Cavas atmosphere core is:
+
+    CarbonDioxide
+
+CarbonDioxideRich remains source-sensitive DSN genus-level breadth.
+
+It is not promoted into the first Cavas production path.
+
+ARGUS does not treat CarbonDioxide and CarbonDioxideRich as interchangeable.
+
+### Gravity semantics
+
+Maintained Tubus evidence includes:
+
+    DSN:
+        maximum gravity 0.15 g
+
+    Canonn genus-level wording:
+        less than 0.17 G
+
+    Canonn species observations:
+        approximately 0.15 - 0.16 G upper extrema
+
+    current BioScan:
+        approximately 0.152 - 0.153 G maxima
+
+Those values must not be averaged.
+
+For Cavas specifically:
+
+    DSN:
+        maximum gravity 0.15 g
+
+    current Canonn observed population:
+        reaches approximately 0.15 g
+
+    current BioScan:
+        maximum approximately 0.152 g
+
+The conservative first Cavas Partial path therefore represents:
+
+    maximum gravity 0.15 g inclusive
+
+The inclusive edge reflects the source wording "Maximum gravity: 0.15" and the
+current observed Cavas population reaching that boundary.
+
+This does not establish that a known body above 0.15 g is biologically
+impossible.
+
+Because coverage remains Partial, a known nonmatching higher-gravity case
+remains Indeterminate.
+
+The Canonn genus-level 0.17-G statement and BioScan approximately-0.152-g
+refinement remain explicit provenance.
+
+### Temperature semantics
+
+For Cavas:
+
+    DSN:
+        160 - 190 K
+
+    current Canonn:
+        observed approximately 160.00 - 196.25 K
+
+    current BioScan:
+        160 - 197 K
+
+The 160-K lower boundary aligns.
+
+The upper boundary does not.
+
+The conservative first Cavas Partial path therefore represents:
+
+    160 - 190 K inclusive
+
+The empirical 196.25 / 197-K extensions remain provenance.
+
+A known body above the represented temperature ceiling remains Indeterminate
+under Partial coverage.
+
+Compagibus and Conifer remain more disputed because current Canonn contains
+observations below the simplified 160-K baseline.
+
+They require separate production decisions later.
+
+### Positive region semantics
+
+Current Canonn and current BioScan continue to corroborate:
+
+    Tubus Cavas
+        -> Scutum-Centaurus family
+
+    Tubus Compagibus
+        -> Sagittarius-Carina family
+
+    Tubus Conifer
+        -> Perseus family
+
+ARGUS maps those relationships through its own bounded canonical GalacticRegion
+semantics.
+
+For Cavas the approved bounded positive region set is:
+
+    1
+        Galactic Centre
+
+    4
+        Odin's Hold
+
+    9
+        Inner Scutum-Centaurus Arm
+
+    26
+        Outer Scutum-Centaurus Arm
+
+ARGUS does not import a foreign computational region-family expansion wholesale.
+
+Later bounded candidates remain:
+
+    Compagibus:
+        1, 4, 21
+
+    Conifer:
+        1, 3, 30
+
+Those later species are not yet approved for production.
+
+### Pressure and volcanism
+
+Current Canonn and BioScan contain useful empirical pressure evidence.
+
+It remains refinement evidence.
+
+No pressure condition is promoted into the first Cavas path.
+
+Current Canonn and BioScan describe no-volcanism Cavas cases.
+
+That agreement remains provenance.
+
+The maintained DSN detailed Cavas evidence does not independently establish
+mandatory no-volcanism semantics.
+
+Therefore no mandatory volcanism condition is promoted.
+
+### Rosarium
+
+Rosarium retains a strong:
+
+    Rocky
+        +
+    Ammonia
+
+core.
+
+Its observed particulate-volcanism cases remain tolerance evidence rather than
+a defended mandatory volcanism requirement.
+
+### Sororibus
+
+Sororibus retains the strong multi-path core:
+
+    High Metal Content
+        +
+    Ammonia
+
+OR:
+
+    High Metal Content
+        +
+    Carbon Dioxide
+
+Its path-specific numeric refinements remain provenance-sensitive.
+
+### Stellar-class evidence
+
+Specialist Tubus material associates colour variants with stellar class.
+
+That is variant Knowledge.
+
+It is not occurrence eligibility.
+
+No stellar-class occurrence condition is promoted.
+
+### Architecture result
+
+Tubus earns:
+
+    specialist occurrence Knowledge
+
+not:
+
+    a new occurrence framework
+
+No new occurrence evaluator primitive is required.
+
+### First production decision
+
+The smallest defensible first Tubus production slice is:
+
+    Tubus Cavas
+
+Approved first Partial path:
+
+    Rocky body
+        +
+    CarbonDioxide
+        +
+    temperature 160 - 190 K inclusive
+        +
+    maximum gravity 0.15 g inclusive
+        +
+    GalacticRegionIds:
+        1
+        4
+        9
+        26
+
+Do not promote:
+
+- CarbonDioxideRich;
+- the Canonn genus-level 0.17-G ceiling;
+- BioScan's approximately-0.152-g ceiling as replacement production truth;
+- empirical minimum gravity;
+- empirical pressure limits;
+- mandatory No Volcanism;
+- empirical 196.25 / 197-K upper-temperature extensions;
+- stellar-class colour-variant determinants.
+
+Coverage remains Partial.
+
+Known nonmatching cases remain Indeterminate rather than impossible.
+
 ## Batch 4 Architecture Findings
 
 ### Tubus does not earn a new occurrence-condition type

@@ -323,69 +323,91 @@ Unknown outranks invented precision.
 
 # Next Accepted CODEX-04 Genus
 
-The next accepted research slice is:
+The active CODEX-04 genus is:
 
 **Tubus**
 
-This selection is based on the current repository/audit boundary, not genus
-size alone.
+The required maintained current-source reconciliation is complete.
 
-Tubus is attractive because:
+It confirmed:
 
-- all five original Tubus species are already audited;
-- the required condition dimensions are already expressible by ARGUS;
-- no new occurrence evaluator primitive is currently earned;
-- Cavas, Compagibus and Conifer have strongly corroborated positive regional
-  relationships;
-- Rosarium and Sororibus have useful strong environmental cores;
-- the major remaining questions are provenance-sensitive numeric boundaries
-  and exact current-source semantics.
+- all five repository Tubus identities and values;
+- no Tubus production occurrence shelf currently exists;
+- no new occurrence evaluator primitive is required;
+- CarbonDioxideRich remains source-sensitive rather than initial cross-source
+  production truth;
+- exact gravity and temperature edges remain provenance-sensitive;
+- positive regional relationships fit existing ARGUS-owned canonical
+  `GalacticRegion` semantics;
+- stellar class remains a colour-variant determinant rather than occurrence
+  eligibility.
 
-Frutexa remains valid later work but has a broader mixture of positive region,
-negative region, body-breadth and atmosphere-breadth cases.
+The first approved Tubus production candidate is:
 
-Concha remains valid later work but contains direct source-conflict cases,
-including Aureolas.
+**Tubus Cavas**
 
-No Tubus species is pre-approved for production.
+Accepted conservative Partial path:
+
+    Rocky body
+        +
+    CarbonDioxide
+        +
+    temperature 160 - 190 K inclusive
+        +
+    maximum gravity 0.15 g inclusive
+        +
+    GalacticRegionIds:
+        1   Galactic Centre
+        4   Odin's Hold
+        9   Inner Scutum-Centaurus Arm
+        26  Outer Scutum-Centaurus Arm
+
+Do not promote:
+
+- CarbonDioxideRich;
+- 0.152 g or 0.17 G as replacement production ceilings;
+- empirical minimum gravity;
+- empirical pressure refinements;
+- mandatory No Volcanism;
+- empirical 196.25 / 197-K upper-temperature extensions;
+- stellar colour-variant conditions.
+
+The Cavas production rule must remain `Partial`.
+
+A known nonmatching case remains Indeterminate rather than proof of biological
+impossibility.
+
+Compagibus, Conifer, Rosarium and Sororibus remain unapproved for production
+until their own source-sensitive decisions are made.
 
 ---
 
 # Exact Immediate Continuation Point
 
-Perform a:
+Implement:
 
-**read-only current-source Tubus reconciliation**
+**Tubus Cavas as the first Tubus CODEX-04 production slice, test-first.**
 
-before writing any Tubus production rule.
+The implementation must:
 
-The reconciliation must:
+1. verify the current Tubus reconciliation Git checkpoint;
+2. protect the existing clean worktree;
+3. add a dedicated `TubusOccurrenceRules` specialist shelf;
+4. compose that shelf into `ExobiologyOccurrenceCatalogue`;
+5. add focused Cavas behavior tests;
+6. prove the RED test-first boundary;
+7. represent only the approved Partial path;
+8. prove 160 K and 190 K are inside the represented path;
+9. prove 196.25 K remains Indeterminate;
+10. prove 0.15 g is inside the represented path;
+11. prove 0.152 g remains Indeterminate;
+12. prove CarbonDioxideRich remains unpromoted;
+13. prove an unrelated known galactic region remains Indeterminate;
+14. run focused, Tubus, Core and complete-solution verification;
+15. stage only the approved production and test files;
+16. seal a hard Git checkpoint.
 
-1. verify the five Tubus identities and values against repository truth;
-2. recheck maintained Deep Space Network Tubus evidence;
-3. recheck current Canonn Tubus evidence;
-4. recheck current maintained EDMC-BioScan Tubus evidence where licence and
-   provenance permit;
-5. reconcile body class, atmosphere, temperature, gravity, pressure and
-   volcanism claims per species;
-6. map positive regional relationships through ARGUS-owned canonical
-   `GalacticRegion` semantics rather than copying foreign region-family
-   expansions;
-7. preserve numeric boundary disagreement rather than averaging it;
-8. keep stellar colour-variant determinants separate from occurrence
-   eligibility;
-9. confirm again that no new occurrence primitive is actually required;
-10. only then select the smallest defensible first Tubus production slice.
-
-Current research candidates include:
-
-- Tubus Cavas
-- Tubus Compagibus
-- Tubus Conifer
-- Tubus Rosarium
-- Tubus Sororibus
-
-None is pre-approved.
+Do not combine another Tubus species into the Cavas implementation commit.
 
 Do not begin BSR-08.
 

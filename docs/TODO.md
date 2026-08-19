@@ -30,11 +30,15 @@ Current accepted implementation checkpoint:
 
 `feat: add sourced Fonticulua Lapida occurrence rule`
 
-This is the latest completed production implementation boundary.
+Current accepted continuity checkpoint:
 
-The documentation-only Fonticulua continuity closure follows that production
-checkpoint; verify its final Git hash from current HEAD rather than attempting
-to embed a self-referential hash inside the document.
+`98af4b4`
+
+`docs: close Fonticulua CODEX-04 slice`
+
+The Tubus current-source reconciliation follows that checkpoint.
+
+Its own Git hash must be verified from current HEAD after this docs-only seal.
 
 Current working branch:
 
@@ -43,10 +47,6 @@ Current working branch:
 Core regression:
 
 **1125 / 1125 GREEN / GIG**
-
-Fonticulua regression:
-
-**78 / 78 GREEN / GIG**
 
 Complete Windows solution rebuild:
 
@@ -73,24 +73,39 @@ Accepted CODEX-04 population:
 
 - Aleoida: **4 / 5 represented / Partial**;
 - Cactoida: **5 / 5 represented / Partial**;
-- Fonticulua: **6 / 6 represented / Partial**.
+- Fonticulua: **6 / 6 represented / Partial**;
+- Tubus: **0 / 5 represented**.
 
 Aleoida Spica remains deliberately deferred because its exact canonical
 excluded-region breadth is not yet defended.
 
-Every accepted CODEX-04 rule remains `Partial`.
+Every accepted CODEX-04 production rule remains `Partial`.
 
-Therefore represented genus membership does not imply Complete occurrence
-truth.
+Tubus maintained-source reconciliation is now complete.
 
-No new occurrence evaluator primitive was introduced by the Fonticulua slice.
+First approved Tubus production candidate:
+
+**Tubus Cavas**
+
+Accepted Cavas path:
+
+- Rocky body;
+- CarbonDioxide;
+- 160-190 K inclusive;
+- maximum gravity 0.15 g inclusive;
+- positive GalacticRegion IDs **1, 4, 9, 26**;
+- `Partial` coverage.
+
+CarbonDioxideRich, empirical upper-temperature extensions, alternate gravity
+ceilings, pressure requirements, mandatory no-volcanism and stellar colour
+conditions are not promoted.
 
 Exact next engineering action:
 
-**Perform a read-only current-source reconciliation of Tubus before selecting
-or implementing any Tubus production rule.**
+**Implement Tubus Cavas as the first Tubus CODEX-04 production slice,
+test-first.**
 
-No Tubus species is pre-approved.
+Compagibus, Conifer, Rosarium and Sororibus remain unapproved.
 
 BSR-08 remains blocked until occurrence coverage is sufficiently reconciled
 that comparative biological Judgement will not merely reward catalogue
@@ -1366,11 +1381,15 @@ normalized.
 
 Status:
 
-**ACTIVE / ALEOIDA + CACTOIDA + FONTICULUA POPULATION SLICES ACCEPTED / 29 ORIGINAL SPECIES REMAIN**
+**ACTIVE / TUBUS RECONCILED / CAVAS APPROVED AS NEXT PRODUCTION SLICE / 29 ORIGINAL SPECIES REMAIN**
 
 Current production implementation checkpoint:
 
 `b37ff08 - feat: add sourced Fonticulua Lapida occurrence rule`
+
+Current continuity checkpoint before this reconciliation seal:
+
+`98af4b4 - docs: close Fonticulua CODEX-04 slice`
 
 Current working coverage of the original Odyssey audit field:
 
@@ -1385,7 +1404,7 @@ constant.
 
 Radicoida Unica remains separate from that original-90 arithmetic.
 
-Accepted CODEX-04 work so far:
+Accepted CODEX-04 production work so far:
 
 Aleoida:
 
@@ -1397,85 +1416,84 @@ Aleoida:
 
 Cactoida:
 
-- Lapis represented Partial;
-- Peperatis represented Partial;
-- Pullulanta represented Partial;
-- Cortexum represented Partial;
-- Vermis represented Partial;
-- **5 / 5 represented / Partial**;
+- 5 / 5 represented / Partial;
 - genus Complete coverage remains false.
 
 Fonticulua:
 
-- Campestris represented Partial;
-- Segmentatus represented Partial;
-- Fluctus represented Partial;
-- Digitos represented Partial;
-- Upupam represented Partial;
-- Lapida represented Partial;
+- 6 / 6 represented / Partial;
 - complete Fonticulua regression: **78 / 78 GREEN / GIG**;
 - complete Core regression: **1125 / 1125 GREEN / GIG**;
 - complete Windows solution rebuild: **GREEN / GIG**;
 - compiler warnings: **0**;
-- **6 / 6 represented / Partial**;
-- genus Complete coverage remains false;
+- genus Complete coverage remains false.
+
+Tubus:
+
+- maintained current-source reconciliation complete;
+- production shelf still absent;
+- **0 / 5 represented before Cavas implementation**;
 - no new occurrence evaluator primitive required.
 
-Fonticulua source disagreements remain durable specialist provenance in
-`docs/Research/CODEX_OCCURRENCE_AUDIT.md`.
+Current Tubus evidence decisions:
 
-Do not convert:
+- CarbonDioxide is the strong cross-source Cavas atmosphere core;
+- CarbonDioxideRich remains source-sensitive and unpromoted;
+- DSN 0.15 g, Canonn `<0.17 G`, observed species extrema and BioScan
+  approximately 0.152-0.153 g are not averaged;
+- Cavas may conservatively represent a 0.15-g inclusive maximum as Partial;
+- Cavas may conservatively represent 160-190 K inclusive as Partial;
+- empirical upper-temperature extensions remain provenance;
+- positive regions use ARGUS-owned bounded canonical GalacticRegion semantics;
+- stellar class remains variant Knowledge, not occurrence eligibility.
 
-    six species represented
-        ->
-    exhaustive Fonticulua biological truth
+First approved production candidate:
 
-A failed Partial path remains unsupported / Indeterminate rather than proof of
-biological impossibility.
+**Tubus Cavas**
 
-Next accepted genus:
+Accepted Cavas Partial path:
 
-**Tubus**
+    Rocky body
+        +
+    CarbonDioxide
+        +
+    160 - 190 K inclusive
+        +
+    maximum gravity 0.15 g inclusive
+        +
+    GalacticRegionIds:
+        1
+        4
+        9
+        26
 
-Why Tubus is next:
+Do not promote:
 
-- 5 / 5 original species already audited;
-- no new occurrence-condition type is currently required;
-- body / atmosphere cores are generally strong;
-- Cavas, Compagibus and Conifer have strongly corroborated positive regional
-  relationships that fit the existing ARGUS `GalacticRegion` condition shape;
-- Rosarium and Sororibus offer strong non-regional environmental baselines;
-- the principal uncertainty is source-sensitive numeric refinement rather than
-  missing architecture.
+- CarbonDioxideRich;
+- pressure refinements;
+- empirical minimum gravity;
+- mandatory No Volcanism;
+- Canonn's genus-level 0.17-G value;
+- BioScan's approximately-0.152-g value as replacement universal truth;
+- empirical 196.25 / 197-K upper-temperature extensions;
+- stellar colour-variant conditions.
 
-Frutexa and Concha remain accepted later CODEX-04 work.
+Known nonmatching cases remain Indeterminate because coverage is Partial.
 
-Frutexa is more heterogeneous and includes negative-region and source-breadth
-cases.
+Compagibus and Conifer retain temperature-boundary disagreement.
 
-Concha retains direct source disagreements, including the Aureolas atmosphere
-conflict.
+Rosarium retains volcanism-tolerance nuance.
+
+Sororibus retains a separately sourced Ammonia / CarbonDioxide multi-path
+model.
 
 Exact next action:
 
-**Perform a read-only maintained-source reconciliation of the entire Tubus genus
-before choosing a first production species.**
+**Implement Tubus Cavas test-first as a dedicated new Tubus occurrence shelf,
+compose it into the catalogue, verify its bounded region and numeric semantics,
+and keep it Partial.**
 
-Before production:
-
-1. verify Tubus Codex identities and values from repository truth;
-2. recheck current Deep Space Network evidence;
-3. recheck current Canonn evidence;
-4. recheck current maintained EDMC-BioScan evidence where appropriate;
-5. distinguish defended biological baseline from empirical numeric extrema;
-6. map regional evidence through ARGUS-owned canonical region semantics;
-7. keep stellar colour-variant relationships separate from occurrence
-   eligibility;
-8. preserve disagreement and Unknown;
-9. confirm no new evaluator primitive is genuinely required;
-10. only then select the smallest defensible test-first production checkpoint.
-
-No Tubus species is pre-approved.
+Do not combine another Tubus species into the same production checkpoint.
 
 Prefer clear data-oriented specialist Knowledge over species-specific procedural
 code where the existing architecture supports it.
