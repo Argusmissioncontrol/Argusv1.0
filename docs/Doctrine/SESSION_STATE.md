@@ -27,32 +27,40 @@ Branch:
 
 `feature/explorer-open-loop-continuity`
 
-Latest CODEX-03 production implementation checkpoint:
+Latest completed CODEX-04 production implementation checkpoint:
 
-`62f1bb8`
+`740de23`
 
 Commit:
 
-`feat: add sourced Capillum Rocky-Ice occurrence path`
+`feat: add sourced Cactoida Vermis occurrence rule`
 
-CODEX-03 has now completed and verified all five represented existing-rule
-shelves:
+That checkpoint completes the first two CODEX-04 population slices:
 
-- Bacterium;
-- Fungoida;
-- Osseus;
-- Stratum;
-- Tussock.
+- Aleoida: **4 / 5 represented / Partial**;
+- Cactoida: **5 / 5 represented / Partial**.
 
-The documentation-only Tussock / CODEX-03 closure commit containing this
-handover follows that implementation checkpoint.
+Aleoida Spica remains deliberately deferred.
+
+All five Cactoida species are now represented, but every Cactoida rule remains
+`Partial`.
+
+Therefore:
+
+    five species represented
+        !=
+    exhaustive genus occurrence truth
+        !=
+    ExobiologyOccurrenceCoverage.Complete
+
+The documentation-only Cactoida boundary closure follows the production
+checkpoint above.
 
 Its final Git hash cannot truthfully be embedded inside itself.
+
 At resume, verify current HEAD with:
 
 `git log -1 --oneline --decorate`
-
-No production code is changed by the continuity closure.
 
 Known intentional untracked root evidence files remain:
 
@@ -61,9 +69,9 @@ Known intentional untracked root evidence files remain:
 - `cartography-manifest.csv`;
 - `cartography-mine.jsonl`.
 
-Do not use:
+Do not stage or remove them as part of normal continuity work.
 
-`git add .`
+Do not use `git add .`.
 
 ---
 
@@ -75,18 +83,25 @@ Complete Windows solution:
 
 Core regression:
 
-**939 / 939 GREEN / GIG**
+**1047 / 1047 GREEN / GIG**
 
-Focused CODEX-03 Tussock verification:
+Cactoida verification:
 
-- **15 / 15** production Tussock species remain represented;
-- Divisa sourced Galactic Centre exclusion: **6 / 6 GREEN / GIG**;
-- Serrati sourced regional support: **7 / 7 GREEN / GIG**;
-- Virgam sourced HMC / Water refinement: **6 / 6 GREEN / GIG**;
-- Capillum sourced Rocky-Ice path: **6 / 6 GREEN / GIG**;
-- complete Tussock regression: **36 / 36 GREEN / GIG**;
-- forced test-project rebuild: **0 compiler warnings**;
-- complete Windows solution: **GREEN / GIG**.
+- Lapis implementation slice: sealed;
+- Peperatis implementation slice: sealed;
+- Pullulanta implementation slice: sealed;
+- Cortexum implementation slice: sealed;
+- Vermis focused verification: **14 / 14 GREEN / GIG**;
+- complete Cactoida regression: **66 / 66 GREEN / GIG**;
+- complete Cactoida represented field: **5 / 5**;
+- every Cactoida occurrence rule remains `Partial`;
+- Cactoida genus Complete coverage remains false;
+- forced production rebuilds completed with **0 compiler warnings**;
+- complete Windows solution remained **GREEN / GIG**.
+
+No new occurrence evaluator primitive was introduced by the Cactoida population
+slice.
+
 ---
 
 # Current Engineering State
@@ -106,7 +121,7 @@ Current operation state:
         COMPLETE
 
     CODEX-04:
-        ACTIVE NEXT
+        ACTIVE
 
     CODEX-05+:
         later broad prediction, DSS narrowing and field verification
@@ -114,170 +129,182 @@ Current operation state:
     BSR-08:
         BLOCKED until catalogue-coverage bias is sufficiently removed
 
-CODEX-01 established the research/provenance audit.
+CODEX-04 owns missing-species / missing-occurrence-path population.
 
-CODEX-02 then investigated the six evidence/model needs earned by that audit and
-implemented only the smallest representations supported by repository and
-Frontier evidence.
+Its goal is not to maximize a species counter.
+
+Its goal is to reduce catalogue-coverage bias using provenance-backed Partial
+Knowledge while preserving disagreements and Unknown boundaries.
 
 ---
 
-# CODEX-02 Completed Capability
+# CODEX-04 Current Coverage
 
-## Excluded atmosphere semantics
+Historical CODEX bookkeeping for the original Odyssey field:
 
-Implemented and regression protected.
+    original audited field:
+        90 species
 
-Occurrence conditions may now express explicitly excluded atmosphere types
-without enumerating every other atmosphere.
+    represented after CODEX-03:
+        46 species
 
-Missing authoritative atmosphere evidence remains Indeterminate.
+CODEX-04 accepted population so far:
 
-Implementation checkpoint:
+    Aleoida:
+        4 represented
 
-`4bafa2d`
+    Cactoida:
+        5 represented
 
-## Excluded galactic-region semantics
+Therefore the current original-Odyssey working field is:
 
-Implemented and regression protected.
+    represented:
+        55 / 90
 
-Occurrence conditions may express explicitly excluded galactic regions.
+    still missing normal production occurrence records:
+        35 / 90
 
-Galactic-region evidence is accepted only when it belongs to the same
-`SystemAddress` as the evaluated body.
+The number 90 remains historical/current audit bookkeeping.
 
-Partial occurrence coverage remains Partial.
+It is not an architectural constant.
 
-Implementation checkpoint:
+Radicoida Unica remains a separate newer special case and must not be silently
+folded into the original-90 arithmetic.
 
-`603f9a0`
+---
 
-## Exact-system occurrence scope
+# Completed CODEX-04 Aleoida Slice
 
-Implemented and regression protected.
+Represented Partial:
 
-Occurrence conditions may require an exact authoritative `SystemAddress`.
+- Aleoida Arcus;
+- Aleoida Coronamus;
+- Aleoida Gravis;
+- Aleoida Laminiae.
 
-The implementation reuses existing stable system identity.
+Deliberately deferred:
 
-No generic location framework was introduced.
+- Aleoida Spica.
 
-Implementation checkpoint:
+Spica's current specialist evidence agrees on the negative named-family
+direction but the exact canonical excluded-region breadth remains unresolved.
 
-`db2658d`
+ARGUS must not copy another predictor's broad computational region-family map
+merely to claim Aleoida completion.
 
-## Stellar / parent relationship World Knowledge
+---
 
-Implemented and regression protected.
+# Completed CODEX-04 Cactoida Slice
 
-`StellarRelationshipKnowledge` retains bounded Frontier `Scan` evidence for:
+All five species now have provenance-backed production occurrence Knowledge:
 
-- ordered `Parents` hierarchy;
-- body `SemiMajorAxis` when supplied;
-- stellar `StarType`;
-- stellar `Luminosity`;
-- stable `SystemAddress + BodyID` correlation.
-
-It can resolve the nearest explicitly represented stellar ancestor when the
-required Frontier evidence is actually known.
-
-It does not invent missing parents or missing stellar scans.
-
-It does not reinterpret `DistanceFromArrivalLS` as parent-star distance.
+- Cactoida Lapis;
+- Cactoida Peperatis;
+- Cactoida Pullulanta;
+- Cactoida Cortexum;
+- Cactoida Vermis.
 
 Implementation checkpoints:
 
-- `c0e59ff` - factual World Knowledge owner;
-- `2b7bd38` - relationship hardening;
-- `74815df` - runtime composition and historical recovery.
+- `04a8eba` - Lapis;
+- `50beeee` - Peperatis;
+- `d59aa77` - Pullulanta;
+- `1775faf` - Cortexum;
+- `740de23` - Vermis.
 
-The Knowledge remains separate from Commander State, planetary
-`BodyEnvironmentKnowledge`, biological occurrence decisions and Judgement.
+Current-source reconciliation checkpoints preceding production:
 
----
+- `9b57943` - reconcile Cactoida occurrence evidence;
+- `19062cb` - deduplicate the Cactoida reconciliation note.
 
-# Frontier Warehouse Evidence
+The Cactoida slice deliberately preserved source disagreements rather than
+normalizing them:
 
-CODEX-02 used the Commander's genuine Elite Dangerous journal archive as the
-primary empirical warehouse for parent/stellar evidence.
+- Lapis:
+  bounded Sagittarius-Carina support; gravity/pressure edges remain
+  provenance-sensitive;
+- Peperatis:
+  bounded Scutum-Centaurus support; broader foreign computational family maps
+  are not imported;
+- Pullulanta:
+  conservative Carbon Dioxide path; CarbonDioxideRich and 195.39 / 197 K
+  extensions remain unpromoted;
+- Cortexum:
+  conservative 180-195 K Carbon Dioxide path; the 158.67 K low-temperature
+  canary, upper-temperature extensions and CarbonDioxideRich breadth remain
+  explicit evidence rather than replacement law;
+- Vermis:
+  strong Water / Rocky-HMC baseline; no universal temperature, region or
+  volcanism requirement was invented; the separately sourced Sulphur Dioxide
+  branch remains unpromoted.
 
-Read-only reconnaissance covered:
+All remain `Partial`.
 
-- 105 journal files;
-- 3,266 `Scan` events;
-- 0 malformed matching lines.
-
-The latest-body relationship audit found:
-
-- 1,946 unique planetary bodies;
-- 1,842 with an explicit stellar ancestor;
-- 1,834 referenced stellar scans resolved;
-- all 1,834 resolved stellar scans supplied `StarType`;
-- all 1,834 supplied `Luminosity`;
-- 702 bodies with immediate `Planet` parent;
-- 699 parent planets resolved;
-- all 699 resolved parent planets had `SemiMajorAxis`;
-- all 699 agreed with the moon's represented stellar ancestor;
-- 35 examples contained multiple represented stellar ancestors;
-- 8 stellar references could not be resolved from retained scan evidence;
-- 3 immediate planet parents could not be resolved.
-
-Those incomplete cases are deliberate Unknown boundaries.
-
-They are not permission to infer missing hierarchy.
+A failed represented path therefore does not prove biological impossibility.
 
 ---
 
-# CODEX-02 Explicit Deferrals
+# Retained CODEX Truth Boundaries
 
-CODEX-02 is complete without manufacturing unsupported biological semantics.
+Important deferrals remain legitimate.
+
+## Aleoida Spica
+
+Exact canonical excluded-region breadth remains unresolved.
+
+Do not import EDMC-BioScan family expansion wholesale.
 
 ## Clypeus Speculumi
 
-Authoritative parent/orbital evidence now has an ARGUS-owned factual home.
+Parent-star relationship Knowledge exists.
 
-The biological parent-star distance rule remains unresolved.
+The biological distance threshold and exact referent semantics remain disputed.
 
-The specialist threshold is disputed.
-
-`DistanceFromArrivalLS` must not be substituted for parent-star distance.
-
-No Speculumi hard occurrence condition was added.
+Do not substitute `DistanceFromArrivalLS` for parent-star orbital distance.
 
 ## Electricae Pluma
 
-Authoritative stellar context now has an ARGUS-owned factual home.
+Stellar relationship Knowledge exists.
 
-The qualifying biological stellar set remains disputed between specialist
-sources.
+The qualifying biological stellar set remains disputed.
 
-No universal Pluma star list was invented.
+Do not invent one universal star list.
 
 ## Electricae Radialem
 
-Nebula proximity remains a legitimate specialist concept.
+Nebula proximity is a legitimate specialist concept.
 
-Available evidence does not establish a defensible universal numerical meaning
-for "near a nebula".
+No sufficiently defended universal numeric proximity radius exists.
 
-No nebula radius, `NebulaKnowledge` owner or generic spatial framework was
-introduced merely to make the requirement look complete.
+Do not invent one.
 
-Unknown outranks invention.
+## Cactoida empirical refinements
+
+Unpromoted Cactoida empirical temperature, gravity, pressure, atmosphere and
+volcanism refinements remain durable specialist evidence.
+
+They may earn future additional Partial paths.
+
+They do not retroactively make the conservative represented paths Complete.
 
 ---
 
 # Architectural Result
 
-CODEX-02 did not replace the occurrence evaluator with a generic rules engine.
+CODEX-04 has so far expanded specialist Knowledge rather than rebuilding the
+occurrence architecture.
 
-It did not collapse stellar facts into planetary environment Knowledge.
+No generic biological rule scripting engine was introduced.
 
-It did not make Mission Control authoritative game truth.
+No foreign cognition was imported.
 
-It did not give a generative model ownership of occurrence truth.
+No generative model owns occurrence truth.
 
-It added complexity only where concrete capability and evidence earned it.
+Mission Control remains presentation/orchestration.
+
+Authoritative State and Knowledge remain upstream.
+
+Unknown remains distinct from impossible.
 
 Brain first.
 
@@ -287,77 +314,46 @@ Model last.
 
 # Exact Immediate Continuation Point
 
-CODEX-03 is complete.
-
-All five represented production occurrence shelves have completed
-provenance-aware reconciliation:
-
-- Bacterium: **13 / 13**;
-- Fungoida: **4 / 4**;
-- Osseus: **6 / 6**;
-- Stratum: **8 / 8**;
-- Tussock: **15 / 15**.
-
-All represented occurrence rules remain `Partial`.
-
-The final Tussock implementation checkpoint is:
-
-`62f1bb8 - feat: add sourced Capillum Rocky-Ice occurrence path`
-
-Final verified Tussock regression:
-
-**36 / 36 GREEN / GIG**
-
-Final verified Core regression:
-
-**939 / 939 GREEN / GIG**
-
-Forced test-project rebuild:
-
-**0 compiler warnings**
-
-Complete Windows solution:
-
-**GREEN / GIG**
+CODEX-04 remains active.
 
 The next engineering task is:
 
-**Begin CODEX-04 with a read-only entry reconciliation of the researched
-missing-species occurrence field against the current post-CODEX-03 production
-model.**
+**Perform a read-only current-source reconciliation of the Fonticulua genus,
+using Fonticulua Campestris as the provisional first implementation candidate
+only if the maintained specialist evidence still supports the existing audit
+shape.**
 
-CODEX-04 owns missing-species / missing-occurrence-path population.
+Why Fonticulua is the next candidate:
 
-Before adding catalogue production records:
+- the current audit already records multiple ordinary environment-shaped
+  occurrence rules;
+- Fonticulua Campestris is recorded as a strong baseline candidate;
+- its known shape fits existing atmosphere, body-class and gravity semantics;
+- it does not currently depend on unresolved stellar, nebula, exact-system or
+  parent-star-distance semantics;
+- selecting it is based on evidence quality and architectural fit, not genus
+  size alone.
 
-1. use the completed CODEX audit as the research/provenance source;
-2. inspect the current post-CODEX-03 occurrence catalogue and condition shapes;
-3. confirm the researched absent-species field still maps truthfully onto the
-   current evaluator;
-4. preserve every recorded source disagreement and Unknown boundary;
-5. identify the smallest defensible first genus/species population slice;
-6. keep new catalogue Knowledge data-oriented where the existing architecture
-   supports it;
-7. protect the first accepted population slice test-first;
-8. do not introduce another occurrence framework merely because CODEX-04 is
-   larger in catalogue breadth.
+Before changing production code:
 
-Important Tussock deferrals carried forward as research evidence include:
+1. verify HEAD and repository cleanliness;
+2. recheck current Canonn / DSN / maintained empirical Fonticulua evidence;
+3. reconcile the full Fonticulua shelf rather than trusting stale research
+   wording blindly;
+4. confirm the exact Campestris Codex identity and value from current
+   repository truth;
+5. confirm the supported Icy / Rocky-Ice and Argon baseline;
+6. distinguish source-backed baseline conditions from empirical numeric
+   refinements;
+7. preserve every disagreement as provenance;
+8. confirm no new evaluator primitive is required;
+9. only then choose the smallest test-first production slice.
 
-- Ventusa and Ignis temperature disagreement;
-- Catena's unresolved "Galactic Central regions" exclusion semantics;
-- Pennatis and Propagito `<195 K` source disagreement;
-- the provenance-sensitive Tussock 0.27-g boundary;
-- HMC/body-class observations not strong enough to justify broader automatic
-  production expansion;
-- Pennata, Albata, Caputus and Triticum regional/body leads not promoted merely
-  to exhaust the empirical dataset.
+Fonticulua Campestris is a provisional candidate.
+
+It is not pre-approved production truth.
 
 BSR-08 remains blocked.
-
-CODEX-03 completion removes represented-rule reconciliation as a blocker, but
-CODEX-04 must still remove enough missing-catalogue bias for comparative
-biological Judgement to be fair.
 
 Do not manufacture calibrated biological probability.
 

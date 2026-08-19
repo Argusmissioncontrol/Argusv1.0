@@ -26,16 +26,27 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`7e1ff32`
+`740de23`
 
-`feat: add sourced Cucumisis regional occurrence support`
+`feat: add sourced Cactoida Vermis occurrence rule`
+
+This is the latest completed production implementation checkpoint.
+
+The documentation-only Cactoida boundary closure follows it; its final Git hash
+must be verified from HEAD rather than embedded inside itself.
+
 Current working branch:
 
 `feature/explorer-open-loop-continuity`
 
 Core regression:
 
-**939 / 939 GREEN / GIG**
+**1047 / 1047 GREEN / GIG**
+
+Cactoida regression:
+
+**66 / 66 GREEN / GIG**
+
 Complete Windows solution build:
 
 **GREEN / GIG**
@@ -44,12 +55,35 @@ Current active engineering slice:
 
 **CODEX-04 - Missing Species / Occurrence Paths**
 
-CODEX-02 and CODEX-03 are complete.
+CODEX-01, CODEX-02 and CODEX-03 are complete.
 
-CODEX-03 completed provenance-aware reconciliation of all 46 represented
-production occurrence rules.
+CODEX-04 remains active.
 
-CODEX-04 now owns population of the researched missing-species occurrence field.
+Current original-Odyssey working coverage:
+
+- **55 / 90 represented**;
+- **35 / 90 still missing normal production occurrence records**.
+
+Accepted CODEX-04 population:
+
+- Aleoida: **4 / 5 represented / Partial**;
+- Cactoida: **5 / 5 represented / Partial**.
+
+Aleoida Spica remains deliberately deferred because its exact canonical
+excluded-region breadth is not yet defended.
+
+All five Cactoida species are represented, but every rule remains `Partial`.
+
+Therefore Cactoida representation does not imply Complete genus occurrence
+truth.
+
+No new occurrence evaluator primitive was introduced by the Cactoida slice.
+
+Exact next engineering action:
+
+**Perform a read-only current-source reconciliation of Fonticulua, treating
+Fonticulua Campestris only as the provisional first production candidate until
+maintained specialist evidence is rechecked.**
 
 BSR-08 remains blocked until occurrence coverage is sufficiently reconciled that
 comparative biological Judgement will not merely reward catalogue coverage.
@@ -1324,15 +1358,85 @@ normalized.
 
 Status:
 
-**ACTIVE NEXT SLICE**
+**ACTIVE / ALEOIDA + CACTOIDA POPULATION SLICES ACCEPTED / 35 ORIGINAL SPECIES REMAIN**
+
+Current production checkpoint:
+
+`740de23 - feat: add sourced Cactoida Vermis occurrence rule`
+
+Current working coverage of the original Odyssey audit field:
+
+    represented:
+        55 / 90
+
+    missing normal production occurrence records:
+        35 / 90
+
+The 90-species figure remains audit bookkeeping rather than an architectural
+constant.
+
+Accepted CODEX-04 work so far:
+
+Aleoida:
+
+- Arcus represented Partial;
+- Coronamus represented Partial;
+- Gravis represented Partial;
+- Laminiae represented Partial;
+- Spica deliberately deferred pending defensible excluded-region scope.
+
+Cactoida:
+
+- Lapis represented Partial;
+- Peperatis represented Partial;
+- Pullulanta represented Partial;
+- Cortexum represented Partial;
+- Vermis represented Partial;
+- complete Cactoida regression: **66 / 66 GREEN / GIG**;
+- complete Core regression: **1047 / 1047 GREEN / GIG**;
+- complete Windows solution: **GREEN / GIG**;
+- no new occurrence evaluator primitive required;
+- Cactoida genus Complete coverage remains false.
+
+Cactoida source disagreements remain explicit.
+
+Do not convert:
+
+    five species represented
+        ->
+    exhaustive Cactoida biological truth
+
+A failed Partial path remains unsupported / Indeterminate rather than proof of
+impossibility.
 
 Exact next action:
 
-**Perform a read-only CODEX-04 entry reconciliation of the researched absent
-species field against the current post-CODEX-03 occurrence model, then identify
-the smallest defensible first population slice.**
+**Perform a read-only current-source reconciliation of Fonticulua, with
+Fonticulua Campestris as the provisional first implementation candidate.**
 
-Populate the remaining provenance-backed occurrence field.
+The existing audit makes Campestris attractive because it records:
+
+- Icy / Rocky-Ice baseline body classes;
+- Argon atmosphere;
+- strong baseline agreement;
+- no stable regional restriction;
+- no stellar/spatial occurrence requirement;
+- existing evaluator-compatible gravity semantics.
+
+Those are research coordinates, not automatic implementation approval.
+
+Before production:
+
+1. recheck current Canonn, Deep Space Network and maintained empirical
+   Fonticulua evidence;
+2. reconcile the whole genus sufficiently to avoid choosing from stale source
+   wording;
+3. confirm repository species identity and value;
+4. distinguish baseline biological conditions from empirical numeric
+   refinements;
+5. preserve disagreement and Unknown;
+6. confirm no new evaluator primitive is genuinely required;
+7. implement the smallest accepted path test-first.
 
 Prefer clear data-oriented specialist Knowledge over species-specific procedural
 code where the existing architecture supports it.
@@ -1340,6 +1444,10 @@ code where the existing architecture supports it.
 Do not import another project's cognition or architecture.
 
 Respect source licences.
+
+BSR-08 remains blocked.
+
+Do not manufacture calibrated biological probability.
 
 ### CODEX-05 - Broad Prediction Regression
 
