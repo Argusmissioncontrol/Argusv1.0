@@ -214,6 +214,116 @@ internal static class CactoidaOccurrenceRules
                         ProvenanceNotes =
                             "Current Canonn and EDMC-BioScan align on Ammonia, Rocky/HMC, approximately 160-177 K and Scutum-Centaurus family occurrence. ARGUS maps that broad family to canonical Inner Scutum-Centaurus Arm (9) and Outer Scutum-Centaurus Arm (26), consistent with existing production precedent; Canonn additionally names Galactic Centre and Odin's Hold, so IDs 1 and 4 are included explicitly. The older DSN approximately-0.27-g ceiling is retained conservatively; current Canonn observations reach approximately 0.28 g while BioScan uses 0.276 g. That gravity disagreement is not normalized into an invented replacement threshold. Pressure extrema remain empirical refinements and are not promoted into universal eligibility conditions. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Cactoid_04",
+            SpeciesName:
+                "Cactoida Pullulanta",
+            Genus:
+                ExobiologyGenus.Cactoida,
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Canonn Research + EDMC-BioScan + Deep Space Network",
+            SourceVersionOrDate:
+                "Canonn/BioScan rechecked 2026-08-19; DSN baseline researched 2026-08-12",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative Cactoida Pullulanta path representing the cross-source Carbon Dioxide core, DSN 180-195 K baseline and bounded Perseus-family support. CarbonDioxideRich breadth, empirical upper-temperature extensions, gravity edge and pressure refinements remain explicit but unpromoted.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Current Canonn and BioScan align on the
+                        // Carbon Dioxide core.
+                        //
+                        // DSN also carries Carbon Dioxide-rich breadth.
+                        // That broader single-source atmosphere remains
+                        // visible in provenance but is not promoted into
+                        // this first conservative Partial path.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "CarbonDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body",
+                                "High metal content body"
+                            },
+
+                        // DSN supplies the conservative represented band.
+                        //
+                        // Canonn observations extend to 195.39 K.
+                        // BioScan represents an upper boundary of 197 K.
+                        //
+                        // Neither empirical edge is promoted into a new
+                        // universal boundary.
+
+                        SurfaceTemperatureK =
+                            new ExobiologyNumericConstraint(
+                                Minimum:
+                                    180.0,
+                                Maximum:
+                                    195.0),
+
+                        // Retain the conservative older DSN ceiling.
+                        //
+                        // Current Canonn reaches the 0.27-g edge while
+                        // BioScan uses 0.276 g.
+                        //
+                        // The disagreement is preserved, not averaged.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    false),
+
+                        // Current Canonn names the Perseus Arm and
+                        // explicitly includes Ryker's Hope and the
+                        // Galactic Centre.
+                        //
+                        // BioScan independently agrees on the Perseus
+                        // family direction.
+                        //
+                        // ARGUS therefore uses its existing bounded
+                        // canonical Perseus precedent only.
+
+                        GalacticRegionIds =
+                            new[]
+                            {
+                                1,   // Galactic Centre
+                                3,   // Ryker's Hope
+                                30   // Perseus Arm
+                            },
+
+                        ProvenanceSource =
+                            "Canonn Research + EDMC-BioScan + Deep Space Network",
+
+                        ProvenanceVersionOrDate =
+                            "Canonn/BioScan rechecked 2026-08-19; DSN baseline researched 2026-08-12",
+
+                        ProvenanceNotes =
+                            "Current Canonn and EDMC-BioScan align on the CarbonDioxide / Rocky-HMC / Perseus-family core. Deep Space Network supplies the conservative 180-195 K baseline and also reports CarbonDioxideRich breadth; CarbonDioxideRich is preserved as source evidence but is not promoted into this first cross-source Partial path. Canonn observes Pullulanta to approximately 195.39 K while BioScan uses 197 K; those upper-temperature extensions are not promoted into a replacement universal boundary. ARGUS represents only Galactic Centre (1), Ryker's Hope (3) and Perseus Arm (30). The conservative below-0.27-g boundary is retained while BioScan's 0.276 g and the current Canonn gravity edge remain explicit disagreement evidence. Empirical pressure refinements and observed no-volcanism characteristics are not promoted. Coverage remains Partial."
+                    }
                 })
     };
 
