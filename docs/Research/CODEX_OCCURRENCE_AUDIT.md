@@ -1985,16 +1985,7 @@ Tubus Conifer disposition is now complete.
 
 ### Conifer
 
-CODEX-04 focused source-sensitive disposition completed:
-
-    2026-08-19
-
-Incoming continuity checkpoint:
-
-    44390d6
-        docs: seal Tubus Sororibus production boundary
-
-Current production state before Conifer implementation:
+Current CODEX-04 production state:
 
     Tubus Cavas
         REPRESENTED / SpecialistReference / Partial
@@ -2006,118 +1997,58 @@ Current production state before Conifer implementation:
         REPRESENTED / SpecialistReference / Partial
 
     Tubus Conifer
-        ABSENT / APPROVED NEXT PRODUCTION SLICE
+        REPRESENTED / SpecialistReference / Partial
+        implementation commit a68fdec
 
-Current Tubus production coverage before Conifer implementation:
+Current Tubus production coverage:
 
-    3 / 5 represented
+    4 / 5 represented
 
-Current original-Odyssey working coverage before Conifer implementation:
+Current original-Odyssey working coverage:
 
     represented:
-        64 / 90
+        65 / 90
 
     missing normal production occurrence records:
-        26 / 90
+        25 / 90
 
-#### Repository identity
+Conifer production verification at implementation checkpoint:
+
+    a68fdec
+        feat: add sourced Tubus Conifer occurrence rule
+
+    Conifer:
+        21 / 21 GREEN
+
+    complete Tubus:
+        75 / 75 GREEN
+
+    Core:
+        1200 / 1200 GREEN
+
+    full serial solution rebuild:
+        GREEN
+
+    compiler warnings:
+        0
+
+#### Represented Conifer production Knowledge
+
+Species identity:
 
     $Codex_Ent_Tubus_01
-        Tubus Conifer
-        2,415,500 Cr
+    Tubus Conifer
+    2,415,500 Cr
 
-#### Current maintained specialist evidence
-
-Deep Space Network detailed Conifer evidence supports:
-
-    Rocky body
-        +
-    thin Carbon Dioxide atmosphere
-        +
-    temperature 160 - 190 K
-        +
-    maximum gravity 0.15 g
-
-Current Canonn species evidence supports:
-
-    Rocky body
-        +
-    Carbon Dioxide
-
-with current observed population approximately:
-
-    temperature:
-        150.96 - 196.10 K
-
-    gravity:
-        approximately 0.04 - 0.15 g
-
-    pressure:
-        empirical population only
-
-    volcanism:
-        No Volcanism in the current observed specialist population
-
-    regional preference:
-        Perseus Arm
-        including Ryker's Hope and Galactic Centre
-
-Current EDMC-BioScan maintains:
-
-    Rocky body
-        +
-    CarbonDioxide
-        +
-    temperature 160 - 197 K
-        +
-    maximum gravity approximately 0.153 g
-        +
-    empirical minimum pressure approximately 0.003 atm
-        +
-    no-volcanism refinement
-        +
-    perseus regional relationship
-
-ARGUS treats BioScan as specialist evidence.
-
-ARGUS does not import BioScan's foreign computation, region-family machinery or
-semantic ownership.
-
-#### Commander Frontier Warehouse
-
-The focused Conifer disposition searched:
-
-    105 Frontier journal files
-
-Results:
-
-    Conifer biological hits:
-        0
-
-    distinct Conifer body keys:
-        0
-
-    correlated exact-body planet scans:
-        0
-
-No Commander-owned Conifer field observation was found.
-
-Therefore Conifer does not earn:
-
-    FieldCorroborated
-
-Approved confidence remains:
+Confidence:
 
     SpecialistReference
 
-#### Approved production path
+Coverage:
 
-Conifer is approved for CODEX-04 production as:
-
-    SpecialistReference
     Partial
 
-One ConditionSet is approved:
+One ConditionSet is represented:
 
     Rocky body
         +
@@ -2143,170 +2074,98 @@ ARGUS canonical region meaning:
     30
         Perseus Arm
 
-The regional path is based on named maintained specialist evidence.
+#### Preserved source disagreement
 
-ARGUS does not import a foreign computational region-family expansion wholesale.
-
-#### Temperature disposition
-
-The maintained DSN detailed species interval:
+Deep Space Network supplies the conservative maintained Conifer interval:
 
     160 - 190 K
+    maximum gravity 0.15 g
 
-is approved as the conservative first Partial production interval.
+Current specialist evidence also contains empirical population edges including:
 
-Both boundaries are represented inclusively.
+    Canonn:
+        approximately 150.96 - 196.10 K
+        gravity reaching approximately 0.15 g
 
-Current Canonn contains observations below and above that range, including an
-empirical low near:
+    EDMC-BioScan:
+        160 - 197 K
+        maximum gravity approximately 0.153 g
+        empirical pressure refinement
+        no-volcanism refinement
 
-    150.96 K
+ARGUS does not average those values.
 
-and an upper population near:
+The production path preserves the conservative maintained specialist interval
+while retaining wider empirical values as provenance.
 
-    196.10 K
+Because coverage remains Partial, a known body outside the represented numeric
+range remains:
 
-Current BioScan uses:
-
-    160 - 197 K
-
-ARGUS does not average those numbers.
-
-ARGUS does not convert 150.96 K into a manufactured universal lower boundary.
-
-ARGUS does not replace the maintained 190-K conservative upper boundary with
-196.10 K or 197 K.
-
-Those empirical extensions remain provenance.
-
-Because coverage remains Partial:
-
-    temperature below 160 K
-        -> Indeterminate
-
-    temperature above 190 K
-        -> Indeterminate
+    Indeterminate
 
 not:
 
     biologically impossible
 
-#### Gravity disposition
-
-Deep Space Network states:
-
-    maximum gravity 0.15 g
-
-Current Canonn's observed Conifer population reaches approximately:
-
-    0.15 g
-
-Current BioScan uses approximately:
-
-    0.153 g
-
-ARGUS does not average or substitute those values.
-
-The conservative first Partial production path therefore represents:
-
-    maximum gravity 0.15 g inclusive
-
-Known values above 0.15 g remain Indeterminate under Partial coverage.
-
-#### Atmosphere breadth
-
-Detailed maintained Conifer species evidence across DSN, Canonn and BioScan
-supports:
-
-    Carbon Dioxide
-
-The broader Tubus genus table contains:
-
-    Carbon Dioxide rich
-
-That broader genus-level breadth is not sufficient to establish
-CarbonDioxideRich as Conifer species occurrence truth.
-
-Therefore the first Conifer production path does not promote:
-
-    CarbonDioxideRich
-
-#### Pressure and volcanism
-
-No pressure condition is promoted.
-
-Current pressure figures are empirical specialist population refinements.
-
-Deep Space Network does not independently establish a universal Conifer
-pressure threshold in the approved path.
-
-No mandatory no-volcanism condition is promoted.
-
-Current Canonn and BioScan describe no-volcanism Conifer populations.
-
-That agreement remains useful provenance.
-
-It is not promoted beyond what the maintained detailed DSN species condition
-independently establishes.
-
-#### Stellar-class semantics
-
-Tubus stellar-class relationships determine colour variants.
-
-They do not establish Conifer occurrence eligibility.
-
-No stellar-class occurrence condition is promoted.
-
 #### Explicit non-promotions
 
-Do not promote:
+Conifer production does not promote:
 
 - CarbonDioxideRich;
-- the Canonn approximately 150.96-K empirical low as universal law;
-- the Canonn approximately 196.10-K empirical high as universal law;
-- the BioScan 197-K upper temperature as replacement production law;
-- minimum empirical gravity;
+- the approximately 150.96-K empirical low as universal occurrence law;
+- the approximately 196.10-K empirical high as universal occurrence law;
+- the 197-K BioScan upper edge as replacement production truth;
+- empirical minimum gravity;
 - approximately 0.153 g as replacement universal gravity law;
-- pressure thresholds;
-- mandatory no-volcanism semantics;
-- any regional expansion outside bounded ARGUS IDs 1, 3 and 30;
+- empirical pressure thresholds;
+- mandatory no-volcanism;
+- region-family expansion outside bounded IDs 1, 3 and 30;
 - stellar-class occurrence semantics.
 
-#### Architecture result
+No Commander-owned Conifer biological observation was found during the focused
+Warehouse disposition.
 
-Existing ExobiologyOccurrenceConditionSet semantics already represent the
-approved Conifer path.
+Conifer therefore remains SpecialistReference rather than FieldCorroborated.
 
-Conifer earns:
+No new evaluator primitive was required.
 
-    one provenance-backed bounded occurrence ConditionSet
+Existing ConditionSet and GalacticRegion semantics own the represented path.
 
-It does not earn:
+#### Regression ownership cleanup
 
-    a Conifer-specific evaluator
-    a new occurrence framework
-    imported region-family semantics
-    a probability engine
+Adding Conifer legitimately expanded the represented Tubus shelf from:
 
-No new evaluator primitive is required.
+    3 species
 
-#### Production decision
+to:
 
-Tubus Conifer is:
+    4 species
 
-    APPROVED FOR TEST-FIRST PRODUCTION
+The dedicated Tubus catalogue coverage regression now owns exact represented
+shelf membership and count.
 
-but remains:
+A duplicated global Tubus shelf-count assertion embedded inside the Sororibus
+species test was removed during the Conifer implementation checkpoint.
 
-    ABSENT FROM PRODUCTION
+Sororibus still tests its own:
 
-until implementation and verification complete.
+    two separate occurrence paths
+    provenance
+    Partial coverage
+    genus-incomplete semantic
 
-Do not combine Conifer with:
+It no longer owns the global number of represented Tubus species.
 
-    Tubus Compagibus
+This prevents every later Tubus species from forcing an unrelated Sororibus
+species test to be renumbered.
 
-in the same production slice.
+Conifer production is complete for this CODEX-04 slice.
+
+Remaining unrepresented Tubus species:
+
+- Tubus Compagibus.
+
+Tubus Compagibus is not production-approved.
 
 ### Stellar-class evidence
 

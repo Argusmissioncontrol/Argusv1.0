@@ -26,17 +26,17 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`0b9885f`
+`a68fdec`
 
-`feat: add sourced Tubus Sororibus occurrence rule`
+`feat: add sourced Tubus Conifer occurrence rule`
 
-Current accepted continuity checkpoint before this Conifer disposition seal:
+Previous accepted continuity checkpoint:
 
-`44390d6`
+`cc712e9`
 
-`docs: seal Tubus Sororibus production boundary`
+`docs: approve Tubus Conifer production path`
 
-This Conifer disposition seal will establish its own docs-only Git checkpoint.
+This Conifer production seal will establish its own docs-only Git checkpoint.
 
 Current working branch:
 
@@ -44,11 +44,10 @@ Current working branch:
 
 Verified implementation boundary:
 
-- repaired Tubus coverage regression: **1 / 1 GREEN**;
-- Sororibus: **20 / 20 GREEN**;
-- complete Tubus: **54 / 54 GREEN**;
-- Core: **1179 / 1179 GREEN / GIG**;
-- full serial solution rebuild at the implementation boundary: **GREEN**;
+- Conifer: **21 / 21 GREEN**;
+- complete Tubus: **75 / 75 GREEN**;
+- Core: **1200 / 1200 GREEN / GIG**;
+- full serial solution rebuild: **GREEN**;
 - compiler warnings: **0**.
 
 Current active engineering slice:
@@ -61,37 +60,29 @@ CODEX-04 remains active.
 
 Current original-Odyssey working coverage:
 
-- **64 / 90 represented**;
-- **26 / 90 still missing normal production occurrence records**.
+- **65 / 90 represented**;
+- **25 / 90 still missing normal production occurrence records**.
 
-Accepted CODEX-04 production population before Conifer implementation:
+Accepted CODEX-04 production population:
 
 - Aleoida: **4 / 5 represented / Partial**;
 - Cactoida: **5 / 5 represented / Partial**;
 - Fonticulua: **6 / 6 represented / Partial**;
-- Tubus: **3 / 5 represented**.
+- Tubus: **4 / 5 represented**.
 
 Current Tubus production:
 
 - Cavas: represented / SpecialistReference / Partial;
 - Rosarium: represented / FieldCorroborated / Partial;
 - Sororibus: represented / SpecialistReference / Partial;
-- Conifer: absent / **approved for test-first production**;
-- Compagibus: absent / unapproved.
+- Conifer: represented / SpecialistReference / Partial;
+- Compagibus: absent / disposition next / not production-approved.
 
-Approved Conifer identity:
+Conifer production checkpoint:
 
-`$Codex_Ent_Tubus_01 / Tubus Conifer / 2,415,500 Cr`
+`a68fdec`
 
-Approved confidence:
-
-**SpecialistReference**
-
-Approved coverage:
-
-**Partial**
-
-Approved path:
+Represented Conifer path:
 
     Rocky
         +
@@ -103,39 +94,39 @@ Approved path:
         +
     GalacticRegionIds [1,3,30]
 
-Canonical region mapping:
+Empirical temperature, gravity, pressure and no-volcanism refinements remain
+provenance rather than replacement universal law.
 
-    1
-        Galactic Centre
+No Commander-owned Conifer field evidence was found.
 
-    3
-        Ryker's Hope
+Conifer therefore remains SpecialistReference.
 
-    30
-        Perseus Arm
+Test ownership cleanup completed during Conifer implementation:
 
-No Commander-owned Conifer field observation was found in the focused
-105-journal Warehouse search.
-
-Do not use FieldCorroborated.
-
-Do not promote:
-
-- CarbonDioxideRich;
-- empirical 150.96-K lower-temperature evidence;
-- empirical 196.10 / 197-K upper-temperature evidence;
-- approximately 0.153-g replacement gravity semantics;
-- pressure conditions;
-- mandatory no-volcanism;
-- foreign region-family expansion;
-- stellar occurrence conditions.
+- the dedicated Tubus coverage regression owns exact represented shelf count;
+- the Sororibus species test no longer owns a duplicate global shelf count.
 
 Exact next engineering action:
 
-**Implement Tubus Conifer as the fourth Tubus CODEX-04 production slice,
-test-first.**
+**Perform a focused read-only source-sensitive Tubus Compagibus disposition.**
 
-Do not combine Compagibus with Conifer.
+Compagibus is not production-approved yet.
+
+Maintained reconciliation currently points toward:
+
+    Rocky
+        +
+    Carbon Dioxide
+        +
+    Sagittarius-Carina-family support
+
+with bounded ARGUS region candidate:
+
+    [1,4,21]
+
+but current sources must be re-fetched and reconciled before implementation.
+
+Do not implement Compagibus until the disposition establishes a defended path.
 
 BSR-08 remains blocked until occurrence coverage is sufficiently reconciled
 that comparative biological Judgement will not merely reward catalogue
@@ -1411,27 +1402,40 @@ normalized.
 
 Status:
 
-**ACTIVE / TUBUS 3 OF 5 REPRESENTED / CONIFER APPROVED / PRODUCTION NEXT**
+**ACTIVE / TUBUS 4 OF 5 REPRESENTED / COMPAGIBUS DISPOSITION NEXT**
 
 Current production implementation checkpoint:
 
-`0b9885f - feat: add sourced Tubus Sororibus occurrence rule`
+`a68fdec - feat: add sourced Tubus Conifer occurrence rule`
 
-Incoming continuity checkpoint before Conifer disposition seal:
+Previous Conifer disposition checkpoint:
 
-`44390d6 - docs: seal Tubus Sororibus production boundary`
+`cc712e9 - docs: approve Tubus Conifer production path`
 
-Verified current Core boundary:
+Verified implementation boundary:
 
-**1179 / 1179 GREEN / GIG**
+    Conifer:
+        21 / 21 GREEN
+
+    complete Tubus:
+        75 / 75 GREEN
+
+    Core:
+        1200 / 1200 GREEN / GIG
+
+    full serial solution rebuild:
+        GREEN
+
+    compiler warnings:
+        0
 
 Current working coverage of the original Odyssey audit field:
 
     represented:
-        64 / 90
+        65 / 90
 
     missing normal production occurrence records:
-        26 / 90
+        25 / 90
 
 The 90-species figure remains audit bookkeeping rather than an architectural
 constant.
@@ -1463,88 +1467,12 @@ Tubus:
 - Cavas represented / SpecialistReference / Partial;
 - Rosarium represented / FieldCorroborated / Partial;
 - Sororibus represented / SpecialistReference / Partial;
-- Conifer absent / approved for test-first production;
-- Compagibus absent / unapproved;
-- **3 / 5 represented before Conifer implementation**;
+- Conifer represented / SpecialistReference / Partial;
+- Compagibus absent / disposition next / not production-approved;
+- **4 / 5 represented**;
 - genus Complete coverage remains false.
 
-Conifer focused source disposition:
-
-Repository identity:
-
-    $Codex_Ent_Tubus_01
-    Tubus Conifer
-    2,415,500 Cr
-
-Maintained detailed source core:
-
-    Rocky
-        +
-    Carbon Dioxide
-        +
-    positive Perseus-family regional support
-
-Deep Space Network:
-
-    temperature:
-        160 - 190 K
-
-    maximum gravity:
-        0.15 g
-
-Current Canonn population:
-
-    temperature:
-        approximately 150.96 - 196.10 K
-
-    gravity:
-        approximately 0.04 - 0.15 g
-
-    region:
-        Perseus Arm
-        including Ryker's Hope and Galactic Centre
-
-Current BioScan:
-
-    temperature:
-        160 - 197 K
-
-    maximum gravity:
-        approximately 0.153 g
-
-    empirical minimum pressure:
-        approximately 0.003 atm
-
-    volcanism:
-        None refinement
-
-    region:
-        perseus
-
-Those empirical refinements remain provenance.
-
-ARGUS does not import BioScan semantic ownership or foreign region-family
-computation.
-
-Focused Commander Warehouse search:
-
-    journals searched:
-        105
-
-    Conifer biological hits:
-        0
-
-    exact-body correlations:
-        0
-
-Therefore Conifer remains:
-
-    SpecialistReference
-    Partial
-
-and does not earn FieldCorroborated.
-
-Approved production path:
+Conifer production semantics:
 
     Rocky body
         +
@@ -1554,12 +1482,9 @@ Approved production path:
         +
     maximum gravity 0.15 g inclusive
         +
-    GalacticRegionIds:
-        1
-        3
-        30
+    GalacticRegionIds [1,3,30]
 
-ARGUS canonical mapping:
+Current canonical meaning:
 
     1
         Galactic Centre
@@ -1570,53 +1495,74 @@ ARGUS canonical mapping:
     30
         Perseus Arm
 
-Do not promote:
+Empirical approximately 150.96-K, approximately 196.10-K, 197-K and
+approximately-0.153-g values remain provenance.
 
-- CarbonDioxideRich;
-- Canonn's approximately 150.96-K empirical minimum;
-- Canonn's approximately 196.10-K empirical maximum;
-- BioScan's 197-K upper temperature;
-- approximately 0.153-g replacement gravity semantics;
-- empirical pressure conditions;
-- mandatory no-volcanism;
-- any region-family expansion outside IDs 1, 3 and 30;
-- stellar colour-variant semantics.
+CarbonDioxideRich, pressure, mandatory no-volcanism and stellar occurrence
+semantics remain unpromoted.
 
-Known nonmatching cases remain Indeterminate under Partial coverage.
+No new occurrence evaluator primitive was required.
 
-No new occurrence evaluator primitive is required.
+The dedicated Tubus coverage regression now owns exact shelf-count semantics.
 
-Existing ConditionSets already own the required Conifer semantics.
+The duplicated global Tubus count previously embedded in the Sororibus species
+test was removed.
 
-Exact next action:
+Next accepted CODEX-04 investigation:
 
-**Implement Tubus Conifer test-first in the existing Tubus occurrence shelf.**
+**Tubus Compagibus source-sensitive disposition.**
 
-The production operation must:
+Maintained source-reconciliation core before fresh disposition:
 
-- leave Cavas unchanged;
-- leave Rosarium unchanged;
-- leave Sororibus unchanged;
-- add exactly one Conifer rule with one ConditionSet;
-- represent Rocky + CarbonDioxide;
-- represent 160 - 190 K inclusively;
-- represent maximum 0.15 g inclusively;
-- represent bounded GalacticRegion IDs 1, 3 and 30;
-- preserve empirical temperature/gravity/pressure/volcanism edges as provenance;
-- verify CarbonDioxideRich is not silently invented;
-- verify unrelated regions remain Indeterminate;
-- keep Tubus genus coverage Partial;
-- run focused, Tubus, Core and full-solution verification;
-- require zero compiler warnings;
-- inspect legitimate stale catalogue regressions before repair;
-- stage explicitly and narrowly;
-- seal a hard Conifer implementation checkpoint.
+    Rocky
+        +
+    Carbon Dioxide
+        +
+    Sagittarius-Carina-family support
 
-Do not combine Conifer and Compagibus into one production commit.
+Maintained bounded ARGUS region candidate:
 
-Respect source licences.
+    1
+        Galactic Centre
 
-Do not import another project's cognition or semantic ownership.
+    4
+        Odin's Hold
+
+    21
+        Sagittarius-Carina Arm
+
+Maintained numeric disagreement:
+
+    Deep Space Network:
+        160 - 190 K
+        maximum gravity 0.15 g
+
+    maintained Canonn reconciliation:
+        observed approximately 150.96 - 196.74 K
+        gravity reaching approximately 0.16 g
+
+    maintained BioScan reconciliation:
+        160 - 197 K
+        maximum gravity approximately 0.153 g
+
+Fresh disposition must verify current sources before approving production.
+
+Do not average numeric disagreement.
+
+Do not infer a universal 150.96-K lower boundary from empirical observations.
+
+Do not promote approximately 0.153 g or 0.16 g merely because specialist
+population data reaches those values.
+
+Do not promote CarbonDioxideRich without species-level support.
+
+Do not invent a regional expansion outside defended named specialist evidence.
+
+Do not import foreign region-family computation.
+
+Do not promote stellar colour-variant Knowledge into occurrence truth.
+
+Do not implement Compagibus until the disposition explicitly approves it.
 
 BSR-08 remains blocked.
 
