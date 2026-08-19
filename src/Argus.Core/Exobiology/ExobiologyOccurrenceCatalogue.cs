@@ -124,6 +124,8 @@ public static class ExobiologyOccurrenceCatalogue
 
 
 
+        .. TubusOccurrenceRules.All,
+
         .. TussockOccurrenceRules.All
     ];
 
