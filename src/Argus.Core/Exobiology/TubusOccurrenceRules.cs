@@ -20,6 +20,175 @@ internal static class TubusOccurrenceRules
     {
         new ExobiologyOccurrenceRule(
             SpeciesId:
+                "$Codex_Ent_Tubus_01",
+            SpeciesName:
+                "Tubus Conifer",
+            Genus:
+                ExobiologyGenus.Tubus,
+
+            // Explicit ConditionSets own matching for this species.
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan + Canonn Bioforge",
+            SourceVersionOrDate:
+                "focused source-sensitive disposition 2026-08-19",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative Tubus Conifer Rocky / CarbonDioxide / 160-190-K / maximum-0.15-g / bounded-Perseus Partial occurrence Knowledge. Current empirical temperature, gravity, pressure and no-volcanism refinements remain provenance rather than replacement universal occurrence truth.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Maintained detailed DSN evidence, current Canonn
+                        // species evidence and current BioScan independently
+                        // support:
+                        //
+                        //     Rocky body
+                        //         +
+                        //     Carbon Dioxide
+                        //
+                        // DSN genus-level material also carries broader
+                        // Carbon Dioxide-rich breadth.
+                        //
+                        // That genus-level breadth is not promoted into this
+                        // first Conifer species path.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "CarbonDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body"
+                            },
+
+                        // Deep Space Network supplies the conservative
+                        // maintained species interval:
+                        //
+                        //     160 - 190 K
+                        //
+                        // Current Canonn observations include an empirical
+                        // population approximately 150.96 - 196.10 K.
+                        //
+                        // Current BioScan uses 160 - 197 K.
+                        //
+                        // ARGUS does not average those numbers and does not
+                        // manufacture 150.96 K, 196.10 K or 197 K into a
+                        // replacement universal biological boundary.
+                        //
+                        // The maintained DSN interval is represented with
+                        // both boundaries inclusive.
+                        //
+                        // Coverage remains Partial, so known observations
+                        // outside this range remain Indeterminate rather than
+                        // biologically impossible.
+
+                        SurfaceTemperatureK =
+                            new ExobiologyNumericConstraint(
+                                Minimum:
+                                    160.0,
+                                MinimumInclusive:
+                                    true,
+                                Maximum:
+                                    190.0,
+                                MaximumInclusive:
+                                    true),
+
+                        // Deep Space Network states a maximum gravity of
+                        // 0.15 g.
+                        //
+                        // Current Canonn observations reach approximately
+                        // that edge.
+                        //
+                        // Current BioScan uses approximately 0.153 g and
+                        // current empirical populations can extend slightly
+                        // beyond the conservative specialist boundary.
+                        //
+                        // ARGUS does not average or substitute those values.
+                        //
+                        // The first Partial path therefore retains an
+                        // inclusive 0.15-g maximum.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.15,
+                                MaximumInclusive:
+                                    true),
+
+                        // Current Canonn and current BioScan independently
+                        // support a Perseus-family relationship.
+                        //
+                        // Canonn explicitly names:
+                        //
+                        //     Perseus Arm
+                        //     Ryker's Hope
+                        //     Galactic Centre
+                        //
+                        // ARGUS maps those named relationships through its
+                        // own bounded canonical GalacticRegion semantics:
+                        //
+                        //     1   Galactic Centre
+                        //     3   Ryker's Hope
+                        //     30  Perseus Arm
+                        //
+                        // ARGUS does not import BioScan's foreign region-
+                        // family computation wholesale.
+
+                        GalacticRegionIds =
+                            new[]
+                            {
+                                1,
+                                3,
+                                30
+                            },
+
+                        // No SurfacePressurePa:
+                        //
+                        // Current Canonn/BioScan pressure values are
+                        // empirical population refinements and are not
+                        // promoted into universal occurrence law.
+                        //
+                        // No VolcanismRequirement:
+                        //
+                        // Current Canonn and BioScan contain no-volcanism
+                        // Conifer evidence, but the maintained detailed DSN
+                        // species condition does not independently establish
+                        // mandatory no-volcanism occurrence semantics.
+                        //
+                        // No stellar occurrence condition:
+                        //
+                        // Tubus stellar-class relationships determine colour
+                        // variants, not occurrence eligibility.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan + Canonn Bioforge",
+
+                        ProvenanceVersionOrDate =
+                            "focused source-sensitive disposition 2026-08-19",
+
+                        ProvenanceNotes =
+                            "Maintained Deep Space Network detailed Conifer evidence supports Rocky body / Carbon Dioxide / 160-190 K / maximum 0.15 g. Current Canonn independently supports Rocky / Carbon Dioxide with a Perseus-family preference explicitly including Ryker's Hope and Galactic Centre; its observed population includes approximately 150.96-196.10 K and reaches approximately 0.15 g. Current EDMC-BioScan uses Rocky / CarbonDioxide / 160-197 K / approximately 0.153 g, empirical minimum pressure near 0.003 atm, no-volcanism refinement and a perseus relationship. Current Bioforge aggregate population evidence further corroborates the environmental core but does not establish universal extrema. ARGUS represents bounded canonical GalacticRegion IDs 1, 3 and 30. CarbonDioxideRich, 150.96 K, 196.10 K, 197 K, approximately 0.153 g, pressure and mandatory no-volcanism are preserved as source-sensitive evidence and not promoted into replacement universal law. The focused Commander Frontier Warehouse search across 105 journals found no Conifer biological observation, so FieldCorroborated is not earned. Coverage remains Partial."
+                    }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
                 "$Codex_Ent_Tubus_03",
             SpeciesName:
                 "Tubus Cavas",

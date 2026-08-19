@@ -471,7 +471,7 @@ public sealed class TubusRosariumOccurrenceRulesTests
 
 
     [Fact]
-    public void TubusCoverage_RemainsPartial_WithThreeSpeciesRepresented()
+    public void TubusCoverage_RemainsPartial_WithFourSpeciesRepresented()
     {
         ExobiologyOccurrenceRule[] rules =
             ExobiologyOccurrenceCatalogue.All
@@ -487,13 +487,14 @@ public sealed class TubusRosariumOccurrenceRulesTests
 
 
         Assert.Equal(
-            3,
+            4,
             rules.Length);
 
         Assert.Equal(
             new[]
             {
                 "Tubus Cavas",
+                "Tubus Conifer",
                 "Tubus Rosarium",
                 "Tubus Sororibus"
             },

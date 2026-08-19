@@ -200,19 +200,6 @@ public sealed class TubusSororibusOccurrenceRulesTests
             value.BaseValue);
 
 
-        ExobiologyOccurrenceRule[] tubusRules =
-            ExobiologyOccurrenceCatalogue.All
-                .Where(
-                    candidate =>
-                        candidate.Genus ==
-                        ExobiologyGenus.Tubus)
-                .ToArray();
-
-
-        Assert.Equal(
-            3,
-            tubusRules.Length);
-
         Assert.False(
             ExobiologyOccurrenceCatalogue.IsGenusCoverageComplete(
                 ExobiologyGenus.Tubus));
