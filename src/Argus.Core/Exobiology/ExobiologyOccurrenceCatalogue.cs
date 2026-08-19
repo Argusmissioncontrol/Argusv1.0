@@ -116,6 +116,8 @@ public static class ExobiologyOccurrenceCatalogue
 
         .. FonticuluaOccurrenceRules.All,
 
+        .. FrutexaOccurrenceRules.All,
+
         .. FungoidaOccurrenceRules.All,
 
         .. OsseusOccurrenceRules.All,
