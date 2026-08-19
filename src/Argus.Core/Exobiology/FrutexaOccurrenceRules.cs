@@ -179,6 +179,158 @@ internal static class FrutexaOccurrenceRules
                         ProvenanceNotes =
                             "Deep Space Network supplies the conservative Rocky / CarbonDioxide / temperature-below-195-K / maximum-0.27-g Frutexa Acus baseline. Current Canonn population observations extend approximately 56.47-196.74 K and to approximately 0.24 g, while current EDMC-BioScan represents approximately 146-197 K and maximum approximately 0.237 g with empirical pressure/no-volcanism refinements. Those extrema are not promoted into replacement universal law. Current Canonn regional wording is explicitly tentative between Orion-Cygnus and perhaps Sagittarius-Carina and names Odin's Hold / Galactic Centre; BioScan's Orion-Cygnus family remains foreign predictor semantics and is not promoted. Commander Frontier journals directly corroborate Frutexa Acus on HIP 60247 8 a, SystemAddress 182309701995 BodyID 13, Rocky / CarbonDioxide / 178.259674 K / approximately 0.049504877 g, and Wregoe QH-G c25-8 1 a, SystemAddress 2283211657946 BodyID 9, Rocky / CarbonDioxide / 162.598724 K / approximately 0.094282043 g. Both exact-body observations are in canonical region 18 / Inner Orion Spur, proving compatibility there but not a universal regional requirement. CarbonDioxideRich, empirical temperature minima/maxima, empirical gravity ceilings, pressure, mandatory no-volcanism and regional restrictions are not promoted. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Shrubs_07",
+            SpeciesName:
+                "Frutexa Collum",
+            Genus:
+                ExobiologyGenus.Frutexa,
+
+            // Explicit ConditionSets own matching for this shelf.
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "current sources reconciled 2026-08-19; BioScan frutexa.py 05ebd72 / 2025-02-22",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative specialist Frutexa Collum Rocky / SulphurDioxide / maximum-0.27-g Partial path. Current Canonn and EDMC-BioScan HMC observations plus empirical temperature, gravity, pressure and volcanism refinements remain explicit provenance and are not promoted into replacement universal occurrence law.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Deep Space Network detailed Collum material
+                        // supplies the maintained species-level baseline:
+                        //
+                        //     thin Sulphur dioxide atmosphere
+                        //         +
+                        //     Rocky body
+                        //         +
+                        //     maximum gravity 0.27 g
+                        //
+                        // Current Canonn and EDMC-BioScan independently
+                        // corroborate Rocky / SulphurDioxide compatibility.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "SulphurDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body"
+                            },
+
+                        // DSN states:
+                        //
+                        //     Maximum gravity: 0.27
+                        //
+                        // The maintained wording is a maximum rather than
+                        // "below 0.27", so ARGUS represents the boundary
+                        // inclusively.
+                        //
+                        // Current Canonn observations extend to
+                        // approximately 0.28 g.
+                        //
+                        // Current EDMC-BioScan uses approximately 0.276 g.
+                        //
+                        // Those empirical extensions are retained as
+                        // provenance rather than averaged into invented
+                        // replacement biological law.
+                        //
+                        // Coverage remains Partial. A known body above the
+                        // represented maximum therefore remains
+                        // Indeterminate rather than biologically impossible.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    true),
+
+                        // No SurfaceTemperatureK:
+                        //
+                        // DSN does not establish a universal Collum
+                        // temperature boundary.
+                        //
+                        // Current Canonn's observed population spans
+                        // approximately 132.00-210.31 K.
+                        //
+                        // Current BioScan's Rocky empirical path uses
+                        // approximately 132-215 K.
+                        //
+                        // Those observations remain provenance.
+
+                        // No SurfacePressurePa:
+                        //
+                        // Current Canonn/BioScan pressure values are
+                        // empirical population refinements rather than a
+                        // maintained universal species requirement.
+
+                        // No VolcanismRequirement:
+                        //
+                        // Current Canonn reports Insignificant volcanism,
+                        // while the narrow BioScan HMC empirical path uses
+                        // no volcanism.
+                        //
+                        // Those observations prove compatibility; they do
+                        // not establish mandatory universal absence of
+                        // volcanism.
+
+                        // No GalacticRegionIds / ExcludedGalacticRegionIds:
+                        //
+                        // Current Canonn explicitly reports no Galactic Arm
+                        // preference and no source-backed region restriction
+                        // is earned by this slice.
+
+                        // High Metal Content is deliberately not present in
+                        // PlanetClasses.
+                        //
+                        // Current Canonn reports approximately 90% Rocky and
+                        // 10% High Metal Content Collum observations.
+                        //
+                        // Current BioScan also contains a separately shaped
+                        // HMC empirical path around 132-135 K and
+                        // approximately 0.265-0.276 g, with an empirical
+                        // pressure ceiling and no-volcanism observation.
+                        //
+                        // That is real evidence of HMC compatibility.
+                        //
+                        // It does not yet provide a sufficiently defended
+                        // broad HMC universal occurrence path, and ARGUS does
+                        // not promote the narrow empirical envelope merely to
+                        // increase catalogue coverage.
+                        //
+                        // Because this rule remains Partial, HMC nonmatches
+                        // remain Indeterminate rather than Impossible.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "current sources reconciled 2026-08-19; BioScan frutexa.py 05ebd72 / 2025-02-22",
+
+                        ProvenanceNotes =
+                            "Deep Space Network supplies the conservative Rocky / SulphurDioxide / maximum-0.27-g Collum baseline. Current Canonn reports approximately 90% Rocky and 10% High Metal Content, Sulphur Dioxide, Insignificant volcanism, approximately 132.00-210.31 K, approximately 0.04-0.28 g and empirical pressure observations, with no Galactic Arm preference. Current EDMC-BioScan represents a Rocky empirical path around 132-215 K and approximately 0.04-0.276 g plus a separately shaped High Metal Content empirical path around 132-135 K and approximately 0.265-0.276 g with empirical pressure/no-volcanism refinements. High Metal Content, empirical temperature bounds, empirical pressure, empirical minimum gravity, the approximately 0.276/0.28 g extensions and mandatory no-volcanism are not promoted into the conservative production path. HMC compatibility is preserved as provenance and is not treated as impossible. Coverage remains Partial."
+                    }
                 })
     };
 

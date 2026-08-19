@@ -171,17 +171,6 @@ public sealed class FrutexaAcusOccurrenceRulesTests
             value.BaseValue);
 
 
-        ExobiologyOccurrenceRule[] frutexaRules =
-            ExobiologyOccurrenceCatalogue.All
-                .Where(
-                    candidate =>
-                        candidate.Genus ==
-                        ExobiologyGenus.Frutexa)
-                .ToArray();
-
-
-        Assert.Single(
-            frutexaRules);
 
         Assert.False(
             ExobiologyOccurrenceCatalogue.IsGenusCoverageComplete(
