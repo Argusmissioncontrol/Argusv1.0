@@ -415,6 +415,106 @@ internal static class FonticuluaOccurrenceRules
                         ProvenanceNotes =
                             "Current maintained evidence supports Fonticulua Digitos with Methane on Icy and Rocky ice body classes. Deep Space Network additionally supports MethaneRich; current Canonn and BioScan use Methane at species level, so MethaneRich remains source-sensitive breadth and is not promoted. DSN supplies the broad specialist below-0.27-g ceiling. Current Canonn observations cluster around 0.03-0.06 g while BioScan represents approximately 0.025-0.07 g. Current Canonn observations span approximately 82.71-108.60 K and BioScan uses 83-109 K. These narrower empirical temperature, gravity and pressure refinements are not promoted into replacement universal eligibility law. No mandatory volcanism, region, stellar or spatial restriction is currently represented. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Fonticulus_03",
+            SpeciesName:
+                "Fonticulua Upupam",
+            Genus:
+                ExobiologyGenus.Fonticulua,
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked and conflict autopsied 2026-08-19",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative Fonticulua Upupam ArgonRich / Icy-Rocky-Ice Partial path. DSN and BioScan independently support ArgonRich and Canonn descriptive prose agrees, while Canonn's structured atmosphere field says plain Argon. ARGUS preserves that internal Canonn conflict and does not promote plain Argon.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // DSN and current BioScan independently support
+                        // ArgonRich.
+                        //
+                        // Current Canonn descriptive prose also says
+                        // argon-rich, while its structured atmosphere field
+                        // says plain Argon.
+                        //
+                        // ARGUS does not collapse those tokens into synonyms
+                        // and does not manufacture a plain-Argon path merely
+                        // to make the source internally consistent.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "ArgonRich"
+                            },
+
+                        // DSN, current BioScan and current Canonn population
+                        // evidence all support both Icy and Rocky-Ice body
+                        // classes.
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Icy body",
+                                "Rocky ice body"
+                            },
+
+                        // Preserve the established conservative specialist
+                        // convention: strictly below 0.27 g.
+                        //
+                        // Current Canonn observations reach approximately
+                        // 0.28 g while BioScan uses approximately
+                        // 0.209-0.276 g.
+                        //
+                        // Those empirical edges remain provenance rather
+                        // than being averaged into replacement biological
+                        // law.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    false),
+
+                        // No SurfaceTemperatureK:
+                        //
+                        // Current Canonn observations span approximately
+                        // 60.76-123.13 K and BioScan uses 61-125 K.
+                        //
+                        // BioScan's approximately 0.0175-atm minimum
+                        // pressure and empirical minimum gravity are also
+                        // refinement evidence.
+                        //
+                        // No mandatory volcanism, region, stellar or
+                        // spatial requirement is represented.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "DSN baseline researched 2026-08-12; Canonn/BioScan rechecked and conflict autopsied 2026-08-19",
+
+                        ProvenanceNotes =
+                            "Deep Space Network and current EDMC-BioScan independently support Fonticulua Upupam in ArgonRich atmosphere on Icy and Rocky ice body classes. Current Canonn descriptive prose also says argon-rich, but its structured atmosphere field says plain Argon. ARGUS preserves that internal Canonn conflict: plain Argon is not promoted and Argon/ArgonRich are not treated as synonyms. DSN supplies the conservative below-0.27-g specialist ceiling. Current Canonn observations span approximately 60.76-123.13 K and 0.21-0.28 g. BioScan represents approximately 61-125 K, 0.209-0.276 g and a minimum pressure around 0.0175 atm. Those empirical temperature, gravity and pressure refinements are not promoted into replacement universal eligibility law. No mandatory volcanism, galactic-region, stellar or spatial restriction is represented. Coverage remains Partial."
+                    }
                 })
     };
 
