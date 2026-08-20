@@ -30,13 +30,13 @@ Current accepted implementation checkpoint:
 
 `feat: add sourced Frutexa Collum occurrence rule`
 
-Current continuity checkpoint entering the next operation:
+Current continuity checkpoint entering production preparation:
 
-`c2fed0d`
+`5ed50d5`
 
-`docs: seal Frutexa Collum production boundary`
+`docs: select Frutexa Sponsae for focused disposition`
 
-This Sponsae selection seal will establish the next docs-only continuity
+This Sponsae approval seal will establish the next docs-only continuity
 checkpoint.
 
 Verified engineering boundary:
@@ -47,47 +47,50 @@ Verified engineering boundary:
 - Frutexa: **2 / 7 represented**;
 - Frutexa Complete coverage: **FALSE**.
 
-The remaining-Frutexa read-only selection operation is complete.
+Focused Sponsae disposition:
 
-Selection result:
+**COMPLETE / APPROVED FOR TEST-FIRST PRODUCTION**
 
-**FRUTEXA SPONSAE SELECTED FOR FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED**
+Approved confidence:
 
-Selection ranking:
+**SpecialistReference**
 
-1. Sponsae;
-2. Metallicum;
-3. Flammasis;
-4. Fera.
+Approved coverage:
 
-Flabellum remains deferred.
+**Partial**
 
-No active selection candidate had Commander Warehouse field corroboration.
-
-Sponsae strongest maintained baseline:
+Approved future production path:
 
     Rocky
         +
     Water
         +
-    maximum gravity 0.27 g
+    gravity <= 0.27 g
 
-Current BioScan's approximately 0.056 g ceiling and None/water volcanism split
-remain empirical refinement evidence.
+The 0.27-g maximum is inclusive.
 
-Current Canonn reports `Insignificant` volcanism and no galactic-arm
-preference.
+Do not promote:
 
-The focused disposition must reconcile that current wording with the frozen
-historical audit wording rather than silently rewriting either source.
+- minimum gravity 0.04 g;
+- BioScan maximum gravity 0.056 g;
+- Canonn observed maximum gravity approximately 0.06 g;
+- temperature;
+- pressure;
+- mandatory no-volcanism;
+- mandatory water volcanism;
+- regional conditions;
+- stellar occurrence truth.
+
+Commander Warehouse provides no Sponsae field corroboration.
+
+No new evaluator primitive is required.
 
 Exact next engineering action:
 
-**Perform a read-only focused Frutexa Sponsae current-source disposition.**
+**Implement Frutexa Sponsae test-first.**
 
-Do not implement Sponsae during the focused disposition.
-
-Do not mark Sponsae production-approved before that evidence review.
+The production slice must update the dedicated Frutexa coverage regression
+while keeping Frutexa Complete coverage false.
 
 Do not begin BSR-08.
 
@@ -1361,15 +1364,15 @@ normalized.
 
 Status:
 
-**ACTIVE / 68 OF 90 REPRESENTED / 22 MISSING / FRUTEXA SPONSAE FOCUSED DISPOSITION NEXT**
+**ACTIVE / 68 OF 90 REPRESENTED / 22 MISSING / FRUTEXA SPONSAE PRODUCTION NEXT**
 
 Current hard implementation checkpoint:
 
 `2c5c4ad - feat: add sourced Frutexa Collum occurrence rule`
 
-Continuity checkpoint entering this selected operation:
+Current continuity checkpoint entering production preparation:
 
-`c2fed0d - docs: seal Frutexa Collum production boundary`
+`5ed50d5 - docs: select Frutexa Sponsae for focused disposition`
 
 Verified engineering boundary:
 
@@ -1400,43 +1403,11 @@ Collum:
     SpecialistReference
     Partial
 
-#### Remaining-Frutexa selection
-
-Status:
-
-**COMPLETE / SPONSAE SELECTED / NO PRODUCTION APPROVAL**
-
-Candidates compared:
-
-    Fera
-    Flammasis
-    Metallicum
-    Sponsae
-
-Ranking:
-
-    1. Sponsae
-    2. Metallicum
-    3. Flammasis
-    4. Fera
-
-Flabellum remains deferred because exact excluded-region scope is unresolved.
-
-Commander Warehouse:
-
-    105 journals searched
-    0 exact Sponsae body keys
-    0 exact Metallicum body keys
-    0 exact Flammasis body keys
-    0 exact Fera body keys
-
-No active candidate earns FieldCorroborated confidence from this pass.
-
 #### Sponsae
 
 Status:
 
-**SELECTED FOR FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED**
+**APPROVED FOR TEST-FIRST PRODUCTION**
 
 Identity:
 
@@ -1444,66 +1415,121 @@ Identity:
     Frutexa Sponsae
     5,988,000 Cr
 
-Strongest maintained species-level baseline:
+Approved confidence:
+
+    SpecialistReference
+
+Approved coverage:
+
+    Partial
+
+Approved single conservative production path:
 
     Rocky
         +
     Water
         +
-    maximum gravity 0.27 g
+    gravity <= 0.27 g
 
-Current Canonn corroborates:
+Maximum gravity:
 
-    Rocky
-    Water
-    no galactic-arm preference
+    0.27 g
 
-and currently reports:
+Maximum inclusive:
 
-    Volcanism:
-        Insignificant
+    true
 
-Current EDMC-BioScan contains two empirical Rocky / Water paths with:
+Not promoted:
 
     minimum gravity 0.04 g
-    maximum gravity 0.056 g
+    BioScan maximum gravity 0.056 g
+    Canonn observed maximum gravity approximately 0.06 g
+    temperature bounds
+    pressure bounds
+    mandatory no-volcanism
+    mandatory water volcanism
+    positive regions
+    excluded regions
+    stellar occurrence truth
 
-and separate volcanism treatment:
+Focused source reconciliation:
 
-    None
-        OR
-    water-family volcanism
+    Deep Space Network:
+        Rocky
+        Water
+        maximum gravity 0.27 g
 
-Those empirical refinements are not automatically universal ARGUS production
-requirements.
+    current Canonn:
+        Rocky
+        Water
+        Insignificant volcanism observation
+        no galactic-arm preference
+        observational temperature / pressure / gravity extrema
 
-The frozen historical Batch-3 audit contains different older Canonn-oriented
-volcanism wording.
+    current EDMC-BioScan:
+        empirical Rocky / Water paths
+        minimum gravity 0.04 g
+        maximum gravity 0.056 g
+        None OR water-family volcanism
 
-Do not silently normalize that discrepancy.
+The narrower BioScan/Canonn observed gravity population does not override the
+maintained DSN maximum.
 
-The focused disposition must decide whether volcanism remains provenance-only.
+Do not average the numeric evidence into invented biological law.
 
-The current evidence does not yet approve:
+Volcanism remains provenance-only.
 
-- a production rule;
-- mandatory no-volcanism;
-- mandatory water volcanism;
-- temperature boundaries;
-- pressure boundaries;
-- regional conditions;
-- FieldCorroborated confidence.
+Temperature remains provenance-only.
 
-No new evaluator primitive is currently indicated.
+Pressure remains provenance-only.
+
+No regional condition is earned.
+
+Commander Warehouse:
+
+    105-journal sealed selection pass
+    zero Sponsae exact body keys
+
+Therefore:
+
+    FieldCorroborated:
+        NOT EARNED
+
+    SpecialistReference:
+        APPROVED
+
+No new evaluator primitive is required.
+
+Partial coverage preserves Indeterminate outside represented Knowledge.
 
 Exact next action:
 
-**Perform a read-only focused Frutexa Sponsae current-source disposition.**
+**Implement Frutexa Sponsae test-first.**
 
-That operation must produce an explicit disposition before any Sponsae
-test-first production work begins.
+The production operation must:
 
-Do not implement Sponsae during the focused disposition.
+- add dedicated Sponsae behavior tests first;
+- observe the expected RED while Sponsae is absent;
+- add exactly the approved conservative ConditionSet;
+- keep 0.27 g inclusive;
+- keep 0.056 g provenance-only;
+- avoid invented minimum gravity, temperature, pressure, volcanism or region
+  requirements;
+- update the dedicated Frutexa coverage regression to include Sponsae;
+- keep Frutexa Complete coverage false;
+- run focused Frutexa, Core and full solution verification;
+- commit only the bounded Sponsae production slice.
+
+Until that production succeeds:
+
+    original field:
+        68 / 90 represented
+
+    original missing:
+        22 / 90
+
+    Frutexa:
+        2 / 7 represented
 
 Do not mark Frutexa Complete.
 

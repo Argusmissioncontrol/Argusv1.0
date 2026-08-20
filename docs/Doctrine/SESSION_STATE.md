@@ -415,13 +415,13 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a read-only focused Frutexa Sponsae current-source disposition.
+Implement Frutexa Sponsae test-first.
 
-Current hard continuity checkpoint entering the operation:
+Current hard continuity checkpoint entering this operation:
 
-`c2fed0d`
+`5ed50d5`
 
-`docs: seal Frutexa Collum production boundary`
+`docs: select Frutexa Sponsae for focused disposition`
 
 Current hard implementation checkpoint:
 
@@ -429,7 +429,7 @@ Current hard implementation checkpoint:
 
 `feat: add sourced Frutexa Collum occurrence rule`
 
-This Sponsae selection seal will establish the next docs-only continuity
+This Sponsae approval seal will establish the next docs-only continuity
 checkpoint.
 
 Verified engineering boundary:
@@ -447,93 +447,79 @@ Verified engineering boundary:
     Frutexa Complete coverage:
         false
 
-Current represented Frutexa species:
+Focused Sponsae disposition:
 
-    Acus
-        FieldCorroborated
-        Partial
+    COMPLETE
 
-    Collum
-        SpecialistReference
-        Partial
+Sponsae production decision:
 
-The read-only remaining-Frutexa selection operation compared:
+    APPROVED FOR TEST-FIRST PRODUCTION
 
-    Fera
-    Flammasis
-    Metallicum
-    Sponsae
+Approved confidence:
 
-Selection result:
+    SpecialistReference
 
-    Sponsae selected for focused disposition
+Approved coverage:
 
-Production approval:
+    Partial
 
-    none
+Approved single conservative ConditionSet:
 
-Selection ranking:
-
-    1. Sponsae
-    2. Metallicum
-    3. Flammasis
-    4. Fera
-
-Flabellum remains deferred.
-
-Commander Warehouse result across the four active candidates:
-
-    105 journals searched
-
-    Fera:
-        0 exact body keys
-
-    Flammasis:
-        0 exact body keys
-
-    Metallicum:
-        0 exact body keys
-
-    Sponsae:
-        0 exact body keys
-
-No candidate gains FieldCorroborated confidence from the selection operation.
-
-Sponsae's strongest maintained species-level baseline is:
-
-    thin Water atmosphere
+    Rocky body
         +
-    Rocky planet
+    Water
         +
-    maximum gravity 0.27 g
+    gravity <= 0.27 g
 
-Current Canonn corroborates Rocky / Water and reports no galactic-arm
-preference.
+The 0.27-g maximum is inclusive.
 
-Current EDMC-BioScan's narrower approximately 0.056 g ceiling and split
-None/water volcanism branches are empirical refinements, not automatically
-universal production law.
+Not promoted:
 
-The current Canonn species page reports `Insignificant` volcanism.
+    minimum gravity 0.04 g
+    BioScan maximum gravity 0.056 g
+    Canonn observed maximum gravity approximately 0.06 g
+    temperature
+    pressure
+    mandatory no-volcanism
+    mandatory water volcanism
+    positive regions
+    excluded regions
+    stellar occurrence truth
 
-The frozen historical audit contains different older Canonn-oriented volcanism
-wording.
+Current source reconciliation:
 
-That difference must be preserved and examined explicitly rather than silently
-normalized.
+    DSN:
+        Rocky + Water + maximum gravity 0.27 g
 
-No new evaluator primitive is currently indicated.
+    Canonn:
+        Rocky + Water
+        Insignificant volcanism observation
+        no galactic-arm preference
+        observational numeric extrema
 
-The likely conservative Rocky / Water / maximum-0.27-g shape remains a research
-candidate only.
+    BioScan:
+        empirical Rocky + Water paths
+        0.04-0.056 g
+        None OR water-family volcanism
 
-It is NOT production-approved yet.
+Commander Warehouse:
+
+    prior sealed 105-journal selection pass
+    zero Sponsae exact body keys
+
+FieldCorroborated confidence is therefore not earned.
+
+No new occurrence evaluator primitive is required.
+
+Partial coverage means nonmatching known conditions remain Indeterminate rather
+than Impossible.
 
 Exact next operation:
 
-    read-only focused Frutexa Sponsae current-source disposition
+    test-first Frutexa Sponsae production
 
-Do not implement Sponsae during that operation.
+The production operation must update the dedicated Frutexa coverage regression
+to include Sponsae while keeping Complete genus coverage false.
 
 Do not mark Frutexa Complete.
 
