@@ -570,6 +570,78 @@ internal static class FrutexaOccurrenceRules
                         ProvenanceNotes =
                             "Deep Space Network supplies the maintained HMC / CarbonDioxide / temperature below 195 K / maximum 0.27 g path. Current Canonn independently reports High Metal Content with Carbon Dioxide representing 46 percent of its Metallicum population, No Volcanism, No Galactic Arm Preference and aggregate observational extrema. Current BioScan's CarbonDioxide branch extends empirically through 197 K and uses a 0.04-0.276 g envelope plus a path-specific pressure refinement; the 197 K extension, 0.276 g maximum, pressure and no-volcanism observations are not promoted over the maintained DSN boundary. Current Canonn's aggregate observed gravity reaches approximately 0.28 g. BioScan also contains Methane and Water branches; neither is promoted. The older historical Canonn-also-Water audit statement is superseded by the current species-level Canonn retrieval, which lists only Ammonia and Carbon Dioxide. The sealed Commander Warehouse pass searched 105 Frontier journals and found zero Metallicum exact body keys. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Shrubs_04",
+            SpeciesName:
+                "Frutexa Flammasis",
+            Genus:
+                ExobiologyGenus.Frutexa,
+
+            // Explicit ConditionSets own matching for this shelf.
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "focused current-source disposition 2026-08-20",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative specialist Frutexa Flammasis Partial Knowledge. ARGUS represents Rocky / Ammonia / maximum-0.27-g support in the defended Scutum-Centaurus-family regional set including Odin's Hold and Galactic Centre. Observed temperature, pressure, volcanism, minimum gravity and BioScan's 0.276-g extension remain provenance rather than universal occurrence law.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Ammonia"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body"
+                            },
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    true),
+
+                        GalacticRegionIds =
+                            new[]
+                            {
+                                1,
+                                4,
+                                9,
+                                26
+                            },
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "focused current-source disposition 2026-08-20",
+
+                        ProvenanceNotes =
+                            "Deep Space Network supplies the maintained Rocky / Ammonia / maximum 0.27 g baseline. Current Canonn independently reports Rocky / Ammonia, an observed 0.04-0.27 g population, 152.15-176.66 K, pressure approximately 0.000986951-0.013386672 atm, Insignificant volcanism, and Scutum-Centaurus preference including Odin's Hold and Galactic Centre. Current BioScan carries Rocky / Ammonia, an empirical 0.04-0.276 g envelope, 152-177 K, maximum pressure 0.0135 and scutum-centaurus. ARGUS promotes the maintained inclusive 0.27 g maximum and defended positive region IDs 1, 4, 9 and 26. Minimum gravity, BioScan 0.276 g, temperature, pressure and volcanism remain provenance only. The sealed Commander Warehouse pass searched 105 Frontier journals and found zero Flammasis exact body keys. Coverage remains Partial."
+                    }
                 })
     };
 
