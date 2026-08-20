@@ -415,113 +415,102 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Implement Frutexa Sponsae test-first.
+Perform a read-only focused Frutexa Metallicum current-source disposition.
 
 Current hard continuity checkpoint entering this operation:
 
-`5ed50d5`
+`c2622d0`
 
-`docs: select Frutexa Sponsae for focused disposition`
+`feat: add sourced Frutexa Sponsae occurrence rule`
 
 Current hard implementation checkpoint:
 
-`2c5c4ad`
+`c2622d0`
 
-`feat: add sourced Frutexa Collum occurrence rule`
+`feat: add sourced Frutexa Sponsae occurrence rule`
 
-This Sponsae approval seal will establish the next docs-only continuity
+The Sponsae production seal will establish the next docs-only continuity
 checkpoint.
 
 Verified engineering boundary:
 
-    Core:
-        1273 / 1273 GREEN / GIG
-
-    original-Odyssey field:
-        68 / 90 represented
-        22 / 90 missing
+    Sponsae:
+        20 / 20 GREEN
 
     Frutexa:
-        2 / 7 represented
+        66 / 66 GREEN
+
+    Core:
+        1293 / 1293 GREEN / GIG
+
+    Mission Control:
+        Codespaces cross-build GREEN
+
+    original-Odyssey field:
+        69 / 90 represented
+        21 / 90 missing
+
+    Frutexa:
+        3 / 7 represented
 
     Frutexa Complete coverage:
         false
 
-Focused Sponsae disposition:
+Frutexa Sponsae:
 
-    COMPLETE
+    REPRESENTED
 
-Sponsae production decision:
+    confidence:
+        SpecialistReference
 
-    APPROVED FOR TEST-FIRST PRODUCTION
+    coverage:
+        Partial
 
-Approved confidence:
+    production path:
+        Rocky + Water + gravity <= 0.27 g
 
-    SpecialistReference
-
-Approved coverage:
-
-    Partial
-
-Approved single conservative ConditionSet:
-
-    Rocky body
-        +
-    Water
-        +
-    gravity <= 0.27 g
-
-The 0.27-g maximum is inclusive.
+    maximum inclusive:
+        true
 
 Not promoted:
 
-    minimum gravity 0.04 g
     BioScan maximum gravity 0.056 g
-    Canonn observed maximum gravity approximately 0.06 g
+    minimum gravity
     temperature
     pressure
-    mandatory no-volcanism
-    mandatory water volcanism
-    positive regions
-    excluded regions
+    mandatory volcanism
+    regional occurrence conditions
     stellar occurrence truth
 
-Current source reconciliation:
+No new occurrence evaluator primitive was added.
 
-    DSN:
-        Rocky + Water + maximum gravity 0.27 g
+The dedicated Frutexa coverage regression now owns:
 
-    Canonn:
-        Rocky + Water
-        Insignificant volcanism observation
-        no galactic-arm preference
-        observational numeric extrema
+    Acus
+    Collum
+    Sponsae
 
-    BioScan:
-        empirical Rocky + Water paths
-        0.04-0.056 g
-        None OR water-family volcanism
+Known Linux Codespaces limitation:
 
-Commander Warehouse:
+    the Windows App SDK XAML compiler used by the Eye prototype can fail under
+    Linux while Mission Control and Core remain green.
 
-    prior sealed 105-journal selection pass
-    zero Sponsae exact body keys
+Do not treat that Linux-only XAML failure as Sponsae implementation failure.
 
-FieldCorroborated confidence is therefore not earned.
+Exact next research operation:
 
-No new occurrence evaluator primitive is required.
+    Frutexa Metallicum focused disposition
 
-Partial coverage means nonmatching known conditions remain Indeterminate rather
-than Impossible.
+Existing current research indicates Metallicum has multiple specialist
+atmosphere branches and source-breadth questions.
 
-Exact next operation:
+Metallicum is NOT production-approved.
 
-    test-first Frutexa Sponsae production
-
-The production operation must update the dedicated Frutexa coverage regression
-to include Sponsae while keeping Complete genus coverage false.
+The focused pass must reconcile those branches before implementation.
 
 Do not mark Frutexa Complete.
+
+CODEX-04 remains active.
 
 Do not begin BSR-08.
 

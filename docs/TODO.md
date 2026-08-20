@@ -26,40 +26,34 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`2c5c4ad`
+`c2622d0`
 
-`feat: add sourced Frutexa Collum occurrence rule`
+`feat: add sourced Frutexa Sponsae occurrence rule`
 
-Current continuity checkpoint entering production preparation:
+Current continuity checkpoint entering the next research slice:
 
-`5ed50d5`
+`c2622d0`
 
-`docs: select Frutexa Sponsae for focused disposition`
+`feat: add sourced Frutexa Sponsae occurrence rule`
 
-This Sponsae approval seal will establish the next docs-only continuity
+This Sponsae production seal will establish the next docs-only continuity
 checkpoint.
 
 Verified engineering boundary:
 
-- Core: **1273 / 1273 GREEN / GIG**;
-- original-Odyssey field: **68 / 90 represented**;
-- original-Odyssey missing: **22 / 90**;
-- Frutexa: **2 / 7 represented**;
+- Sponsae: **20 / 20 GREEN**;
+- Frutexa: **66 / 66 GREEN**;
+- Core: **1293 / 1293 GREEN / GIG**;
+- original-Odyssey field: **69 / 90 represented**;
+- original-Odyssey missing: **21 / 90**;
+- Frutexa: **3 / 7 represented**;
 - Frutexa Complete coverage: **FALSE**.
 
-Focused Sponsae disposition:
+Frutexa Sponsae:
 
-**COMPLETE / APPROVED FOR TEST-FIRST PRODUCTION**
+**REPRESENTED / SpecialistReference / Partial**
 
-Approved confidence:
-
-**SpecialistReference**
-
-Approved coverage:
-
-**Partial**
-
-Approved future production path:
+Production path:
 
     Rocky
         +
@@ -69,28 +63,21 @@ Approved future production path:
 
 The 0.27-g maximum is inclusive.
 
-Do not promote:
+BioScan 0.056 g, minimum gravity, temperature, pressure, mandatory volcanism,
+regional conditions and stellar occurrence truth remain unpromoted.
 
-- minimum gravity 0.04 g;
-- BioScan maximum gravity 0.056 g;
-- Canonn observed maximum gravity approximately 0.06 g;
-- temperature;
-- pressure;
-- mandatory no-volcanism;
-- mandatory water volcanism;
-- regional conditions;
-- stellar occurrence truth.
-
-Commander Warehouse provides no Sponsae field corroboration.
-
-No new evaluator primitive is required.
+No new evaluator primitive was added.
 
 Exact next engineering action:
 
-**Implement Frutexa Sponsae test-first.**
+**Perform a read-only focused Frutexa Metallicum current-source disposition.**
 
-The production slice must update the dedicated Frutexa coverage regression
-while keeping Frutexa Complete coverage false.
+Metallicum is NOT production-approved.
+
+Do not implement Metallicum until that focused disposition earns an explicit
+approval boundary.
+
+Do not mark Frutexa Complete.
 
 Do not begin BSR-08.
 
@@ -1364,27 +1351,29 @@ normalized.
 
 Status:
 
-**ACTIVE / 68 OF 90 REPRESENTED / 22 MISSING / FRUTEXA SPONSAE PRODUCTION NEXT**
+**ACTIVE / 69 OF 90 REPRESENTED / 21 MISSING / FRUTEXA METALLICUM FOCUSED DISPOSITION NEXT**
 
 Current hard implementation checkpoint:
 
-`2c5c4ad - feat: add sourced Frutexa Collum occurrence rule`
-
-Current continuity checkpoint entering production preparation:
-
-`5ed50d5 - docs: select Frutexa Sponsae for focused disposition`
+`c2622d0 - feat: add sourced Frutexa Sponsae occurrence rule`
 
 Verified engineering boundary:
 
-    Core:
-        1273 / 1273 GREEN / GIG
-
-    original-Odyssey field:
-        68 / 90 represented
-        22 / 90 missing
+    Sponsae:
+        20 / 20 GREEN
 
     Frutexa:
-        2 / 7 represented
+        66 / 66 GREEN
+
+    Core:
+        1293 / 1293 GREEN / GIG
+
+    original-Odyssey field:
+        69 / 90 represented
+        21 / 90 missing
+
+    Frutexa:
+        3 / 7 represented
 
     Frutexa Complete genus coverage:
         false
@@ -1403,27 +1392,18 @@ Collum:
     SpecialistReference
     Partial
 
-#### Sponsae
+Sponsae:
 
-Status:
-
-**APPROVED FOR TEST-FIRST PRODUCTION**
-
-Identity:
-
-    $Codex_Ent_Shrubs_06
-    Frutexa Sponsae
-    5,988,000 Cr
-
-Approved confidence:
-
+    REPRESENTED
     SpecialistReference
-
-Approved coverage:
-
     Partial
 
-Approved single conservative production path:
+Sponsae implementation:
+
+    c2622d0
+        feat: add sourced Frutexa Sponsae occurrence rule
+
+Sponsae production path:
 
     Rocky
         +
@@ -1431,105 +1411,101 @@ Approved single conservative production path:
         +
     gravity <= 0.27 g
 
-Maximum gravity:
-
-    0.27 g
-
 Maximum inclusive:
 
     true
 
 Not promoted:
 
-    minimum gravity 0.04 g
+    minimum gravity
     BioScan maximum gravity 0.056 g
-    Canonn observed maximum gravity approximately 0.06 g
-    temperature bounds
-    pressure bounds
-    mandatory no-volcanism
-    mandatory water volcanism
-    positive regions
-    excluded regions
+    temperature
+    pressure
+    mandatory volcanism
+    regional occurrence conditions
     stellar occurrence truth
 
-Focused source reconciliation:
+No new evaluator primitive was added.
 
-    Deep Space Network:
-        Rocky
+Dedicated Frutexa coverage regression now owns:
+
+    Acus
+    Collum
+    Sponsae
+
+Frutexa Complete remains:
+
+    false
+
+#### Next Frutexa slice - Metallicum
+
+Status:
+
+**SELECTED FOR FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED**
+
+Existing sealed ranking after Sponsae:
+
+    Metallicum
+        before
+    Flammasis
+        before
+    Fera
+
+Flabellum remains separately deferred because its negative regional direction
+still requires defended exact canonical excluded-region breadth.
+
+Existing Metallicum research indicates:
+
+    body class:
+        High metal content
+
+    maintained specialist atmosphere direction:
+        CarbonDioxide OR Ammonia
+
+    additional empirical BioScan branches:
+        Methane
         Water
-        maximum gravity 0.27 g
 
-    current Canonn:
-        Rocky
-        Water
-        Insignificant volcanism observation
-        no galactic-arm preference
-        observational temperature / pressure / gravity extrema
+    maintained CarbonDioxide temperature direction:
+        below 195 K
 
-    current EDMC-BioScan:
-        empirical Rocky / Water paths
-        minimum gravity 0.04 g
-        maximum gravity 0.056 g
-        None OR water-family volcanism
+    maintained maximum gravity direction:
+        0.27 g
 
-The narrower BioScan/Canonn observed gravity population does not override the
-maintained DSN maximum.
+The additional Methane and Water branches remain empirical/source-breadth
+questions.
 
-Do not average the numeric evidence into invented biological law.
+Do not promote those branches merely because they exist in BioScan.
 
-Volcanism remains provenance-only.
-
-Temperature remains provenance-only.
-
-Pressure remains provenance-only.
-
-No regional condition is earned.
-
-Commander Warehouse:
-
-    105-journal sealed selection pass
-    zero Sponsae exact body keys
-
-Therefore:
-
-    FieldCorroborated:
-        NOT EARNED
-
-    SpecialistReference:
-        APPROVED
-
-No new evaluator primitive is required.
-
-Partial coverage preserves Indeterminate outside represented Knowledge.
+Do not average conflicting or broader empirical observations into invented
+universal occurrence law.
 
 Exact next action:
 
-**Implement Frutexa Sponsae test-first.**
+**Perform a read-only focused Frutexa Metallicum current-source disposition.**
 
-The production operation must:
+The focused pass must decide:
 
-- add dedicated Sponsae behavior tests first;
-- observe the expected RED while Sponsae is absent;
-- add exactly the approved conservative ConditionSet;
-- keep 0.27 g inclusive;
-- keep 0.056 g provenance-only;
-- avoid invented minimum gravity, temperature, pressure, volcanism or region
-  requirements;
-- update the dedicated Frutexa coverage regression to include Sponsae;
-- keep Frutexa Complete coverage false;
-- run focused Frutexa, Core and full solution verification;
-- commit only the bounded Sponsae production slice.
+- whether the maintained production baseline should contain one or multiple
+  ConditionSets;
+- whether Ammonia and CarbonDioxide are independently defended;
+- whether Methane and Water are provenance-only or earn production paths;
+- whether the below-195-K bound applies only to CarbonDioxide or more broadly;
+- whether the 0.27-g maximum is defended across represented paths;
+- whether any Commander Warehouse evidence exists;
+- whether any regional, pressure, volcanism or stellar occurrence conditions
+  are earned;
+- whether a new evaluator primitive is actually required.
 
-Until that production succeeds:
+Until explicit approval:
 
-    original field:
-        68 / 90 represented
+    Metallicum production:
+        ABSENT
 
-    original missing:
-        22 / 90
+    Metallicum production approval:
+        NONE
 
-    Frutexa:
-        2 / 7 represented
+Do not implement Metallicum during the focused disposition.
 
 Do not mark Frutexa Complete.
 

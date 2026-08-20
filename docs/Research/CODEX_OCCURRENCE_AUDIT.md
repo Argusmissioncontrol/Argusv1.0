@@ -1809,7 +1809,7 @@ Reason:
 Existing ExcludedGalacticRegionIds capability does not itself settle that
 semantic question.
 
-### Frutexa Sponsae - APPROVED FOR TEST-FIRST PRODUCTION
+### Frutexa Sponsae - REPRESENTED / PRODUCTION SEALED
 
 Identity:
 
@@ -1817,31 +1817,42 @@ Identity:
     Frutexa Sponsae
     5,988,000 Cr
 
-Focused disposition completed:
+Approval checkpoint:
 
-    2026-08-20
+    9124732
+        docs: approve Frutexa Sponsae production path
 
-Focused disposition source retrieval:
+Production checkpoint:
 
-    2026-08-20T13:07:06Z
+    c2622d0
+        feat: add sourced Frutexa Sponsae occurrence rule
 
-Focused disposition checkpoint entering approval:
+Production verification:
 
-    5ed50d5
-        docs: select Frutexa Sponsae for focused disposition
+    Sponsae:
+        20 / 20 GREEN
 
-Production implementation checkpoint remains:
+    Frutexa:
+        66 / 66 GREEN
 
-    2c5c4ad
-        feat: add sourced Frutexa Collum occurrence rule
+    Core:
+        1293 / 1293 GREEN / GIG
 
-Core verification:
+    Mission Control:
+        Linux Codespaces cross-build GREEN
 
-    1273 / 1273 GREEN / GIG
+Known Codespaces presentation limitation:
 
-Decision:
+    the Windows App SDK XAML compiler for the Eye prototype may fail under
+    Linux because the XAML compiler does not produce its Windows-targeted
+    output.json.
 
-    APPROVED FOR TEST-FIRST PRODUCTION
+That Linux-only XAML compiler failure is not treated as evidence of a Sponsae
+Core regression.
+
+Production disposition:
+
+    REPRESENTED
 
 Confidence:
 
@@ -1851,285 +1862,119 @@ Coverage:
 
     Partial
 
-Exactly one conservative future production ConditionSet is approved:
+Production ConditionSet:
 
     Rocky body
         +
     Water
         +
-    maximum gravity 0.27 g
+    gravity <= 0.27 g
 
-Maximum gravity boundary:
+Maximum gravity:
 
     0.27 g
 
-Maximum gravity inclusive:
+Maximum inclusive:
 
     true
 
-No minimum gravity is approved.
-
-No temperature condition is approved.
-
-No pressure condition is approved.
-
-No mandatory volcanism condition is approved.
-
-No positive galactic-region condition is approved.
-
-No excluded galactic-region condition is approved.
-
-No stellar-class occurrence condition is approved.
-
-No new occurrence evaluator primitive is required.
-
-#### Maintained species-level evidence
-
-Deep Space Network currently states:
-
-    thin Water atmosphere
-        +
-    Rocky planets
-        +
-    Maximum gravity: 0.27
-
-This is the maintained species-level baseline used for the approved conservative
-Partial path.
-
-#### Current Canonn corroboration
-
-Current Canonn independently reports:
-
-    Planetary Body Type:
-        Rocky
-
-    Atmosphere:
-        Water
-
-    Volcanism:
-        Insignificant
-
-    observed temperature:
-        approximately 392.62-451.95 K
-
-    observed gravity:
-        approximately 0.04-0.06 g
-
-    observed pressure:
-        approximately 0.052855360-0.098688606 atm
-
-    Galactic Arm Preference:
-        No Preference
-
-Rocky / Water corroborates the maintained environmental core.
-
-The Canonn numeric extrema are observed population evidence.
-
-They are not promoted into universal ARGUS occurrence boundaries.
-
-Current Canonn `Insignificant` volcanism is retained as provenance.
-
-It is not promoted into a mandatory occurrence condition.
-
-#### Current EDMC-BioScan provenance
-
-Current Frutexa source checkpoint:
-
-    05ebd72dd0a94a29218723d8a5deb179b07f4d92
-    2025-02-22
-    Requirement updates / pass 6
-
-Current BioScan contains two empirical Sponsae paths.
-
-Both contain:
-
-    Water
-    Rocky body
-    minimum gravity 0.04 g
-    maximum gravity 0.056 g
-
-One path records:
-
-    volcanism None
-
-The other records:
-
-    water-family volcanism
-
-The 0.04-g minimum and 0.056-g maximum are empirical path refinements.
-
-They do not replace the maintained DSN maximum of 0.27 g.
-
-ARGUS does not average 0.056 g and 0.27 g into an invented replacement
-biological threshold.
-
-Neither BioScan volcanism branch is promoted into mandatory universal
-occurrence law.
-
-#### Volcanism reconciliation
-
-The current evidence does not express one defended universal Sponsae volcanism
-requirement:
-
-    DSN:
-        no species-level volcanism condition
-
-    current Canonn:
-        Insignificant
-
-    current BioScan:
-        None OR water-family volcanism
-
-Therefore:
-
-    mandatory no-volcanism:
-        NOT APPROVED
-
-    mandatory water volcanism:
-        NOT APPROVED
-
-    volcanism occurrence condition:
-        NONE
-
-All current volcanism observations remain explicit provenance.
-
-#### Temperature and pressure reconciliation
-
-Current Canonn temperature and pressure extrema are observational.
-
-DSN establishes neither a Sponsae temperature requirement nor a pressure
-requirement.
-
-Current BioScan establishes neither a Sponsae temperature condition nor a
-pressure condition.
-
-Therefore:
-
-    production temperature condition:
-        NONE
-
-    production pressure condition:
-        NONE
-
-#### Regional reconciliation
-
-Current Canonn reports:
-
-    Galactic Arm Preference:
-        No Preference
-
-DSN provides no Sponsae region requirement.
-
-BioScan contains no Sponsae region filter.
-
-Therefore:
-
-    positive region condition:
-        NONE
-
-    excluded region condition:
-        NONE
-
-#### Commander Warehouse evidence
-
-The sealed remaining-Frutexa selection searched:
-
-    105 Frontier journals
-
-For Sponsae it found:
-
-    0 raw hits
-    0 CodexEntry anchors
-    0 exact body keys
-
-Therefore FieldCorroborated confidence is not earned.
-
-SpecialistReference is the approved confidence.
-
-#### Epistemic behavior
-
-Coverage remains:
-
-    Partial
-
-Bodies outside the represented conservative ConditionSet remain:
-
-    Indeterminate
-
-They are not automatically:
-
-    Impossible
-
-#### Approved future test-first production contract
-
-Species:
-
-    $Codex_Ent_Shrubs_06
-    Frutexa Sponsae
-
-Confidence:
-
-    SpecialistReference
-
-Coverage:
-
-    Partial
-
-ConditionSet:
-
-    AtmosphereTypes:
-        Water
-
-    PlanetClasses:
-        Rocky body
-
-    SurfaceGravityG:
-        maximum 0.27
-        maximum inclusive true
-
-Do not promote:
+Not promoted:
 
     minimum gravity 0.04 g
     BioScan maximum gravity 0.056 g
     Canonn observed maximum gravity approximately 0.06 g
-    Canonn observed temperature extrema
-    Canonn observed pressure extrema
+    temperature
+    pressure
     mandatory no-volcanism
     mandatory water volcanism
     positive regions
     excluded regions
-    stellar class as occurrence truth
+    stellar occurrence truth
+
+No new evaluator primitive was added.
+
+The dedicated Frutexa coverage regression now owns exactly:
+
+    Frutexa Acus
+    Frutexa Collum
+    Frutexa Sponsae
+
+Frutexa Complete coverage remains:
+
+    false
+
+Commander Warehouse:
+
+    prior sealed 105-journal selection pass
+    zero Sponsae exact body keys
+
+Therefore the implemented confidence remains:
+
+    SpecialistReference
+
+not:
+
+    FieldCorroborated
+
+Partial coverage preserves:
+
+    Indeterminate
+
+outside the represented conservative path.
+
+It does not manufacture:
+
+    Impossible
+
+Current CODEX-04 catalogue state:
+
+    original Odyssey field:
+        69 / 90 represented
+
+    original missing:
+        21 / 90
+
+    Frutexa:
+        3 / 7 represented
+
+    Frutexa Complete:
+        false
+
+Remaining Frutexa candidates from the sealed earlier selection work:
+
+    Metallicum
+    Flammasis
+    Fera
+    Flabellum
+
+Existing next-candidate ordering after Sponsae:
+
+    Metallicum
+        before
+    Flammasis
+        before
+    Fera
+
+Flabellum remains deferred pending defended exact canonical excluded-region
+breadth for its negative Scutum-Centaurus direction.
 
 ### Exact next action
 
-Implement Frutexa Sponsae test-first.
+Perform a read-only focused Frutexa Metallicum current-source disposition.
 
-The production operation must:
+Metallicum is NOT production-approved by this production seal.
 
-- create dedicated Sponsae behavior tests before production modification;
-- prove the missing production rule produces the expected RED boundary;
-- add exactly the approved conservative Partial ConditionSet;
-- preserve 0.27 g as an inclusive maximum;
-- prove 0.056 g is not promoted as the production ceiling;
-- prove no minimum gravity requirement is invented;
-- prove temperature and pressure are not required;
-- prove volcanism is not mandatory;
-- prove arbitrary/missing galactic region does not block the region-free path;
-- prove nonmatching known conditions remain Indeterminate under Partial
-  coverage;
-- update the dedicated Frutexa coverage regression from Acus + Collum to
-  Acus + Collum + Sponsae;
-- keep Frutexa Complete coverage false;
-- use no new evaluator primitive.
+Existing research indicates multiple specialist branches and source-breadth
+questions.
 
-Current Frutexa representation remains until production succeeds:
+The focused disposition must decide the smallest defensible Partial
+representation, if any, without collapsing empirical branches into invented
+universal occurrence law.
 
-    2 / 7
+Do not add a new evaluator primitive unless a concrete missing capability
+earns one.
 
-Current original-Odyssey field remains until production succeeds:
-
-    68 / 90 represented
-    22 / 90 missing
+Do not mark Frutexa Complete.
 
 CODEX-04 remains active.
 
