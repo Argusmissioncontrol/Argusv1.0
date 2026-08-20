@@ -2171,7 +2171,7 @@ Existing candidate order after Metallicum:
 Flabellum remains deferred pending defended exact canonical excluded-region
 breadth for its negative Scutum-Centaurus direction.
 
-### Frutexa Flammasis - APPROVED FOR TEST-FIRST PRODUCTION
+### Frutexa Flammasis - REPRESENTED / PRODUCTION SEALED
 
 Identity:
 
@@ -2179,42 +2179,50 @@ Identity:
     Frutexa Flammasis
     10,326,000 Cr
 
-Focused disposition completed:
+Approval checkpoint:
 
-    2026-08-20
+    5e10e67
+        docs: approve Frutexa Flammasis production path
 
-Focused source retrieval:
+Production checkpoint:
 
-    2026-08-20T14:29:10Z
+    b109fe8
+        feat: add sourced Frutexa Flammasis occurrence rule
 
-Continuity checkpoint entering approval:
+Test-first boundary:
 
-    4e75e6c
-        docs: seal Frutexa Metallicum production boundary
+    24 total
+    1 passed
+    23 failed
 
-Current implementation checkpoint:
+The single passing RED test was:
 
-    5fd1eb8
-        feat: add sourced Frutexa Metallicum occurrence rules
+    Flammasis_ValueIdentityAndFrutexaCompletenessRemainCorrect
 
-Verified engineering boundary:
+That test validates the pre-existing value-catalogue identity and
+Frutexa Complete=false state and therefore does not depend on the
+Flammasis occurrence rule.
 
-    Core:
-        1317 / 1317 GREEN / GIG
+The remaining 23 behavior tests failed while Flammasis was absent.
 
-    original Odyssey field:
-        70 / 90 represented
-        20 / 90 missing
+Therefore the test-first RED boundary is defended.
+
+Production verification:
+
+    Flammasis:
+        24 / 24 GREEN
+
+    Frutexa coverage:
+        1 / 1 GREEN
 
     Frutexa:
-        4 / 7 represented
+        114 / 114 GREEN
 
-    Frutexa Complete:
-        false
+    Core:
+        1341 / 1341 GREEN / GIG
 
-Decision:
-
-    APPROVED FOR TEST-FIRST PRODUCTION
+    Mission Control:
+        Codespaces cross-build GREEN
 
 Confidence:
 
@@ -2224,27 +2232,25 @@ Coverage:
 
     Partial
 
-Exactly one conservative future production ConditionSet is approved.
+Represented ConditionSet:
 
-#### Approved ConditionSet
+    Rocky body
+        +
+    Ammonia
+        +
+    gravity <= 0.27 g
+        +
+    GalacticRegionIds [1, 4, 9, 26]
 
-    AtmosphereTypes:
-        Ammonia
+Gravity maximum:
 
-    PlanetClasses:
-        Rocky body
+    0.27 g
 
-    SurfaceGravityG:
-        maximum 0.27
-        maximum inclusive true
+Maximum inclusive:
 
-    GalacticRegionIds:
-        1
-        4
-        9
-        26
+    true
 
-Canonical regional meaning:
+Positive canonical regions:
 
     1:
         Galactic Centre
@@ -2258,236 +2264,27 @@ Canonical regional meaning:
     26:
         Outer Scutum-Centaurus Arm
 
-No minimum gravity condition is approved.
+Not promoted:
 
-No temperature condition is approved.
+    minimum gravity 0.04 g
 
-No pressure condition is approved.
+    BioScan maximum gravity 0.276 g
 
-No volcanism condition is approved.
+    observed 152-177-K temperature envelope
 
-No excluded galactic-region condition is approved.
+    pressure
 
-No stellar occurrence condition is approved.
+    mandatory Insignificant/no-volcanism
 
-No new occurrence evaluator primitive is required.
+    excluded galactic regions
 
-#### Current source reconciliation
+    stellar occurrence truth
 
-Deep Space Network supplies the maintained species-level baseline:
+Commander Warehouse:
 
-    thin Ammonia atmosphere
+    sealed 105-journal pass
 
-    Rocky planets
-
-    maximum gravity:
-        0.27 g
-
-DSN does not state a Flammasis-specific:
-
-    temperature requirement
-    pressure requirement
-    volcanism requirement
-    regional requirement
-
-Current Canonn species-level evidence reports:
-
-    Rocky
-
-    Ammonia
-
-    Insignificant volcanism observation
-
-    observed temperature:
-        152.15-176.66 K
-
-    observed pressure:
-        approximately 0.000986951-0.013386672 atm
-
-    observed gravity:
-        0.04-0.27 g
-
-    Galactic Arm Preference:
-        Scutum-Centaurus Arm
-        including Odin's Hold
-        and Galactic Centre
-
-Current BioScan reports:
-
-    Rocky body
-
-    Ammonia
-
-    minimum gravity:
-        0.04 g
-
-    maximum gravity:
-        0.276 g
-
-    temperature:
-        152-177 K
-
-    maximum pressure:
-        0.0135
-
-    region:
-        scutum-centaurus
-
-#### Source provenance
-
-Focused retrieval SHA256 values:
-
-    Canonn:
-        dd36b32e3271a11a9a3ec873b28c23a42908939cd2fb34bea36e8d807796d4bf
-
-    Deep Space Network:
-        3c2ffa9a2ec40fb60313ad851018422cde98786bfe6a55c46f3666701ce275d9
-
-    EDMC-BioScan:
-        6dd5551f34853e949a135ada30e0b51eea67c2b8d4cefbefe19b296e9a26f14b
-
-#### Gravity reconciliation
-
-Maintained DSN maximum:
-
-    0.27 g
-
-Current Canonn observed maximum:
-
-    0.27 g
-
-Current BioScan empirical maximum:
-
-    0.276 g
-
-ARGUS does not average these values.
-
-The approved conservative Partial boundary is:
-
-    maximum gravity:
-        0.27 g
-
-    maximum inclusive:
-        true
-
-BioScan 0.276 g remains disagreement provenance.
-
-The empirical 0.04-g minimum is not promoted.
-
-#### Temperature reconciliation
-
-Canonn observed:
-
-    152.15-176.66 K
-
-BioScan empirical:
-
-    152-177 K
-
-DSN states no Flammasis-specific temperature requirement.
-
-Therefore:
-
-    production temperature condition:
-        NONE
-
-The observed 152-177-K population envelope remains provenance only.
-
-#### Pressure reconciliation
-
-Canonn provides observational pressure statistics.
-
-BioScan provides an empirical maximum-pressure refinement.
-
-DSN states no Flammasis pressure requirement.
-
-Therefore:
-
-    production pressure condition:
-        NONE
-
-#### Volcanism reconciliation
-
-Canonn reports:
-
-    Insignificant
-
-BioScan supplies no mandatory Flammasis volcanism key.
-
-DSN states no Flammasis volcanism requirement.
-
-Therefore:
-
-    production volcanism condition:
-        NONE
-
-The Canonn observation remains provenance.
-
-#### Region reconciliation
-
-Current Canonn explicitly reports:
-
-    Scutum-Centaurus Arm
-    including Odin's Hold
-    and Galactic Centre
-
-Current BioScan independently reports:
-
-    scutum-centaurus
-
-Existing ARGUS canonical precedent owns:
-
-    Galactic Centre:
-        1
-
-    Odin's Hold:
-        4
-
-    Inner Scutum-Centaurus Arm:
-        9
-
-    Outer Scutum-Centaurus Arm:
-        26
-
-Therefore the approved positive regional set is:
-
-    GalacticRegionIds:
-        [1, 4, 9, 26]
-
-No excluded-region condition is approved.
-
-Because coverage remains Partial, a known body outside those represented
-regions remains:
-
-    Indeterminate
-
-not:
-
-    Impossible
-
-#### Stellar-class reconciliation
-
-Frutexa parent-star class concerns colour-variant determination.
-
-It is not species occurrence eligibility.
-
-Therefore:
-
-    production stellar occurrence condition:
-        NONE
-
-#### Commander Warehouse evidence
-
-The sealed remaining-Frutexa pass searched:
-
-    105 Frontier journals
-
-For Flammasis it found:
-
-    0 raw token/name hits
-    0 CodexEntry anchors
-    0 distinct exact body keys
-    0 candidate JSON failures
+    zero Flammasis exact body keys
 
 Therefore:
 
@@ -2495,50 +2292,9 @@ Therefore:
         NOT EARNED
 
     SpecialistReference:
-        APPROVED
+        PRESERVED
 
-#### Approved future test-first production contract
-
-Species:
-
-    $Codex_Ent_Shrubs_04
-    Frutexa Flammasis
-
-Confidence:
-
-    SpecialistReference
-
-Coverage:
-
-    Partial
-
-ConditionSet:
-
-    Rocky body
-        +
-    Ammonia
-        +
-    gravity <= 0.27 g
-        +
-    GalacticRegionIds [1, 4, 9, 26]
-
-Do NOT promote:
-
-    minimum gravity 0.04 g
-
-    BioScan maximum gravity 0.276 g
-
-    Canonn/BioScan observed 152-177-K population envelope
-
-    BioScan maximum pressure 0.0135
-
-    Canonn observed pressure extrema
-
-    mandatory Insignificant/no-volcanism
-
-    excluded galactic regions
-
-    stellar class as occurrence truth
+No new occurrence evaluator primitive was added.
 
 Outside represented Partial Knowledge:
 
@@ -2548,44 +2304,46 @@ not:
 
     Impossible
 
-### Exact next action
-
-Implement Frutexa Flammasis test-first.
-
-The production operation must:
-
-- create dedicated Flammasis behavior tests before production modification;
-- prove Flammasis is absent at the RED boundary;
-- add exactly one approved ConditionSet;
-- use Rocky body;
-- use Ammonia;
-- make 0.27 g inclusive;
-- prove 0.276 g is not promoted as the production gravity ceiling;
-- prove no minimum gravity requirement is invented;
-- prove temperature is not required;
-- prove pressure is not required;
-- prove volcanism is not required;
-- require positive GalacticRegionIds [1, 4, 9, 26];
-- prove regions 1, 4, 9 and 26 are represented;
-- prove a known region outside that set remains Indeterminate under Partial
-  coverage rather than Impossible;
-- prove missing region Knowledge is explicitly Indeterminate;
-- add no excluded-region rule;
-- add no stellar occurrence rule;
-- update the dedicated Frutexa coverage regression to include Flammasis;
-- keep Frutexa Complete false;
-- add no new evaluator primitive.
-
-Until production succeeds:
-
-    original field:
-        70 / 90 represented
-
-    original missing:
-        20 / 90
+Catalogue state after production:
 
     Frutexa:
-        4 / 7 represented
+        5 / 7 represented
+
+    Frutexa Complete:
+        false
+
+    original Odyssey field:
+        71 / 90 represented
+
+    original Odyssey field missing:
+        19 / 90
+
+Current represented Frutexa:
+
+    Acus
+    Collum
+    Flammasis
+    Metallicum
+    Sponsae
+
+Remaining Frutexa:
+
+    Fera
+    Flabellum
+
+Existing sealed candidate order selects Fera next.
+
+Flabellum remains deferred pending defended exact canonical excluded-region
+breadth for its negative Scutum-Centaurus direction.
+
+### Exact next action
+
+Perform a read-only focused Frutexa Fera current-source disposition.
+
+Fera is NOT production-approved.
+
+Do not implement Fera until the focused disposition earns a separate
+explicit approval boundary.
 
 Do not mark Frutexa Complete.
 

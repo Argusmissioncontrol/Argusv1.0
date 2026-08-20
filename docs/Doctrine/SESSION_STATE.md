@@ -415,46 +415,55 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Implement Frutexa Flammasis test-first.
+Perform a read-only focused Frutexa Fera current-source disposition.
 
 Current hard implementation checkpoint:
 
-`5fd1eb8`
+`b109fe8`
 
-`feat: add sourced Frutexa Metallicum occurrence rules`
+`feat: add sourced Frutexa Flammasis occurrence rule`
 
-Continuity checkpoint entering this approval boundary:
+Entering approval checkpoint:
 
-`4e75e6c`
+`5e10e67`
 
-`docs: seal Frutexa Metallicum production boundary`
+`docs: approve Frutexa Flammasis production path`
 
-This Flammasis approval document revision establishes the next docs-only
-continuity boundary; repository HEAD is authoritative for its resulting commit
-hash after commit.
+This docs-only handoff establishes the next continuity boundary.
+Repository HEAD is authoritative for the resulting handoff commit hash.
 
 Verified engineering boundary:
 
-    Core:
-        1317 / 1317 GREEN / GIG
+    Flammasis:
+        24 / 24 GREEN
 
-    original-Odyssey field:
-        70 / 90 represented
-        20 / 90 missing
+    Frutexa coverage:
+        1 / 1 GREEN
 
     Frutexa:
-        4 / 7 represented
+        114 / 114 GREEN
 
-    Frutexa Complete:
-        false
+    Core:
+        1341 / 1341 GREEN / GIG
 
-Frutexa Flammasis focused disposition:
+    Mission Control:
+        Codespaces cross-build GREEN
 
-    COMPLETE
+Test-first RED:
 
-Production decision:
+    24 total
+    1 passed
+    23 failed
 
-    APPROVED FOR TEST-FIRST PRODUCTION
+The single RED pass was the value-catalogue /
+Frutexa-completeness test and did not depend on the absent
+occurrence rule.
+
+The remaining 23 behavior tests proved Flammasis was absent.
+
+Frutexa Flammasis:
+
+    REPRESENTED
 
 Confidence:
 
@@ -464,7 +473,7 @@ Coverage:
 
     Partial
 
-Approved ConditionSet:
+Production ConditionSet:
 
     Rocky body
         +
@@ -474,58 +483,56 @@ Approved ConditionSet:
         +
     GalacticRegionIds [1, 4, 9, 26]
 
-Boundary semantics:
-
-    gravity 0.27 g:
-        inclusive
-
-    positive regions:
-        1
-        4
-        9
-        26
-
 Not promoted:
 
     minimum gravity
     BioScan 0.276-g maximum
-    observed 152-177-K temperature envelope
+    observed temperature envelope
     pressure
     mandatory volcanism
     excluded regions
     stellar occurrence truth
-
-Canonical region meaning:
-
-    1:
-        Galactic Centre
-
-    4:
-        Odin's Hold
-
-    9:
-        Inner Scutum-Centaurus Arm
-
-    26:
-        Outer Scutum-Centaurus Arm
 
 Commander Warehouse:
 
     sealed 105-journal pass
     zero Flammasis exact body keys
 
-FieldCorroborated confidence is not earned.
+FieldCorroborated confidence was not earned.
 
-No new evaluator primitive is required.
+No new evaluator primitive was added.
 
 Partial nonmatches remain Indeterminate rather than Impossible.
 
+Current catalogue state:
+
+    Frutexa:
+        5 / 7 represented
+
+    Frutexa Complete:
+        false
+
+    original-Odyssey field:
+        71 / 90 represented
+
+    original-Odyssey field missing:
+        19 / 90
+
+Remaining Frutexa:
+
+    Fera
+    Flabellum
+
 Exact next operation:
 
-    test-first Frutexa Flammasis production
+    read-only Frutexa Fera focused disposition
 
-The production operation must update the dedicated Frutexa coverage regression
-to include Flammasis while keeping Frutexa Complete false.
+Fera is NOT production-approved.
+
+Flabellum remains deferred pending defended exact canonical
+excluded-region breadth.
+
+Do not implement Fera before focused disposition and separate approval.
 
 Do not mark Frutexa Complete.
 
