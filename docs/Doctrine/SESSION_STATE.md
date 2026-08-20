@@ -415,7 +415,7 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a read-only focused Frutexa Flammasis current-source disposition.
+Implement Frutexa Flammasis test-first.
 
 Current hard implementation checkpoint:
 
@@ -423,23 +423,20 @@ Current hard implementation checkpoint:
 
 `feat: add sourced Frutexa Metallicum occurrence rules`
 
-This Metallicum production-seal document revision establishes the next
-docs-only continuity boundary; repository HEAD is authoritative for its commit
-hash after the seal is committed.
+Continuity checkpoint entering this approval boundary:
+
+`4e75e6c`
+
+`docs: seal Frutexa Metallicum production boundary`
+
+This Flammasis approval document revision establishes the next docs-only
+continuity boundary; repository HEAD is authoritative for its resulting commit
+hash after commit.
 
 Verified engineering boundary:
 
-    Metallicum:
-        24 / 24 GREEN
-
-    Frutexa:
-        90 / 90 GREEN
-
     Core:
         1317 / 1317 GREEN / GIG
-
-    Mission Control:
-        Codespaces cross-build GREEN
 
     original-Odyssey field:
         70 / 90 represented
@@ -451,9 +448,13 @@ Verified engineering boundary:
     Frutexa Complete:
         false
 
-Frutexa Metallicum:
+Frutexa Flammasis focused disposition:
 
-    REPRESENTED
+    COMPLETE
+
+Production decision:
+
+    APPROVED FOR TEST-FIRST PRODUCTION
 
 Confidence:
 
@@ -463,76 +464,68 @@ Coverage:
 
     Partial
 
-Production ConditionSet A:
+Approved ConditionSet:
 
-    High metal content body
+    Rocky body
         +
     Ammonia
         +
     gravity <= 0.27 g
-
-Production ConditionSet B:
-
-    High metal content body
         +
-    CarbonDioxide
-        +
-    temperature < 195 K
-        +
-    gravity <= 0.27 g
+    GalacticRegionIds [1, 4, 9, 26]
 
 Boundary semantics:
 
-    0.27 g:
+    gravity 0.27 g:
         inclusive
-        both paths
 
-    195 K:
-        exclusive
-        CarbonDioxide path only
+    positive regions:
+        1
+        4
+        9
+        26
 
 Not promoted:
 
     minimum gravity
     BioScan 0.276-g maximum
-    Canonn approximately 0.28-g observed maximum
-    BioScan Ammonia temperature envelope
-    BioScan CO2 extension through 197 K
+    observed 152-177-K temperature envelope
     pressure
-    mandatory no-volcanism
-    Methane production path
-    Water production path
-    regional occurrence conditions
+    mandatory volcanism
+    excluded regions
     stellar occurrence truth
 
-Historical `Canonn also Water` evidence remains preserved but is superseded
-for current Metallicum planning by the focused 2026-08-20 species-level
-retrieval.
+Canonical region meaning:
+
+    1:
+        Galactic Centre
+
+    4:
+        Odin's Hold
+
+    9:
+        Inner Scutum-Centaurus Arm
+
+    26:
+        Outer Scutum-Centaurus Arm
 
 Commander Warehouse:
 
     sealed 105-journal pass
-    zero Metallicum exact body keys
+    zero Flammasis exact body keys
 
 FieldCorroborated confidence is not earned.
 
-No new evaluator primitive was added.
+No new evaluator primitive is required.
 
 Partial nonmatches remain Indeterminate rather than Impossible.
 
-Exact next research operation:
+Exact next operation:
 
-    Frutexa Flammasis focused disposition
+    test-first Frutexa Flammasis production
 
-Flammasis is NOT production-approved.
-
-Existing sealed ordering placed Flammasis ahead of Fera after Metallicum.
-
-Flabellum remains deferred pending defended exact canonical excluded-region
-breadth.
-
-Do not implement Flammasis until a focused disposition earns an explicit
-approval boundary.
+The production operation must update the dedicated Frutexa coverage regression
+to include Flammasis while keeping Frutexa Complete false.
 
 Do not mark Frutexa Complete.
 

@@ -30,63 +30,65 @@ Current accepted implementation checkpoint:
 
 `feat: add sourced Frutexa Metallicum occurrence rules`
 
-Current continuity state:
+Current continuity checkpoint entering production preparation:
 
-This Metallicum production-seal document revision establishes the next
-docs-only continuity checkpoint; repository HEAD is authoritative for that
-seal commit hash.
+`4e75e6c`
+
+`docs: seal Frutexa Metallicum production boundary`
+
+This Flammasis approval document revision establishes the next docs-only
+continuity checkpoint; repository HEAD is authoritative for its resulting
+commit hash.
 
 Verified engineering boundary:
 
-- Metallicum: **24 / 24 GREEN**;
-- Frutexa: **90 / 90 GREEN**;
 - Core: **1317 / 1317 GREEN / GIG**;
-- Mission Control Codespaces cross-build: **GREEN**;
 - original-Odyssey field: **70 / 90 represented**;
 - original-Odyssey missing: **20 / 90**;
 - Frutexa: **4 / 7 represented**;
 - Frutexa Complete coverage: **FALSE**.
 
-Frutexa Metallicum:
+Focused Flammasis disposition:
 
-**REPRESENTED / SpecialistReference / Partial**
+**COMPLETE / APPROVED FOR TEST-FIRST PRODUCTION**
 
-Production ConditionSet A:
+Approved confidence:
 
-    High metal content body
+**SpecialistReference**
+
+Approved coverage:
+
+**Partial**
+
+Approved future ConditionSet:
+
+    Rocky body
         +
     Ammonia
         +
     gravity <= 0.27 g
-
-Production ConditionSet B:
-
-    High metal content body
         +
-    CarbonDioxide
-        +
-    temperature < 195 K
-        +
-    gravity <= 0.27 g
+    GalacticRegionIds [1, 4, 9, 26]
 
-0.27 g is inclusive on both paths.
+0.27 g is inclusive.
 
-195 K is exclusive and applies only to CarbonDioxide.
+Do not promote:
 
-Methane, Water, minimum gravity, 0.276 g, the 197-K BioScan CO2 extension,
-pressure, mandatory volcanism, region and stellar occurrence remain
-unpromoted.
+- minimum gravity;
+- BioScan 0.276-g maximum;
+- the observed 152-177-K temperature envelope;
+- pressure;
+- mandatory volcanism;
+- excluded regions;
+- stellar occurrence truth.
 
-No new evaluator primitive was added.
+No Commander field corroboration exists.
+
+No new evaluator primitive is required.
 
 Exact next engineering action:
 
-**Perform a read-only focused Frutexa Flammasis current-source disposition.**
-
-Flammasis is NOT production-approved.
-
-Do not implement Flammasis until the focused disposition earns an explicit
-approval boundary.
+**Implement Frutexa Flammasis test-first.**
 
 Do not mark Frutexa Complete.
 
@@ -1362,25 +1364,20 @@ normalized.
 
 Status:
 
-**ACTIVE / 70 OF 90 REPRESENTED / 20 MISSING / FRUTEXA FLAMMASIS FOCUSED DISPOSITION NEXT**
+**ACTIVE / 70 OF 90 REPRESENTED / 20 MISSING / FRUTEXA FLAMMASIS PRODUCTION NEXT**
 
 Current hard implementation checkpoint:
 
 `5fd1eb8 - feat: add sourced Frutexa Metallicum occurrence rules`
 
+Continuity checkpoint entering production preparation:
+
+`4e75e6c - docs: seal Frutexa Metallicum production boundary`
+
 Verified engineering boundary:
-
-    Metallicum:
-        24 / 24 GREEN
-
-    Frutexa:
-        90 / 90 GREEN
 
     Core:
         1317 / 1317 GREEN / GIG
-
-    Mission Control:
-        Codespaces cross-build GREEN
 
     original-Odyssey field:
         70 / 90 represented
@@ -1412,102 +1409,128 @@ Metallicum:
     SpecialistReference
     Partial
 
-    implementation:
-        5fd1eb8
-
-    ConditionSet A:
-        High metal content body
-            +
-        Ammonia
-            +
-        gravity <= 0.27 g
-
-    ConditionSet B:
-        High metal content body
-            +
-        CarbonDioxide
-            +
-        temperature < 195 K
-            +
-        gravity <= 0.27 g
-
-    gravity 0.27 g:
-        inclusive
-
-    CarbonDioxide 195 K:
-        exclusive
-
-    unpromoted:
-        minimum gravity
-        BioScan 0.276-g maximum
-        Canonn approximately 0.28-g observed maximum
-        BioScan CO2 extension through 197 K
-        pressure
-        mandatory volcanism
-        Methane
-        Water
-        region
-        stellar occurrence truth
-
 Sponsae:
 
     REPRESENTED
     SpecialistReference
     Partial
 
-Dedicated Frutexa coverage regression now owns:
-
-    Acus
-    Collum
-    Metallicum
-    Sponsae
-
-Frutexa Complete remains:
-
-    false
-
-#### Next Frutexa slice - Flammasis
+#### Flammasis
 
 Status:
 
-**SELECTED FOR FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED**
+**APPROVED FOR TEST-FIRST PRODUCTION**
 
-Existing sealed candidate order after Metallicum:
+Identity:
 
-    Flammasis
-        before
-    Fera
+    $Codex_Ent_Shrubs_04
+    Frutexa Flammasis
+    10,326,000 Cr
 
-Flabellum remains separately deferred pending defended exact canonical
-excluded-region breadth for its negative Scutum-Centaurus direction.
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Approved ConditionSet:
+
+    Rocky body
+        +
+    Ammonia
+        +
+    gravity <= 0.27 g
+        +
+    GalacticRegionIds [1, 4, 9, 26]
+
+Numeric semantics:
+
+    gravity maximum:
+        0.27 g
+        inclusive
+
+Positive regional semantics:
+
+    1:
+        Galactic Centre
+
+    4:
+        Odin's Hold
+
+    9:
+        Inner Scutum-Centaurus Arm
+
+    26:
+        Outer Scutum-Centaurus Arm
+
+Not promoted:
+
+    minimum gravity
+    BioScan maximum gravity 0.276 g
+    observed 152-177-K temperature envelope
+    pressure
+    mandatory volcanism
+    excluded regions
+    stellar occurrence truth
+
+Commander Warehouse:
+
+    sealed 105-journal pass
+    zero Flammasis exact body keys
+
+Therefore:
+
+    FieldCorroborated:
+        NOT EARNED
+
+    SpecialistReference:
+        APPROVED
+
+No new evaluator primitive is required.
+
+Partial coverage preserves Indeterminate outside represented Knowledge.
 
 Exact next action:
 
-**Perform a read-only focused Frutexa Flammasis current-source disposition.**
+**Implement Frutexa Flammasis test-first.**
 
-The focused pass must:
+The production operation must:
 
-- retrieve and reconcile current specialist evidence;
-- compare it with the sealed earlier Frutexa selection evidence;
-- identify the smallest defensible Partial occurrence representation, if any;
-- separate maintained specialist conditions from empirical population
-  envelopes;
-- preserve contradictions rather than averaging them;
-- determine whether any Commander Warehouse evidence exists;
-- decide whether temperature, gravity, pressure, volcanism, region or stellar
-  conditions are actually earned;
-- determine whether one or multiple ConditionSets are required;
-- determine whether a new evaluator primitive is genuinely required.
+- create dedicated Flammasis behavior tests first;
+- prove expected RED while Flammasis is absent;
+- add exactly one ConditionSet;
+- require Rocky body;
+- require Ammonia;
+- use gravity <= 0.27 g inclusive;
+- keep 0.276 g provenance-only;
+- invent no minimum gravity;
+- require no temperature;
+- require no pressure;
+- require no volcanism;
+- require GalacticRegionIds [1, 4, 9, 26];
+- prove all four approved regions are represented;
+- preserve Partial Indeterminate outside the represented region set;
+- make missing region Knowledge explicitly Indeterminate;
+- add no excluded-region condition;
+- add no stellar occurrence condition;
+- update the dedicated Frutexa coverage regression to add Flammasis;
+- keep Frutexa Complete false;
+- use no new evaluator primitive;
+- run focused Flammasis, Frutexa, Core and supported Codespaces build
+  verification before production sealing.
 
-Until explicit approval:
+Until production succeeds:
 
-    Flammasis production:
-        ABSENT
+    original field:
+        70 / 90 represented
 
-    Flammasis production approval:
-        NONE
+    original missing:
+        20 / 90
 
-Do not implement Flammasis during the focused disposition.
+    Frutexa:
+        4 / 7 represented
 
 Do not mark Frutexa Complete.
 
