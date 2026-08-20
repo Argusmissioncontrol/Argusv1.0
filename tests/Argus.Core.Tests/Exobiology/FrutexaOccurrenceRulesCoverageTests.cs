@@ -28,7 +28,8 @@ public sealed class FrutexaOccurrenceRulesCoverageTests
             new[]
             {
                 "Frutexa Acus",
-                "Frutexa Collum"
+                "Frutexa Collum",
+                "Frutexa Sponsae"
             },
             representedSpecies);
 

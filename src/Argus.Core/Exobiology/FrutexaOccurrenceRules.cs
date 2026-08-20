@@ -331,6 +331,123 @@ internal static class FrutexaOccurrenceRules
                         ProvenanceNotes =
                             "Deep Space Network supplies the conservative Rocky / SulphurDioxide / maximum-0.27-g Collum baseline. Current Canonn reports approximately 90% Rocky and 10% High Metal Content, Sulphur Dioxide, Insignificant volcanism, approximately 132.00-210.31 K, approximately 0.04-0.28 g and empirical pressure observations, with no Galactic Arm preference. Current EDMC-BioScan represents a Rocky empirical path around 132-215 K and approximately 0.04-0.276 g plus a separately shaped High Metal Content empirical path around 132-135 K and approximately 0.265-0.276 g with empirical pressure/no-volcanism refinements. High Metal Content, empirical temperature bounds, empirical pressure, empirical minimum gravity, the approximately 0.276/0.28 g extensions and mandatory no-volcanism are not promoted into the conservative production path. HMC compatibility is preserved as provenance and is not treated as impossible. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Shrubs_06",
+            SpeciesName:
+                "Frutexa Sponsae",
+            Genus:
+                ExobiologyGenus.Frutexa,
+
+            // Explicit ConditionSets own matching for this shelf.
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "focused current-source disposition 2026-08-20; BioScan frutexa.py 05ebd72 / 2025-02-22",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative specialist Frutexa Sponsae Rocky / Water / maximum-0.27-g Partial path. Narrower Canonn and EDMC-BioScan gravity observations plus temperature, pressure and volcanism observations remain explicit provenance and are not promoted into replacement universal occurrence law.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Deep Space Network supplies the maintained
+                        // species-level baseline:
+                        //
+                        //     thin Water atmosphere
+                        //         +
+                        //     Rocky planet
+                        //         +
+                        //     Maximum gravity: 0.27
+                        //
+                        // Current Canonn independently corroborates
+                        // Rocky / Water compatibility.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Water"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body"
+                            },
+
+                        // DSN states a maximum gravity of 0.27 g.
+                        //
+                        // The maintained wording is a maximum, so ARGUS
+                        // represents the boundary inclusively.
+                        //
+                        // Current Canonn's observed population reaches
+                        // approximately 0.06 g.
+                        //
+                        // Current EDMC-BioScan uses an empirical
+                        // 0.04-0.056 g envelope.
+                        //
+                        // Those narrower population observations do not
+                        // override or average with the maintained DSN
+                        // maximum.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    true),
+
+                        // No SurfaceTemperatureK:
+                        //
+                        // Current Canonn reports approximately
+                        // 392.62-451.95 K observations.
+                        //
+                        // DSN and current BioScan do not establish a
+                        // universal Sponsae temperature requirement.
+
+                        // No SurfacePressurePa:
+                        //
+                        // Current Canonn reports observational pressure
+                        // extrema, not a maintained universal requirement.
+
+                        // No VolcanismRequirement:
+                        //
+                        // DSN states no species-level volcanism condition.
+                        // Current Canonn reports Insignificant.
+                        // Current BioScan represents both None and
+                        // water-family volcanism empirical branches.
+                        //
+                        // No single universal volcanism law is earned.
+
+                        // No GalacticRegionIds / ExcludedGalacticRegionIds:
+                        //
+                        // Current Canonn reports No Preference.
+                        // DSN and BioScan add no Sponsae region filter.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "focused current-source disposition 2026-08-20; BioScan frutexa.py 05ebd72 / 2025-02-22",
+
+                        ProvenanceNotes =
+                            "Deep Space Network supplies the conservative Rocky / Water / maximum 0.27 g Sponsae baseline. Current Canonn corroborates Rocky / Water and reports Insignificant volcanism, approximately 392.62-451.95 K, approximately 0.04-0.06 g, observational pressure extrema and no Galactic Arm preference. Current EDMC-BioScan contains empirical Rocky / Water branches using approximately 0.04-0.056 g with either None or water-family volcanism. The 0.04-g minimum, 0.056-g empirical maximum, current Canonn numeric extrema and all volcanism observations are not promoted into the production ConditionSet. The sealed Commander Warehouse selection searched 105 Frontier journals and found zero Sponsae raw hits, CodexEntry anchors or exact body keys. Coverage remains Partial."
+                    }
                 })
     };
 
