@@ -415,13 +415,13 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a read-only focused Frutexa Metallicum current-source disposition.
+Implement Frutexa Metallicum test-first.
 
 Current hard continuity checkpoint entering this operation:
 
-`c2622d0`
+`ff042ae`
 
-`feat: add sourced Frutexa Sponsae occurrence rule`
+`docs: seal Frutexa Sponsae production boundary`
 
 Current hard implementation checkpoint:
 
@@ -429,22 +429,13 @@ Current hard implementation checkpoint:
 
 `feat: add sourced Frutexa Sponsae occurrence rule`
 
-The Sponsae production seal will establish the next docs-only continuity
+This Metallicum approval seal will establish the next docs-only continuity
 checkpoint.
 
 Verified engineering boundary:
 
-    Sponsae:
-        20 / 20 GREEN
-
-    Frutexa:
-        66 / 66 GREEN
-
     Core:
         1293 / 1293 GREEN / GIG
-
-    Mission Control:
-        Codespaces cross-build GREEN
 
     original-Odyssey field:
         69 / 90 represented
@@ -453,60 +444,94 @@ Verified engineering boundary:
     Frutexa:
         3 / 7 represented
 
-    Frutexa Complete coverage:
+    Frutexa Complete:
         false
 
-Frutexa Sponsae:
+Frutexa Metallicum focused disposition:
 
-    REPRESENTED
+    COMPLETE
 
-    confidence:
-        SpecialistReference
+Production decision:
 
-    coverage:
-        Partial
+    APPROVED FOR TEST-FIRST PRODUCTION
 
-    production path:
-        Rocky + Water + gravity <= 0.27 g
+Confidence:
 
-    maximum inclusive:
-        true
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Approved ConditionSet A:
+
+    High metal content body
+        +
+    Ammonia
+        +
+    gravity <= 0.27 g
+
+Approved ConditionSet B:
+
+    High metal content body
+        +
+    CarbonDioxide
+        +
+    temperature < 195 K
+        +
+    gravity <= 0.27 g
+
+Boundary semantics:
+
+    gravity 0.27 g:
+        inclusive on both paths
+
+    temperature 195 K:
+        exclusive
+        CarbonDioxide path only
 
 Not promoted:
 
-    BioScan maximum gravity 0.056 g
     minimum gravity
-    temperature
+    BioScan 0.276-g maximum
+    Canonn observed approximately 0.28-g maximum
+    BioScan Ammonia temperature envelope
+    BioScan CO2 extension through 197 K
     pressure
-    mandatory volcanism
+    mandatory no-volcanism
+    Methane production path
+    Water production path
     regional occurrence conditions
     stellar occurrence truth
 
-No new occurrence evaluator primitive was added.
+Current species-level Canonn supports:
 
-The dedicated Frutexa coverage regression now owns:
+    High Metal Content
+    Ammonia
+    Carbon Dioxide
 
-    Acus
-    Collum
-    Sponsae
+The older historical audit statement `Canonn also Water` is superseded for
+current planning but preserved in the historical Batch-3 evidence.
 
-Known Linux Codespaces limitation:
+BioScan Methane and Water remain empirical-source breadth only.
 
-    the Windows App SDK XAML compiler used by the Eye prototype can fail under
-    Linux while Mission Control and Core remain green.
+Commander Warehouse:
 
-Do not treat that Linux-only XAML failure as Sponsae implementation failure.
+    prior sealed 105-journal pass
+    zero Metallicum exact body keys
 
-Exact next research operation:
+FieldCorroborated confidence is not earned.
 
-    Frutexa Metallicum focused disposition
+No new evaluator primitive is required.
 
-Existing current research indicates Metallicum has multiple specialist
-atmosphere branches and source-breadth questions.
+Partial nonmatches remain Indeterminate rather than Impossible.
 
-Metallicum is NOT production-approved.
+Exact next operation:
 
-The focused pass must reconcile those branches before implementation.
+    test-first Frutexa Metallicum production
+
+The production operation must update the dedicated Frutexa coverage regression
+to include Metallicum while keeping Frutexa Complete false.
 
 Do not mark Frutexa Complete.
 

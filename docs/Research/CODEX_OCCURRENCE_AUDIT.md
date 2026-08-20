@@ -1958,21 +1958,492 @@ Existing next-candidate ordering after Sponsae:
 Flabellum remains deferred pending defended exact canonical excluded-region
 breadth for its negative Scutum-Centaurus direction.
 
+### Frutexa Metallicum - APPROVED FOR TEST-FIRST PRODUCTION
+
+Identity:
+
+    $Codex_Ent_Shrubs_03
+    Frutexa Metallicum
+    1,632,500 Cr
+
+Focused disposition completed:
+
+    2026-08-20
+
+Focused source retrieval:
+
+    2026-08-20T13:44:23Z
+
+Continuity checkpoint entering approval:
+
+    ff042ae
+        docs: seal Frutexa Sponsae production boundary
+
+Current implementation checkpoint:
+
+    c2622d0
+        feat: add sourced Frutexa Sponsae occurrence rule
+
+Verified engineering boundary:
+
+    Core:
+        1293 / 1293 GREEN / GIG
+
+    original Odyssey field:
+        69 / 90 represented
+        21 / 90 missing
+
+    Frutexa:
+        3 / 7 represented
+
+    Frutexa Complete:
+        false
+
+Decision:
+
+    APPROVED FOR TEST-FIRST PRODUCTION
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Exactly two conservative future production ConditionSets are approved.
+
+#### ConditionSet A - Ammonia
+
+    AtmosphereTypes:
+        Ammonia
+
+    PlanetClasses:
+        High metal content body
+
+    SurfaceGravityG:
+        maximum 0.27
+        maximum inclusive true
+
+No minimum gravity condition is approved.
+
+No temperature condition is approved for the Ammonia path.
+
+No pressure condition is approved.
+
+No mandatory volcanism condition is approved.
+
+No positive galactic-region condition is approved.
+
+No excluded galactic-region condition is approved.
+
+No stellar occurrence condition is approved.
+
+#### ConditionSet B - Carbon Dioxide
+
+    AtmosphereTypes:
+        CarbonDioxide
+
+    PlanetClasses:
+        High metal content body
+
+    SurfaceTemperatureK:
+        maximum 195
+        maximum inclusive false
+
+    SurfaceGravityG:
+        maximum 0.27
+        maximum inclusive true
+
+No minimum gravity condition is approved.
+
+The 195-K maximum applies only to the represented CarbonDioxide path.
+
+No pressure condition is approved.
+
+No mandatory volcanism condition is approved.
+
+No positive galactic-region condition is approved.
+
+No excluded galactic-region condition is approved.
+
+No stellar occurrence condition is approved.
+
+No new occurrence evaluator primitive is required.
+
+#### Current source reconciliation
+
+Current Deep Space Network states:
+
+    thin Carbon dioxide or Ammonia atmosphere
+
+    High Metal Content planets
+
+    for Carbon dioxide atmospheres:
+        mean temperature inferior to 195 K
+
+    maximum gravity:
+        0.27 g
+
+This is the maintained specialist baseline used for the two approved
+conservative Partial paths.
+
+Current Canonn species-level Metallicum reports:
+
+    Planetary Body Type:
+        High Metal Content
+
+    Atmosphere:
+        Ammonia 54 percent
+        Carbon Dioxide 46 percent
+
+    Volcanism:
+        No Volcanism
+
+    Galactic Arm Preference:
+        No Preference
+
+    observed temperature:
+        approximately 100.11-399.90 K
+
+    observed pressure:
+        approximately 0.000986946-0.098687469 atm
+
+    observed gravity:
+        approximately 0.04-0.28 g
+
+Current Canonn therefore independently corroborates:
+
+    High Metal Content
+    Ammonia
+    Carbon Dioxide
+
+Its aggregate numeric population extrema are observations.
+
+They are not promoted into per-atmosphere universal ARGUS occurrence law.
+
+#### Historical audit correction / provenance preservation
+
+The earlier Batch-3 audit table contains the historical statement:
+
+    Canonn also Water
+
+That historical row is intentionally preserved as evidence of the earlier
+research checkpoint.
+
+It is superseded for CURRENT Metallicum planning by the focused
+2026-08-20 species-level retrieval.
+
+Current species-level Canonn does NOT list Water for Metallicum.
+
+Current source ownership is therefore:
+
+    DSN:
+        Ammonia / Carbon Dioxide
+
+    Canonn:
+        Ammonia / Carbon Dioxide
+
+    BioScan:
+        Ammonia / CarbonDioxide
+        plus empirical Methane / Water branches
+
+Do not silently reinterpret the historical row as current truth.
+
+#### Current EDMC-BioScan evidence
+
+Current BioScan contains four empirical paths.
+
+Ammonia:
+
+    High metal content body
+    minimum gravity 0.04 g
+    maximum gravity 0.276 g
+    temperature 152-176 K
+    maximum pressure 0.01
+    volcanism None
+
+CarbonDioxide:
+
+    High metal content body
+    minimum gravity 0.04 g
+    maximum gravity 0.276 g
+    temperature 146-197 K
+    minimum pressure 0.002
+    volcanism None
+
+Methane:
+
+    High metal content body
+    minimum gravity 0.05 g
+    maximum gravity 0.1 g
+    temperature 100-300 K
+
+The maintained source explicitly labels that Methane branch:
+
+    Only two samples
+
+Water:
+
+    High metal content body
+    minimum gravity 0.04 g
+    maximum gravity 0.07 g
+    maximum temperature 400 K
+    maximum pressure 0.07
+    volcanism None
+
+The Methane and Water paths remain empirical-source breadth.
+
+They are NOT approved for production by this boundary.
+
+#### Gravity reconciliation
+
+Maintained DSN:
+
+    maximum gravity 0.27 g
+
+Current BioScan Ammonia / CO2 empirical maximum:
+
+    0.276 g
+
+Current Canonn observed maximum:
+
+    approximately 0.28 g
+
+ARGUS does not average those values.
+
+The approved conservative Partial boundary is:
+
+    maximum gravity 0.27 g
+    inclusive true
+
+BioScan 0.276 g and Canonn approximately 0.28 g remain provenance.
+
+No minimum gravity is promoted.
+
+#### Carbon Dioxide temperature reconciliation
+
+Maintained DSN says:
+
+    mean temperature inferior to 195 K
+
+The approved conservative CarbonDioxide representation is therefore:
+
+    maximum temperature 195 K
+    maximum inclusive false
+
+Current BioScan extends its empirical CO2 envelope through:
+
+    197 K
+
+That is retained as explicit disagreement provenance.
+
+It is not averaged with 195 K.
+
+Current Canonn's aggregate 100.11-399.90-K Metallicum population does not
+identify which atmosphere owns each extreme and therefore cannot be promoted
+as a per-atmosphere universal condition.
+
+Because coverage remains Partial, a known CO2 body outside the represented
+temperature path remains:
+
+    Indeterminate
+
+not:
+
+    Impossible
+
+#### Ammonia temperature reconciliation
+
+DSN does not state a Metallicum-specific Ammonia temperature condition.
+
+BioScan's 152-176-K Ammonia envelope is empirical.
+
+Therefore:
+
+    production Ammonia temperature condition:
+        NONE
+
+#### Pressure reconciliation
+
+DSN states no Metallicum pressure requirement.
+
+Canonn provides observational aggregate pressure statistics.
+
+BioScan provides path-specific empirical pressure refinements.
+
+Therefore:
+
+    production pressure condition:
+        NONE
+
+#### Volcanism reconciliation
+
+Current Canonn reports:
+
+    No Volcanism
+
+BioScan reports None for the maintained Ammonia and CO2 empirical paths.
+
+DSN does not state no-volcanism as a Metallicum species-level occurrence
+requirement.
+
+Therefore:
+
+    mandatory no-volcanism:
+        NOT APPROVED
+
+    production volcanism condition:
+        NONE
+
+No-volcanism observations remain provenance.
+
+#### Region reconciliation
+
+Current Canonn:
+
+    No Preference
+
+DSN:
+
+    no region condition
+
+BioScan:
+
+    no Metallicum region filter
+
+Therefore:
+
+    positive region condition:
+        NONE
+
+    excluded region condition:
+        NONE
+
+#### Stellar-class reconciliation
+
+Frutexa parent-star class determines colour variant.
+
+That is variant determination, not occurrence eligibility.
+
+Therefore:
+
+    stellar occurrence condition:
+        NONE
+
+#### Commander Warehouse evidence
+
+The sealed remaining-Frutexa selection searched:
+
+    105 Frontier journals
+
+For Metallicum it found:
+
+    0 raw hits
+    0 CodexEntry anchors
+    0 exact body keys
+
+Therefore FieldCorroborated confidence is not earned.
+
+SpecialistReference remains the approved confidence.
+
+#### Approved future test-first production contract
+
+Species:
+
+    $Codex_Ent_Shrubs_03
+    Frutexa Metallicum
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+ConditionSet A:
+
+    High metal content body
+        +
+    Ammonia
+        +
+    gravity <= 0.27 g
+
+ConditionSet B:
+
+    High metal content body
+        +
+    CarbonDioxide
+        +
+    temperature < 195 K
+        +
+    gravity <= 0.27 g
+
+Do NOT promote:
+
+    minimum gravity 0.04 g
+    BioScan maximum gravity 0.276 g
+    Canonn observed maximum gravity approximately 0.28 g
+    BioScan Ammonia 152-176-K range
+    BioScan CO2 extension through 197 K
+    Canonn aggregate temperature extrema as per-atmosphere law
+    path-specific BioScan pressure bounds
+    mandatory no-volcanism
+    Methane production path
+    Water production path
+    positive regions
+    excluded regions
+    stellar class as occurrence truth
+
+Coverage remains:
+
+    Partial
+
+Outside represented paths:
+
+    Indeterminate
+
+not:
+
+    Impossible
+
 ### Exact next action
 
-Perform a read-only focused Frutexa Metallicum current-source disposition.
+Implement Frutexa Metallicum test-first.
 
-Metallicum is NOT production-approved by this production seal.
+The production operation must:
 
-Existing research indicates multiple specialist branches and source-breadth
-questions.
+- create dedicated Metallicum behavior tests before production modification;
+- prove Metallicum is absent at the RED boundary;
+- add exactly the two approved ConditionSets;
+- keep the Ammonia path temperature-free;
+- make 0.27 g inclusive on both paths;
+- make 195 K exclusive on the CarbonDioxide path only;
+- prove 0.276 g is not promoted as the production gravity ceiling;
+- prove 197 K is not promoted as the represented CO2 temperature ceiling;
+- prove no minimum gravity requirement is invented;
+- prove pressure is not required;
+- prove volcanism is not mandatory;
+- prove Methane remains outside represented production Knowledge;
+- prove Water remains outside represented production Knowledge;
+- prove arbitrary or missing GalacticRegion does not block either path;
+- preserve Partial nonmatches as Indeterminate rather than Impossible;
+- update the dedicated Frutexa coverage regression from
+  Acus + Collum + Sponsae to Acus + Collum + Sponsae + Metallicum;
+- keep Frutexa Complete coverage false;
+- use no new evaluator primitive.
 
-The focused disposition must decide the smallest defensible Partial
-representation, if any, without collapsing empirical branches into invented
-universal occurrence law.
+Until production succeeds:
 
-Do not add a new evaluator primitive unless a concrete missing capability
-earns one.
+    original field:
+        69 / 90 represented
+
+    original missing:
+        21 / 90
+
+    Frutexa:
+        3 / 7 represented
 
 Do not mark Frutexa Complete.
 

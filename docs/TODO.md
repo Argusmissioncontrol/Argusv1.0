@@ -30,52 +30,83 @@ Current accepted implementation checkpoint:
 
 `feat: add sourced Frutexa Sponsae occurrence rule`
 
-Current continuity checkpoint entering the next research slice:
+Current continuity checkpoint entering production preparation:
 
-`c2622d0`
+`ff042ae`
 
-`feat: add sourced Frutexa Sponsae occurrence rule`
+`docs: seal Frutexa Sponsae production boundary`
 
-This Sponsae production seal will establish the next docs-only continuity
+This Metallicum approval seal will establish the next docs-only continuity
 checkpoint.
 
 Verified engineering boundary:
 
-- Sponsae: **20 / 20 GREEN**;
-- Frutexa: **66 / 66 GREEN**;
 - Core: **1293 / 1293 GREEN / GIG**;
 - original-Odyssey field: **69 / 90 represented**;
 - original-Odyssey missing: **21 / 90**;
 - Frutexa: **3 / 7 represented**;
 - Frutexa Complete coverage: **FALSE**.
 
-Frutexa Sponsae:
+Focused Metallicum disposition:
 
-**REPRESENTED / SpecialistReference / Partial**
+**COMPLETE / APPROVED FOR TEST-FIRST PRODUCTION**
 
-Production path:
+Approved confidence:
 
-    Rocky
+**SpecialistReference**
+
+Approved coverage:
+
+**Partial**
+
+Approved future ConditionSet A:
+
+    High metal content body
         +
-    Water
+    Ammonia
         +
     gravity <= 0.27 g
 
-The 0.27-g maximum is inclusive.
+Approved future ConditionSet B:
 
-BioScan 0.056 g, minimum gravity, temperature, pressure, mandatory volcanism,
-regional conditions and stellar occurrence truth remain unpromoted.
+    High metal content body
+        +
+    CarbonDioxide
+        +
+    temperature < 195 K
+        +
+    gravity <= 0.27 g
 
-No new evaluator primitive was added.
+0.27 g is inclusive.
+
+195 K is exclusive and applies only to the CarbonDioxide path.
+
+Do not promote:
+
+- minimum gravity;
+- BioScan 0.276-g maximum;
+- Canonn observed approximately 0.28-g maximum;
+- BioScan Ammonia temperature envelope;
+- BioScan CO2 extension through 197 K;
+- pressure;
+- mandatory no-volcanism;
+- Methane;
+- Water;
+- regional conditions;
+- stellar occurrence truth.
+
+Current species-level Canonn supports Ammonia / Carbon Dioxide only.
+
+The older historical `Canonn also Water` audit statement is superseded for
+current planning but is not rewritten out of historical evidence.
+
+No Commander field corroboration exists.
+
+No new evaluator primitive is required.
 
 Exact next engineering action:
 
-**Perform a read-only focused Frutexa Metallicum current-source disposition.**
-
-Metallicum is NOT production-approved.
-
-Do not implement Metallicum until that focused disposition earns an explicit
-approval boundary.
+**Implement Frutexa Metallicum test-first.**
 
 Do not mark Frutexa Complete.
 
@@ -1351,19 +1382,17 @@ normalized.
 
 Status:
 
-**ACTIVE / 69 OF 90 REPRESENTED / 21 MISSING / FRUTEXA METALLICUM FOCUSED DISPOSITION NEXT**
+**ACTIVE / 69 OF 90 REPRESENTED / 21 MISSING / FRUTEXA METALLICUM PRODUCTION NEXT**
 
 Current hard implementation checkpoint:
 
 `c2622d0 - feat: add sourced Frutexa Sponsae occurrence rule`
 
+Current continuity checkpoint entering production preparation:
+
+`ff042ae - docs: seal Frutexa Sponsae production boundary`
+
 Verified engineering boundary:
-
-    Sponsae:
-        20 / 20 GREEN
-
-    Frutexa:
-        66 / 66 GREEN
 
     Core:
         1293 / 1293 GREEN / GIG
@@ -1375,7 +1404,7 @@ Verified engineering boundary:
     Frutexa:
         3 / 7 represented
 
-    Frutexa Complete genus coverage:
+    Frutexa Complete:
         false
 
 #### Represented Frutexa
@@ -1398,116 +1427,151 @@ Sponsae:
     SpecialistReference
     Partial
 
-Sponsae implementation:
+#### Metallicum
 
-    c2622d0
-        feat: add sourced Frutexa Sponsae occurrence rule
+Status:
 
-Sponsae production path:
+**APPROVED FOR TEST-FIRST PRODUCTION**
 
-    Rocky
+Identity:
+
+    $Codex_Ent_Shrubs_03
+    Frutexa Metallicum
+    1,632,500 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Approved ConditionSet A:
+
+    High metal content body
         +
-    Water
+    Ammonia
         +
     gravity <= 0.27 g
 
-Maximum inclusive:
+Approved ConditionSet B:
 
-    true
+    High metal content body
+        +
+    CarbonDioxide
+        +
+    temperature < 195 K
+        +
+    gravity <= 0.27 g
+
+Numeric semantics:
+
+    gravity maximum:
+        0.27 g
+        inclusive
+        both paths
+
+    CO2 temperature maximum:
+        195 K
+        exclusive
+        CarbonDioxide path only
+
+Current source correction:
+
+    historical Batch-3 audit:
+        Canonn also Water
+
+    current species-level Canonn:
+        Ammonia / Carbon Dioxide only
+
+The historical row remains historical evidence.
+
+Current planning uses the focused 2026-08-20 species-level retrieval.
+
+BioScan empirical-only breadth:
+
+    Methane:
+        explicitly only two samples
+
+    Water:
+        empirical path
+
+Neither is approved for production.
 
 Not promoted:
 
     minimum gravity
-    BioScan maximum gravity 0.056 g
-    temperature
+    BioScan maximum gravity 0.276 g
+    Canonn observed maximum gravity approximately 0.28 g
+    Ammonia temperature envelope
+    CO2 extension through 197 K
     pressure
-    mandatory volcanism
-    regional occurrence conditions
+    mandatory no-volcanism
+    Methane
+    Water
+    positive regions
+    excluded regions
     stellar occurrence truth
 
-No new evaluator primitive was added.
+Commander Warehouse:
 
-Dedicated Frutexa coverage regression now owns:
+    prior sealed 105-journal pass
+    zero Metallicum exact body keys
 
-    Acus
-    Collum
-    Sponsae
+Therefore:
 
-Frutexa Complete remains:
+    FieldCorroborated:
+        NOT EARNED
 
-    false
+    SpecialistReference:
+        APPROVED
 
-#### Next Frutexa slice - Metallicum
+No new evaluator primitive is required.
 
-Status:
-
-**SELECTED FOR FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED**
-
-Existing sealed ranking after Sponsae:
-
-    Metallicum
-        before
-    Flammasis
-        before
-    Fera
-
-Flabellum remains separately deferred because its negative regional direction
-still requires defended exact canonical excluded-region breadth.
-
-Existing Metallicum research indicates:
-
-    body class:
-        High metal content
-
-    maintained specialist atmosphere direction:
-        CarbonDioxide OR Ammonia
-
-    additional empirical BioScan branches:
-        Methane
-        Water
-
-    maintained CarbonDioxide temperature direction:
-        below 195 K
-
-    maintained maximum gravity direction:
-        0.27 g
-
-The additional Methane and Water branches remain empirical/source-breadth
-questions.
-
-Do not promote those branches merely because they exist in BioScan.
-
-Do not average conflicting or broader empirical observations into invented
-universal occurrence law.
+Partial coverage preserves Indeterminate outside represented Knowledge.
 
 Exact next action:
 
-**Perform a read-only focused Frutexa Metallicum current-source disposition.**
+**Implement Frutexa Metallicum test-first.**
 
-The focused pass must decide:
+The production operation must:
 
-- whether the maintained production baseline should contain one or multiple
-  ConditionSets;
-- whether Ammonia and CarbonDioxide are independently defended;
-- whether Methane and Water are provenance-only or earn production paths;
-- whether the below-195-K bound applies only to CarbonDioxide or more broadly;
-- whether the 0.27-g maximum is defended across represented paths;
-- whether any Commander Warehouse evidence exists;
-- whether any regional, pressure, volcanism or stellar occurrence conditions
-  are earned;
-- whether a new evaluator primitive is actually required.
+- create dedicated Metallicum behavior tests first;
+- prove expected RED while Metallicum is absent;
+- add exactly two ConditionSets;
+- keep Ammonia temperature-free;
+- make gravity <= 0.27 g inclusive on both paths;
+- make CarbonDioxide temperature < 195 K exclusive;
+- keep 0.276 g provenance-only;
+- keep the BioScan 197-K extension provenance-only;
+- invent no minimum gravity;
+- require no pressure;
+- require no volcanism;
+- exclude Methane from represented production Knowledge;
+- exclude Water from represented production Knowledge;
+- require no galactic region;
+- preserve Partial nonmatches as Indeterminate;
+- update the dedicated Frutexa coverage regression to add Metallicum;
+- keep Frutexa Complete false;
+- use no new evaluator primitive;
+- run focused Metallicum, Frutexa, Core and supported presentation/build
+  verification before sealing production.
 
-Until explicit approval:
+Until production succeeds:
 
-    Metallicum production:
-        ABSENT
+    original field:
+        69 / 90 represented
 
-    Metallicum production approval:
-        NONE
+    original missing:
+        21 / 90
 
-Do not implement Metallicum during the focused disposition.
+    Frutexa:
+        3 / 7 represented
 
 Do not mark Frutexa Complete.
+
+CODEX-04 remains active.
 
 Do not begin BSR-08.
 
