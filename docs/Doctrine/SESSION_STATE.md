@@ -415,7 +415,13 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a read-only remaining-Frutexa next-slice selection.
+Perform a read-only focused Frutexa Sponsae current-source disposition.
+
+Current hard continuity checkpoint entering the operation:
+
+`c2fed0d`
+
+`docs: seal Frutexa Collum production boundary`
 
 Current hard implementation checkpoint:
 
@@ -423,53 +429,23 @@ Current hard implementation checkpoint:
 
 `feat: add sourced Frutexa Collum occurrence rule`
 
-Previous Collum approval checkpoint:
-
-`01452ed`
-
-`docs: approve Frutexa Collum production path`
-
-This Collum production seal will establish the next docs-only continuity
+This Sponsae selection seal will establish the next docs-only continuity
 checkpoint.
 
-Verified Collum implementation boundary:
-
-    original test-first RED:
-        0 pass / 20 fail
-
-    Collum:
-        20 / 20 GREEN
-
-    Frutexa coverage ownership:
-        1 / 1 GREEN
-
-    Frutexa:
-        46 / 46 GREEN
+Verified engineering boundary:
 
     Core:
         1273 / 1273 GREEN / GIG
 
-    full serial solution rebuild:
-        GREEN
+    original-Odyssey field:
+        68 / 90 represented
+        22 / 90 missing
 
-    compiler warnings:
-        0
+    Frutexa:
+        2 / 7 represented
 
-Current original-Odyssey field:
-
-    represented:
-        68 / 90
-
-    missing:
-        22 / 90
-
-Current Frutexa representation:
-
-    2 / 7 represented
-
-Frutexa Complete genus coverage:
-
-    false
+    Frutexa Complete coverage:
+        false
 
 Current represented Frutexa species:
 
@@ -481,45 +457,83 @@ Current represented Frutexa species:
         SpecialistReference
         Partial
 
-Represented Collum path:
-
-    Rocky body
-        +
-    SulphurDioxide
-        +
-    gravity <= 0.27 g
-
-Gravity maximum is inclusive.
-
-HMC remains source-backed provenance rather than a represented production
-body class.
-
-HMC is not declared impossible.
-
-Because Collum coverage is Partial, HMC nonmatches remain Indeterminate.
-
-No Collum temperature, pressure, mandatory volcanism or regional condition is
-represented.
-
-Commander Warehouse supplied no Collum field evidence.
-
-Exact next operation:
-
-    read-only remaining-Frutexa next-slice selection
-
-Selection candidates:
+The read-only remaining-Frutexa selection operation compared:
 
     Fera
     Flammasis
     Metallicum
     Sponsae
 
-Keep Flabellum deferred because exact excluded-region scope remains unresolved.
+Selection result:
 
-The selection pass must choose the next research/production candidate using
-current evidence quality and architecture fit.
+    Sponsae selected for focused disposition
 
-Do not implement any candidate during the selection pass.
+Production approval:
+
+    none
+
+Selection ranking:
+
+    1. Sponsae
+    2. Metallicum
+    3. Flammasis
+    4. Fera
+
+Flabellum remains deferred.
+
+Commander Warehouse result across the four active candidates:
+
+    105 journals searched
+
+    Fera:
+        0 exact body keys
+
+    Flammasis:
+        0 exact body keys
+
+    Metallicum:
+        0 exact body keys
+
+    Sponsae:
+        0 exact body keys
+
+No candidate gains FieldCorroborated confidence from the selection operation.
+
+Sponsae's strongest maintained species-level baseline is:
+
+    thin Water atmosphere
+        +
+    Rocky planet
+        +
+    maximum gravity 0.27 g
+
+Current Canonn corroborates Rocky / Water and reports no galactic-arm
+preference.
+
+Current EDMC-BioScan's narrower approximately 0.056 g ceiling and split
+None/water volcanism branches are empirical refinements, not automatically
+universal production law.
+
+The current Canonn species page reports `Insignificant` volcanism.
+
+The frozen historical audit contains different older Canonn-oriented volcanism
+wording.
+
+That difference must be preserved and examined explicitly rather than silently
+normalized.
+
+No new evaluator primitive is currently indicated.
+
+The likely conservative Rocky / Water / maximum-0.27-g shape remains a research
+candidate only.
+
+It is NOT production-approved yet.
+
+Exact next operation:
+
+    read-only focused Frutexa Sponsae current-source disposition
+
+Do not implement Sponsae during that operation.
 
 Do not mark Frutexa Complete.
 

@@ -30,67 +30,64 @@ Current accepted implementation checkpoint:
 
 `feat: add sourced Frutexa Collum occurrence rule`
 
-Previous Collum approval checkpoint:
+Current continuity checkpoint entering the next operation:
 
-`01452ed`
+`c2fed0d`
 
-`docs: approve Frutexa Collum production path`
+`docs: seal Frutexa Collum production boundary`
 
-This Collum production seal will establish the next docs-only continuity
+This Sponsae selection seal will establish the next docs-only continuity
 checkpoint.
 
-Current working branch:
+Verified engineering boundary:
 
-`feature/explorer-open-loop-continuity`
-
-Verified implementation boundary:
-
-- Collum: **20 / 20 GREEN**;
-- Frutexa coverage ownership: **1 / 1 GREEN**;
-- Frutexa: **46 / 46 GREEN**;
 - Core: **1273 / 1273 GREEN / GIG**;
-- full serial solution rebuild: **GREEN**;
-- compiler warnings: **0**.
+- original-Odyssey field: **68 / 90 represented**;
+- original-Odyssey missing: **22 / 90**;
+- Frutexa: **2 / 7 represented**;
+- Frutexa Complete coverage: **FALSE**.
 
-Current original-Odyssey working coverage:
+The remaining-Frutexa read-only selection operation is complete.
 
-- **68 / 90 represented**;
-- **22 / 90 missing**.
+Selection result:
 
-Current Frutexa representation:
+**FRUTEXA SPONSAE SELECTED FOR FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED**
 
-- **2 / 7 represented**;
-- Complete genus coverage: **FALSE**.
+Selection ranking:
 
-Collum is production-complete for its current CODEX-04 slice:
+1. Sponsae;
+2. Metallicum;
+3. Flammasis;
+4. Fera.
 
-    SpecialistReference
-    Partial
+Flabellum remains deferred.
 
-Represented path:
+No active selection candidate had Commander Warehouse field corroboration.
+
+Sponsae strongest maintained baseline:
 
     Rocky
         +
-    SulphurDioxide
+    Water
         +
-    gravity <= 0.27 g
+    maximum gravity 0.27 g
 
-HMC remains provenance rather than promoted production breadth.
+Current BioScan's approximately 0.056 g ceiling and None/water volcanism split
+remain empirical refinement evidence.
+
+Current Canonn reports `Insignificant` volcanism and no galactic-arm
+preference.
+
+The focused disposition must reconcile that current wording with the frozen
+historical audit wording rather than silently rewriting either source.
 
 Exact next engineering action:
 
-**Perform a read-only remaining-Frutexa next-slice selection.**
+**Perform a read-only focused Frutexa Sponsae current-source disposition.**
 
-Selection candidates:
+Do not implement Sponsae during the focused disposition.
 
-- Fera;
-- Flammasis;
-- Metallicum;
-- Sponsae.
-
-Flabellum remains deferred pending defended excluded-region scope.
-
-Do not implement a candidate during the selection operation.
+Do not mark Sponsae production-approved before that evidence review.
 
 Do not begin BSR-08.
 
@@ -1364,146 +1361,149 @@ normalized.
 
 Status:
 
-**ACTIVE / 68 OF 90 REPRESENTED / 22 MISSING / REMAINING FRUTEXA SELECTION NEXT**
+**ACTIVE / 68 OF 90 REPRESENTED / 22 MISSING / FRUTEXA SPONSAE FOCUSED DISPOSITION NEXT**
 
 Current hard implementation checkpoint:
 
 `2c5c4ad - feat: add sourced Frutexa Collum occurrence rule`
 
-Previous Collum approval checkpoint:
+Continuity checkpoint entering this selected operation:
 
-`01452ed - docs: approve Frutexa Collum production path`
+`c2fed0d - docs: seal Frutexa Collum production boundary`
 
-Verified implementation boundary:
-
-    Collum:
-        20 / 20 GREEN
-
-    Frutexa coverage ownership:
-        1 / 1 GREEN
-
-    Frutexa:
-        46 / 46 GREEN
+Verified engineering boundary:
 
     Core:
         1273 / 1273 GREEN / GIG
 
-    full serial solution rebuild:
-        GREEN
+    original-Odyssey field:
+        68 / 90 represented
+        22 / 90 missing
 
-    compiler warnings:
-        0
+    Frutexa:
+        2 / 7 represented
 
-Current original-Odyssey working coverage:
+    Frutexa Complete genus coverage:
+        false
 
-    represented:
-        68 / 90
+#### Represented Frutexa
 
-    missing:
-        22 / 90
+Acus:
 
-Current Frutexa representation:
+    REPRESENTED
+    FieldCorroborated
+    Partial
 
-    2 / 7 represented
+Collum:
 
-Frutexa Complete genus coverage:
+    REPRESENTED
+    SpecialistReference
+    Partial
 
-    false
-
-#### Acus
+#### Remaining-Frutexa selection
 
 Status:
 
-**REPRESENTED / FIELD CORROBORATED / PARTIAL**
+**COMPLETE / SPONSAE SELECTED / NO PRODUCTION APPROVAL**
 
-Represented path:
+Candidates compared:
+
+    Fera
+    Flammasis
+    Metallicum
+    Sponsae
+
+Ranking:
+
+    1. Sponsae
+    2. Metallicum
+    3. Flammasis
+    4. Fera
+
+Flabellum remains deferred because exact excluded-region scope is unresolved.
+
+Commander Warehouse:
+
+    105 journals searched
+    0 exact Sponsae body keys
+    0 exact Metallicum body keys
+    0 exact Flammasis body keys
+    0 exact Fera body keys
+
+No active candidate earns FieldCorroborated confidence from this pass.
+
+#### Sponsae
+
+Status:
+
+**SELECTED FOR FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED**
+
+Identity:
+
+    $Codex_Ent_Shrubs_06
+    Frutexa Sponsae
+    5,988,000 Cr
+
+Strongest maintained species-level baseline:
 
     Rocky
         +
-    CarbonDioxide
+    Water
         +
-    temperature < 195 K
-        +
-    gravity <= 0.27 g
+    maximum gravity 0.27 g
 
-#### Collum
+Current Canonn corroborates:
 
-Status:
+    Rocky
+    Water
+    no galactic-arm preference
 
-**REPRESENTED / SPECIALIST REFERENCE / PARTIAL**
+and currently reports:
 
-Implementation checkpoint:
+    Volcanism:
+        Insignificant
 
-`2c5c4ad`
+Current EDMC-BioScan contains two empirical Rocky / Water paths with:
 
-Represented path:
+    minimum gravity 0.04 g
+    maximum gravity 0.056 g
 
-    Rocky body
-        +
-    SulphurDioxide
-        +
-    gravity <= 0.27 g
+and separate volcanism treatment:
 
-Gravity maximum is inclusive.
+    None
+        OR
+    water-family volcanism
 
-Not represented:
+Those empirical refinements are not automatically universal ARGUS production
+requirements.
 
-- High Metal Content production body class;
-- minimum gravity;
-- temperature bounds;
-- pressure bounds;
-- mandatory volcanism;
-- regional conditions.
+The frozen historical Batch-3 audit contains different older Canonn-oriented
+volcanism wording.
 
-HMC remains explicit specialist provenance.
+Do not silently normalize that discrepancy.
 
-HMC is not declared impossible.
+The focused disposition must decide whether volcanism remains provenance-only.
 
-Partial coverage keeps unrepresented HMC breadth Indeterminate.
+The current evidence does not yet approve:
 
-Commander Warehouse supplied no Collum field evidence.
+- a production rule;
+- mandatory no-volcanism;
+- mandatory water volcanism;
+- temperature boundaries;
+- pressure boundaries;
+- regional conditions;
+- FieldCorroborated confidence.
 
-No new evaluator primitive was required.
-
-#### Remaining Frutexa selection
-
-Fera:
-
-    candidate
-    strong environmental baseline
-    regional semantics unresolved
-
-Flabellum:
-
-    deferred
-    excluded-region scope unresolved
-
-Flammasis:
-
-    candidate
-    strong environmental baseline
-    bounded positive-region architecture exists
-    focused disposition still required
-
-Metallicum:
-
-    candidate
-    multiple promising HMC branches
-    branch promotion still requires focused disposition
-
-Sponsae:
-
-    candidate
-    simple Rocky + Water baseline
-    focused disposition still required
+No new evaluator primitive is currently indicated.
 
 Exact next action:
 
-**Perform a read-only remaining-Frutexa next-slice selection across Fera, Flammasis, Metallicum and Sponsae.**
+**Perform a read-only focused Frutexa Sponsae current-source disposition.**
 
-Keep Flabellum deferred.
+That operation must produce an explicit disposition before any Sponsae
+test-first production work begins.
 
-The selection operation must not implement any species.
+Do not implement Sponsae during the focused disposition.
 
 Do not mark Frutexa Complete.
 

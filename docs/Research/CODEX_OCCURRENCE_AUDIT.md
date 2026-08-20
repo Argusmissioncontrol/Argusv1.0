@@ -1561,100 +1561,308 @@ Therefore Collum remains SpecialistReference rather than FieldCorroborated.
 
 Collum production is complete for this CODEX-04 slice.
 
-### Remaining Frutexa selection field
+### Remaining Frutexa selection result - Sponsae selected for focused disposition
 
-Frutexa Fera:
+Selection operation:
 
-    candidate
+    read-only
 
-    strong environmental baseline:
-        Rocky
-        CarbonDioxide
-        temperature below 195 K
-        maximum gravity 0.27 g
+Production approval created by the selection operation:
 
-    unresolved:
-        exact ARGUS positive regional semantics
+    none
 
-Frutexa Flabellum:
+Repository writes during the selection operation:
+
+    none
+
+Warehouse writes during the selection operation:
+
+    none
+
+Source set successfully refreshed:
+
+    Canonn Research
+    Deep Space Network
+    EDMC-BioScan
+
+EDMC-BioScan Frutexa source checkpoint:
+
+    05ebd72dd0a94a29218723d8a5deb179b07f4d92
+    2025-02-22
+    Requirement updates / pass 6
+
+Source retrieval represented by this selection decision:
+
+    2026-08-19T22:28:14Z
+
+Commander Warehouse searched:
+
+    105 Frontier journals
+
+Commander exact evidence for all four active candidates:
+
+    Fera:
+        0 raw hits
+        0 CodexEntry anchors
+        0 exact body keys
+
+    Flammasis:
+        0 raw hits
+        0 CodexEntry anchors
+        0 exact body keys
+
+    Metallicum:
+        0 raw hits
+        0 CodexEntry anchors
+        0 exact body keys
+
+    Sponsae:
+        0 raw hits
+        0 CodexEntry anchors
+        0 exact body keys
+
+No active candidate earns FieldCorroborated confidence from this selection pass.
+
+Selection ranking:
+
+    1. Sponsae
+    2. Metallicum
+    3. Flammasis
+    4. Fera
+
+Flabellum remains deferred outside this ranking.
+
+#### Why Sponsae is selected next
+
+Deep Space Network supplies a maintained species-level Sponsae baseline:
+
+    thin Water atmosphere
+        +
+    Rocky planet
+        +
+    maximum gravity 0.27 g
+
+Current Canonn independently corroborates:
+
+    Rocky body
+    Water atmosphere
+
+and reports current observed population values including:
+
+    temperature:
+        approximately 392.62-451.95 K
+
+    gravity:
+        approximately 0.04-0.06 g
+
+    pressure:
+        approximately 0.052855360-0.098688606 atm
+
+    galactic-arm preference:
+        No Preference
+
+Current Canonn's fetched species page reports:
+
+    Volcanism:
+        Insignificant
+
+Current EDMC-BioScan contains two Sponsae empirical paths.
+
+Both use:
+
+    Water
+    Rocky body
+    minimum gravity 0.04 g
+    maximum gravity 0.056 g
+
+The two empirical paths differ in volcanism treatment:
+
+    None
+        OR
+    water-family volcanism
+
+The BioScan gravity ceiling is substantially narrower than the maintained DSN
+maximum.
+
+ARGUS must not silently convert the observed/empirical approximately 0.056 g
+population boundary into universal biological law.
+
+The current Canonn temperature and pressure extrema are observations.
+
+They do not automatically establish universal minimum or maximum occurrence
+requirements.
+
+No positive or excluded galactic-region requirement is earned by the current
+Sponsae evidence.
+
+No new occurrence evaluator primitive appears necessary for the likely
+conservative shape.
+
+The narrowest plausible future Partial production shape, if the focused
+disposition approves it, is:
+
+    Rocky
+        +
+    Water
+        +
+    maximum gravity 0.27 g
+
+That shape is NOT production-approved by this selection seal.
+
+#### Sponsae source wording that requires focused reconciliation
+
+The frozen/historical Batch-3 audit row records older Canonn-oriented volcanism
+wording equivalent to:
+
+    None or Minor Water Magma
+
+The freshly fetched current Canonn species page instead reports:
+
+    Insignificant
+
+Current EDMC-BioScan separately represents:
+
+    None
+        OR
+    water-family volcanism
+
+ARGUS must not silently rewrite these into one mandatory volcanism law.
+
+The focused Sponsae disposition must explicitly determine whether volcanism
+remains provenance-only.
+
+The current evidence does not justify making mandatory no-volcanism or
+mandatory water volcanism part of ARGUS production truth.
+
+#### Why Metallicum ranks second
+
+Metallicum has strong maintained HMC identity.
+
+Deep Space Network supports:
+
+    High Metal Content
+        +
+    Ammonia
+        OR
+    Carbon Dioxide
+
+with:
+
+    Carbon Dioxide temperature below 195 K
+    maximum gravity 0.27 g
+
+However, EDMC-BioScan adds separately shaped empirical Methane and Water paths.
+
+A future Metallicum slice therefore requires deliberate branch and provenance
+handling rather than one simple production condition set.
+
+#### Why Flammasis ranks third
+
+Flammasis has a strong environmental baseline:
+
+    Rocky
+        +
+    Ammonia
+        +
+    maximum gravity 0.27 g
+
+Current source evidence also attaches a positive Scutum-Centaurus relationship.
+
+ARGUS already owns positive regional condition machinery.
+
+The blocker is not architecture.
+
+The blocker is defending the exact canonical ARGUS region-ID meaning before
+making foreign region-family language authoritative production Knowledge.
+
+#### Why Fera ranks fourth
+
+Fera has a strong environmental baseline:
+
+    Rocky
+        +
+    CarbonDioxide
+        +
+    temperature below 195 K
+        +
+    maximum gravity 0.27 g
+
+Current Canonn and EDMC-BioScan attach Outer-family regional semantics.
+
+ARGUS must not convert the foreign `outer` family directly into canonical
+region truth.
+
+The exact positive canonical region set therefore requires focused regional
+research before production approval.
+
+#### Frutexa Flabellum
+
+Status:
 
     deferred
 
-    environmental core:
-        Rocky
-        Ammonia
-        maximum gravity 0.27 g
+Reason:
 
-    blocker:
-        exact canonical breadth of the named negative
-        Scutum-Centaurus relationship remains unresolved
+    exact canonical breadth of the negative Scutum-Centaurus relationship
+    remains unresolved
 
-Frutexa Flammasis:
+Existing ExcludedGalacticRegionIds capability does not itself settle that
+semantic question.
 
-    candidate
+### Frutexa Sponsae - SELECTED FOR FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED
 
-    strong environmental baseline:
-        Rocky
-        Ammonia
-        maximum gravity 0.27 g
+Identity:
 
-    known architecture fit:
-        bounded positive Scutum-Centaurus canonical-region shape exists
+    $Codex_Ent_Shrubs_06
+    Frutexa Sponsae
+    5,988,000 Cr
 
-    still required:
-        focused source disposition before production approval
+Selection basis:
 
-Frutexa Metallicum:
+    strongest maintained simple baseline
+    strong cross-source environmental agreement
+    no required regional semantics
+    no new evaluator primitive
+    no Commander field evidence
+    narrower BioScan numeric/volcanism refinements remain visibly separable
 
-    candidate
+Current confidence decision:
 
-    likely conservative branches:
-        High Metal Content + Ammonia + maximum gravity 0.27 g
-        High Metal Content + CarbonDioxide + temperature below 195 K
-            + maximum gravity 0.27 g
+    not yet assigned for production
 
-    unresolved:
-        exact source-supported branch promotion
+Current production coverage decision:
 
-    BioScan Methane and Water branches remain empirical provenance.
+    not yet assigned for production
 
-Frutexa Sponsae:
+Current production state:
 
-    candidate
-
-    strong environmental baseline:
-        Rocky
-        Water
-        maximum gravity 0.27 g
-
-    unresolved:
-        focused source disposition
-
-    no mandatory volcanism requirement is currently earned.
+    absent
 
 ### Exact next action
 
-Perform a read-only remaining-Frutexa next-slice selection across:
+Perform a read-only focused Frutexa Sponsae current-source disposition.
 
-    Fera
-    Flammasis
-    Metallicum
-    Sponsae
+The focused operation must:
 
-Keep Flabellum deferred.
+- re-extract the current Sponsae Canonn and DSN species sections cleanly;
+- preserve the current source retrieval/provenance;
+- reconcile DSN maximum-gravity wording against the much narrower BioScan
+  empirical population boundary without averaging them;
+- explicitly examine the current Canonn `Insignificant` volcanism wording
+  against the frozen historical audit wording and BioScan's None/water
+  empirical branches;
+- determine whether any volcanism requirement is actually universal;
+- determine whether temperature or pressure earns any production condition;
+- verify that no regional condition is required;
+- verify again that no new evaluator primitive is required;
+- state the narrowest defensible Partial path, if one is earned;
+- state confidence separately from coverage;
+- preserve Unknown / Indeterminate outside represented Partial Knowledge.
 
-The selection pass must compare:
+Do not implement Sponsae during the focused disposition.
 
-- current-source evidence quality;
-- number and stability of unresolved semantics;
-- fit with existing ARGUS occurrence primitives;
-- Commander Warehouse evidence if any;
-- smallest defensible production slice;
-- risk of importing foreign predictor semantics as ARGUS truth.
-
-The selection pass is research only.
-
-Do not implement any additional Frutexa species during that operation.
+Do not mark Sponsae production-approved merely because the likely conservative
+shape appears simple.
 
 Do not mark Frutexa Complete.
 
