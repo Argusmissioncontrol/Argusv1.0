@@ -29,6 +29,7 @@ public sealed class FrutexaOccurrenceRulesCoverageTests
             {
                 "Frutexa Acus",
                 "Frutexa Collum",
+                "Frutexa Metallicum",
                 "Frutexa Sponsae"
             },
             representedSpecies);

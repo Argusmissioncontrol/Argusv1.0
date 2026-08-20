@@ -448,6 +448,128 @@ internal static class FrutexaOccurrenceRules
                         ProvenanceNotes =
                             "Deep Space Network supplies the conservative Rocky / Water / maximum 0.27 g Sponsae baseline. Current Canonn corroborates Rocky / Water and reports Insignificant volcanism, approximately 392.62-451.95 K, approximately 0.04-0.06 g, observational pressure extrema and no Galactic Arm preference. Current EDMC-BioScan contains empirical Rocky / Water branches using approximately 0.04-0.056 g with either None or water-family volcanism. The 0.04-g minimum, 0.056-g empirical maximum, current Canonn numeric extrema and all volcanism observations are not promoted into the production ConditionSet. The sealed Commander Warehouse selection searched 105 Frontier journals and found zero Sponsae raw hits, CodexEntry anchors or exact body keys. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Shrubs_03",
+            SpeciesName:
+                "Frutexa Metallicum",
+            Genus:
+                ExobiologyGenus.Frutexa,
+
+            // Explicit ConditionSets own matching for this shelf.
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "focused current-source disposition 2026-08-20",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative specialist Frutexa Metallicum Partial Knowledge. ARGUS represents the maintained HMC / Ammonia-or-CarbonDioxide / maximum-0.27-g baseline, applying the explicit below-195-K requirement only to CarbonDioxide. Current empirical Methane/Water breadth and narrower numeric refinements remain provenance rather than promoted universal law.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Maintained DSN path:
+                        //
+                        //     High Metal Content
+                        //         +
+                        //     thin Ammonia atmosphere
+                        //         +
+                        //     maximum gravity 0.27 g
+                        //
+                        // DSN does not state an Ammonia-specific
+                        // temperature requirement.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "Ammonia"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "High metal content body"
+                            },
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    true),
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "focused current-source disposition 2026-08-20",
+
+                        ProvenanceNotes =
+                            "Deep Space Network supplies the maintained HMC / Ammonia / maximum 0.27 g path. Current Canonn independently reports High Metal Content with Ammonia representing 54 percent of its Metallicum population, No Volcanism and No Galactic Arm Preference. Current BioScan's Ammonia branch uses an empirical 0.04-0.276 g envelope, 152-176 K, maximum pressure 0.01 and no volcanism; those numeric and volcanism refinements are not promoted. Current Canonn reports an aggregate observed maximum near 0.28 g. BioScan also contains Methane and Water branches; Methane is explicitly marked Only two samples. The older historical Canonn-also-Water audit statement is superseded by the current species-level Canonn retrieval, which lists only Ammonia and Carbon Dioxide. The sealed Commander Warehouse pass searched 105 Frontier journals and found zero Metallicum exact body keys. Coverage remains Partial."
+                    },
+
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Maintained DSN path:
+                        //
+                        //     High Metal Content
+                        //         +
+                        //     thin Carbon Dioxide atmosphere
+                        //         +
+                        //     mean temperature inferior to 195 K
+                        //         +
+                        //     maximum gravity 0.27 g
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "CarbonDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "High metal content body"
+                            },
+
+                        SurfaceTemperatureK =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    195.0,
+                                MaximumInclusive:
+                                    false),
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    true),
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "focused current-source disposition 2026-08-20",
+
+                        ProvenanceNotes =
+                            "Deep Space Network supplies the maintained HMC / CarbonDioxide / temperature below 195 K / maximum 0.27 g path. Current Canonn independently reports High Metal Content with Carbon Dioxide representing 46 percent of its Metallicum population, No Volcanism, No Galactic Arm Preference and aggregate observational extrema. Current BioScan's CarbonDioxide branch extends empirically through 197 K and uses a 0.04-0.276 g envelope plus a path-specific pressure refinement; the 197 K extension, 0.276 g maximum, pressure and no-volcanism observations are not promoted over the maintained DSN boundary. Current Canonn's aggregate observed gravity reaches approximately 0.28 g. BioScan also contains Methane and Water branches; neither is promoted. The older historical Canonn-also-Water audit statement is superseded by the current species-level Canonn retrieval, which lists only Ammonia and Carbon Dioxide. The sealed Commander Warehouse pass searched 105 Frontier journals and found zero Metallicum exact body keys. Coverage remains Partial."
+                    }
                 })
     };
 
