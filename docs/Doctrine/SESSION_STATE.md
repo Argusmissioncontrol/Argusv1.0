@@ -415,30 +415,60 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a read-only CODEX-04 remaining-field prioritization against the current
-post-Fera production model.
+Perform a read-only Clypeus Lacrimam production-shape reconnaissance.
 
-Current repository checkpoint:
+Current repository checkpoint entering this approval boundary:
+
+`2b84f89`
+
+`docs: seal Frutexa Fera production boundary`
+
+Current hard implementation checkpoint:
 
 `eb8c961`
 
 `feat: add sourced Frutexa Fera occurrence rule`
 
-Local and origin:
+This revision owns the Clypeus Lacrimam test-first production approval.
 
-    SYNCHRONIZED
+Repository HEAD is authoritative for the resulting docs commit hash.
 
-## Frutexa Fera production boundary
+## CLYPEUS LACRIMAM PRODUCTION APPROVAL
 
 Status:
 
-    REPRESENTED / PRODUCTION SEALED
+    APPROVED FOR TEST-FIRST PRODUCTION
 
 Identity:
 
-    $Codex_Ent_Shrubs_05
-    Frutexa Fera
-    1,632,500 Cr
+    $Codex_Ent_Clypeus_01
+    Clypeus Lacrimam
+    8,418,000 Cr
+
+Focused current-source disposition:
+
+    COMPLETE / READ ONLY
+
+Verification:
+
+    Core:
+        1365 / 1365 GREEN / GIG
+
+    source extraction issues:
+        0
+
+Commander Warehouse:
+
+    105 journals searched
+    0 Clypeus raw hits
+    0 parsed hits
+    0 CodexEntry anchors
+    0 exact body keys
+    0 candidate-hit JSON failures
+
+FieldCorroborated:
+
+    NOT EARNED
 
 Confidence:
 
@@ -448,50 +478,63 @@ Coverage:
 
     Partial
 
-Exactly one production ConditionSet:
+Exactly two approved ConditionSets.
+
+ConditionSet 1:
 
     Rocky body
         +
     CarbonDioxide
         +
-    SurfaceTemperatureK < 195 K
+    SurfaceTemperatureK > 190 K
         +
     SurfaceGravityG <= 0.27 g
+
+ConditionSet 2:
+
+    Rocky body
         +
-    GalacticRegionIds [1, 2, 27]
+    Water
+        +
+    SurfaceTemperatureK > 190 K
+        +
+    SurfaceGravityG <= 0.27 g
 
-Canonical positive regions:
+Temperature minimum:
 
-    1:
-        Galactic Centre
+    190 K
+    exclusive
 
-    2:
-        Empyrean Straits
+Gravity maximum:
 
-    27:
-        Outer Arm
+    0.27 g
+    inclusive
 
-No new evaluator primitive was required.
+Current disagreement preserved:
 
-Do NOT promote:
+    DSN:
+        >190 K for the combined CO2-or-Water baseline
 
-    minimum gravity 0.04 g
+    Canonn:
+        empirical observations displayed at 190.00 K
 
-    BioScan 0.276-g maximum
+    BioScan CO2:
+        minimum 190 K
 
-    empirical 146-197-K temperature envelope
+    BioScan Water:
+        no minimum temperature
 
-    Canonn observations at / above 195 K as replacement law
+ARGUS does not average those claims.
 
-    pressure
+The approved conservative path retains the maintained DSN:
 
-    mandatory volcanism
+    >190 K
 
-    excluded regions
+boundary for both approved atmospheres.
 
-    stellar occurrence truth
+Coverage remains Partial.
 
-Partial misses remain:
+Exact-190-K nonmatches therefore remain:
 
     Indeterminate
 
@@ -499,54 +542,35 @@ not:
 
     Impossible
 
-## Verification evidence
+Do NOT promote:
 
-Test-first RED:
+    minimum gravity 0.04 g
 
-    25 / 25 focused cases failed as designed while Fera was absent
+    BioScan 0.276-g maximum
 
-Build after RED test creation:
+    Canonn less-than-0.28-g wording as a replacement maximum
 
-    GREEN / GIG
+    pressure
 
-Focused Fera / Frutexa coverage after implementation:
+    mandatory volcanism
 
-    25 / 25 GREEN / GIG
+    maximum temperature
 
-All-Frutexa regression:
+    regional restriction
 
-    GREEN / GIG
+    stellar occurrence truth
 
-Complete Core regression:
-
-    1365 / 1365 GREEN / GIG
-
-Mission Control Windows build:
-
-    GREEN / GIG
-
-Windows build note:
-
-    the first Mission Control build failed with BG1002 because generated .baml
-    files were missing from the existing obj tree.
-
-    No Fera compiler or semantic regression was reported.
-
-    Mission Control bin/obj were removed and a clean Windows rebuild passed.
+No new evaluator primitive is required.
 
 ## Current production truth
 
-Fera:
+Clypeus Lacrimam:
 
-    REPRESENTED
+    ABSENT / APPROVED
 
-Frutexa:
+Clypeus:
 
-    6 / 7 represented
-
-Frutexa Complete:
-
-    false
+    0 / 3 represented
 
 Original-Odyssey field:
 
@@ -556,45 +580,46 @@ Original-Odyssey missing:
 
     18 / 90
 
-Remaining Frutexa:
+Clypeus Margaritus:
 
-    Flabellum
+    CANDIDATE / NOT APPROVED IN THIS SLICE
 
-Flabellum status:
+Clypeus Speculumi:
 
-    DEFERRED
+    DEFERRED / SPECIAL
 
-Reason:
+Speculumi reason:
 
-    defended exact canonical excluded-region breadth for its negative
-    Scutum-Centaurus direction remains unresolved.
+    parent-star distance remains source-disputed and ARGUS does not currently
+    own a defended parent-star-distance occurrence fact.
 
 ## Exact next engineering action
 
-Perform a read-only CODEX-04 remaining-field prioritization.
+Perform a read-only Clypeus Lacrimam production-shape reconnaissance.
 
-Do not assume the next implementation must remain inside Frutexa.
+Verify the current repository structure for introducing the first Clypeus
+occurrence shelf before creating tests or production code.
 
-Review the remaining 18 missing original-Odyssey species against the current
-condition model, existing deferrals and specialist evidence.
+The reconnaissance must identify:
 
-Select the smallest defensible non-deferred next slice.
+    exact production file path to add
 
-The result must explicitly state:
+    exact catalogue registration point
 
-    next species or path
+    nearest existing first-species / new-genus test pattern
 
-    current evidence basis
+    exact coverage-test implications
 
-    unresolved disagreements
+    exact files required for the RED slice
 
-    whether the current evaluator already represents the required semantics
+After that repository shape is verified, implement Lacrimam test-first using
+only the approved two Partial ConditionSets.
 
-    whether test-first production approval is earned
+Do not bundle Margaritus.
 
-Do not automatically implement Frutexa Flabellum.
+Do not implement Speculumi.
 
-Do not mark Frutexa Complete.
+Do not invent parent-star distance.
 
 CODEX-04 remains active.
 

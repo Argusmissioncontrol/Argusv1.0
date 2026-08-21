@@ -7049,3 +7049,401 @@ Model last.
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+---
+
+### Clypeus Lacrimam - APPROVED FOR TEST-FIRST PRODUCTION
+
+Identity:
+
+    $Codex_Ent_Clypeus_01
+    Clypeus Lacrimam
+    8,418,000 Cr
+
+Repository checkpoint entering focused disposition:
+
+    2b84f89
+        docs: seal Frutexa Fera production boundary
+
+Current hard implementation checkpoint:
+
+    eb8c961
+        feat: add sourced Frutexa Fera occurrence rule
+
+Focused disposition:
+
+    COMPLETE / READ ONLY
+
+Retrieved UTC:
+
+    2026-08-21T10:32:40.7789158+00:00
+
+Repository verification:
+
+    Core:
+        1365 / 1365 GREEN / GIG
+
+    repository writes:
+        NONE
+
+    Warehouse writes:
+        NONE
+
+Current specialist retrieval:
+
+    Canonn Research:
+
+        HTTP 200
+
+        SHA256:
+            caef35c0ff0104a6a4c14b08cf233314f4639a106123deb81656bf8aa8babed9
+
+    Deep Space Network:
+
+        HTTP 200
+
+        SHA256:
+            805a41d1552033ae6b4fcb483f9ffe9f27c9f66f01b0cd4c05b963ab28e71fec
+
+    EDMC-BioScan:
+
+        HTTP 200
+
+        SHA256:
+            0071d7111443a50ba031be23810b7065f4a13632c18c74ae96eaad0e0147857a
+
+Current source extraction issues:
+
+    NONE DETECTED
+
+Commander Warehouse:
+
+    journals searched:
+        105
+
+    raw Clypeus hits:
+        0
+
+    parsed Clypeus hits:
+        0
+
+    CodexEntry anchors:
+        0
+
+    distinct exact body keys:
+        0
+
+    candidate-hit JSON failures:
+        0
+
+Therefore:
+
+    FieldCorroborated:
+        NOT EARNED
+
+    SpecialistReference:
+        APPROVED
+
+Production approval:
+
+    APPROVED FOR TEST-FIRST PRODUCTION
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Exactly two ConditionSets are approved.
+
+Approved ConditionSet 1:
+
+    Rocky body
+        +
+    CarbonDioxide
+        +
+    SurfaceTemperatureK > 190 K
+        +
+    SurfaceGravityG <= 0.27 g
+
+Approved ConditionSet 2:
+
+    Rocky body
+        +
+    Water
+        +
+    SurfaceTemperatureK > 190 K
+        +
+    SurfaceGravityG <= 0.27 g
+
+Temperature representation:
+
+    minimum:
+        190 K
+
+    minimum inclusive:
+        false
+
+    maximum:
+        none
+
+Temperature provenance and disagreement:
+
+    Deep Space Network currently states:
+
+        Mean temperature superior to 190 K
+
+    Deep Space Network presents that condition beneath the combined:
+
+        Carbon Dioxide or Water
+
+    occurrence statement.
+
+    Current Canonn population evidence includes observations displayed at:
+
+        190.00 K
+
+    Current EDMC-BioScan represents:
+
+        CarbonDioxide:
+            minimum temperature 190 K
+
+        Water:
+            no temperature minimum
+
+ARGUS does not average those source forms.
+
+ARGUS does not silently convert:
+
+    > 190 K
+
+into:
+
+    >= 190 K
+
+merely because empirical observations or another predictor reach the boundary.
+
+ARGUS uses the maintained DSN greater-than-190-K baseline conservatively for
+both approved atmosphere paths while preserving the current empirical
+disagreement in provenance.
+
+Because Coverage remains Partial, an exact-190-K nonmatch is:
+
+    Indeterminate
+
+not:
+
+    Impossible
+
+Gravity representation:
+
+    maximum:
+        0.27 g
+
+    maximum inclusive:
+        true
+
+    minimum:
+        none
+
+Gravity provenance:
+
+    Deep Space Network maintained maximum:
+        0.27 g
+
+    EDMC-BioScan empirical maximum:
+        0.276 g
+
+    Canonn genus-level wording:
+        less than 0.28 g
+
+Do NOT widen the maintained rule to 0.276 or 0.28 g merely from empirical or
+rounded community boundaries.
+
+Body-class provenance:
+
+    Current Canonn Lacrimam population:
+        Rocky
+
+    Current EDMC-BioScan:
+        Rocky body
+
+Approved body class:
+
+    Rocky body
+
+Atmosphere provenance:
+
+    Deep Space Network:
+        Carbon Dioxide or Water
+
+    Current Canonn:
+        Carbon Dioxide or Water
+
+    Current EDMC-BioScan:
+        CarbonDioxide and Water paths
+
+The two approved atmosphere paths remain separate ConditionSets so future
+path-specific provenance can be refined without flattening them into one
+unexplained rule.
+
+Do NOT promote:
+
+    minimum gravity 0.04 g
+
+    BioScan maximum gravity 0.276 g
+
+    Canonn genus-level 0.28-g wording as a replacement maximum
+
+    pressure
+
+    mandatory no-volcanism
+
+    Water volcanism
+
+    Insignificant volcanism
+
+    maximum temperature
+
+    galactic-region restriction
+
+    stellar class as occurrence eligibility
+
+Pressure remains:
+
+    provenance only
+
+Volcanism remains:
+
+    provenance only
+
+Current Canonn galactic-arm result:
+
+    No Preference
+
+Therefore no positive or excluded galactic-region condition is approved.
+
+Stellar class remains:
+
+    colour-variant context
+
+not:
+
+    occurrence eligibility
+
+No new evaluator primitive is required.
+
+Existing ARGUS condition semantics already support:
+
+    alternative ConditionSets
+
+    minimum numeric boundaries with explicit inclusivity
+
+    maximum numeric boundaries with explicit inclusivity
+
+Outside represented Partial Knowledge:
+
+    Indeterminate
+
+not:
+
+    Impossible
+
+This approval does NOT mean Lacrimam is represented yet.
+
+Production occurrence state remains:
+
+    ABSENT
+
+Clypeus production catalogue remains:
+
+    0 / 3 represented
+
+Original Odyssey field remains:
+
+    72 / 90 represented
+
+Original Odyssey field missing remains:
+
+    18 / 90
+
+Clypeus Margaritus remains:
+
+    CANDIDATE / NOT APPROVED BY THIS SLICE
+
+Reason:
+
+    it is a related but separate species contract and is not required to earn
+    the smallest defensible Lacrimam implementation slice.
+
+Clypeus Speculumi remains:
+
+    DEFERRED / SPECIAL
+
+Reason:
+
+    Deep Space Network still requires parent-star distance.
+
+    EDMC-BioScan still carries a distance rule.
+
+    Current Canonn species material does not currently state that distance
+    requirement.
+
+    ARGUS does not yet own a defended parent-star-distance occurrence fact.
+
+Do not flatten Speculumi parent-star distance into:
+
+    DistanceFromArrivalLS
+
+The original CODEX-01 Clypeus audit row remains historical evidence and is not
+rewritten to pretend Lacrimam was already approved at that earlier checkpoint.
+
+### Exact next action
+
+Perform a read-only Clypeus Lacrimam production-shape reconnaissance.
+
+The reconnaissance must inspect:
+
+    how a currently absent genus receives a new occurrence-rule shelf
+
+    how that shelf is added to ExobiologyOccurrenceCatalogue
+
+    the current ConditionSet construction pattern
+
+    the nearest existing tests for a new genus / first represented species
+
+    whether a genus-level coverage test already exists or must be earned
+
+After repository shape is verified:
+
+    create focused Lacrimam tests
+        ->
+    establish genuine RED while Lacrimam is absent
+        ->
+    add exactly the two approved Partial ConditionSets
+        ->
+    focused GREEN
+        ->
+    Clypeus regression
+        ->
+    complete Core regression
+        ->
+    Mission Control Windows build
+        ->
+    exact production commit
+        ->
+    continuity reconciliation
+
+Do not widen the approved contract during implementation.
+
+Do not bundle Margaritus into the Lacrimam production commit.
+
+Do not implement Speculumi.
+
+Do not invent parent-star distance semantics.
+
+CODEX-04 remains active.
+
+Do not begin BSR-08.
