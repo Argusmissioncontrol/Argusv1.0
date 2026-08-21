@@ -29,6 +29,7 @@ public sealed class FrutexaOccurrenceRulesCoverageTests
             {
                 "Frutexa Acus",
                 "Frutexa Collum",
+                "Frutexa Fera",
                 "Frutexa Flammasis",
                 "Frutexa Metallicum",
                 "Frutexa Sponsae"

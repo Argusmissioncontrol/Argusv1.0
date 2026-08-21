@@ -642,6 +642,150 @@ internal static class FrutexaOccurrenceRules
                         ProvenanceNotes =
                             "Deep Space Network supplies the maintained Rocky / Ammonia / maximum 0.27 g baseline. Current Canonn independently reports Rocky / Ammonia, an observed 0.04-0.27 g population, 152.15-176.66 K, pressure approximately 0.000986951-0.013386672 atm, Insignificant volcanism, and Scutum-Centaurus preference including Odin's Hold and Galactic Centre. Current BioScan carries Rocky / Ammonia, an empirical 0.04-0.276 g envelope, 152-177 K, maximum pressure 0.0135 and scutum-centaurus. ARGUS promotes the maintained inclusive 0.27 g maximum and defended positive region IDs 1, 4, 9 and 26. Minimum gravity, BioScan 0.276 g, temperature, pressure and volcanism remain provenance only. The sealed Commander Warehouse pass searched 105 Frontier journals and found zero Flammasis exact body keys. Coverage remains Partial."
                     }
+                }),
+        new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Shrubs_05",
+            SpeciesName:
+                "Frutexa Fera",
+            Genus:
+                ExobiologyGenus.Frutexa,
+
+            // Explicit ConditionSets own matching for this shelf.
+
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "focused current-source disposition 2026-08-20",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative specialist Frutexa Fera Partial Knowledge. ARGUS represents Rocky / CarbonDioxide / below-195-K / maximum-0.27-g support in the defended Outer Arm regional set including Empyrean Straits and Galactic Centre. Wider empirical temperature and gravity observations, pressure, volcanism, minimum gravity and stellar variant context remain provenance rather than universal occurrence law.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        // Deep Space Network supplies the maintained
+                        // species-level environmental baseline:
+                        //
+                        //     Rocky body
+                        //         +
+                        //     thin Carbon Dioxide atmosphere
+                        //         +
+                        //     mean temperature inferior to 195 K
+                        //         +
+                        //     maximum gravity 0.27 g
+                        //
+                        // Current Canonn and EDMC-BioScan independently
+                        // corroborate Rocky / CarbonDioxide compatibility.
+                        //
+                        // Canonn supplies the positive Outer Arm relationship,
+                        // explicitly including Empyrean Straits and
+                        // Galactic Centre.
+                        //
+                        // ARGUS represents those three canonical positive
+                        // region IDs rather than manufacturing an excluded
+                        // region rule.
+
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "CarbonDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body"
+                            },
+
+                        // DSN states:
+                        //
+                        //     mean temperature inferior to 195 K
+                        //
+                        // Therefore 195 K is an exclusive maximum.
+                        //
+                        // Current Canonn observations extend to approximately
+                        // 195.38 K.
+                        //
+                        // Current EDMC-BioScan extends empirically to 197 K.
+                        //
+                        // Those observations remain provenance because this
+                        // rule is Partial. ARGUS does not average or silently
+                        // widen the maintained DSN boundary.
+
+                        SurfaceTemperatureK =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    195.0,
+                                MaximumInclusive:
+                                    false),
+
+                        // DSN states maximum gravity 0.27 g.
+                        //
+                        // The maintained wording is a maximum rather than
+                        // "below", therefore ARGUS represents 0.27 g
+                        // inclusively.
+                        //
+                        // Current EDMC-BioScan extends empirically to
+                        // approximately 0.276 g.
+                        //
+                        // That extension and the empirical 0.04-g minimum are
+                        // not promoted into universal production law.
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    true),
+
+                        GalacticRegionIds =
+                            new[]
+                            {
+                                1,
+                                2,
+                                27
+                            },
+
+                        // Canonical positive regions:
+                        //
+                        //     1  Galactic Centre
+                        //     2  Empyrean Straits
+                        //     27 Outer Arm
+                        //
+                        // No ExcludedGalacticRegionIds.
+                        //
+                        // No SurfacePressurePa.
+                        //
+                        // No mandatory VolcanismRequirement.
+                        //
+                        // No stellar occurrence condition.
+                        //
+                        // Parent-star class remains colour-variant context,
+                        // not species occurrence eligibility.
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "focused current-source disposition 2026-08-20",
+
+                        ProvenanceNotes =
+                            "Deep Space Network supplies the maintained Rocky / CarbonDioxide / temperature below 195 K / maximum 0.27 g Frutexa Fera baseline. Current Canonn independently reports Rocky / Carbon Dioxide, an empirical 146.00-195.38 K population, approximately 0.04-0.24 g observations, empirical pressure observations, Insignificant volcanism and an Outer Arm preference including Empyrean Straits and Galactic Centre. Current EDMC-BioScan represents Rocky / CarbonDioxide with an empirical 146-197 K envelope, approximately 0.04-0.276 g gravity range, empirical pressure minimum and no-volcanism observation in its outer regional family. ARGUS promotes only the maintained exclusive 195 K maximum, inclusive 0.27 g maximum and defended positive canonical region IDs 1, 2 and 27. Minimum gravity, the 195.38/197 K empirical extensions, BioScan 0.276 g maximum, pressure and volcanism are retained as provenance rather than promoted universal law. The focused Commander Warehouse pass searched 105 Frontier journals and found zero Fera raw hits, CodexEntry anchors or exact body keys, so FieldCorroborated confidence is not earned. Coverage remains Partial."
+                    }
                 })
     };
 
