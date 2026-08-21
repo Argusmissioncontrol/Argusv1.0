@@ -114,6 +114,8 @@ public static class ExobiologyOccurrenceCatalogue
 
         .. ClypeusOccurrenceRules.All,
 
+        .. ConchaOccurrenceRules.All,
+
         .. BacteriumOccurrenceRules.All,
 
         .. FonticuluaOccurrenceRules.All,
