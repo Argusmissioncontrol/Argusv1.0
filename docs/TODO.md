@@ -24,64 +24,99 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current accepted implementation checkpoint:
+Implementation / continuity checkpoint entering this handover:
+
+`a32b1d1`
+
+`docs: seal Clypeus Lacrimam production boundary`
+
+Latest production implementation:
 
 `5c2b418`
 
 `feat: add sourced Clypeus Lacrimam occurrence rule`
 
-Current working branch:
+The documentation-only Biconcavis approval/handover commit containing this TODO
+follows the checkpoint above.
 
-`feature/explorer-open-loop-continuity`
+Verify exact current Git HEAD on resume.
 
-Current verification:
+Current verified production baseline:
 
-- focused Clypeus Lacrimam: **20 / 20 GREEN / GIG**;
-- broad Clypeus filter: **21 / 21 GREEN / GIG**;
-- complete Core regression: **1385 / 1385 GREEN / GIG**;
-- Mission Control Windows build: **GREEN / GIG**;
-- local HEAD and origin synchronized.
+- focused Lacrimam: **20 / 20 GREEN / GIG**;
+- broad Clypeus: **21 / 21 GREEN / GIG**;
+- complete Core: **1385 / 1385 GREEN / GIG**;
+- Mission Control Windows build: **GREEN / GIG**.
 
-Current occurrence catalogue:
+Current occurrence field:
 
-- Clypeus: **1 / 3 represented**;
-- Clypeus complete: **false**;
-- original-Odyssey field: **73 / 90 represented**;
-- original-Odyssey missing: **17 / 90**.
+- original Odyssey: **73 / 90 represented**;
+- missing: **17 / 90**;
+- Clypeus: **1 / 3 represented / incomplete**;
+- Concha: **0 / 4 represented / no production shelf**.
 
-Clypeus Lacrimam:
+Current active engineering slice:
 
-**REPRESENTED / PRODUCTION SEALED**
+**CONCHA BICONCAVIS TEST-FIRST PRODUCTION**
 
-Confidence:
+Status:
 
-**SpecialistReference**
+**APPROVED / RED NEXT**
 
-Coverage:
+Approved contract:
 
-**Partial**
+    $Codex_Ent_Conchas_04
+    Concha Biconcavis
+    19,010,800 Cr
 
-Clypeus Margaritus:
+    Confidence:
+        SpecialistReference
 
-**ABSENT / POSSIBLE FUTURE CANDIDATE**
+    Coverage:
+        Partial
 
-Clypeus Speculumi:
+    represented ConditionSet:
+        Nitrogen
+        Rocky body OR High metal content body
+        SurfaceGravityG <= 0.27 G
 
-**ABSENT / DEFERRED / SPECIAL**
+Do not include:
 
-Exact next engineering action:
+    minimum gravity
+    temperature
+    pressure
+    volcanism
+    region
+    stellar occurrence
+    material occurrence
 
-**READ-ONLY CODEX-04 REMAINING-FIELD PRIORITIZATION**
+Commander Warehouse:
 
-Do not automatically choose Margaritus merely because Lacrimam has just been
-implemented.
+    105 journals
+    zero Biconcavis evidence
 
-Do not automatically choose Flabellum merely because it is the final missing
-Frutexa species.
+Therefore:
 
-Do not manufacture catalogue completeness.
+    FieldCorroborated NOT EARNED
+
+Exact next action:
+
+**VERIFY CURRENT REPOSITORY SHAPE, THEN ESTABLISH GENUINE BICONCAVIS RED BEFORE
+WRITING CONCHA PRODUCTION CODE.**
+
+Do not bundle other Concha species.
+
+Do not mark Concha complete.
 
 Do not begin BSR-08 yet.
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.
 
 ## Priority 0 - Operation BIOLOGICAL SWEEP / DESTINATION ASSISTANCE
 
@@ -1353,49 +1388,133 @@ normalized.
 
 Status:
 
-**ACTIVE / 73 OF 90 REPRESENTED / 17 MISSING / REMAINING-FIELD PRIORITIZATION NEXT**
+**ACTIVE / 73 OF 90 REPRESENTED / 17 MISSING / BICONCAVIS APPROVED / RED NEXT**
 
-Current production checkpoint:
+Current latest production implementation:
 
 `5c2b418 - feat: add sourced Clypeus Lacrimam occurrence rule`
 
-#### Clypeus production state
+Current continuity checkpoint entering this handover:
+
+`a32b1d1 - docs: seal Clypeus Lacrimam production boundary`
+
+#### Completed immediately before current slice
 
 Clypeus Lacrimam:
 
-    REPRESENTED / PRODUCTION SEALED
-
-Clypeus Margaritus:
-
-    ABSENT / POSSIBLE FUTURE CANDIDATE
-
-Clypeus Speculumi:
-
-    ABSENT / DEFERRED / SPECIAL
+    REPRESENTED / PARTIAL / SPECIALIST REFERENCE
 
 Clypeus:
 
     1 / 3 represented
 
-CompleteGenusCoverage:
+Clypeus complete:
 
-    false for Clypeus
+    false
 
-Original-Odyssey field:
+Remaining-field prioritization:
+
+    COMPLETE
+
+Current original-Odyssey field:
 
     73 / 90 represented
 
-Original-Odyssey missing:
+Current missing field:
 
     17 / 90
 
-#### Clypeus Lacrimam verified production contract
+Selected next target:
+
+    Concha Biconcavis
+
+Selection reason:
+
+    opens an entirely absent genus
+
+    meaningful catalogue-bias reduction
+
+    comparatively clean maintained source baseline
+
+    no new evaluator primitive required
+
+    no current parent-star / stellar / nebula blocker
+
+#### Concha Biconcavis source reconciliation
+
+Status:
+
+**CURRENT-SOURCE RECONCILED / APPROVED FOR TEST-FIRST PRODUCTION**
 
 Identity:
 
-    $Codex_Ent_Clypeus_01
-    Clypeus Lacrimam
-    8,418,000 Cr
+    $Codex_Ent_Conchas_04
+    Concha Biconcavis
+    19,010,800 Cr
+
+Current production:
+
+    ABSENT
+
+Concha shelf:
+
+    ABSENT
+
+Concha wiring:
+
+    ABSENT
+
+Deep Space Network maintained core:
+
+    thin Nitrogen
+        +
+    maximum gravity 0.27 G
+
+Current Canonn:
+
+    Rocky / High Metal Content
+
+    Nitrogen
+
+    observed gravity through 0.27 G
+
+    observed temperature 42.76-51.84 K
+
+    no obvious regional preference
+
+Current BioScan:
+
+    Rocky / High Metal Content
+
+    Nitrogen
+
+    empirical 42-52 K
+
+    empirical 0.053-0.275 G
+
+    empirical pressure ceiling
+
+    no volcanism
+
+Current source caution:
+
+    BioScan value disagrees with ARGUS / current Canonn.
+
+    Canonn observed pressure exceeds the BioScan pressure ceiling.
+
+    Empirical extrema are not automatically universal biological boundaries.
+
+Commander Warehouse:
+
+    105 journals searched
+
+    zero Biconcavis hits
+
+FieldCorroborated:
+
+    NOT EARNED
+
+#### Approved production contract
 
 Confidence:
 
@@ -1405,133 +1524,94 @@ Coverage:
 
     Partial
 
-ConditionSet 1:
+Exactly one represented ConditionSet:
 
-    Rocky body
-        +
-    CarbonDioxide
-        +
-    SurfaceTemperatureK > 190 K
-        +
-    SurfaceGravityG <= 0.27 g
+    AtmosphereTypes:
+        Nitrogen
 
-ConditionSet 2:
+    PlanetClasses:
+        Rocky body
+        High metal content body
 
-    Rocky body
-        +
-    Water
-        +
-    SurfaceTemperatureK > 190 K
-        +
-    SurfaceGravityG <= 0.27 g
+    SurfaceGravityG:
+        maximum 0.27
+        maximum inclusive true
 
-Do not promote:
+Explicitly provenance only:
 
-    minimum gravity 0.04 g
+    42-52 K empirical temperature range
 
-    BioScan maximum gravity 0.276 g
+    empirical minimum gravity
 
-    Canonn less-than-0.28-g wording as a replacement maximum
+    BioScan 0.275-G extension
 
     pressure
 
-    mandatory volcanism
+    no-volcanism population correlation
 
-    maximum temperature
+    region
 
-    galactic-region restriction
+Do not create:
 
-    stellar occurrence truth
+    a new evaluator primitive
 
-Commander Warehouse:
+    a Concha-specific procedural engine
 
-    105 journals searched
+    a generic biological rules engine
 
-    0 Clypeus hits
+Do not bundle:
 
-FieldCorroborated:
+    Concha Renibus
 
-    NOT EARNED
+    Concha Aureolas
 
-Verification:
+    Concha Labiata
 
-    genuine test-first RED:
-        20 / 20 focused failures while production was absent
-
-    focused:
-        20 / 20 GREEN / GIG
-
-    broad Clypeus:
-        21 / 21 GREEN / GIG
-
-    complete Core:
-        1385 / 1385 GREEN / GIG
-
-    Mission Control:
-        GREEN / GIG
-
-#### Remaining Clypeus
-
-Clypeus Margaritus:
-
-**ABSENT / POSSIBLE FUTURE CANDIDATE**
-
-Margaritus is not automatically next.
-
-Its adjacency to Lacrimam does not itself constitute capability gain.
-
-Clypeus Speculumi:
-
-**ABSENT / DEFERRED / SPECIAL**
-
-Speculumi remains deferred until ARGUS owns defended parent-star-distance
-occurrence semantics and the current specialist disagreement is reconciled.
-
-Do not substitute:
-
-    DistanceFromArrivalLS
-
-for:
-
-    distance from the relevant parent star
+Do not mark Concha complete.
 
 #### Exact next CODEX-04 action
 
-Perform a read-only remaining-field prioritization against the current:
+Before production code:
 
-    73 / 90 represented
-    17 / 90 missing
+    verify current repository state
 
-Evaluate the remaining field by:
+    inspect current shelf / catalogue / coverage-test conventions
 
-    source defensibility
+    create focused Biconcavis tests
 
-    catalogue-bias reduction
+    prove genuine RED while Concha production remains absent
 
-    architecture already available
+Only after genuine RED:
 
-    unresolved semantic dependencies
+    add the minimal Concha occurrence shelf
 
-    implementation size
+    wire it into the occurrence catalogue
 
-    meaningful Commander gain
+    satisfy the approved Biconcavis contract
 
-Do not automatically select:
+    keep Concha incomplete
 
-    Clypeus Margaritus
+Verification boundary after implementation must include:
 
-or:
+    focused Biconcavis regression
 
-    Frutexa Flabellum
+    broad Concha regression
 
-merely because either would advance genus-local completeness.
+    complete Core regression
 
-Do not manufacture catalogue completeness.
+    Mission Control Windows build
 
-CODEX-04 remains active.
+    git diff --check
 
-BSR-08 remains blocked until occurrence coverage is sufficiently deep to avoid
-material catalogue bias.
+Commit production separately from documentation.
+
+Then reconcile continuity.
+
+After Biconcavis, CODEX-04 remains active.
+
+Do not automatically select another Concha species.
+
+BSR-08 remains blocked until catalogue-coverage bias is sufficiently reduced.
 
 ### CODEX-05 - Broad Prediction Regression
 

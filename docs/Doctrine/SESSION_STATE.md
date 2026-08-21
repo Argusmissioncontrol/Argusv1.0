@@ -1,435 +1,391 @@
 # ARGUS Session State
 
-This document owns the volatile current engineering checkpoint.
+---
 
-It describes the repository as it exists now.
+## Document Purpose
 
-Historical reasoning belongs in Git history, specialist research records and
-frozen historical documents rather than being retained here as a second current
-state.
+This document records one current engineering reality.
+
+It is deliberately volatile.
+
+It tells the next Mission Control:
+
+- where the repository is;
+- what has actually been implemented;
+- what has been verified;
+- what research/approval has completed;
+- what remains unfinished;
+- the exact immediate continuation point.
+
+Historical implementation belongs in Git history and specialist records.
 
 ---
 
-# Current Repository Checkpoint
+# Current Repository State
 
 Branch:
 
 `feature/explorer-open-loop-continuity`
 
-Latest completed CODEX-04 production implementation boundary:
+Implementation / continuity checkpoint entering this handover:
 
-`b37ff08`
+`a32b1d1`
 
-Commit:
+`docs: seal Clypeus Lacrimam production boundary`
 
-`feat: add sourced Fonticulua Lapida occurrence rule`
+The documentation-only Biconcavis handover commit containing this file follows
+that checkpoint.
 
-That checkpoint completes the current Fonticulua production slice.
+Its final Git hash cannot truthfully be embedded inside itself.
 
-The documentation-only Fonticulua boundary closure follows that implementation
-checkpoint.
+At resume, verify exact current HEAD and upstream with:
 
-Its own Git hash cannot be embedded inside itself; verify the continuity closure
-from current HEAD with `git log -1`.
+`git log -3 --oneline --decorate`
 
-Known intentional untracked evidence files:
+and:
+
+`git status --short`
+
+The expected final state after this handover is:
+
+    local HEAD == origin/feature/explorer-open-loop-continuity
+
+    tracked:
+        clean
+
+    staged:
+        clean
+
+    untracked:
+        exactly four known Commander evidence files
+
+Known intentional untracked files:
 
 - `ARGUS_SOURCE_BUNDLE.txt`
 - `argus-live-console.txt`
 - `cartography-manifest.csv`
 - `cartography-mine.jsonl`
 
-Do not stage, remove or rewrite those merely to make `git status` empty.
+Do not use:
 
-Do not use `git add .`.
-
----
-
-# Verification
-
-Fresh boundary reconnaissance at implementation checkpoint `b37ff08` verified:
-
-Complete Windows solution:
-
-**GREEN / GIG**
-
-Compiler warnings:
-
-**0**
-
-Core regression:
-
-**1125 / 1125 GREEN / GIG**
-
-Fonticulua regression:
-
-**78 / 78 GREEN / GIG**
-
-Fonticulua production field:
-
-**6 / 6 represented / Partial**
-
-Every Fonticulua occurrence rule remains:
-
-`ExobiologyOccurrenceCoverage.Partial`
-
-Fonticulua genus Complete coverage remains:
-
-**FALSE**
-
-No new occurrence evaluator primitive was introduced by the Fonticulua slice.
+`git add .`
 
 ---
 
-# Current Engineering State
+# Latest Verified Production Implementation
 
-Operation CODEX remains the active prerequisite for trustworthy BSR-08
-comparative biological Judgement.
-
-Current operation state:
-
-    CODEX-01:
-        COMPLETE
-
-    CODEX-02:
-        COMPLETE
-
-    CODEX-03:
-        COMPLETE
-
-    CODEX-04:
-        ACTIVE
-
-    CODEX-05+:
-        later broad prediction, DSS narrowing and field verification
-
-    BSR-08:
-        BLOCKED until catalogue-coverage bias is sufficiently removed
-
-CODEX-04 owns missing-species and missing-occurrence-path population.
-
-It remains Knowledge-completion work.
-
-Do not create architecture merely to make catalogue population faster.
-
----
-
-# Current Original-Odyssey Working Coverage
-
-Original production field before CODEX-04:
-
-    46 / 90 represented
-
-Accepted CODEX-04 additions:
-
-    Aleoida:
-        4
-
-    Cactoida:
-        5
-
-    Fonticulua:
-        6
-
-Therefore the current original-Odyssey working field is:
-
-    represented:
-        61 / 90
-
-    still missing normal production occurrence records:
-        29 / 90
-
-The number 90 remains audit bookkeeping.
-
-It is not an architectural constant.
-
-Radicoida Unica remains a separate newer special case and must not be silently
-folded into the original-90 arithmetic.
-
----
-
-# Accepted CODEX-04 Production Slices
-
-## Aleoida
-
-Represented Partial:
-
-- Aleoida Arcus
-- Aleoida Coronamus
-- Aleoida Gravis
-- Aleoida Laminiae
-
-Deliberately deferred:
-
-- Aleoida Spica
-
-Spica's current specialist evidence agrees on the negative named-family
-direction, but exact canonical excluded-region breadth remains unresolved.
-
-Do not import a foreign implementation's broad computational region-family map
-as ARGUS truth merely to finish Aleoida.
-
-## Cactoida
-
-Represented Partial:
-
-- Cactoida Lapis
-- Cactoida Peperatis
-- Cactoida Pullulanta
-- Cactoida Cortexum
-- Cactoida Vermis
-
-Cactoida:
-
-**5 / 5 represented / Partial**
-
-Cactoida genus Complete coverage remains false.
-
-## Fonticulua
-
-Represented Partial:
-
-- Fonticulua Campestris
-- Fonticulua Segmentatus
-- Fonticulua Fluctus
-- Fonticulua Digitos
-- Fonticulua Upupam
-- Fonticulua Lapida
-
-Fonticulua:
-
-**6 / 6 represented / Partial**
-
-Fonticulua genus Complete coverage remains false.
-
-A failed represented Fonticulua path does not prove biological impossibility.
-
-Known nonmatching cases remain Indeterminate while coverage is Partial.
-
----
-
-# Fonticulua Boundary Decisions
-
-The maintained Fonticulua field was reconciled against Deep Space Network,
-current Canonn research / Bioforge evidence and current EDMC-BioScan research
-where relevant.
-
-Accepted production boundaries preserve source disagreement rather than
-silently averaging or normalizing it.
-
-Important retained cases include:
-
-## Segmentatus
-
-Represented:
-
-- Icy body
-- Neon / NeonRich
-- strict gravity below 0.27 g
-
-DSN-only Rocky-Ice breadth remains provenance rather than represented
-production breadth.
-
-## Campestris
-
-Represented:
-
-- Argon
-- Icy / Rocky-Ice
-- strict gravity below 0.27 g
-
-Empirical temperature, pressure and numeric extrema remain provenance.
-
-## Fluctus
-
-Represented:
-
-- Oxygen
-- Icy
-- strict gravity below 0.27 g
-
-DSN-only Rocky-Ice breadth remains provenance.
-
-## Digitos
-
-Represented:
-
-- Methane
-- Icy / Rocky-Ice
-- strict gravity below 0.27 g
-
-MethaneRich remains source-sensitive provenance.
-
-The much narrower empirical gravity population does not replace the specialist
-baseline.
-
-## Upupam
-
-Represented:
-
-- ArgonRich
-- Icy / Rocky-Ice
-- strict gravity below 0.27 g
-
-Deep Space Network and current BioScan independently support ArgonRich.
-
-Current Canonn descriptive prose agrees, while its structured atmosphere field
-says plain Argon.
-
-ARGUS preserves that contradiction.
-
-Plain Argon is not promoted and Argon / ArgonRich are not treated as synonyms.
-
-## Lapida
-
-Represented:
-
-- Nitrogen
-- Icy / Rocky-Ice
-- strict gravity below 0.27 g
-
-Live Canonn Bioforge reproduces an extreme-tail aggregate around 0.620059549 g
-and an extreme pressure aggregate around 1492.063913 atm.
-
-Those aggregate extrema are retained as evidence.
-
-ARGUS does not invent that they belong to the same underlying body.
-
-ARGUS does not promote a second high-gravity path or a replacement universal
-ceiling from those aggregate extrema.
-
-Known higher-gravity cases remain Indeterminate under Partial coverage.
-
-No direct Commander-owned Frontier Lapida observation was found in the local
-journal Warehouse during the focused autopsy.
-
----
-
-# Remaining Important Deferred Evidence
-
-The following remain deliberately unresolved or deferred rather than being
-forced into production truth:
-
-- Aleoida Spica exact excluded-region breadth;
-- Clypeus Speculumi parent-star distance threshold disagreement;
-- Electricae Pluma exact parent-star / stellar-class occurrence set;
-- Electricae Radialem nebula-proximity semantics;
-- other missing-species source disagreements documented in
-  `docs/Research/CODEX_OCCURRENCE_AUDIT.md`.
-
-Unknown outranks invented precision.
-
----
-
-# Next Accepted CODEX-04 Genus
-
-The active CODEX-04 genus remains:
-
-**Tubus**
-
-Current hard implementation checkpoint:
-
-`64524fe`
-
-`feat: add field-corroborated Tubus Rosarium occurrence rule`
-
-Previous Rosarium evidence decision checkpoint:
-
-`d112d49`
-
-`docs: reconcile Tubus Rosarium field evidence`
-
-Verified implementation boundary:
-
-    Planet-A regression:
-        1 / 1 GREEN
-
-    Rosarium:
-        16 / 16 GREEN
-
-    complete Tubus:
-        34 / 34 GREEN
-
-    Core:
-        1159 / 1159 GREEN
-
-    full serial solution rebuild:
-        GREEN
-
-    compiler warnings:
-        0
-
-Current original-Odyssey working coverage:
-
-    represented:
-        63 / 90
-
-    missing normal production occurrence records:
-        27 / 90
-
-Current Tubus production coverage:
-
-    2 / 5 represented
-
-Represented:
-
-- Tubus Cavas
-- Tubus Rosarium
-
-Unrepresented:
-
-- Tubus Conifer
-- Tubus Sororibus
-- Tubus Compagibus
-
-Cavas remains:
-
-    SpecialistReference
-    Partial
-
-Rosarium is:
-
-    FieldCorroborated
-    Partial
-
-Rosarium represented path:
-
-    Rocky
-        +
-    Ammonia
-        +
-    temperature > 160 K
-        +
-    gravity <= 0.15 g
-
-No upper-temperature, pressure, mandatory-volcanism, regional or stellar
-occurrence condition was promoted.
-
-The source disagreement at exactly 160 K and above 0.15 g remains explicit
-provenance.
-
-Because coverage is Partial, those nonmatching known cases remain
-Indeterminate rather than impossible.
-
----
-
-# Exact Immediate Continuation Point
-
-Perform a read-only CODEX-04 remaining-field prioritization.
-
-Current repository checkpoint:
+Latest production implementation commit:
 
 `5c2b418`
 
 `feat: add sourced Clypeus Lacrimam occurrence rule`
 
-Local HEAD and origin were verified synchronized at this production boundary.
+Subsequent commit:
 
-## Current verified implementation truth
+`a32b1d1`
 
-Clypeus Lacrimam:
+`docs: seal Clypeus Lacrimam production boundary`
 
-    REPRESENTED / PRODUCTION SEALED
+No production code changed during:
+
+- remaining-field prioritization;
+- Concha Biconcavis current-source reconciliation;
+- this Biconcavis approval handover.
+
+---
+
+# Current Verification Boundary
+
+Clypeus Lacrimam production:
+
+    focused:
+        20 / 20 GREEN / GIG
+
+    broad Clypeus filter:
+        21 / 21 GREEN / GIG
+
+    the extra broad-filter test is the pre-existing:
+        ExobiologyGenusResolverRawIdentifierTests
+        .Resolve_HistoricFrontierClypeusTypo_ReturnsClypeus
+
+Complete Core regression:
+
+    1385 / 1385 GREEN / GIG
+
+Mission Control Windows build:
+
+    GREEN / GIG
+
+Those results are the current verified production baseline before introducing
+Concha Biconcavis tests or production code.
+
+---
+
+# Operation CODEX Current State
+
+CODEX-01:
+
+    COMPLETE
+
+CODEX-02:
+
+    COMPLETED TO THE EXTENT CURRENT IMPLEMENTATION HAS EARNED
+
+CODEX-03:
+
+    COMPLETE
+
+CODEX-04:
+
+    ACTIVE
+
+CODEX-05+:
+
+    NOT YET ACTIVE
+
+BSR-08:
+
+    BLOCKED UNTIL OCCURRENCE-COVERAGE BIAS IS SUFFICIENTLY REDUCED
+
+Current original-Odyssey occurrence field:
+
+    73 / 90 represented
+
+Current original-Odyssey missing field:
+
+    17 / 90
+
+Current production occurrence shelves:
+
+    Aleoida
+    Bacterium
+    Cactoida
+    Clypeus
+    Fonticulua
+    Frutexa
+    Fungoida
+    Osseus
+    Stratum
+    Tubus
+    Tussock
+
+No Concha occurrence shelf exists yet.
+
+---
+
+# Work Completed Immediately Before This Handover
+
+## Clypeus Lacrimam
+
+The full Lacrimam chain is complete:
+
+    current-source reconciliation
+        ->
+    production approval
+        ->
+    genuine test-first RED
+        ->
+    production implementation
+        ->
+    focused verification
+        ->
+    broad Clypeus verification
+        ->
+    complete Core regression
+        ->
+    Mission Control Windows build
+        ->
+    production commit
+        ->
+    continuity seal
+
+Key commits:
+
+`07afa0b`
+
+`docs: approve Clypeus Lacrimam production path`
+
+`5c2b418`
+
+`feat: add sourced Clypeus Lacrimam occurrence rule`
+
+`a32b1d1`
+
+`docs: seal Clypeus Lacrimam production boundary`
+
+Lacrimam production contract:
+
+    SpecialistReference
+
+    Partial
+
+    Rocky
+
+    CarbonDioxide OR Water
+
+    SurfaceTemperatureK > 190 K
+
+    SurfaceGravityG <= 0.27 G
+
+Clypeus is:
+
+    1 / 3 represented
+
+Clypeus complete:
+
+    false
+
+Clypeus Margaritus remains absent.
+
+Clypeus Speculumi remains deferred behind parent-star-distance truth.
+
+Do not flatten parent-star distance into `DistanceFromArrivalLS`.
+
+---
+
+# Remaining-Field Prioritization
+
+A read-only CODEX-04 prioritization derived the current field directly from
+production code.
+
+Verified:
+
+    original Odyssey field:
+        90
+
+    represented:
+        73
+
+    missing:
+        17
+
+Missing by genus:
+
+    Aleoida       1
+    Clypeus       2
+    Concha        4
+    Electricae    2
+    Frutexa       1
+    Fumerola      4
+    Recepta       3
+
+Concha Biconcavis was selected as the next current-source target because it:
+
+    opens a completely absent genus
+
+    reduces catalogue bias more than another same-genus addition
+
+    has a comparatively clean maintained baseline
+
+    requires no new evaluator primitive
+
+    avoids current parent-star / stellar / nebula blockers
+
+Selection did not constitute production approval.
+
+---
+
+# Concha Biconcavis Current-Source Reconciliation
+
+Identity:
+
+    $Codex_Ent_Conchas_04
+
+    Concha Biconcavis
+
+    19,010,800 Cr
+
+Current production state:
+
+    ABSENT
+
+Concha occurrence shelf:
+
+    ABSENT
+
+Concha catalogue wiring:
+
+    ABSENT
+
+Sources fetched successfully on 2026-08-21:
+
+    Canonn Research
+
+    Deep Space Network
+
+    EDMC-BioScan
+
+Commander Warehouse:
+
+    105 journals searched
+
+    0 raw Biconcavis hits
+
+    0 parsed hits
+
+    0 CodexEntry anchors
+
+    0 exact body keys
+
+FieldCorroborated:
+
+    NOT EARNED
+
+The recon's static Canonn marker extraction reported eleven misses.
+
+Direct current Canonn source inspection confirmed the underlying information was
+present; this was extraction drift rather than missing research data.
+
+Current maintained/source picture:
+
+Deep Space Network:
+
+    thin Nitrogen atmosphere
+
+    maximum gravity 0.27 G
+
+Current Canonn:
+
+    Rocky 98%
+    High Metal Content 2%
+
+    Nitrogen
+
+    no volcanism in recorded population
+
+    observed temperature 42.76-51.84 K
+
+    observed gravity 0.05-0.27 G
+
+    no obvious regional preference
+
+Current BioScan:
+
+    Rocky / High Metal Content
+
+    Nitrogen
+
+    empirical 42-52 K
+
+    empirical minimum gravity 0.053 G
+
+    empirical maximum gravity 0.275 G
+
+    empirical pressure ceiling
+
+    no volcanism
+
+BioScan's value for Biconcavis disagrees with ARGUS and current Canonn.
+
+That value discrepancy does not redefine ARGUS's catalogue.
+
+---
+
+# Approved Biconcavis Test-First Production Contract
+
+Status:
+
+    APPROVED FOR TEST-FIRST PRODUCTION
 
 Confidence:
 
@@ -439,124 +395,159 @@ Coverage:
 
     Partial
 
-Production ConditionSets:
+Represent exactly one ConditionSet:
 
-    2
+    AtmosphereTypes:
+        Nitrogen
 
-Path 1:
+    PlanetClasses:
+        Rocky body
+        High metal content body
 
-    Rocky body
-        +
-    CarbonDioxide
-        +
-    SurfaceTemperatureK > 190 K
-        +
-    SurfaceGravityG <= 0.27 g
+    SurfaceGravityG:
+        maximum 0.27
+        inclusive true
 
-Path 2:
+Do not represent:
 
-    Rocky body
-        +
-    Water
-        +
-    SurfaceTemperatureK > 190 K
-        +
-    SurfaceGravityG <= 0.27 g
+    minimum gravity
 
-FieldCorroborated:
+    minimum temperature
 
-    NOT EARNED
+    maximum temperature
 
-Commander Warehouse evidence:
+    pressure
 
-    105 journals searched
-    0 Clypeus raw hits
-    0 parsed hits
-    0 CodexEntry anchors
-    0 exact body keys
+    volcanism
 
-Verification:
+    positive region
 
-    genuine focused RED:
-        20 / 20 failed while production was absent
+    excluded region
 
-    focused Lacrimam:
-        20 / 20 GREEN / GIG
+    stellar occurrence
 
-    broad Clypeus filter:
-        21 / 21 GREEN / GIG
+    material occurrence
 
-    complete Core:
-        1385 / 1385 GREEN / GIG
+Do not widen gravity to:
 
-    Mission Control Windows build:
-        GREEN / GIG
+    0.275 G
 
-Current catalogue state:
+Do not promote observed 42-52 K into universal biological truth.
 
-    Clypeus:
-        1 / 3 represented
+Do not promote the conflicting BioScan pressure ceiling.
 
-    Clypeus complete:
-        false
+Do not claim FieldCorroborated.
 
-    original-Odyssey field:
-        73 / 90 represented
+Do not create a new evaluator primitive.
 
-    original-Odyssey missing:
-        17 / 90
+Do not bundle other Concha species.
 
-Clypeus Margaritus:
+Concha must remain incomplete.
 
-    ABSENT / POSSIBLE FUTURE CANDIDATE
+---
+
+# Known Important Deferrals / Truth Canaries
+
+Aleoida Spica:
+
+    excluded-region family breadth unresolved
+
+Frutexa Flabellum:
+
+    exact negative-region scope still requires defended semantics
 
 Clypeus Speculumi:
 
-    ABSENT / DEFERRED / SPECIAL
+    parent-star-distance semantics unresolved
+    source threshold disagreement remains
 
-Speculumi remains blocked behind defended parent-star-distance occurrence truth.
+Electricae Pluma:
 
-Do not flatten parent-star distance into:
+    stellar-context truth unresolved
 
-    DistanceFromArrivalLS
+Electricae Radialem:
 
-## Exact next engineering action
+    nebula-proximity truth unresolved
 
-Perform a read-only CODEX-04 remaining-field prioritization.
+Concha Aureolas:
 
-Do not automatically continue with Margaritus merely because it is adjacent to
-the newly represented Lacrimam.
+    ammonia / nitrogen source conflict
 
-Do not automatically implement Flabellum merely because it is the final missing
-Frutexa species.
+Concha Labiata:
 
-Prioritize the next field by:
+    temperature-source disagreement
 
-    meaningful catalogue-bias reduction
+Fumerola Extremus:
 
-    source defensibility
+    volcanism-source conflict
 
-    architecture already earned
+Recepta Deltahedronix:
 
-    absence of unresolved semantic dependencies
+    known game / Codex discrepancy
 
-    smallest useful implementation slice
+Do not resolve truth canaries merely to increase catalogue completeness.
 
-CODEX-04 remains active.
+---
 
-BSR-08 remains blocked pending sufficient occurrence-coverage depth.
+# Exact Immediate Continuation Point
 
-The current repository is clean except for the four deliberately untracked home
-evidence files:
+BEGIN CONCHA BICONCAVIS TEST-FIRST PRODUCTION.
 
-    ARGUS_SOURCE_BUNDLE.txt
-    argus-live-console.txt
-    cartography-manifest.csv
-    cartography-mine.jsonl
+First action in the next Mission Control session:
 
-Do not use:
+1. Read the continuity package.
+2. Verify branch, HEAD, origin and exact four-file untracked evidence set.
+3. Inspect current repository structure before proposing files.
+4. Inspect the nearest current first-species shelf and coverage-test conventions,
+   especially Clypeus.
+5. Establish a genuine RED for the approved Biconcavis contract while Concha
+   production remains absent.
+6. Do not write Concha production code until the RED is proven genuine.
 
-    git add .
+Expected minimal production shape after RED:
+
+    new:
+        src/Argus.Core/Exobiology/ConchaOccurrenceRules.cs
+
+    modified:
+        src/Argus.Core/Exobiology/ExobiologyOccurrenceCatalogue.cs
+
+    focused Biconcavis tests
+
+    Concha coverage regression
+
+Exact filenames and test count must be verified against the current repository
+before writing them.
+
+After production:
+
+    focused Biconcavis GREEN
+
+    broad Concha GREEN
+
+    complete Core GREEN
+
+    Mission Control Windows GREEN
+
+    git diff --check GREEN
+
+    exact-file production commit
+
+    separate continuity seal
+
+If the repository shape contradicts this handover:
+
+    repository/tests win
+
+    identify the conflict
+
+    do not silently force the handover assumption onto current code
+
+CODEX-04 remains active after Biconcavis.
+
+Do not automatically choose the next Concha species afterward.
+
+BSR-08 remains blocked until occurrence coverage is sufficiently deep.
 
 Brain first.
 

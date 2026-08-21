@@ -7686,3 +7686,316 @@ Model last.
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+---
+
+### Concha Biconcavis - CURRENT-SOURCE RECONCILED / APPROVED FOR TEST-FIRST PRODUCTION
+
+Date:
+
+    2026-08-21
+
+Repository checkpoint used for reconciliation:
+
+    a32b1d1
+        docs: seal Clypeus Lacrimam production boundary
+
+Identity:
+
+    $Codex_Ent_Conchas_04
+    Concha Biconcavis
+    19,010,800 Cr
+
+State at reconciliation checkpoint:
+
+    ABSENT FROM PRODUCTION
+
+    no Concha occurrence shelf
+
+    no Concha occurrence catalogue wiring
+
+Current-source reconciliation:
+
+    COMPLETE
+
+Production approval created by this handover:
+
+    YES
+        TEST-FIRST PRODUCTION ONLY
+
+No production code is changed by this documentation seal.
+
+#### Current source provenance
+
+Canonn Research:
+
+    retrieved 2026-08-21
+
+    source SHA256:
+        71d604b05f132f11727f3172218b027a108964e78c4e57dff17085763fd37fed
+
+Deep Space Network:
+
+    retrieved 2026-08-21
+
+    source SHA256:
+        03ff514543ac11ff4d212af90e3e60b4122a90ea2800e1987213563c4a62f54e
+
+EDMC-BioScan:
+
+    retrieved 2026-08-21
+
+    source SHA256:
+        2b5e7be6e0ccf2ac9a8d671067d5943464f18100068dae0e6a4b332134dd2371
+
+The automated reconciliation reported eleven missing static Canonn extraction
+markers.
+
+That was extraction drift, not evidence that the current Canonn data was absent.
+
+Direct current source inspection confirmed the Biconcavis section contains:
+
+    Planetary Body Type:
+        High Metal Content 2%
+        Rocky 98%
+
+    Atmosphere:
+        Nitrogen
+
+    Volcanism:
+        None
+
+    observed temperature:
+        42.76 K to 51.84 K
+
+    observed pressure:
+        0.000988365 atm to 0.009542105 atm
+
+    observed gravity:
+        0.05 G to 0.27 G
+
+    Galactic Arm Preference:
+        No obvious preference
+        low discovery volume noted
+
+Deep Space Network currently establishes the maintained broad occurrence core:
+
+    thin Nitrogen atmosphere
+        +
+    maximum gravity 0.27 G
+
+Deep Space Network does not state a Biconcavis-specific:
+
+    body class
+    temperature window
+    minimum gravity
+    pressure ceiling
+    volcanism requirement
+    regional restriction
+
+Current EDMC-BioScan represents:
+
+    Nitrogen
+    Rocky body / High metal content body
+    minimum gravity 0.053 G
+    maximum gravity 0.275 G
+    temperature 42 K to 52 K
+    maximum pressure 0.0047
+    volcanism None
+
+BioScan also carries a current value:
+
+    16,777,215 Cr
+
+which disagrees with:
+
+    ARGUS:
+        19,010,800 Cr
+
+    current Canonn:
+        19,010,800 Cr
+
+The BioScan value discrepancy does not redefine the ARGUS value catalogue.
+
+#### Commander Warehouse
+
+Current Commander Warehouse search:
+
+    Frontier journals searched:
+        105
+
+    raw Biconcavis hits:
+        0
+
+    parsed hits:
+        0
+
+    CodexEntry anchors:
+        0
+
+    exact body keys:
+        0
+
+Therefore:
+
+    FieldCorroborated:
+        NOT EARNED
+
+#### Production disposition
+
+Approved confidence:
+
+    SpecialistReference
+
+Approved coverage:
+
+    Partial
+
+Approved represented ConditionSet:
+
+    AtmosphereTypes:
+        Nitrogen
+
+    PlanetClasses:
+        Rocky body
+        High metal content body
+
+    SurfaceGravityG:
+        maximum 0.27
+        maximum inclusive true
+
+No minimum gravity.
+
+No temperature constraint.
+
+No pressure constraint.
+
+No volcanism requirement.
+
+No galactic-region restriction.
+
+No stellar occurrence requirement.
+
+No material occurrence requirement.
+
+No new evaluator primitive.
+
+Rationale:
+
+    Nitrogen + maximum 0.27 G is the maintained Deep Space Network core.
+
+    Current Canonn and current BioScan independently align on Rocky / HMC body
+    classes.
+
+    Deep Space Network does not contradict those body classes; it simply does
+    not state them in the Biconcavis species conditions.
+
+    The rule remains Partial, so ARGUS does not claim exhaustive Biconcavis
+    biology.
+
+Do not promote as universal law:
+
+    observed / empirical 42-52 K temperature range
+
+    observed / empirical minimum gravity
+
+    BioScan 0.275-G extension
+
+    BioScan pressure ceiling
+
+    Canonn observed pressure extrema
+
+    no-volcanism population correlation
+
+    low-volume regional observations
+
+The current Canonn population exceeds the BioScan pressure ceiling.
+
+Pressure therefore specifically remains provenance rather than represented
+universal occurrence truth.
+
+Variant-material relationships remain variant determinants.
+
+They are not occurrence eligibility.
+
+#### Catalogue state remains unchanged until production code exists
+
+Original Odyssey field:
+
+    73 / 90 represented
+
+Original Odyssey missing:
+
+    17 / 90
+
+Concha:
+
+    0 / 4 represented
+
+Concha complete:
+
+    false
+
+CODEX-04:
+
+    ACTIVE
+
+BSR-08:
+
+    BLOCKED
+
+#### Exact next action
+
+Begin Concha Biconcavis test-first production from the approved contract.
+
+Before writing production code:
+
+    verify repository HEAD and worktree
+
+    inspect current occurrence-shelf and coverage-test conventions
+
+    establish a genuine RED while Concha production remains absent
+
+The expected production slice should remain minimal:
+
+    one Concha Biconcavis occurrence rule
+    one Concha occurrence shelf
+    catalogue wiring
+    focused Biconcavis regression
+    Concha coverage regression
+
+Do not bundle:
+
+    Concha Renibus
+    Concha Aureolas
+    Concha Labiata
+
+Do not mark Concha complete.
+
+Do not introduce new occurrence architecture.
+
+After genuine RED:
+
+    implement only the approved Partial Biconcavis rule
+
+    run focused Biconcavis tests
+
+    run broad Concha regression
+
+    run complete Core regression
+
+    run Mission Control Windows build
+
+    run git diff --check
+
+    commit production separately
+
+    reconcile continuity again after verified production
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.
