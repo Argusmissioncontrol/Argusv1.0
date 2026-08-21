@@ -30,51 +30,76 @@ Current accepted implementation checkpoint:
 
 `feat: add sourced Frutexa Flammasis occurrence rule`
 
-Entering approval checkpoint:
+Current repository checkpoint entering the Fera approval boundary:
 
-`5e10e67`
+`c80f829`
 
-`docs: approve Frutexa Flammasis production path`
+`docs: seal Frutexa Flammasis production boundary`
 
-This docs-only handoff establishes the next continuity checkpoint.
-Repository HEAD is authoritative for the resulting handoff commit hash.
+Frutexa Fera focused disposition:
 
-Verified engineering boundary:
+**COMPLETE / READ ONLY**
 
-- Flammasis: **24 / 24 GREEN**;
-- Frutexa coverage: **1 / 1 GREEN**;
-- Frutexa: **114 / 114 GREEN**;
+Verified disposition:
+
 - Core: **1341 / 1341 GREEN / GIG**;
-- Mission Control Codespaces cross-build: **GREEN**;
-- original-Odyssey field: **71 / 90 represented**;
-- original-Odyssey missing: **19 / 90**;
-- Frutexa: **5 / 7 represented**;
-- Frutexa Complete: **FALSE**.
+- current specialist semantic drift: **0**;
+- Commander Warehouse: **105 journals**;
+- Fera raw hits: **0**;
+- Fera CodexEntry anchors: **0**;
+- Fera exact body keys: **0**;
+- candidate-hit JSON failures: **0**.
 
-Frutexa Flammasis:
+Frutexa Fera:
 
-**REPRESENTED / SpecialistReference / Partial**
+**APPROVED FOR TEST-FIRST PRODUCTION**
 
-Production ConditionSet:
+Confidence:
+
+**SpecialistReference**
+
+Coverage:
+
+**Partial**
+
+Approved single ConditionSet:
 
     Rocky body
         +
-    Ammonia
+    CarbonDioxide
         +
-    gravity <= 0.27 g
+    SurfaceTemperatureK < 195 K
         +
-    GalacticRegionIds [1, 4, 9, 26]
+    SurfaceGravityG <= 0.27 g
+        +
+    GalacticRegionIds [1, 2, 27]
 
-No new evaluator primitive was added.
+Do not promote:
+
+- minimum gravity 0.04 g;
+- BioScan 0.276-g maximum;
+- empirical 146-197-K temperature envelope;
+- Canonn observations at / above 195 K as replacement law;
+- pressure;
+- mandatory volcanism;
+- excluded regions;
+- stellar occurrence.
+
+No new evaluator primitive is required.
+
+Fera remains absent from production until the test-first implementation
+succeeds.
+
+Current catalogue remains:
+
+- Frutexa: **5 / 7 represented**;
+- Frutexa Complete: **FALSE**;
+- original-Odyssey field: **71 / 90 represented**;
+- original-Odyssey missing: **19 / 90**.
 
 Exact next engineering action:
 
-**Perform a read-only focused Frutexa Fera current-source disposition.**
-
-Fera is NOT production-approved.
-
-Flabellum remains deferred pending defended exact canonical
-excluded-region breadth.
+**Implement Frutexa Fera test-first.**
 
 Do not mark Frutexa Complete.
 
@@ -1350,39 +1375,17 @@ normalized.
 
 Status:
 
-**ACTIVE / 71 OF 90 REPRESENTED / 19 MISSING / FRUTEXA FERA FOCUSED DISPOSITION NEXT**
+**ACTIVE / 71 OF 90 REPRESENTED / 19 MISSING / FRUTEXA FERA TEST-FIRST PRODUCTION NEXT**
 
 Current hard implementation checkpoint:
 
 `b109fe8 - feat: add sourced Frutexa Flammasis occurrence rule`
 
-Verified engineering boundary:
+Current repository checkpoint entering approval:
 
-    Flammasis:
-        24 / 24 GREEN
+`c80f829 - docs: seal Frutexa Flammasis production boundary`
 
-    Frutexa:
-        114 / 114 GREEN
-
-    Core:
-        1341 / 1341 GREEN / GIG
-
-    Mission Control:
-        Codespaces cross-build GREEN
-
-    original-Odyssey field:
-        71 / 90 represented
-
-    original-Odyssey missing:
-        19 / 90
-
-    Frutexa:
-        5 / 7 represented
-
-    Frutexa Complete:
-        false
-
-#### Represented Frutexa
+#### Current represented Frutexa
 
 Acus:
 
@@ -1402,18 +1405,6 @@ Flammasis:
     SpecialistReference
     Partial
 
-    production:
-        b109fe8
-
-    ConditionSet:
-        Rocky body
-            +
-        Ammonia
-            +
-        gravity <= 0.27 g
-            +
-        GalacticRegionIds [1, 4, 9, 26]
-
 Metallicum:
 
     REPRESENTED
@@ -1426,54 +1417,155 @@ Sponsae:
     SpecialistReference
     Partial
 
-Dedicated Frutexa coverage regression owns:
+Frutexa:
 
-    Acus
-    Collum
-    Flammasis
-    Metallicum
-    Sponsae
+    5 / 7 represented
 
-Frutexa Complete remains:
+Frutexa Complete:
 
     false
 
-#### Next Frutexa slice - Fera
+Original-Odyssey field:
+
+    71 / 90 represented
+
+Original-Odyssey missing:
+
+    19 / 90
+
+#### Frutexa Fera
 
 Status:
 
-**SELECTED FOR FOCUSED DISPOSITION / NOT PRODUCTION-APPROVED**
+**APPROVED FOR TEST-FIRST PRODUCTION / NOT YET REPRESENTED**
+
+Identity:
+
+    $Codex_Ent_Shrubs_05
+    Frutexa Fera
+    1,632,500 Cr
+
+Focused disposition:
+
+    COMPLETE / READ ONLY
+
+Evidence:
+
+    Core:
+        1341 / 1341 GREEN / GIG
+
+    source drift:
+        0
+
+    Commander journals:
+        105
+
+    raw Fera hits:
+        0
+
+    CodexEntry anchors:
+        0
+
+    exact body keys:
+        0
+
+FieldCorroborated:
+
+    NOT EARNED
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Approved single ConditionSet:
+
+    Rocky body
+        +
+    CarbonDioxide
+        +
+    SurfaceTemperatureK < 195 K
+        +
+    SurfaceGravityG <= 0.27 g
+        +
+    GalacticRegionIds [1, 2, 27]
+
+Positive regions:
+
+    1:
+        Galactic Centre
+
+    2:
+        Empyrean Straits
+
+    27:
+        Outer Arm
+
+Temperature:
+
+    maximum:
+        195 K
+
+    maximum inclusive:
+        false
+
+Gravity:
+
+    maximum:
+        0.27 g
+
+    maximum inclusive:
+        true
+
+Do NOT promote:
+
+    minimum gravity 0.04 g
+
+    BioScan maximum gravity 0.276 g
+
+    empirical 146-197-K temperature envelope
+
+    Canonn population beyond 195 K as replacement law
+
+    pressure
+
+    mandatory volcanism
+
+    excluded regions
+
+    stellar occurrence truth
+
+No new evaluator primitive is required.
+
+Partial nonmatches remain:
+
+    Indeterminate
+
+not:
+
+    Impossible
 
 Exact next action:
 
-**Perform a read-only focused Frutexa Fera current-source disposition.**
+**Implement Frutexa Fera test-first.**
 
-The focused pass must:
+Implementation must preserve the approved contract exactly.
 
-- retrieve and reconcile current specialist evidence;
-- compare it with the sealed earlier Frutexa evidence;
-- identify the smallest defensible Partial representation, if any;
-- separate maintained occurrence conditions from empirical envelopes;
-- preserve disagreement rather than averaging it;
-- reuse sealed Commander evidence unless a new empirical question earns
-  another field scan;
-- determine whether atmosphere, body, temperature, gravity, pressure,
-  volcanism, region or stellar conditions are genuinely earned;
-- determine whether one or multiple ConditionSets are required;
-- determine whether a new evaluator primitive is genuinely required.
+#### Frutexa Flabellum
 
-Until explicit approval:
+Status:
 
-    Fera production:
-        ABSENT
+**DEFERRED**
 
-    Fera production approval:
-        NONE
+Reason:
 
-Flabellum remains deferred pending defended exact canonical excluded-region
-breadth for its negative Scutum-Centaurus direction.
+Defended exact canonical excluded-region breadth for its negative
+Scutum-Centaurus direction remains unresolved.
 
-Do not implement Fera during focused disposition.
+Do not implement Flabellum merely to complete Frutexa.
 
 Do not mark Frutexa Complete.
 

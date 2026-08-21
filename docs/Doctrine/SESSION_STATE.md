@@ -415,7 +415,13 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a read-only focused Frutexa Fera current-source disposition.
+Implement Frutexa Fera test-first.
+
+Current repository checkpoint entering this approval boundary:
+
+`c80f829`
+
+`docs: seal Frutexa Flammasis production boundary`
 
 Current hard implementation checkpoint:
 
@@ -423,47 +429,47 @@ Current hard implementation checkpoint:
 
 `feat: add sourced Frutexa Flammasis occurrence rule`
 
-Entering approval checkpoint:
+This revision owns the Frutexa Fera test-first production approval.
 
-`5e10e67`
+Repository HEAD is authoritative for the resulting docs commit hash.
 
-`docs: approve Frutexa Flammasis production path`
+## Frutexa Fera focused disposition
 
-This docs-only handoff establishes the next continuity boundary.
-Repository HEAD is authoritative for the resulting handoff commit hash.
+Status:
 
-Verified engineering boundary:
+    COMPLETE / READ ONLY
 
-    Flammasis:
-        24 / 24 GREEN
-
-    Frutexa coverage:
-        1 / 1 GREEN
-
-    Frutexa:
-        114 / 114 GREEN
+Verification:
 
     Core:
         1341 / 1341 GREEN / GIG
 
-    Mission Control:
-        Codespaces cross-build GREEN
+    source semantic drift:
+        0
 
-Test-first RED:
+Commander Warehouse:
 
-    24 total
-    1 passed
-    23 failed
+    105 journals searched
+    0 Fera raw hits
+    0 CodexEntry anchors
+    0 exact body keys
+    0 candidate-hit JSON failures
 
-The single RED pass was the value-catalogue /
-Frutexa-completeness test and did not depend on the absent
-occurrence rule.
+FieldCorroborated:
 
-The remaining 23 behavior tests proved Flammasis was absent.
+    NOT EARNED
 
-Frutexa Flammasis:
+## Frutexa Fera production approval
 
-    REPRESENTED
+Status:
+
+    APPROVED FOR TEST-FIRST PRODUCTION
+
+Identity:
+
+    $Codex_Ent_Shrubs_05
+    Frutexa Fera
+    1,632,500 Cr
 
 Confidence:
 
@@ -473,66 +479,124 @@ Coverage:
 
     Partial
 
-Production ConditionSet:
+One approved ConditionSet:
 
     Rocky body
         +
-    Ammonia
+    CarbonDioxide
         +
-    gravity <= 0.27 g
+    SurfaceTemperatureK < 195 K
         +
-    GalacticRegionIds [1, 4, 9, 26]
+    SurfaceGravityG <= 0.27 g
+        +
+    GalacticRegionIds [1, 2, 27]
 
-Not promoted:
+Canonical regions:
 
-    minimum gravity
+    1:
+        Galactic Centre
+
+    2:
+        Empyrean Straits
+
+    27:
+        Outer Arm
+
+Temperature maximum:
+
+    195 K
+    exclusive
+
+Gravity maximum:
+
+    0.27 g
+    inclusive
+
+Do NOT promote:
+
+    minimum gravity 0.04 g
+
     BioScan 0.276-g maximum
-    observed temperature envelope
+
+    empirical 146-197-K temperature envelope
+
+    Canonn observations at / above 195 K as replacement law
+
     pressure
+
     mandatory volcanism
+
     excluded regions
+
     stellar occurrence truth
 
-Commander Warehouse:
+No new evaluator primitive is required.
 
-    sealed 105-journal pass
-    zero Flammasis exact body keys
+Partial nonmatches remain:
 
-FieldCorroborated confidence was not earned.
+    Indeterminate
 
-No new evaluator primitive was added.
+not:
 
-Partial nonmatches remain Indeterminate rather than Impossible.
+    Impossible
 
-Current catalogue state:
+## Current production truth
 
-    Frutexa:
-        5 / 7 represented
+Fera production:
 
-    Frutexa Complete:
-        false
+    ABSENT
 
-    original-Odyssey field:
-        71 / 90 represented
+Frutexa:
 
-    original-Odyssey field missing:
-        19 / 90
+    5 / 7 represented
+
+Frutexa Complete:
+
+    false
+
+Original-Odyssey field:
+
+    71 / 90 represented
+
+Original-Odyssey missing:
+
+    19 / 90
 
 Remaining Frutexa:
 
     Fera
     Flabellum
 
-Exact next operation:
+Flabellum remains deferred pending defended exact canonical excluded-region
+breadth.
 
-    read-only Frutexa Fera focused disposition
+## Exact next engineering action
 
-Fera is NOT production-approved.
+Implement Frutexa Fera test-first.
 
-Flabellum remains deferred pending defended exact canonical
-excluded-region breadth.
+Required sequence:
 
-Do not implement Fera before focused disposition and separate approval.
+    focused Fera tests
+        ->
+    genuine RED while Fera is absent
+        ->
+    add exactly the approved Partial ConditionSet
+        ->
+    focused Fera GREEN
+        ->
+    Frutexa coverage regression
+        ->
+    all-Frutexa regression
+        ->
+    complete Core regression
+        ->
+    Mission Control Windows build
+        ->
+    exact production commit
+        ->
+    continuity reconciliation
+
+Do not widen the approved contract during implementation.
 
 Do not mark Frutexa Complete.
 

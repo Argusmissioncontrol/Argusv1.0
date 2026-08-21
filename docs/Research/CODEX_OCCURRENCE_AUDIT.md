@@ -2336,14 +2336,287 @@ Existing sealed candidate order selects Fera next.
 Flabellum remains deferred pending defended exact canonical excluded-region
 breadth for its negative Scutum-Centaurus direction.
 
+### Continuation completed
+
+The read-only Frutexa Fera focused disposition has now been completed at the
+`c80f829` repository checkpoint.
+
+Current specialist evidence and the Commander Warehouse result are sealed in
+the Fera approval section below.
+
+The former Fera research-only continuation point is superseded.
+
+### Frutexa Fera - APPROVED FOR TEST-FIRST PRODUCTION
+
+Identity:
+
+    $Codex_Ent_Shrubs_05
+    Frutexa Fera
+    1,632,500 Cr
+
+Focused-disposition repository checkpoint:
+
+    c80f829
+        docs: seal Frutexa Flammasis production boundary
+
+Current hard implementation checkpoint remains:
+
+    b109fe8
+        feat: add sourced Frutexa Flammasis occurrence rule
+
+Focused disposition:
+
+    COMPLETE / READ ONLY
+
+Retrieved UTC:
+
+    2026-08-20T23:41:24Z
+
+Repository verification:
+
+    Core:
+        1341 / 1341 GREEN / GIG
+
+    repository writes:
+        NONE
+
+    Warehouse writes:
+        NONE
+
+Current specialist retrieval:
+
+    Canonn Research:
+        HTTP 200
+
+        SHA256:
+            42046913e0023ecbcbf3b8b89218877f868a3623c82f64f70ec1e45588905faa
+
+    Deep Space Network:
+        HTTP 200
+
+        SHA256:
+            3c2ffa9a2ec40fb60313ad851018422cde98786bfe6a55c46f3666701ce275d9
+
+    EDMC-BioScan:
+        HTTP 200
+
+        SHA256:
+            6dd5551f34853e949a135ada30e0b51eea67c2b8d4cefbefe19b296e9a26f14b
+
+Source semantic drift:
+
+    NONE DETECTED
+
+Commander Warehouse:
+
+    journals searched:
+        105
+
+    raw Fera token/name hits:
+        0
+
+    CodexEntry anchors:
+        0
+
+    distinct exact body keys:
+        0
+
+    candidate hit JSON failures:
+        0
+
+Therefore:
+
+    FieldCorroborated:
+        NOT EARNED
+
+    SpecialistReference:
+        APPROVED
+
+Production approval:
+
+    APPROVED FOR TEST-FIRST PRODUCTION
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Exactly one ConditionSet is approved.
+
+Approved body class:
+
+    Rocky body
+
+Approved atmosphere:
+
+    CarbonDioxide
+
+Approved temperature condition:
+
+    SurfaceTemperatureK < 195 K
+
+Representation:
+
+    maximum:
+        195 K
+
+    maximum inclusive:
+        false
+
+Approved gravity condition:
+
+    SurfaceGravityG <= 0.27 g
+
+Representation:
+
+    maximum:
+        0.27 g
+
+    maximum inclusive:
+        true
+
+Approved positive GalacticRegionIds:
+
+    [1, 2, 27]
+
+Canonical regions:
+
+    1:
+        Galactic Centre
+
+    2:
+        Empyrean Straits
+
+    27:
+        Outer Arm
+
+Temperature provenance:
+
+    Deep Space Network maintained baseline:
+        mean temperature inferior to 195 K
+
+    Canonn empirical population:
+        observed maximum approximately 195.38 K
+
+    BioScan empirical model:
+        146-197 K
+
+ARGUS does not average those sources.
+
+ARGUS does not silently widen the maintained Partial path to 197 K.
+
+Gravity provenance:
+
+    Deep Space Network maintained maximum:
+        0.27 g
+
+    BioScan empirical maximum:
+        0.276 g
+
+Do NOT promote:
+
+    minimum gravity 0.04 g
+
+    BioScan 0.276-g maximum
+
+    empirical 146-197-K envelope as replacement law
+
+    Canonn observations at / above 195 K as replacement law
+
+    pressure
+
+    mandatory no-volcanism
+
+    mandatory Insignificant volcanism
+
+    excluded galactic regions
+
+    stellar class as occurrence truth
+
+Pressure remains:
+
+    provenance only
+
+Volcanism remains:
+
+    provenance only
+
+Stellar class remains:
+
+    colour-variant context
+
+not:
+
+    occurrence eligibility
+
+No new evaluator primitive is required.
+
+Outside represented Partial Knowledge:
+
+    Indeterminate
+
+not:
+
+    Impossible
+
+This approval does NOT mean Fera is represented yet.
+
+Production occurrence state remains:
+
+    ABSENT
+
+Catalogue state therefore remains:
+
+    Frutexa:
+        5 / 7 represented
+
+    Frutexa Complete:
+        false
+
+    original Odyssey field:
+        71 / 90 represented
+
+    original Odyssey field missing:
+        19 / 90
+
+Remaining Frutexa:
+
+    Fera
+    Flabellum
+
+Flabellum remains deferred pending defended exact canonical excluded-region
+breadth for its negative Scutum-Centaurus direction.
+
 ### Exact next action
 
-Perform a read-only focused Frutexa Fera current-source disposition.
+Implement Frutexa Fera test-first.
 
-Fera is NOT production-approved.
+Approved production contract:
 
-Do not implement Fera until the focused disposition earns a separate
-explicit approval boundary.
+    Rocky body
+        +
+    CarbonDioxide
+        +
+    SurfaceTemperatureK < 195 K
+        +
+    SurfaceGravityG <= 0.27 g
+        +
+    GalacticRegionIds [1, 2, 27]
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Do not add a new evaluator primitive.
+
+Do not widen the approved environmental boundaries during implementation.
 
 Do not mark Frutexa Complete.
 
