@@ -7447,3 +7447,242 @@ Do not invent parent-star distance semantics.
 CODEX-04 remains active.
 
 Do not begin BSR-08.
+
+---
+
+### Clypeus Lacrimam - REPRESENTED / PRODUCTION SEALED
+
+Production implementation checkpoint:
+
+    5c2b418
+        feat: add sourced Clypeus Lacrimam occurrence rule
+
+Approval checkpoint:
+
+    07afa0b
+        docs: approve Clypeus Lacrimam production path
+
+Status:
+
+    REPRESENTED / PRODUCTION SEALED
+
+Identity:
+
+    $Codex_Ent_Clypeus_01
+    Clypeus Lacrimam
+    8,418,000 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Production representation:
+
+    exactly two ConditionSets
+
+ConditionSet 1:
+
+    Rocky body
+        +
+    CarbonDioxide
+        +
+    SurfaceTemperatureK > 190 K
+        +
+    SurfaceGravityG <= 0.27 g
+
+ConditionSet 2:
+
+    Rocky body
+        +
+    Water
+        +
+    SurfaceTemperatureK > 190 K
+        +
+    SurfaceGravityG <= 0.27 g
+
+Temperature semantics:
+
+    minimum:
+        190 K
+
+    minimum inclusive:
+        false
+
+Gravity semantics:
+
+    maximum:
+        0.27 g
+
+    maximum inclusive:
+        true
+
+Not promoted into production occurrence law:
+
+    minimum gravity 0.04 g
+
+    BioScan maximum gravity 0.276 g
+
+    Canonn less-than-0.28-g wording as a replacement maximum
+
+    pressure
+
+    mandatory volcanism
+
+    maximum temperature
+
+    galactic-region restriction
+
+    stellar class as occurrence eligibility
+
+Commander Warehouse:
+
+    journals searched:
+        105
+
+    Clypeus raw hits:
+        0
+
+    parsed hits:
+        0
+
+    CodexEntry anchors:
+        0
+
+    exact body keys:
+        0
+
+Therefore:
+
+    FieldCorroborated:
+        NOT EARNED
+
+Verification evidence:
+
+    genuine test-first RED:
+        20 / 20 focused tests failed while Lacrimam production was absent
+
+    focused Lacrimam:
+        20 / 20 GREEN / GIG
+
+    broad Clypeus filter:
+        21 / 21 GREEN / GIG
+
+    broad-filter extra pre-existing test:
+        ExobiologyGenusResolverRawIdentifierTests
+        .Resolve_HistoricFrontierClypeusTypo_ReturnsClypeus
+
+    complete Core:
+        1385 / 1385 GREEN / GIG
+
+    Mission Control Windows build:
+        GREEN / GIG
+
+    git diff --check:
+        GREEN
+
+Production files:
+
+    src/Argus.Core/Exobiology/ClypeusOccurrenceRules.cs
+
+    src/Argus.Core/Exobiology/ExobiologyOccurrenceCatalogue.cs
+
+Test files:
+
+    tests/Argus.Core.Tests/Exobiology/ClypeusLacrimamOccurrenceRulesTests.cs
+
+    tests/Argus.Core.Tests/Exobiology/ClypeusOccurrenceRulesCoverageTests.cs
+
+Current Clypeus state:
+
+    Clypeus Lacrimam:
+        REPRESENTED
+
+    Clypeus Margaritus:
+        ABSENT
+
+    Clypeus Speculumi:
+        ABSENT / DEFERRED / SPECIAL
+
+    Clypeus:
+        1 / 3 represented
+
+    CompleteGenusCoverage:
+        false for Clypeus
+
+Current original-Odyssey field:
+
+    73 / 90 represented
+
+Current original-Odyssey missing:
+
+    17 / 90
+
+Clypeus Speculumi remains deferred because:
+
+    Deep Space Network currently retains a parent-star-distance requirement.
+
+    EDMC-BioScan currently retains a distance rule.
+
+    current Canonn species material does not state the same requirement.
+
+    ARGUS does not currently own a defended parent-star-distance occurrence fact.
+
+Do not substitute:
+
+    DistanceFromArrivalLS
+
+for parent-star distance.
+
+Clypeus Margaritus remains:
+
+    a possible future candidate
+
+not:
+
+    the automatically selected next implementation
+
+The fact that Margaritus is adjacent to Lacrimam in the same genus is not
+sufficient reason to choose it.
+
+CODEX-04 remains active.
+
+### Exact next action
+
+Perform a read-only CODEX-04 remaining-field prioritization.
+
+Evaluate the current 73 / 90 represented field and 17 remaining original-Odyssey species.
+
+The prioritization must consider:
+
+    capability gain
+
+    source confidence
+
+    architectural cost
+
+    unresolved semantic dependencies
+
+    whether implementation would reduce catalogue bias meaningfully
+
+Do not automatically choose Margaritus merely because Lacrimam has just been
+implemented.
+
+Do not automatically choose Flabellum merely because it is the remaining
+Frutexa species.
+
+Do not manufacture catalogue completeness.
+
+Do not begin BSR-08 until CODEX-04 has reduced the accepted occurrence-coverage
+bias sufficiently.
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.

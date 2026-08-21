@@ -415,60 +415,21 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Perform a read-only Clypeus Lacrimam production-shape reconnaissance.
+Perform a read-only CODEX-04 remaining-field prioritization.
 
-Current repository checkpoint entering this approval boundary:
+Current repository checkpoint:
 
-`2b84f89`
+`5c2b418`
 
-`docs: seal Frutexa Fera production boundary`
+`feat: add sourced Clypeus Lacrimam occurrence rule`
 
-Current hard implementation checkpoint:
+Local HEAD and origin were verified synchronized at this production boundary.
 
-`eb8c961`
+## Current verified implementation truth
 
-`feat: add sourced Frutexa Fera occurrence rule`
+Clypeus Lacrimam:
 
-This revision owns the Clypeus Lacrimam test-first production approval.
-
-Repository HEAD is authoritative for the resulting docs commit hash.
-
-## CLYPEUS LACRIMAM PRODUCTION APPROVAL
-
-Status:
-
-    APPROVED FOR TEST-FIRST PRODUCTION
-
-Identity:
-
-    $Codex_Ent_Clypeus_01
-    Clypeus Lacrimam
-    8,418,000 Cr
-
-Focused current-source disposition:
-
-    COMPLETE / READ ONLY
-
-Verification:
-
-    Core:
-        1365 / 1365 GREEN / GIG
-
-    source extraction issues:
-        0
-
-Commander Warehouse:
-
-    105 journals searched
-    0 Clypeus raw hits
-    0 parsed hits
-    0 CodexEntry anchors
-    0 exact body keys
-    0 candidate-hit JSON failures
-
-FieldCorroborated:
-
-    NOT EARNED
+    REPRESENTED / PRODUCTION SEALED
 
 Confidence:
 
@@ -478,9 +439,11 @@ Coverage:
 
     Partial
 
-Exactly two approved ConditionSets.
+Production ConditionSets:
 
-ConditionSet 1:
+    2
+
+Path 1:
 
     Rocky body
         +
@@ -490,7 +453,7 @@ ConditionSet 1:
         +
     SurfaceGravityG <= 0.27 g
 
-ConditionSet 2:
+Path 2:
 
     Rocky body
         +
@@ -500,130 +463,100 @@ ConditionSet 2:
         +
     SurfaceGravityG <= 0.27 g
 
-Temperature minimum:
+FieldCorroborated:
 
-    190 K
-    exclusive
+    NOT EARNED
 
-Gravity maximum:
+Commander Warehouse evidence:
 
-    0.27 g
-    inclusive
+    105 journals searched
+    0 Clypeus raw hits
+    0 parsed hits
+    0 CodexEntry anchors
+    0 exact body keys
 
-Current disagreement preserved:
+Verification:
 
-    DSN:
-        >190 K for the combined CO2-or-Water baseline
+    genuine focused RED:
+        20 / 20 failed while production was absent
 
-    Canonn:
-        empirical observations displayed at 190.00 K
+    focused Lacrimam:
+        20 / 20 GREEN / GIG
 
-    BioScan CO2:
-        minimum 190 K
+    broad Clypeus filter:
+        21 / 21 GREEN / GIG
 
-    BioScan Water:
-        no minimum temperature
+    complete Core:
+        1385 / 1385 GREEN / GIG
 
-ARGUS does not average those claims.
+    Mission Control Windows build:
+        GREEN / GIG
 
-The approved conservative path retains the maintained DSN:
+Current catalogue state:
 
-    >190 K
+    Clypeus:
+        1 / 3 represented
 
-boundary for both approved atmospheres.
+    Clypeus complete:
+        false
 
-Coverage remains Partial.
+    original-Odyssey field:
+        73 / 90 represented
 
-Exact-190-K nonmatches therefore remain:
-
-    Indeterminate
-
-not:
-
-    Impossible
-
-Do NOT promote:
-
-    minimum gravity 0.04 g
-
-    BioScan 0.276-g maximum
-
-    Canonn less-than-0.28-g wording as a replacement maximum
-
-    pressure
-
-    mandatory volcanism
-
-    maximum temperature
-
-    regional restriction
-
-    stellar occurrence truth
-
-No new evaluator primitive is required.
-
-## Current production truth
-
-Clypeus Lacrimam:
-
-    ABSENT / APPROVED
-
-Clypeus:
-
-    0 / 3 represented
-
-Original-Odyssey field:
-
-    72 / 90 represented
-
-Original-Odyssey missing:
-
-    18 / 90
+    original-Odyssey missing:
+        17 / 90
 
 Clypeus Margaritus:
 
-    CANDIDATE / NOT APPROVED IN THIS SLICE
+    ABSENT / POSSIBLE FUTURE CANDIDATE
 
 Clypeus Speculumi:
 
-    DEFERRED / SPECIAL
+    ABSENT / DEFERRED / SPECIAL
 
-Speculumi reason:
+Speculumi remains blocked behind defended parent-star-distance occurrence truth.
 
-    parent-star distance remains source-disputed and ARGUS does not currently
-    own a defended parent-star-distance occurrence fact.
+Do not flatten parent-star distance into:
+
+    DistanceFromArrivalLS
 
 ## Exact next engineering action
 
-Perform a read-only Clypeus Lacrimam production-shape reconnaissance.
+Perform a read-only CODEX-04 remaining-field prioritization.
 
-Verify the current repository structure for introducing the first Clypeus
-occurrence shelf before creating tests or production code.
+Do not automatically continue with Margaritus merely because it is adjacent to
+the newly represented Lacrimam.
 
-The reconnaissance must identify:
+Do not automatically implement Flabellum merely because it is the final missing
+Frutexa species.
 
-    exact production file path to add
+Prioritize the next field by:
 
-    exact catalogue registration point
+    meaningful catalogue-bias reduction
 
-    nearest existing first-species / new-genus test pattern
+    source defensibility
 
-    exact coverage-test implications
+    architecture already earned
 
-    exact files required for the RED slice
+    absence of unresolved semantic dependencies
 
-After that repository shape is verified, implement Lacrimam test-first using
-only the approved two Partial ConditionSets.
-
-Do not bundle Margaritus.
-
-Do not implement Speculumi.
-
-Do not invent parent-star distance.
+    smallest useful implementation slice
 
 CODEX-04 remains active.
 
-BSR-08 remains blocked.
+BSR-08 remains blocked pending sufficient occurrence-coverage depth.
+
+The current repository is clean except for the four deliberately untracked home
+evidence files:
+
+    ARGUS_SOURCE_BUNDLE.txt
+    argus-live-console.txt
+    cartography-manifest.csv
+    cartography-mine.jsonl
+
+Do not use:
+
+    git add .
 
 Brain first.
 

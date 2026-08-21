@@ -26,34 +26,32 @@ Strategic direction belongs in `Roadmap.md`.
 
 Current accepted implementation checkpoint:
 
-`eb8c961`
+`5c2b418`
 
-`feat: add sourced Frutexa Fera occurrence rule`
+`feat: add sourced Clypeus Lacrimam occurrence rule`
 
-Current repository checkpoint entering the Lacrimam approval boundary:
+Current working branch:
 
-`2b84f89`
+`feature/explorer-open-loop-continuity`
 
-`docs: seal Frutexa Fera production boundary`
+Current verification:
 
-Clypeus Lacrimam focused disposition:
+- focused Clypeus Lacrimam: **20 / 20 GREEN / GIG**;
+- broad Clypeus filter: **21 / 21 GREEN / GIG**;
+- complete Core regression: **1385 / 1385 GREEN / GIG**;
+- Mission Control Windows build: **GREEN / GIG**;
+- local HEAD and origin synchronized.
 
-**COMPLETE / READ ONLY**
+Current occurrence catalogue:
 
-Verified disposition:
-
-- Core: **1365 / 1365 GREEN / GIG**;
-- current-source extraction issues: **0**;
-- Commander Warehouse: **105 journals**;
-- Clypeus raw hits: **0**;
-- parsed Clypeus hits: **0**;
-- CodexEntry anchors: **0**;
-- exact body keys: **0**;
-- candidate-hit JSON failures: **0**.
+- Clypeus: **1 / 3 represented**;
+- Clypeus complete: **false**;
+- original-Odyssey field: **73 / 90 represented**;
+- original-Odyssey missing: **17 / 90**.
 
 Clypeus Lacrimam:
 
-**APPROVED FOR TEST-FIRST PRODUCTION**
+**REPRESENTED / PRODUCTION SEALED**
 
 Confidence:
 
@@ -63,66 +61,27 @@ Coverage:
 
 **Partial**
 
-Approved ConditionSet 1:
+Clypeus Margaritus:
 
-    Rocky body
-        +
-    CarbonDioxide
-        +
-    SurfaceTemperatureK > 190 K
-        +
-    SurfaceGravityG <= 0.27 g
+**ABSENT / POSSIBLE FUTURE CANDIDATE**
 
-Approved ConditionSet 2:
+Clypeus Speculumi:
 
-    Rocky body
-        +
-    Water
-        +
-    SurfaceTemperatureK > 190 K
-        +
-    SurfaceGravityG <= 0.27 g
-
-Do not promote:
-
-- minimum gravity 0.04 g;
-- BioScan 0.276-g maximum;
-- Canonn less-than-0.28-g wording as a replacement maximum;
-- pressure;
-- mandatory volcanism;
-- maximum temperature;
-- regional restriction;
-- stellar occurrence.
-
-No new evaluator primitive is required.
-
-Lacrimam remains absent from production until test-first implementation
-succeeds.
-
-Current catalogue remains:
-
-- Clypeus: **0 / 3 represented**;
-- original-Odyssey field: **72 / 90 represented**;
-- original-Odyssey missing: **18 / 90**.
-
-Clypeus Margaritus remains a separate candidate.
-
-Clypeus Speculumi remains deferred behind defended parent-star-distance
-semantics.
+**ABSENT / DEFERRED / SPECIAL**
 
 Exact next engineering action:
 
-**READ-ONLY CLYPEUS LACRIMAM PRODUCTION-SHAPE RECONNAISSANCE**
+**READ-ONLY CODEX-04 REMAINING-FIELD PRIORITIZATION**
 
-After repository shape is verified:
+Do not automatically choose Margaritus merely because Lacrimam has just been
+implemented.
 
-**Implement Clypeus Lacrimam test-first.**
+Do not automatically choose Flabellum merely because it is the final missing
+Frutexa species.
 
-Do not bundle Margaritus.
+Do not manufacture catalogue completeness.
 
-Do not implement Speculumi.
-
-Do not begin BSR-08.
+Do not begin BSR-08 yet.
 
 ## Priority 0 - Operation BIOLOGICAL SWEEP / DESTINATION ASSISTANCE
 
@@ -1394,25 +1353,21 @@ normalized.
 
 Status:
 
-**ACTIVE / 72 OF 90 REPRESENTED / 18 MISSING / CLYPEUS LACRIMAM TEST-FIRST PRODUCTION NEXT**
+**ACTIVE / 73 OF 90 REPRESENTED / 17 MISSING / REMAINING-FIELD PRIORITIZATION NEXT**
 
-Current hard implementation checkpoint:
+Current production checkpoint:
 
-`eb8c961 - feat: add sourced Frutexa Fera occurrence rule`
-
-Current repository checkpoint entering approval:
-
-`2b84f89 - docs: seal Frutexa Fera production boundary`
+`5c2b418 - feat: add sourced Clypeus Lacrimam occurrence rule`
 
 #### Clypeus production state
 
 Clypeus Lacrimam:
 
-    ABSENT / APPROVED FOR TEST-FIRST PRODUCTION
+    REPRESENTED / PRODUCTION SEALED
 
 Clypeus Margaritus:
 
-    ABSENT / CANDIDATE / NOT APPROVED IN THIS SLICE
+    ABSENT / POSSIBLE FUTURE CANDIDATE
 
 Clypeus Speculumi:
 
@@ -1420,58 +1375,27 @@ Clypeus Speculumi:
 
 Clypeus:
 
-    0 / 3 represented
+    1 / 3 represented
+
+CompleteGenusCoverage:
+
+    false for Clypeus
 
 Original-Odyssey field:
 
-    72 / 90 represented
+    73 / 90 represented
 
 Original-Odyssey missing:
 
-    18 / 90
+    17 / 90
 
-#### Clypeus Lacrimam
-
-Status:
-
-**APPROVED FOR TEST-FIRST PRODUCTION / NOT YET REPRESENTED**
+#### Clypeus Lacrimam verified production contract
 
 Identity:
 
     $Codex_Ent_Clypeus_01
     Clypeus Lacrimam
     8,418,000 Cr
-
-Focused disposition:
-
-    COMPLETE / READ ONLY
-
-Evidence:
-
-    Core:
-        1365 / 1365 GREEN / GIG
-
-    source extraction issues:
-        0
-
-    Commander journals:
-        105
-
-    raw Clypeus hits:
-        0
-
-    parsed hits:
-        0
-
-    CodexEntry anchors:
-        0
-
-    exact body keys:
-        0
-
-FieldCorroborated:
-
-    NOT EARNED
 
 Confidence:
 
@@ -1481,7 +1405,7 @@ Coverage:
 
     Partial
 
-Approved ConditionSet 1:
+ConditionSet 1:
 
     Rocky body
         +
@@ -1491,7 +1415,7 @@ Approved ConditionSet 1:
         +
     SurfaceGravityG <= 0.27 g
 
-Approved ConditionSet 2:
+ConditionSet 2:
 
     Rocky body
         +
@@ -1501,41 +1425,7 @@ Approved ConditionSet 2:
         +
     SurfaceGravityG <= 0.27 g
 
-Temperature:
-
-    minimum:
-        190 K
-
-    minimum inclusive:
-        false
-
-    maximum:
-        none
-
-Gravity:
-
-    maximum:
-        0.27 g
-
-    maximum inclusive:
-        true
-
-    minimum:
-        none
-
-Source disagreement retained:
-
-    DSN:
-        >190 K beneath the combined Carbon Dioxide / Water occurrence baseline
-
-    Canonn:
-        empirical observations include 190.00 K
-
-    BioScan:
-        CO2 uses minimum 190 K
-        Water does not use a minimum temperature
-
-Do NOT promote:
+Do not promote:
 
     minimum gravity 0.04 g
 
@@ -1549,51 +1439,53 @@ Do NOT promote:
 
     maximum temperature
 
-    galactic region
+    galactic-region restriction
 
     stellar occurrence truth
 
-No new evaluator primitive is required.
+Commander Warehouse:
 
-Partial nonmatches remain:
+    105 journals searched
 
-    Indeterminate
+    0 Clypeus hits
 
-not:
+FieldCorroborated:
 
-    Impossible
+    NOT EARNED
 
-#### Clypeus Margaritus
+Verification:
 
-Status:
+    genuine test-first RED:
+        20 / 20 focused failures while production was absent
 
-**ABSENT / CANDIDATE / NOT APPROVED**
+    focused:
+        20 / 20 GREEN / GIG
 
-Margaritus is intentionally excluded from the Lacrimam slice.
+    broad Clypeus:
+        21 / 21 GREEN / GIG
 
-The smallest defensible next implementation remains one species.
+    complete Core:
+        1385 / 1385 GREEN / GIG
 
-Margaritus may receive its own focused disposition after Lacrimam has crossed
-its production boundary.
+    Mission Control:
+        GREEN / GIG
 
-#### Clypeus Speculumi
+#### Remaining Clypeus
 
-Status:
+Clypeus Margaritus:
 
-**DEFERRED / SPECIAL**
+**ABSENT / POSSIBLE FUTURE CANDIDATE**
 
-Current-source state:
+Margaritus is not automatically next.
 
-    DSN:
-        parent-star-distance requirement remains present
+Its adjacency to Lacrimam does not itself constitute capability gain.
 
-    BioScan:
-        distance rule remains present
+Clypeus Speculumi:
 
-    Canonn:
-        current species material does not state the distance requirement
+**ABSENT / DEFERRED / SPECIAL**
 
-ARGUS currently owns no defended parent-star-distance occurrence fact.
+Speculumi remains deferred until ARGUS owns defended parent-star-distance
+occurrence semantics and the current specialist disagreement is reconciled.
 
 Do not substitute:
 
@@ -1603,46 +1495,43 @@ for:
 
     distance from the relevant parent star
 
-Do not implement Speculumi merely to complete Clypeus.
-
 #### Exact next CODEX-04 action
 
-Perform a read-only Clypeus Lacrimam production-shape reconnaissance.
+Perform a read-only remaining-field prioritization against the current:
 
-Determine the exact repository files and test pattern required to introduce the
-first Clypeus occurrence shelf.
+    73 / 90 represented
+    17 / 90 missing
 
-After that reconnaissance:
+Evaluate the remaining field by:
 
-    focused Lacrimam tests
-        ->
-    genuine RED while Lacrimam is absent
-        ->
-    add exactly the approved two Partial ConditionSets
-        ->
-    focused GREEN
-        ->
-    Clypeus regression
-        ->
-    complete Core regression
-        ->
-    Mission Control Windows build
-        ->
-    exact production commit
-        ->
-    continuity reconciliation
+    source defensibility
 
-Do not widen the approved contract.
+    catalogue-bias reduction
 
-Do not bundle Margaritus.
+    architecture already available
 
-Do not implement Speculumi.
+    unresolved semantic dependencies
+
+    implementation size
+
+    meaningful Commander gain
+
+Do not automatically select:
+
+    Clypeus Margaritus
+
+or:
+
+    Frutexa Flabellum
+
+merely because either would advance genus-local completeness.
 
 Do not manufacture catalogue completeness.
 
 CODEX-04 remains active.
 
-Do not begin BSR-08.
+BSR-08 remains blocked until occurrence coverage is sufficiently deep to avoid
+material catalogue bias.
 
 ### CODEX-05 - Broad Prediction Regression
 
