@@ -415,55 +415,24 @@ Indeterminate rather than impossible.
 
 # Exact Immediate Continuation Point
 
-Implement Frutexa Fera test-first.
+Perform a read-only CODEX-04 remaining-field prioritization against the current
+post-Fera production model.
 
-Current repository checkpoint entering this approval boundary:
+Current repository checkpoint:
 
-`c80f829`
+`eb8c961`
 
-`docs: seal Frutexa Flammasis production boundary`
+`feat: add sourced Frutexa Fera occurrence rule`
 
-Current hard implementation checkpoint:
+Local and origin:
 
-`b109fe8`
+    SYNCHRONIZED
 
-`feat: add sourced Frutexa Flammasis occurrence rule`
-
-This revision owns the Frutexa Fera test-first production approval.
-
-Repository HEAD is authoritative for the resulting docs commit hash.
-
-## Frutexa Fera focused disposition
+## Frutexa Fera production boundary
 
 Status:
 
-    COMPLETE / READ ONLY
-
-Verification:
-
-    Core:
-        1341 / 1341 GREEN / GIG
-
-    source semantic drift:
-        0
-
-Commander Warehouse:
-
-    105 journals searched
-    0 Fera raw hits
-    0 CodexEntry anchors
-    0 exact body keys
-    0 candidate-hit JSON failures
-
-FieldCorroborated:
-
-    NOT EARNED
-
-## Frutexa Fera production approval
-
-Status:
-
-    APPROVED FOR TEST-FIRST PRODUCTION
+    REPRESENTED / PRODUCTION SEALED
 
 Identity:
 
@@ -479,7 +448,7 @@ Coverage:
 
     Partial
 
-One approved ConditionSet:
+Exactly one production ConditionSet:
 
     Rocky body
         +
@@ -491,7 +460,7 @@ One approved ConditionSet:
         +
     GalacticRegionIds [1, 2, 27]
 
-Canonical regions:
+Canonical positive regions:
 
     1:
         Galactic Centre
@@ -502,15 +471,7 @@ Canonical regions:
     27:
         Outer Arm
 
-Temperature maximum:
-
-    195 K
-    exclusive
-
-Gravity maximum:
-
-    0.27 g
-    inclusive
+No new evaluator primitive was required.
 
 Do NOT promote:
 
@@ -530,9 +491,7 @@ Do NOT promote:
 
     stellar occurrence truth
 
-No new evaluator primitive is required.
-
-Partial nonmatches remain:
+Partial misses remain:
 
     Indeterminate
 
@@ -540,15 +499,50 @@ not:
 
     Impossible
 
+## Verification evidence
+
+Test-first RED:
+
+    25 / 25 focused cases failed as designed while Fera was absent
+
+Build after RED test creation:
+
+    GREEN / GIG
+
+Focused Fera / Frutexa coverage after implementation:
+
+    25 / 25 GREEN / GIG
+
+All-Frutexa regression:
+
+    GREEN / GIG
+
+Complete Core regression:
+
+    1365 / 1365 GREEN / GIG
+
+Mission Control Windows build:
+
+    GREEN / GIG
+
+Windows build note:
+
+    the first Mission Control build failed with BG1002 because generated .baml
+    files were missing from the existing obj tree.
+
+    No Fera compiler or semantic regression was reported.
+
+    Mission Control bin/obj were removed and a clean Windows rebuild passed.
+
 ## Current production truth
 
-Fera production:
+Fera:
 
-    ABSENT
+    REPRESENTED
 
 Frutexa:
 
-    5 / 7 represented
+    6 / 7 represented
 
 Frutexa Complete:
 
@@ -556,53 +550,55 @@ Frutexa Complete:
 
 Original-Odyssey field:
 
-    71 / 90 represented
+    72 / 90 represented
 
 Original-Odyssey missing:
 
-    19 / 90
+    18 / 90
 
 Remaining Frutexa:
 
-    Fera
     Flabellum
 
-Flabellum remains deferred pending defended exact canonical excluded-region
-breadth.
+Flabellum status:
+
+    DEFERRED
+
+Reason:
+
+    defended exact canonical excluded-region breadth for its negative
+    Scutum-Centaurus direction remains unresolved.
 
 ## Exact next engineering action
 
-Implement Frutexa Fera test-first.
+Perform a read-only CODEX-04 remaining-field prioritization.
 
-Required sequence:
+Do not assume the next implementation must remain inside Frutexa.
 
-    focused Fera tests
-        ->
-    genuine RED while Fera is absent
-        ->
-    add exactly the approved Partial ConditionSet
-        ->
-    focused Fera GREEN
-        ->
-    Frutexa coverage regression
-        ->
-    all-Frutexa regression
-        ->
-    complete Core regression
-        ->
-    Mission Control Windows build
-        ->
-    exact production commit
-        ->
-    continuity reconciliation
+Review the remaining 18 missing original-Odyssey species against the current
+condition model, existing deferrals and specialist evidence.
 
-Do not widen the approved contract during implementation.
+Select the smallest defensible non-deferred next slice.
+
+The result must explicitly state:
+
+    next species or path
+
+    current evidence basis
+
+    unresolved disagreements
+
+    whether the current evaluator already represents the required semantics
+
+    whether test-first production approval is earned
+
+Do not automatically implement Frutexa Flabellum.
 
 Do not mark Frutexa Complete.
 
 CODEX-04 remains active.
 
-Do not begin BSR-08.
+BSR-08 remains blocked.
 
 Brain first.
 
