@@ -13,7 +13,6 @@ It tells the next Mission Control:
 - where the repository is;
 - what has actually been implemented;
 - what has been verified;
-- what research/approval has completed;
 - what remains unfinished;
 - the exact immediate continuation point.
 
@@ -27,18 +26,18 @@ Branch:
 
 `feature/explorer-open-loop-continuity`
 
-Implementation / continuity checkpoint entering this handover:
+Latest production implementation:
 
-`a32b1d1`
+`a06a937`
 
-`docs: seal Clypeus Lacrimam production boundary`
+`feat: add sourced Concha Biconcavis occurrence rule`
 
-The documentation-only Biconcavis handover commit containing this file follows
-that checkpoint.
+The continuity-seal commit containing this file follows that production
+checkpoint.
 
 Its final Git hash cannot truthfully be embedded inside itself.
 
-At resume, verify exact current HEAD and upstream with:
+At resume, verify exact HEAD and upstream with:
 
 `git log -3 --oneline --decorate`
 
@@ -46,7 +45,7 @@ and:
 
 `git status --short`
 
-The expected final state after this handover is:
+Expected final handover condition after continuity commit and push:
 
     local HEAD == origin/feature/explorer-open-loop-continuity
 
@@ -74,50 +73,77 @@ Do not use:
 
 # Latest Verified Production Implementation
 
-Latest production implementation commit:
+Production commit:
 
-`5c2b418`
+`a06a937`
 
-`feat: add sourced Clypeus Lacrimam occurrence rule`
+`feat: add sourced Concha Biconcavis occurrence rule`
 
-Subsequent commit:
+Production introduced exactly:
 
-`a32b1d1`
+- `src/Argus.Core/Exobiology/ConchaOccurrenceRules.cs`;
+- Concha shelf registration in `ExobiologyOccurrenceCatalogue`;
+- focused Biconcavis occurrence regression;
+- Concha shelf coverage regression.
 
-`docs: seal Clypeus Lacrimam production boundary`
+No other Concha species was bundled.
 
-No production code changed during:
-
-- remaining-field prioritization;
-- Concha Biconcavis current-source reconciliation;
-- this Biconcavis approval handover.
+No new occurrence evaluator primitive was introduced.
 
 ---
 
 # Current Verification Boundary
 
-Clypeus Lacrimam production:
+Concha Biconcavis test-first proof:
 
-    focused:
-        20 / 20 GREEN / GIG
+    genuine RED:
+        15 / 15 focused Concha tests failed while production was absent
 
-    broad Clypeus filter:
-        21 / 21 GREEN / GIG
+    failure cause:
+        no matching Biconcavis occurrence rule existed
+        Concha shelf membership was empty
 
-    the extra broad-filter test is the pre-existing:
-        ExobiologyGenusResolverRawIdentifierTests
-        .Resolve_HistoricFrontierClypeusTypo_ReturnsClypeus
+After production:
+
+    focused Biconcavis / Concha:
+        15 / 15 GREEN / GIG
+
+    broad Concha:
+        15 / 15 GREEN / GIG
 
 Complete Core regression:
 
-    1385 / 1385 GREEN / GIG
+    1400 / 1400 GREEN / GIG
 
-Mission Control Windows build:
+Complete Windows solution build:
 
     GREEN / GIG
 
-Those results are the current verified production baseline before introducing
-Concha Biconcavis tests or production code.
+    0 warnings
+    0 errors
+
+    built:
+        Argus.Core
+        Argus.Core.Tests
+        Argus.MissionControl
+        Argus.EyePrototype
+
+`git diff --check`:
+
+    GREEN / GIG
+
+Verification-harness note:
+
+A temporary Mission Control PowerShell wrapper using `Start-Process -Wait`
+remained blocked after the Windows solution build had already completed.
+
+Captured build output independently proved:
+
+    Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+This was a wrapper/process-wait issue, not an ARGUS build failure.
 
 ---
 
@@ -149,11 +175,21 @@ BSR-08:
 
 Current original-Odyssey occurrence field:
 
-    73 / 90 represented
+    74 / 90 represented
 
 Current original-Odyssey missing field:
 
-    17 / 90
+    16 / 90
+
+Current missing field by genus:
+
+    Aleoida       1
+    Clypeus       2
+    Concha        3
+    Electricae    2
+    Frutexa       1
+    Fumerola      4
+    Recepta       3
 
 Current production occurrence shelves:
 
@@ -161,6 +197,7 @@ Current production occurrence shelves:
     Bacterium
     Cactoida
     Clypeus
+    Concha
     Fonticulua
     Frutexa
     Fungoida
@@ -169,223 +206,29 @@ Current production occurrence shelves:
     Tubus
     Tussock
 
-No Concha occurrence shelf exists yet.
+Concha:
 
----
+    1 / 4 represented
 
-# Work Completed Immediately Before This Handover
+Concha Biconcavis:
 
-## Clypeus Lacrimam
-
-The full Lacrimam chain is complete:
-
-    current-source reconciliation
-        ->
-    production approval
-        ->
-    genuine test-first RED
-        ->
-    production implementation
-        ->
-    focused verification
-        ->
-    broad Clypeus verification
-        ->
-    complete Core regression
-        ->
-    Mission Control Windows build
-        ->
-    production commit
-        ->
-    continuity seal
-
-Key commits:
-
-`07afa0b`
-
-`docs: approve Clypeus Lacrimam production path`
-
-`5c2b418`
-
-`feat: add sourced Clypeus Lacrimam occurrence rule`
-
-`a32b1d1`
-
-`docs: seal Clypeus Lacrimam production boundary`
-
-Lacrimam production contract:
-
+    REPRESENTED
+    Partial
     SpecialistReference
 
-    Partial
-
-    Rocky
-
-    CarbonDioxide OR Water
-
-    SurfaceTemperatureK > 190 K
-
-    SurfaceGravityG <= 0.27 G
-
-Clypeus is:
-
-    1 / 3 represented
-
-Clypeus complete:
+Concha complete:
 
     false
 
-Clypeus Margaritus remains absent.
-
-Clypeus Speculumi remains deferred behind parent-star-distance truth.
-
-Do not flatten parent-star distance into `DistanceFromArrivalLS`.
-
 ---
 
-# Remaining-Field Prioritization
-
-A read-only CODEX-04 prioritization derived the current field directly from
-production code.
-
-Verified:
-
-    original Odyssey field:
-        90
-
-    represented:
-        73
-
-    missing:
-        17
-
-Missing by genus:
-
-    Aleoida       1
-    Clypeus       2
-    Concha        4
-    Electricae    2
-    Frutexa       1
-    Fumerola      4
-    Recepta       3
-
-Concha Biconcavis was selected as the next current-source target because it:
-
-    opens a completely absent genus
-
-    reduces catalogue bias more than another same-genus addition
-
-    has a comparatively clean maintained baseline
-
-    requires no new evaluator primitive
-
-    avoids current parent-star / stellar / nebula blockers
-
-Selection did not constitute production approval.
-
----
-
-# Concha Biconcavis Current-Source Reconciliation
+# Concha Biconcavis Production Boundary
 
 Identity:
 
     $Codex_Ent_Conchas_04
-
     Concha Biconcavis
-
     19,010,800 Cr
-
-Current production state:
-
-    ABSENT
-
-Concha occurrence shelf:
-
-    ABSENT
-
-Concha catalogue wiring:
-
-    ABSENT
-
-Sources fetched successfully on 2026-08-21:
-
-    Canonn Research
-
-    Deep Space Network
-
-    EDMC-BioScan
-
-Commander Warehouse:
-
-    105 journals searched
-
-    0 raw Biconcavis hits
-
-    0 parsed hits
-
-    0 CodexEntry anchors
-
-    0 exact body keys
-
-FieldCorroborated:
-
-    NOT EARNED
-
-The recon's static Canonn marker extraction reported eleven misses.
-
-Direct current Canonn source inspection confirmed the underlying information was
-present; this was extraction drift rather than missing research data.
-
-Current maintained/source picture:
-
-Deep Space Network:
-
-    thin Nitrogen atmosphere
-
-    maximum gravity 0.27 G
-
-Current Canonn:
-
-    Rocky 98%
-    High Metal Content 2%
-
-    Nitrogen
-
-    no volcanism in recorded population
-
-    observed temperature 42.76-51.84 K
-
-    observed gravity 0.05-0.27 G
-
-    no obvious regional preference
-
-Current BioScan:
-
-    Rocky / High Metal Content
-
-    Nitrogen
-
-    empirical 42-52 K
-
-    empirical minimum gravity 0.053 G
-
-    empirical maximum gravity 0.275 G
-
-    empirical pressure ceiling
-
-    no volcanism
-
-BioScan's value for Biconcavis disagrees with ARGUS and current Canonn.
-
-That value discrepancy does not redefine ARGUS's catalogue.
-
----
-
-# Approved Biconcavis Test-First Production Contract
-
-Status:
-
-    APPROVED FOR TEST-FIRST PRODUCTION
 
 Confidence:
 
@@ -395,159 +238,101 @@ Coverage:
 
     Partial
 
-Represent exactly one ConditionSet:
+Exactly one represented ConditionSet:
 
-    AtmosphereTypes:
-        Nitrogen
+    Nitrogen
 
-    PlanetClasses:
-        Rocky body
-        High metal content body
+    Rocky body OR High metal content body
 
-    SurfaceGravityG:
-        maximum 0.27
-        inclusive true
+    SurfaceGravityG <= 0.27 G inclusive
 
-Do not represent:
+Explicitly not represented:
 
     minimum gravity
-
-    minimum temperature
-
-    maximum temperature
-
+    temperature
     pressure
-
     volcanism
-
-    positive region
-
-    excluded region
-
+    region
     stellar occurrence
-
     material occurrence
 
-Do not widen gravity to:
+Do not widen the represented gravity ceiling to 0.275 G.
 
-    0.275 G
-
-Do not promote observed 42-52 K into universal biological truth.
+Do not turn the observed / empirical 42-52 K population into universal law.
 
 Do not promote the conflicting BioScan pressure ceiling.
 
-Do not claim FieldCorroborated.
+Commander Warehouse:
 
-Do not create a new evaluator primitive.
+    105 Frontier journals searched
+    zero Biconcavis evidence
 
-Do not bundle other Concha species.
+Therefore:
 
-Concha must remain incomplete.
+    FieldCorroborated:
+        NOT EARNED
 
 ---
 
-# Known Important Deferrals / Truth Canaries
+# Active Truth Deferrals
+
+Clypeus Speculumi:
+    parent-star distance unresolved
 
 Aleoida Spica:
-
     excluded-region family breadth unresolved
 
 Frutexa Flabellum:
-
-    exact negative-region scope still requires defended semantics
-
-Clypeus Speculumi:
-
-    parent-star-distance semantics unresolved
-    source threshold disagreement remains
+    exact negative-region breadth unresolved
 
 Electricae Pluma:
-
-    stellar-context truth unresolved
+    stellar occurrence context unresolved
 
 Electricae Radialem:
-
-    nebula-proximity truth unresolved
+    nebula proximity unresolved
 
 Concha Aureolas:
-
-    ammonia / nitrogen source conflict
+    atmosphere-source conflict unresolved
 
 Concha Labiata:
-
-    temperature-source disagreement
+    temperature-source conflict unresolved
 
 Fumerola Extremus:
-
-    volcanism-source conflict
+    volcanism-source conflict unresolved
 
 Recepta Deltahedronix:
+    known game / Codex discrepancy unresolved
 
-    known game / Codex discrepancy
+Do not implement a deferred rule merely because research exists.
 
-Do not resolve truth canaries merely to increase catalogue completeness.
+Do not manufacture genus completeness.
 
 ---
 
 # Exact Immediate Continuation Point
 
-BEGIN CONCHA BICONCAVIS TEST-FIRST PRODUCTION.
+The next engineering task is:
 
-First action in the next Mission Control session:
+**Perform a read-only CODEX-04 remaining-field prioritization against the
+current 74 / 90 represented field and 16 missing original-Odyssey species.**
 
-1. Read the continuity package.
-2. Verify branch, HEAD, origin and exact four-file untracked evidence set.
-3. Inspect current repository structure before proposing files.
-4. Inspect the nearest current first-species shelf and coverage-test conventions,
-   especially Clypeus.
-5. Establish a genuine RED for the approved Biconcavis contract while Concha
-   production remains absent.
-6. Do not write Concha production code until the RED is proven genuine.
+Evaluate:
 
-Expected minimal production shape after RED:
+    capability gain
+    source confidence
+    architectural cost
+    unresolved semantic dependencies
+    catalogue-bias reduction
 
-    new:
-        src/Argus.Core/Exobiology/ConchaOccurrenceRules.cs
+No next species is production-approved by this Biconcavis closure.
 
-    modified:
-        src/Argus.Core/Exobiology/ExobiologyOccurrenceCatalogue.cs
+Do not automatically select another Concha species.
 
-    focused Biconcavis tests
+Do not select a deferred truth-canary merely to reduce the missing count.
 
-    Concha coverage regression
+CODEX-04 remains active.
 
-Exact filenames and test count must be verified against the current repository
-before writing them.
-
-After production:
-
-    focused Biconcavis GREEN
-
-    broad Concha GREEN
-
-    complete Core GREEN
-
-    Mission Control Windows GREEN
-
-    git diff --check GREEN
-
-    exact-file production commit
-
-    separate continuity seal
-
-If the repository shape contradicts this handover:
-
-    repository/tests win
-
-    identify the conflict
-
-    do not silently force the handover assumption onto current code
-
-CODEX-04 remains active after Biconcavis.
-
-Do not automatically choose the next Concha species afterward.
-
-BSR-08 remains blocked until occurrence coverage is sufficiently deep.
+BSR-08 remains blocked.
 
 Brain first.
 

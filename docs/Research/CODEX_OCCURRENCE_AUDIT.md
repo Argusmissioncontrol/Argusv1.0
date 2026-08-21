@@ -7999,3 +7999,144 @@ Model last.
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+---
+
+## CODEX-04 Production Closure - Concha Biconcavis
+
+Date:
+
+    2026-08-21
+
+Production implementation:
+
+    a06a937
+        feat: add sourced Concha Biconcavis occurrence rule
+
+The earlier Concha research and approval sections remain historical evidence
+of the research and pre-production checkpoints.
+
+This closure records the current production result.
+
+### Production result
+
+Identity:
+
+    $Codex_Ent_Conchas_04
+    Concha Biconcavis
+    19,010,800 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Exactly one represented ConditionSet:
+
+    Nitrogen
+        +
+    Rocky body OR High metal content body
+        +
+    SurfaceGravityG <= 0.27 G inclusive
+
+Explicit non-promotions:
+
+    empirical minimum gravity
+    observed / empirical 42-52 K temperature range
+    BioScan 0.275-G extension
+    BioScan pressure ceiling
+    volcanism
+    positive or excluded galactic region
+    stellar occurrence
+    material occurrence
+
+Commander Warehouse:
+
+    105 Frontier journals searched
+    zero Biconcavis evidence
+
+Therefore:
+
+    FieldCorroborated:
+        NOT EARNED
+
+No new evaluator primitive was required.
+
+### Test-first evidence
+
+Before production:
+
+    focused Concha regressions:
+        15 / 15 RED
+
+    failure cause:
+        Biconcavis absent from ExobiologyOccurrenceCatalogue
+        Concha shelf membership empty
+
+After production:
+
+    focused Biconcavis / Concha:
+        15 / 15 GREEN / GIG
+
+    broad Concha:
+        15 / 15 GREEN / GIG
+
+    complete Core:
+        1400 / 1400 GREEN / GIG
+
+    complete Windows solution:
+        GREEN / GIG
+        0 warnings
+        0 errors
+
+    git diff --check:
+        GREEN / GIG
+
+### Catalogue state after production
+
+Original Odyssey field:
+
+    74 / 90 represented
+
+Original Odyssey missing:
+
+    16 / 90
+
+Concha:
+
+    1 / 4 represented
+
+Concha complete:
+
+    false
+
+CODEX-04:
+
+    ACTIVE
+
+BSR-08:
+
+    BLOCKED
+
+### Exact next action
+
+Perform a read-only CODEX-04 remaining-field prioritization against the
+current 16 missing original-Odyssey species.
+
+Do not automatically select another Concha species.
+
+Do not bypass an explicit source conflict or semantic deferral merely to
+reduce the missing count.
+
+No next species is production-approved by this closure.
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.
