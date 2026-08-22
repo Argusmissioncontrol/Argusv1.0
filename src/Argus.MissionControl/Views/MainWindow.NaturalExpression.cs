@@ -131,6 +131,31 @@ public partial class MainWindow
             authoritativeCommunication);
 
 
+        // VOICE-00B2D:
+        //
+        // Core owns whether this established Communication may even be
+        // considered for natural variation.
+        //
+        // DeterministicOnly fails closed before any provider call.
+        //
+        // Eligibility does not make a model candidate authoritative and does
+        // not itself prove semantic preservation.
+        if (
+            expressionEligibility !=
+            CommunicationExpressionEligibility
+                .CandidateForNaturalVariation
+        )
+        {
+            AddDevDiagnostic(
+                "MODEL",
+                $"#{sequence} | skipped | " +
+                $"Expression={expressionEligibility} | " +
+                "deterministic Communication preserved.");
+
+            return;
+        }
+
+
         INaturalExpressionProvider? provider =
             _naturalExpressionProvider;
 
