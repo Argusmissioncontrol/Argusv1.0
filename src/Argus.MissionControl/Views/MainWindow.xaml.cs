@@ -1024,7 +1024,8 @@ new();
             // The model receives a copy only for shadow diagnostic
             // observation. It cannot replace this response.
             ObserveNaturalExpression(
-                authoritativeCommunication);
+                authoritativeCommunication,
+                cognitiveResult.ExpressionEligibility);
         }
     }
 

@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
+using Argus.Core.Cognition.Concepts;
 using Argus.MissionControl.LanguageModel;
 
 namespace Argus.MissionControl.Views;
@@ -107,7 +108,8 @@ public partial class MainWindow
 
 
     private void ObserveNaturalExpression(
-        string authoritativeCommunication)
+        string authoritativeCommunication,
+        CommunicationExpressionEligibility expressionEligibility)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(
             authoritativeCommunication);
@@ -125,6 +127,7 @@ public partial class MainWindow
         AddDevDiagnostic(
             "COGN",
             $"#{sequence} | " +
+            $"Expression={expressionEligibility} | " +
             authoritativeCommunication);
 
 

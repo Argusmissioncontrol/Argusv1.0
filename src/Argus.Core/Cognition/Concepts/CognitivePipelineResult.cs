@@ -14,4 +14,21 @@ namespace Argus.Core.Cognition.Concepts;
 /// </summary>
 public sealed record CognitivePipelineResult(
     string? Communication,
-    JudgementResult? Judgement);
+    JudgementResult? Judgement)
+{
+    /// <summary>
+    /// ARGUS-owned constraint describing whether downstream Expression may
+    /// even consider natural wording for this established Communication.
+    ///
+    /// The default deliberately fails closed.
+    ///
+    /// Existing Cognition paths remain deterministic unless they explicitly
+    /// earn CandidateForNaturalVariation through later evidence.
+    /// </summary>
+    public CommunicationExpressionEligibility ExpressionEligibility
+    {
+        get;
+        init;
+    } =
+        CommunicationExpressionEligibility.DeterministicOnly;
+}
