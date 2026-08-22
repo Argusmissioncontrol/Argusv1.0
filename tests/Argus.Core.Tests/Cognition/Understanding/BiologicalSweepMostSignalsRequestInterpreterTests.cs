@@ -18,14 +18,23 @@ namespace Argus.Core.Tests.Cognition.Understanding;
 /// </summary>
 public sealed class BiologicalSweepMostSignalsRequestInterpreterTests
 {
-    [Fact]
-    public void Interpret_WhichOneHadMostBiosignals_ReturnsSweepMostSignalsInformationRequest()
+    [Theory]
+    [InlineData("Which one had the most biosignals?")]
+    [InlineData("Which one had the most biosignals")]
+    [InlineData("Which had the most biosignals?")]
+    [InlineData("Which had the most biosignals.")]
+    [InlineData("Which had the most biosignals")]
+    [InlineData("Which one had the most bio signals?")]
+    [InlineData("Which one had the most bio signals.")]
+    [InlineData("Which one had the most bio signals")]
+    public void Interpret_MostBiosignalsQuestion_ReturnsSweepMostSignalsInformationRequest(
+        string text)
     {
         CommanderRequestInterpretation result =
             new CommanderRequestInterpreter()
                 .Interpret(
                     new CommanderUtterance(
-                        "Which one had the most biosignals?"));
+                        text));
 
 
         Assert.Equal(
@@ -34,6 +43,30 @@ public sealed class BiologicalSweepMostSignalsRequestInterpreterTests
 
         Assert.Equal(
             InformationSubject.BiologicalSweepMostSignals,
+            result.InformationSubject);
+
+        Assert.Equal(
+            CommanderMemoryRequest.Unknown,
+            result.MemoryRequest);
+    }
+
+
+    [Fact]
+    public void Interpret_MostSignalsWithoutBiologicalQualifier_RemainsUnknown()
+    {
+        CommanderRequestInterpretation result =
+            new CommanderRequestInterpreter()
+                .Interpret(
+                    new CommanderUtterance(
+                        "Which one had the most signals?"));
+
+
+        Assert.Equal(
+            CommanderRequestKind.Unknown,
+            result.Kind);
+
+        Assert.Equal(
+            InformationSubject.Unknown,
             result.InformationSubject);
 
         Assert.Equal(

@@ -63,7 +63,16 @@ public sealed class CommanderRequestInterpreter
         }
 
 
-        if (text == "which one had the most biosignals?")
+        if (
+            text == "which one had the most biosignals?" ||
+            text == "which one had the most biosignals" ||
+            text == "which had the most biosignals?" ||
+            text == "which had the most biosignals." ||
+            text == "which had the most biosignals" ||
+            text == "which one had the most bio signals?" ||
+            text == "which one had the most bio signals." ||
+            text == "which one had the most bio signals"
+        )
         {
             return new CommanderRequestInterpretation(
                 CommanderRequestKind.InformationRequest,
