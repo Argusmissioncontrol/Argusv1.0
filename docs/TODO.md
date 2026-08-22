@@ -26,8 +26,8 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest engineering checkpoint:
 
-    e293490
-        feat: assemble Biological Sweep opportunity judgement context
+    7bb4daf
+        feat: add Biological Sweep best-hit commander path
 
 Operation CODEX BSR gate:
 
@@ -35,29 +35,37 @@ Operation CODEX BSR gate:
 
 BSR-08:
 
-**ACTIVE**
-
-BSR-08A:
-
-**COMPLETE / SEALED**
-
-Comparative opportunity Judgement is deterministic and score-free.
-
-BSR-08B:
-
 **COMPLETE / PRODUCTION VERIFIED**
 
-Stable World-Knowledge opportunity context is now assembled without fake DSS freshness or Memory duplication.
+Implemented capability:
 
-Current active engineering slice:
+    Which one looks like the best hit?
 
-**BSR-08C - COMMANDER BEST-HIT REQUEST / END-TO-END SEMANTIC PATH**
+The semantic path is ARGUS-owned:
 
-Connect the explicit Commander best-hit question to BSR-08B assembly and BSR-08A Judgement, then express the already-decided semantic result.
+    Understanding
+        ->
+    opportunity context
+        ->
+    comparative Judgement
+        ->
+    Expression
 
-Expression must not rank.
+No scalar score.
 
-Unknown, incomplete comparisons, ties and evidence tradeoffs remain legitimate.
+No calibrated probability.
+
+Unknown is not zero.
+
+Expression does not rank.
+
+Current active engineering action:
+
+**INTEGRATED LIVE ARGUS ACCEPTANCE**
+
+Inspect the live Mission Control / host CognitivePipeline seam, pass the already-owned Knowledge resources where required, and validate the completed best-hit capability in the running ARGUS experience.
+
+Do not move cognition into Mission Control.
 
 ---
 
@@ -948,99 +956,77 @@ Read-only NavRoute awareness remains separate future work.
 
 Status:
 
-**ACTIVE / BSR-08A COMPLETE / BSR-08B COMPLETE / BSR-08C NEXT**
+**COMPLETE / PRODUCTION VERIFIED / SEALED**
 
 Representative language:
 
     Which one looks like the best hit?
 
-#### BSR-08A - Comparative opportunity Judgement
+Production checkpoint:
 
-Status:
+    7bb4daf - feat: add Biological Sweep best-hit commander path
+
+#### BSR-08A - Comparative opportunity Judgement
 
 **COMPLETE / SEALED**
 
-Implemented by:
+Deterministic non-scalar comparative Judgement.
 
-    BiologicalSweepOpportunityJudgementResolver
+Preserves Unknown, ties, tradeoffs and Knowledge conflict.
 
-Law:
-
-- no numeric opportunity score;
-- no calibrated probability;
-- Unknown is not zero;
-- catalogue completeness is not a preference;
-- Knowledge conflict cannot be ranked away;
-- dominance requires evidence that one candidate is no worse on every comparable dimension and strictly better on at least one;
-- ties and tradeoffs remain valid Judgement outcomes.
+Does not manufacture probability.
 
 #### BSR-08B - Opportunity context assembly
 
-Status:
+**COMPLETE / SEALED**
+
+Joins retained Sweep identity with authoritative biological/environment World Knowledge.
+
+Does not duplicate biology into Memory.
+
+Does not fabricate fresh DSS events.
+
+Does not rank.
+
+#### BSR-08C - Commander best-hit semantic path
 
 **COMPLETE / PRODUCTION VERIFIED**
 
-Production checkpoint:
+Understanding recognizes the accepted best-hit question.
 
-    e293490 - feat: assemble Biological Sweep opportunity judgement context
+CognitivePipeline routes the request through BSR-08B and BSR-08A.
 
-Implemented through:
+Expression verbalizes the already-established Judgement.
 
-    DssBiologicalOpportunityResolver.ResolveKnownBody
+Verified outcomes include:
 
-and:
-
-    BiologicalSweepOpportunityJudgementCandidateResolver
-
-Ownership:
-
-- Sweep state supplies retained identity only;
-- BiologicalSurveyKnowledge supplies biological body truth;
-- BodyEnvironmentKnowledge supplies environmental truth;
-- DSS opportunity Understanding supplies conflict and bounded-value knowledge when actually earned;
-- the assembler does not rank;
-- no fresh DSS event is fabricated;
-- no biological/value state is copied into Sweep Memory.
+- known-empty Sweep;
+- unavailable comparison;
+- single incomplete candidate;
+- provisional signal-rich leader;
+- dominant known evidence;
+- complete tie;
+- evidence tradeoff;
+- incomplete multiple leaders;
+- incomplete unique provisional leader;
+- Knowledge conflict.
 
 Verification:
 
-    focused: 11 / 11 GREEN
-    broad BSR-08 + DSS: GREEN
-    complete Core: GREEN
+    focused best-hit path: 18 / 18 GREEN
+    broad Biological Sweep regression: GREEN
+    complete Core regression: GREEN
     Windows solution: GREEN / WARNING-CLEAN
 
-#### BSR-08C - Commander best-hit request
+BSR-08 is complete.
 
-Status:
+Next:
 
-**ACTIVE NEXT**
+**INTEGRATED LIVE ARGUS ACCEPTANCE**
 
-Implement the explicit Commander-requested semantic path.
+Wire or verify the live host resources reaching CognitivePipeline, then test the best-hit question through the real running ARGUS experience.
 
-Required order:
-
-    retained Biological Sweep membership
-        ->
-    BSR-08B opportunity candidate assembly
-        ->
-    BSR-08A comparative Judgement
-        ->
-    semantic best-hit result
-        ->
-    Expression
-
-Expression may verbalize:
-
-- a unique complete leader;
-- a provisional leader under incomplete evidence;
-- a tie;
-- an unresolved evidence tradeoff;
-- unavailable comparison;
-- known-empty Sweep.
-
-Expression must not choose the leader itself.
-
-Commander authority remains unchanged.
+Mission Control remains presentation/orchestration only.
 
 ### Operation CODEX - BSR-08 Occurrence Catalogue Completion
 

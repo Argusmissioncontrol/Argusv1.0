@@ -18,8 +18,8 @@ Branch:
 
 Latest engineering checkpoint:
 
-    e293490
-        feat: assemble Biological Sweep opportunity judgement context
+    7bb4daf
+        feat: add Biological Sweep best-hit commander path
 
 Known intentional untracked Commander evidence:
 
@@ -51,56 +51,86 @@ Do not force 90 / 90.
 
 BSR-08:
 
-    ACTIVE / BSR-08A COMPLETE / BSR-08B COMPLETE
+    COMPLETE / PRODUCTION VERIFIED / SEALED
 
-## BSR-08A
+Representative Commander question:
 
-Comparative opportunity Judgement:
-
-    COMPLETE / SEALED
-
-Owned law:
-
-- deterministic ARGUS-owned Judgement;
-- no scalar opportunity score;
-- no calibrated probability;
-- Unknown is never converted to zero;
-- catalogue completeness is not rewarded;
-- Knowledge conflict cannot be ranked away;
-- genuine evidence tradeoffs remain explicit.
-
-## BSR-08B
-
-Opportunity-context assembly:
-
-    COMPLETE / PRODUCTION VERIFIED
+    Which one looks like the best hit?
 
 Production checkpoint:
 
-    e293490
-        feat: assemble Biological Sweep opportunity judgement context
+    7bb4daf
+        feat: add Biological Sweep best-hit commander path
 
-Verified ownership:
+## BSR-08A - Comparative Judgement
 
-- retained Biological Sweep state supplies candidate identity;
-- BiologicalSurveyKnowledge supplies body name, biological signal count and surveyed-genus truth;
-- BodyEnvironmentKnowledge supplies environmental truth;
-- DssBiologicalOpportunityResolver now supports stable query-time World Knowledge through ResolveKnownBody;
-- the stable entry does not fabricate a fresh DSS semantic event;
-- BiologicalSweepOpportunityJudgementCandidateResolver performs assembly only;
-- ranking remains exclusively BSR-08A Judgement;
-- Sweep Memory does not acquire copied biological/value state;
-- retained candidates with missing World Knowledge remain explicit Unknown candidates.
+Status:
+
+    COMPLETE / SEALED
+
+ARGUS owns deterministic comparative opportunity Judgement.
+
+No scalar opportunity score exists.
+
+No calibrated probability is manufactured.
+
+Unknown is never converted to zero.
+
+Catalogue completeness is not rewarded.
+
+Knowledge conflict cannot be ranked away.
+
+Ties and genuine evidence tradeoffs remain valid outcomes.
+
+## BSR-08B - Opportunity Context Assembly
+
+Status:
+
+    COMPLETE / SEALED
+
+Retained Sweep identity is joined with authoritative BiologicalSurveyKnowledge and BodyEnvironmentKnowledge.
+
+Stable DSS World Knowledge is queried without fabricating a fresh DSS event.
+
+Sweep Memory does not acquire copied biological/value state.
+
+The assembler does not rank.
+
+## BSR-08C - Commander Best-Hit Path
+
+Status:
+
+    COMPLETE / PRODUCTION VERIFIED
+
+Verified semantic path:
+
+    Commander language
+        ->
+    InformationSubject.BiologicalSweepBestHit
+        ->
+    retained Sweep membership
+        ->
+    BSR-08B opportunity context
+        ->
+    BSR-08A comparative Judgement
+        ->
+    BiologicalSweepBestHitExpression
+
+Expression receives an already-decided semantic Judgement.
+
+Expression does not rank, calculate a score, manufacture probability or alter the leader set.
+
+Known-empty, unavailable, incomplete, provisional-leader, tie, tradeoff and Knowledge-conflict outcomes are preserved.
 
 Verification:
 
     genuine compile RED: GIG
-    focused GREEN: 11 / 11
-    broad BSR-08 + DSS regression: GREEN / GIG
+    focused best-hit path: 18 / 18 GREEN / GIG
+    broad Biological Sweep regression: GREEN / GIG
     complete Core regression: GREEN / GIG
     authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
 
----
+BSR-08 is complete.
 
 # BSR-08C State
 
@@ -130,26 +160,30 @@ Do not remodel AutonomousJudgementContext to own it.
 
 # Exact Next Action
 
-Implement BSR-08C as the smallest end-to-end Commander-request path.
+Begin integrated live ARGUS acceptance for the completed BSR-08 capability.
 
-Inspect the existing request-interpreter patterns for most-signals and closest-candidate Biological Sweep questions.
+Do not add another BSR production abstraction first.
 
-Add the best-hit request semantics alongside them, then connect:
+Inspect the current Mission Control / host runtime call into CognitivePipeline and verify that the already-owned live resources reach it:
 
-    Commander request
-        -> Understanding
-        -> BSR-08B candidate assembly
-        -> BSR-08A Judgement
-        -> semantic result
-        -> Expression
+- Biological Sweep Memory;
+- BiologicalSurveyKnowledge;
+- BodyEnvironmentKnowledge;
+- existing CommanderState and information resources.
 
-Preserve known-empty, unavailable, incomplete, tie, tradeoff and provisional-leader outcomes.
+Mission Control remains presentation/orchestration.
 
-Do not calculate a score.
+It must not own the best-hit ranking or biological truth.
 
-Do not manufacture probability.
+Then exercise a real Commander flow in the running ARGUS application:
 
-Do not allow Expression to rank.
+    Which one looks like the best hit?
+
+Validate both machine truth and cockpit experience.
+
+Unit tests proved the machinery.
+
+The next gate proves integrated ARGUS behaviour.
 
 Brain first.
 
