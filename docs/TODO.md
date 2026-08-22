@@ -26,34 +26,30 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest production implementation:
 
-    be45df1
-        feat: add sourced Clypeus Margaritus occurrence rule
-
-Full production commit:
-
-    be45df1e4cc1fdc568e5873331014c73f816ada3
+    641eb27
+        feat: add sourced Recepta Conditivus occurrence rule
 
 Production remains local until continuity is sealed.
 
-Current verified boundary:
+Verified boundary:
 
-- genuine Margaritus RED: 20 / 20 failed as expected
-- focused Margaritus: 20 / 20 GREEN / GIG
-- broad Clypeus regression: GREEN / GIG
-- complete Core: 1449 / 1449 GREEN / GIG
+- genuine Conditivus RED: 16 / 16 failed as expected
+- focused Conditivus GREEN: 16 / 16 passed
+- broad Recepta regression: GREEN / GIG
+- complete Core regression: GREEN / GIG
 - authoritative Windows solution: 0 warnings / 0 errors / GIG
 - git diff --check: GREEN / GIG
 
 Current occurrence field:
 
-- original Odyssey: 77 / 90 represented
-- missing: 13 / 90
+- original Odyssey: 78 / 90 represented
+- missing: 12 / 90
 - Clypeus: 2 / 3 represented / incomplete
 - Concha: 1 / 4 represented / incomplete
 - Fumerola: 1 / 4 represented / incomplete
-- Recepta: 1 / 3 represented / incomplete
+- Recepta: 2 / 3 represented / incomplete
 
-Clypeus Margaritus is completed production work and is no longer the active engineering slice.
+Recepta Conditivus is completed production work and is no longer the active engineering slice.
 
 Current active engineering slice:
 
@@ -61,11 +57,7 @@ Current active engineering slice:
 
 Status:
 
-**READ-ONLY NEXT**
-
-Exact next action:
-
-**INSPECT THE CURRENT 13-SPECIES MISSING FIELD AND SELECT THE SMALLEST DEFENSIBLE NON-DEFERRED NEXT OCCURRENCE SLICE.**
+**READ-ONLY NEXT WHEN CATALOGUE WORK RESUMES**
 
 No next production species is approved.
 
@@ -74,11 +66,10 @@ Current non-deferred candidate field:
 - Concha Renibus
 - Fumerola Aquatis
 - Fumerola Carbosis
-- Recepta Conditivus
 
-Clypeus Speculumi remains explicitly deferred.
+Recepta Deltahedronix remains explicitly deferred.
 
-Do not automatically continue Clypeus.
+A live ARGUS verification session may occur before the next catalogue slice.
 
 BSR-08 remains blocked.
 
@@ -1354,66 +1345,67 @@ normalized.
 
 Status:
 
-**ACTIVE / 77 OF 90 REPRESENTED / 13 MISSING / MARGARITUS REPRESENTED / PRIORITIZATION NEXT**
+**ACTIVE / 78 OF 90 REPRESENTED / 12 MISSING / CONDITIVUS REPRESENTED / PRIORITIZATION NEXT**
 
 Latest production implementation:
 
-    be45df1 - feat: add sourced Clypeus Margaritus occurrence rule
+    641eb27 - feat: add sourced Recepta Conditivus occurrence rule
 
-#### Clypeus Margaritus production closure
+#### Recepta Conditivus production closure
 
-Clypeus Margaritus:
+Recepta Conditivus:
 
     REPRESENTED / Partial / SpecialistReference
 
 Identity:
 
-    $Codex_Ent_Clypeus_02
-    11,873,200 Cr
+    $Codex_Ent_Recepta_03
+    14,313,700 Cr
 
-Represented ConditionSets:
+Represented occurrence path:
 
-    HMC + CarbonDioxide + >190 K + <=0.27 G inclusive
-    OR
-    HMC + Water + >190 K + <=0.27 G inclusive
+    SulphurDioxide
+    + Icy body OR Rocky ice body
+    + gravity strictly below 0.27 G
+
+Boundary semantics:
+
+    Maximum = 0.27
+    MaximumInclusive = false
 
 Not promoted:
 
 - minimum gravity
-- empirical 0.276-G maximum
-- empirical 197-K maximum
+- temperature
 - pressure
-- mandatory volcanism
-- CarbonDioxideRich
-- WaterRich
-- Rocky body
+- volcanism
 - galactic region
-- parent-star or stellar occurrence context
+- atmospheric-composition threshold
+- CarbonDioxide primary-atmosphere branch
+- Oxygen primary-atmosphere branch
+- Rocky body
+- stellar or variant context
 
 Commander Warehouse:
 
     105 Frontier journals searched
-    zero Margaritus hits
-    zero CodexEntry matching lines
-    zero ScanOrganic matching lines
+    zero Conditivus matches
 
-FieldCorroborated:
-
-    NOT EARNED
+FieldCorroborated: NOT EARNED
 
 No new evaluator primitive was required.
 
-Clypeus:
+Recepta:
 
     2 / 3 represented
     incomplete
 
-Clypeus Speculumi remains deferred.
+Recepta Deltahedronix remains deferred.
 
 #### Current occurrence field
 
-    77 / 90 represented
-    13 / 90 missing
+    78 / 90 represented
+    12 / 90 missing
 
 #### Active truth deferrals
 
@@ -1432,25 +1424,16 @@ Clypeus Speculumi remains deferred.
 - Concha Renibus
 - Fumerola Aquatis
 - Fumerola Carbosis
-- Recepta Conditivus
 
 This is a candidate field, not an approval list.
 
 #### Exact next CODEX-04 action
 
-Perform a read-only remaining-field prioritization.
-
-Evaluate the current 13 missing original-Odyssey species against:
-
-    capability gain
-    source confidence
-    architectural cost
-    unresolved semantic dependencies
-    catalogue-bias reduction
+When catalogue work resumes, perform read-only remaining-field prioritization across the 12 missing species.
 
 No next species is production-approved by this closure.
 
-Do not automatically select another Clypeus species.
+A live ARGUS verification session may occur first.
 
 Do not implement a deferred truth-canary merely to reduce the missing count.
 

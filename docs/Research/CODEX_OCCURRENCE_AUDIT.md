@@ -8538,3 +8538,103 @@ No next species is approved by this closure.
 Do not automatically continue Clypeus.
 
 Do not bypass active truth deferrals.
+
+---
+
+## CODEX-04 Production Closure - Recepta Conditivus
+
+Date:
+
+    2026-08-22
+
+Production commit:
+
+    641eb27
+        feat: add sourced Recepta Conditivus occurrence rule
+
+Full production commit:
+
+    641eb27077d4ed3ce40bf241cb4889af91cebf2e
+
+Status:
+
+    REPRESENTED / PRODUCTION VERIFIED / CONTINUITY SEAL PENDING
+
+Identity:
+
+    $Codex_Ent_Recepta_03
+    Recepta Conditivus
+    14,313,700 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Represented production occurrence law:
+
+    SulphurDioxide atmosphere
+    + Icy body OR Rocky ice body
+    + SurfaceGravityG < 0.27 G
+    + MaximumInclusive = false
+
+Not promoted:
+
+- minimum gravity
+- temperature
+- pressure
+- volcanism
+- galactic region
+- atmospheric-composition threshold
+- CarbonDioxide primary-atmosphere branch
+- Oxygen primary-atmosphere branch
+- Rocky body
+- stellar or variant context
+
+Commander Warehouse evidence:
+
+    105 Frontier journals searched
+    zero Conditivus matches
+
+FieldCorroborated:
+
+    NOT EARNED
+
+Verification:
+
+    genuine test-first RED: 16 / 16 failed while production was absent
+    focused Conditivus GREEN: 16 / 16 passed
+    broad Recepta regression: GREEN / GIG
+    complete Core regression: GREEN / GIG
+    authoritative Windows solution: GREEN / GIG
+    warnings: 0
+    errors: 0
+    git diff --check: GREEN / GIG
+
+Architecture result:
+
+    no new occurrence evaluator primitive
+    existing Recepta catalogue wiring reused
+
+Occurrence-field result:
+
+    78 / 90 represented
+    12 / 90 missing
+    Recepta 2 / 3 represented / incomplete
+
+Recepta Deltahedronix remains deferred.
+
+CODEX-04 remains active.
+
+BSR-08 remains blocked.
+
+Exact next catalogue action:
+
+    read-only CODEX-04 prioritization across the remaining 12 species
+
+No next species is approved by this closure.
+
+A live ARGUS verification session may occur before catalogue work resumes.

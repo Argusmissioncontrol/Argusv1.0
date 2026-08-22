@@ -20,23 +20,16 @@ Branch:
 
 Latest production implementation:
 
-    be45df1
-        feat: add sourced Clypeus Margaritus occurrence rule
+    641eb27
+        feat: add sourced Recepta Conditivus occurrence rule
 
 Full production commit:
 
-    be45df1e4cc1fdc568e5873331014c73f816ada3
+    641eb27077d4ed3ce40bf241cb4889af91cebf2e
 
 Production is intentionally local until continuity is sealed and pushed.
 
-Expected final state after continuity seal:
-
-    local HEAD equals origin/feature/explorer-open-loop-continuity
-    tracked tree clean
-    index clean
-    exactly four known Commander evidence files remain untracked
-
-Known intentional untracked evidence:
+Known intentional untracked Commander evidence:
 
 - ARGUS_SOURCE_BUNDLE.txt
 - argus-live-console.txt
@@ -49,27 +42,27 @@ Never use git add .
 
 # Latest Verified Production Implementation
 
-Clypeus Margaritus is represented in production.
+Recepta Conditivus is represented in production.
 
 Production files:
 
-- src/Argus.Core/Exobiology/ClypeusOccurrenceRules.cs
-- tests/Argus.Core.Tests/Exobiology/ClypeusMargaritusOccurrenceRulesTests.cs
-- tests/Argus.Core.Tests/Exobiology/ClypeusOccurrenceRulesCoverageTests.cs
+- src/Argus.Core/Exobiology/ReceptaOccurrenceRules.cs
+- tests/Argus.Core.Tests/Exobiology/ReceptaConditivusOccurrenceRulesTests.cs
+- tests/Argus.Core.Tests/Exobiology/ReceptaOccurrenceRulesCoverageTests.cs
 
 No new occurrence evaluator primitive was required.
 
-Existing Clypeus shelf and catalogue wiring were reused.
+Existing Recepta catalogue wiring was reused.
 
 ---
 
-# Clypeus Margaritus Production Boundary
+# Recepta Conditivus Production Boundary
 
 Identity:
 
-    $Codex_Ent_Clypeus_02
-    Clypeus Margaritus
-    11,873,200 Cr
+    $Codex_Ent_Recepta_03
+    Recepta Conditivus
+    14,313,700 Cr
 
 Confidence:
 
@@ -79,39 +72,30 @@ Coverage:
 
     Partial
 
-Represented ConditionSets:
+Represented occurrence path:
 
-    High metal content body
-    + CarbonDioxide atmosphere
-    + SurfaceTemperatureK > 190 K
-    + SurfaceGravityG <= 0.27 G inclusive
-
-    OR
-
-    High metal content body
-    + Water atmosphere
-    + SurfaceTemperatureK > 190 K
-    + SurfaceGravityG <= 0.27 G inclusive
+    SulphurDioxide atmosphere
+    + Icy body OR Rocky ice body
+    + SurfaceGravityG < 0.27 G
+    + MaximumInclusive = false
 
 Not promoted:
 
-- minimum gravity 0.04 G
-- empirical 0.276-G maximum
-- empirical 197-K maximum
+- minimum gravity
+- temperature
 - pressure
-- mandatory no-volcanism
-- CarbonDioxideRich
-- WaterRich
-- Rocky body
+- volcanism
 - galactic region
-- parent-star or stellar occurrence context
+- atmospheric-composition threshold
+- CarbonDioxide primary-atmosphere branch
+- Oxygen primary-atmosphere branch
+- Rocky body
+- stellar or variant context
 
 Commander Warehouse:
 
     105 Frontier journals searched
-    0 Margaritus text hits
-    0 CodexEntry matching lines
-    0 ScanOrganic matching lines
+    zero Conditivus matches
 
 FieldCorroborated:
 
@@ -123,19 +107,19 @@ FieldCorroborated:
 
 Genuine test-first RED:
 
-    20 / 20 focused tests failed while production was absent
+    16 / 16 focused tests failed while Conditivus production was absent
 
-Focused Margaritus:
+Focused Conditivus GREEN:
 
-    20 / 20 GREEN / GIG
+    16 / 16 passed
 
-Broad Clypeus regression:
+Broad Recepta regression:
 
     GREEN / GIG
 
 Complete Core regression:
 
-    1449 / 1449 GREEN / GIG
+    GREEN / GIG
 
 Authoritative Windows solution:
 
@@ -161,10 +145,10 @@ BSR-08:
 
 Original Odyssey occurrence field:
 
-    77 / 90 represented
-    13 / 90 missing
+    78 / 90 represented
+    12 / 90 missing
 
-Incomplete genera in the remaining field:
+Incomplete genera:
 
     Aleoida: 4 / 5 represented; 1 missing
     Clypeus: 2 / 3 represented; 1 missing
@@ -172,9 +156,9 @@ Incomplete genera in the remaining field:
     Electricae: 0 / 2 represented; 2 missing
     Frutexa: 6 / 7 represented; 1 missing
     Fumerola: 1 / 4 represented; 3 missing
-    Recepta: 1 / 3 represented; 2 missing
+    Recepta: 2 / 3 represented; 1 missing
 
-Remaining 13 species:
+Remaining 12 species:
 
 - Aleoida Spica
 - Clypeus Speculumi
@@ -187,7 +171,6 @@ Remaining 13 species:
 - Fumerola Aquatis
 - Fumerola Carbosis
 - Fumerola Extremus
-- Recepta Conditivus
 - Recepta Deltahedronix
 
 ---
@@ -208,7 +191,7 @@ Remaining 13 species:
 
 # Exact Next Action
 
-Perform a read-only CODEX-04 remaining-field prioritization across the 13 missing original-Odyssey species.
+Perform read-only CODEX-04 prioritization across the 12 missing original-Odyssey species when catalogue work resumes.
 
 No next species is pre-approved.
 
@@ -217,13 +200,10 @@ Current non-deferred candidate field:
 - Concha Renibus
 - Fumerola Aquatis
 - Fumerola Carbosis
-- Recepta Conditivus
 
-Do not automatically select another Clypeus.
+A live ARGUS verification session may occur before the next CODEX-04 species slice without changing these truth boundaries.
 
-Do not bypass any active truth deferral.
-
-Do not begin BSR-08 yet.
+Do not begin BSR-08 completion work while its occurrence-bias blocker remains active.
 
 Brain first.
 
