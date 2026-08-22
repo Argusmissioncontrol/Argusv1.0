@@ -28,9 +28,9 @@ Branch:
 
 Latest production implementation:
 
-`a06a937`
+`4651428`
 
-`feat: add sourced Concha Biconcavis occurrence rule`
+`feat: add sourced Fumerola Nitris occurrence rule`
 
 The continuity-seal commit containing this file follows that production
 checkpoint.
@@ -75,18 +75,18 @@ Do not use:
 
 Production commit:
 
-`a06a937`
+`4651428`
 
-`feat: add sourced Concha Biconcavis occurrence rule`
+`feat: add sourced Fumerola Nitris occurrence rule`
 
 Production introduced exactly:
 
-- `src/Argus.Core/Exobiology/ConchaOccurrenceRules.cs`;
-- Concha shelf registration in `ExobiologyOccurrenceCatalogue`;
-- focused Biconcavis occurrence regression;
-- Concha shelf coverage regression.
+- `src/Argus.Core/Exobiology/FumerolaOccurrenceRules.cs`;
+- Fumerola shelf registration in `ExobiologyOccurrenceCatalogue`;
+- focused Fumerola Nitris occurrence regression;
+- Fumerola shelf coverage regression.
 
-No other Concha species was bundled.
+No other Fumerola species was bundled.
 
 No new occurrence evaluator primitive was introduced.
 
@@ -94,56 +94,36 @@ No new occurrence evaluator primitive was introduced.
 
 # Current Verification Boundary
 
-Concha Biconcavis test-first proof:
+Fumerola Nitris test-first proof:
 
     genuine RED:
-        15 / 15 focused Concha tests failed while production was absent
+        15 / 15 focused Fumerola tests failed while production was absent
 
     failure cause:
-        no matching Biconcavis occurrence rule existed
-        Concha shelf membership was empty
+        no matching Nitris occurrence rule existed
+        Fumerola shelf membership was empty
 
 After production:
 
-    focused Biconcavis / Concha:
+    focused Nitris / Fumerola:
         15 / 15 GREEN / GIG
 
-    broad Concha:
+    broad Fumerola:
         15 / 15 GREEN / GIG
 
 Complete Core regression:
 
-    1400 / 1400 GREEN / GIG
+    1415 / 1415 GREEN / GIG
 
 Complete Windows solution build:
 
     GREEN / GIG
-
     0 warnings
     0 errors
-
-    built:
-        Argus.Core
-        Argus.Core.Tests
-        Argus.MissionControl
-        Argus.EyePrototype
 
 `git diff --check`:
 
     GREEN / GIG
-
-Verification-harness note:
-
-A temporary Mission Control PowerShell wrapper using `Start-Process -Wait`
-remained blocked after the Windows solution build had already completed.
-
-Captured build output independently proved:
-
-    Build succeeded.
-    0 Warning(s)
-    0 Error(s)
-
-This was a wrapper/process-wait issue, not an ARGUS build failure.
 
 ---
 
@@ -175,11 +155,11 @@ BSR-08:
 
 Current original-Odyssey occurrence field:
 
-    74 / 90 represented
+    75 / 90 represented
 
 Current original-Odyssey missing field:
 
-    16 / 90
+    15 / 90
 
 Current missing field by genus:
 
@@ -188,47 +168,34 @@ Current missing field by genus:
     Concha        3
     Electricae    2
     Frutexa       1
-    Fumerola      4
+    Fumerola      3
     Recepta       3
-
-Current production occurrence shelves:
-
-    Aleoida
-    Bacterium
-    Cactoida
-    Clypeus
-    Concha
-    Fonticulua
-    Frutexa
-    Fungoida
-    Osseus
-    Stratum
-    Tubus
-    Tussock
 
 Concha:
 
     1 / 4 represented
+    incomplete
 
-Concha Biconcavis:
+Fumerola:
+
+    1 / 4 represented
+    incomplete
+
+Fumerola Nitris:
 
     REPRESENTED
     Partial
     SpecialistReference
 
-Concha complete:
-
-    false
-
 ---
 
-# Concha Biconcavis Production Boundary
+# Fumerola Nitris Production Boundary
 
 Identity:
 
-    $Codex_Ent_Conchas_04
-    Concha Biconcavis
-    19,010,800 Cr
+    $Codex_Ent_Fumerolas_03
+    Fumerola Nitris
+    7,500,900 Cr
 
 Confidence:
 
@@ -240,37 +207,40 @@ Coverage:
 
 Exactly one represented ConditionSet:
 
-    Nitrogen
+    Nitrogen atmosphere
 
-    Rocky body OR High metal content body
+    Icy body
+
+    nitrogen OR ammonia volcanism
 
     SurfaceGravityG <= 0.27 G inclusive
 
 Explicitly not represented:
 
+    Rocky-Ice body
+    Rocky body
+    Neon and other atmosphere families
     minimum gravity
     temperature
     pressure
-    volcanism
     region
-    stellar occurrence
     material occurrence
-
-Do not widen the represented gravity ceiling to 0.275 G.
-
-Do not turn the observed / empirical 42-52 K population into universal law.
-
-Do not promote the conflicting BioScan pressure ceiling.
+    site-local fumarole placement
 
 Commander Warehouse:
 
     105 Frontier journals searched
-    zero Biconcavis evidence
+    zero Nitris evidence
 
 Therefore:
 
     FieldCorroborated:
         NOT EARNED
+
+Coverage remains Partial.
+
+Unsupported represented-path misses remain Indeterminate rather than
+invented biological impossibility.
 
 ---
 
@@ -314,7 +284,7 @@ Do not manufacture genus completeness.
 The next engineering task is:
 
 **Perform a read-only CODEX-04 remaining-field prioritization against the
-current 74 / 90 represented field and 16 missing original-Odyssey species.**
+current 75 / 90 represented field and 15 missing original-Odyssey species.**
 
 Evaluate:
 
@@ -324,9 +294,9 @@ Evaluate:
     unresolved semantic dependencies
     catalogue-bias reduction
 
-No next species is production-approved by this Biconcavis closure.
+No next species is production-approved by this Nitris closure.
 
-Do not automatically select another Concha species.
+Do not automatically select another Fumerola species.
 
 Do not select a deferred truth-canary merely to reduce the missing count.
 

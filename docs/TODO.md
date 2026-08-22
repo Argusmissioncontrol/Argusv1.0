@@ -26,9 +26,9 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest production implementation:
 
-`a06a937`
+`4651428`
 
-`feat: add sourced Concha Biconcavis occurrence rule`
+`feat: add sourced Fumerola Nitris occurrence rule`
 
 The continuity-seal commit containing this TODO follows that production
 checkpoint.
@@ -37,20 +37,20 @@ Verify exact Git HEAD and upstream on resume.
 
 Current verified production baseline:
 
-- focused Biconcavis / Concha: **15 / 15 GREEN / GIG**;
-- broad Concha: **15 / 15 GREEN / GIG**;
-- complete Core: **1400 / 1400 GREEN / GIG**;
+- focused Nitris / Fumerola: **15 / 15 GREEN / GIG**;
+- broad Fumerola: **15 / 15 GREEN / GIG**;
+- complete Core: **1415 / 1415 GREEN / GIG**;
 - complete Windows solution: **GREEN / GIG / 0 warnings / 0 errors**;
 - `git diff --check`: **GREEN / GIG**.
 
 Current occurrence field:
 
-- original Odyssey: **74 / 90 represented**;
-- missing: **16 / 90**;
-- Clypeus: **1 / 3 represented / incomplete**;
-- Concha: **1 / 4 represented / incomplete**.
+- original Odyssey: **75 / 90 represented**;
+- missing: **15 / 90**;
+- Concha: **1 / 4 represented / incomplete**;
+- Fumerola: **1 / 4 represented / incomplete**.
 
-Concha Biconcavis is completed production work and is no longer the active
+Fumerola Nitris is completed production work and is no longer the active
 engineering slice.
 
 Current active engineering slice:
@@ -63,7 +63,7 @@ Status:
 
 Exact next action:
 
-**INSPECT THE CURRENT 16-SPECIES MISSING FIELD AND SELECT THE SMALLEST
+**INSPECT THE CURRENT 15-SPECIES MISSING FIELD AND SELECT THE SMALLEST
 DEFENSIBLE NON-DEFERRED NEXT OCCURRENCE SLICE.**
 
 Selection must consider:
@@ -76,7 +76,7 @@ Selection must consider:
 
 No next species is currently production-approved.
 
-Do not automatically select another Concha species.
+Do not automatically select another Fumerola species.
 
 Do not manufacture catalogue completeness.
 
@@ -1359,40 +1359,44 @@ normalized.
 
 Status:
 
-**ACTIVE / 74 OF 90 REPRESENTED / 16 MISSING / BICONCAVIS REPRESENTED / PRIORITIZATION NEXT**
+**ACTIVE / 75 OF 90 REPRESENTED / 15 MISSING / NITRIS REPRESENTED / PRIORITIZATION NEXT**
 
 Latest production implementation:
 
-`a06a937 - feat: add sourced Concha Biconcavis occurrence rule`
+`4651428 - feat: add sourced Fumerola Nitris occurrence rule`
 
-#### Concha Biconcavis production closure
+#### Fumerola Nitris production closure
 
-Concha Biconcavis:
+Fumerola Nitris:
 
     REPRESENTED / PARTIAL / SPECIALIST REFERENCE
 
 Represented ConditionSet:
 
-    Nitrogen
+    Nitrogen atmosphere
         +
-    Rocky body OR High metal content body
+    Icy body
+        +
+    nitrogen OR ammonia volcanism
         +
     SurfaceGravityG <= 0.27 G inclusive
 
 Not represented:
 
+    Rocky-Ice body
+    Rocky body
+    Neon and other atmosphere families
     minimum gravity
     temperature
     pressure
-    volcanism
     region
-    stellar occurrence
     material occurrence
+    site-local fumarole placement
 
 Commander Warehouse:
 
     105 journals searched
-    zero Biconcavis evidence
+    zero Nitris evidence
 
 Therefore:
 
@@ -1401,16 +1405,16 @@ Therefore:
 Verification:
 
     genuine RED:
-        15 / 15 failed while Concha production was absent
+        15 / 15 failed while Fumerola production was absent
 
-    focused Biconcavis / Concha:
+    focused Nitris / Fumerola:
         15 / 15 GREEN / GIG
 
-    broad Concha:
+    broad Fumerola:
         15 / 15 GREEN / GIG
 
     complete Core:
-        1400 / 1400 GREEN / GIG
+        1415 / 1415 GREEN / GIG
 
     complete Windows solution:
         GREEN / GIG
@@ -1420,11 +1424,11 @@ Verification:
     git diff --check:
         GREEN / GIG
 
-Concha:
+Fumerola:
 
     1 / 4 represented
 
-Concha complete:
+Fumerola complete:
 
     false
 
@@ -1434,8 +1438,8 @@ No new evaluator primitive was required.
 
 Original Odyssey:
 
-    74 / 90 represented
-    16 / 90 missing
+    75 / 90 represented
+    15 / 90 missing
 
 Missing by genus:
 
@@ -1444,7 +1448,7 @@ Missing by genus:
     Concha        3
     Electricae    2
     Frutexa       1
-    Fumerola      4
+    Fumerola      3
     Recepta       3
 
 #### Active deferrals / truth canaries
@@ -1465,7 +1469,7 @@ Do not bypass:
 
 Perform a read-only remaining-field prioritization.
 
-Evaluate the current 16 missing original-Odyssey species against:
+Evaluate the current 15 missing original-Odyssey species against:
 
     capability gain
     source confidence
@@ -1475,7 +1479,7 @@ Evaluate the current 16 missing original-Odyssey species against:
 
 No next species is production-approved by this closure.
 
-Do not automatically select another Concha species.
+Do not automatically select another Fumerola species.
 
 Do not implement a deferred truth-canary merely to reduce the missing count.
 

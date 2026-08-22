@@ -8140,3 +8140,146 @@ Model last.
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+---
+
+## CODEX-04 Production Closure - Fumerola Nitris
+
+Date:
+
+    2026-08-22
+
+Production implementation:
+
+    4651428
+        feat: add sourced Fumerola Nitris occurrence rule
+
+Earlier Fumerola research remains historical evidence.
+
+This closure records the current production result.
+
+### Production result
+
+Identity:
+
+    $Codex_Ent_Fumerolas_03
+    Fumerola Nitris
+    7,500,900 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Exactly one represented ConditionSet:
+
+    Nitrogen atmosphere
+        +
+    Icy body
+        +
+    nitrogen OR ammonia volcanism
+        +
+    SurfaceGravityG <= 0.27 G inclusive
+
+Explicit non-promotions:
+
+    Rocky-Ice body
+    Rocky body
+    Neon and other atmosphere families
+    empirical minimum gravity
+    empirical temperature
+    pressure
+    region
+    material occurrence
+    site-local fumarole placement
+
+Commander Warehouse:
+
+    105 Frontier journals searched
+    zero Nitris evidence
+
+Therefore:
+
+    FieldCorroborated:
+        NOT EARNED
+
+No new evaluator primitive was required.
+
+### Test-first evidence
+
+Before production:
+
+    focused Fumerola regressions:
+        15 / 15 RED
+
+    failure cause:
+        Nitris absent from ExobiologyOccurrenceCatalogue
+        Fumerola shelf membership empty
+
+After production:
+
+    focused Nitris / Fumerola:
+        15 / 15 GREEN / GIG
+
+    broad Fumerola:
+        15 / 15 GREEN / GIG
+
+    complete Core:
+        1415 / 1415 GREEN / GIG
+
+    complete Windows solution:
+        GREEN / GIG
+        0 warnings
+        0 errors
+
+    git diff --check:
+        GREEN / GIG
+
+### Catalogue state after production
+
+Original Odyssey field:
+
+    75 / 90 represented
+
+Original Odyssey missing:
+
+    15 / 90
+
+Fumerola:
+
+    1 / 4 represented
+
+Fumerola complete:
+
+    false
+
+CODEX-04:
+
+    ACTIVE
+
+BSR-08:
+
+    BLOCKED
+
+### Exact next action
+
+Perform a read-only CODEX-04 remaining-field prioritization against the
+current 15 missing original-Odyssey species.
+
+Do not automatically select another Fumerola species.
+
+Do not bypass explicit source conflicts or semantic deferrals merely to
+reduce the missing count.
+
+No next species is production-approved by this closure.
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.
