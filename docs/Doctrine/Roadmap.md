@@ -635,18 +635,47 @@ A model or voice provider may change without replacing ARGUS.
 
 ## Current Maturity
 
-**Early foundation.**
+**Voice input foundation live; natural Expression next.**
 
-Mission Control provides the first interactive text conversation surface.
+Mission Control now supports both typed Commander input and a first live local
+push-to-talk speech path.
 
-ARGUS can already receive Commander language and produce semantic communication
-through the current cognition path.
+VOICE-00A has proven:
 
-Natural spoken conversation has not yet been implemented.
+- real microphone acquisition;
+- local Whisper speech recognition;
+- a provider-neutral speech-to-text boundary;
+- recognised Commander language entering the same existing ARGUS Cognition path
+  as typed language;
+- audio/STT failure containment outside authoritative Cognition.
 
-Research has identified useful proven patterns for future STT, TTS, VAD,
-interruption and provider abstraction, but research findings are not themselves
-implemented capability.
+This is a meaningful Conversation maturity step.
+
+It is not yet the finished Voice experience.
+
+The first push-to-talk control is a development interaction rather than the
+final cockpit ergonomic design.
+
+The current deterministic Commander-language interpreter also remains narrower
+than the long-term natural-language objective.
+
+A local generative model has been benchmarked successfully but is not yet
+integrated into ARGUS.
+
+The next Conversation maturity step is model-assisted natural Expression
+downstream of ARGUS-owned semantic communication, with deterministic fallback.
+
+Later Voice maturity may earn:
+
+- improved PTT ergonomics;
+- natural speech synthesis;
+- interruption / barge-in;
+- VAD;
+- richer contextual dialogue;
+- broader bounded natural-language interpretation.
+
+Voice must continue using ARGUS's existing cognitive responsibilities rather
+than becoming a parallel assistant.
 
 ## Success Horizon
 
@@ -951,30 +980,38 @@ This is necessary before broad autonomous initiative can become trustworthy.
 
 ---
 
-## 4 Ã¢â‚¬â€ Establish Natural Voice
+## 4 — Deepen Natural Voice
 
-ARGUS already has a text conversation path.
+VOICE-00A has established the first genuine local listening path.
 
-Voice is a major step toward the intended crew-member experience.
+ARGUS can now receive Commander speech through push-to-talk, transcribe it
+locally and feed the resulting Commander utterance into the same existing
+Cognition path used by typed conversation.
 
-Future Voice work should establish:
+The next Voice maturity work should deepen the experience rather than create a
+second assistant.
 
-- speech recognition;
-- natural speech synthesis;
-- voice activity detection;
+Near-term directions include:
+
+- replaceable local model-assisted Expression downstream of established ARGUS
+  meaning;
+- natural speech output when the capability is ready;
+- improved cockpit PTT ergonomics;
+- clear diagnostic separation between STT, Cognition, model Expression and TTS.
+
+Later Voice work may include:
+
+- VAD;
 - interruption and barge-in;
-- asynchronous playback;
-- device handling;
+- device-selection refinement;
 - contextual speech recognition;
-- provider-independent STT, TTS and language-model boundaries.
+- broader bounded language interpretation.
 
-SCAVENGER research contains proven reference patterns for much of this plumbing.
+Provider-independent STT, TTS and language-model boundaries remain important.
 
-Voice must use the existing ARGUS cognitive path.
+Models and audio providers remain machinery available to ARGUS.
 
-It must not create a parallel assistant.
-
----
+They do not become ARGUS.
 
 ## 5 Ã¢â‚¬â€ Grow Continuity into Memory
 

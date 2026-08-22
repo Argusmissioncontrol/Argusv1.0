@@ -24,48 +24,185 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Latest engineering checkpoint:
+Latest sealed implementation / live capability checkpoint:
 
-    7bb4daf
-        feat: add Biological Sweep best-hit commander path
+`85901744db4650e6bc17046e346790d43123436d`
 
-Operation CODEX BSR gate:
+`feat: wire local speech input into commander cognition`
 
-**SATISFIED**
+Current working branch:
 
-BSR-08:
+`feature/voice-00-live-conversation-harness`
 
-**COMPLETE / PRODUCTION VERIFIED**
+Current active engineering arc:
 
-Implemented capability:
+**VOICE-00 - Live Conversation Harness**
 
-    Which one looks like the best hit?
+## VOICE-00A - Local Commander Speech Input
 
-The semantic path is ARGUS-owned:
+Status:
 
-    Understanding
+**COMPLETED / LIVE ACCEPTED / SEALED**
+
+Implemented and proven:
+
+- provider-neutral `ISpeechToText`;
+- local Whisper.net provider;
+- Whisper `base.en`;
+- CPU runtime;
+- 6-thread accepted baseline;
+- WASAPI default-microphone acquisition;
+- 16 kHz / 16-bit / mono push-to-talk capture;
+- on-screen PTT control;
+- recognised Commander speech enters the SAME existing Commander Cognition path
+  as typed input;
+- no parallel Voice brain;
+- no generative-model involvement in Commander interpretation;
+- genuine live microphone acceptance against the existing BSR-08 best-hit
+  Commander path.
+
+Important checkpoints:
+
+`b1478035a2fec5816200be0c1e001764497e5698`
+
+`feat: add local speech-to-text boundary`
+
+and final live input:
+
+`85901744db4650e6bc17046e346790d43123436d`
+
+`feat: wire local speech input into commander cognition`
+
+The intermediate sealed microphone-capture checkpoint exists in Git ancestry.
+
+Read the exact hash from Git rather than inventing it.
+
+Current accepted STT baseline:
+
+    Whisper base.en
+    CPU
+    6 threads
+
+Current PTT is an on-screen mouse hold control.
+
+Global/game-focused PTT has not yet been implemented.
+
+---
+
+## VOICE-00B - Local Model-Assisted Expression
+
+Status:
+
+**RECONNAISSANCE NEXT / NO PRODUCTION MODEL INTEGRATION YET**
+
+Commander gain:
+
+ARGUS keeps ownership of the semantic answer while a replaceable local model may
+make established communication sound more natural.
+
+Accepted initial local model baseline:
+
+    Qwen3 8B
+    Ollama local runner
+    thinking disabled for latency baseline
+
+The model benchmark is development evidence only.
+
+Qwen/Ollama are not yet part of ARGUS runtime.
+
+Preserve:
+
+    ARGUS-owned semantic answer
         ->
-    opportunity context
+    model-assisted natural Expression
+
+Never:
+
+    raw Commander request
         ->
-    comparative Judgement
+    general-purpose model decides the answer
         ->
-    Expression
+    pretend that answer came from ARGUS
 
-No scalar score.
+Required fallback:
 
-No calibrated probability.
+    model unavailable / timeout / rejected output
+        ->
+    deterministic ARGUS communication survives unchanged
 
-Unknown is not zero.
+Initial diagnostics should expose both:
 
-Expression does not rank.
+    authoritative Cognition communication
+        !=
+    model-rendered wording
 
-Current active engineering action:
+Before production code:
 
-**INTEGRATED LIVE ARGUS ACCEPTANCE**
+- repair and rerun the read-only Expression-seam reconnaissance;
+- inspect current Expression/presentation ownership;
+- determine the smallest provider-neutral model boundary;
+- do not hard-code provider assumptions into Cognition;
+- do not introduce provider-owned memory/personality/state;
+- do not broaden natural-language Understanding in the same slice.
 
-Inspect the live Mission Control / host CognitivePipeline seam, pass the already-owned Knowledge resources where required, and validate the completed best-hit capability in the running ARGUS experience.
+Pending tooling note:
 
-Do not move cognition into Mission Control.
+The most recent reconnaissance PowerShell did not parse because:
+
+    "$relative:$($match.LineNumber): "
+
+must be:
+
+    "${relative}:$($match.LineNumber): "
+
+That fix has NOT yet been implemented.
+
+---
+
+## VOICE-00 Later Work
+
+Not automatically part of VOICE-00B:
+
+- global/controller PTT;
+- VAD;
+- wake word;
+- always-listening;
+- interruption / barge-in;
+- final natural TTS;
+- final vocal identity;
+- broad Commander-language model assistance;
+- model-owned conversation memory.
+
+Each must earn implementation through Commander-facing gain.
+
+---
+
+## BSR-09 - Dense Exploration Route Strategy
+
+Status:
+
+**DEFERRED - INSUFFICIENT PRESENT GAIN**
+
+Reason:
+
+Elite already owns ordinary route plotting and ARGUS currently lacks a
+legitimate execution mechanism for Galaxy Map control.
+
+The more useful current product path is:
+
+    ARGUS resolves useful final destination
+        ->
+    Presentation copies final system name once
+        ->
+    Commander plots it manually in Elite
+
+Reconsider BSR-09 only when a concrete Commander-facing gain is stronger than
+what Elite already supplies or new legitimate evidence/provider capability
+materially changes the problem.
+
+Do not automatically implement NavRoute.
+
+Do not automatically add an external stellar route provider.
 
 ---
 
@@ -2591,31 +2728,30 @@ When earned, adapt proven schema/plumbing rather than rediscovering it.
 
 Status:
 
-**DEFERRED**
+**SUPERSEDED BY ACTIVE VOICE-00 / PARTIALLY IMPLEMENTED**
 
-Development speech output is proven downstream machinery.
+The old broad-Voice deferral is no longer current as a whole.
 
-Still deferred:
+VOICE-00A has now implemented and live accepted:
 
-- STT;
+- push-to-talk microphone input;
+- local Whisper speech recognition;
+- provider-neutral STT;
+- the shared Commander Cognition input path.
+
+Still deliberately unimplemented until separately earned:
+
 - VAD;
 - wake word;
-- addressedness;
+- always-listening;
+- interruption / barge-in;
 - final natural TTS;
-- interruption;
-- barge-in;
-- broad conversation;
-- generative natural Expression.
+- final ARGUS vocal identity;
+- broad model-assisted Commander-language interpretation.
 
-Reason:
+Current active Voice ordering is owned by the top of this TODO.
 
-deeper Understanding and Judgement remain the strategic priority.
-
-Voice must remain downstream of ARGUS-owned cognition.
-
-A language model may express ARGUS.
-
-It must not become ARGUS.
+Do not treat this preserved breadcrumb as a second active Voice plan.
 
 ---
 
