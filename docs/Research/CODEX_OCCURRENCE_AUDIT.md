@@ -8812,3 +8812,101 @@ Exact next action:
     perform one read-only truth-canary resolution campaign across all nine remaining species
 
 No remaining species is production-approved by this closure.
+
+---
+
+## CODEX-04 Production Closure - Labiata, Extremus and Deltahedronix
+
+Date:
+
+    2026-08-22
+
+Production commit:
+
+    0cc65e7
+        feat: add sourced Labiata Extremus and Deltahedronix occurrence rules
+
+Full production commit:
+
+    0cc65e799ea8d3ad90e564108b9265b85fe904a9
+
+### Verification
+
+    genuine test-first RED: 42 / 42
+    focused GREEN: 42 / 42
+    broad Concha / Fumerola / Recepta regression: GREEN / GIG
+    complete Core regression: GREEN / GIG
+    authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
+    git diff --check: GREEN / GIG
+
+### Concha Labiata
+
+    $Codex_Ent_Conchas_03
+    2,352,400 Cr
+    SpecialistReference / Partial
+
+Represented:
+
+    CarbonDioxide + Rocky/HMC + temperature < 190 K + gravity <= 0.27 G
+
+The wider empirical temperature envelope and additional disputed refinements remain unpromoted.
+
+Commander observations exist, but environmental-path corroboration is not yet established.
+
+FieldCorroborated: NOT EARNED
+
+### Fumerola Extremus
+
+    $Codex_Ent_Fumerolas_02
+    16,202,800 Cr
+    SpecialistReference / Partial
+
+Represented:
+
+    non-Helium + Rocky/HMC + silicate/iron/metallic/rocky volcanism + gravity <= 0.27 G
+
+Conflicting ammonia/nitrogen volcanic wording remains unpromoted.
+
+FieldCorroborated: NOT EARNED
+
+### Recepta Deltahedronix
+
+    $Codex_Ent_Recepta_02
+    16,202,800 Cr
+    SpecialistReference / Partial
+
+Represented:
+
+    SulphurDioxide + Rocky/HMC + gravity <= 0.27 G
+
+Known CarbonDioxide occurrence remains an explicit game/Codex discrepancy.
+
+FieldCorroborated: NOT EARNED
+
+### Occurrence-field result
+
+    84 / 90 represented
+    6 / 90 missing
+
+Fumerola has 4 / 4 species represented but occurrence Knowledge remains Partial.
+
+Recepta has 3 / 3 species represented but occurrence Knowledge remains Partial.
+
+Remaining unresolved truth-canaries:
+
+- Aleoida Spica
+- Clypeus Speculumi
+- Concha Aureolas
+- Electricae Pluma
+- Electricae Radialem
+- Frutexa Flabellum
+
+CODEX-04 remains active.
+
+BSR-08 remains blocked pending the explicit six-canary occurrence-bias impact reassessment.
+
+Do not force 90 / 90.
+
+Exact next action:
+
+    perform one read-only six-canary BSR impact and capability assessment

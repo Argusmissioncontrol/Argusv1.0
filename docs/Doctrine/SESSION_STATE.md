@@ -4,11 +4,9 @@
 
 ## Document Purpose
 
-This document records one current engineering reality.
+This document records the volatile current engineering checkpoint.
 
-It is deliberately volatile.
-
-Historical implementation belongs in Git history and specialist records.
+Repository evidence and tests outrank stale continuity.
 
 ---
 
@@ -20,10 +18,10 @@ Branch:
 
 Latest production implementation:
 
-    e87b132
-        feat: add sourced Renibus Aquatis and Carbosis occurrence rules
+    0cc65e7
+        feat: add sourced Labiata Extremus and Deltahedronix occurrence rules
 
-The continuity commit containing this document is the seal directly above production e87b132.
+The production commit is local until this continuity seal is pushed.
 
 Known intentional untracked Commander evidence:
 
@@ -36,181 +34,80 @@ Never use git add .
 
 ---
 
-# Latest Verified Production Implementation
+# Latest Verified Production Boundary
 
-CODEX-04 added three sourced Partial occurrence rules in one verified production batch:
+CODEX-04 now represents three formerly deferred truth-canaries as conservative Partial occurrence paths:
 
-- Concha Renibus
-- Fumerola Aquatis
-- Fumerola Carbosis
+- Concha Labiata
+- Fumerola Extremus
+- Recepta Deltahedronix
 
-Production commit:
+Verification:
 
-    e87b132
-
-Production/test files:
-
-- src/Argus.Core/Exobiology/ConchaOccurrenceRules.cs
-- src/Argus.Core/Exobiology/FumerolaOccurrenceRules.cs
-- tests/Argus.Core.Tests/Exobiology/ConchaOccurrenceRulesCoverageTests.cs
-- tests/Argus.Core.Tests/Exobiology/FumerolaOccurrenceRulesCoverageTests.cs
-- tests/Argus.Core.Tests/Exobiology/ConchaRenibusOccurrenceRulesTests.cs
-- tests/Argus.Core.Tests/Exobiology/FumerolaAquatisOccurrenceRulesTests.cs
-- tests/Argus.Core.Tests/Exobiology/FumerolaCarbosisOccurrenceRulesTests.cs
+    genuine focused RED: 42 / 42 failed while production was absent
+    focused GREEN: 42 / 42 passed
+    broad Concha / Fumerola / Recepta regression: GREEN / GIG
+    complete Core regression: GREEN / GIG
+    authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
+    git diff --check: GREEN / GIG
 
 No new occurrence-evaluator primitive was required.
 
-Existing Concha and Fumerola catalogue wiring was reused.
-
 ---
 
-# Three-Species Production Boundary
+# Represented Canary Boundaries
 
-## Concha Renibus
+## Concha Labiata
 
-Identity:
+    $Codex_Ent_Conchas_03
+    2,352,400 Cr
+    SpecialistReference / Partial
 
-    $Codex_Ent_Conchas_01
-    Concha Renibus
-    4,572,400 Cr
+Represented:
 
-Confidence:
-
-    SpecialistReference
-
-Coverage:
-
-    Partial
-
-Represented paths:
-
-    CarbonDioxide atmosphere
+    CarbonDioxide
     + Rocky body OR High metal content body
-    + 180 K <= SurfaceTemperatureK <= 195 K
+    + SurfaceTemperatureK < 190 K
     + SurfaceGravityG <= 0.27 G
 
-    OR
+The wider empirical temperature envelope, CarbonDioxideRich, pressure and mandatory no-volcanism remain unpromoted.
 
-    Water atmosphere
-    + Rocky body OR High metal content body
-    + SurfaceGravityG <= 0.27 G
+Commander observations exist, but environmental-path corroboration has not been established.
 
-Not promoted:
+FieldCorroborated: NOT EARNED
 
-- CarbonDioxideRich
-- WaterRich
-- Ammonia
-- Methane
-- minimum gravity
-- pressure
-- volcanism
-- galactic region
-- variant or material relationships
+## Fumerola Extremus
 
-Commander Warehouse:
+    $Codex_Ent_Fumerolas_02
+    16,202,800 Cr
+    SpecialistReference / Partial
 
-    105 Frontier journals searched
-    zero Renibus matches
-
-FieldCorroborated:
-
-    NOT EARNED
-
-## Fumerola Aquatis
-
-Identity:
-
-    $Codex_Ent_Fumerolas_04
-    Fumerola Aquatis
-    6,284,600 Cr
-
-Confidence:
-
-    SpecialistReference
-
-Coverage:
-
-    Partial
-
-Represented path:
+Represented:
 
     non-Helium atmosphere
-    + Icy body OR Rocky ice body
-    + water volcanism
+    + Rocky body OR High metal content body
+    + silicate OR iron OR metallic OR rocky volcanism
     + SurfaceGravityG <= 0.27 G
 
-Rocky-body breadth, temperature, pressure, minimum gravity, region, material and site-local placement remain unpromoted.
+Conflicting ammonia/nitrogen volcanic wording remains explicit unpromoted evidence.
 
-Commander Warehouse:
+FieldCorroborated: NOT EARNED
 
-    105 Frontier journals searched
-    zero Aquatis matches
+## Recepta Deltahedronix
 
-FieldCorroborated:
+    $Codex_Ent_Recepta_02
+    16,202,800 Cr
+    SpecialistReference / Partial
 
-    NOT EARNED
+Represented:
 
-## Fumerola Carbosis
-
-Identity:
-
-    $Codex_Ent_Fumerolas_01
-    Fumerola Carbosis
-    6,284,600 Cr
-
-Confidence:
-
-    SpecialistReference
-
-Coverage:
-
-    Partial
-
-Represented path:
-
-    non-Helium atmosphere
-    + Icy body OR Rocky ice body
-    + carbon-dioxide OR methane volcanism
+    SulphurDioxide atmosphere
+    + Rocky body OR High metal content body
     + SurfaceGravityG <= 0.27 G
 
-Additional body/path breadth, temperature, pressure, minimum gravity, region, material and site-local placement remain unpromoted.
+Known CarbonDioxide occurrence remains an explicit game/Codex discrepancy and is not promoted into intended primary-atmosphere truth.
 
-Commander Warehouse:
-
-    105 Frontier journals searched
-    zero Carbosis matches
-
-FieldCorroborated:
-
-    NOT EARNED
-
----
-
-# Current Verification Boundary
-
-Genuine test-first batch RED:
-
-    42 / 42 focused tests failed while all three production rules were absent
-
-Focused batch GREEN:
-
-    42 / 42 passed
-
-Broad Concha / Fumerola regression:
-
-    GREEN / GIG
-
-Complete Core regression:
-
-    GREEN / GIG
-
-Authoritative Windows solution:
-
-    GREEN / WARNING-CLEAN / GIG
-
-git diff --check:
-
-    GREEN / GIG
+FieldCorroborated: NOT EARNED
 
 ---
 
@@ -220,68 +117,64 @@ CODEX-04:
 
     ACTIVE
 
-BSR-08:
-
-    BLOCKED until occurrence-coverage bias is sufficiently reduced
-
 Original Odyssey occurrence field:
 
-    81 / 90 represented
-    9 / 90 missing
+    84 / 90 represented
+    6 / 90 missing
 
-Incomplete genera:
+Genus species-count state:
 
-    Aleoida: 4 / 5 represented; 1 missing
-    Clypeus: 2 / 3 represented; 1 missing
-    Concha: 2 / 4 represented; 2 missing
-    Electricae: 0 / 2 represented; 2 missing
-    Frutexa: 6 / 7 represented; 1 missing
-    Fumerola: 3 / 4 represented; 1 missing
-    Recepta: 2 / 3 represented; 1 missing
+    Aleoida: 4 / 5 represented
+    Clypeus: 2 / 3 represented
+    Concha: 3 / 4 represented
+    Electricae: 0 / 2 represented
+    Frutexa: 6 / 7 represented
+    Fumerola: 4 / 4 species represented; occurrence Knowledge remains Partial
+    Recepta: 3 / 3 species represented; occurrence Knowledge remains Partial
 
-Remaining 9 species:
+Species-count completion does not imply Complete occurrence Knowledge.
+
+Remaining six unresolved truth-canaries:
 
 - Aleoida Spica
 - Clypeus Speculumi
 - Concha Aureolas
-- Concha Labiata
 - Electricae Pluma
 - Electricae Radialem
 - Frutexa Flabellum
-- Fumerola Extremus
-- Recepta Deltahedronix
-
-There are no ordinary non-deferred CODEX-04 candidates remaining.
-
-Every remaining missing species is an active truth-canary.
 
 ---
 
-# Active Truth Deferrals
+# Remaining Truth Deferrals
 
-1. Clypeus Speculumi - parent-star-distance semantics or threshold unresolved; do not substitute DistanceFromArrivalLS.
-2. Aleoida Spica - excluded-region breadth remains unresolved.
-3. Frutexa Flabellum - negative-region breadth remains unresolved.
-4. Electricae Pluma - qualifying stellar context remains unresolved.
-5. Electricae Radialem - nebula-proximity semantics remain unresolved.
-6. Concha Aureolas - atmosphere-source conflict remains unresolved.
-7. Concha Labiata - temperature-source conflict remains unresolved.
-8. Fumerola Extremus - volcanism-source conflict remains unresolved.
-9. Recepta Deltahedronix - game or Codex discrepancy remains unresolved.
+1. Aleoida Spica - canonical negative-region breadth remains unresolved.
+2. Clypeus Speculumi - parent-star-distance semantics and threshold remain unresolved; DistanceFromArrivalLS is not a substitute.
+3. Concha Aureolas - current specialist atmosphere evidence remains internally contradictory.
+4. Electricae Pluma - qualifying stellar-set truth and occurrence integration remain unresolved.
+5. Electricae Radialem - defended nebula-proximity semantics and a nebula Knowledge owner remain absent.
+6. Frutexa Flabellum - canonical negative-region breadth remains unresolved despite Commander field observations.
+
+---
+
+# BSR-08 State
+
+BSR-08 remains blocked pending one explicit six-canary occurrence-bias impact reassessment.
+
+The blocker does not imply that ARGUS must manufacture 90 / 90 occurrence certainty.
 
 ---
 
 # Exact Next Action
 
-Conduct one read-only CODEX-04 truth-canary resolution campaign across the nine remaining missing species.
+Perform one read-only six-canary BSR impact and capability assessment.
 
-For each canary, determine whether current evidence now supports a conservative production boundary or whether the deferral must remain.
+Classify each remaining canary as:
 
-No remaining species is production-approved by this checkpoint.
+- materially BSR-blocking;
+- resolvable by an earned narrow capability;
+- or safe to remain explicitly unknown while BSR proceeds.
 
-Do not force 90 / 90 by converting unresolved evidence into invented game truth.
-
-After the truth-canary campaign has reduced or characterized the remaining occurrence bias, reassess the BSR-08 blocker.
+Do not force 90 / 90.
 
 Brain first.
 
