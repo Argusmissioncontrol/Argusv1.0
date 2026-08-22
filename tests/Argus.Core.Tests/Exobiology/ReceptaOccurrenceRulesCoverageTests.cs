@@ -7,7 +7,7 @@ namespace Argus.Core.Tests;
 public sealed class ReceptaOccurrenceRulesCoverageTests
 {
     [Fact]
-    public void ReceptaShelf_RepresentsOnlyUmbruxAndRemainsIncomplete()
+    public void ReceptaShelf_RepresentsUmbruxAndConditivusAndRemainsIncomplete()
     {
         string[] representedNames =
             ExobiologyOccurrenceCatalogue.All
@@ -28,6 +28,7 @@ public sealed class ReceptaOccurrenceRulesCoverageTests
         Assert.Equal(
             new[]
             {
+                "Recepta Conditivus",
                 "Recepta Umbrux"
             },
             representedNames);
