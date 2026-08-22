@@ -26,51 +26,38 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest engineering checkpoint:
 
-    17c90ba
-        test: close CODEX-05 and CODEX-06 regression gate
+    19508b4
+        feat: add Biological Sweep opportunity judgement
 
 Operation CODEX BSR gate:
 
 **SATISFIED**
 
-Current occurrence field:
+BSR-08:
 
-- 84 / 90 original Odyssey species represented
-- 6 / 90 explicit truth deferrals
-- do not force 90 / 90
+**ACTIVE**
 
-CODEX-05:
+BSR-08A:
 
-- COMPLETE
-- 15 broad prediction regression tests
+**COMPLETE / PRODUCTION VERIFIED**
 
-CODEX-06:
+Comparative opportunity law:
 
-- COMPLETE
-- 7 DSS narrowing regression tests
-
-Combined focused verification:
-
-- 22 / 22 GREEN / GIG
-- broad occurrence + DSS: GREEN / GIG
-- complete Core: GREEN / GIG
-- Windows solution: GREEN / WARNING-CLEAN / GIG
+- deterministic Judgement;
+- no scalar score;
+- no calibrated probability;
+- Unknown is not zero;
+- catalogue completeness earns no preference;
+- Knowledge conflict cannot be ranked away;
+- evidence tradeoffs remain explicit.
 
 Current active engineering slice:
 
-**BSR-08 - EXOBIOLOGY OPPORTUNITY RANKING / BEST HIT**
+**BSR-08B - OPPORTUNITY CONTEXT ASSEMBLY**
 
-Status:
+Join retained Biological Sweep membership and authoritative body biology truth to existing DSS biological-opportunity Understanding, then construct the BSR-08A Judgement candidates.
 
-**ACTIVE NEXT / UNBLOCKED**
-
-Implement comparative evidence-supported biological opportunity.
-
-Do not manufacture calibrated probability.
-
-Do not reward a candidate merely because its biology has better catalogue coverage.
-
-Unknown and Partial remain legitimate.
+Do not add generic ranking infrastructure.
 
 ---
 
@@ -961,53 +948,70 @@ Read-only NavRoute awareness remains separate future work.
 
 Status:
 
-**ACTIVE NEXT / CODEX GATE SATISFIED**
+**ACTIVE / BSR-08A COMPLETE / BSR-08B NEXT**
 
 Representative language:
 
     Which one looks like the best hit?
 
-ARGUS may compare evidence-supported biological opportunity across retained Biological Sweep candidates.
+#### BSR-08A - Comparative opportunity Judgement
+
+Status:
+
+**COMPLETE / PRODUCTION VERIFIED**
+
+Production checkpoint:
+
+    19508b4 - feat: add Biological Sweep opportunity judgement
+
+Implemented as:
+
+    BiologicalSweepOpportunityJudgementResolver
+
+The resolver owns deterministic comparative Judgement.
+
+It deliberately has:
+
+- no numeric opportunity score;
+- no calibrated probability;
+- no arbitrary signal/value weighting;
+- no catalogue-completeness preference;
+- no conversion of Unknown to zero.
+
+A candidate may eliminate another candidate only when accepted comparable evidence establishes it is no worse on every comparable dimension and strictly better on at least one.
+
+Knowledge conflict cannot be ranked away.
+
+Tradeoffs and ties remain legitimate outcomes.
+
+Incomplete evidence remains explicit.
 
 The Commander remains the decision-maker.
 
-The ranking must be deterministic ARGUS-owned Judgement.
+#### BSR-08B - Opportunity context assembly
 
-It must not be owned by Expression or a generative model.
+Status:
 
-Preserve:
+**ACTIVE NEXT**
 
-    environmental possibility
-        !=
-    confirmed biological presence
+Construct Judgement candidates from existing authoritative ARGUS-owned truth.
 
-    catalogue base value
-        !=
-    calibrated expected payout
+Required inputs:
 
-    more complete specialist Knowledge
-        !=
-    better opportunity
+- retained Biological Sweep membership;
+- body identity/name;
+- biological signal count when known;
+- DSS biological-opportunity Understanding when available;
+- Knowledge conflict;
+- bounded catalogue-value range only when upstream Understanding has earned it.
 
-    best opportunity
-        !=
-    Commander must visit
+No new Memory is justified.
 
-Rules:
+No generic scoring abstraction is justified.
 
-- do not manufacture calibrated probability;
-- do not turn Unknown into zero;
-- do not reward catalogue coverage completeness;
-- preserve Partial / Unknown uncertainty;
-- preserve incomplete comparisons where evidence cannot support a unique winner;
-- use authoritative retained sweep membership and body/system truth;
-- silence or an explicitly incomplete answer remains valid when comparative Judgement is not earned.
+AutonomousJudgementContext is not the owner of this Commander-requested comparison.
 
-Operation CODEX no longer blocks this capability.
-
-Exact next action:
-
-    inspect the current Biological Sweep, occurrence-understanding and Judgement implementation boundaries before designing the smallest best-hit comparison model
+After BSR-08B, integrate the explicit Commander request and downstream Expression without moving semantic ranking out of Judgement.
 
 ### Operation CODEX - BSR-08 Occurrence Catalogue Completion
 

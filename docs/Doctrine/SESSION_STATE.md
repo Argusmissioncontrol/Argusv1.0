@@ -18,8 +18,8 @@ Branch:
 
 Latest engineering checkpoint:
 
-    17c90ba
-        test: close CODEX-05 and CODEX-06 regression gate
+    19508b4
+        feat: add Biological Sweep opportunity judgement
 
 Latest occurrence production checkpoint:
 
@@ -108,55 +108,53 @@ CODEX-07 field verification remains valid future evidence work but is not a BSR-
 
 BSR-08:
 
-    ACTIVE NEXT / CODEX GATE SATISFIED
+    ACTIVE / BSR-08A COMPLETE
 
-The catalogue-coverage blocker is removed.
+BSR-08A comparative opportunity Judgement is now implemented and verified.
 
-Reason:
+Production checkpoint:
 
-- occurrence coverage is sufficiently reconciled for comparative work;
-- unresolved species are explicit truth boundaries rather than hidden omissions;
-- Partial mismatch is not biological impossibility;
-- DSS narrowing cannot manufacture environmental eligibility;
-- incomplete specialist coverage does not produce invented bounded catalogue-value ranges.
+    19508b4
+        feat: add Biological Sweep opportunity judgement
 
-BSR-08 may now implement:
+Owned law:
 
-    Which one looks like the best hit?
+- comparison is deterministic ARGUS-owned Judgement;
+- no scalar opportunity score exists;
+- no calibrated probability is manufactured;
+- Unknown is never converted to zero;
+- catalogue completeness is not rewarded;
+- Knowledge conflict cannot be ranked away;
+- genuine evidence tradeoffs remain unresolved rather than being hidden by arbitrary weighting;
+- a complete comparison may still produce multiple leaders;
+- an incomplete comparison may expose a provisional leader without pretending certainty.
 
-Preserve:
+The comparison uses a non-dominated evidence set rather than arbitrary signal/value weights.
 
-    evidence-supported opportunity
-        !=
-    calibrated probability
+BSR-08A does not extend AutonomousJudgementContext.
 
-and:
+The Commander-requested best-hit comparison remains distinct from spontaneous autonomous-attention arbitration.
 
-    better catalogue coverage
-        !=
-    better biological opportunity
-
-Unknown and Partial must remain legitimate.
-
-Judgement owns comparative behavioural significance.
-
-Expression does not own the ranking.
-
----
+BSR-08B is next.
 
 # Exact Next Action
 
-Begin BSR-08 with a read-only implementation-entry inspection.
+Begin BSR-08B.
 
-Inspect the existing Biological Sweep candidate, occurrence-understanding and Judgement boundaries.
+Inspect and join the existing authoritative inputs needed to construct BiologicalSweepOpportunityJudgementCandidate records:
 
-Then define the smallest deterministic comparative opportunity model that can answer the best-hit question without:
+- retained Biological Sweep membership;
+- authoritative body identity and name;
+- authoritative biological signal count;
+- fresh DSS biological-opportunity Understanding where available;
+- Knowledge conflict state;
+- genuinely bounded catalogue-value range only when upstream Understanding has earned it.
 
-- manufacturing probability;
-- treating Unknown as zero;
-- rewarding catalogue completeness;
-- moving semantic ranking into Expression or a generative model;
-- changing Commander authority.
+Do not add a generic scoring framework.
+
+Do not put ranking into Expression.
+
+Do not extend autonomous attention merely because comparative Judgement now exists.
 
 Brain first.
 
