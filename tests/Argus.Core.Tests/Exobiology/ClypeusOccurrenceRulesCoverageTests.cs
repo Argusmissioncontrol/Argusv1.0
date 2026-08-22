@@ -27,7 +27,8 @@ public sealed class ClypeusOccurrenceRulesCoverageTests
         Assert.Equal(
             new[]
             {
-                "Clypeus Lacrimam"
+                "Clypeus Lacrimam",
+                "Clypeus Margaritus"
             },
             representedSpecies);
 
