@@ -122,6 +122,8 @@ public static class ExobiologyOccurrenceCatalogue
 
         .. FrutexaOccurrenceRules.All,
 
+        .. FumerolaOccurrenceRules.All,
+
         .. FungoidaOccurrenceRules.All,
 
         .. OsseusOccurrenceRules.All,
