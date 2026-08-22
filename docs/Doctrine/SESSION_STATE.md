@@ -28,20 +28,27 @@ Current working branch:
 
 Latest sealed implementation / live-acceptance checkpoint:
 
-`6cc8972c4ccf6cc94e87f214ce206efc4fc121c9`
+`d6e5241103f106abbc86a5ef98f03056e0236fb4`
 
-`feat: add shadow natural expression provider`
+`feat: enforce fail-closed natural expression gate`
 
-That implementation checkpoint was pushed and local/origin were verified welded.
+That implementation checkpoint was pushed and local/origin were verified
+welded.
+
+The preceding VOICE-00B2 foundation checkpoint is:
+
+`3bdc2cd713a79390a553ab2c273135646ccda051`
+
+`feat: add fail-closed expression eligibility`
 
 The preceding continuity checkpoint is:
 
-`19a8eb800987aeef9af181f38c1bad525788e8c5`
+`5625d24e6e42b9b451dba9a6b0855aa5fa2bf501`
 
-`docs: hand over VOICE-00A live acceptance`
+`docs: hand over VOICE-00B1 live acceptance`
 
 The documentation-only continuity commit containing this file follows the
-VOICE-00B1 implementation checkpoint.
+VOICE-00B2D implementation checkpoint.
 
 Its final Git hash cannot truthfully be embedded inside itself.
 
@@ -49,7 +56,7 @@ At resume verify:
 
     git status --short
     git branch --show-current
-    git log -5 --oneline --decorate
+    git log -6 --oneline --decorate
 
 Expected repository condition after continuity is sealed:
 
@@ -81,20 +88,34 @@ Do not use:
 
 `git add .`
 
-Stage explicit reviewed files only.
+Stage explicitly reviewed files only.
 
 ---
 
 # Current Development Direction
 
-The current active engineering arc remains:
+The current engineering arc remains:
 
 **VOICE-00 - Live Conversation Harness**
 
-VOICE-00 exists to deepen the real crew-member interaction while preserving the
-existing ARGUS brain.
+VOICE-00A established real local Commander speech input.
 
-The governing flow remains:
+VOICE-00B established a bounded local-model Expression seam and then tested
+whether post-hoc generative rewriting of finished authoritative Communication
+could safely improve the Commander experience.
+
+VOICE-00B2 evidence did not earn that Commander-facing rendering path.
+
+The active direction now moves from output paraphrasing back toward the earlier
+cognitive responsibility:
+
+**Understanding.**
+
+The next bounded slice is:
+
+**VOICE-00C - Bounded Commander-Language Understanding**
+
+This is consistent with the established ARGUS flow:
 
     Commander input
         ->
@@ -106,11 +127,13 @@ The governing flow remains:
         ->
     authoritative semantic Communication
         ->
-    replaceable natural Expression machinery
+    Expression
         ->
     Presentation / Voice
 
-Voice is not a second assistant.
+Voice remains an interface to the existing brain.
+
+It is not a second assistant.
 
 Brain first.
 
@@ -120,16 +143,16 @@ Model last.
 
 # Current Continuity Constraints
 
-VOICE-00B1 did not change ARGUS's enduring natural-language, Warehouse-first,
-Gain Test, truth, authority or Brain-first laws.
+The enduring natural-language, Warehouse-first, Gain Test, truth, authority and
+Brain-first laws remain owned by the canonical continuity package and specialist
+documents.
 
-Those principles remain governed by the canonical continuity package and
-specialist documents that already own them.
+This volatile document records their relevance to the current checkpoint.
 
-This volatile session document records their relevance to the current
-checkpoint; it does not become a second canonical owner of those principles.
+It does not become a second canonical owner.
 
 ---
+
 # VOICE-00A - Local Commander Speech Input
 
 Status:
@@ -150,7 +173,7 @@ Key implementation checkpoints:
 
 `feat: wire local speech input into commander cognition`
 
-Current proven input flow:
+Proven input flow:
 
     microphone
         ->
@@ -167,14 +190,6 @@ Current proven input flow:
     CognitivePipeline
         ->
     deterministic ARGUS Communication
-
-Current accepted STT baseline:
-
-    Whisper.net 1.9.1
-    base.en
-    CPU
-    6 threads
-    16 kHz / 16-bit / mono
 
 Accepted release-to-transcript benchmark:
 
@@ -202,44 +217,239 @@ Implementation checkpoint:
 
 `feat: add shadow natural expression provider`
 
-VOICE-00B1 established the smallest currently earned provider-neutral local-model
-boundary downstream of authoritative Cognition.
-
-Current implementation:
-
-- `src/Argus.MissionControl/LanguageModel/INaturalExpressionProvider.cs`;
-- `src/Argus.MissionControl/LanguageModel/OllamaNaturalExpressionProvider.cs`;
-- `src/Argus.MissionControl/Views/MainWindow.NaturalExpression.cs`;
-- minimal orchestration wiring in
-  `src/Argus.MissionControl/Views/MainWindow.xaml.cs`.
-
-The provider boundary is intentionally:
+Implemented provider boundary:
 
 `INaturalExpressionProvider`
 
-not a general-purpose:
-
-`ILanguageModel`
-
-Reason:
-
-the capability currently earned is natural rendering of an already-established
-ARGUS Communication.
-
-ARGUS has not earned a generic language-model subsystem available to every
-responsibility.
-
-The initial adapter uses:
+Current adapter:
 
     Ollama
+        ->
     qwen3:8b
+        ->
     think: false
 
-Ollama assumptions remain outside ARGUS Core Cognition.
+VOICE-00B1 proved:
+
+- authoritative deterministic Communication reaches the Commander first;
+- a copy can be observed asynchronously by downstream model machinery;
+- model failure is contained;
+- model output does not own State, Knowledge, Memory, Judgement, authority or
+  the semantic answer.
+
+The B1 candidate remained diagnostic only.
+
+B1 model-available live acceptance passed.
+
+B1 model-unavailable failure containment passed.
+
+The integrated B1 shadow latency observed on the BSR-08 answer was:
+
+    4.319 s
+
+That latency was never accepted as a synchronous Commander-facing wait.
 
 ---
 
-# VOICE-00B1 Authoritative Flow
+# VOICE-00B2 - Fail-Closed Natural Expression Gate
+
+Status:
+
+**COMPLETED AS SAFETY / RESEARCH GATE**
+**LIVE ACCEPTED**
+**COMMANDER-FACING GENERATIVE RENDERING NOT EARNED**
+
+VOICE-00B2 deliberately did not route Qwen output to the Commander.
+
+It tested whether the existing downstream model seam could earn that authority.
+
+It did not.
+
+## B2A - Core-Owned Eligibility
+
+Checkpoint:
+
+`3bdc2cd713a79390a553ab2c273135646ccda051`
+
+`feat: add fail-closed expression eligibility`
+
+Core now exposes:
+
+`CommunicationExpressionEligibility`
+
+with:
+
+    DeterministicOnly = 0
+
+    CandidateForNaturalVariation = 1
+
+Existing and unclassified Communication fails closed to:
+
+`DeterministicOnly`
+
+No current production Cognition path opts into:
+
+`CandidateForNaturalVariation`
+
+Eligibility is an ARGUS-owned semantic constraint.
+
+It does not select a model.
+
+It does not validate a candidate.
+
+It does not make model text authoritative.
+
+---
+
+## B2 Semantic-Preservation Reconnaissance
+
+Representative deterministic Communication was tested across:
+
+- urgent safety;
+- compound safety;
+- factual progress;
+- bounded refusal;
+- Memory confirmation;
+- provisional ranking with incomplete evidence;
+- ties;
+- tradeoffs;
+- Knowledge conflict;
+- caution.
+
+Observed drift included:
+
+    "One sample remaining."
+        ->
+    "One sample is still available."
+
+The rewritten sentence changed progress meaning into availability meaning.
+
+Observed Memory-action drift included:
+
+    "I've pinned Selected Body."
+        ->
+    "I have locked onto the Selected Body."
+
+That wording suggested an in-game target/lock consequence ARGUS had not
+performed.
+
+Observed BSR wording changed:
+
+    known
+        ->
+    confirmed
+
+which strengthened certainty.
+
+Mechanical digit and exact-anchor checks therefore do not prove semantic
+equivalence.
+
+They can accept harmful meaning drift and reject harmless surface variation.
+
+The model also did not reliably self-select `[FALLBACK]` when meaning was at
+risk.
+
+A fluent candidate is not a preservation proof.
+
+---
+
+## B2B - Biological Survey Naturalisation Probe
+
+The first low-risk candidate family was autonomous Biological Survey closing
+commentary.
+
+Established meanings:
+
+`BiologicalSurveyOnlyNoteworthyHit`
+
+and:
+
+`BiologicalSurveyMultipleNoteworthyBodies`
+
+The structured `AutonomousAttentionReason` survives to deterministic
+`AutonomousJudgementExpression`.
+
+No prose parsing is required to know the established meaning.
+
+Qwen nevertheless produced wording including:
+
+    biological peak
+
+and:
+
+    widespread biological presence
+
+The latter broadened the established meaning toward spatial/distribution
+breadth not established by ARGUS Cognition.
+
+The deterministic originals were already faster, clearer and safer.
+
+Result:
+
+**FREE-FORM BIOLOGICAL SURVEY NATURALISATION REJECTED**
+
+Reason:
+
+semantic preservation failed and the Gain Test failed.
+
+---
+
+## B2C - Protected-Span Probe
+
+The established BSR-08 best-hit answer was tested with eight verbatim protected
+semantic spans.
+
+All five final probe runs mechanically preserved the protected spans.
+
+The resulting candidates essentially reproduced the authoritative sentence,
+including the protected-span markers, with no meaningful expressive gain.
+
+Observed latency was approximately:
+
+    1.5 - 1.7 s
+
+Result:
+
+**PROTECTED-SPAN POST-HOC REWRITING REJECTED**
+
+Reason:
+
+the protection consumed so much of the sentence that generative rewriting
+provided no meaningful Commander-facing benefit.
+
+The combined B2 evidence is:
+
+    protection too loose
+        ->
+    natural variation
+        ->
+    semantic drift
+
+    protection sufficiently tight
+        ->
+    semantic safety improves
+        ->
+    expressive gain collapses
+
+Do not respond by inventing:
+
+- a universal semantic-equivalence framework;
+- a second LLM judging the first LLM;
+- increasingly elaborate prompt-only safety;
+- prose parsing that tries to reconstruct ARGUS Cognition after Expression.
+
+---
+
+## B2D - Eligibility Enforcement
+
+Checkpoint:
+
+`d6e5241103f106abbc86a5ef98f03056e0236fb4`
+
+`feat: enforce fail-closed natural expression gate`
+
+Mission Control now enforces Core-owned Expression eligibility before provider
+acquisition.
 
 Current Commander-request flow:
 
@@ -249,220 +459,98 @@ Current Commander-request flow:
         ->
     authoritative deterministic CognitivePipelineResult.Communication
         ->
-    Commander receives deterministic Communication immediately
+    Commander receives deterministic Communication
         ->
-    COPY of that Communication
+    inspect Core-owned ExpressionEligibility
+
+For:
+
+`DeterministicOnly`
+
+the flow is:
+
+    COGN diagnostic
         ->
-    INaturalExpressionProvider
+    MODEL skipped diagnostic
         ->
-    Qwen candidate wording
-        ->
-    MODEL diagnostic only
+    return
 
-The model candidate is NOT passed to:
+The language-model provider is not acquired or invoked.
 
-- Commander conversation output;
-- `ISpeechOutput`;
-- Cognition;
-- State;
-- Knowledge;
-- Memory.
+For:
 
-Null `CognitivePipelineResult.Communication` remains legitimate silence.
+`CandidateForNaturalVariation`
 
-Shadow Expression is not invoked for silence.
+the existing provider path remains available for a future deliberately earned
+case.
 
-The model receives no raw Commander request from which it could independently
-determine the answer.
+Current production opt-ins:
+
+**ZERO**
 
 ---
 
-# VOICE-00B1 Diagnostics
+# VOICE-00B2 Live Acceptance
 
-Truth and model wording are paired using a monotonically increasing sequence
-number.
+B2D was live tested with Ollama deliberately unavailable.
 
-Current diagnostic shape:
+The established BSR-08 best-hit request still produced the authoritative
+deterministic answer.
 
-    COGN  > #N | <authoritative deterministic Communication>
+Observed diagnostics included:
 
-    MODEL > #N | <latency> | <candidate wording or contained failure>
+    COGN #1
+        Expression=DeterministicOnly
+        authoritative BSR-08 Communication
 
-This prevents asynchronous model responses from being mistaken for another
-Cognition result.
+    MODEL #1
+        skipped
+        Expression=DeterministicOnly
+        deterministic Communication preserved
 
-Mission Control remains orchestration / diagnostic presentation.
+There was no:
 
-It does not become Cognition.
+- connection-refused provider failure;
+- model timeout;
+- generated candidate;
+- model latency wait.
 
----
+This proves:
 
-# VOICE-00B1 Reconnaissance Evidence
-
-Disposable Ollama shadow probes established:
-
-Short operational communication:
-
-    wall clock:
-        0.269 s
-
-    generation:
-        63.8 tokens/sec
-
-Fact-dense BSR-08 communication:
-
-    wall clock:
-        1.456 s
-
-    generation:
-        55.5 tokens/sec
-
-The fact-dense disposable probe also exposed an important validation lesson.
-
-Qwen changed literal:
-
-    5
-
-to:
-
-    five
-
-while preserving the apparent meaning.
-
-Therefore:
-
-**literal numeric-token equality is not a general semantic-equivalence test.**
-
-Do not build a naive lexical validator and pretend it proves semantic
-preservation.
-
-The prompt was subsequently tightened to preserve digit sequences verbatim.
-
----
-
-# VOICE-00B1 Integrated Live Acceptance
-
-Normal model-available path:
-
-Authoritative Cognition:
-
-    Praea Euq UC-J b0 A 1 looks like the strongest hit on the evidence I have
-    with 5 known biological signals, but the value side of the comparison is
-    still incomplete. Praea Euq BD-J b0 1 does have a higher-value known
-    species possibility than the leader among the catalogue matches I
-    currently know, but that partial evidence does not overturn the
-    comparison.
-
-Observed model candidate:
-
-    Praea Euq UC-J b0 A 1 appears to be the strongest candidate based on the
-    evidence I have, with 5 known biological signals. However, the value-based
-    comparison remains incomplete. Praea Euq BD-J b0 1 does present a
-    higher-value known species possibility compared to the leading catalogue
-    match I currently know, but this partial evidence does not override the
-    existing comparison.
-
-Integrated shadow latency:
-
-    4.319 s
-
-Observed candidate preserved in this test:
-
-- exact system identities;
-- literal `5`;
-- incomplete-value caveat;
-- higher-value possibility as possibility;
-- original best-hit ranking;
-- non-overturning partial evidence.
-
-No model text reached the Commander.
-
-This was accepted as the VOICE-00B1 success-path live test.
-
----
-
-# VOICE-00B1 Failure Containment Acceptance
-
-Ollama was deliberately stopped.
-
-The same established BSR-08 Commander request was submitted.
-
-Cognition still produced the authoritative deterministic Communication.
-
-Observed model diagnostic:
-
-    #1 | 2.124s | shadow provider failed:
-    No connection could be made because the target machine actively refused it
-    (127.0.0.1:11434)
-    | deterministic Communication preserved.
-
-Therefore live failure containment is proven:
-
-    model available
+    DeterministicOnly
         ->
-    candidate shadow wording
-        ->
-    ARGUS truth unchanged
+    provider not consulted
 
-    model unavailable
-        ->
-    provider failure contained
-        ->
-    deterministic ARGUS Communication survives
-
-Model availability is not ARGUS availability.
+The model is now bypassed by policy, not merely failure-contained afterward.
 
 ---
 
-# Current Local Model Baseline
+# Current Expression Conclusion
 
-Current local runner:
+Generic post-hoc rewriting of finished authoritative ARGUS prose has NOT earned
+Commander-facing use.
 
-**Ollama**
+This is not a claim that generative Expression is impossible forever.
 
-Current model:
+It means the currently tested architecture:
 
-**Qwen3 8B**
+    finished authoritative sentence
+        ->
+    general-purpose model
+        ->
+    rewritten sentence
 
-Hardware baseline:
+does not provide sufficient gain while preserving ARGUS-owned meaning.
 
-- Ryzen 7 5800X3D;
-- approximately 32 GB RAM;
-- RTX 3060 12 GB.
+Future model-assisted Expression should only be reconsidered when a concrete
+communication family exposes richer ARGUS-owned meaning and a bounded acceptance
+contract provides clear Commander-facing gain.
 
-Earlier coexistence testing with Elite + ARGUS showed no perceptible gameplay
-impact reported by the Commander.
+Do not continue prompt tuning merely to force an opt-in.
 
-Qwen3 8B remains the accepted balanced development baseline.
+Qwen3 8B / Ollama remain useful development/research machinery.
 
-Do not model-shop upward without demonstrated Commander-facing gain.
-
-The integrated 4.319-second shadow result is acceptable for observation.
-
-It is NOT evidence that Commander-facing natural rendering should simply block
-the response for approximately four seconds.
-
-Latency remains part of the next design gate.
-
----
-
-# What VOICE-00B1 Does NOT Prove
-
-VOICE-00B1 does not prove:
-
-- general semantic equivalence between arbitrary model wording and ARGUS truth;
-- safe Commander-facing model rendering;
-- broad natural Commander-language interpretation;
-- model-owned conversation;
-- model-owned memory;
-- model-owned personality;
-- a generic model API for Cognition;
-- final natural TTS;
-- final ARGUS vocal identity.
-
-A fluent candidate is not automatically a safe candidate.
-
-The current Commander-facing answer remains deterministic.
+They do not currently participate in production deterministic Communications.
 
 ---
 
@@ -478,15 +566,11 @@ Existing development provider:
 
 Do not create a duplicate `ITextToSpeech` merely for symmetry.
 
-VOICE-00B1 does not change TTS ownership.
-
-Autonomous established communication may already use Development Voice.
-
-Commander-request natural-model wording is not yet routed to speech.
-
 TTS remains Presentation machinery.
 
 It does not own Communication.
+
+VOICE-00B2 does not establish final natural TTS or final ARGUS vocal identity.
 
 ---
 
@@ -495,8 +579,8 @@ It does not own Communication.
 The following are not current completed ARGUS capability:
 
 - Commander-facing model-rendered responses;
-- a proven semantic-preservation acceptance gate;
-- broad model-assisted Commander-language Understanding;
+- a general semantic-preservation validator;
+- broad natural Commander-language Understanding;
 - global keyboard/controller PTT;
 - wake word;
 - always-listening mode;
@@ -509,90 +593,53 @@ The following are not current completed ARGUS capability:
 - NavRoute integration;
 - automatic Galaxy Map control.
 
-Do not report shadow model output as Commander-facing natural Expression.
-
 ---
 
 # Exact Next Engineering Action
 
 Continue with:
 
-**VOICE-00B2 - Commander-Facing Natural Expression Gate**
+**VOICE-00C - Bounded Commander-Language Understanding**
 
 Status:
 
-**RECONNAISSANCE / EVIDENCE NEXT — NO COMMANDER-FACING MODEL AUTHORITY YET**
+**RECONNAISSANCE NEXT / NO NEW MODEL AUTHORITY**
 
-Do not begin by routing MODEL output to the Commander.
+Commander gain being pursued:
 
-First use the proven shadow seam to characterize semantic-preservation behaviour
-across representative existing deterministic ARGUS communications.
+The Commander should be able to express an already-supported ARGUS semantic
+request in more natural language without turning phrasing flexibility into
+factual flexibility.
 
-The initial evidence set should include, where existing deterministic capability
-provides them:
+Do NOT begin by routing raw Commander language to Qwen for an answer.
 
-- exact names / identities;
-- numeric facts;
-- uncertainty and incomplete evidence;
-- ties and genuine tradeoffs;
-- refusals / bounded inability;
-- clarification wording;
-- safety / concise high-priority communication;
-- ordinary informational answers;
-- legitimate silence.
+First perform read-only repository reconnaissance of the current Commander
+language / semantic interpretation seams and their regression tests.
 
-Determine:
+Establish:
 
-1. what failure modes Qwen actually produces;
-2. which preservation requirements can be checked deterministically;
-3. whether structured semantic constraints are genuinely required;
-4. what the smallest acceptance / fallback contract is;
-5. what latency behaviour is acceptable for Commander-facing rendering.
+1. which current interpreters own Commander-request meaning;
+2. which semantic capabilities rely on narrow phrase recognition;
+3. which accepted phrase variants already exist;
+4. where ambiguity currently fails closed or clarifies;
+5. which ONE existing semantic request family has the strongest Commander-facing
+   gain from broader natural phrasing;
+6. whether deterministic interpretation can broaden that family cleanly before
+   any model assistance is considered.
 
-Do not invent a universal semantic-equivalence framework merely because one
-sounds architecturally attractive.
+The target conceptual flow remains:
 
-Apply the Gain Test.
-
-Before adding new commodity provider plumbing:
-
-    SEARCH THE WAREHOUSE
-
-But do not import foreign cognition to solve an ARGUS semantic problem.
-
-The next implementation decision should be earned from the shadow evidence.
-
-Until then:
-
-    COGNITION
+    natural Commander wording
         ->
-    Commander-facing deterministic Communication
-
-and separately:
-
-    COGNITION
-        ->
-    MODEL shadow candidate
-
----
-
-# Input Language Flexibility
-
-Input-language flexibility remains a separate future Understanding capability.
-
-Long-term desired conceptual flow:
-
-    natural Commander language
-        ->
-    bounded semantic candidate(s)
+    bounded semantic candidate
         ->
     ARGUS-owned factual / contextual resolution
         ->
     deterministic semantic consequence
 
-A model may eventually assist:
+A future specialised model may assist:
 
-    What does the Commander probably mean?
+    What bounded meaning did the Commander probably express?
 
 It must not independently answer:
 
@@ -600,12 +647,11 @@ It must not independently answer:
     Which target is authoritative?
     What authority exists?
     What consequential action should occur?
+    What ARGUS should finally say?
 
-A competent clarification is successful cognition.
+Ambiguous consequential meaning must clarify or fail closed.
 
-It is not a parser failure.
-
-Do not combine this input-language work into VOICE-00B2.
+Flexible language does not mean flexible truth.
 
 ---
 
@@ -629,9 +675,9 @@ Possible later work includes:
 - VAD;
 - interruption;
 - improved speech lifecycle;
-- streaming model Expression;
-- improved / streaming TTS;
-- Eye Listening / Speaking lifecycle integration.
+- final natural TTS;
+- Eye Listening / Speaking lifecycle integration;
+- reconsidered generative Expression if richer semantic handoff later earns it.
 
 Each must pass the Gain Test.
 
@@ -662,8 +708,10 @@ input or fly the ship.
 
 # Verification Boundary
 
-At the sealed VOICE-00B1 implementation checkpoint:
+At the sealed VOICE-00B2D implementation checkpoint:
 
+- implementation HEAD:
+  `d6e5241103f106abbc86a5ef98f03056e0236fb4`;
 - complete Windows solution: GREEN / GIG;
 - complete Core regression: GREEN / GIG;
 - `git diff --check`: CLEAN;
@@ -671,8 +719,10 @@ At the sealed VOICE-00B1 implementation checkpoint:
 - tracked tree: CLEAN;
 - staged tree: CLEAN;
 - exactly four intentional Commander evidence files: UNTRACKED;
-- VOICE-00B1 model-available live path: PASSED;
-- VOICE-00B1 model-unavailable containment path: PASSED.
+- production natural-variation opt-ins: ZERO;
+- Commander-facing model output: NONE;
+- B2D Ollama-off live acceptance: PASSED;
+- `DeterministicOnly` provider bypass: LIVE PROVEN.
 
 The continuity reconciliation following that checkpoint must rerun build/test
 before it is sealed.
@@ -683,37 +733,40 @@ before it is sealed.
 
 PowerShell glue failures are not ARGUS production failures.
 
-Preserve these known rules:
+Preserve these rules:
 
-1. If `.Count` matters after a pipeline, materialize the ENTIRE pipeline:
+1. If `.Count` matters after a pipeline, materialize the ENTIRE pipeline.
 
-       $items = @(
-           command |
-               Where-Object { ... }
-       )
+2. Do not mistake a symbol mentioned in a comment for an actual production
+   assignment.
 
-2. Avoid variable/colon interpolation such as:
+3. Do not use multiline string matching without accounting for file newline
+   style.
 
-       "$relative:$value"
+4. Do not use an old diagnostic phrase as proof that a new control-flow gate
+   exists.
 
-   Use explicit formatting or `${relative}`.
+5. When a mutation depends on an exact code seam, inspect that seam directly
+   before replacement.
 
-3. Do not rerun a mutation script after a late failure without first inspecting
-   current repository state.
+6. Do not rerun a mutation script after a late failure without first inspecting
+   repository state.
 
-4. Preserve file encoding and newline style.
+7. Preserve file encoding and newline style.
 
-5. Run:
+8. Run:
 
        git diff --check
 
    before accepting a checkpoint.
 
-6. Never use:
+9. Never use:
 
        git add .
 
    for ARGUS continuity or capability work.
+
+Moses is not an architectural dependency.
 
 ---
 
@@ -733,6 +786,10 @@ Preserve:
         !=
     model wording
 
+    Expression eligibility
+        !=
+    semantic validation
+
     model wording
         !=
     game truth
@@ -743,7 +800,11 @@ Preserve:
 
     model fluency
         !=
-    semantic validation
+    semantic preservation
+
+    protected tokens
+        !=
+    protected meaning
 
     Voice
         !=
@@ -787,18 +848,27 @@ Read:
 
 Then inspect repository truth.
 
-Do not reconstruct current state from old chat history.
+Do not reconstruct current state from chat archaeology.
 
 Do not silently reconcile conflicts.
 
 The next coding task is NOT:
 
-`make Qwen's answer visible`
+`make Qwen speak for ARGUS`
+
+and it is NOT:
+
+`build a smarter paraphrase validator`
 
 It is:
 
-**earn the semantic-preservation and latency gate that would make
-Commander-facing natural Expression trustworthy.**
+**reconnoitre the existing Commander-language Understanding seams and earn one
+bounded natural-language interpretation improvement.**
 
-Until that gate is proven, deterministic ARGUS Communication remains the
-Commander-facing answer.
+Start with repository evidence and existing tests.
+
+Do not select the first semantic family by assumption.
+
+No new model authority is implied.
+
+Deterministic ARGUS-owned semantic consequences remain mandatory.

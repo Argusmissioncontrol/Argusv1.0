@@ -26,9 +26,9 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest sealed implementation / live capability checkpoint:
 
-`6cc8972c4ccf6cc94e87f214ce206efc4fc121c9`
+`d6e5241103f106abbc86a5ef98f03056e0236fb4`
 
-`feat: add shadow natural expression provider`
+`feat: enforce fail-closed natural expression gate`
 
 Current working branch:
 
@@ -93,18 +93,13 @@ Implementation checkpoint:
 
 `feat: add shadow natural expression provider`
 
-Commander gain:
-
-ARGUS now has a real local-model Expression seam that can be observed without
-giving the model authority over what the Commander receives.
-
 Implemented boundary:
 
     authoritative CognitivePipelineResult.Communication
         ->
     deterministic Commander-facing response
         +
-    shadow INaturalExpressionProvider copy
+    optional downstream INaturalExpressionProvider observation
 
 Provider implementation:
 
@@ -114,157 +109,274 @@ Provider implementation:
         ->
     think: false
 
-Current production files:
+B1 proved the provider can be downstream and failure-contained.
 
-- `src/Argus.MissionControl/LanguageModel/INaturalExpressionProvider.cs`;
-- `src/Argus.MissionControl/LanguageModel/OllamaNaturalExpressionProvider.cs`;
-- `src/Argus.MissionControl/Views/MainWindow.NaturalExpression.cs`;
-- minimal `MainWindow.xaml.cs` orchestration wiring.
+The model candidate did not become Commander-facing.
 
-The boundary is deliberately narrow.
-
-Do not casually widen it into a generic `ILanguageModel`.
-
-The model does not receive:
-
-- authoritative State;
-- Knowledge;
-- Memory;
-- Judgement;
-- authority;
-- raw Elite telemetry;
-- the raw Commander request from which it could independently decide the answer.
-
-Current diagnostics pair:
-
-    COGN  > #N | authoritative deterministic Communication
-
-    MODEL > #N | latency | candidate wording / contained failure
-
-The model candidate remains diagnostic only.
-
-It is not presented or spoken to the Commander.
-
-### B1 live success evidence
-
-Established BSR-08 Communication remained Commander-facing.
-
-Qwen shadow candidate preserved in the accepted run:
-
-- exact system identities;
-- literal `5`;
-- incomplete-value caveat;
-- higher-value possibility as possibility;
-- original ranking;
-- non-overturning partial evidence.
-
-Integrated shadow latency:
+B1 integrated shadow latency on the established BSR-08 answer was:
 
     4.319 s
 
-### B1 failure-containment evidence
+Model unavailability did not erase or alter authoritative Communication.
 
-With Ollama deliberately offline:
+---
 
-    COGN
-        ->
-    correct deterministic Communication
+## VOICE-00B2 - Fail-Closed Natural Expression Gate
 
-    MODEL
+Status:
+
+**COMPLETED AS SAFETY / RESEARCH GATE**
+**LIVE ACCEPTED**
+**COMMANDER-FACING GENERATIVE RENDERING NOT EARNED**
+
+Commander gain actually delivered:
+
+ARGUS now has an explicit Core-owned rule that prevents unearned
+Communications from reaching the language-model provider at all.
+
+### B2A - Fail-closed eligibility
+
+Checkpoint:
+
+`3bdc2cd713a79390a553ab2c273135646ccda051`
+
+`feat: add fail-closed expression eligibility`
+
+Core contract:
+
+    DeterministicOnly = 0
+
+    CandidateForNaturalVariation = 1
+
+Existing and unclassified Communication defaults:
+
+`DeterministicOnly`
+
+Current production natural-variation opt-ins:
+
+**ZERO**
+
+### B2 semantic reconnaissance
+
+Representative Communication testing exposed semantic drift that mechanical
+token checks cannot safely detect.
+
+Examples included:
+
+    One sample remaining.
         ->
-    connection refused after 2.124 s
+    One sample is still available.
+
+and:
+
+    I've pinned Selected Body.
         ->
-    deterministic Communication preserved
+    I have locked onto the Selected Body.
+
+The first changes progress meaning.
+
+The second implies an in-game targeting consequence that ARGUS did not perform.
+
+BSR evidence also showed certainty strengthening:
+
+    known
+        ->
+    confirmed
 
 Therefore:
+
+- literal digits are not a semantic validator;
+- exact anchors are not a semantic validator;
+- fluent paraphrase is not proof of semantic preservation;
+- model self-fallback is not a trustworthy acceptance gate.
+
+### B2B - Biological Survey candidate
+
+The structured Biological Survey closing meanings were tested as a low-risk
+naturalisation candidate.
+
+Observed wording included:
+
+    biological peak
+
+and:
+
+    widespread biological presence
+
+The latter broadened the established meaning beyond ARGUS Cognition.
+
+The deterministic originals were already clearer, faster and safer.
+
+Result:
+
+**REJECTED BY SEMANTIC PRESERVATION + GAIN TEST**
+
+### B2C - Protected-span candidate
+
+The BSR-08 best-hit Communication was tested with eight exact protected semantic
+spans.
+
+Five final runs preserved all spans mechanically.
+
+The candidates essentially reproduced the authoritative sentence with no
+meaningful expressive gain.
+
+Observed latency:
+
+    approximately 1.5 - 1.7 s
+
+Result:
+
+**REJECTED BY GAIN TEST**
+
+Current evidence brackets the post-hoc prose problem:
+
+    loose rewriting
+        ->
+    expressive variation
+        ->
+    semantic drift
+
+    strict protection
+        ->
+    stronger mechanical preservation
+        ->
+    little or no expressive gain
+
+Do not answer this result by building a universal semantic-equivalence
+framework or a second model that judges the first model.
+
+### B2D - Provider bypass enforcement
+
+Checkpoint:
+
+`d6e5241103f106abbc86a5ef98f03056e0236fb4`
+
+`feat: enforce fail-closed natural expression gate`
+
+Current behaviour:
+
+    DeterministicOnly
+        ->
+    COGN diagnostic
+        ->
+    MODEL skipped
+        ->
+    provider not acquired
+        ->
+    provider not invoked
+
+Live acceptance passed with Ollama deliberately unavailable.
+
+The established BSR-08 deterministic answer remained correct.
+
+No provider connection failure occurred because no provider call was attempted.
+
+Preserve:
+
+    eligibility
+        !=
+    validation
 
     model availability
         !=
     ARGUS availability
 
-### B1 validation lesson
+    finished authoritative prose
+        !=
+    ideal generative-model input contract
 
-A disposable pre-integration probe changed:
+### Reconsideration condition
 
-    5
+Do not continue post-hoc prompt tuning as active engineering work.
 
-to:
+Reconsider Commander-facing generative Expression only when a concrete
+communication family provides:
 
-    five
+- richer ARGUS-owned structured meaning before final prose;
+- a bounded deterministic preservation contract;
+- clear Commander-facing expressive gain;
+- acceptable latency;
+- unconditional deterministic fallback.
 
-without obviously changing meaning.
+Until then:
 
-Therefore literal token preservation alone is not semantic validation.
-
-Do not claim a lexical equality check proves semantic equivalence.
+**Commander-facing deterministic Communication remains the accepted product
+path.**
 
 ---
 
-## VOICE-00B2 - Commander-Facing Natural Expression Gate
+## VOICE-00C - Bounded Commander-Language Understanding
 
 Status:
 
-**RECONNAISSANCE NEXT / MODEL OUTPUT NOT COMMANDER-FACING**
+**RECONNAISSANCE NEXT / UNDERSTANDING FIRST**
 
-Commander gain if earned:
+Commander gain:
 
-ARGUS may speak more naturally while retaining deterministic ownership of truth,
-Judgement, authority and semantic meaning.
+The Commander should be able to express an already-supported semantic request
+in varied natural language without requiring memorised fixture wording.
 
-The next action is evidence gathering, not routing Qwen output to Presentation.
+This is an Understanding capability.
 
-Use the proven shadow seam across representative established deterministic
-communications.
+It is not permission for a model to answer the Commander directly.
 
-Characterize at minimum:
+Accepted first action:
 
-- exact identities;
-- numeric facts;
-- uncertainty / incomplete evidence;
-- ties / tradeoffs;
-- bounded inability / refusal;
-- clarification;
-- safety-oriented concise communication;
-- ordinary factual answers;
-- legitimate silence.
+Perform read-only repository reconnaissance of the existing Commander request /
+intent interpretation seams and their tests.
 
-Determine from evidence:
+Determine:
 
-- actual model drift modes;
-- deterministic preservation checks that are worth keeping;
-- whether richer structured semantic constraints are earned;
-- the smallest safe fallback / acceptance contract;
-- acceptable Commander-facing latency.
-
-Do not build a universal semantic-equivalence framework by assumption.
-
-Do not route raw Commander language to Qwen as an answer generator.
-
-Do not broaden Commander-language Understanding in this slice.
+1. which interpreters currently own request meaning;
+2. which supported capabilities depend on narrow phrase matching;
+3. what semantic variants are already accepted;
+4. where ambiguity currently clarifies or fails closed;
+5. which ONE existing semantic family provides the strongest practical gain
+   from broader natural wording;
+6. whether that first family can be broadened deterministically before any model
+   assistance is considered.
 
 Preserve:
 
-    ARGUS-owned semantic answer
+    natural Commander wording
         ->
-    optional natural rendering
-
-Never:
-
-    general-purpose model
+    bounded semantic candidate
         ->
-    independently decides Elite truth
+    ARGUS-owned factual / contextual resolution
         ->
-    presented as ARGUS
+    deterministic semantic consequence
 
-Warehouse-first still applies to commodity provider plumbing.
+A future specialised model may propose bounded meaning candidates when earned.
 
-Do not import foreign cognition to solve ARGUS semantic ownership.
+It must not independently determine:
+
+- Elite truth;
+- target identity;
+- Memory truth;
+- Judgement;
+- authority;
+- consequential action;
+- ARGUS's final semantic answer.
+
+Ambiguity is allowed to produce clarification.
+
+Flexible language does not mean flexible truth.
+
+Do not combine this work with:
+
+- final TTS;
+- wake word;
+- VAD;
+- barge-in;
+- model-owned conversation;
+- generic assistant behaviour.
 
 ---
 
 ## VOICE-00 Later Work
 
-Not automatically part of VOICE-00B2:
+Not automatically part of VOICE-00C:
 
 - global/controller PTT;
 - VAD;
@@ -273,13 +385,13 @@ Not automatically part of VOICE-00B2:
 - interruption / barge-in;
 - final natural TTS;
 - final vocal identity;
-- broad bounded Commander-language model assistance;
+- broader bounded Commander-language model assistance;
+- reconsidered generative Expression;
 - model-owned conversation memory.
 
 Each must earn implementation through Commander-facing gain.
 
 ---
-
 ## BSR-09 - Dense Exploration Route Strategy
 
 Status:
