@@ -3,35 +3,34 @@ using Xunit;
 
 namespace Argus.Core.Tests;
 
-
 public sealed class FumerolaOccurrenceRulesCoverageTests
 {
     [Fact]
-    public void FumerolaShelf_RepresentsOnlyNitrisAndRemainsIncomplete()
+    public void FumerolaShelf_HasExpectedRepresentedSpeciesAndRemainsIncomplete()
     {
-        string[] representedNames =
+        string[] representedSpecies =
             ExobiologyOccurrenceCatalogue.All
                 .Where(
                     rule =>
                         rule.Genus ==
-                        ExobiologyGenus.Fumerola)
+                            ExobiologyGenus.Fumerola)
                 .Select(
                     rule =>
                         rule.SpeciesName)
                 .OrderBy(
-                    speciesName =>
-                        speciesName,
+                    name =>
+                        name,
                     StringComparer.Ordinal)
                 .ToArray();
-
 
         Assert.Equal(
             new[]
             {
+                "Fumerola Aquatis",
+                "Fumerola Carbosis",
                 "Fumerola Nitris"
             },
-            representedNames);
-
+            representedSpecies);
 
         Assert.False(
             ExobiologyOccurrenceCatalogue.IsGenusCoverageComplete(
