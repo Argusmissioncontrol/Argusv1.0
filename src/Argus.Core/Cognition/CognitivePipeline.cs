@@ -404,12 +404,34 @@ public sealed class CognitivePipeline
                 _informationExpression.Express(
                     resolution);
 
+            string approvedConversationalCommunication =
+                _informationExpression.ExpressConversationalCandidate(
+                    resolution);
+
+            bool hasApprovedConversationalVariation =
+                !string.Equals(
+                    communication,
+                    approvedConversationalCommunication,
+                    StringComparison.Ordinal);
+
             return new CognitivePipelineResult(
                 Communication: communication,
                 Judgement: null)
             {
+                ExpressionEligibility =
+                    hasApprovedConversationalVariation
+                        ? CommunicationExpressionEligibility
+                            .CandidateForNaturalVariation
+                        : CommunicationExpressionEligibility
+                            .DeterministicOnly,
+
                 ResolvedInformation =
-                    resolution
+                    resolution,
+
+                ApprovedConversationalCommunication =
+                    hasApprovedConversationalVariation
+                        ? approvedConversationalCommunication
+                        : null
             };
         }
 
@@ -1039,12 +1061,34 @@ return HandledSilence();
                 _informationExpression.Express(
                     resolution);
 
+            string approvedConversationalCommunication =
+                _informationExpression.ExpressConversationalCandidate(
+                    resolution);
+
+            bool hasApprovedConversationalVariation =
+                !string.Equals(
+                    communication,
+                    approvedConversationalCommunication,
+                    StringComparison.Ordinal);
+
             return new CognitivePipelineResult(
                 Communication: communication,
                 Judgement: null)
             {
+                ExpressionEligibility =
+                    hasApprovedConversationalVariation
+                        ? CommunicationExpressionEligibility
+                            .CandidateForNaturalVariation
+                        : CommunicationExpressionEligibility
+                            .DeterministicOnly,
+
                 ResolvedInformation =
-                    resolution
+                    resolution,
+
+                ApprovedConversationalCommunication =
+                    hasApprovedConversationalVariation
+                        ? approvedConversationalCommunication
+                        : null
             };
         }
 

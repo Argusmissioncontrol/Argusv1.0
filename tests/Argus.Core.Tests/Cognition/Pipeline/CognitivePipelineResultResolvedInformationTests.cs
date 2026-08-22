@@ -30,6 +30,9 @@ public sealed class CognitivePipelineResultResolvedInformationTests
         Assert.Equal(
             CommunicationExpressionEligibility.DeterministicOnly,
             result.ExpressionEligibility);
+
+        Assert.Null(
+            result.ApprovedConversationalCommunication);
     }
 
 
@@ -84,6 +87,9 @@ public sealed class CognitivePipelineResultResolvedInformationTests
         Assert.Equal(
             CommunicationExpressionEligibility.DeterministicOnly,
             result.ExpressionEligibility);
+
+        Assert.Null(
+            result.ApprovedConversationalCommunication);
     }
 
 
@@ -124,5 +130,74 @@ public sealed class CognitivePipelineResultResolvedInformationTests
         Assert.Equal(
             CommunicationExpressionEligibility.DeterministicOnly,
             result.ExpressionEligibility);
+
+        Assert.Null(
+            result.ApprovedConversationalCommunication);
+    }
+
+    [Fact]
+    public void ProcessWithInformationKnowledge_HighValueC5_PreservesApprovedConversationalEnvelope()
+    {
+        var holdings =
+            new UnsoldBiologicalHoldingsKnowledge();
+
+        holdings.Observe(
+            new[]
+            {
+                """
+                {
+                    "timestamp":"2026-08-23T00:00:00Z",
+                    "event":"ScanOrganic",
+                    "ScanType":"Analyse",
+                    "Genus":"$Codex_Ent_Stratum_Genus_Name;",
+                    "Genus_Localised":"Stratum",
+                    "Species":"$Codex_Ent_Stratum_07_Name;",
+                    "Species_Localised":"Stratum Tectonicas",
+                    "Variant":"$Codex_Ent_Stratum_07_Name;_Variant;",
+                    "Variant_Localised":"Stratum Tectonicas - Test"
+                }
+                """
+            });
+
+
+        CognitivePipelineResult result =
+            new CognitivePipeline()
+                .ProcessWithInformationKnowledge(
+                    "What's our exobiology worth before bonuses?",
+                    new CommanderState(),
+                    holdings);
+
+
+        Assert.Equal(
+            "We're sitting on 19,010,800 credits in catalogue base value, before bonuses.",
+            result.Communication);
+
+        InformationResolution resolution =
+            Assert.IsType<InformationResolution>(
+                result.ResolvedInformation);
+
+        Assert.Equal(
+            InformationSubject.UnsoldExobiologyExpectedBaseValue,
+            resolution.Subject);
+
+        Assert.True(
+            resolution.IsAvailable);
+
+        Assert.Equal(
+            1,
+            resolution.HoldingCount);
+
+        Assert.Equal(
+            19_010_800L,
+            resolution.ExpectedCatalogueBaseValue);
+
+        Assert.Equal(
+            CommunicationExpressionEligibility
+                .CandidateForNaturalVariation,
+            result.ExpressionEligibility);
+
+        Assert.Equal(
+            "We're sitting on about 19 million credits in catalogue base value, before bonuses.",
+            result.ApprovedConversationalCommunication);
     }
 }

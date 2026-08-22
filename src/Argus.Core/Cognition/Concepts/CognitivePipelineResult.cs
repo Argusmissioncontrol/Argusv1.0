@@ -48,4 +48,21 @@ public sealed record CognitivePipelineResult(
         get;
         init;
     }
+
+    /// <summary>
+    /// Optional conversational Communication explicitly approved by ARGUS
+    /// Core from the same authoritative resolved meaning.
+    ///
+    /// This is not model output and does not replace Communication.
+    /// Its presence records bounded expressive latitude already established
+    /// deterministically by ARGUS.
+    ///
+    /// Downstream model machinery may consider this representation only when
+    /// ExpressionEligibility separately permits natural variation.
+    /// </summary>
+    public string? ApprovedConversationalCommunication
+    {
+        get;
+        init;
+    }
 }
