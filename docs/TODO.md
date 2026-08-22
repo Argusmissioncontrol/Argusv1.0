@@ -26,9 +26,9 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest sealed implementation / live capability checkpoint:
 
-`d6e5241103f106abbc86a5ef98f03056e0236fb4`
+`6b5166e9e96eef6c971901b88733785d1f492504`
 
-`feat: enforce fail-closed natural expression gate`
+`feat: normalize commander request sentence punctuation`
 
 Current working branch:
 
@@ -310,70 +310,210 @@ path.**
 
 Status:
 
-**RECONNAISSANCE NEXT / UNDERSTANDING FIRST**
+**ACTIVE / COMPLETED THROUGH C3 / C4 RECON NEXT**
 
 Commander gain:
 
-The Commander should be able to express an already-supported semantic request
-in varied natural language without requiring memorised fixture wording.
+The Commander can increasingly express already-supported semantic requests in
+natural spoken language without broadening ARGUS truth, authority or
+consequence.
 
-This is an Understanding capability.
+Current implementation remains deterministic.
 
-It is not permission for a model to answer the Commander directly.
+No VOICE-00C slice currently uses a generative model for Commander-language
+interpretation.
+
+### VOICE-00C1 - Best-Hit Language Variation
+
+Status:
+
+**COMPLETED / LIVE ACCEPTED / SEALED**
+
+Checkpoint:
+
+`5e9d5b1c27b7926165323b9347d4f41881238922`
+
+`feat: broaden biological sweep best-hit language`
+
+Established target:
+
+`InformationSubject.BiologicalSweepBestHit`
+
+Accepted bounded language now includes:
+
+- `Which one looks like the best hit?`
+- `Which looks like the best hit?`
+- `Which one looks most promising?`
+
+Live microphone acceptance passed using:
+
+`Which one looks most promising?`
+
+The existing BSR-08 deterministic answer remained authoritative.
+
+No model participated.
+
+### VOICE-00C2 - Most-Biosignals Language Variation
+
+Status:
+
+**COMPLETED / LIVE ACCEPTED / SEALED**
+
+Checkpoint:
+
+`9cb0c1fee6a75af5257a61fd3427645abea975a7`
+
+`feat: broaden biological sweep most-signals language`
+
+Established target:
+
+`InformationSubject.BiologicalSweepMostSignals`
+
+Accepted biological-specific variants include:
+
+- `Which one had the most biosignals?`
+- `Which had the most biosignals?`
+- `Which one had the most bio signals?`
+
+Live Voice evidence emitted:
+
+`which had the most biosignals.`
+
+ARGUS correctly returned the existing BSR-03 result.
+
+Explicit retained negative boundary:
+
+`Which one had the most signals?`
+
+remains:
+
+`Unknown`
+
+Reason:
+
+`signals` without biological qualification is not specific enough.
+
+C2 therefore proves:
+
+    broader language
+        !=
+    broader meaning
+
+### VOICE-00C3 - Local Request Surface Normalization
+
+Status:
+
+**COMPLETED / LIVE-HOST ACCEPTED / SEALED**
+
+Checkpoint:
+
+`6b5166e9e96eef6c971901b88733785d1f492504`
+
+`feat: normalize commander request sentence punctuation`
+
+Repeated C1/C2 and live Whisper evidence earned one local normalization rule in:
+
+`CommanderRequestInterpreter`
+
+Current rule:
+
+    trim outer whitespace
+        ->
+    lowercase
+        ->
+    remove at most ONE terminal '?' or '.'
+        ->
+    exact semantic matching
+
+Internal punctuation is preserved.
+
+C3 deliberately does not:
+
+- normalize `!`;
+- normalize repeated punctuation;
+- tokenize;
+- fuzzy-match;
+- introduce an NLP framework;
+- use a model;
+- affect `IntentInterpreter`;
+- affect `CommanderObjectiveInterpreter`;
+- affect `BiologicalSweepDirectiveInterpreter`.
+
+Typed live-host acceptance:
+
+`How many samples left.`
+
+correctly reached:
+
+`InformationSubject.ExobiologySampleProgress`
+
+and returned:
+
+`Information unavailable.`
+
+rather than:
+
+`I don't understand that yet.`
+
+That proves the request was understood while the requested current fact was
+unavailable.
+
+Do not continue punctuation work without new evidence.
+
+### VOICE-00C4 - Closest Biological Candidate Language
+
+Status:
+
+**RECONNAISSANCE NEXT**
+
+Established semantic target:
+
+`InformationSubject.BiologicalSweepClosestCandidate`
+
+Current narrow fixture:
+
+`Which bio is closest to us?`
 
 Accepted first action:
 
-Perform read-only repository reconnaissance of the existing Commander request /
-intent interpretation seams and their tests.
+Perform read-only reconnaissance of the current closest-candidate language,
+tests and BSR-04 semantics.
 
 Determine:
 
-1. which interpreters currently own request meaning;
-2. which supported capabilities depend on narrow phrase matching;
-3. what semantic variants are already accepted;
-4. where ambiguity currently clarifies or fails closed;
-5. which ONE existing semantic family provides the strongest practical gain
-   from broader natural wording;
-6. whether that first family can be broadened deterministically before any model
-   assistance is considered.
+1. which natural variants preserve explicit biological scope;
+2. which wording remains safely tied to retained Sweep candidates;
+3. whether any proposed wording could imply body-surface distance rather than
+   BSR-04 system-scale geometric distance;
+4. which ambiguous forms must remain Unknown;
+5. the smallest deterministic alias set that provides actual spoken-language
+   gain.
 
 Preserve:
 
-    natural Commander wording
-        ->
-    bounded semantic candidate
-        ->
-    ARGUS-owned factual / contextual resolution
-        ->
-    deterministic semantic consequence
+    closest Biological Sweep candidate
+        !=
+    arbitrary nearest object
 
-A future specialised model may propose bounded meaning candidates when earned.
+    system-scale geometric distance
+        !=
+    body-surface distance
 
-It must not independently determine:
+    closest
+        !=
+    fewest jumps
 
-- Elite truth;
-- target identity;
-- Memory truth;
-- Judgement;
-- authority;
-- consequential action;
-- ARGUS's final semantic answer.
+    recommendation
+        !=
+    navigation execution
 
-Ambiguity is allowed to produce clarification.
+No new parser abstraction is pre-approved.
 
-Flexible language does not mean flexible truth.
+No model assistance is pre-approved.
 
-Do not combine this work with:
-
-- final TTS;
-- wake word;
-- VAD;
-- barge-in;
-- model-owned conversation;
-- generic assistant behaviour.
+C4 must pass the Gain Test before implementation.
 
 ---
-
 ## VOICE-00 Later Work
 
 Not automatically part of VOICE-00C:
@@ -1372,11 +1512,12 @@ Verification:
 
 BSR-08 is complete.
 
-Next:
+Live acceptance:
 
-**INTEGRATED LIVE ARGUS ACCEPTANCE**
+**COMPLETE / SEALED**
 
-Wire or verify the live host resources reaching CognitivePipeline, then test the best-hit question through the real running ARGUS experience.
+The best-hit Commander path has been verified through the real running ARGUS
+experience.
 
 Mission Control remains presentation/orchestration only.
 
@@ -1422,7 +1563,7 @@ Integrated live acceptance passed after restart.
 
 Status:
 
-**ACTIVE / CODEX-04 IN PROGRESS / REQUIRED BEFORE BSR-08 JUDGEMENT**
+**COMPLETE FOR BSR-08 GATE / SIX EXPLICIT TRUTH DEFERRALS PRESERVED**
 
 Purpose:
 
@@ -1835,11 +1976,18 @@ Live observation outranks conflicting derived knowledge when a conflict exists.
 
 ## BSR-08 gate
 
-Only after the occurrence field is sufficiently reconciled may BSR-08 implement:
+Status:
+
+**SATISFIED / BSR-08 IMPLEMENTED AND SEALED**
+
+The occurrence field was sufficiently reconciled for BSR-08 comparative
+Judgement before the best-hit Commander path was implemented.
+
+Accepted Commander language includes:
 
 `Which one looks like the best hit?`
 
-BSR-08 may compare evidence-supported opportunity.
+BSR-08 compares evidence-supported opportunity.
 
 It must not manufacture calibrated probability.
 
@@ -1862,7 +2010,7 @@ Do not resume clipboard-per-waypoint as the default navigation experience.
 
 ## Handover rule
 
-If a session ends during Operation CODEX:
+If Operation CODEX is deliberately reopened and a session ends during that work:
 
 1. checkpoint completed work in Git;
 2. update `SESSION_STATE.md` with the exact completed CODEX slice;

@@ -28,9 +28,9 @@ Current working branch:
 
 Latest sealed implementation / live-acceptance checkpoint:
 
-`d6e5241103f106abbc86a5ef98f03056e0236fb4`
+`6b5166e9e96eef6c971901b88733785d1f492504`
 
-`feat: enforce fail-closed natural expression gate`
+`feat: normalize commander request sentence punctuation`
 
 That implementation checkpoint was pushed and local/origin were verified
 welded.
@@ -43,12 +43,12 @@ The preceding VOICE-00B2 foundation checkpoint is:
 
 The preceding continuity checkpoint is:
 
-`5625d24e6e42b9b451dba9a6b0855aa5fa2bf501`
+`46e55a18fc89eee3db58e472a80ca2b4f03fc620`
 
-`docs: hand over VOICE-00B1 live acceptance`
+`docs: hand over VOICE-00B2 expression findings`
 
 The documentation-only continuity commit containing this file follows the
-VOICE-00B2D implementation checkpoint.
+VOICE-00C3 implementation checkpoint.
 
 Its final Git hash cannot truthfully be embedded inside itself.
 
@@ -111,9 +111,17 @@ cognitive responsibility:
 
 **Understanding.**
 
+VOICE-00C is now active and proven through three bounded slices:
+
+- C1 broadened Biological Sweep best-hit language;
+- C2 broadened most-biosignals language while preserving an explicit ambiguity
+  boundary;
+- C3 earned one local Commander-request terminal-punctuation normalization
+  rule.
+
 The next bounded slice is:
 
-**VOICE-00C - Bounded Commander-Language Understanding**
+**VOICE-00C4 - Closest Biological Candidate Language Recon**
 
 This is consistent with the established ARGUS flow:
 
@@ -595,66 +603,214 @@ The following are not current completed ARGUS capability:
 
 ---
 
+# VOICE-00C - Bounded Commander-Language Understanding
+
+Status:
+
+**ACTIVE / PROVEN THROUGH C3**
+
+VOICE-00C is increasing surface-language flexibility without broadening factual
+truth, semantic consequence or authority.
+
+Current law:
+
+    varied Commander wording
+        ->
+    bounded deterministic interpretation
+        ->
+    existing ARGUS-owned semantic consequence
+
+No VOICE-00C slice so far uses a generative model.
+
+## C1 - Best-Hit Language Variation
+
+Status:
+
+**COMPLETED / LIVE ACCEPTED / SEALED**
+
+Checkpoint:
+
+`5e9d5b1c27b7926165323b9347d4f41881238922`
+
+`feat: broaden biological sweep best-hit language`
+
+C1 added bounded aliases for:
+
+`InformationSubject.BiologicalSweepBestHit`
+
+including live-proven spoken wording:
+
+`Which one looks most promising?`
+
+The existing BSR-08 semantic answer remained authoritative.
+
+Expression remained:
+
+`DeterministicOnly`
+
+The model provider remained skipped.
+
+## C2 - Most-Biosignals Language Variation
+
+Status:
+
+**COMPLETED / LIVE ACCEPTED / SEALED**
+
+Checkpoint:
+
+`9cb0c1fee6a75af5257a61fd3427645abea975a7`
+
+`feat: broaden biological sweep most-signals language`
+
+C2 added bounded biological-specific variants for:
+
+`InformationSubject.BiologicalSweepMostSignals`
+
+Live Voice evidence produced:
+
+`which had the most biosignals.`
+
+That surface reached the existing BSR-03 result:
+
+`Praea Euq UC-J b0 A 1 had 5 biological signals.`
+
+The deliberately broader phrase:
+
+`Which one had the most signals?`
+
+remains Unknown.
+
+The missing biological qualifier is semantic ambiguity, not punctuation.
+
+## C3 - Commander Request Surface Normalization
+
+Status:
+
+**COMPLETED / LIVE-HOST ACCEPTED / SEALED**
+
+Checkpoint:
+
+`6b5166e9e96eef6c971901b88733785d1f492504`
+
+`feat: normalize commander request sentence punctuation`
+
+Repeated field evidence earned one small shared rule inside:
+
+`CommanderRequestInterpreter`
+
+Current rule:
+
+    trim outer whitespace
+        ->
+    lowercase
+        ->
+    remove at most ONE terminal '?' or '.'
+        ->
+    continue exact deterministic matching
+
+C3 does not:
+
+- normalize repeated punctuation;
+- normalize `!`;
+- tokenize;
+- fuzzy-match;
+- use a model;
+- alter `IntentInterpreter`;
+- alter `CommanderObjectiveInterpreter`;
+- alter `BiologicalSweepDirectiveInterpreter`.
+
+Internal punctuation remains meaningful.
+
+Typed live-host acceptance proved:
+
+`How many samples left.`
+
+reaches:
+
+`InformationSubject.ExobiologySampleProgress`
+
+rather than the Unknown-request fallback.
+
+The result was:
+
+`Information unavailable.`
+
+which means the request was understood while the current fact was unavailable.
+
+C3 therefore separates:
+
+    unavailable information
+        !=
+    misunderstood request
+
+Do not expand punctuation normalization further without new evidence.
+
+---
 # Exact Next Engineering Action
 
 Continue with:
 
-**VOICE-00C - Bounded Commander-Language Understanding**
+**VOICE-00C4 - Closest Biological Candidate Language Recon**
 
 Status:
 
-**RECONNAISSANCE NEXT / NO NEW MODEL AUTHORITY**
+**READ-ONLY RECONNAISSANCE NEXT / NO NEW AUTHORITY**
 
-Commander gain being pursued:
+Current established semantic target:
 
-The Commander should be able to express an already-supported ARGUS semantic
-request in more natural language without turning phrasing flexibility into
-factual flexibility.
+`InformationSubject.BiologicalSweepClosestCandidate`
 
-Do NOT begin by routing raw Commander language to Qwen for an answer.
+Current narrow Commander fixture:
 
-First perform read-only repository reconnaissance of the current Commander
-language / semantic interpretation seams and their regression tests.
+`Which bio is closest to us?`
+
+Do not add aliases yet.
+
+First inspect:
+
+- `CommanderRequestInterpreter`;
+- `BiologicalSweepClosestCandidateRequestInterpreterTests`;
+- the existing BSR-04 CognitivePipeline tests;
+- BSR-04 closest-candidate factual semantics and Expression wording.
 
 Establish:
 
-1. which current interpreters own Commander-request meaning;
-2. which semantic capabilities rely on narrow phrase recognition;
-3. which accepted phrase variants already exist;
-4. where ambiguity currently fails closed or clarifies;
-5. which ONE existing semantic request family has the strongest Commander-facing
-   gain from broader natural phrasing;
-6. whether deterministic interpretation can broaden that family cleanly before
-   any model assistance is considered.
+1. which existing closest-bio wording variants are already accepted;
+2. what natural spoken forms would preserve the biological qualifier;
+3. which phrases would become ambiguous with non-biological signals, bodies or
+   navigation;
+4. whether wording such as `closest` could falsely imply body-surface distance
+   rather than the existing BSR-04 system-scale comparison;
+5. the smallest bounded alias set, if any, that improves spoken interaction
+   without changing BSR-04 truth.
 
-The target conceptual flow remains:
+Preserve:
 
-    natural Commander wording
-        ->
-    bounded semantic candidate
-        ->
-    ARGUS-owned factual / contextual resolution
-        ->
-    deterministic semantic consequence
+    closest biological Sweep candidate
+        !=
+    nearest arbitrary object
 
-A future specialised model may assist:
+    star-system geometric distance
+        !=
+    body-surface distance
 
-    What bounded meaning did the Commander probably express?
+    closest
+        !=
+    fewest jumps
 
-It must not independently answer:
+    language flexibility
+        !=
+    navigation authority
 
-    What Elite facts are true?
-    Which target is authoritative?
-    What authority exists?
-    What consequential action should occur?
-    What ARGUS should finally say?
+Do not build another shared language mechanism merely because C3 exists.
 
-Ambiguous consequential meaning must clarify or fail closed.
+C3 solved the specific repeated terminal-punctuation problem it earned.
 
-Flexible language does not mean flexible truth.
+C4 returns to semantic language gain.
+
+No model authority is implied.
 
 ---
-
 # Deferred Voice Complexity
 
 Do not automatically build:
@@ -708,10 +864,16 @@ input or fly the ship.
 
 # Verification Boundary
 
-At the sealed VOICE-00B2D implementation checkpoint:
+At the sealed VOICE-00C3 implementation checkpoint:
 
 - implementation HEAD:
-  `d6e5241103f106abbc86a5ef98f03056e0236fb4`;
+  `6b5166e9e96eef6c971901b88733785d1f492504`;
+- C1 best-hit language variation: LIVE ACCEPTED / SEALED;
+- C2 most-biosignals language variation: LIVE ACCEPTED / SEALED;
+- C2 generic `most signals` ambiguity boundary: PRESERVED;
+- C3 single terminal `?` / `.` normalization: LIVE-HOST ACCEPTED / SEALED;
+- C3 internal punctuation preservation: REGRESSION PROVEN;
+- C3 repeated punctuation / `!` restraint: REGRESSION PROVEN;
 - complete Windows solution: GREEN / GIG;
 - complete Core regression: GREEN / GIG;
 - `git diff --check`: CLEAN;
@@ -719,16 +881,13 @@ At the sealed VOICE-00B2D implementation checkpoint:
 - tracked tree: CLEAN;
 - staged tree: CLEAN;
 - exactly four intentional Commander evidence files: UNTRACKED;
-- production natural-variation opt-ins: ZERO;
 - Commander-facing model output: NONE;
-- B2D Ollama-off live acceptance: PASSED;
-- `DeterministicOnly` provider bypass: LIVE PROVEN.
+- production natural-variation Expression opt-ins remain ZERO.
 
-The continuity reconciliation following that checkpoint must rerun build/test
+The continuity reconciliation following this checkpoint must rerun build/test
 before it is sealed.
 
 ---
-
 # Relevant Tooling Lessons
 
 PowerShell glue failures are not ARGUS production failures.
@@ -862,8 +1021,8 @@ and it is NOT:
 
 It is:
 
-**reconnoitre the existing Commander-language Understanding seams and earn one
-bounded natural-language interpretation improvement.**
+**reconnoitre the existing closest-biological-candidate language seam and earn
+the smallest bounded VOICE-00C4 improvement, if the evidence justifies one.**
 
 Start with repository evidence and existing tests.
 
