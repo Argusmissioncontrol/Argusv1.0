@@ -468,6 +468,7 @@ new();
             _overlayControls = null;
         }
 
+        ShutdownNaturalExpression();
         ShutdownVoiceInput();
 
         if (_conversationInputOverlay is not null)
@@ -509,6 +510,7 @@ new();
             ConversationInputOverlay_MessageSubmitted;
 
         InitializeVoiceInput();
+        InitializeNaturalExpression();
 
         PositionOverlayControls();
         _overlayControls.Show();
@@ -1006,10 +1008,23 @@ new();
         if (!string.IsNullOrWhiteSpace(
                 cognitiveResult.Communication))
         {
+            string authoritativeCommunication =
+                cognitiveResult.Communication!;
+
             AddConversationMessage(
                 speaker: "ARGUS",
-                text: cognitiveResult.Communication,
+                text: authoritativeCommunication,
                 speakerBrush: "#6EEBFF");
+
+            // VOICE-00B1:
+            //
+            // Commander-facing output above is already the
+            // authoritative deterministic ARGUS Communication.
+            //
+            // The model receives a copy only for shadow diagnostic
+            // observation. It cannot replace this response.
+            ObserveNaturalExpression(
+                authoritativeCommunication);
         }
     }
 
