@@ -26,33 +26,34 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest production implementation:
 
-`48c3f03`
+    be45df1
+        feat: add sourced Clypeus Margaritus occurrence rule
 
-`feat: add sourced Recepta Umbrux occurrence rule`
+Full production commit:
 
-The continuity-seal commit containing this TODO follows that production
-checkpoint.
+    be45df1e4cc1fdc568e5873331014c73f816ada3
 
-Verify exact Git HEAD and upstream on resume.
+Production remains local until continuity is sealed.
 
-Current verified production baseline:
+Current verified boundary:
 
-- focused Umbrux / Recepta: **15 / 15 GREEN / GIG**;
-- broad Recepta: **15 / 15 GREEN / GIG**;
-- complete Core: **1430 / 1430 GREEN / GIG**;
-- complete Windows solution: **GREEN / GIG / 0 warnings / 0 errors**;
-- `git diff --check`: **GREEN / GIG**.
+- genuine Margaritus RED: 20 / 20 failed as expected
+- focused Margaritus: 20 / 20 GREEN / GIG
+- broad Clypeus regression: GREEN / GIG
+- complete Core: 1449 / 1449 GREEN / GIG
+- authoritative Windows solution: 0 warnings / 0 errors / GIG
+- git diff --check: GREEN / GIG
 
 Current occurrence field:
 
-- original Odyssey: **76 / 90 represented**;
-- missing: **14 / 90**;
-- Concha: **1 / 4 represented / incomplete**;
-- Fumerola: **1 / 4 represented / incomplete**;
-- Recepta: **1 / 3 represented / incomplete**.
+- original Odyssey: 77 / 90 represented
+- missing: 13 / 90
+- Clypeus: 2 / 3 represented / incomplete
+- Concha: 1 / 4 represented / incomplete
+- Fumerola: 1 / 4 represented / incomplete
+- Recepta: 1 / 3 represented / incomplete
 
-Recepta Umbrux is completed production work and is no longer the active
-engineering slice.
+Clypeus Margaritus is completed production work and is no longer the active engineering slice.
 
 Current active engineering slice:
 
@@ -64,32 +65,25 @@ Status:
 
 Exact next action:
 
-**INSPECT THE CURRENT 14-SPECIES MISSING FIELD AND SELECT THE SMALLEST
-DEFENSIBLE NON-DEFERRED NEXT OCCURRENCE SLICE.**
+**INSPECT THE CURRENT 13-SPECIES MISSING FIELD AND SELECT THE SMALLEST DEFENSIBLE NON-DEFERRED NEXT OCCURRENCE SLICE.**
 
-Selection must consider:
+No next production species is approved.
 
-    capability gain
-    source confidence
-    architectural cost
-    unresolved semantic dependencies
-    catalogue-bias reduction
+Current non-deferred candidate field:
 
-No next species is currently production-approved.
+- Concha Renibus
+- Fumerola Aquatis
+- Fumerola Carbosis
+- Recepta Conditivus
 
-Do not automatically select another Recepta species.
+Clypeus Speculumi remains explicitly deferred.
 
-Do not manufacture catalogue completeness.
+Do not automatically continue Clypeus.
 
-Do not begin BSR-08 yet.
+BSR-08 remains blocked.
 
-Brain first.
+---
 
-Model last.
-
-Truth outranks fluency.
-
-Unknown outranks invention.
 ## Priority 0 - Operation BIOLOGICAL SWEEP / DESTINATION ASSISTANCE
 
 Status:
@@ -1360,113 +1354,93 @@ normalized.
 
 Status:
 
-**ACTIVE / 76 OF 90 REPRESENTED / 14 MISSING / UMBRUX REPRESENTED / PRIORITIZATION NEXT**
+**ACTIVE / 77 OF 90 REPRESENTED / 13 MISSING / MARGARITUS REPRESENTED / PRIORITIZATION NEXT**
 
 Latest production implementation:
 
-`48c3f03 - feat: add sourced Recepta Umbrux occurrence rule`
+    be45df1 - feat: add sourced Clypeus Margaritus occurrence rule
 
-#### Recepta Umbrux production closure
+#### Clypeus Margaritus production closure
 
-Recepta Umbrux:
+Clypeus Margaritus:
 
-    REPRESENTED / PARTIAL / SPECIALIST REFERENCE
+    REPRESENTED / Partial / SpecialistReference
 
-Represented ConditionSet:
+Identity:
 
-    SulphurDioxide atmosphere
-        +
-    Rocky body
-        OR High metal content body
-        OR Icy body
-        OR Rocky ice body
-        +
-    SurfaceGravityG <= 0.27 G inclusive
+    $Codex_Ent_Clypeus_02
+    11,873,200 Cr
 
-Not represented:
+Represented ConditionSets:
 
-    minimum gravity
-    temperature
-    pressure
-    atmospheric-composition threshold
-    CarbonDioxide primary-atmosphere branch
-    Oxygen primary-atmosphere branch
-    volcanism
-    region
-    parent-star / variant relationship
+    HMC + CarbonDioxide + >190 K + <=0.27 G inclusive
+    OR
+    HMC + Water + >190 K + <=0.27 G inclusive
 
-Commander Warehouse reconnaissance was performed.
+Not promoted:
 
-No FieldCorroborated promotion is earned by the available session evidence.
+- minimum gravity
+- empirical 0.276-G maximum
+- empirical 197-K maximum
+- pressure
+- mandatory volcanism
+- CarbonDioxideRich
+- WaterRich
+- Rocky body
+- galactic region
+- parent-star or stellar occurrence context
 
-Verification:
+Commander Warehouse:
 
-    genuine RED:
-        15 / 15 failed while Recepta production was absent
+    105 Frontier journals searched
+    zero Margaritus hits
+    zero CodexEntry matching lines
+    zero ScanOrganic matching lines
 
-    focused Umbrux / Recepta:
-        15 / 15 GREEN / GIG
+FieldCorroborated:
 
-    broad Recepta:
-        15 / 15 GREEN / GIG
-
-    complete Core:
-        1430 / 1430 GREEN / GIG
-
-    complete Windows solution:
-        GREEN / GIG
-        0 warnings
-        0 errors
-
-    git diff --check:
-        GREEN / GIG
-
-Recepta:
-
-    1 / 3 represented
-
-Recepta complete:
-
-    false
+    NOT EARNED
 
 No new evaluator primitive was required.
 
-#### Current missing field
+Clypeus:
 
-Original Odyssey:
+    2 / 3 represented
+    incomplete
 
-    76 / 90 represented
-    14 / 90 missing
+Clypeus Speculumi remains deferred.
 
-Missing by genus:
+#### Current occurrence field
 
-    Aleoida       1
-    Clypeus       2
-    Concha        3
-    Electricae    2
-    Frutexa       1
-    Fumerola      3
-    Recepta       2
+    77 / 90 represented
+    13 / 90 missing
 
-#### Active deferrals / truth canaries
+#### Active truth deferrals
 
-Do not bypass:
+- Clypeus Speculumi parent-star-distance truth or threshold
+- Aleoida Spica excluded-region breadth
+- Frutexa Flabellum negative-region breadth
+- Electricae Pluma stellar context
+- Electricae Radialem nebula proximity
+- Concha Aureolas atmosphere-source conflict
+- Concha Labiata temperature-source conflict
+- Fumerola Extremus volcanism-source conflict
+- Recepta Deltahedronix game or Codex discrepancy
 
-- Clypeus Speculumi parent-star-distance truth;
-- Aleoida Spica excluded-region breadth;
-- Frutexa Flabellum negative-region breadth;
-- Electricae Pluma stellar context;
-- Electricae Radialem nebula proximity;
-- Concha Aureolas atmosphere-source conflict;
-- Concha Labiata temperature-source conflict;
-- Fumerola Extremus volcanism-source conflict;
-- Recepta Deltahedronix game / Codex discrepancy.
+#### Current non-deferred candidates
+
+- Concha Renibus
+- Fumerola Aquatis
+- Fumerola Carbosis
+- Recepta Conditivus
+
+This is a candidate field, not an approval list.
 
 #### Exact next CODEX-04 action
 
 Perform a read-only remaining-field prioritization.
 
-Evaluate the current 14 missing original-Odyssey species against:
+Evaluate the current 13 missing original-Odyssey species against:
 
     capability gain
     source confidence
@@ -1476,19 +1450,12 @@ Evaluate the current 14 missing original-Odyssey species against:
 
 No next species is production-approved by this closure.
 
-Do not automatically select another Recepta species.
+Do not automatically select another Clypeus species.
 
 Do not implement a deferred truth-canary merely to reduce the missing count.
 
-Do not begin BSR-08.
+BSR-08 remains blocked until occurrence-coverage bias is sufficiently reduced.
 
-Brain first.
-
-Model last.
-
-Truth outranks fluency.
-
-Unknown outranks invention.
 ### CODEX-05 - Broad Prediction Regression
 
 Replace Planet-A-heavy confidence with deliberately varied synthetic

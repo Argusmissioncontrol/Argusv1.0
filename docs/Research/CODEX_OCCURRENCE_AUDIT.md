@@ -8427,3 +8427,114 @@ Model last.
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+---
+
+## CODEX-04 Production Closure - Clypeus Margaritus
+
+Date:
+
+    2026-08-22
+
+Production commit:
+
+    be45df1
+        feat: add sourced Clypeus Margaritus occurrence rule
+
+Full production commit:
+
+    be45df1e4cc1fdc568e5873331014c73f816ada3
+
+Status:
+
+    REPRESENTED / PRODUCTION VERIFIED / CONTINUITY SEAL PENDING
+
+Identity:
+
+    $Codex_Ent_Clypeus_02
+    Clypeus Margaritus
+    11,873,200 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Represented production occurrence law:
+
+    ConditionSet 1:
+        High metal content body
+        CarbonDioxide atmosphere
+        SurfaceTemperatureK > 190 K
+        SurfaceGravityG <= 0.27 G inclusive
+
+    ConditionSet 2:
+        High metal content body
+        Water atmosphere
+        SurfaceTemperatureK > 190 K
+        SurfaceGravityG <= 0.27 G inclusive
+
+Not promoted:
+
+- minimum gravity 0.04 G
+- empirical 0.276-G maximum
+- empirical 197-K maximum
+- pressure
+- mandatory no-volcanism
+- CarbonDioxideRich
+- WaterRich
+- Rocky body
+- galactic region
+- parent-star or stellar occurrence context
+
+Commander Warehouse evidence:
+
+    105 Frontier journals searched
+    0 Margaritus text hits
+    0 CodexEntry matching lines
+    0 ScanOrganic matching lines
+
+Therefore:
+
+    FieldCorroborated: NOT EARNED
+
+Verification:
+
+    genuine test-first RED: 20 / 20 failed while production was absent
+    focused Margaritus: 20 / 20 GREEN / GIG
+    broad Clypeus regression: GREEN / GIG
+    complete Core: 1449 / 1449 GREEN / GIG
+    authoritative Windows solution: GREEN / GIG
+    warnings: 0
+    errors: 0
+    git diff --check: GREEN / GIG
+
+Architecture result:
+
+    no new occurrence evaluator primitive
+    existing Clypeus shelf and catalogue wiring reused
+
+Occurrence-field result:
+
+    77 / 90 represented
+    13 / 90 missing
+    Clypeus 2 / 3 represented / incomplete
+
+Clypeus Speculumi remains deferred.
+
+CODEX-04 remains active.
+
+BSR-08 remains blocked.
+
+Exact next action:
+
+    read-only CODEX-04 remaining-field prioritization across the 13 missing original-Odyssey species
+
+No next species is approved by this closure.
+
+Do not automatically continue Clypeus.
+
+Do not bypass active truth deferrals.
