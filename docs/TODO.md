@@ -1534,7 +1534,7 @@ Unknown outranks invention.
 
 Status:
 
-**PLANNED**
+**DEFERRED - INSUFFICIENT PRESENT GAIN**
 
 The Commander may prefer discovery density over fastest transit.
 
@@ -1542,23 +1542,94 @@ Representative language:
 
 `Keep the jumps short.`
 
-The semantic strategy is:
+The semantic strategy remains valid research, but production work is deferred.
 
-- remain within trustworthy ship capability;
-- favour shorter useful hops;
-- favour systems not already covered by the sweep where possible;
-- continue making reasonable progress toward destination;
-- avoid neutron / boost optimisation unless explicitly requested.
+Current product reasoning:
 
-Preserve:
+- Elite retains route plotting and navigation execution authority;
+- ARGUS currently cannot legitimately control Galaxy Map navigation;
+- jump-by-jump recommendations would add interaction overhead where the Commander can already paste one final destination and let Elite plot the route;
+- the present Commander gain does not justify production complexity.
+
+Reconsider BSR-09 when one or more of the following earns it:
+
+- legitimate external stellar candidate Knowledge creates a useful strategic planning case;
+- read-only NavRoute awareness creates a concrete Commander-facing benefit;
+- live gameplay demonstrates that dense-hop strategy adds meaningful value beyond Elite route plotting.
+
+Preserve when reconsidered:
 
     ship capability
         !=
     Commander route strategy
 
+and:
+
+    recommendation capability
+        !=
+    execution authority
+
 Do not define dense exploration as mathematically minimum jump distance.
 
 Exact tuning must be earned from real Commander gameplay.
+
+---
+
+### VOICE-00 - Live Conversation Harness
+
+Status:
+
+**RECONNAISSANCE COMPLETE / DESIGN NEXT**
+
+Purpose:
+
+Reduce friction in live ARGUS Cognition testing by allowing the Commander to speak naturally and receive a spoken response through the same authoritative Cognition path already used by typed conversation.
+
+Accepted baseline direction:
+
+- push-to-talk microphone input first;
+- local speech-to-text behind an ARGUS-owned provider boundary;
+- transcribed Commander language enters the existing Commander Cognition path;
+- deterministic ARGUS Cognition remains authoritative;
+- a replaceable local language model may render already-established semantic meaning naturally;
+- the existing `ISpeechOutput` boundary remains the speech-delivery owner;
+- the existing Windows speech provider may remain the initial development TTS implementation;
+- developer diagnostics remain available to compare authoritative ARGUS meaning with model-rendered output;
+- external Voice/model failure must remain contained and must not damage Cognition.
+
+Provider / model requirements:
+
+- fully local-capable normal operation;
+- free after model download;
+- no hosted free tier, subscription, token quota, or conversation cap;
+- provider and model replacement must not require changes to ARGUS Cognition;
+- model selection remains configuration / adapter machinery rather than semantic ownership;
+- low latency is a first-class requirement;
+- Elite Dangerous performance takes priority over model size or benchmark quality.
+
+Current reconnaissance evidence:
+
+- `ISpeechOutput` already exists;
+- `WindowsSpeechOutput` already provides asynchronous, failure-contained development speech;
+- no current STT, microphone, push-to-talk, or language-model implementation exists;
+- typed Commander input already has a single Mission Control -> CognitivePipeline path;
+- the developer console already provides live diagnostic presentation;
+- target development machine: Ryzen 7 5800X3D, 32 GB RAM, RTX 3060 12 GB VRAM.
+
+Initial implementation should establish only the permanent seams needed for one complete vertical slice.
+
+Do not yet build:
+
+- wake-word detection;
+- always-listening behaviour;
+- elaborate VAD;
+- barge-in / interruption;
+- model-owned Memory;
+- provider discovery frameworks;
+- broad personality / prompt-management systems;
+- final ARGUS vocal identity.
+
+Exact STT provider, local model runner, language model, quantisation, context budget and eventual TTS provider remain design decisions until measured against live Elite performance and conversational latency.
 
 ---
 

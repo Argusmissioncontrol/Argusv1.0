@@ -193,32 +193,44 @@ BSR-08 is complete.
 
 # Exact Next Action
 
-Begin BSR-09 reconnaissance only.
+Begin VOICE-00 design and implementation from the completed repository and hardware reconnaissance.
 
-Review the current Dense Exploration Route Strategy contract against the live Commander need and existing authoritative travel, position and ship-capability Knowledge before production code.
+VOICE-00 is the current development direction because a minimal live conversation harness provides immediate gain across future ARGUS capability testing.
 
-Representative Commander language:
+Target interaction:
 
-    Keep the jumps short.
-
-Determine the smallest useful behavioural gain and what current evidence can truthfully support.
-
-Do not automatically implement NavRoute.
-
-Do not automatically add an external route provider.
-
-Do not build a generic route-planning subsystem merely because later BSR work may eventually need one.
+    Commander speech
+        ->
+    local speech-to-text
+        ->
+    existing Commander Cognition path
+        ->
+    ARGUS-owned semantic answer
+        ->
+    replaceable local language-model Expression
+        ->
+    existing speech-output boundary
+        ->
+    spoken response
 
 Preserve:
 
-    ship capability
-        !=
-    Commander route strategy
+    Brain first
+        ->
+    model last
 
-and:
+The generative model must not become the owner of State, Knowledge, Understanding, Judgement, Memory, behavioural intent, or authoritative game truth.
 
-    recommendation capability
-        !=
-    execution authority
+The baseline Voice path must be fully local-capable and free after model download: no hosted free tier, subscription, token quota, conversation cap, or remote-service dependency may be required for normal operation.
 
-Repository evidence and the accepted TODO remain authoritative before BSR-09 production begins.
+Model and provider replacement must not require changes to ARGUS Cognition.
+
+Elite Dangerous remains the primary workload. Low conversational latency and negligible gameplay performance impact are first-class acceptance requirements.
+
+Build permanent provider seams only where earned, then implement the smallest useful end-to-end live conversation slice.
+
+Do not yet build wake-word detection, always-listening behaviour, elaborate VAD, barge-in, provider discovery, model-owned conversation memory, or a broad Voice framework without live evidence that earns them.
+
+Keep the existing deterministic Cognition and developer diagnostics available as the truth-side reference during model and Voice testing.
+
+BSR-09 Dense Exploration Route Strategy is deferred for now because jump-by-jump guidance currently provides insufficient Commander gain while Elite retains route plotting and navigation execution authority.
