@@ -956,7 +956,7 @@ Read-only NavRoute awareness remains separate future work.
 
 Status:
 
-**COMPLETE / PRODUCTION VERIFIED / SEALED**
+**COMPLETE / PRODUCTION VERIFIED / LIVE ACCEPTED / SEALED**
 
 Representative language:
 
@@ -1027,6 +1027,44 @@ Next:
 Wire or verify the live host resources reaching CognitivePipeline, then test the best-hit question through the real running ARGUS experience.
 
 Mission Control remains presentation/orchestration only.
+
+#### BSR-08R1 - Partial-value opportunity acknowledgement
+
+**COMPLETED / PRODUCTION VERIFIED / LIVE ACCEPTED / SEALED**
+
+Production checkpoint:
+
+    28a41ab - feat: surface biological sweep partial value upside
+
+Live gameplay exposed a case where the provisional signal-richness leader was not the candidate with the strongest currently known Eligible catalogue-value possibility.
+
+R1 preserves the original BSR-08 ranking law while allowing Judgement to acknowledge meaningful non-decisive partial-value evidence.
+
+Preserve:
+
+    worth mentioning
+        !=
+    allowed to decide
+
+The highest currently known Eligible species catalogue base value:
+
+- is non-ranking partial evidence;
+- does not change the leader set;
+- does not change Judgement basis;
+- does not change completeness;
+- does not become expected payout;
+- does not become calibrated probability;
+- does not confirm species presence.
+
+Unknown leader value does not permit ARGUS to claim an alternative is higher.
+
+Knowledge conflict suppresses the acknowledgement.
+
+Mission Control startup now recovers BodyEnvironmentKnowledge from journal history and supplies that Knowledge to live CognitivePipeline requests.
+
+The host remains orchestration only.
+
+Integrated live acceptance passed after restart.
 
 ### Operation CODEX - BSR-08 Occurrence Catalogue Completion
 

@@ -51,7 +51,7 @@ Do not force 90 / 90.
 
 BSR-08:
 
-    COMPLETE / PRODUCTION VERIFIED / SEALED
+    COMPLETE / PRODUCTION VERIFIED / LIVE ACCEPTED / SEALED
 
 Representative Commander question:
 
@@ -100,7 +100,7 @@ The assembler does not rank.
 
 Status:
 
-    COMPLETE / PRODUCTION VERIFIED
+    COMPLETE / PRODUCTION VERIFIED / LIVE ACCEPTED
 
 Verified semantic path:
 
@@ -130,65 +130,95 @@ Verification:
     complete Core regression: GREEN / GIG
     authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
 
+## BSR-08R1 - Partial-Value Opportunity Acknowledgement
+
+Status:
+
+    COMPLETE / PRODUCTION VERIFIED / LIVE ACCEPTED / SEALED
+
+Production checkpoint:
+
+    28a41ab
+        feat: surface biological sweep partial value upside
+
+Live exploration exposed a useful distinction:
+
+    strongest fully comparable signal-richness evidence
+        !=
+    strongest currently known Eligible catalogue-value possibility
+
+R1 preserves the original BSR-08 winner law.
+
+The highest currently known Eligible species catalogue base value may survive into Judgement as explicitly non-ranking partial evidence.
+
+A non-leading candidate may receive a secondary acknowledgement when its known Eligible value possibility is strictly higher than the unique provisional leader's corresponding known possibility.
+
+That acknowledgement does not change the leader set, Judgement basis, completeness, dominance or signal weighting.
+
+It is not expected payout, calibrated probability, confirmed species presence or a bounded body-value range.
+
+Live accepted scenario:
+
+    Praea Euq UC-J b0 A 1
+        5 known biological signals
+        highest known Eligible possibility: 1,670,100 Cr
+
+    Praea Euq BD-J b0 1
+        4 known biological signals
+        highest known Eligible possibility: 3,703,200 Cr
+
+ARGUS retained Praea Euq UC-J b0 A 1 as the provisional SignalRichness leader while acknowledging Praea Euq BD-J b0 1 as having the stronger currently known Eligible catalogue-value possibility.
+
+ARGUS explicitly preserved the Partial-evidence caveat and did not let that acknowledgement overturn the comparison.
+
+Real-journal oracle verification replayed 107 Frontier journal files and 29,761 journal lines.
+
+The oracle recovered BiologicalSurveyKnowledge and BodyEnvironmentKnowledge for the retained live candidates and independently reproduced the expected R1 Judgement and Expression.
+
+Live acceptance also exposed and fixed two Mission Control composition gaps:
+
+1. startup full-history recovery now supplies journal history to RecoverBodyEnvironment;
+2. live Commander requests now supply _briefingService.BodyEnvironment to CognitivePipeline.
+
+Mission Control remains presentation/orchestration and does not own biological truth, ranking or the R1 acknowledgement decision.
+
+Verification:
+
+    R1 focused regression: 5 / 5 GREEN / GIG
+    complete Core regression: GREEN / GIG
+    authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
+    integrated Elite / ARGUS live acceptance: BIG GIG
+
 BSR-08 is complete.
-
-# BSR-08C State
-
-BSR-08C:
-
-    ACTIVE NEXT
-
-Objective:
-
-Wire the explicit Commander question:
-
-    Which one looks like the best hit?
-
-through existing Understanding and CognitivePipeline ownership so:
-
-1. retained Sweep candidates are assembled by BSR-08B;
-2. semantic comparative Judgement is decided by BSR-08A;
-3. Expression receives the already-decided semantic result;
-4. incomplete evidence, ties and tradeoffs remain visible;
-5. Expression does not invent or alter the ranking.
-
-This is a Commander-requested comparison.
-
-Do not remodel AutonomousJudgementContext to own it.
-
----
 
 # Exact Next Action
 
-Begin integrated live ARGUS acceptance for the completed BSR-08 capability.
+Begin BSR-09 reconnaissance only.
 
-Do not add another BSR production abstraction first.
+Review the current Dense Exploration Route Strategy contract against the live Commander need and existing authoritative travel, position and ship-capability Knowledge before production code.
 
-Inspect the current Mission Control / host runtime call into CognitivePipeline and verify that the already-owned live resources reach it:
+Representative Commander language:
 
-- Biological Sweep Memory;
-- BiologicalSurveyKnowledge;
-- BodyEnvironmentKnowledge;
-- existing CommanderState and information resources.
+    Keep the jumps short.
 
-Mission Control remains presentation/orchestration.
+Determine the smallest useful behavioural gain and what current evidence can truthfully support.
 
-It must not own the best-hit ranking or biological truth.
+Do not automatically implement NavRoute.
 
-Then exercise a real Commander flow in the running ARGUS application:
+Do not automatically add an external route provider.
 
-    Which one looks like the best hit?
+Do not build a generic route-planning subsystem merely because later BSR work may eventually need one.
 
-Validate both machine truth and cockpit experience.
+Preserve:
 
-Unit tests proved the machinery.
+    ship capability
+        !=
+    Commander route strategy
 
-The next gate proves integrated ARGUS behaviour.
+and:
 
-Brain first.
+    recommendation capability
+        !=
+    execution authority
 
-Model last.
-
-Truth outranks fluency.
-
-Unknown outranks invention.
+Repository evidence and the accepted TODO remain authoritative before BSR-09 production begins.
