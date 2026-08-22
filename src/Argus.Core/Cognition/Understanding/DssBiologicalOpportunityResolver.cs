@@ -61,12 +61,80 @@ public sealed class DssBiologicalOpportunityResolver
         }
 
 
+        return ResolveKnownGenuses(
+            surveyUpdate.BodyKey,
+            surveyUpdate.BodyName,
+            surveyUpdate.BiologicalSignalCount,
+            surveyUpdate.SurveyedGenuses,
+            environment);
+    }
+
+
+    /// <summary>
+    /// Resolves DSS-confirmed biological opportunity from already-accepted
+    /// persistent World Knowledge.
+    ///
+    /// This is the stable query-time counterpart to Resolve(...).
+    ///
+    /// It does not claim that a DSS event just occurred.
+    ///
+    /// BiologicalSurveyKnowledge remains authoritative for confirmed genus
+    /// truth and biological signal count.
+    ///
+    /// BodyEnvironmentKnowledge remains authoritative for environmental truth.
+    /// </summary>
+    public DssBiologicalOpportunityUnderstanding? ResolveKnownBody(
+        BodyBiologyKnowledge biologicalKnowledge,
+        BodyEnvironmentKnowledge bodyEnvironment)
+    {
+        ArgumentNullException.ThrowIfNull(
+            biologicalKnowledge);
+
+        ArgumentNullException.ThrowIfNull(
+            bodyEnvironment);
+
+
+        if (!biologicalKnowledge.HasSurveyedGenusEvidence)
+        {
+            return null;
+        }
+
+
+        BodyEnvironmentFacts? environment =
+            bodyEnvironment.Find(
+                biologicalKnowledge.Key.SystemAddress,
+                biologicalKnowledge.Key.BodyId);
+
+
+        if (environment is null)
+        {
+            return null;
+        }
+
+
+        return ResolveKnownGenuses(
+            biologicalKnowledge.Key,
+            biologicalKnowledge.BodyName,
+            biologicalKnowledge.BiologicalSignalCount,
+            biologicalKnowledge.SurveyedGenuses,
+            environment);
+    }
+
+
+    private static DssBiologicalOpportunityUnderstanding ResolveKnownGenuses(
+        BodyBiologyKey bodyKey,
+        string bodyName,
+        int? biologicalSignalCount,
+        IReadOnlyList<SurveyedBiologicalGenus> surveyedGenuses,
+        BodyEnvironmentFacts environment)
+    {
         var genusUnderstandings =
             new List<BiologicalOpportunityGenusUnderstanding>();
 
 
-        foreach (SurveyedBiologicalGenus surveyedGenus in
-                 surveyUpdate.SurveyedGenuses)
+        foreach (
+            SurveyedBiologicalGenus surveyedGenus
+            in surveyedGenuses)
         {
             genusUnderstandings.Add(
                 ResolveGenus(
@@ -109,23 +177,29 @@ public sealed class DssBiologicalOpportunityResolver
 
         return new DssBiologicalOpportunityUnderstanding(
             BodyKey:
-                surveyUpdate.BodyKey,
+                bodyKey,
+
             BodyName:
-                surveyUpdate.BodyName,
+                bodyName,
+
             BiologicalSignalCount:
-                surveyUpdate.BiologicalSignalCount,
+                biologicalSignalCount,
+
             Genuses:
                 genusUnderstandings,
+
             IsBodyValueRangeBounded:
                 bodyRangeBounded,
+
             HasKnowledgeConflict:
                 hasKnowledgeConflict,
+
             MinimumCatalogueBaseValue:
                 bodyMinimum,
+
             MaximumCatalogueBaseValue:
                 bodyMaximum);
     }
-
 
     private static BiologicalOpportunityGenusUnderstanding ResolveGenus(
         SurveyedBiologicalGenus surveyedGenus,
