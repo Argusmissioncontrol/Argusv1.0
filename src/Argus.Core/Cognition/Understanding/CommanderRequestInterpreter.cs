@@ -73,7 +73,11 @@ public sealed class CommanderRequestInterpreter
 
         if (
             text == "which one looks like the best hit?" ||
-            text == "which one looks like the best hit"
+            text == "which one looks like the best hit" ||
+            text == "which looks like the best hit?" ||
+            text == "which looks like the best hit" ||
+            text == "which one looks most promising?" ||
+            text == "which one looks most promising"
         )
         {
             return new CommanderRequestInterpretation(
