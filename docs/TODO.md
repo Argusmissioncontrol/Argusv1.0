@@ -24,52 +24,53 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Latest production implementation:
+Latest engineering checkpoint:
 
-    0cc65e7
-        feat: add sourced Labiata Extremus and Deltahedronix occurrence rules
+    17c90ba
+        test: close CODEX-05 and CODEX-06 regression gate
 
-Verified production boundary:
+Operation CODEX BSR gate:
 
-- genuine focused RED: 42 / 42 failed as expected
-- focused GREEN: 42 / 42 passed
-- broad Concha / Fumerola / Recepta regression: GREEN / GIG
-- complete Core regression: GREEN / GIG
-- authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
-- git diff --check: GREEN / GIG
+**SATISFIED**
 
 Current occurrence field:
 
-- original Odyssey: 84 / 90 represented
-- missing: 6 / 90
-- Concha: 3 / 4 represented / incomplete
-- Fumerola: 4 / 4 species represented / Knowledge still Partial
-- Recepta: 3 / 3 species represented / Knowledge still Partial
+- 84 / 90 original Odyssey species represented
+- 6 / 90 explicit truth deferrals
+- do not force 90 / 90
 
-Labiata, Extremus and Deltahedronix are completed production work.
+CODEX-05:
 
-Remaining unresolved truth-canaries:
+- COMPLETE
+- 15 broad prediction regression tests
 
-- Aleoida Spica
-- Clypeus Speculumi
-- Concha Aureolas
-- Electricae Pluma
-- Electricae Radialem
-- Frutexa Flabellum
+CODEX-06:
+
+- COMPLETE
+- 7 DSS narrowing regression tests
+
+Combined focused verification:
+
+- 22 / 22 GREEN / GIG
+- broad occurrence + DSS: GREEN / GIG
+- complete Core: GREEN / GIG
+- Windows solution: GREEN / WARNING-CLEAN / GIG
 
 Current active engineering slice:
 
-**CODEX-04 SIX-CANARY IMPACT + BSR BLOCKER REASSESSMENT**
+**BSR-08 - EXOBIOLOGY OPPORTUNITY RANKING / BEST HIT**
 
 Status:
 
-**READ-ONLY NEXT**
+**ACTIVE NEXT / UNBLOCKED**
 
-Do not force 90 / 90.
+Implement comparative evidence-supported biological opportunity.
 
-Determine whether each remaining occurrence gap materially biases Biological Sweep.
+Do not manufacture calibrated probability.
 
-If the remaining six do not invalidate BSR ranking, narrow or remove the BSR-08 blocker and resume BSR against explicit Partial Knowledge.
+Do not reward a candidate merely because its biology has better catalogue coverage.
+
+Unknown and Partial remain legitimate.
 
 ---
 
@@ -960,73 +961,54 @@ Read-only NavRoute awareness remains separate future work.
 
 Status:
 
-**PLANNED / BLOCKED ON OCCURRENCE-KNOWLEDGE COMPLETION**
+**ACTIVE NEXT / CODEX GATE SATISFIED**
 
-Representative meanings include:
+Representative language:
 
-`Which one looks like the best hit?`
+    Which one looks like the best hit?
 
-`What was our best biological prospect?`
+ARGUS may compare evidence-supported biological opportunity across retained Biological Sweep candidates.
 
-The predictive foundation already exists.
+The Commander remains the decision-maker.
 
-Authoritative body/environment facts can support deterministic biological
-occurrence prediction before DSS.
+The ranking must be deterministic ARGUS-owned Judgement.
 
-DSS genus evidence narrows and strengthens that prediction.
-
-Organic scan evidence provides stronger biological identity again.
-
-Current blocker:
-
-The specialist occurrence catalogue is intentionally incomplete.
-
-A cross-candidate ranking must not prefer one body merely because ARGUS has
-better catalogue coverage for that body's possible biology.
-
-Before BSR-08 comparative Judgement is accepted, complete the earned
-provenance-backed occurrence catalogue sufficiently for fair comparison across
-relevant Odyssey surface exobiology.
-
-Required sequence:
-
-    audit current occurrence coverage
-        ->
-    complete missing provenance-backed occurrence rules
-        ->
-    regression-test FSS/environment-driven prediction broadly
-        ->
-    preserve explicit Unknown / Partial where necessary
-        ->
-    implement comparative biological-opportunity Judgement
-
-ARGUS may then combine:
-
-- biological signal count;
-- body environment;
-- supported occurrence candidates;
-- deterministic value knowledge;
-- evidence strength;
-- specialist uncertainty.
+It must not be owned by Expression or a generative model.
 
 Preserve:
 
-    strongest evidence-supported opportunity
+    environmental possibility
         !=
-    highest signal count
+    confirmed biological presence
+
+    catalogue base value
         !=
-    closest candidate
+    calibrated expected payout
+
+    more complete specialist Knowledge
         !=
-    best-covered candidate in ARGUS's catalogue
+    better opportunity
 
-Do not manufacture numeric probability.
+    best opportunity
+        !=
+    Commander must visit
 
-Unknown and Partial remain valid results.
+Rules:
 
-After the Commander selects a candidate, preferred practical integration is a
-one-shot system-name clipboard handoff followed by manual Galaxy Map plotting.
+- do not manufacture calibrated probability;
+- do not turn Unknown into zero;
+- do not reward catalogue coverage completeness;
+- preserve Partial / Unknown uncertainty;
+- preserve incomplete comparisons where evidence cannot support a unique winner;
+- use authoritative retained sweep membership and body/system truth;
+- silence or an explicitly incomplete answer remains valid when comparative Judgement is not earned.
 
----
+Operation CODEX no longer blocks this capability.
+
+Exact next action:
+
+    inspect the current Biological Sweep, occurrence-understanding and Judgement implementation boundaries before designing the smallest best-hit comparison model
+
 ### Operation CODEX - BSR-08 Occurrence Catalogue Completion
 
 Status:
@@ -1343,110 +1325,78 @@ normalized.
 
 Status:
 
-**ACTIVE / 84 OF 90 REPRESENTED / 6 MISSING / SIX TRUTH-CANARIES REMAIN**
+**COMPLETE FOR BSR-08 GATE / 84 OF 90 REPRESENTED / SIX EXPLICIT TRUTH DEFERRALS**
 
-Latest production implementation:
+CODEX-04 has removed sufficient catalogue-coverage bias for BSR-08 comparative Judgement.
 
-    0cc65e7 - feat: add sourced Labiata Extremus and Deltahedronix occurrence rules
+Represented original-Odyssey occurrence field:
 
-#### Labiata / Extremus / Deltahedronix production closure
+    84 / 90
 
-Concha Labiata:
+Remaining explicit truth deferrals:
 
-    REPRESENTED / Partial / SpecialistReference
-
-    $Codex_Ent_Conchas_03
-    CarbonDioxide + Rocky/HMC + temperature < 190 K + gravity <= 0.27 G
-
-Fumerola Extremus:
-
-    REPRESENTED / Partial / SpecialistReference
-
-    $Codex_Ent_Fumerolas_02
-    non-Helium + Rocky/HMC + silicate/iron/metallic/rocky volcanism + gravity <= 0.27 G
-
-    conflicting ammonia/nitrogen volcanic wording remains unpromoted
-
-Recepta Deltahedronix:
-
-    REPRESENTED / Partial / SpecialistReference
-
-    $Codex_Ent_Recepta_02
-    SulphurDioxide + Rocky/HMC + gravity <= 0.27 G
-
-    CarbonDioxide observations remain an explicit game/Codex discrepancy
-
-Verification:
-
-    genuine RED: 42 / 42
-    focused GREEN: 42 / 42
-    broad three-genus regression: GREEN / GIG
-    complete Core: GREEN / GIG
-    Windows solution: GREEN / WARNING-CLEAN / GIG
-    git diff --check: GREEN / GIG
-
-#### Current occurrence field
-
-    84 / 90 represented
-    6 / 90 missing
-
-Fumerola:
-
-    4 / 4 species represented
-    occurrence Knowledge remains Partial
-
-Recepta:
-
-    3 / 3 species represented
-    occurrence Knowledge remains Partial
-
-#### Remaining six truth-canaries
-
-1. Aleoida Spica - canonical negative-region breadth unresolved.
+1. Aleoida Spica - exact canonical negative-region breadth unresolved.
 2. Clypeus Speculumi - parent-star-distance semantics and threshold unresolved.
-3. Concha Aureolas - atmosphere evidence contradictory.
-4. Electricae Pluma - stellar truth and occurrence integration unresolved.
-5. Electricae Radialem - nebula-proximity semantics and Knowledge ownership unresolved.
-6. Frutexa Flabellum - canonical negative-region breadth unresolved despite field evidence.
+3. Concha Aureolas - specialist atmosphere evidence contradictory.
+4. Electricae Pluma - qualifying stellar occurrence set unresolved.
+5. Electricae Radialem - defensible nebula-proximity semantics absent.
+6. Frutexa Flabellum - exact canonical negative-region breadth unresolved.
 
-#### BSR-08 relationship
+These six are not ordinary backlog candidates.
+
+They remain Unknown because truth evidence does not currently earn stronger production claims.
 
 Do not force 90 / 90.
 
-Judge these six by their real impact on Biological Sweep ranking rather than catalogue completion percentage.
-
-#### Exact next CODEX-04 action
-
-Perform one read-only six-canary BSR impact and capability assessment.
-
-Classify each unresolved species as materially BSR-blocking, capability-resolvable, or safe to remain explicitly unknown while BSR proceeds.
-
-Unknown is preferable to invented game truth.
+CODEX-04 no longer blocks BSR-08.
 
 ### CODEX-05 - Broad Prediction Regression
 
-Replace Planet-A-heavy confidence with deliberately varied synthetic
-environments.
+Status:
 
-Exercise materially different combinations such as:
+**COMPLETE**
 
-- body classes;
-- atmospheric families;
-- hot/cold temperature bands;
-- gravity boundaries;
+Regression checkpoint:
+
+    17c90ba
+
+Focused characterization:
+
+    15 tests
+
+Verified dimensions include materially varied:
+
+- body class;
+- atmosphere;
+- temperature;
+- gravity;
+- pressure;
 - volcanism;
 - atmospheric composition;
-- galactic regions;
-- stellar restrictions;
-- unusual spatial/system restrictions where earned.
+- galactic region;
+- exact-system scope;
+- MissingFacts / Indeterminate behaviour;
+- Partial mismatch versus Complete ineligibility.
 
-Test both positive and negative cases.
+Unknown remains distinct from NotEligible.
 
-Test Unknown separately from NotEligible.
+No production implementation change was required.
 
 ### CODEX-06 - DSS Narrowing Regression
 
-Prove that:
+Status:
+
+**COMPLETE**
+
+Regression checkpoint:
+
+    17c90ba
+
+Focused characterization:
+
+    7 tests
+
+Verified law:
 
     environment predicts possibilities
         ->
@@ -1454,7 +1404,15 @@ Prove that:
         ->
     possibilities narrow truthfully
 
-DSS must not manufacture environmental eligibility.
+DSS does not manufacture environmental eligibility.
+
+Incomplete specialist coverage remains incomplete.
+
+Known candidate values do not manufacture a bounded body-value range when specialist coverage is incomplete.
+
+Unknown DSS genus evidence does not invent species.
+
+No production implementation change was required.
 
 ### CODEX-07 - Field Verification
 

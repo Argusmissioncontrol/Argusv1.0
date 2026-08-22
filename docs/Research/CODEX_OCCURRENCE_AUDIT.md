@@ -8910,3 +8910,115 @@ Do not force 90 / 90.
 Exact next action:
 
     perform one read-only six-canary BSR impact and capability assessment
+
+---
+
+## CODEX-05/06 Regression Closure and BSR-08 Gate Decision
+
+Date:
+
+    2026-08-22
+
+Test-only checkpoint:
+
+    17c90ba
+        test: close CODEX-05 and CODEX-06 regression gate
+
+### CODEX-05
+
+Status:
+
+    COMPLETE
+
+Focused broad-prediction characterization:
+
+    15 tests
+
+The regression deliberately exercises varied environmental dimensions rather than relying on one Planet-A-style happy path.
+
+It protects the distinction:
+
+    Unknown / Indeterminate
+        !=
+    biological ineligibility
+
+### CODEX-06
+
+Status:
+
+    COMPLETE
+
+Focused DSS-narrowing characterization:
+
+    7 tests
+
+Verified:
+
+    environmental opportunity
+        ->
+    DSS genus evidence
+        ->
+    truthful narrowing
+
+DSS does not manufacture occurrence eligibility.
+
+Incomplete specialist coverage does not manufacture bounded catalogue-value certainty.
+
+Combined focused regression:
+
+    22 / 22 GREEN / GIG
+
+Broader verification:
+
+    broad occurrence + DSS regression: GREEN / GIG
+    complete Core regression: GREEN / GIG
+    authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
+    production-code changes: ZERO
+
+### CODEX-04 BSR-gate disposition
+
+Original Odyssey occurrence field:
+
+    84 / 90 represented
+    6 / 90 explicit truth deferrals
+
+Remaining deferred species:
+
+- Aleoida Spica
+- Clypeus Speculumi
+- Concha Aureolas
+- Electricae Pluma
+- Electricae Radialem
+- Frutexa Flabellum
+
+The remaining six are deliberately Unknown because available evidence does not earn stronger production truth.
+
+Do not force 90 / 90.
+
+### BSR-08 gate decision
+
+The catalogue-coverage blocker is removed.
+
+BSR-08 is now allowed to proceed because:
+
+- catalogue bias has been materially reduced;
+- unresolved omissions are explicit rather than hidden;
+- Partial mismatch remains non-impossibility;
+- DSS narrowing is regression-proven not to manufacture eligibility;
+- incomplete specialist coverage cannot masquerade as bounded value certainty.
+
+BSR-08 must still preserve:
+
+- Unknown and Partial;
+- incomplete comparison;
+- Commander authority;
+- deterministic ARGUS-owned semantic Judgement;
+- Brain first, model last.
+
+CODEX-07 field verification remains useful future evidence work.
+
+It is not required as a blanket prerequisite for BSR-08.
+
+Exact next action:
+
+    enter BSR-08 through a read-only repository inspection of current Biological Sweep, occurrence-understanding and Judgement ownership

@@ -16,12 +16,15 @@ Branch:
 
     feature/explorer-open-loop-continuity
 
-Latest production implementation:
+Latest engineering checkpoint:
+
+    17c90ba
+        test: close CODEX-05 and CODEX-06 regression gate
+
+Latest occurrence production checkpoint:
 
     0cc65e7
         feat: add sourced Labiata Extremus and Deltahedronix occurrence rules
-
-The production commit is local until this continuity seal is pushed.
 
 Known intentional untracked Commander evidence:
 
@@ -34,107 +37,18 @@ Never use git add .
 
 ---
 
-# Latest Verified Production Boundary
+# Operation CODEX Closure State
 
-CODEX-04 now represents three formerly deferred truth-canaries as conservative Partial occurrence paths:
+CODEX-04 catalogue-population gate:
 
-- Concha Labiata
-- Fumerola Extremus
-- Recepta Deltahedronix
-
-Verification:
-
-    genuine focused RED: 42 / 42 failed while production was absent
-    focused GREEN: 42 / 42 passed
-    broad Concha / Fumerola / Recepta regression: GREEN / GIG
-    complete Core regression: GREEN / GIG
-    authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
-    git diff --check: GREEN / GIG
-
-No new occurrence-evaluator primitive was required.
-
----
-
-# Represented Canary Boundaries
-
-## Concha Labiata
-
-    $Codex_Ent_Conchas_03
-    2,352,400 Cr
-    SpecialistReference / Partial
-
-Represented:
-
-    CarbonDioxide
-    + Rocky body OR High metal content body
-    + SurfaceTemperatureK < 190 K
-    + SurfaceGravityG <= 0.27 G
-
-The wider empirical temperature envelope, CarbonDioxideRich, pressure and mandatory no-volcanism remain unpromoted.
-
-Commander observations exist, but environmental-path corroboration has not been established.
-
-FieldCorroborated: NOT EARNED
-
-## Fumerola Extremus
-
-    $Codex_Ent_Fumerolas_02
-    16,202,800 Cr
-    SpecialistReference / Partial
-
-Represented:
-
-    non-Helium atmosphere
-    + Rocky body OR High metal content body
-    + silicate OR iron OR metallic OR rocky volcanism
-    + SurfaceGravityG <= 0.27 G
-
-Conflicting ammonia/nitrogen volcanic wording remains explicit unpromoted evidence.
-
-FieldCorroborated: NOT EARNED
-
-## Recepta Deltahedronix
-
-    $Codex_Ent_Recepta_02
-    16,202,800 Cr
-    SpecialistReference / Partial
-
-Represented:
-
-    SulphurDioxide atmosphere
-    + Rocky body OR High metal content body
-    + SurfaceGravityG <= 0.27 G
-
-Known CarbonDioxide occurrence remains an explicit game/Codex discrepancy and is not promoted into intended primary-atmosphere truth.
-
-FieldCorroborated: NOT EARNED
-
----
-
-# Operation CODEX Current State
-
-CODEX-04:
-
-    ACTIVE
+    CLOSED FOR BSR-08
 
 Original Odyssey occurrence field:
 
     84 / 90 represented
-    6 / 90 missing
+    6 / 90 deliberately unresolved
 
-Genus species-count state:
-
-    Aleoida: 4 / 5 represented
-    Clypeus: 2 / 3 represented
-    Concha: 3 / 4 represented
-    Electricae: 0 / 2 represented
-    Frutexa: 6 / 7 represented
-    Fumerola: 4 / 4 species represented; occurrence Knowledge remains Partial
-    Recepta: 3 / 3 species represented; occurrence Knowledge remains Partial
-
-Species-count completion does not imply Complete occurrence Knowledge.
-
-Remaining six unresolved truth-canaries:
+The six remaining species are explicit truth deferrals rather than ordinary unimplemented candidates:
 
 - Aleoida Spica
 - Clypeus Speculumi
@@ -143,38 +57,106 @@ Remaining six unresolved truth-canaries:
 - Electricae Radialem
 - Frutexa Flabellum
 
----
+Do not force 90 / 90.
 
-# Remaining Truth Deferrals
+Unknown and Partial remain legitimate occurrence outcomes.
 
-1. Aleoida Spica - canonical negative-region breadth remains unresolved.
-2. Clypeus Speculumi - parent-star-distance semantics and threshold remain unresolved; DistanceFromArrivalLS is not a substitute.
-3. Concha Aureolas - current specialist atmosphere evidence remains internally contradictory.
-4. Electricae Pluma - qualifying stellar-set truth and occurrence integration remain unresolved.
-5. Electricae Radialem - defended nebula-proximity semantics and a nebula Knowledge owner remain absent.
-6. Frutexa Flabellum - canonical negative-region breadth remains unresolved despite Commander field observations.
+## CODEX-05
+
+Status:
+
+    COMPLETE / REGRESSION-PROTECTED
+
+Broad prediction regression:
+
+    15 focused tests
+
+The regression exercises materially varied occurrence dimensions and explicitly distinguishes Unknown / Indeterminate from biological ineligibility.
+
+## CODEX-06
+
+Status:
+
+    COMPLETE / REGRESSION-PROTECTED
+
+DSS narrowing regression:
+
+    7 focused tests
+
+The regression proves DSS narrows environmentally supported possibilities without manufacturing eligibility.
+
+Combined CODEX-05/06 focused boundary:
+
+    22 / 22 GREEN / GIG
+
+Campaign verification:
+
+    broad occurrence + DSS regression: GREEN / GIG
+    complete Core regression: GREEN / GIG
+    authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
+    production files changed by CODEX-05/06: ZERO
+
+Test-only checkpoint:
+
+    17c90ba
+
+CODEX-07 field verification remains valid future evidence work but is not a BSR-08 prerequisite.
 
 ---
 
 # BSR-08 State
 
-BSR-08 remains blocked pending one explicit six-canary occurrence-bias impact reassessment.
+BSR-08:
 
-The blocker does not imply that ARGUS must manufacture 90 / 90 occurrence certainty.
+    ACTIVE NEXT / CODEX GATE SATISFIED
+
+The catalogue-coverage blocker is removed.
+
+Reason:
+
+- occurrence coverage is sufficiently reconciled for comparative work;
+- unresolved species are explicit truth boundaries rather than hidden omissions;
+- Partial mismatch is not biological impossibility;
+- DSS narrowing cannot manufacture environmental eligibility;
+- incomplete specialist coverage does not produce invented bounded catalogue-value ranges.
+
+BSR-08 may now implement:
+
+    Which one looks like the best hit?
+
+Preserve:
+
+    evidence-supported opportunity
+        !=
+    calibrated probability
+
+and:
+
+    better catalogue coverage
+        !=
+    better biological opportunity
+
+Unknown and Partial must remain legitimate.
+
+Judgement owns comparative behavioural significance.
+
+Expression does not own the ranking.
 
 ---
 
 # Exact Next Action
 
-Perform one read-only six-canary BSR impact and capability assessment.
+Begin BSR-08 with a read-only implementation-entry inspection.
 
-Classify each remaining canary as:
+Inspect the existing Biological Sweep candidate, occurrence-understanding and Judgement boundaries.
 
-- materially BSR-blocking;
-- resolvable by an earned narrow capability;
-- or safe to remain explicitly unknown while BSR proceeds.
+Then define the smallest deterministic comparative opportunity model that can answer the best-hit question without:
 
-Do not force 90 / 90.
+- manufacturing probability;
+- treating Unknown as zero;
+- rewarding catalogue completeness;
+- moving semantic ranking into Expression or a generative model;
+- changing Commander authority.
 
 Brain first.
 
