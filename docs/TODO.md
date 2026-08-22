@@ -26,8 +26,8 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest engineering checkpoint:
 
-    19508b4
-        feat: add Biological Sweep opportunity judgement
+    e293490
+        feat: assemble Biological Sweep opportunity judgement context
 
 Operation CODEX BSR gate:
 
@@ -39,25 +39,25 @@ BSR-08:
 
 BSR-08A:
 
+**COMPLETE / SEALED**
+
+Comparative opportunity Judgement is deterministic and score-free.
+
+BSR-08B:
+
 **COMPLETE / PRODUCTION VERIFIED**
 
-Comparative opportunity law:
-
-- deterministic Judgement;
-- no scalar score;
-- no calibrated probability;
-- Unknown is not zero;
-- catalogue completeness earns no preference;
-- Knowledge conflict cannot be ranked away;
-- evidence tradeoffs remain explicit.
+Stable World-Knowledge opportunity context is now assembled without fake DSS freshness or Memory duplication.
 
 Current active engineering slice:
 
-**BSR-08B - OPPORTUNITY CONTEXT ASSEMBLY**
+**BSR-08C - COMMANDER BEST-HIT REQUEST / END-TO-END SEMANTIC PATH**
 
-Join retained Biological Sweep membership and authoritative body biology truth to existing DSS biological-opportunity Understanding, then construct the BSR-08A Judgement candidates.
+Connect the explicit Commander best-hit question to BSR-08B assembly and BSR-08A Judgement, then express the already-decided semantic result.
 
-Do not add generic ranking infrastructure.
+Expression must not rank.
+
+Unknown, incomplete comparisons, ties and evidence tradeoffs remain legitimate.
 
 ---
 
@@ -948,7 +948,7 @@ Read-only NavRoute awareness remains separate future work.
 
 Status:
 
-**ACTIVE / BSR-08A COMPLETE / BSR-08B NEXT**
+**ACTIVE / BSR-08A COMPLETE / BSR-08B COMPLETE / BSR-08C NEXT**
 
 Representative language:
 
@@ -958,60 +958,89 @@ Representative language:
 
 Status:
 
-**COMPLETE / PRODUCTION VERIFIED**
+**COMPLETE / SEALED**
 
-Production checkpoint:
-
-    19508b4 - feat: add Biological Sweep opportunity judgement
-
-Implemented as:
+Implemented by:
 
     BiologicalSweepOpportunityJudgementResolver
 
-The resolver owns deterministic comparative Judgement.
-
-It deliberately has:
+Law:
 
 - no numeric opportunity score;
 - no calibrated probability;
-- no arbitrary signal/value weighting;
-- no catalogue-completeness preference;
-- no conversion of Unknown to zero.
-
-A candidate may eliminate another candidate only when accepted comparable evidence establishes it is no worse on every comparable dimension and strictly better on at least one.
-
-Knowledge conflict cannot be ranked away.
-
-Tradeoffs and ties remain legitimate outcomes.
-
-Incomplete evidence remains explicit.
-
-The Commander remains the decision-maker.
+- Unknown is not zero;
+- catalogue completeness is not a preference;
+- Knowledge conflict cannot be ranked away;
+- dominance requires evidence that one candidate is no worse on every comparable dimension and strictly better on at least one;
+- ties and tradeoffs remain valid Judgement outcomes.
 
 #### BSR-08B - Opportunity context assembly
 
 Status:
 
+**COMPLETE / PRODUCTION VERIFIED**
+
+Production checkpoint:
+
+    e293490 - feat: assemble Biological Sweep opportunity judgement context
+
+Implemented through:
+
+    DssBiologicalOpportunityResolver.ResolveKnownBody
+
+and:
+
+    BiologicalSweepOpportunityJudgementCandidateResolver
+
+Ownership:
+
+- Sweep state supplies retained identity only;
+- BiologicalSurveyKnowledge supplies biological body truth;
+- BodyEnvironmentKnowledge supplies environmental truth;
+- DSS opportunity Understanding supplies conflict and bounded-value knowledge when actually earned;
+- the assembler does not rank;
+- no fresh DSS event is fabricated;
+- no biological/value state is copied into Sweep Memory.
+
+Verification:
+
+    focused: 11 / 11 GREEN
+    broad BSR-08 + DSS: GREEN
+    complete Core: GREEN
+    Windows solution: GREEN / WARNING-CLEAN
+
+#### BSR-08C - Commander best-hit request
+
+Status:
+
 **ACTIVE NEXT**
 
-Construct Judgement candidates from existing authoritative ARGUS-owned truth.
+Implement the explicit Commander-requested semantic path.
 
-Required inputs:
+Required order:
 
-- retained Biological Sweep membership;
-- body identity/name;
-- biological signal count when known;
-- DSS biological-opportunity Understanding when available;
-- Knowledge conflict;
-- bounded catalogue-value range only when upstream Understanding has earned it.
+    retained Biological Sweep membership
+        ->
+    BSR-08B opportunity candidate assembly
+        ->
+    BSR-08A comparative Judgement
+        ->
+    semantic best-hit result
+        ->
+    Expression
 
-No new Memory is justified.
+Expression may verbalize:
 
-No generic scoring abstraction is justified.
+- a unique complete leader;
+- a provisional leader under incomplete evidence;
+- a tie;
+- an unresolved evidence tradeoff;
+- unavailable comparison;
+- known-empty Sweep.
 
-AutonomousJudgementContext is not the owner of this Commander-requested comparison.
+Expression must not choose the leader itself.
 
-After BSR-08B, integrate the explicit Commander request and downstream Expression without moving semantic ranking out of Judgement.
+Commander authority remains unchanged.
 
 ### Operation CODEX - BSR-08 Occurrence Catalogue Completion
 

@@ -18,13 +18,8 @@ Branch:
 
 Latest engineering checkpoint:
 
-    19508b4
-        feat: add Biological Sweep opportunity judgement
-
-Latest occurrence production checkpoint:
-
-    0cc65e7
-        feat: add sourced Labiata Extremus and Deltahedronix occurrence rules
+    e293490
+        feat: assemble Biological Sweep opportunity judgement context
 
 Known intentional untracked Commander evidence:
 
@@ -37,70 +32,18 @@ Never use git add .
 
 ---
 
-# Operation CODEX Closure State
+# Operation CODEX State
 
-CODEX-04 catalogue-population gate:
+CODEX BSR gate:
 
-    CLOSED FOR BSR-08
+    SATISFIED
 
 Original Odyssey occurrence field:
 
     84 / 90 represented
-    6 / 90 deliberately unresolved
-
-The six remaining species are explicit truth deferrals rather than ordinary unimplemented candidates:
-
-- Aleoida Spica
-- Clypeus Speculumi
-- Concha Aureolas
-- Electricae Pluma
-- Electricae Radialem
-- Frutexa Flabellum
+    6 / 90 explicit truth deferrals
 
 Do not force 90 / 90.
-
-Unknown and Partial remain legitimate occurrence outcomes.
-
-## CODEX-05
-
-Status:
-
-    COMPLETE / REGRESSION-PROTECTED
-
-Broad prediction regression:
-
-    15 focused tests
-
-The regression exercises materially varied occurrence dimensions and explicitly distinguishes Unknown / Indeterminate from biological ineligibility.
-
-## CODEX-06
-
-Status:
-
-    COMPLETE / REGRESSION-PROTECTED
-
-DSS narrowing regression:
-
-    7 focused tests
-
-The regression proves DSS narrows environmentally supported possibilities without manufacturing eligibility.
-
-Combined CODEX-05/06 focused boundary:
-
-    22 / 22 GREEN / GIG
-
-Campaign verification:
-
-    broad occurrence + DSS regression: GREEN / GIG
-    complete Core regression: GREEN / GIG
-    authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
-    production files changed by CODEX-05/06: ZERO
-
-Test-only checkpoint:
-
-    17c90ba
-
-CODEX-07 field verification remains valid future evidence work but is not a BSR-08 prerequisite.
 
 ---
 
@@ -108,53 +51,105 @@ CODEX-07 field verification remains valid future evidence work but is not a BSR-
 
 BSR-08:
 
-    ACTIVE / BSR-08A COMPLETE
+    ACTIVE / BSR-08A COMPLETE / BSR-08B COMPLETE
 
-BSR-08A comparative opportunity Judgement is now implemented and verified.
+## BSR-08A
 
-Production checkpoint:
+Comparative opportunity Judgement:
 
-    19508b4
-        feat: add Biological Sweep opportunity judgement
+    COMPLETE / SEALED
 
 Owned law:
 
-- comparison is deterministic ARGUS-owned Judgement;
-- no scalar opportunity score exists;
-- no calibrated probability is manufactured;
+- deterministic ARGUS-owned Judgement;
+- no scalar opportunity score;
+- no calibrated probability;
 - Unknown is never converted to zero;
 - catalogue completeness is not rewarded;
 - Knowledge conflict cannot be ranked away;
-- genuine evidence tradeoffs remain unresolved rather than being hidden by arbitrary weighting;
-- a complete comparison may still produce multiple leaders;
-- an incomplete comparison may expose a provisional leader without pretending certainty.
+- genuine evidence tradeoffs remain explicit.
 
-The comparison uses a non-dominated evidence set rather than arbitrary signal/value weights.
+## BSR-08B
 
-BSR-08A does not extend AutonomousJudgementContext.
+Opportunity-context assembly:
 
-The Commander-requested best-hit comparison remains distinct from spontaneous autonomous-attention arbitration.
+    COMPLETE / PRODUCTION VERIFIED
 
-BSR-08B is next.
+Production checkpoint:
+
+    e293490
+        feat: assemble Biological Sweep opportunity judgement context
+
+Verified ownership:
+
+- retained Biological Sweep state supplies candidate identity;
+- BiologicalSurveyKnowledge supplies body name, biological signal count and surveyed-genus truth;
+- BodyEnvironmentKnowledge supplies environmental truth;
+- DssBiologicalOpportunityResolver now supports stable query-time World Knowledge through ResolveKnownBody;
+- the stable entry does not fabricate a fresh DSS semantic event;
+- BiologicalSweepOpportunityJudgementCandidateResolver performs assembly only;
+- ranking remains exclusively BSR-08A Judgement;
+- Sweep Memory does not acquire copied biological/value state;
+- retained candidates with missing World Knowledge remain explicit Unknown candidates.
+
+Verification:
+
+    genuine compile RED: GIG
+    focused GREEN: 11 / 11
+    broad BSR-08 + DSS regression: GREEN / GIG
+    complete Core regression: GREEN / GIG
+    authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
+
+---
+
+# BSR-08C State
+
+BSR-08C:
+
+    ACTIVE NEXT
+
+Objective:
+
+Wire the explicit Commander question:
+
+    Which one looks like the best hit?
+
+through existing Understanding and CognitivePipeline ownership so:
+
+1. retained Sweep candidates are assembled by BSR-08B;
+2. semantic comparative Judgement is decided by BSR-08A;
+3. Expression receives the already-decided semantic result;
+4. incomplete evidence, ties and tradeoffs remain visible;
+5. Expression does not invent or alter the ranking.
+
+This is a Commander-requested comparison.
+
+Do not remodel AutonomousJudgementContext to own it.
+
+---
 
 # Exact Next Action
 
-Begin BSR-08B.
+Implement BSR-08C as the smallest end-to-end Commander-request path.
 
-Inspect and join the existing authoritative inputs needed to construct BiologicalSweepOpportunityJudgementCandidate records:
+Inspect the existing request-interpreter patterns for most-signals and closest-candidate Biological Sweep questions.
 
-- retained Biological Sweep membership;
-- authoritative body identity and name;
-- authoritative biological signal count;
-- fresh DSS biological-opportunity Understanding where available;
-- Knowledge conflict state;
-- genuinely bounded catalogue-value range only when upstream Understanding has earned it.
+Add the best-hit request semantics alongside them, then connect:
 
-Do not add a generic scoring framework.
+    Commander request
+        -> Understanding
+        -> BSR-08B candidate assembly
+        -> BSR-08A Judgement
+        -> semantic result
+        -> Expression
 
-Do not put ranking into Expression.
+Preserve known-empty, unavailable, incomplete, tie, tradeoff and provisional-leader outcomes.
 
-Do not extend autonomous attention merely because comparative Judgement now exists.
+Do not calculate a score.
+
+Do not manufacture probability.
+
+Do not allow Expression to rank.
 
 Brain first.
 
