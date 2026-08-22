@@ -26,9 +26,9 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest sealed implementation / live capability checkpoint:
 
-`85901744db4650e6bc17046e346790d43123436d`
+`6cc8972c4ccf6cc94e87f214ce206efc4fc121c9`
 
-`feat: wire local speech input into commander cognition`
+`feat: add shadow natural expression provider`
 
 Current working branch:
 
@@ -49,119 +49,222 @@ Implemented and proven:
 - provider-neutral `ISpeechToText`;
 - local Whisper.net provider;
 - Whisper `base.en`;
-- CPU runtime;
-- 6-thread accepted baseline;
+- CPU / 6-thread accepted baseline;
 - WASAPI default-microphone acquisition;
 - 16 kHz / 16-bit / mono push-to-talk capture;
-- on-screen PTT control;
+- on-screen PTT;
 - recognised Commander speech enters the SAME existing Commander Cognition path
   as typed input;
 - no parallel Voice brain;
-- no generative-model involvement in Commander interpretation;
-- genuine live microphone acceptance against the existing BSR-08 best-hit
-  Commander path.
+- no generative-model ownership of Commander interpretation.
 
-Important checkpoints:
+Key checkpoints:
 
 `b1478035a2fec5816200be0c1e001764497e5698`
 
 `feat: add local speech-to-text boundary`
 
-and final live input:
+`308a72f`
+
+`feat: add push-to-talk microphone capture`
 
 `85901744db4650e6bc17046e346790d43123436d`
 
 `feat: wire local speech input into commander cognition`
 
-The intermediate sealed microphone-capture checkpoint exists in Git ancestry.
+Live microphone acceptance passed against the established BSR-08 best-hit
+semantic path.
 
-Read the exact hash from Git rather than inventing it.
+Current PTT remains an on-screen hold control.
 
-Current accepted STT baseline:
-
-    Whisper base.en
-    CPU
-    6 threads
-
-Current PTT is an on-screen mouse hold control.
-
-Global/game-focused PTT has not yet been implemented.
+Global/game-focused PTT is not implemented.
 
 ---
 
-## VOICE-00B - Local Model-Assisted Expression
+## VOICE-00B1 - Shadow Natural Expression
 
 Status:
 
-**RECONNAISSANCE NEXT / NO PRODUCTION MODEL INTEGRATION YET**
+**COMPLETED / LIVE ACCEPTED / SEALED**
+
+Implementation checkpoint:
+
+`6cc8972c4ccf6cc94e87f214ce206efc4fc121c9`
+
+`feat: add shadow natural expression provider`
 
 Commander gain:
 
-ARGUS keeps ownership of the semantic answer while a replaceable local model may
-make established communication sound more natural.
+ARGUS now has a real local-model Expression seam that can be observed without
+giving the model authority over what the Commander receives.
 
-Accepted initial local model baseline:
+Implemented boundary:
 
-    Qwen3 8B
-    Ollama local runner
-    thinking disabled for latency baseline
+    authoritative CognitivePipelineResult.Communication
+        ->
+    deterministic Commander-facing response
+        +
+    shadow INaturalExpressionProvider copy
 
-The model benchmark is development evidence only.
+Provider implementation:
 
-Qwen/Ollama are not yet part of ARGUS runtime.
+    OllamaNaturalExpressionProvider
+        ->
+    local qwen3:8b
+        ->
+    think: false
+
+Current production files:
+
+- `src/Argus.MissionControl/LanguageModel/INaturalExpressionProvider.cs`;
+- `src/Argus.MissionControl/LanguageModel/OllamaNaturalExpressionProvider.cs`;
+- `src/Argus.MissionControl/Views/MainWindow.NaturalExpression.cs`;
+- minimal `MainWindow.xaml.cs` orchestration wiring.
+
+The boundary is deliberately narrow.
+
+Do not casually widen it into a generic `ILanguageModel`.
+
+The model does not receive:
+
+- authoritative State;
+- Knowledge;
+- Memory;
+- Judgement;
+- authority;
+- raw Elite telemetry;
+- the raw Commander request from which it could independently decide the answer.
+
+Current diagnostics pair:
+
+    COGN  > #N | authoritative deterministic Communication
+
+    MODEL > #N | latency | candidate wording / contained failure
+
+The model candidate remains diagnostic only.
+
+It is not presented or spoken to the Commander.
+
+### B1 live success evidence
+
+Established BSR-08 Communication remained Commander-facing.
+
+Qwen shadow candidate preserved in the accepted run:
+
+- exact system identities;
+- literal `5`;
+- incomplete-value caveat;
+- higher-value possibility as possibility;
+- original ranking;
+- non-overturning partial evidence.
+
+Integrated shadow latency:
+
+    4.319 s
+
+### B1 failure-containment evidence
+
+With Ollama deliberately offline:
+
+    COGN
+        ->
+    correct deterministic Communication
+
+    MODEL
+        ->
+    connection refused after 2.124 s
+        ->
+    deterministic Communication preserved
+
+Therefore:
+
+    model availability
+        !=
+    ARGUS availability
+
+### B1 validation lesson
+
+A disposable pre-integration probe changed:
+
+    5
+
+to:
+
+    five
+
+without obviously changing meaning.
+
+Therefore literal token preservation alone is not semantic validation.
+
+Do not claim a lexical equality check proves semantic equivalence.
+
+---
+
+## VOICE-00B2 - Commander-Facing Natural Expression Gate
+
+Status:
+
+**RECONNAISSANCE NEXT / MODEL OUTPUT NOT COMMANDER-FACING**
+
+Commander gain if earned:
+
+ARGUS may speak more naturally while retaining deterministic ownership of truth,
+Judgement, authority and semantic meaning.
+
+The next action is evidence gathering, not routing Qwen output to Presentation.
+
+Use the proven shadow seam across representative established deterministic
+communications.
+
+Characterize at minimum:
+
+- exact identities;
+- numeric facts;
+- uncertainty / incomplete evidence;
+- ties / tradeoffs;
+- bounded inability / refusal;
+- clarification;
+- safety-oriented concise communication;
+- ordinary factual answers;
+- legitimate silence.
+
+Determine from evidence:
+
+- actual model drift modes;
+- deterministic preservation checks that are worth keeping;
+- whether richer structured semantic constraints are earned;
+- the smallest safe fallback / acceptance contract;
+- acceptable Commander-facing latency.
+
+Do not build a universal semantic-equivalence framework by assumption.
+
+Do not route raw Commander language to Qwen as an answer generator.
+
+Do not broaden Commander-language Understanding in this slice.
 
 Preserve:
 
     ARGUS-owned semantic answer
         ->
-    model-assisted natural Expression
+    optional natural rendering
 
 Never:
 
-    raw Commander request
+    general-purpose model
         ->
-    general-purpose model decides the answer
+    independently decides Elite truth
         ->
-    pretend that answer came from ARGUS
+    presented as ARGUS
 
-Required fallback:
+Warehouse-first still applies to commodity provider plumbing.
 
-    model unavailable / timeout / rejected output
-        ->
-    deterministic ARGUS communication survives unchanged
-
-Initial diagnostics should expose both:
-
-    authoritative Cognition communication
-        !=
-    model-rendered wording
-
-Before production code:
-
-- repair and rerun the read-only Expression-seam reconnaissance;
-- inspect current Expression/presentation ownership;
-- determine the smallest provider-neutral model boundary;
-- do not hard-code provider assumptions into Cognition;
-- do not introduce provider-owned memory/personality/state;
-- do not broaden natural-language Understanding in the same slice.
-
-Pending tooling note:
-
-The most recent reconnaissance PowerShell did not parse because:
-
-    "$relative:$($match.LineNumber): "
-
-must be:
-
-    "${relative}:$($match.LineNumber): "
-
-That fix has NOT yet been implemented.
+Do not import foreign cognition to solve ARGUS semantic ownership.
 
 ---
 
 ## VOICE-00 Later Work
 
-Not automatically part of VOICE-00B:
+Not automatically part of VOICE-00B2:
 
 - global/controller PTT;
 - VAD;
@@ -170,7 +273,7 @@ Not automatically part of VOICE-00B:
 - interruption / barge-in;
 - final natural TTS;
 - final vocal identity;
-- broad Commander-language model assistance;
+- broad bounded Commander-language model assistance;
 - model-owned conversation memory.
 
 Each must earn implementation through Commander-facing gain.
@@ -1712,64 +1815,31 @@ Exact tuning must be earned from real Commander gameplay.
 
 ---
 
-### VOICE-00 - Live Conversation Harness
+### VOICE-00 - Historical Harness Breadcrumb
 
 Status:
 
-**RECONNAISSANCE COMPLETE / DESIGN NEXT**
+**SUPERSEDED BY CURRENT ENGINEERING ORDER**
 
-Purpose:
+This section previously described the initial VOICE-00 reconnaissance/design
+state.
 
-Reduce friction in live ARGUS Cognition testing by allowing the Commander to speak naturally and receive a spoken response through the same authoritative Cognition path already used by typed conversation.
+Current Voice implementation truth and accepted ordering are owned by the
+`CURRENT ENGINEERING ORDER` section at the top of this TODO.
 
-Accepted baseline direction:
+Since that earlier design state:
 
-- push-to-talk microphone input first;
-- local speech-to-text behind an ARGUS-owned provider boundary;
-- transcribed Commander language enters the existing Commander Cognition path;
-- deterministic ARGUS Cognition remains authoritative;
-- a replaceable local language model may render already-established semantic meaning naturally;
-- the existing `ISpeechOutput` boundary remains the speech-delivery owner;
-- the existing Windows speech provider may remain the initial development TTS implementation;
-- developer diagnostics remain available to compare authoritative ARGUS meaning with model-rendered output;
-- external Voice/model failure must remain contained and must not damage Cognition.
+- VOICE-00A local Commander speech input has been implemented and live accepted;
+- VOICE-00B1 shadow natural Expression has been implemented and live accepted;
+- local Qwen/Ollama machinery now exists only downstream as shadow Expression;
+- Commander-facing model wording remains unearned.
 
-Provider / model requirements:
+Do not use historical claims from the earlier VOICE-00 design state such as
+"no STT implementation" or "no language-model implementation" as current truth.
 
-- fully local-capable normal operation;
-- free after model download;
-- no hosted free tier, subscription, token quota, or conversation cap;
-- provider and model replacement must not require changes to ARGUS Cognition;
-- model selection remains configuration / adapter machinery rather than semantic ownership;
-- low latency is a first-class requirement;
-- Elite Dangerous performance takes priority over model size or benchmark quality.
-
-Current reconnaissance evidence:
-
-- `ISpeechOutput` already exists;
-- `WindowsSpeechOutput` already provides asynchronous, failure-contained development speech;
-- no current STT, microphone, push-to-talk, or language-model implementation exists;
-- typed Commander input already has a single Mission Control -> CognitivePipeline path;
-- the developer console already provides live diagnostic presentation;
-- target development machine: Ryzen 7 5800X3D, 32 GB RAM, RTX 3060 12 GB VRAM.
-
-Initial implementation should establish only the permanent seams needed for one complete vertical slice.
-
-Do not yet build:
-
-- wake-word detection;
-- always-listening behaviour;
-- elaborate VAD;
-- barge-in / interruption;
-- model-owned Memory;
-- provider discovery frameworks;
-- broad personality / prompt-management systems;
-- final ARGUS vocal identity.
-
-Exact STT provider, local model runner, language model, quantisation, context budget and eventual TTS provider remain design decisions until measured against live Elite performance and conversational latency.
+Git history preserves the original reconnaissance material.
 
 ---
-
 ### BSR-10 - External Stellar Map / Route Provider Gate
 
 Status:
