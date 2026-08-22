@@ -128,6 +128,8 @@ public static class ExobiologyOccurrenceCatalogue
 
         .. OsseusOccurrenceRules.All,
 
+        .. ReceptaOccurrenceRules.All,
+
         .. StratumOccurrenceRules.All,
 
 
