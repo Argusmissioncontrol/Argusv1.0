@@ -7,6 +7,12 @@ public partial class ConversationInputOverlay : Window
 {
     public event EventHandler<string>? MessageSubmitted;
 
+    public event EventHandler? PushToTalkStarted;
+
+    public event EventHandler? PushToTalkReleased;
+
+    private bool _pushToTalkMouseActive;
+
     public ConversationInputOverlay()
     {
         InitializeComponent();
@@ -54,6 +60,66 @@ public partial class ConversationInputOverlay : Window
         RoutedEventArgs e)
     {
         SubmitMessage();
+    }
+
+    private void PushToTalkButton_PreviewMouseLeftButtonDown(
+        object sender,
+        MouseButtonEventArgs e)
+    {
+        if (_pushToTalkMouseActive)
+        {
+            return;
+        }
+
+        _pushToTalkMouseActive =
+            true;
+
+        PushToTalkButton.CaptureMouse();
+
+        PushToTalkStarted?.Invoke(
+            this,
+            EventArgs.Empty);
+    }
+
+    private void PushToTalkButton_PreviewMouseLeftButtonUp(
+        object sender,
+        MouseButtonEventArgs e)
+    {
+        ReleasePushToTalk();
+    }
+
+    private void PushToTalkButton_LostMouseCapture(
+        object sender,
+        MouseEventArgs e)
+    {
+        if (!_pushToTalkMouseActive)
+        {
+            return;
+        }
+
+        _pushToTalkMouseActive =
+            false;
+
+        PushToTalkReleased?.Invoke(
+            this,
+            EventArgs.Empty);
+    }
+
+    private void ReleasePushToTalk()
+    {
+        if (!_pushToTalkMouseActive)
+        {
+            return;
+        }
+
+        _pushToTalkMouseActive =
+            false;
+
+        PushToTalkButton.ReleaseMouseCapture();
+
+        PushToTalkReleased?.Invoke(
+            this,
+            EventArgs.Empty);
     }
 
     private void SubmitMessage()

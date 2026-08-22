@@ -468,6 +468,8 @@ new();
             _overlayControls = null;
         }
 
+        ShutdownVoiceInput();
+
         if (_conversationInputOverlay is not null)
         {
             _conversationInputOverlay.MessageSubmitted -=
@@ -505,6 +507,8 @@ new();
 
         _conversationInputOverlay.MessageSubmitted +=
             ConversationInputOverlay_MessageSubmitted;
+
+        InitializeVoiceInput();
 
         PositionOverlayControls();
         _overlayControls.Show();
