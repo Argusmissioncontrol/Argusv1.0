@@ -55,6 +55,87 @@ public sealed class InformationExpression
     }
 
 
+    /// <summary>
+    /// Produces an optional deterministic conversational rendering from
+    /// already-resolved authoritative information.
+    ///
+    /// This does not replace the exact deterministic Expression returned by
+    /// Express().
+    ///
+    /// The first earned policy is deliberately narrow:
+    ///
+    /// - only completed unsold exobiology catalogue base value;
+    /// - only when the exact value is known and holdings are non-empty;
+    /// - values below 10 million remain exact;
+    /// - qualifying values may be rounded to the nearest whole million;
+    /// - a result that would render as 1,000 million remains exact.
+    ///
+    /// The qualifying wording uses "about" only.
+    ///
+    /// Relational wording such as "almost", "nearly", "just under" and
+    /// "a little over" is not authorised by this policy.
+    ///
+    /// External model machinery does not determine these boundaries.
+    /// </summary>
+    public string ExpressConversationalCandidate(
+        InformationResolution resolution)
+    {
+        ArgumentNullException.ThrowIfNull(
+            resolution);
+
+
+        if (
+            resolution.Subject !=
+                InformationSubject.UnsoldExobiologyExpectedBaseValue ||
+            !resolution.IsAvailable ||
+            !resolution.ExpectedCatalogueBaseValue.HasValue ||
+            resolution.HoldingCount == 0)
+        {
+            return Express(
+                resolution);
+        }
+
+
+        long exactValue =
+            resolution.ExpectedCatalogueBaseValue.Value;
+
+
+        if (exactValue < 10_000_000L)
+        {
+            return Express(
+                resolution);
+        }
+
+
+        const long oneMillion =
+            1_000_000L;
+
+
+        long roundedMillions =
+            (long)Math.Round(
+                exactValue / (decimal)oneMillion,
+                0,
+                MidpointRounding.AwayFromZero);
+
+
+        if (roundedMillions >= 1_000L)
+        {
+            return Express(
+                resolution);
+        }
+
+
+        string value =
+            roundedMillions.ToString(
+                "N0",
+                CultureInfo.InvariantCulture);
+
+
+        return
+            $"We're sitting on about {value} million credits in catalogue base value, before bonuses.";
+    }
+
+
     private static string ExpressUnsoldExobiologyValue(
         InformationResolution resolution)
     {

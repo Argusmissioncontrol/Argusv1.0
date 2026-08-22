@@ -238,6 +238,155 @@ public sealed class ExobiologyHoldingsInformationTests
     }
 
 
+    [Fact]
+    public void ExpressConversationalCandidate_KnownHighValue_UsesWholeMillionApproximation()
+    {
+        var resolution =
+            new InformationResolution(
+                Subject:
+                    InformationSubject.UnsoldExobiologyExpectedBaseValue,
+                IsAvailable: true,
+                Completed: 0,
+                Required: 0,
+                Remaining: 0,
+                ExpectedCatalogueBaseValue: 27_184_600L,
+                HoldingCount: 12);
+
+        var expression =
+            new InformationExpression();
+
+
+        string result =
+            expression.ExpressConversationalCandidate(
+                resolution);
+
+
+        Assert.Equal(
+            "We're sitting on about 27 million credits in catalogue base value, before bonuses.",
+            result);
+
+        Assert.Equal(
+            27_184_600L,
+            resolution.ExpectedCatalogueBaseValue);
+    }
+
+
+    [Fact]
+    public void ExpressConversationalCandidate_ValueBelowTenMillion_FallsBackToExact()
+    {
+        var resolution =
+            new InformationResolution(
+                Subject:
+                    InformationSubject.UnsoldExobiologyExpectedBaseValue,
+                IsAvailable: true,
+                Completed: 0,
+                Required: 0,
+                Remaining: 0,
+                ExpectedCatalogueBaseValue: 8_774_700L,
+                HoldingCount: 2);
+
+        var expression =
+            new InformationExpression();
+
+
+        string result =
+            expression.ExpressConversationalCandidate(
+                resolution);
+
+
+        Assert.Equal(
+            "We're sitting on 8,774,700 credits in catalogue base value, before bonuses.",
+            result);
+    }
+
+
+    [Fact]
+    public void ExpressConversationalCandidate_ThousandMillionBoundary_FallsBackToExact()
+    {
+        var resolution =
+            new InformationResolution(
+                Subject:
+                    InformationSubject.UnsoldExobiologyExpectedBaseValue,
+                IsAvailable: true,
+                Completed: 0,
+                Required: 0,
+                Remaining: 0,
+                ExpectedCatalogueBaseValue: 999_700_000L,
+                HoldingCount: 40);
+
+        var expression =
+            new InformationExpression();
+
+
+        string result =
+            expression.ExpressConversationalCandidate(
+                resolution);
+
+
+        Assert.Equal(
+            "We're sitting on 999,700,000 credits in catalogue base value, before bonuses.",
+            result);
+    }
+
+
+    [Fact]
+    public void ExpressConversationalCandidate_NoHoldings_PreservesKnownEmptyLedger()
+    {
+        var resolution =
+            new InformationResolution(
+                Subject:
+                    InformationSubject.UnsoldExobiologyExpectedBaseValue,
+                IsAvailable: true,
+                Completed: 0,
+                Required: 0,
+                Remaining: 0,
+                ExpectedCatalogueBaseValue: 0L,
+                HoldingCount: 0);
+
+        var expression =
+            new InformationExpression();
+
+
+        string result =
+            expression.ExpressConversationalCandidate(
+                resolution);
+
+
+        Assert.Equal(
+            "We don't currently have any completed unsold exobiology data.",
+            result);
+    }
+
+
+    [Fact]
+    public void ExpressConversationalCandidate_UnavailableValue_PreservesUnavailableTruth()
+    {
+        var resolution =
+            new InformationResolution(
+                Subject:
+                    InformationSubject.UnsoldExobiologyExpectedBaseValue,
+                IsAvailable: false,
+                Completed: 0,
+                Required: 0,
+                Remaining: 0,
+                ExpectedCatalogueBaseValue: null,
+                HoldingCount: 3);
+
+        var expression =
+            new InformationExpression();
+
+
+        string result =
+            expression.ExpressConversationalCandidate(
+                resolution);
+
+
+        Assert.Equal(
+            "Exact unsold exobiology value is unavailable.",
+            result);
+    }
+
+
     private static string Analyse(
         string speciesId,
         string species)
