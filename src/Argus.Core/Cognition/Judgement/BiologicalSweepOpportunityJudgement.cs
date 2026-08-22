@@ -55,7 +55,29 @@ public sealed record BiologicalSweepOpportunityJudgementCandidate(
     bool HasKnowledgeConflict,
     bool IsBodyValueRangeBounded,
     int? MinimumCatalogueBaseValue,
-    int? MaximumCatalogueBaseValue);
+    int? MaximumCatalogueBaseValue)
+{
+    /// <summary>
+    /// Highest catalogue base value among species candidates that current
+    /// specialist Understanding positively marks Eligible.
+    ///
+    /// This is non-ranking partial evidence.
+    ///
+    /// It is not:
+    /// - a bounded body value;
+    /// - expected payout;
+    /// - probability;
+    /// - confirmed species presence.
+    ///
+    /// Null means ARGUS does not currently own a valued Eligible species
+    /// possibility for this candidate.
+    /// </summary>
+    public int? HighestKnownEligibleSpeciesCatalogueBaseValue
+    {
+        get;
+        init;
+    }
+}
 
 
 /// <summary>
@@ -80,7 +102,27 @@ public sealed record BiologicalSweepOpportunityJudgement(
     bool IsComplete,
     BiologicalSweepOpportunityJudgementBasis Basis,
     IReadOnlyList<
-        BiologicalSweepOpportunityJudgementCandidate> LeadingCandidates);
+        BiologicalSweepOpportunityJudgementCandidate> LeadingCandidates)
+{
+    /// <summary>
+    /// Non-leading candidates whose highest currently known Eligible
+    /// catalogue possibility exceeds the unique provisional leader's
+    /// corresponding known possibility.
+    ///
+    /// This is an ARGUS Judgement about information worth acknowledging.
+    ///
+    /// It does not alter LeadingCandidates, Basis, IsComplete or dominance.
+    /// </summary>
+    public IReadOnlyList<
+        BiologicalSweepOpportunityJudgementCandidate>
+            KnownValueUpsideCandidates
+    {
+        get;
+        init;
+    } =
+        Array.Empty<
+            BiologicalSweepOpportunityJudgementCandidate>();
+}
 
 
 /// <summary>
@@ -243,7 +285,14 @@ public sealed class BiologicalSweepOpportunityJudgementResolver
                 basis,
 
             LeadingCandidates:
-                leaders);
+                leaders)
+        {
+            KnownValueUpsideCandidates =
+                ResolveKnownValueUpsideCandidates(
+                    ordered,
+                    leaders,
+                    isComplete)
+        };
     }
 
 
@@ -374,6 +423,108 @@ public sealed class BiologicalSweepOpportunityJudgementResolver
         return strictlyBetter;
     }
 
+
+    private static IReadOnlyList<
+        BiologicalSweepOpportunityJudgementCandidate>
+            ResolveKnownValueUpsideCandidates(
+                IReadOnlyList<
+                    BiologicalSweepOpportunityJudgementCandidate> all,
+                IReadOnlyList<
+                    BiologicalSweepOpportunityJudgementCandidate> leaders,
+                bool isComplete)
+    {
+        // BSR-08R1:
+        //
+        // Partial catalogue-value evidence may deserve acknowledgement,
+        // but it must never become another ranking dimension.
+        //
+        // Only a unique incomplete leader is eligible for this refinement.
+        //
+        // If the leader's own known eligible value is Unknown, ARGUS cannot
+        // truthfully claim that another candidate's known possibility is
+        // higher.
+        //
+        // Knowledge conflict suppresses this secondary acknowledgement.
+
+        if (
+            isComplete ||
+            leaders.Count != 1 ||
+            all.Any(
+                candidate =>
+                    candidate.HasKnowledgeConflict)
+        )
+        {
+            return
+                Array.Empty<
+                    BiologicalSweepOpportunityJudgementCandidate>();
+        }
+
+
+        BiologicalSweepOpportunityJudgementCandidate leader =
+            leaders[0];
+
+
+        if (
+            !leader
+                .HighestKnownEligibleSpeciesCatalogueBaseValue
+                .HasValue
+        )
+        {
+            return
+                Array.Empty<
+                    BiologicalSweepOpportunityJudgementCandidate>();
+        }
+
+
+        BiologicalSweepOpportunityJudgementCandidate[] strongerKnownValue =
+            all
+                .Where(
+                    candidate =>
+                        !candidate.BodyKey.Equals(
+                            leader.BodyKey) &&
+                        candidate
+                            .HighestKnownEligibleSpeciesCatalogueBaseValue
+                            .HasValue &&
+                        candidate
+                            .HighestKnownEligibleSpeciesCatalogueBaseValue!
+                            .Value >
+                        leader
+                            .HighestKnownEligibleSpeciesCatalogueBaseValue
+                            .Value)
+                .ToArray();
+
+
+        if (strongerKnownValue.Length == 0)
+        {
+            return
+                Array.Empty<
+                    BiologicalSweepOpportunityJudgementCandidate>();
+        }
+
+
+        int highestKnownAlternative =
+            strongerKnownValue.Max(
+                candidate =>
+                    candidate
+                        .HighestKnownEligibleSpeciesCatalogueBaseValue!
+                        .Value);
+
+
+        return
+            strongerKnownValue
+                .Where(
+                    candidate =>
+                        candidate
+                            .HighestKnownEligibleSpeciesCatalogueBaseValue ==
+                        highestKnownAlternative)
+                .OrderBy(
+                    candidate =>
+                        candidate.BodyKey.SystemAddress)
+                .ThenBy(
+                    candidate =>
+                        candidate.BodyKey.BodyId)
+                .ToArray();
+    }
 
     private static BiologicalSweepOpportunityJudgementBasis
         ResolveBasis(

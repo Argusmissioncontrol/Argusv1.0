@@ -116,6 +116,35 @@ public sealed class BiologicalSweepOpportunityJudgementCandidateResolver
                     bodyEnvironment);
 
 
+            int? highestKnownEligibleSpeciesCatalogueBaseValue =
+                null;
+
+
+            if (opportunity is not null)
+            {
+                int[] knownEligibleValues =
+                    opportunity.Genuses
+                        .SelectMany(
+                            genus =>
+                                genus.KnownCandidates)
+                        .Where(
+                            candidate =>
+                                candidate.MatchStatus ==
+                                    ExobiologyOccurrenceMatchStatus.Eligible &&
+                                candidate.CatalogueBaseValue.HasValue)
+                        .Select(
+                            candidate =>
+                                candidate.CatalogueBaseValue!.Value)
+                        .ToArray();
+
+
+                if (knownEligibleValues.Length > 0)
+                {
+                    highestKnownEligibleSpeciesCatalogueBaseValue =
+                        knownEligibleValues.Max();
+                }
+            }
+
             string bodyName =
                 string.IsNullOrWhiteSpace(
                     biologicalKnowledge.BodyName)
@@ -146,7 +175,11 @@ public sealed class BiologicalSweepOpportunityJudgementCandidateResolver
                         opportunity?.MinimumCatalogueBaseValue,
 
                     MaximumCatalogueBaseValue:
-                        opportunity?.MaximumCatalogueBaseValue));
+                        opportunity?.MaximumCatalogueBaseValue)
+                {
+                    HighestKnownEligibleSpeciesCatalogueBaseValue =
+                        highestKnownEligibleSpeciesCatalogueBaseValue
+                });
         }
 
 

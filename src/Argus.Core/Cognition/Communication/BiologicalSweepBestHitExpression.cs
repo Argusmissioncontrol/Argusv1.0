@@ -51,7 +51,8 @@ public sealed class BiologicalSweepBestHitExpression
                 judgement.LeadingCandidates);
 
 
-        return judgement.Basis switch
+        string primary =
+            judgement.Basis switch
         {
             BiologicalSweepOpportunityJudgementBasis.OnlyCandidate =>
                 judgement.IsComplete
@@ -101,8 +102,44 @@ public sealed class BiologicalSweepBestHitExpression
             _ =>
                 "I don't have enough opportunity evidence to compare the sweep candidates."
         };
+        return
+            AppendKnownValueUpside(
+                primary,
+                judgement);
     }
 
+
+    private static string AppendKnownValueUpside(
+        string primary,
+        BiologicalSweepOpportunityJudgement judgement)
+    {
+        if (judgement.KnownValueUpsideCandidates.Count == 0)
+        {
+            return primary;
+        }
+
+
+        string alternatives =
+            JoinLabels(
+                judgement.KnownValueUpsideCandidates);
+
+
+        string acknowledgement =
+            judgement.KnownValueUpsideCandidates.Count == 1
+                ? string.Concat(
+                    alternatives,
+                    " does have a higher-value known species possibility than the leader among the catalogue matches I currently know, but that partial evidence does not overturn the comparison.")
+                : string.Concat(
+                    alternatives,
+                    " do have higher-value known species possibilities than the leader among the catalogue matches I currently know, but that partial evidence does not overturn the comparison.");
+
+
+        return
+            string.Concat(
+                primary,
+                " ",
+                acknowledgement);
+    }
 
     private static string ExpressSignalRichness(
         BiologicalSweepOpportunityJudgementCandidate candidate)
