@@ -11,6 +11,7 @@ public sealed class ExobiologyHoldingsInformationTests
     [Theory]
     [InlineData("How much are we sitting on in exoscans?")]
     [InlineData("What are the biologicals worth with no bonus?")]
+    [InlineData("What's our exobiology worth before bonuses?")]
     public void Interpret_ExobiologyValueQuestion_ReturnsInformationSubject(
         string text)
     {
@@ -31,6 +32,38 @@ public sealed class ExobiologyHoldingsInformationTests
         Assert.Equal(
             InformationSubject.UnsoldExobiologyExpectedBaseValue,
             result.InformationSubject);
+    }
+
+
+    [Theory]
+    [InlineData("What's our exobiology worth?")]
+    [InlineData("What's our exobiology worth with bonuses?")]
+    [InlineData("How much exobiology data do we have?")]
+    [InlineData("What are our scans worth before bonuses?")]
+    public void Interpret_AmbiguousOrDifferentExobiologyValueMeaning_RemainsUnknown(
+        string text)
+    {
+        var interpreter =
+            new CommanderRequestInterpreter();
+
+
+        CommanderRequestInterpretation result =
+            interpreter.Interpret(
+                new CommanderUtterance(
+                    text));
+
+
+        Assert.Equal(
+            CommanderRequestKind.Unknown,
+            result.Kind);
+
+        Assert.Equal(
+            InformationSubject.Unknown,
+            result.InformationSubject);
+
+        Assert.Equal(
+            CommanderMemoryRequest.Unknown,
+            result.MemoryRequest);
     }
 
 

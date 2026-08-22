@@ -96,7 +96,8 @@ public sealed class CommanderRequestInterpreter
 
         if (
             text == "how much are we sitting on in exoscans" ||
-            text == "what are the biologicals worth with no bonus")
+            text == "what are the biologicals worth with no bonus" ||
+            text == "what's our exobiology worth before bonuses")
         {
             return new CommanderRequestInterpretation(
                 CommanderRequestKind.InformationRequest,
