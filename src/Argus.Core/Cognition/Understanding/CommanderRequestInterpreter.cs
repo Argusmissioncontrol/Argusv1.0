@@ -83,7 +83,10 @@ public sealed class CommanderRequestInterpreter
                 InformationSubject.BiologicalSweepBestHit);
         }
 
-        if (text == "which bio is closest to us")
+        if (
+            text == "which bio is closest to us" ||
+            text == "which bio is nearest to us"
+        )
         {
             return new CommanderRequestInterpretation(
                 CommanderRequestKind.InformationRequest,
