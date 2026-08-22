@@ -6,7 +6,7 @@ namespace Argus.Core.Tests;
 public sealed class FumerolaOccurrenceRulesCoverageTests
 {
     [Fact]
-    public void FumerolaShelf_HasExpectedRepresentedSpeciesAndRemainsIncomplete()
+    public void FumerolaShelf_HasAllSpeciesRepresentedButRemainsEpistemicallyIncomplete()
     {
         string[] representedSpecies =
             ExobiologyOccurrenceCatalogue.All
@@ -28,6 +28,7 @@ public sealed class FumerolaOccurrenceRulesCoverageTests
             {
                 "Fumerola Aquatis",
                 "Fumerola Carbosis",
+                "Fumerola Extremus",
                 "Fumerola Nitris"
             },
             representedSpecies);

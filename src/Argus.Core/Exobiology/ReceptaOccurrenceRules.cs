@@ -4,16 +4,16 @@ namespace Argus.Core;
 /// <summary>
 /// ARGUS-owned Recepta specialist occurrence Knowledge.
 ///
-/// CODEX-04 begins Recepta population with one deliberately conservative,
-/// provenance-backed Recepta Umbrux Partial path.
+/// All three original Recepta species now have conservative represented
+/// Partial paths.
 ///
-/// This is predictive specialist Knowledge.
+/// Recepta Deltahedronix explicitly preserves the known game/Codex
+/// primary-atmosphere discrepancy.
 ///
-/// It is not Frontier evidence that Umbrux is present on the current body.
+/// Species-count completeness does not make Recepta occurrence Knowledge
+/// exhaustive.
 ///
 /// Coverage remains Partial.
-/// Failure to match this represented path does not prove biological
-/// impossibility.
 /// </summary>
 internal static class ReceptaOccurrenceRules
 {
@@ -152,6 +152,67 @@ internal static class ReceptaOccurrenceRules
 
                         ProvenanceNotes =
                             "ARGUS represents only the conservative Sulphur-Dioxide primary-atmosphere path for Icy and Rocky-Ice bodies with gravity strictly below 0.27 g. Minimum gravity, temperature, pressure, atmospheric-composition thresholds, Carbon-Dioxide and Oxygen primary-atmosphere branches, Rocky bodies, volcanism, region and stellar or variant relationships are not promoted into universal occurrence law. Commander Warehouse reconciliation searched 105 Frontier journals and found zero Conditivus matches. Coverage remains Partial."
+                    }
+                }),
+
+new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Recepta_02",
+            SpeciesName:
+                "Recepta Deltahedronix",
+            Genus:
+                ExobiologyGenus.Recepta,
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "current source reconciliation 2026-08-22",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative Codex/DSN Recepta Deltahedronix Partial Knowledge. ARGUS represents only the SulphurDioxide, Rocky-or-High-Metal-Content, inclusive maximum-0.27-g baseline. Known CarbonDioxide game observations are explicitly preserved as a game/Codex discrepancy rather than promoted into intended primary-atmosphere law. Empirical composition, temperature, pressure, volcanism, Icy-body and Water-path refinements remain unpromoted. Partial misses remain Indeterminate.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "SulphurDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body",
+                                "High metal content body"
+                            },
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    true),
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "current source reconciliation 2026-08-22",
+
+                        ProvenanceNotes =
+                            "Deep Space Network and Codex semantics support SulphurDioxide on Rocky / High Metal Content bodies with maximum gravity 0.27 g. Canonn records CarbonDioxide occurrence as bugged and BioScan models additional empirical composition paths. ARGUS therefore represents only the Codex/DSN baseline and does not redefine primary-atmosphere truth from the discrepancy. Coverage remains Partial."
                     }
                 })
     };

@@ -27,6 +27,7 @@ public sealed class ConchaOccurrenceRulesCoverageTests
             new[]
             {
                 "Concha Biconcavis",
+                "Concha Labiata",
                 "Concha Renibus"
             },
             representedSpecies);

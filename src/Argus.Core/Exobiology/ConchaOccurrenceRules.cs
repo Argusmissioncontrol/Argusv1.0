@@ -3,14 +3,17 @@ namespace Argus.Core;
 /// <summary>
 /// ARGUS-owned Concha specialist occurrence Knowledge.
 ///
-/// CODEX-04 currently represents conservative, provenance-backed Partial paths
-/// for Concha Biconcavis and Concha Renibus.
+/// CODEX-04 currently represents conservative Partial paths for:
+/// - Concha Biconcavis;
+/// - Concha Renibus;
+/// - Concha Labiata.
 ///
-/// This is predictive specialist Knowledge.
-/// It is not Frontier proof that either organism is present on the current body.
+/// Concha Aureolas remains deliberately absent because its current specialist
+/// atmosphere evidence is internally contradictory.
+///
+/// Predictive specialist Knowledge is not Frontier presence confirmation.
 ///
 /// Coverage remains Partial.
-/// Failure to match represented paths does not prove biological impossibility.
 /// </summary>
 internal static class ConchaOccurrenceRules
 {
@@ -184,6 +187,74 @@ new ExobiologyOccurrenceRule(
 
                         ProvenanceNotes =
                             "Deep Space Network supplies the Water and maximum-0.27-g core. Current Canonn and BioScan corroborate Rocky / High Metal Content occurrence. No temperature requirement is promoted for the Water path. DSN genus-summary WaterRich wording is not promoted over the narrower species-specific wording. Empirical minimum gravity, pressure and volcanism refinements are not promoted. Commander Warehouse searched 105 Frontier journals and found zero Renibus matches."
+                    }
+                }),
+
+new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Conchas_03",
+            SpeciesName:
+                "Concha Labiata",
+            Genus:
+                ExobiologyGenus.Concha,
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+            Source:
+                "Deep Space Network + EDMC-BioScan",
+            SourceVersionOrDate:
+                "current source reconciliation 2026-08-22",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative source-attributed Concha Labiata Partial Knowledge. ARGUS represents CarbonDioxide on Rocky or High Metal Content bodies below 190 K with inclusive maximum gravity 0.27 g. BioScan's broader temperature population, CarbonDioxideRich, pressure, mandatory no-volcanism and other refinements remain unpromoted. Commander Frontier journals contain confirmed Labiata ScanOrganic evidence, but this rule is not upgraded to FieldCorroborated because those observations have not yet been joined to the represented environmental path.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        AtmosphereTypes =
+                            new[]
+                            {
+                                "CarbonDioxide"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body",
+                                "High metal content body"
+                            },
+
+                        SurfaceTemperatureK =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    190.0,
+                                MaximumInclusive:
+                                    false),
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    true),
+
+                        ProvenanceSource =
+                            "Deep Space Network + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "current source reconciliation 2026-08-22",
+
+                        ProvenanceNotes =
+                            "Deep Space Network supplies the CarbonDioxide, below-190-K and maximum-0.27-g core. EDMC-BioScan supplies conservative Rocky / High Metal Content support but carries a broader empirical temperature envelope. ARGUS keeps the DSN temperature boundary rather than averaging sources. CarbonDioxideRich, pressure and mandatory no-volcanism are not promoted. Commander observations exist but environmental-path corroboration is not yet proven."
                     }
                 })
     };

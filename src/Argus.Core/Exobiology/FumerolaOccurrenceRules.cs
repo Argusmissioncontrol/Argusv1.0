@@ -4,17 +4,16 @@ namespace Argus.Core;
 /// <summary>
 /// ARGUS-owned Fumerola specialist occurrence Knowledge.
 ///
-/// CODEX-04 currently represents conservative, provenance-backed Partial paths
-/// for Fumerola Nitris, Fumerola Aquatis and Fumerola Carbosis.
+/// All four original Fumerola species now have conservative represented
+/// Partial paths.
 ///
-/// Fumerola Extremus remains deliberately deferred because its source
-/// disagreement is unresolved.
+/// Fumerola Extremus remains epistemically disputed even though one
+/// source-attributed baseline is represented.
 ///
-/// This is predictive specialist Knowledge.
-/// It is not Frontier proof that an organism is present on the current body.
+/// Species-count completeness does not make Fumerola occurrence Knowledge
+/// exhaustive.
 ///
 /// Coverage remains Partial.
-/// Failure to match represented paths does not prove biological impossibility.
 /// </summary>
 internal static class FumerolaOccurrenceRules
 {
@@ -238,6 +237,79 @@ new ExobiologyOccurrenceRule(
 
                         ProvenanceNotes =
                             "ARGUS uses the already-earned excluded-Helium condition together with the Deep Space Network Icy / Rocky-Ice, carbon-dioxide-or-methane volcanism and maximum-0.27-g core. Source-specific body-class breadth and empirical temperature, pressure and minimum-gravity refinements are not promoted. Commander Warehouse searched 105 Frontier journals and found zero Carbosis matches."
+                    }
+                }),
+
+new ExobiologyOccurrenceRule(
+            SpeciesId:
+                "$Codex_Ent_Fumerolas_02",
+            SpeciesName:
+                "Fumerola Extremus",
+            Genus:
+                ExobiologyGenus.Fumerola,
+            AtmosphereTypes:
+                Array.Empty<string>(),
+            PlanetClasses:
+                Array.Empty<string>(),
+            MinimumSurfaceTemperatureExclusiveK:
+                null,
+            MaximumSurfaceGravityG:
+                null,
+            Source:
+                "Deep Space Network + Canonn Research + EDMC-BioScan",
+            SourceVersionOrDate:
+                "current source reconciliation 2026-08-22",
+            Confidence:
+                ExobiologyOccurrenceConfidence.SpecialistReference,
+            Coverage:
+                ExobiologyOccurrenceCoverage.Partial,
+            Notes:
+                "Conservative source-attributed Fumerola Extremus Partial Knowledge. ARGUS represents the defended non-Helium, Rocky-or-High-Metal-Content, silicate/iron/metallic/rocky-volcanism, inclusive maximum-0.27-g path. Canonn ammonia/nitrogen-magma wording conflicts with the DSN and BioScan volcanic family and remains explicit unpromoted evidence. Temperature, pressure, minimum gravity, region and site-local placement remain outside represented production law.",
+            ConditionSets:
+                new[]
+                {
+                    new ExobiologyOccurrenceConditionSet
+                    {
+                        ExcludedAtmosphereTypes =
+                            new[]
+                            {
+                                "Helium"
+                            },
+
+                        PlanetClasses =
+                            new[]
+                            {
+                                "Rocky body",
+                                "High metal content body"
+                            },
+
+                        SurfaceGravityG =
+                            new ExobiologyNumericConstraint(
+                                Maximum:
+                                    0.27,
+                                MaximumInclusive:
+                                    true),
+
+                        VolcanismRequirement =
+                            ExobiologyVolcanismRequirement.ContainsAny,
+
+                        VolcanismContainsAny =
+                            new[]
+                            {
+                                "silicate",
+                                "iron",
+                                "metallic",
+                                "rocky"
+                            },
+
+                        ProvenanceSource =
+                            "Deep Space Network + Canonn Research + EDMC-BioScan",
+
+                        ProvenanceVersionOrDate =
+                            "current source reconciliation 2026-08-22",
+
+                        ProvenanceNotes =
+                            "Deep Space Network supplies the Rocky / High Metal Content, Silicate / Iron / Rocky volcanic family and maximum-0.27-g baseline. EDMC-BioScan supports the same broad volcanic direction. Existing Fumerola non-Helium semantics are retained. Canonn's conflicting ammonia/nitrogen-magma wording is deliberately not merged into this represented path. Coverage remains Partial."
                     }
                 })
     };
