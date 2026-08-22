@@ -52,6 +52,18 @@ public sealed class CognitivePipeline
         _biologicalSweepClosestCandidateExpression =
             new();
 
+    private readonly BiologicalSweepOpportunityJudgementCandidateResolver
+        _biologicalSweepOpportunityCandidateResolver =
+            new();
+
+    private readonly BiologicalSweepOpportunityJudgementResolver
+        _biologicalSweepOpportunityJudgementResolver =
+            new();
+
+    private readonly BiologicalSweepBestHitExpression
+        _biologicalSweepBestHitExpression =
+            new();
+
     private readonly LocationMemoryExpression _locationMemoryExpression =
         new();
 
@@ -245,7 +257,9 @@ public sealed class CognitivePipeline
             BiologicalSurveyKnowledge?
                 biologicalSurvey = null,
             SystemPositionKnowledge?
-                systemPositions = null)
+                systemPositions = null,
+            BodyEnvironmentKnowledge?
+                bodyEnvironment = null)
     {
         ArgumentNullException.ThrowIfNull(
             unsoldBiologicalHoldings);
@@ -265,7 +279,8 @@ public sealed class CognitivePipeline
             locationMemoryResources,
             biologicalSweepResources,
             biologicalSurvey,
-            systemPositions);
+            systemPositions,
+            bodyEnvironment);
     }
 
     /// <summary>
@@ -319,6 +334,9 @@ public sealed class CognitivePipeline
                 null,
         SystemPositionKnowledge?
             systemPositions =
+                null,
+        BodyEnvironmentKnowledge?
+            bodyEnvironment =
                 null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(
@@ -361,6 +379,18 @@ public sealed class CognitivePipeline
                     biologicalSweepResources,
                     biologicalSurvey,
                     systemPositions);
+            }
+
+
+            if (
+                requestInterpretation.InformationSubject ==
+                InformationSubject.BiologicalSweepBestHit
+            )
+            {
+                return ProcessBiologicalSweepBestHitInformation(
+                    biologicalSweepResources,
+                    biologicalSurvey,
+                    bodyEnvironment);
             }
 
 
@@ -726,6 +756,69 @@ return HandledSilence();
                         forgotten.SystemAddress,
                         forgotten.BodyId,
                         forgotten.Label),
+            Judgement:
+                null);
+    }
+
+    private CognitivePipelineResult
+        ProcessBiologicalSweepBestHitInformation(
+            BiologicalSweepRequestResources?
+                biologicalSweepResources,
+            BiologicalSurveyKnowledge?
+                biologicalSurvey,
+            BodyEnvironmentKnowledge?
+                bodyEnvironment)
+    {
+        BiologicalSweepOpportunityJudgement judgement;
+
+
+        if (biologicalSweepResources is null)
+        {
+            judgement =
+                new BiologicalSweepOpportunityJudgement(
+                    IsAvailable:
+                        false,
+
+                    IsComplete:
+                        false,
+
+                    Basis:
+                        BiologicalSweepOpportunityJudgementBasis.None,
+
+                    LeadingCandidates:
+                        Array.Empty<
+                            BiologicalSweepOpportunityJudgementCandidate>());
+        }
+        else
+        {
+            BiologicalSurveyKnowledge survey =
+                biologicalSurvey ??
+                new BiologicalSurveyKnowledge();
+
+            BodyEnvironmentKnowledge environment =
+                bodyEnvironment ??
+                new BodyEnvironmentKnowledge();
+
+
+            IReadOnlyList<
+                BiologicalSweepOpportunityJudgementCandidate> candidates =
+                    _biologicalSweepOpportunityCandidateResolver.Resolve(
+                        biologicalSweepResources.Memory.CandidateBodyKeys,
+                        survey,
+                        environment);
+
+
+            judgement =
+                _biologicalSweepOpportunityJudgementResolver.Resolve(
+                    candidates);
+        }
+
+
+        return new CognitivePipelineResult(
+            Communication:
+                _biologicalSweepBestHitExpression.Express(
+                    judgement),
+
             Judgement:
                 null);
     }

@@ -71,6 +71,16 @@ public sealed class CommanderRequestInterpreter
         }
 
 
+        if (
+            text == "which one looks like the best hit?" ||
+            text == "which one looks like the best hit"
+        )
+        {
+            return new CommanderRequestInterpretation(
+                CommanderRequestKind.InformationRequest,
+                InformationSubject.BiologicalSweepBestHit);
+        }
+
         if (text == "which bio is closest to us?")
         {
             return new CommanderRequestInterpretation(
