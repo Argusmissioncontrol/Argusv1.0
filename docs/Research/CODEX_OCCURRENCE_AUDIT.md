@@ -8283,3 +8283,147 @@ Model last.
 Truth outranks fluency.
 
 Unknown outranks invention.
+
+---
+
+## CODEX-04 Production Closure - Recepta Umbrux
+
+Date:
+
+    2026-08-22
+
+Production implementation:
+
+    48c3f03
+        feat: add sourced Recepta Umbrux occurrence rule
+
+Full production commit:
+
+    48c3f034eb91c05e463d5acd9aa46c7601b2ef00
+
+Earlier Recepta research remains historical evidence.
+
+This closure records the current production result.
+
+### Production result
+
+Identity:
+
+    $Codex_Ent_Recepta_01
+    Recepta Umbrux
+    12,934,900 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Exactly one represented ConditionSet:
+
+    SulphurDioxide atmosphere
+        +
+    Rocky body
+        OR High metal content body
+        OR Icy body
+        OR Rocky ice body
+        +
+    SurfaceGravityG <= 0.27 G inclusive
+
+Explicit non-promotions:
+
+    minimum gravity
+    temperature
+    pressure
+    atmospheric-composition threshold
+    CarbonDioxide primary-atmosphere branch
+    Oxygen primary-atmosphere branch
+    volcanism
+    region
+    parent-star / variant relationship
+
+Commander Warehouse reconnaissance was performed.
+
+The available session evidence does not earn FieldCorroborated.
+
+Production therefore remains SpecialistReference / Partial.
+
+No new evaluator primitive was required.
+
+### Test-first evidence
+
+Before production:
+
+    focused Recepta regressions:
+        15 / 15 RED
+
+    failure cause:
+        Umbrux absent from ExobiologyOccurrenceCatalogue
+        Recepta shelf membership empty
+
+After production:
+
+    focused Umbrux / Recepta:
+        15 / 15 GREEN / GIG
+
+    broad Recepta:
+        15 / 15 GREEN / GIG
+
+    complete Core:
+        1430 / 1430 GREEN / GIG
+
+    complete Windows solution:
+        GREEN / GIG
+        0 warnings
+        0 errors
+
+    git diff --check:
+        GREEN / GIG
+
+### Catalogue state after production
+
+Original Odyssey field:
+
+    76 / 90 represented
+
+Original Odyssey missing:
+
+    14 / 90
+
+Recepta:
+
+    1 / 3 represented
+
+Recepta complete:
+
+    false
+
+CODEX-04:
+
+    ACTIVE
+
+BSR-08:
+
+    BLOCKED
+
+### Exact next action
+
+Perform a read-only CODEX-04 remaining-field prioritization against the
+current 14 missing original-Odyssey species.
+
+Do not automatically select another Recepta species.
+
+Do not bypass explicit source conflicts or semantic deferrals merely to
+reduce the missing count.
+
+No next species is production-approved by this closure.
+
+Brain first.
+
+Model last.
+
+Truth outranks fluency.
+
+Unknown outranks invention.

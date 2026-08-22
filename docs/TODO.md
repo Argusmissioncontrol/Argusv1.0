@@ -26,9 +26,9 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest production implementation:
 
-`4651428`
+`48c3f03`
 
-`feat: add sourced Fumerola Nitris occurrence rule`
+`feat: add sourced Recepta Umbrux occurrence rule`
 
 The continuity-seal commit containing this TODO follows that production
 checkpoint.
@@ -37,20 +37,21 @@ Verify exact Git HEAD and upstream on resume.
 
 Current verified production baseline:
 
-- focused Nitris / Fumerola: **15 / 15 GREEN / GIG**;
-- broad Fumerola: **15 / 15 GREEN / GIG**;
-- complete Core: **1415 / 1415 GREEN / GIG**;
+- focused Umbrux / Recepta: **15 / 15 GREEN / GIG**;
+- broad Recepta: **15 / 15 GREEN / GIG**;
+- complete Core: **1430 / 1430 GREEN / GIG**;
 - complete Windows solution: **GREEN / GIG / 0 warnings / 0 errors**;
 - `git diff --check`: **GREEN / GIG**.
 
 Current occurrence field:
 
-- original Odyssey: **75 / 90 represented**;
-- missing: **15 / 90**;
+- original Odyssey: **76 / 90 represented**;
+- missing: **14 / 90**;
 - Concha: **1 / 4 represented / incomplete**;
-- Fumerola: **1 / 4 represented / incomplete**.
+- Fumerola: **1 / 4 represented / incomplete**;
+- Recepta: **1 / 3 represented / incomplete**.
 
-Fumerola Nitris is completed production work and is no longer the active
+Recepta Umbrux is completed production work and is no longer the active
 engineering slice.
 
 Current active engineering slice:
@@ -63,7 +64,7 @@ Status:
 
 Exact next action:
 
-**INSPECT THE CURRENT 15-SPECIES MISSING FIELD AND SELECT THE SMALLEST
+**INSPECT THE CURRENT 14-SPECIES MISSING FIELD AND SELECT THE SMALLEST
 DEFENSIBLE NON-DEFERRED NEXT OCCURRENCE SLICE.**
 
 Selection must consider:
@@ -76,7 +77,7 @@ Selection must consider:
 
 No next species is currently production-approved.
 
-Do not automatically select another Fumerola species.
+Do not automatically select another Recepta species.
 
 Do not manufacture catalogue completeness.
 
@@ -1359,62 +1360,58 @@ normalized.
 
 Status:
 
-**ACTIVE / 75 OF 90 REPRESENTED / 15 MISSING / NITRIS REPRESENTED / PRIORITIZATION NEXT**
+**ACTIVE / 76 OF 90 REPRESENTED / 14 MISSING / UMBRUX REPRESENTED / PRIORITIZATION NEXT**
 
 Latest production implementation:
 
-`4651428 - feat: add sourced Fumerola Nitris occurrence rule`
+`48c3f03 - feat: add sourced Recepta Umbrux occurrence rule`
 
-#### Fumerola Nitris production closure
+#### Recepta Umbrux production closure
 
-Fumerola Nitris:
+Recepta Umbrux:
 
     REPRESENTED / PARTIAL / SPECIALIST REFERENCE
 
 Represented ConditionSet:
 
-    Nitrogen atmosphere
+    SulphurDioxide atmosphere
         +
-    Icy body
-        +
-    nitrogen OR ammonia volcanism
+    Rocky body
+        OR High metal content body
+        OR Icy body
+        OR Rocky ice body
         +
     SurfaceGravityG <= 0.27 G inclusive
 
 Not represented:
 
-    Rocky-Ice body
-    Rocky body
-    Neon and other atmosphere families
     minimum gravity
     temperature
     pressure
+    atmospheric-composition threshold
+    CarbonDioxide primary-atmosphere branch
+    Oxygen primary-atmosphere branch
+    volcanism
     region
-    material occurrence
-    site-local fumarole placement
+    parent-star / variant relationship
 
-Commander Warehouse:
+Commander Warehouse reconnaissance was performed.
 
-    105 journals searched
-    zero Nitris evidence
-
-Therefore:
-
-    FieldCorroborated NOT EARNED
+No FieldCorroborated promotion is earned by the available session evidence.
 
 Verification:
 
     genuine RED:
-        15 / 15 failed while Fumerola production was absent
+        15 / 15 failed while Recepta production was absent
 
-    focused Nitris / Fumerola:
+    focused Umbrux / Recepta:
         15 / 15 GREEN / GIG
 
-    broad Fumerola:
+    broad Recepta:
         15 / 15 GREEN / GIG
 
     complete Core:
-        1415 / 1415 GREEN / GIG
+        1430 / 1430 GREEN / GIG
 
     complete Windows solution:
         GREEN / GIG
@@ -1424,11 +1421,11 @@ Verification:
     git diff --check:
         GREEN / GIG
 
-Fumerola:
+Recepta:
 
-    1 / 4 represented
+    1 / 3 represented
 
-Fumerola complete:
+Recepta complete:
 
     false
 
@@ -1438,8 +1435,8 @@ No new evaluator primitive was required.
 
 Original Odyssey:
 
-    75 / 90 represented
-    15 / 90 missing
+    76 / 90 represented
+    14 / 90 missing
 
 Missing by genus:
 
@@ -1449,7 +1446,7 @@ Missing by genus:
     Electricae    2
     Frutexa       1
     Fumerola      3
-    Recepta       3
+    Recepta       2
 
 #### Active deferrals / truth canaries
 
@@ -1469,7 +1466,7 @@ Do not bypass:
 
 Perform a read-only remaining-field prioritization.
 
-Evaluate the current 15 missing original-Odyssey species against:
+Evaluate the current 14 missing original-Odyssey species against:
 
     capability gain
     source confidence
@@ -1479,7 +1476,7 @@ Evaluate the current 15 missing original-Odyssey species against:
 
 No next species is production-approved by this closure.
 
-Do not automatically select another Fumerola species.
+Do not automatically select another Recepta species.
 
 Do not implement a deferred truth-canary merely to reduce the missing count.
 

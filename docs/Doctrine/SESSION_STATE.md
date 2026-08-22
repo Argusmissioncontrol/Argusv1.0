@@ -28,9 +28,13 @@ Branch:
 
 Latest production implementation:
 
-`4651428`
+`48c3f03`
 
-`feat: add sourced Fumerola Nitris occurrence rule`
+`feat: add sourced Recepta Umbrux occurrence rule`
+
+Full production commit:
+
+`48c3f034eb91c05e463d5acd9aa46c7601b2ef00`
 
 The continuity-seal commit containing this file follows that production
 checkpoint.
@@ -75,18 +79,18 @@ Do not use:
 
 Production commit:
 
-`4651428`
+`48c3f03`
 
-`feat: add sourced Fumerola Nitris occurrence rule`
+`feat: add sourced Recepta Umbrux occurrence rule`
 
 Production introduced exactly:
 
-- `src/Argus.Core/Exobiology/FumerolaOccurrenceRules.cs`;
-- Fumerola shelf registration in `ExobiologyOccurrenceCatalogue`;
-- focused Fumerola Nitris occurrence regression;
-- Fumerola shelf coverage regression.
+- `src/Argus.Core/Exobiology/ReceptaOccurrenceRules.cs`;
+- Recepta shelf registration in `ExobiologyOccurrenceCatalogue`;
+- focused Recepta Umbrux occurrence regression;
+- Recepta shelf coverage regression.
 
-No other Fumerola species was bundled.
+No other Recepta species was bundled.
 
 No new occurrence evaluator primitive was introduced.
 
@@ -94,26 +98,26 @@ No new occurrence evaluator primitive was introduced.
 
 # Current Verification Boundary
 
-Fumerola Nitris test-first proof:
+Recepta Umbrux test-first proof:
 
     genuine RED:
-        15 / 15 focused Fumerola tests failed while production was absent
+        15 / 15 focused Recepta tests failed while production was absent
 
     failure cause:
-        no matching Nitris occurrence rule existed
-        Fumerola shelf membership was empty
+        no matching Umbrux occurrence rule existed
+        Recepta shelf membership was empty
 
 After production:
 
-    focused Nitris / Fumerola:
+    focused Umbrux / Recepta:
         15 / 15 GREEN / GIG
 
-    broad Fumerola:
+    broad Recepta:
         15 / 15 GREEN / GIG
 
 Complete Core regression:
 
-    1415 / 1415 GREEN / GIG
+    1430 / 1430 GREEN / GIG
 
 Complete Windows solution build:
 
@@ -155,11 +159,11 @@ BSR-08:
 
 Current original-Odyssey occurrence field:
 
-    75 / 90 represented
+    76 / 90 represented
 
 Current original-Odyssey missing field:
 
-    15 / 90
+    14 / 90
 
 Current missing field by genus:
 
@@ -169,7 +173,7 @@ Current missing field by genus:
     Electricae    2
     Frutexa       1
     Fumerola      3
-    Recepta       3
+    Recepta       2
 
 Concha:
 
@@ -181,7 +185,12 @@ Fumerola:
     1 / 4 represented
     incomplete
 
-Fumerola Nitris:
+Recepta:
+
+    1 / 3 represented
+    incomplete
+
+Recepta Umbrux:
 
     REPRESENTED
     Partial
@@ -189,13 +198,13 @@ Fumerola Nitris:
 
 ---
 
-# Fumerola Nitris Production Boundary
+# Recepta Umbrux Production Boundary
 
 Identity:
 
-    $Codex_Ent_Fumerolas_03
-    Fumerola Nitris
-    7,500,900 Cr
+    $Codex_Ent_Recepta_01
+    Recepta Umbrux
+    12,934,900 Cr
 
 Confidence:
 
@@ -207,35 +216,32 @@ Coverage:
 
 Exactly one represented ConditionSet:
 
-    Nitrogen atmosphere
+    SulphurDioxide atmosphere
 
-    Icy body
-
-    nitrogen OR ammonia volcanism
+    Rocky body
+        OR High metal content body
+        OR Icy body
+        OR Rocky ice body
 
     SurfaceGravityG <= 0.27 G inclusive
 
 Explicitly not represented:
 
-    Rocky-Ice body
-    Rocky body
-    Neon and other atmosphere families
     minimum gravity
     temperature
     pressure
+    atmospheric-composition threshold
+    CarbonDioxide primary-atmosphere branch
+    Oxygen primary-atmosphere branch
+    volcanism
     region
-    material occurrence
-    site-local fumarole placement
+    parent-star / variant relationship
 
-Commander Warehouse:
+Commander Warehouse reconnaissance was performed.
 
-    105 Frontier journals searched
-    zero Nitris evidence
+The available session evidence does not earn a FieldCorroborated promotion.
 
-Therefore:
-
-    FieldCorroborated:
-        NOT EARNED
+Therefore production confidence remains SpecialistReference.
 
 Coverage remains Partial.
 
@@ -284,7 +290,7 @@ Do not manufacture genus completeness.
 The next engineering task is:
 
 **Perform a read-only CODEX-04 remaining-field prioritization against the
-current 75 / 90 represented field and 15 missing original-Odyssey species.**
+current 76 / 90 represented field and 14 missing original-Odyssey species.**
 
 Evaluate:
 
@@ -294,9 +300,9 @@ Evaluate:
     unresolved semantic dependencies
     catalogue-bias reduction
 
-No next species is production-approved by this Nitris closure.
+No next species is production-approved by this Umbrux closure.
 
-Do not automatically select another Fumerola species.
+Do not automatically select another Recepta species.
 
 Do not select a deferred truth-canary merely to reduce the missing count.
 
