@@ -38,14 +38,11 @@ public sealed class CommanderRequestInterpreter
 
 
         string text =
-            utterance.Text
-                .Trim()
-                .ToLowerInvariant();
+            NormalizeSurfaceText(
+                utterance.Text);
 
 
-        if (
-            text == "take me back there." ||
-            text == "take me back there")
+        if (text == "take me back there")
         {
             return new CommanderRequestInterpretation(
                 CommanderRequestKind.GuidanceRequest,
@@ -55,7 +52,7 @@ public sealed class CommanderRequestInterpreter
         }
 
 
-        if (text == "how many samples left?")
+        if (text == "how many samples left")
         {
             return new CommanderRequestInterpretation(
                 CommanderRequestKind.InformationRequest,
@@ -64,13 +61,8 @@ public sealed class CommanderRequestInterpreter
 
 
         if (
-            text == "which one had the most biosignals?" ||
             text == "which one had the most biosignals" ||
-            text == "which had the most biosignals?" ||
-            text == "which had the most biosignals." ||
             text == "which had the most biosignals" ||
-            text == "which one had the most bio signals?" ||
-            text == "which one had the most bio signals." ||
             text == "which one had the most bio signals"
         )
         {
@@ -81,11 +73,8 @@ public sealed class CommanderRequestInterpreter
 
 
         if (
-            text == "which one looks like the best hit?" ||
             text == "which one looks like the best hit" ||
-            text == "which looks like the best hit?" ||
             text == "which looks like the best hit" ||
-            text == "which one looks most promising?" ||
             text == "which one looks most promising"
         )
         {
@@ -94,7 +83,7 @@ public sealed class CommanderRequestInterpreter
                 InformationSubject.BiologicalSweepBestHit);
         }
 
-        if (text == "which bio is closest to us?")
+        if (text == "which bio is closest to us")
         {
             return new CommanderRequestInterpretation(
                 CommanderRequestKind.InformationRequest,
@@ -103,8 +92,8 @@ public sealed class CommanderRequestInterpreter
 
 
         if (
-            text == "how much are we sitting on in exoscans?" ||
-            text == "what are the biologicals worth with no bonus?")
+            text == "how much are we sitting on in exoscans" ||
+            text == "what are the biologicals worth with no bonus")
         {
             return new CommanderRequestInterpretation(
                 CommanderRequestKind.InformationRequest,
@@ -112,9 +101,7 @@ public sealed class CommanderRequestInterpreter
         }
 
 
-        if (
-            text == "remember this place. i want to come back." ||
-            text == "remember this place. i want to come back")
+        if (text == "remember this place. i want to come back")
         {
             return MemoryRequest(
                 CommanderMemoryReferent.ContextualPlace,
@@ -122,27 +109,21 @@ public sealed class CommanderRequestInterpreter
         }
 
 
-        if (
-            text == "remember this place." ||
-            text == "remember this place")
+        if (text == "remember this place")
         {
             return MemoryRequest(
                 CommanderMemoryReferent.ContextualPlace);
         }
 
 
-        if (
-            text == "remember this system." ||
-            text == "remember this system")
+        if (text == "remember this system")
         {
             return MemoryRequest(
                 CommanderMemoryReferent.CurrentSystem);
         }
 
 
-        if (
-            text == "remember this planet." ||
-            text == "remember this planet")
+        if (text == "remember this planet")
         {
             return MemoryRequest(
                 CommanderMemoryReferent.ContextualBody);
@@ -150,9 +131,7 @@ public sealed class CommanderRequestInterpreter
 
 
         if (
-            text == "forget last pin." ||
             text == "forget last pin" ||
-            text == "forget the last pin." ||
             text == "forget the last pin")
         {
             return ForgetMemoryRequest(
@@ -165,6 +144,41 @@ public sealed class CommanderRequestInterpreter
             InformationSubject.Unknown);
     }
 
+
+    /// <summary>
+    /// Normalizes only non-semantic outer sentence surface for broad
+    /// Commander-request classification.
+    ///
+    /// At most one terminal question mark or period is removed.
+    ///
+    /// Internal punctuation remains untouched.
+    ///
+    /// This does not perform tokenization, fuzzy matching, semantic inference
+    /// or punctuation normalization for other Understanding responsibilities.
+    /// </summary>
+    private static string NormalizeSurfaceText(
+        string text)
+    {
+        string normalized =
+            text
+                .Trim()
+                .ToLowerInvariant();
+
+
+        if (
+            normalized.Length > 0 &&
+            (
+                normalized[^1] == '?' ||
+                normalized[^1] == '.'
+            )
+        )
+        {
+            return normalized[..^1];
+        }
+
+
+        return normalized;
+    }
 
     private static CommanderRequestInterpretation MemoryRequest(
         CommanderMemoryReferent referent,

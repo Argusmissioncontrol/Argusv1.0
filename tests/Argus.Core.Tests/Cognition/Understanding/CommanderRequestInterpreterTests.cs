@@ -17,12 +17,16 @@ namespace Argus.Core.Tests.Cognition.Understanding;
 /// </summary>
 public sealed class CommanderRequestInterpreterTests
 {
-    [Fact]
-    public void Interpret_HowManySamplesLeft_ReturnsExobiologyProgressRequest()
+    [Theory]
+    [InlineData("how many samples left?")]
+    [InlineData("how many samples left.")]
+    [InlineData("how many samples left")]
+    public void Interpret_HowManySamplesLeft_NormalizesOneTerminalSentencePunctuation(
+        string text)
     {
         var utterance =
             new CommanderUtterance(
-                "how many samples left?");
+                text);
 
         var interpreter =
             new CommanderRequestInterpreter();
@@ -47,12 +51,15 @@ public sealed class CommanderRequestInterpreterTests
     }
 
 
-    [Fact]
-    public void Interpret_ExplicitReturnLocationRequest_SeparatesMemoryMeaning()
+    [Theory]
+    [InlineData("Remember this place. I want to come back.")]
+    [InlineData("Remember this place. I want to come back")]
+    public void Interpret_ExplicitReturnLocationRequest_PreservesInternalPunctuation(
+        string text)
     {
         var utterance =
             new CommanderUtterance(
-                "Remember this place. I want to come back.");
+                text);
 
         var interpreter =
             new CommanderRequestInterpreter();
@@ -89,12 +96,15 @@ public sealed class CommanderRequestInterpreterTests
     }
 
 
-    [Fact]
-    public void Interpret_RememberThisPlace_ReturnsMemoryWithoutFutureSignificance()
+    [Theory]
+    [InlineData("Remember this place.")]
+    [InlineData("Remember this place")]
+    public void Interpret_RememberThisPlace_NormalizesTerminalPeriod(
+        string text)
     {
         var utterance =
             new CommanderUtterance(
-                "Remember this place.");
+                text);
 
         var interpreter =
             new CommanderRequestInterpreter();
@@ -191,12 +201,15 @@ public sealed class CommanderRequestInterpreterTests
     }
 
 
-    [Fact]
-    public void Interpret_UnsupportedMemoryReferent_RemainsUnknown()
+    [Theory]
+    [InlineData("Remember this ship.")]
+    [InlineData("Remember this ship")]
+    public void Interpret_UnsupportedMemoryReferent_RemainsUnknown(
+        string text)
     {
         var utterance =
             new CommanderUtterance(
-                "Remember this ship.");
+                text);
 
         var interpreter =
             new CommanderRequestInterpreter();
@@ -210,6 +223,40 @@ public sealed class CommanderRequestInterpreterTests
         Assert.Equal(
             CommanderRequestKind.Unknown,
             result.Kind);
+
+        Assert.Equal(
+            CommanderMemoryRequest.Unknown,
+            result.MemoryRequest);
+    }
+
+
+    [Theory]
+    [InlineData("how many samples left??")]
+    [InlineData("how many samples left..")]
+    [InlineData("how many samples left!")]
+    public void Interpret_DoesNotOverNormalizeTerminalPunctuation(
+        string text)
+    {
+        var utterance =
+            new CommanderUtterance(
+                text);
+
+        var interpreter =
+            new CommanderRequestInterpreter();
+
+
+        CommanderRequestInterpretation result =
+            interpreter.Interpret(
+                utterance);
+
+
+        Assert.Equal(
+            CommanderRequestKind.Unknown,
+            result.Kind);
+
+        Assert.Equal(
+            InformationSubject.Unknown,
+            result.InformationSubject);
 
         Assert.Equal(
             CommanderMemoryRequest.Unknown,
