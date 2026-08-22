@@ -28,9 +28,9 @@ Current working branch:
 
 Latest sealed implementation / live-acceptance checkpoint:
 
-`6b5166e9e96eef6c971901b88733785d1f492504`
+`215b3b001519f8f3635fdb465b77758bf5332226`
 
-`feat: normalize commander request sentence punctuation`
+`feat: broaden biological sweep closest-candidate language`
 
 That implementation checkpoint was pushed and local/origin were verified
 welded.
@@ -111,17 +111,19 @@ cognitive responsibility:
 
 **Understanding.**
 
-VOICE-00C is now active and proven through three bounded slices:
+VOICE-00C is now active and proven through four bounded slices:
 
 - C1 broadened Biological Sweep best-hit language;
 - C2 broadened most-biosignals language while preserving an explicit ambiguity
   boundary;
 - C3 earned one local Commander-request terminal-punctuation normalization
-  rule.
+  rule;
+- C4 broadened closest-biological-candidate language with the bounded
+  `nearest` synonym while preserving BSR-04 system-distance semantics.
 
 The next bounded slice is:
 
-**VOICE-00C4 - Closest Biological Candidate Language Recon**
+**VOICE-00C5 - Unsold Exobiology Base-Value Language**
 
 This is consistent with the established ARGUS flow:
 
@@ -750,65 +752,64 @@ Do not expand punctuation normalization further without new evidence.
 
 Continue with:
 
-**VOICE-00C4 - Closest Biological Candidate Language Recon**
+**VOICE-00C5 - Unsold Exobiology Base-Value Language**
 
 Status:
 
-**READ-ONLY RECONNAISSANCE NEXT / NO NEW AUTHORITY**
+**BOUNDED IMPLEMENTATION NEXT / NO NEW AUTHORITY**
 
-Current established semantic target:
+Established semantic target:
 
-`InformationSubject.BiologicalSweepClosestCandidate`
+`InformationSubject.UnsoldExobiologyExpectedBaseValue`
 
-Current narrow Commander fixture:
+Current accepted surfaces:
 
-`Which bio is closest to us?`
+- `How much are we sitting on in exoscans?`
+- `What are the biologicals worth with no bonus?`
 
-Do not add aliases yet.
+Selected bounded new surface:
 
-First inspect:
+`What's our exobiology worth before bonuses?`
 
-- `CommanderRequestInterpreter`;
-- `BiologicalSweepClosestCandidateRequestInterpreterTests`;
-- the existing BSR-04 CognitivePipeline tests;
-- BSR-04 closest-candidate factual semantics and Expression wording.
+Reason:
 
-Establish:
+The existing semantic contract is specifically completed unsold exobiology
+catalogue base value before bonuses.
 
-1. which existing closest-bio wording variants are already accepted;
-2. what natural spoken forms would preserve the biological qualifier;
-3. which phrases would become ambiguous with non-biological signals, bodies or
-   navigation;
-4. whether wording such as `closest` could falsely imply body-surface distance
-   rather than the existing BSR-04 system-scale comparison;
-5. the smallest bounded alias set, if any, that improves spoken interaction
-   without changing BSR-04 truth.
+The new surface improves ordinary spoken language while preserving that exact
+valuation basis.
 
 Preserve:
 
-    closest biological Sweep candidate
+    completed unsold exobiology
         !=
-    nearest arbitrary object
+    all biological discoveries
 
-    star-system geometric distance
+    catalogue base value
         !=
-    body-surface distance
+    bonus-inclusive payout
 
-    closest
+    value
         !=
-    fewest jumps
+    holding count
 
-    language flexibility
-        !=
-    navigation authority
+The following remain Unknown:
 
-Do not build another shared language mechanism merely because C3 exists.
+- `What's our exobiology worth?`
+- `What's our exobiology worth with bonuses?`
+- `How much exobiology data do we have?`
+- `What are our scans worth before bonuses?`
 
-C3 solved the specific repeated terminal-punctuation problem it earned.
+Implementation should remain explicit deterministic alias matching.
 
-C4 returns to semantic language gain.
+Do not add fuzzy matching.
 
-No model authority is implied.
+Do not add a general synonym system.
+
+Do not use a model.
+
+No resolver, Knowledge, Judgement, authority or Expression change is currently
+earned.
 
 ---
 # Deferred Voice Complexity
@@ -864,7 +865,7 @@ input or fly the ship.
 
 # Verification Boundary
 
-At the sealed VOICE-00C3 implementation checkpoint:
+At the sealed VOICE-00C4 implementation checkpoint:
 
 - implementation HEAD:
   `6b5166e9e96eef6c971901b88733785d1f492504`;
@@ -874,6 +875,9 @@ At the sealed VOICE-00C3 implementation checkpoint:
 - C3 single terminal `?` / `.` normalization: LIVE-HOST ACCEPTED / SEALED;
 - C3 internal punctuation preservation: REGRESSION PROVEN;
 - C3 repeated punctuation / `!` restraint: REGRESSION PROVEN;
+- C4 `nearest` closest-biological-candidate alias: LIVE VOICE ACCEPTED / SEALED;
+- C4 BSR-04 tie preservation: LIVE PROVEN;
+- C4 current-system system-distance semantics: LIVE PROVEN;
 - complete Windows solution: GREEN / GIG;
 - complete Core regression: GREEN / GIG;
 - `git diff --check`: CLEAN;

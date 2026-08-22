@@ -26,9 +26,9 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest sealed implementation / live capability checkpoint:
 
-`6b5166e9e96eef6c971901b88733785d1f492504`
+`215b3b001519f8f3635fdb465b77758bf5332226`
 
-`feat: normalize commander request sentence punctuation`
+`feat: broaden biological sweep closest-candidate language`
 
 Current working branch:
 
@@ -310,7 +310,7 @@ path.**
 
 Status:
 
-**ACTIVE / COMPLETED THROUGH C3 / C4 RECON NEXT**
+**ACTIVE / COMPLETED THROUGH C4 / C5 NEXT**
 
 Commander gain:
 
@@ -464,54 +464,86 @@ Do not continue punctuation work without new evidence.
 
 Status:
 
-**RECONNAISSANCE NEXT**
+**COMPLETED / LIVE ACCEPTED / SEALED**
+
+Checkpoint:
+
+`215b3b001519f8f3635fdb465b77758bf5332226`
+
+`feat: broaden biological sweep closest-candidate language`
 
 Established semantic target:
 
 `InformationSubject.BiologicalSweepClosestCandidate`
 
-Current narrow fixture:
+Accepted bounded surfaces:
 
-`Which bio is closest to us?`
+- `Which bio is closest to us?`
+- `Which bio is nearest to us?`
 
-Accepted first action:
+Live microphone acceptance preserved the new word:
 
-Perform read-only reconnaissance of the current closest-candidate language,
-tests and BSR-04 semantics.
+`Which bio is nearest to us?`
 
-Determine:
+ARGUS correctly routed it through the existing BSR-04 factual comparison.
 
-1. which natural variants preserve explicit biological scope;
-2. which wording remains safely tied to retained Sweep candidates;
-3. whether any proposed wording could imply body-surface distance rather than
-   BSR-04 system-scale geometric distance;
-4. which ambiguous forms must remain Unknown;
-5. the smallest deterministic alias set that provides actual spoken-language
-   gain.
+The live result preserved:
 
-Preserve:
+- tied retained Sweep candidates;
+- current-system truth;
+- system-distance semantics;
+- deterministic Expression;
+- model-provider bypass.
 
-    closest Biological Sweep candidate
-        !=
-    arbitrary nearest object
+Explicit boundaries remain Unknown when wording changes the biological scope,
+referent, distance metric or spatial scale.
 
-    system-scale geometric distance
-        !=
-    body-surface distance
+### VOICE-00C5 - Unsold Exobiology Base-Value Language
 
-    closest
-        !=
-    fewest jumps
+Status:
 
-    recommendation
-        !=
-    navigation execution
+**BOUNDED IMPLEMENTATION NEXT**
 
-No new parser abstraction is pre-approved.
+Established semantic target:
 
-No model assistance is pre-approved.
+`InformationSubject.UnsoldExobiologyExpectedBaseValue`
 
-C4 must pass the Gain Test before implementation.
+Current accepted surfaces:
+
+- `How much are we sitting on in exoscans?`
+- `What are the biologicals worth with no bonus?`
+
+Selected bounded new surface:
+
+`What's our exobiology worth before bonuses?`
+
+The semantic contract remains:
+
+    completed unsold exobiology
+        ->
+    exact catalogue base value
+        ->
+    before bonuses
+
+Known-empty holdings remain a known empty ledger.
+
+Incomplete catalogue truth remains unavailable rather than estimated.
+
+Explicit negative boundaries:
+
+- `What's our exobiology worth?`
+- `What's our exobiology worth with bonuses?`
+- `How much exobiology data do we have?`
+- `What are our scans worth before bonuses?`
+
+No new parser abstraction is approved.
+
+No fuzzy matching is approved.
+
+No model interpretation is approved.
+
+C5 should change Understanding tests and the bounded request interpreter only
+unless repository evidence proves otherwise.
 
 ---
 ## VOICE-00 Later Work
