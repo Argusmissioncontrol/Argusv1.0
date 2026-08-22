@@ -26,52 +26,61 @@ Strategic direction belongs in `Roadmap.md`.
 
 Latest production implementation:
 
-    641eb27
-        feat: add sourced Recepta Conditivus occurrence rule
+    e87b132
+        feat: add sourced Renibus Aquatis and Carbosis occurrence rules
 
-Production remains local until continuity is sealed.
+Verified production boundary:
 
-Verified boundary:
-
-- genuine Conditivus RED: 16 / 16 failed as expected
-- focused Conditivus GREEN: 16 / 16 passed
-- broad Recepta regression: GREEN / GIG
+- genuine three-species RED: 42 / 42 failed as expected
+- focused three-species GREEN: 42 / 42 passed
+- broad Concha / Fumerola regression: GREEN / GIG
 - complete Core regression: GREEN / GIG
-- authoritative Windows solution: 0 warnings / 0 errors / GIG
+- authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
 - git diff --check: GREEN / GIG
 
 Current occurrence field:
 
-- original Odyssey: 78 / 90 represented
-- missing: 12 / 90
+- original Odyssey: 81 / 90 represented
+- missing: 9 / 90
+- Aleoida: 4 / 5 represented / incomplete
 - Clypeus: 2 / 3 represented / incomplete
-- Concha: 1 / 4 represented / incomplete
-- Fumerola: 1 / 4 represented / incomplete
+- Concha: 2 / 4 represented / incomplete
+- Electricae: 0 / 2 represented / incomplete
+- Frutexa: 6 / 7 represented / incomplete
+- Fumerola: 3 / 4 represented / incomplete
 - Recepta: 2 / 3 represented / incomplete
 
-Recepta Conditivus is completed production work and is no longer the active engineering slice.
+Renibus, Aquatis and Carbosis are completed production work.
+
+There are no ordinary non-deferred CODEX-04 candidates remaining.
 
 Current active engineering slice:
 
-**CODEX-04 REMAINING-FIELD PRIORITIZATION**
+**CODEX-04 TRUTH-CANARY RESOLUTION CAMPAIGN**
 
 Status:
 
-**READ-ONLY NEXT WHEN CATALOGUE WORK RESUMES**
+**READ-ONLY EVIDENCE RECONCILIATION NEXT**
 
-No next production species is approved.
+Remaining nine:
 
-Current non-deferred candidate field:
+- Aleoida Spica
+- Clypeus Speculumi
+- Concha Aureolas
+- Concha Labiata
+- Electricae Pluma
+- Electricae Radialem
+- Frutexa Flabellum
+- Fumerola Extremus
+- Recepta Deltahedronix
 
-- Concha Renibus
-- Fumerola Aquatis
-- Fumerola Carbosis
+All nine remain deferred until evidence resolves their specific truth conflict.
 
-Recepta Deltahedronix remains explicitly deferred.
+No remaining species is production-approved.
 
-A live ARGUS verification session may occur before the next catalogue slice.
+Do not implement a truth-canary merely to reduce the missing count.
 
-BSR-08 remains blocked.
+BSR-08 remains blocked pending occurrence-bias reassessment after this campaign.
 
 ---
 
@@ -1345,99 +1354,98 @@ normalized.
 
 Status:
 
-**ACTIVE / 78 OF 90 REPRESENTED / 12 MISSING / CONDITIVUS REPRESENTED / PRIORITIZATION NEXT**
+**ACTIVE / 81 OF 90 REPRESENTED / 9 MISSING / ALL REMAINING SPECIES ARE TRUTH-CANARIES**
 
 Latest production implementation:
 
-    641eb27 - feat: add sourced Recepta Conditivus occurrence rule
+    e87b132 - feat: add sourced Renibus Aquatis and Carbosis occurrence rules
 
-#### Recepta Conditivus production closure
+#### Three-species production closure
 
-Recepta Conditivus:
+Concha Renibus:
 
     REPRESENTED / Partial / SpecialistReference
 
-Identity:
+    CarbonDioxide + Rocky or High Metal Content + 180-195 K + gravity <= 0.27 G
 
-    $Codex_Ent_Recepta_03
-    14,313,700 Cr
+    OR
 
-Represented occurrence path:
+    Water + Rocky or High Metal Content + gravity <= 0.27 G
 
-    SulphurDioxide
-    + Icy body OR Rocky ice body
-    + gravity strictly below 0.27 G
+    CarbonDioxideRich, WaterRich, Ammonia and Methane branches are not promoted.
 
-Boundary semantics:
+Fumerola Aquatis:
 
-    Maximum = 0.27
-    MaximumInclusive = false
+    REPRESENTED / Partial / SpecialistReference
 
-Not promoted:
+    non-Helium + Icy or Rocky-Ice + water volcanism + gravity <= 0.27 G
 
-- minimum gravity
-- temperature
-- pressure
-- volcanism
-- galactic region
-- atmospheric-composition threshold
-- CarbonDioxide primary-atmosphere branch
-- Oxygen primary-atmosphere branch
-- Rocky body
-- stellar or variant context
+Fumerola Carbosis:
+
+    REPRESENTED / Partial / SpecialistReference
+
+    non-Helium + Icy or Rocky-Ice + carbon-dioxide or methane volcanism + gravity <= 0.27 G
 
 Commander Warehouse:
 
     105 Frontier journals searched
-    zero Conditivus matches
+    Renibus: zero matches
+    Aquatis: zero matches
+    Carbosis: zero matches
 
-FieldCorroborated: NOT EARNED
+FieldCorroborated:
+
+    NOT EARNED for any of the three species
+
+Verification:
+
+    genuine RED: 42 / 42
+    focused GREEN: 42 / 42
+    broad Concha / Fumerola: GREEN / GIG
+    complete Core: GREEN / GIG
+    Windows solution: GREEN / WARNING-CLEAN / GIG
+    git diff --check: GREEN / GIG
 
 No new evaluator primitive was required.
 
-Recepta:
-
-    2 / 3 represented
-    incomplete
-
-Recepta Deltahedronix remains deferred.
-
 #### Current occurrence field
 
-    78 / 90 represented
-    12 / 90 missing
+    81 / 90 represented
+    9 / 90 missing
 
-#### Active truth deferrals
+Concha:
 
-- Clypeus Speculumi parent-star-distance truth or threshold
-- Aleoida Spica excluded-region breadth
-- Frutexa Flabellum negative-region breadth
-- Electricae Pluma stellar context
-- Electricae Radialem nebula proximity
-- Concha Aureolas atmosphere-source conflict
-- Concha Labiata temperature-source conflict
-- Fumerola Extremus volcanism-source conflict
-- Recepta Deltahedronix game or Codex discrepancy
+    2 / 4 represented
+    incomplete
 
-#### Current non-deferred candidates
+Fumerola:
 
-- Concha Renibus
-- Fumerola Aquatis
-- Fumerola Carbosis
+    3 / 4 represented
+    incomplete
 
-This is a candidate field, not an approval list.
+#### Remaining nine truth-canaries
+
+1. Aleoida Spica - excluded-region breadth
+2. Clypeus Speculumi - parent-star-distance semantics or threshold
+3. Concha Aureolas - atmosphere-source conflict
+4. Concha Labiata - temperature-source conflict
+5. Electricae Pluma - stellar context
+6. Electricae Radialem - nebula proximity
+7. Frutexa Flabellum - negative-region breadth
+8. Fumerola Extremus - volcanism-source conflict
+9. Recepta Deltahedronix - game or Codex discrepancy
 
 #### Exact next CODEX-04 action
 
-When catalogue work resumes, perform read-only remaining-field prioritization across the 12 missing species.
+Perform one read-only truth-canary resolution campaign across all nine remaining species.
 
-No next species is production-approved by this closure.
+For each species, reconcile the current source disagreement or unresolved semantic dependency and decide whether a conservative production boundary can now be defended.
 
-A live ARGUS verification session may occur first.
+No remaining species is production-approved by this closure.
 
-Do not implement a deferred truth-canary merely to reduce the missing count.
+Unknown remains preferable to invented game truth.
 
-BSR-08 remains blocked until occurrence-coverage bias is sufficiently reduced.
+After this campaign, reassess whether occurrence-coverage bias is sufficiently reduced to resume BSR-08.
 
 ### CODEX-05 - Broad Prediction Regression
 

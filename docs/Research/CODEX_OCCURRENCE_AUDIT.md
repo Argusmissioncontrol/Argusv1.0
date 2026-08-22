@@ -8638,3 +8638,177 @@ Exact next catalogue action:
 No next species is approved by this closure.
 
 A live ARGUS verification session may occur before catalogue work resumes.
+
+---
+
+## CODEX-04 Production Closure - Renibus, Aquatis and Carbosis
+
+Date:
+
+    2026-08-22
+
+Production commit:
+
+    e87b132
+        feat: add sourced Renibus Aquatis and Carbosis occurrence rules
+
+Full production commit:
+
+    e87b132e8d81da908fff5797d03ec104734615d3
+
+Status:
+
+    REPRESENTED / PRODUCTION VERIFIED
+
+### Concha Renibus
+
+Identity:
+
+    $Codex_Ent_Conchas_01
+    Concha Renibus
+    4,572,400 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Represented paths:
+
+    CarbonDioxide
+    + Rocky body OR High metal content body
+    + 180 K <= temperature <= 195 K
+    + gravity <= 0.27 G
+
+    OR
+
+    Water
+    + Rocky body OR High metal content body
+    + gravity <= 0.27 G
+
+CarbonDioxideRich and WaterRich remain unpromoted because current source wording is internally broader at genus-summary level than at species-specific level.
+
+Ammonia, Methane, minimum gravity, pressure, volcanism, region and variant or material relationships remain unpromoted.
+
+Commander Warehouse:
+
+    105 Frontier journals searched
+    zero Renibus matches
+
+FieldCorroborated:
+
+    NOT EARNED
+
+### Fumerola Aquatis
+
+Identity:
+
+    $Codex_Ent_Fumerolas_04
+    Fumerola Aquatis
+    6,284,600 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Represented path:
+
+    non-Helium atmosphere
+    + Icy body OR Rocky ice body
+    + water volcanism
+    + gravity <= 0.27 G
+
+Rocky-body breadth and empirical temperature, pressure and minimum-gravity refinements remain unpromoted.
+
+Commander Warehouse:
+
+    105 Frontier journals searched
+    zero Aquatis matches
+
+FieldCorroborated:
+
+    NOT EARNED
+
+### Fumerola Carbosis
+
+Identity:
+
+    $Codex_Ent_Fumerolas_01
+    Fumerola Carbosis
+    6,284,600 Cr
+
+Confidence:
+
+    SpecialistReference
+
+Coverage:
+
+    Partial
+
+Represented path:
+
+    non-Helium atmosphere
+    + Icy body OR Rocky ice body
+    + carbon-dioxide OR methane volcanism
+    + gravity <= 0.27 G
+
+Additional body/path breadth and empirical temperature, pressure and minimum-gravity refinements remain unpromoted.
+
+Commander Warehouse:
+
+    105 Frontier journals searched
+    zero Carbosis matches
+
+FieldCorroborated:
+
+    NOT EARNED
+
+### Verification
+
+    genuine test-first batch RED: 42 / 42 failed while production was absent
+    focused batch GREEN: 42 / 42 passed
+    broad Concha / Fumerola regression: GREEN / GIG
+    complete Core regression: GREEN / GIG
+    authoritative Windows solution: GREEN / WARNING-CLEAN / GIG
+    git diff --check: GREEN / GIG
+
+Architecture result:
+
+    no new occurrence evaluator primitive
+    existing Concha and Fumerola catalogue wiring reused
+
+Occurrence-field result:
+
+    81 / 90 represented
+    9 / 90 missing
+    Concha 2 / 4 represented / incomplete
+    Fumerola 3 / 4 represented / incomplete
+
+All nine remaining missing species are active truth-canaries:
+
+- Aleoida Spica
+- Clypeus Speculumi
+- Concha Aureolas
+- Concha Labiata
+- Electricae Pluma
+- Electricae Radialem
+- Frutexa Flabellum
+- Fumerola Extremus
+- Recepta Deltahedronix
+
+CODEX-04 remains active.
+
+BSR-08 remains blocked pending occurrence-bias reassessment.
+
+Exact next action:
+
+    perform one read-only truth-canary resolution campaign across all nine remaining species
+
+No remaining species is production-approved by this closure.
