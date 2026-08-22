@@ -406,7 +406,11 @@ public sealed class CognitivePipeline
 
             return new CognitivePipelineResult(
                 Communication: communication,
-                Judgement: null);
+                Judgement: null)
+            {
+                ResolvedInformation =
+                    resolution
+            };
         }
 
 
@@ -1037,7 +1041,11 @@ return HandledSilence();
 
             return new CognitivePipelineResult(
                 Communication: communication,
-                Judgement: null);
+                Judgement: null)
+            {
+                ResolvedInformation =
+                    resolution
+            };
         }
 
 

@@ -31,4 +31,21 @@ public sealed record CognitivePipelineResult(
         init;
     } =
         CommunicationExpressionEligibility.DeterministicOnly;
+
+    /// <summary>
+    /// Authoritative structured information already resolved by ARGUS
+    /// Cognition before Commander-facing wording is generated.
+    ///
+    /// This preserves factual meaning for downstream Expression without
+    /// requiring Presentation or external model machinery to reconstruct
+    /// meaning from the finished Communication string.
+    ///
+    /// Its presence does not grant natural-expression eligibility.
+    /// Non-information and unclassified results remain null.
+    /// </summary>
+    public InformationResolution? ResolvedInformation
+    {
+        get;
+        init;
+    }
 }
