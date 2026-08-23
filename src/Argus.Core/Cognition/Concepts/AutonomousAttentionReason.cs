@@ -1,4 +1,4 @@
-﻿namespace Argus.Core.Cognition.Concepts;
+namespace Argus.Core.Cognition.Concepts;
 
 // -----------------------------------------------------------------------------
 // Operation COGNITION
@@ -47,6 +47,8 @@ public enum AutonomousAttentionReason
     OverHeatingCausingDamage,
 
     CanopyBreached,
+
+    ActiveInterdiction,
 
     SystemSurveyCompleted,
 
