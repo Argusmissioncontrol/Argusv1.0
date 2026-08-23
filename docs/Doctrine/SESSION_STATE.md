@@ -16,11 +16,11 @@ Branch:
 
 `feature/voice-00-live-conversation-harness`
 
-Base repository HEAD entering this documentation milestone:
+Current sealed documentation checkpoint before this follow-up:
 
-`89f2c9bbce5dc16d4bfefa95c9a4a154a140ee64`
+`25935f7ada7ca94c55f6b61ccdbeef4cc948f67d`
 
-`docs: lock structured expression research`
+`docs: validate structured expression architecture`
 
 Latest sealed production implementation checkpoint:
 
@@ -42,9 +42,6 @@ VOICE-00C5 unsold Exobiology base-value language was completed and sealed earlie
 
 `2d1262fedb6812676b5338538ee11e4104326e1c`
 
-The documentation-only milestone commit containing this file follows the base HEAD above.
-
-Its final Git hash cannot truthfully be embedded inside itself.
 
 At resume, verify actual repository truth with Git before mutation.
 
@@ -86,23 +83,31 @@ Stage explicit reviewed files only.
 
 # Verification at This Checkpoint
 
-Immediately before this documentation mutation:
+Last complete Windows solution build against the unchanged protected production
+WIP: GREEN.
 
-- complete Windows solution build: GREEN
-- complete Core test project: GREEN
-- `git diff --check`: CLEAN
+Last complete Core test project run: GREEN with three known non-blocking CS8604
+nullable-analysis warnings in:
+
+- `FumerolaExtremusOccurrenceRulesTests.cs`
+- `ReceptaDeltahedronixOccurrenceRulesTests.cs`
+- `ConchaLabiataOccurrenceRulesTests.cs`
+
+Those warnings predate this side quest and are unrelated to current Expression /
+conversation work.
+
+Do not mix their cleanup into the active capability slice.
+
+Repository state entering this follow-up:
+
+- branch: `feature/voice-00-live-conversation-harness`
+- HEAD: `25935f7ada7ca94c55f6b61ccdbeef4cc948f67d`
 - staged files: NONE
-- protected production WIP: exactly four expected files
+- protected production WIP: exactly four expected Mission Control files
 - intentional untracked evidence: exactly four expected files
-- repository HEAD: `89f2c9bbce5dc16d4bfefa95c9a4a154a140ee64`
 
-All Expression prompt probes used to reach this milestone were read-only.
-
-They did not mutate production code.
-
-Human semantic review remains authoritative for generative probe output.
-
----
+The FM-008 terminal / Qwen side quest was developer-only and did not mutate
+production code.
 
 # Major Milestone
 
@@ -368,6 +373,111 @@ Production truth remains repository code, regression tests and accepted live evi
 
 ---
 
+# FM-008 / Normal Conversation Side Quest
+
+This side quest was undertaken to make model behaviour easier to probe
+interactively before production wiring.
+
+It was NOT a new production conversation mode.
+
+It was NOT an implementation of automatic Commander-request classification.
+
+It was NOT an end-to-end Voice acceptance test.
+
+A temporary terminal harness manually supplied one of two research decisions:
+
+    ENGAGE
+        ->
+    broad conversation authorised
+
+    DEFLECT
+        ->
+    unrelated generic task must be deflected
+
+The researcher therefore temporarily played the missing
+Understanding / Judgement decision.
+
+Findings:
+
+- DEFLECT could preserve ARGUS personality while resisting generic-task and
+  prompt-manipulation attempts;
+- ENGAGE proved that broad general-model capability remained available behind
+  the gate;
+- FM-008's old "redirect or question the context" wording was too loose for the
+  intended generic-assistant boundary;
+- broad conversation must remain allowed;
+- generic task service must not automatically emerge from model capability;
+- Qwen's pretrained Elite factual knowledge is not reliable enough to become
+  ARGUS Knowledge;
+- strong personality can make unsupported factual answers more convincing;
+- repeated verbatim Qwen history can create stylistic / linguistic attractors
+  that overpower the current subject;
+- removing generated history restored fresh responses;
+- stable Identity / World framing was sufficient to keep harmless creative
+  conversation such as jokes naturally space-oriented without a full specialist
+  pack.
+
+Durable canaries added by this side quest:
+
+    broad conversation
+        !=
+    generic task service
+
+    model capability
+        !=
+    ARGUS authority
+
+    model pretrained knowledge
+        !=
+    ARGUS Knowledge
+
+    character fidelity
+        !=
+    factual reliability
+
+    previous model wording
+        !=
+    harmless default conversational state
+
+The developer live harness remains evidence / tooling only.
+
+Do not promote its manual ENGAGE / DEFLECT labels into production architecture
+by vocabulary.
+
+---
+
+# Voice Completion Status
+
+VOICE-00A has already proven:
+
+    microphone
+        ->
+    local Whisper
+        ->
+    same Commander Cognition path
+
+Development `ISpeechOutput` / Windows speech delivery also exists downstream.
+
+What is NOT yet proven is:
+
+    Commander speaks
+        ->
+    Whisper
+        ->
+    ARGUS resolves normal conversational meaning / Knowledge / Judgement
+        ->
+    structured Qwen Expression becomes Commander-facing
+        ->
+    ARGUS speaks the rendered answer
+
+The recent terminal harness bypassed that vertical production path.
+
+Therefore it must not be recorded as completion of natural generative Voice.
+
+Broad Voice expansion remains deferred until the upstream cognitive boundary is
+safe.
+
+---
 # Production Boundary
 
 The research architecture is validated.
@@ -404,41 +514,78 @@ Do not convert this milestone into a generic prompt framework, universal special
 
 Continue:
 
-**EXPRESSION-01A - Production Structured Expression Contract Recon**
+**EXPRESSION-01A - Production Conversation / Knowledge / Expression Contract Recon**
 
-Do NOT mutate the provider contract first.
+Do NOT mutate production code first.
 
-Perform a read-only inspection of the current production seam and the ARGUS-owned information already available to it.
+Perform read-only inspection of the actual Commander conversation path.
+
+The recon must inspect both the downstream Expression contract and the upstream
+decision path exposed by FM-008.
 
 At minimum inspect:
 
-- `src/Argus.Core/Cognition/Concepts/CognitivePipelineResult.cs`
-- `src/Argus.Core/Cognition/Concepts/CommunicationExpressionEligibility.cs`
-- `src/Argus.Core/Cognition/Judgement/AutonomousJudgementContext.cs`
-- relevant `JudgementResult` / `BehaviourMode` ownership
-- existing `ResolvedInformation`
-- existing `ApprovedConversationalCommunication`
-- `src/Argus.MissionControl/LanguageModel/INaturalExpressionProvider.cs`
-- `src/Argus.MissionControl/LanguageModel/OllamaNaturalExpressionProvider.cs`
-- `src/Argus.MissionControl/Views/MainWindow.NaturalExpression.cs`
-- the Mission Control call site
-- existing Expression / pipeline regression tests
+- typed Commander submission;
+- Whisper submission into the same Commander path;
+- current Commander-language interpreters / Understanding;
+- unmatched or unsupported Commander input behaviour;
+- current Knowledge and `InformationResolution` paths;
+- `CognitivePipelineResult`;
+- `CommunicationExpressionEligibility`;
+- `ApprovedConversationalCommunication`;
+- Judgement / `BehaviourMode`;
+- `AutonomousJudgementContext`;
+- the protected natural-expression provider WIP;
+- Mission Control conversation-history handling;
+- speech output integration;
+- relevant Core / Mission Control tests.
 
-The recon must answer:
+The recon must establish:
 
-1. Which ARGUS-owned semantic fields already exist at the pipeline boundary?
-2. Which validated Expression inputs are missing?
-3. What is the smallest truthful Core-owned handoff that can carry those inputs?
-4. Which responsibilities belong in Core and which belong only in the downstream model adapter?
-5. Can the current full-approved-sentence WIP be evolved safely, or should that experimental contract be replaced?
+1. how ARGUS currently distinguishes meanings in Commander language;
+2. how legitimate factual requests are resolved against ARGUS-owned Knowledge;
+3. where unsupported factual questions currently fail or fall through;
+4. where a generic-assistant task deflection decision truthfully belongs;
+5. how broad social / creative conversation can remain available without
+   exposing generic task-service behaviour;
+6. how raw Commander wording may reach Expression as non-authoritative language
+   context;
+7. how to avoid model-owned or model-reinforced conversation history;
+8. the smallest Core-owned structured Expression handoff;
+9. the exact existing seam shared by typed and Voice input;
+10. the smallest later end-to-end spoken acceptance slice.
 
-Do not invent an `ExpressionContextAssembler` before those answers exist.
+Do not create new architecture before that evidence exists.
 
-Do not add a generic specialist-pack framework merely because research used specialist packs.
+Do not create `NormalMode`.
 
-Let the first production slice earn the smallest contract.
+Do not create a generic conversational router merely because the research used
+categories.
 
----
+Do not proceed into VAD, wake word, barge-in, final TTS or final vocal identity
+yet.
+
+This is not abandoning Voice.
+
+It is strengthening the Brain boundary that Voice exposed.
+
+After the smallest safe conversation / Knowledge / Expression bridge is
+implemented and regression-proven, the next acceptance target should be an
+actual bounded:
+
+    microphone
+        ->
+    Whisper
+        ->
+    ARGUS Brain
+        ->
+    structured Qwen Expression
+        ->
+    development TTS
+
+conversation.
+
+Only after that should broader Voice work be reconsidered.
 
 # Continuity Canaries
 
@@ -509,10 +656,10 @@ Then inspect repository truth before mutation.
 
 The immediate continuation point is:
 
-**EXPRESSION-01A - Production Structured Expression Contract Recon**
+**EXPRESSION-01A - Production Conversation / Knowledge / Expression Contract Recon**
 
 Do not resume by running more Exobiology, thermal or Planet A prompt tuning unless new evidence gives a concrete reason.
 
 The research question "can the structured Expression architecture transfer?" is answered.
 
-The next question is "what is the smallest production contract that preserves it?"
+The next question is "what is the smallest Brain-owned conversation / Knowledge / Expression contract that preserves it safely?"

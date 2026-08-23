@@ -24,11 +24,11 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Base documentation checkpoint entering this milestone:
+Current sealed documentation checkpoint before this follow-up:
 
-`89f2c9bbce5dc16d4bfefa95c9a4a154a140ee64`
+`25935f7ada7ca94c55f6b61ccdbeef4cc948f67d`
 
-`docs: lock structured expression research`
+`docs: validate structured expression architecture`
 
 Latest sealed production implementation checkpoint:
 
@@ -46,63 +46,149 @@ Current active research / engineering direction:
 
 Status:
 
-**STRUCTURED EXPRESSION ARCHITECTURE RESEARCH VALIDATED / PRODUCTION CONTRACT RECON NEXT**
+**STRUCTURED EXPRESSION RESEARCH VALIDATED / NORMAL CONVERSATION + KNOWLEDGE BOUNDARY RECON NEXT / COMMANDER-FACING GENERATIVE VOICE NOT YET EARNED**
 
-Accepted findings:
+Completed / accepted findings:
 
 - generic post-hoc rewriting of finished authoritative prose remains rejected;
-- structured ARGUS-owned context has now transferred successfully across Exobiology, thermal cognition and autonomous exploration;
-- explicit `BehaviourMode` successfully changes operating expression without replacing ARGUS identity;
-- Guardian changes priorities, not identity;
-- personality persists across factual answers, autonomous warnings and autonomous exploration observations;
-- ARGUS-owned prior semantic context plus new evidence can produce natural conversational continuity without giving the model Memory ownership;
-- formal Brain context must not automatically force formal spoken register;
-- minor non-consequential stochastic Expression artifacts may be tolerated rather than patched until personality disappears;
-- semantic corruption, epistemic promotion, invented current facts, invented consequential advice and unauthorised initiative remain failures;
-- the model remains downstream of State, Knowledge, Understanding, Judgement, BehaviourMode, conversational authority and semantic answer;
-- `docs/Doctrine/ARGUS_EXPRESSION_GUIDANCE.md` owns the durable research result and validated Expression guidance.
+- structured ARGUS-owned Expression context transferred across Exobiology,
+  thermal cognition, Guardian pressure and autonomous exploration;
+- BehaviourMode can modulate one persistent personality without becoming a
+  sub-personality;
+- ARGUS-owned semantic continuity can support natural FSS -> DSS continuation
+  without giving Qwen Memory ownership;
+- broad creative conversation can remain natural under stable Identity / World
+  framing;
+- generic-assistant task capability must remain behind ARGUS-owned
+  Understanding / Judgement;
+- broad conversation is allowed and must not be confused with generic task
+  service;
+- model pretrained knowledge is not ARGUS Knowledge;
+- factual and explanatory answers must be resolved from ARGUS-owned State,
+  Knowledge, Memory or approved providers before generative Expression;
+- character fidelity can make unsupported factual answers more convincing and
+  therefore increases rather than decreases the need for Brain-first grounding;
+- repeated verbatim model output must not become default conversation Memory or
+  prompt history because it can create self-reinforcing linguistic attractors;
+- raw Commander wording may be useful downstream language context only if
+  ARGUS-owned resolved meaning / authority remain dominant;
+- minor non-consequential stochastic wording artifacts remain acceptable;
+- semantic corruption, epistemic promotion, invented consequential facts,
+  invented authority and generic-assistant escape remain failures.
+
+FM-008 clarification:
+
+The intended boundary is not:
+
+    non-Elite topic
+        ->
+    refuse
+
+It is:
+
+    broad conversation
+        !=
+    generic task service
+
+A generic task should be deflected naturally when ARGUS has not earned or
+authorised that capability.
+
+A contextual explanation such as "it's for my birthday" may be acknowledged but
+does not by itself unlock the underlying generic task.
 
 Protected WIP:
 
-Four Mission Control provider / shadow-observation files remain intentionally modified and uncommitted.
+Four Mission Control provider / shadow-observation files remain intentionally
+modified and uncommitted.
 
 Do not reset them.
 
-Do not seal them merely because the research architecture succeeded.
-
-The current WIP still represents the earlier exact-plus-approved-sentence experiment and may not be the production contract that now deserves implementation.
+Do not seal their current exact-plus-approved-sentence contract merely because
+the research architecture succeeded.
 
 External WIP recovery patch:
 
 `C:\Users\any4t\ARGUS_EXPRESSION_WIP_73dce.patch`
 
+Known non-blocking test warnings:
+
+Three existing `CS8604` nullable-analysis warnings remain in:
+
+- `FumerolaExtremusOccurrenceRulesTests.cs`
+- `ReceptaDeltahedronixOccurrenceRulesTests.cs`
+- `ConchaLabiataOccurrenceRulesTests.cs`
+
+Do not mix those unrelated warnings into the active Expression / conversation
+slice.
+
 Exact next action:
 
-**EXPRESSION-01A - Production Structured Expression Contract Recon**
+**EXPRESSION-01A - Production Conversation / Knowledge / Expression Contract Recon**
 
 Perform read-only inspection before code mutation.
 
-Inspect the current Core pipeline result, Expression eligibility, resolved information, approved conversational representation, Judgement / BehaviourMode handoff, autonomous Judgement context, protected provider interface, Ollama adapter, Mission Control shadow call site and relevant regression tests.
+The recon now owns two connected questions:
 
-Determine the smallest Core-owned structured handoff that can preserve the validated research inputs:
+1. What is the smallest Core-owned structured Expression handoff that preserves
+   validated semantic, epistemic, BehaviourMode and conversational-authority
+   inputs?
 
-    authoritative semantic meaning
-        +
-    epistemic status
-        +
-    relevant context
-        +
-    BehaviourMode
-        +
-    Judgement-owned conversational authority
-        +
-    response scope
+2. What existing Understanding / Knowledge / Judgement machinery can establish
+   a safe normal-conversation decision before that handoff?
 
-Do not build a generic `ExpressionContextAssembler` or specialist-pack framework before the actual production contract has been inspected and earned.
+The recon must specifically inspect:
 
-Commander-facing generative rendering remains unearned until the production implementation has its own regression and live acceptance evidence.
+- typed Commander input;
+- Whisper input convergence;
+- deterministic Commander interpretation;
+- unsupported / unmatched input handling;
+- factual information / Knowledge resolution;
+- current `CognitivePipelineResult`;
+- `ResolvedInformation`;
+- `ApprovedConversationalCommunication`;
+- Expression eligibility;
+- Judgement / BehaviourMode;
+- Mission Control conversation history;
+- the protected Qwen provider WIP;
+- development speech output.
 
----
+Do not create a `NormalMode`.
+
+Do not create task-category enums merely because research used temporary
+labels.
+
+Do not create a generic RAG service or specialist-context provider by
+assumption.
+
+Do not continue into broad Voice features yet.
+
+Voice status:
+
+- microphone / PTT / Whisper -> existing Cognition: IMPLEMENTED / LIVE ACCEPTED;
+- development speech output: PRESENT;
+- terminal Qwen adversarial harness: DEVELOPER RESEARCH ONLY;
+- microphone -> Brain -> structured Qwen -> spoken ARGUS: NOT YET IMPLEMENTED /
+  NOT YET LIVE ACCEPTED;
+- VAD / wake word / barge-in / final natural TTS / final vocal identity:
+  DELIBERATELY LATER.
+
+The current strategic choice is to remain on the active route while moving
+upstream into the Understanding / Knowledge / Judgement gap exposed by Voice.
+
+This matches the Roadmap ordering:
+
+    Understanding / Context
+        ->
+    Judgement
+        ->
+    Conversation / Voice
+
+After the smallest safe bridge is implemented and regression-proven, perform
+one bounded real microphone -> Brain -> Qwen -> development-TTS acceptance
+slice.
+
+Then reconsider whether the next gain is deeper Cognition or broader Voice.
+
 ## VOICE-00A - Local Commander Speech Input
 
 Status:
