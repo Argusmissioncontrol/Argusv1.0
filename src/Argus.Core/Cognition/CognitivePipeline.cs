@@ -38,6 +38,10 @@ public sealed class CognitivePipeline
         _commanderAvailabilityResolver =
             new();
 
+    private readonly ConversationCommunicationResolver
+        _conversationCommunicationResolver =
+            new();
+
     private readonly InformationResolver _informationResolver =
         new();
 
@@ -555,11 +559,18 @@ public sealed class CognitivePipeline
                         conversationContext);
 
 
-                // Judgement has established conversational
-                // authority and response scope.
+                ConversationCommunication? conversationCommunication =
+                    _conversationCommunicationResolver.Resolve(
+                        conversationInterpretation,
+                        conversationJudgement);
+
+
+                // The Brain now carries both:
                 //
-                // No semantic dialogue has been established yet.
-                // Expression therefore receives nothing to invent.
+                // - Judgement-owned conversational authority / scope;
+                // - Communication-owned semantic conversational act.
+                //
+                // Neither is Commander-facing prose.
                 return new CognitivePipelineResult(
                     Communication:
                         null,
@@ -567,7 +578,10 @@ public sealed class CognitivePipeline
                         conversationJudgement.Judgement)
                 {
                     ConversationJudgement =
-                        conversationJudgement
+                        conversationJudgement,
+
+                    ConversationCommunication =
+                        conversationCommunication
                 };
             }
 

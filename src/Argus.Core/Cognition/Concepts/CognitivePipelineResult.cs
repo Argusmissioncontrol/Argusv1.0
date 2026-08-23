@@ -81,4 +81,22 @@ public sealed record CognitivePipelineResult(
         get;
         init;
     }
+
+    /// <summary>
+    /// Optional structured conversational Communication already resolved
+    /// by ARGUS Cognition.
+    ///
+    /// This is the semantic act ARGUS intends to communicate after
+    /// Understanding and Judgement have completed.
+    ///
+    /// It is not Commander-facing prose and grants no model authority.
+    ///
+    /// Null fails closed: no conversational semantic act has been
+    /// established for this result.
+    /// </summary>
+    public ConversationCommunication? ConversationCommunication
+    {
+        get;
+        init;
+    }
 }
