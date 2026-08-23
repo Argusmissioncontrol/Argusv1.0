@@ -920,6 +920,21 @@ new();
                 DateTimeOffset.UtcNow;
 
 
+            // Request-time Status is factual evidence available to Core
+            // independently of any particular Memory capability.
+            //
+            // Mission Control acquires the snapshot and freshness only.
+            // It does not decide whether the evidence establishes Safety,
+            // Memory meaning, or any other cognitive conclusion.
+            EliteStatus? currentStatus =
+                _eliteStatusReader.ReadCurrent();
+
+            EliteStatusFreshnessContext statusFreshness =
+                _eliteStatusFreshnessResolver.Resolve(
+                    currentStatus,
+                    requestAtUtc);
+
+
             LocationMemoryRequestResources?
                 locationMemoryResources =
                     null;
@@ -930,19 +945,6 @@ new();
                 _rememberedLocationMemory is not null
             )
             {
-                // Status is request-time factual evidence used only if Core
-                // later resolves a semantic request that requires it.
-                //
-                // Reading the snapshot does not make Mission Control the owner
-                // of the request meaning.
-                EliteStatus? currentStatus =
-                    _eliteStatusReader.ReadCurrent();
-
-                EliteStatusFreshnessContext statusFreshness =
-                    _eliteStatusFreshnessResolver.Resolve(
-                        currentStatus,
-                        requestAtUtc);
-
                 locationMemoryResources =
                     new LocationMemoryRequestResources(
                         ReturnLocationMemory:
@@ -980,7 +982,11 @@ new();
                             systemPositions:
                                 _briefingService.SystemPositions,
                             bodyEnvironment:
-                                _briefingService.BodyEnvironment);
+                                _briefingService.BodyEnvironment,
+                            requestStatus:
+                                currentStatus,
+                            requestStatusFreshness:
+                                statusFreshness);
         }
         catch (Exception exception)
             when (
