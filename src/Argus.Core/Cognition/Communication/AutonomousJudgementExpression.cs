@@ -67,6 +67,9 @@ public sealed class AutonomousJudgementExpression
             AutonomousAttentionReason.CanopyBreached =>
                 "Canopy breach.",
 
+            AutonomousAttentionReason.ActiveInterdiction =>
+                "We're being interdicted.",
+
             AutonomousAttentionReason.InterestingBiologicalSignalCount =>
                 "That's a decent biological signal count.",
 

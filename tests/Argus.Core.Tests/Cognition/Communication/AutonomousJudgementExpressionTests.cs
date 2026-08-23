@@ -215,6 +215,36 @@ public sealed class AutonomousJudgementExpressionTests
 
 
     [Fact]
+    public void ActiveInterdiction_ExpressesEstablishedSafetyMeaning()
+    {
+        var expression =
+            new AutonomousJudgementExpression();
+
+        var judgement =
+            new JudgementResult(
+                Outcome:
+                    JudgementOutcome.Interrupt,
+                Behaviour:
+                    BehaviourMode.Guardian,
+                ShouldCommunicate:
+                    true,
+                RequiresImmediateAttention:
+                    true);
+
+        string? result =
+            expression.Express(
+                Context(
+                    AttentionTarget.Safety,
+                    AutonomousAttentionReason.ActiveInterdiction),
+                judgement);
+
+        Assert.Equal(
+            "We're being interdicted.",
+            result);
+    }
+
+
+    [Fact]
     public void ShouldCommunicateFalse_ReturnsNoExpression()
     {
         var expression =
