@@ -35,6 +35,9 @@ public sealed record EliteStatus(
     private const long HasLatitudeLongitudeFlag =
         1L << 21;
 
+    private const long BeingInterdictedFlag =
+        1L << 23;
+
     /// <summary>
     /// True when Elite reports that latitude/longitude are currently valid.
     ///
@@ -79,4 +82,17 @@ public sealed record EliteStatus(
     /// </summary>
     public bool OverHeatingActive =>
         (Flags & OverHeatingFlag) != 0;
+
+
+    /// <summary>
+    /// True when Elite reports that the Commander is currently
+    /// being interdicted.
+    ///
+    /// This is Frontier Status.json Flags bit 23.
+    ///
+    /// This is a decoded telemetry fact only. It does not decide
+    /// danger, attention, Judgement, communication, or behaviour.
+    /// </summary>
+    public bool BeingInterdictedActive =>
+        (Flags & BeingInterdictedFlag) != 0;
 }

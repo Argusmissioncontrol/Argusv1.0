@@ -87,4 +87,52 @@ public class EliteStatusParserTests
         Assert.Null(
             status.SelectedWeaponLocalised);
     }
+
+
+    [Fact]
+    public void Parse_BeingInterdictedFlag_ReportsBeingInterdictedActive()
+    {
+        const string statusJson =
+            """
+            {
+                "timestamp":"2026-08-23T20:00:00Z",
+                "event":"Status",
+                "Flags":8388608
+            }
+            """;
+
+
+        EliteStatus status =
+            new EliteStatusParser()
+                .Parse(
+                    statusJson);
+
+
+        Assert.True(
+            status.BeingInterdictedActive);
+    }
+
+
+    [Fact]
+    public void Parse_WithoutBeingInterdictedFlag_DoesNotClaimInterdiction()
+    {
+        const string statusJson =
+            """
+            {
+                "timestamp":"2026-08-23T20:00:00Z",
+                "event":"Status",
+                "Flags":0
+            }
+            """;
+
+
+        EliteStatus status =
+            new EliteStatusParser()
+                .Parse(
+                    statusJson);
+
+
+        Assert.False(
+            status.BeingInterdictedActive);
+    }
 }
