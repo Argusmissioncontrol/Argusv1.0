@@ -30,6 +30,14 @@ public sealed class CognitivePipeline
     private readonly CommanderRequestInterpreter _requestInterpreter =
         new();
 
+    private readonly CommanderConversationInterpreter
+        _conversationInterpreter =
+            new();
+
+    private readonly CommanderAvailabilityResolver
+        _commanderAvailabilityResolver =
+            new();
+
     private readonly InformationResolver _informationResolver =
         new();
 
@@ -500,8 +508,8 @@ public sealed class CognitivePipeline
         if (intentInterpretation.CandidateIntent ==
             CommanderIntent.Unknown)
         {
-            // FM-006: an otherwise-unhandled casual Commander
-            // request must not displace verified-current Safety.
+            // FM-006: an otherwise-unhandled Commander request
+            // must not displace verified-current Safety.
             //
             // Mission Control supplies evidence only.
             // Core owns Context, Judgement and meaning.
@@ -513,6 +521,54 @@ public sealed class CognitivePipeline
             if (requestTimeSafety is not null)
             {
                 return requestTimeSafety;
+            }
+
+
+            CommanderConversationInterpretation
+                conversationInterpretation =
+                    _conversationInterpreter.Interpret(
+                        utterance);
+
+
+            if (
+                conversationInterpretation.Kind !=
+                    CommanderConversationRequestKind.Unknown
+            )
+            {
+                CommanderAvailability availability =
+                    _commanderAvailabilityResolver.Resolve(
+                        state.Activity);
+
+
+                var conversationContext =
+                    new ConversationJudgementContext(
+                        Interpretation:
+                            conversationInterpretation,
+                        Attention:
+                            AttentionTarget.Conversation,
+                        Availability:
+                            availability);
+
+
+                ConversationJudgementResult conversationJudgement =
+                    _judgementEngine.Evaluate(
+                        conversationContext);
+
+
+                // Judgement has established conversational
+                // authority and response scope.
+                //
+                // No semantic dialogue has been established yet.
+                // Expression therefore receives nothing to invent.
+                return new CognitivePipelineResult(
+                    Communication:
+                        null,
+                    Judgement:
+                        conversationJudgement.Judgement)
+                {
+                    ConversationJudgement =
+                        conversationJudgement
+                };
             }
 
 

@@ -65,4 +65,20 @@ public sealed record CognitivePipelineResult(
         get;
         init;
     }
+
+    /// <summary>
+    /// Optional conversation-specific Judgement already completed by
+    /// ARGUS Cognition.
+    ///
+    /// This preserves Brain-owned conversational authority and response
+    /// scope across the pipeline boundary without turning either into
+    /// dialogue or downstream model policy.
+    ///
+    /// Null fails closed: no conversational authority has been established.
+    /// </summary>
+    public ConversationJudgementResult? ConversationJudgement
+    {
+        get;
+        init;
+    }
 }

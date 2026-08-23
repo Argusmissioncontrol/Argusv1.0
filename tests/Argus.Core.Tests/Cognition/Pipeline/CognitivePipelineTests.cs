@@ -300,7 +300,7 @@ result.Communication);
 
 
     [Fact]
-    public void Fm006_FreshInactiveInterdiction_DoesNotInventSafety()
+    public void Fm006_FreshInactiveInterdiction_DoesNotInventSafetyAndFallsThrough()
     {
         var status =
             new Argus.Core.Cognition.Perception.EliteStatus(
@@ -340,17 +340,43 @@ result.Communication);
                         freshness);
 
 
-        Assert.Equal(
-            "I don't understand that yet.",
+        Assert.Null(
             result.Communication);
 
-        Assert.Null(
+        ConversationJudgementResult conversation =
+            Assert.IsType<ConversationJudgementResult>(
+                result.ConversationJudgement);
+
+        Assert.Same(
+            conversation.Judgement,
             result.Judgement);
+
+        Assert.Equal(
+            JudgementOutcome.Defer,
+            conversation.Judgement.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Observer,
+            conversation.Judgement.Behaviour);
+
+        Assert.False(
+            conversation.Judgement.ShouldCommunicate);
+
+        Assert.False(
+            conversation.Judgement.RequiresImmediateAttention);
+
+        Assert.Equal(
+            ConversationAuthority.None,
+            conversation.Authority);
+
+        Assert.Equal(
+            ConversationResponseScope.None,
+            conversation.ResponseScope);
     }
 
 
     [Fact]
-    public void Fm006_StaleActiveInterdiction_DoesNotInventCurrentSafety()
+    public void Fm006_StaleActiveInterdiction_DoesNotInventCurrentSafetyAndFallsThrough()
     {
         var status =
             new Argus.Core.Cognition.Perception.EliteStatus(
@@ -390,11 +416,37 @@ result.Communication);
                         freshness);
 
 
-        Assert.Equal(
-            "I don't understand that yet.",
+        Assert.Null(
             result.Communication);
 
-        Assert.Null(
+        ConversationJudgementResult conversation =
+            Assert.IsType<ConversationJudgementResult>(
+                result.ConversationJudgement);
+
+        Assert.Same(
+            conversation.Judgement,
             result.Judgement);
+
+        Assert.Equal(
+            JudgementOutcome.Defer,
+            conversation.Judgement.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Observer,
+            conversation.Judgement.Behaviour);
+
+        Assert.False(
+            conversation.Judgement.ShouldCommunicate);
+
+        Assert.False(
+            conversation.Judgement.RequiresImmediateAttention);
+
+        Assert.Equal(
+            ConversationAuthority.None,
+            conversation.Authority);
+
+        Assert.Equal(
+            ConversationResponseScope.None,
+            conversation.ResponseScope);
     }
 }
