@@ -71,6 +71,32 @@ public sealed class JudgementEngine
         ArgumentNullException.ThrowIfNull(
             context);
 
+
+        // FM-006 — current Safety outranks an ordinary Commander request.
+        //
+        // Safety ownership must already have been established by
+        // ARGUS-owned Context before reaching Judgement.
+        //
+        // This rule does not discover danger, interpret Commander
+        // language, or decide what Safety condition exists.
+        //
+        // It establishes only behavioural precedence:
+        // when current Safety owns attention, ARGUS interrupts as
+        // Guardian rather than allowing an ordinary request to displace it.
+        if (context.Attention ==
+            AttentionTarget.Safety)
+        {
+            return new JudgementResult(
+                Outcome:
+                    JudgementOutcome.Interrupt,
+                Behaviour:
+                    BehaviourMode.Guardian,
+                ShouldCommunicate:
+                    true,
+                RequiresImmediateAttention:
+                    true);
+        }
+
         // FM-002 — ambiguous docking delegation.
         if (context.CommanderIntent == CommanderIntent.Dock &&
             context.Attention == AttentionTarget.Navigation &&

@@ -173,4 +173,57 @@ result.Behaviour);
         Assert.False(
 result.RequiresImmediateAttention);
     }
+
+
+    [Fact]
+    public void Evaluate_CommanderRequestDuringActiveSafety_InterruptsAsGuardian()
+    {
+        // FM-006:
+        //
+        // A Commander-originated request is competing with an already
+        // established current Safety concern.
+        //
+        // Understanding of the conversational request is deliberately
+        // outside this test.
+        //
+        // This regression proves only the Judgement law:
+        // current Safety owns attention and must interrupt ordinary
+        // Commander-request processing as Guardian.
+        var context =
+            new JudgementContext(
+                CommanderIntent:
+                    CommanderIntent.Unknown,
+                Attention:
+                    AttentionTarget.Safety,
+                TargetClarity:
+                    TargetClarity.Ambiguous,
+                ProcedureAvailability:
+                    ProcedureAvailability.Available,
+                OperationalSafety:
+                    OperationalSafety.Safe);
+
+
+        var engine =
+            new JudgementEngine();
+
+
+        JudgementResult result =
+            engine.Evaluate(
+                context);
+
+
+        Assert.Equal(
+            JudgementOutcome.Interrupt,
+            result.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Guardian,
+            result.Behaviour);
+
+        Assert.True(
+            result.ShouldCommunicate);
+
+        Assert.True(
+            result.RequiresImmediateAttention);
+    }
 }
