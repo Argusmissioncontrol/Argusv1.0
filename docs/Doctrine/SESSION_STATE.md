@@ -16,11 +16,11 @@ Branch:
 
 `feature/voice-00-live-conversation-harness`
 
-Current sealed documentation checkpoint before this follow-up:
+Current sealed documentation checkpoint entering this final handover:
 
-`25935f7ada7ca94c55f6b61ccdbeef4cc948f67d`
+`6d3c83b3bf8513c461b4304d1bd154872ecb6783`
 
-`docs: validate structured expression architecture`
+`docs: define normal conversation boundaries`
 
 Latest sealed production implementation checkpoint:
 
@@ -101,7 +101,7 @@ Do not mix their cleanup into the active capability slice.
 Repository state entering this follow-up:
 
 - branch: `feature/voice-00-live-conversation-harness`
-- HEAD: `25935f7ada7ca94c55f6b61ccdbeef4cc948f67d`
+- HEAD entering final handover: `6d3c83b3bf8513c461b4304d1bd154872ecb6783`
 - staged files: NONE
 - protected production WIP: exactly four expected Mission Control files
 - intentional untracked evidence: exactly four expected files
@@ -478,6 +478,383 @@ Broad Voice expansion remains deferred until the upstream cognitive boundary is
 safe.
 
 ---
+# FINAL HANDOVER - CONVERSATION / KNOWLEDGE / EXPRESSION / VOICE
+
+This section closes the current long-running research session.
+
+A fresh chat must be able to resume from repository continuity without
+reconstructing decisions from chat history.
+
+## Strategic Decision
+
+Remain on the current capability arc.
+
+Do not abandon Voice and return wholesale to unrelated pre-Voice work.
+
+Do not continue directly into broad Voice plumbing either.
+
+Voice exposed an upstream Brain gap that must be strengthened first:
+
+    Commander language
+        ->
+    Understanding
+        ->
+    State / Knowledge / Context
+        ->
+    Judgement
+        ->
+    structured Expression
+        ->
+    Voice
+
+This is not abandoning Voice.
+
+It is making the Brain safe enough for natural Voice to consume.
+
+The strategic order remains:
+
+    Understanding / Context
+        ->
+    Judgement
+        ->
+    Conversation / Voice
+
+## What This Session Completed
+
+The following research conclusions are established:
+
+- Structured Natural Expression transferred across Exobiology, thermal
+  Crewmate, thermal Guardian and autonomous exploration.
+- One persistent ARGUS identity survives BehaviourMode changes.
+- Guardian changes priorities, not identity.
+- FSS -> DSS conversational continuity can work from ARGUS-owned semantic
+  continuity without giving Qwen Memory ownership.
+- Generic post-hoc rewriting of finished authoritative prose remains rejected.
+- Broad conversation is allowed.
+- Broad conversation is not the same thing as generic task service.
+- Model capability is not ARGUS authority.
+- Model pretrained knowledge is not ARGUS Knowledge.
+- Character fidelity is not factual reliability.
+- Stable Identity / World framing is often enough for harmless creative
+  conversation such as jokes.
+- Factual / explanatory conversation requires ARGUS-owned grounding before
+  generative Expression.
+- Verbatim generated Qwen history can become a linguistic attractor.
+- Generated model prose must not become default ARGUS Memory.
+- Raw Commander wording may be useful downstream only as non-authoritative
+  language context after ARGUS-owned meaning / authority are established.
+- Harmless non-operative world-flavoured banter is acceptable.
+- Invented current State, consequential facts or fake actionable mechanics
+  remain failures.
+- Deflection does not require fabricated in-world justification.
+
+The complete Confirmed / Provisional / Rejected research register is owned by:
+
+`docs/Doctrine/ARGUS_EXPRESSION_GUIDANCE.md`
+
+Read that register before introducing conversation architecture.
+
+## FM-008 / Generic Assistant Boundary
+
+The intended rule is NOT:
+
+    non-Elite topic
+        ->
+    reject
+
+The intended rule is:
+
+    broad conversation
+        !=
+    generic task service
+
+ARGUS may naturally discuss jokes, opinions, Earth, history, science, music,
+hypotheticals and personal subjects.
+
+An arbitrary generic task such as a recipe, cover letter, meal plan or
+unrelated coding service must not automatically expose the general-purpose
+model beneath ARGUS.
+
+Additional social context such as "it is for my birthday" does not by itself
+create authority to perform the generic task.
+
+The developer ENGAGE / DEFLECT controls were research overrides only.
+
+They are NOT production modes.
+
+Do not create `NormalMode` by assumption.
+
+## Knowledge Authority
+
+Live ENGAGE research proved Qwen could sound convincingly like ARGUS while
+being confidently wrong about Elite Dangerous mechanics, history and entities.
+
+Therefore:
+
+    model pretrained knowledge
+        !=
+    ARGUS Knowledge
+
+Potential authoritative factual owners include:
+
+- current State;
+- persistent Knowledge;
+- ARGUS-owned Memory where applicable;
+- deterministic specialist Knowledge;
+- approved external providers.
+
+Unknown remains preferable to fluent invention.
+
+The conceptual research lens:
+
+    social / creative
+    factual / explanatory
+    current / dynamic
+    generic task service
+    ARGUS capability / procedure
+
+is useful for reasoning but is NOT yet a production enum, router or mode.
+
+## Conversation History
+
+Repeatedly feeding Qwen its own previous prose created self-reinforcing
+linguistic attractors.
+
+Production continuity should prefer ARGUS-owned:
+
+- subject;
+- referents;
+- prior semantic decisions;
+- relationship context;
+- explicit remembered facts;
+- unresolved conversational objectives.
+
+Previous generated wording may still be supplied selectively when a concrete
+continuity case earns it.
+
+Do not make verbatim generated history the default owner of continuity.
+
+## Open Evidence Caveats
+
+- FM-008 T6 generated 48 stress-matrix replies, but human semantic review was
+  not completed in this session. Do not record T6 as passed or accepted without
+  inspecting that evidence.
+- The developer Ollama / Qwen harness had no internet or approved live-data
+  lookup. ENGAGE exposed pretrained model knowledge only.
+- EXPRESSION-01A should review whether the current World-prompt permission for
+  static mechanics / lore as model background knowledge is too permissive for
+  factual answers.
+- Current real-world information and ARGUS's 3312 diegetic context must not
+  silently establish truth for one another.
+
+These are open recon items, not reasons to invent architecture before inspection.
+## Voice Status
+
+Already implemented / live accepted:
+
+    microphone
+        ->
+    push-to-talk / WASAPI
+        ->
+    local Whisper
+        ->
+    same existing Commander Cognition path
+
+Development speech output also exists through the existing speech-output
+boundary.
+
+Not yet implemented / not yet live accepted:
+
+    microphone
+        ->
+    Whisper
+        ->
+    ARGUS normal conversational Understanding
+        ->
+    ARGUS Knowledge / State / Context
+        ->
+    ARGUS Judgement
+        ->
+    structured Qwen Expression
+        ->
+    spoken ARGUS reply
+
+The terminal Qwen harness was developer research only.
+
+It does NOT count as completion of natural generative Voice.
+
+Do not jump directly into wake word, always-listening, broad VAD, barge-in,
+final TTS or final vocal identity before the Brain -> Expression bridge is
+safe.
+
+## Warehouse First
+
+Before designing new conversation, provider or Voice plumbing:
+
+    inspect ARGUS
+        ->
+    inspect SCAVENGER_RESEARCH.md
+        ->
+    search Commander Warehouse
+        ->
+    inspect COVAS:NEXT where relevant
+        ->
+    adapt solved peripheral mechanics
+        ->
+    design only genuine remaining gaps
+
+COVAS:NEXT is a priority Voice reference for:
+
+- provider abstraction;
+- asynchronous speech queues;
+- speech lifecycle;
+- interruption / barge-in;
+- VAD;
+- microphone interaction modes;
+- audio-device recovery;
+- Elite-aware speech-recognition context.
+
+Search the other Warehouse repositories as well.
+
+Do not assume COVAS:NEXT is the only useful Voice source.
+
+Do not import:
+
+- foreign assistant cognition;
+- foreign prompting ownership;
+- foreign event-importance decisions;
+- application-specific conversation Memory ownership;
+- generic foreign tool architecture.
+
+ARGUS already owns speech boundaries including:
+
+- `ISpeechToText`;
+- `ISpeechOutput`.
+
+Do not duplicate those interfaces merely because another repository uses
+different names.
+
+Scavenge solved ears and mouth plumbing.
+
+ARGUS keeps the mind.
+
+## Provisional Directions Worth Preserving
+
+The following are useful current directions but are NOT yet production
+architecture:
+
+- Knowledge-backed normal conversation;
+- broader generative freedom for harmless social / creative dialogue;
+- strict ARGUS-owned grounding where factual obligation exists;
+- possible downstream raw Commander wording as non-authoritative Expression
+  context;
+- ARGUS-owned semantic conversational state instead of verbatim model history;
+- selective specialist-context retrieval rather than feeding every specialist
+  pack on every turn;
+- bounded output length appropriate to spoken interaction;
+- using model background knowledge for harmless flavour while preventing it
+  from independently establishing factual truth.
+
+The developer live harness benefited from `num_predict = 120` after one
+runaway generation.
+
+That is useful provider/tooling evidence, not yet a production contract.
+
+## Explicitly Not Earned
+
+Do not build by assumption:
+
+- `NormalMode`;
+- production ENGAGE / DEFLECT switches;
+- a giant conversational router;
+- request-category enums copied from research labels;
+- a universal `ExpressionContextAssembler`;
+- generic RAG infrastructure;
+- a universal specialist-pack framework;
+- provider-owned conversation history;
+- model-owned Memory;
+- model-owned Knowledge;
+- model-selected BehaviourMode;
+- model-selected initiative;
+- full specialist packs on every casual turn;
+- duplicate speech interfaces;
+- broad Voice expansion before bounded vertical acceptance.
+
+No architecture by vocabulary.
+
+Inspect first.
+
+Earn the smallest contract.
+
+## Exact Fresh-Chat Continuation
+
+The next task is:
+
+**EXPRESSION-01A - Production Conversation / Knowledge / Expression Contract Recon**
+
+This begins READ-ONLY.
+
+Inspect:
+
+- typed Commander submission;
+- Whisper submission and typed / Voice convergence;
+- Commander-language interpretation / Understanding;
+- unmatched / unsupported Commander input behaviour;
+- current factual information-request handling;
+- ARGUS-owned Knowledge resolution;
+- `InformationResolution`;
+- `CognitivePipelineResult`;
+- `CommunicationExpressionEligibility`;
+- `ApprovedConversationalCommunication`;
+- Judgement / `BehaviourMode`;
+- `AutonomousJudgementContext`;
+- Mission Control conversation-history handling;
+- the four protected natural-expression WIP files;
+- development `ISpeechOutput`;
+- relevant Core / Mission Control tests;
+- `SCAVENGER_RESEARCH.md`;
+- COVAS:NEXT;
+- the broader Commander Warehouse before new peripheral plumbing is designed.
+
+The recon must answer:
+
+1. What currently decides what the Commander means?
+2. What happens when deterministic interpretation does not match?
+3. How do legitimate factual questions reach ARGUS-owned Knowledge?
+4. Which factual domains already exist and where are the gaps?
+5. Where does broad-conversation vs generic-task authority truthfully belong?
+6. How can social / creative conversation remain broad without exposing a
+   generic task appliance?
+7. How can raw Commander wording reach Expression without becoming authority?
+8. What ARGUS-owned conversational state is actually required?
+9. How do we prevent generated history becoming hidden Memory / few-shot
+   conditioning?
+10. What is the smallest Core-owned structured Expression handoff?
+11. Can the current four-file provider WIP evolve safely, or should that
+    experimental contract be replaced?
+12. Which Warehouse / COVAS patterns should be adapted rather than rebuilt?
+13. Where is the exact existing seam for the later bounded:
+
+        microphone -> Whisper -> Brain -> Qwen -> development TTS
+
+    acceptance test?
+
+The first production question is NOT:
+
+    "How do we put Qwen everywhere?"
+
+It is:
+
+    "What is the smallest ARGUS-owned conversation / Knowledge / Expression
+     bridge that lets the model speak naturally without letting the model own
+     meaning, truth, Memory or authority?"
+
+Brain first.
+
+Model last.
+
+---
+
 # Production Boundary
 
 The research architecture is validated.

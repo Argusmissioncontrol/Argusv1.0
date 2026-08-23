@@ -24,11 +24,11 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Current sealed documentation checkpoint before this follow-up:
+Current sealed documentation checkpoint entering this final handover:
 
-`25935f7ada7ca94c55f6b61ccdbeef4cc948f67d`
+`6d3c83b3bf8513c461b4304d1bd154872ecb6783`
 
-`docs: validate structured expression architecture`
+`docs: define normal conversation boundaries`
 
 Latest sealed production implementation checkpoint:
 
@@ -162,6 +162,52 @@ assumption.
 
 Do not continue into broad Voice features yet.
 
+## Warehouse-First Recon Requirement
+
+Warehouse inspection is part of EXPRESSION-01A.
+
+Before new peripheral plumbing is designed:
+
+    inspect current ARGUS
+        ->
+    inspect `SCAVENGER_RESEARCH.md`
+        ->
+    search Commander Warehouse
+        ->
+    inspect COVAS:NEXT where relevant
+        ->
+    adapt solved plumbing
+        ->
+    design only genuine remaining gaps
+
+Priority COVAS:NEXT Voice topics:
+
+- provider abstraction;
+- asynchronous speech queues;
+- speech lifecycle;
+- interruption / barge-in;
+- VAD;
+- microphone interaction modes;
+- audio-device recovery;
+- Elite-aware speech-recognition context.
+
+Search other Warehouse repositories where relevant.
+
+Do not import foreign cognition, prompting ownership, event-importance logic
+or application-specific conversation Memory ownership.
+
+Preserve existing ARGUS boundaries including:
+
+- `ISpeechToText`;
+- `ISpeechOutput`.
+
+Do not create duplicate interfaces merely to mirror foreign projects.
+
+Warehouse saves peripheral engineering effort.
+
+ARGUS owns the mind.
+
+---
 Voice status:
 
 - microphone / PTT / Whisper -> existing Cognition: IMPLEMENTED / LIVE ACCEPTED;

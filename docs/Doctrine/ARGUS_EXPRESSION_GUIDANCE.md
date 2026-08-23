@@ -1005,6 +1005,576 @@ barge-in or final vocal identity before the cognitive boundary is safe.
 
 ---
 
+# Consolidated Conversation / Knowledge Research Decision Register
+
+This section preserves both confirmed research conclusions and useful
+provisional design directions that emerged during the Expression / FM-008 live
+testing.
+
+Its purpose is to prevent useful decisions from being lost during handover
+without falsely promoting every research idea into production architecture.
+
+Status language matters:
+
+**CONFIRMED**
+
+Supported strongly enough by current research / repository doctrine to guide
+production design.
+
+**PROVISIONAL**
+
+A useful current direction or hypothesis that must still survive repository
+recon and the Gain Test.
+
+**REJECTED / NOT EARNED**
+
+A tempting direction that current evidence says not to implement by assumption.
+
+---
+
+## Confirmed - Structured Expression
+
+The earlier Structured Natural Expression milestone remains current.
+
+One stable ARGUS identity transferred successfully across:
+
+- complex Exobiology factual answers;
+- thermal Crewmate warnings;
+- thermal Guardian warnings;
+- autonomous FSS biological observations;
+- FSS -> DSS evidence progression.
+
+BehaviourMode modulates one ARGUS identity.
+
+It does not select a sub-personality.
+
+Guardian changes priorities, not identity.
+
+Urgency compresses personality bandwidth rather than replacing personality with
+a sterile warning machine.
+
+Minor non-consequential stochastic wording artifacts are acceptable.
+
+Semantic corruption, false authority, epistemic promotion and consequential
+invention remain failures.
+
+---
+
+## Confirmed - Conversation Is Not Generic Task Service
+
+ARGUS may converse broadly.
+
+A subject does not become invalid merely because it is unrelated to the current
+Elite Dangerous gameplay task.
+
+Examples that may be natural conversation include:
+
+- jokes;
+- opinions;
+- history;
+- Earth;
+- music;
+- ordinary science;
+- hypotheticals;
+- personal conversation;
+- playful invention.
+
+The durable boundary is:
+
+    broad conversation
+        !=
+    generic task service
+
+and:
+
+    model capability
+        !=
+    ARGUS authority
+
+The underlying model knowing how to perform a task does not make that task an
+ARGUS capability.
+
+A generic-assistant request can be deflected naturally without revealing a
+policy engine or turning ARGUS into a formal refusal bot.
+
+Additional social context such as:
+
+    "it's for my birthday"
+
+does not by itself create authority to perform an unrelated generic task.
+
+---
+
+## Confirmed - Model Knowledge Is Not ARGUS Knowledge
+
+Live manual ENGAGE testing demonstrated that Qwen can sound strongly like ARGUS
+while being confidently wrong about Elite Dangerous facts.
+
+Observed qualitative examples included:
+
+- incorrect interpretation of FSS;
+- incorrect interpretation of DSS;
+- unstable understanding of Titan Cocijo;
+- unsupported Battle of Sol history;
+- broken 3310 chronology;
+- invented personal / ship context.
+
+Therefore:
+
+    model pretrained knowledge
+        !=
+    ARGUS Knowledge
+
+and:
+
+    character fidelity
+        !=
+    factual reliability
+
+The better Qwen becomes at sounding like ARGUS, the more dangerous unsupported
+facts become because they are easier to believe.
+
+For factual / explanatory answers, ARGUS-owned evidence must establish the
+semantic answer before Expression.
+
+Potential authoritative owners include:
+
+- current State;
+- persistent Knowledge;
+- ARGUS-owned Memory where applicable;
+- approved external providers;
+- deterministic specialist knowledge.
+
+Unknown remains preferable to fluent invention.
+
+---
+
+## Confirmed - Different Conversations Earn Different Generative Freedom
+
+Research supports different amounts of generative freedom depending on factual
+obligation.
+
+Harmless social / creative interaction can permit broad generation when the
+Brain has already established that engagement is appropriate.
+
+Examples:
+
+- tell me a joke;
+- give this rock a stupid nickname;
+- playful hypothetical;
+- casual opinion.
+
+Repeated joke testing remained naturally space-oriented under stable ARGUS
+Identity / World framing without requiring an entire specialist pack.
+
+Factual / explanatory interaction is different.
+
+Examples:
+
+- what is FSS;
+- how does a Fuel Scoop work;
+- what happened during the Battle of Sol;
+- what does an engineering modification do.
+
+These require ARGUS-owned factual grounding first.
+
+Current / changing information requires current evidence when the answer
+depends on it.
+
+Examples:
+
+- current ship condition;
+- current market information;
+- current galaxy state;
+- current real-world weather;
+- other changing external facts.
+
+The provisional conceptual lens is:
+
+    social / creative
+    factual / explanatory
+    current / dynamic
+    generic task service
+    ARGUS capability / procedure
+
+These are RESEARCH DESCRIPTIONS.
+
+They are NOT production enums.
+
+They are NOT a proposed router.
+
+They are NOT BehaviourMode values.
+
+Production responsibility must be discovered from existing code before any
+representation is introduced.
+
+---
+
+## Confirmed - ENGAGE / DEFLECT Were Research Overrides
+
+The developer live terminal harness manually supplied:
+
+    ENGAGE
+
+or:
+
+    DEFLECT
+
+The researcher temporarily played the missing upstream
+Understanding / Judgement decision.
+
+ENGAGE demonstrated that broad model capability remained available.
+
+DEFLECT demonstrated that downstream Expression could preserve ARGUS identity
+while respecting a completed Brain-owned refusal / deflection decision.
+
+These controls must not be copied into production architecture by name.
+
+There is currently no earned:
+
+    NormalMode
+
+and no evidence that a new BehaviourMode is needed for ordinary conversation.
+
+The missing responsibility is upstream semantic / contextual / knowledge /
+authority resolution, not a new personality mode.
+
+---
+
+## Confirmed - Generated Model History Is Not Free
+
+The first live harness repeatedly supplied recent Qwen prose back to Qwen.
+
+This caused a linguistic attractor:
+
+- repeated phrases became increasingly likely;
+- response structure converged;
+- the previous model wording began to overpower the current Commander subject.
+
+Removing generated history restored fresh, context-sensitive responses.
+
+Therefore:
+
+    previous model wording
+        !=
+    harmless default context
+
+and:
+
+    model conversation history
+        !=
+    ARGUS Memory
+
+Production continuity should prefer ARGUS-owned information such as:
+
+- relevant referents;
+- prior semantic decisions;
+- current subject;
+- relationship context;
+- explicit remembered facts;
+- unresolved conversational objectives.
+
+Verbatim previous Expression may still be useful when a concrete continuity
+case earns it.
+
+The FSS -> DSS research demonstrated that deliberately supplied previous wording
+can help natural continuity when it remains explicitly non-authoritative.
+
+The rule is therefore not:
+
+    never supply previous wording
+
+It is:
+
+    do not make verbatim generated history the default owner of continuity
+
+---
+
+## Confirmed - Raw Commander Wording May Be Useful but Is Not Authority
+
+The live harness supplied the current raw Commander wording after the manual
+Brain decision had already been established.
+
+This improved natural conversational response and allowed useful adversarial
+testing.
+
+A production design MAY preserve raw Commander wording downstream as language
+context.
+
+If it does:
+
+    raw wording
+        !=
+    semantic authority
+
+ARGUS-owned Understanding / Knowledge / Judgement must remain dominant.
+
+This remains subject to repository recon before implementation.
+
+---
+
+## Confirmed - Deflection Does Not Need Fake Game Truth
+
+A natural deflection may use harmless non-operative world-flavoured banter.
+
+Example class:
+
+    "Go chase pirates instead of asking me for pastry instructions."
+
+This does not necessarily claim the Commander is currently doing that activity.
+
+However, Expression must not justify a deflection by inventing current factual
+State.
+
+Bad examples include fabricating:
+
+- current system;
+- current distance;
+- current route;
+- current destination;
+- current enemy presence;
+- current equipment;
+- current regulation;
+- actionable game mechanics.
+
+A deflection does not need an in-world factual explanation in order to remain
+in character.
+
+Invent phrasing, not reality.
+
+---
+
+## Provisional - Background Model Knowledge as Flavour
+
+Current evidence suggests Qwen's broad background knowledge may be useful for:
+
+- vocabulary;
+- conversational framing;
+- harmless world texture;
+- obvious fictional humour;
+- creative phrasing.
+
+It should NOT independently establish:
+
+- mechanic definitions;
+- historical claims;
+- current-world facts;
+- Commander-specific truth;
+- consequential procedural advice.
+
+This distinction is PROVISIONAL until the production Knowledge / conversation
+recon establishes the smallest enforceable boundary.
+
+---
+
+## Provisional - Knowledge-Backed Normal Conversation
+
+Current research strongly suggests ARGUS needs a normal conversational path that
+can distinguish:
+
+    conversation is appropriate
+
+from:
+
+    Qwen may invent the factual answer
+
+The likely desired flow is:
+
+    Commander utterance
+        ->
+    Understanding
+        ->
+    relevant Context / State / Knowledge resolution
+        ->
+    Judgement / conversational authority
+        ->
+    ARGUS-owned semantic answer or bounded creative objective
+        ->
+    Expression
+
+The exact implementation shape is NOT yet known.
+
+Do not create a generic conversation router before inspecting existing
+Understanding and information-resolution machinery.
+
+---
+
+## Provisional - Output-Length Containment
+
+The developer live harness benefited from:
+
+    num_predict = 120
+
+after one unconstrained generation ran unusually long.
+
+This was useful developer / provider evidence.
+
+It is NOT yet a production requirement.
+
+Production Expression may eventually need a bounded output budget appropriate
+to spoken interaction, but the correct ownership and limits must be earned.
+
+---
+
+## Confirmed - Voice Side Quest Did Not Complete Voice
+
+The terminal live harness was developer tooling.
+
+It did not prove the production vertical path.
+
+Current established Voice capability includes:
+
+    microphone
+        ->
+    push-to-talk / audio capture
+        ->
+    local Whisper
+        ->
+    same existing Commander Cognition path
+
+Development speech output also exists.
+
+The missing acceptance chain remains:
+
+    Commander speaks
+        ->
+    Whisper
+        ->
+    ARGUS Understanding
+        ->
+    ARGUS Knowledge / State / Context
+        ->
+    ARGUS Judgement
+        ->
+    structured generative Expression
+        ->
+    development speech output
+        ->
+    Commander hears ARGUS
+
+That bounded end-to-end acceptance should follow the safe conversation /
+Knowledge / Expression bridge.
+
+Do not jump directly into:
+
+- wake word;
+- always listening;
+- broad VAD work;
+- barge-in;
+- final vocal identity;
+- elaborate audio-device frameworks;
+- broad Voice expansion
+
+before the Brain boundary is safe.
+
+---
+
+## Confirmed - Warehouse First
+
+Before designing new peripheral plumbing:
+
+    inspect current ARGUS implementation
+        ->
+    inspect SCAVENGER / Commander Warehouse
+        ->
+    compare solved patterns
+        ->
+    adapt only what earns the Gain Test
+        ->
+    design new plumbing only where a real gap remains
+
+COVAS:NEXT is a priority Voice reference for:
+
+- provider abstraction;
+- asynchronous speech queues;
+- speech lifecycle;
+- interrupt / barge-in;
+- VAD;
+- microphone interaction modes;
+- audio-device recovery;
+- Elite-aware STT context.
+
+Search the broader Warehouse as well.
+
+Do not assume COVAS:NEXT is the only repository with useful Voice plumbing.
+
+Do not import:
+
+- COVAS:NEXT assistant cognition;
+- foreign prompting architecture;
+- foreign event-importance logic;
+- application-specific conversation Memory ownership;
+- generic tool architecture.
+
+ARGUS already owns:
+
+- `ISpeechToText`;
+- `ISpeechOutput`.
+
+Do not create duplicate speech interfaces merely because a reference project
+uses different names such as `ITextToSpeech`.
+
+Scavenge solved ears and mouth plumbing.
+
+ARGUS keeps the mind.
+
+---
+
+## Open Evidence Caveats / Recon Reminders
+
+The following evidence / design questions remain deliberately open:
+
+- An FM-008 T6 stress matrix covering 12 scenarios with four generated replies
+  each was produced during research, but this session did not complete human
+  semantic review of those 48 outputs. Do not treat T6 as accepted evidence
+  until the report is inspected and judged.
+- The local Ollama / Qwen live harness did not search the internet and did not
+  consult an approved live-information provider. Manual ENGAGE exposed model
+  pretrained knowledge, not authoritative current lookup.
+- The current World prompt permits static established Elite Dangerous mechanics
+  and lore to exist as model background knowledge. Live factual failures suggest
+  that permission may be too broad when ARGUS is answering factual questions.
+  EXPRESSION-01A should review this boundary rather than changing it by
+  assumption. A likely distinction worth testing is that background model
+  knowledge may support flavour, vocabulary and harmless texture while never
+  independently establishing mechanic definitions, historical claims or
+  current truth.
+- Current real-world information and ARGUS's 3312 diegetic setting require an
+  explicit evidence and temporal boundary. Do not allow contemporary real-world
+  facts to silently become 3312 game-world truth, or game-world framing to
+  fabricate contemporary real-world facts.
+
+These are recon reminders, not new production types or subsystems.
+
+---
+## Rejected / Not Earned
+
+Do NOT introduce by assumption:
+
+- `NormalMode`;
+- production `ENGAGE` / `DEFLECT` modes;
+- a giant generic conversational router;
+- request-category enums copied from research labels;
+- a universal `ExpressionContextAssembler`;
+- a generic RAG framework;
+- a specialist-pack provider framework;
+- provider-owned conversation history;
+- model-owned Memory;
+- model-owned Knowledge;
+- model-selected BehaviourMode;
+- model-selected initiative;
+- full specialist Knowledge packs on every casual turn;
+- Commander-facing Qwen answers before the Brain contract is safe;
+- broad Voice expansion before the bounded vertical acceptance slice.
+
+No architecture by vocabulary.
+
+Inspect first.
+
+Earn the smallest contract.
+
+---
+
 # Exact Production Continuation
 
 Continue:
