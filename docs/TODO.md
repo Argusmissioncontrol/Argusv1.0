@@ -24,7 +24,13 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Latest sealed implementation checkpoint:
+Base documentation checkpoint entering this milestone:
+
+`89f2c9bbce5dc16d4bfefa95c9a4a154a140ee64`
+
+`docs: lock structured expression research`
+
+Latest sealed production implementation checkpoint:
 
 `73dce0aafcd295e928f6fe3dcc2dd9ffe75d9bd2`
 
@@ -40,17 +46,21 @@ Current active research / engineering direction:
 
 Status:
 
-**EXOBIOLOGY V14 BASELINE VALIDATED / THERMAL TRANSFER NEXT / PRODUCTION CONTRACT NOT YET SEALED**
+**STRUCTURED EXPRESSION ARCHITECTURE RESEARCH VALIDATED / PRODUCTION CONTRACT RECON NEXT**
 
 Accepted findings:
 
 - generic post-hoc rewriting of finished authoritative prose remains rejected;
-- richer ARGUS-owned structured meaning can produce meaningful natural variation while preserving tested semantics;
-- the validated context shape separates Identity, World / authority, specialist context, current semantic State, epistemic status, Judgement-owned initiative and response scope;
-- `BehaviourMode` is an established ARGUS-owned input that has not yet been explicitly supplied to the Qwen probes;
-- the successful Exobiology personality is the current de facto Crewmate baseline;
-- Exobiology V14 is preserved as a locked research baseline in `docs/Doctrine/ARGUS_EXPRESSION_GUIDANCE.md`;
-- additional specialist context packs in that document are PROVISIONAL / TO BE PROVEN and are not automatic implementation work.
+- structured ARGUS-owned context has now transferred successfully across Exobiology, thermal cognition and autonomous exploration;
+- explicit `BehaviourMode` successfully changes operating expression without replacing ARGUS identity;
+- Guardian changes priorities, not identity;
+- personality persists across factual answers, autonomous warnings and autonomous exploration observations;
+- ARGUS-owned prior semantic context plus new evidence can produce natural conversational continuity without giving the model Memory ownership;
+- formal Brain context must not automatically force formal spoken register;
+- minor non-consequential stochastic Expression artifacts may be tolerated rather than patched until personality disappears;
+- semantic corruption, epistemic promotion, invented current facts, invented consequential advice and unauthorised initiative remain failures;
+- the model remains downstream of State, Knowledge, Understanding, Judgement, BehaviourMode, conversational authority and semantic answer;
+- `docs/Doctrine/ARGUS_EXPRESSION_GUIDANCE.md` owns the durable research result and validated Expression guidance.
 
 Protected WIP:
 
@@ -58,7 +68,9 @@ Four Mission Control provider / shadow-observation files remain intentionally mo
 
 Do not reset them.
 
-Do not seal them until the structured-context transfer evidence determines the provider contract that actually deserves production.
+Do not seal them merely because the research architecture succeeded.
+
+The current WIP still represents the earlier exact-plus-approved-sentence experiment and may not be the production contract that now deserves implementation.
 
 External WIP recovery patch:
 
@@ -66,19 +78,29 @@ External WIP recovery patch:
 
 Exact next action:
 
-Run a read-only thermal transfer probe using existing `PersistentOverHeating` semantic meaning, explicit `BehaviourMode.Crewmate`, the unchanged locked Identity / World spine and the provisional Ship Architecture / Engineering specialist context.
+**EXPRESSION-01A - Production Structured Expression Contract Recon**
 
-The existing deterministic semantic expression is:
+Perform read-only inspection before code mutation.
 
-`Overheating is persisting.`
+Inspect the current Core pipeline result, Expression eligibility, resolved information, approved conversational representation, Judgement / BehaviourMode handoff, autonomous Judgement context, protected provider interface, Ollama adapter, Mission Control shadow call site and relevant regression tests.
 
-Do not invent cause, module damage, heat percentage, Commander intention or corrective action.
+Determine the smallest Core-owned structured handoff that can preserve the validated research inputs:
 
-If thermal transfer succeeds, then evaluate whether a reusable Core-owned structured Expression envelope / context assembler has earned implementation.
+    authoritative semantic meaning
+        +
+    epistemic status
+        +
+    relevant context
+        +
+    BehaviourMode
+        +
+    Judgement-owned conversational authority
+        +
+    response scope
 
-Do not build a generic domain-prompt framework before the second domain proves the shape.
+Do not build a generic `ExpressionContextAssembler` or specialist-pack framework before the actual production contract has been inspected and earned.
 
-Guardian-mode transfer is a separate later test and must use an existing Judgement case that genuinely selects Guardian.
+Commander-facing generative rendering remains unearned until the production implementation has its own regression and live acceptance evidence.
 
 ---
 ## VOICE-00A - Local Commander Speech Input

@@ -426,58 +426,399 @@ Production Knowledge still requires ARGUS-appropriate evidence ownership and acc
 
 ---
 
-# Immediate Cross-Domain Validation
+# RESEARCH-VALIDATED CROSS-DOMAIN EXPRESSION RESULT
 
-The next test must NOT further tune Exobiology.
+Status:
 
-Use the same locked Identity and World / Authority spine with:
+**STRUCTURED NATURAL EXPRESSION ARCHITECTURE - RESEARCH VALIDATED**
 
-    specialist context = Ship Architecture & Engineering
-    current meaning = existing ARGUS persistent-overheating meaning
-    BehaviourMode = Crewmate
-    Judgement = Communicate
-    authoritative semantic meaning = Overheating is persisting
-    follow-up initiative = false unless existing Judgement says otherwise
+The implementation gate that previously required a second-domain transfer has now been satisfied substantially beyond its original requirement.
 
-Existing deterministic ARGUS expressions include:
+The validated reusable shape is:
 
-    OverHeatingStarted
+    ARGUS Identity
+        +
+    World / authority contract
+        +
+    relevant specialist context
+        +
+    authoritative current semantic state
+        +
+    epistemic status
+        +
+    BehaviourMode
+        +
+    Judgement-owned conversational authority
+        +
+    response scope
         ->
-    We're overheating.
+    generative Expression
 
-    SustainedOverHeating
-        ->
-    We're still overheating.
+The model remains downstream.
 
-    PersistentOverHeating
-        ->
-    Overheating is persisting.
+It does not own the semantic answer.
 
-    OverHeatingCausingDamage
-        ->
-    We're taking heat damage.
+It does not choose BehaviourMode.
 
-Do not collapse these meanings.
+It does not decide whether ARGUS should speak.
 
-The first transfer test should use persistent overheating without observed heat damage.
+It does not manufacture Memory continuity.
 
-If the same identity spine naturally expresses that different domain and BehaviourMode without Exobiology-specific personality tuning, the structured Expression-context abstraction has earned substantially stronger evidence.
-
-Guardian should then be tested separately against a cognition case that genuinely selects Guardian or critical safety behaviour.
+It does not gain authority merely because specialist Knowledge is available.
 
 ---
 
-# Implementation Gate
+# Cross-Domain Proof Cases
 
-Do not yet seal a generic `ExpressionContextAssembler`, specialist-context-provider framework or Commander-facing model path merely because V14 succeeded.
+## Exobiology V14
 
-Exobiology is proof case one.
+The locked V14 Exobiology baseline remains proof case one.
 
-Thermal transfer is proof case two.
+It demonstrated complex factual Commander-facing Expression while preserving the corrected First Logged ownership model and avoiding the earlier systemic travel-direction invention.
 
-If both demonstrate the same reusable context shape, then the abstraction has passed the Gain Test strongly enough to design deliberately.
+## Thermal / Crewmate
 
-Until then, the four current Mission Control provider files remain protected WIP rather than a sealed production contract.
+The same Identity and World spine transferred into Ship Architecture / Engineering context with:
+
+    PersistentOverHeating
+        +
+    BehaviourMode.Crewmate
+        +
+    Judgement = Communicate
+
+The same ARGUS personality remained recognisable.
+
+The model did not systemically invent:
+
+- heat percentage;
+- heat cause;
+- module damage;
+- Guardian escalation;
+- unrelated ship-pack mechanics.
+
+This proved cross-domain identity transfer.
+
+## Thermal / Guardian
+
+Actual heat-damage cognition was then tested with explicit:
+
+    OverHeatingCausingDamage
+        +
+    HeatDamage observed
+        +
+    BehaviourMode.Guardian
+
+The initial probe over-compressed personality into generic alert language.
+
+Calibration established the durable rule:
+
+**Guardian changes priorities, not identity.**
+
+Guardian should increase urgency, directness and clarity while reducing verbosity and elaborate banter.
+
+It should not replace ARGUS with a different personality.
+
+Personality is compressed by pressure, not switched off.
+
+## Autonomous FSS Exploration
+
+Planet A was tested as an autonomous biological-curiosity observation.
+
+The model received:
+
+- authoritative signal count;
+- authoritative environment;
+- ARGUS-owned deterministic occurrence understanding;
+- supported prediction status;
+- explicit Crewmate Judgement;
+- bounded conversational authority;
+- the complete provisional Exploration specialist pack.
+
+The resulting responses preserved the distinction between environmental possibility and confirmed biological identity.
+
+No systemic specific-organism invention, probability invention, travel invention or unrelated specialist-pack bleed was observed.
+
+The important gain was cognitive rather than cosmetic:
+
+ARGUS could express why the autonomous observation had caught his attention rather than merely reading a signal counter.
+
+## FSS -> DSS Continuity
+
+A later Planet A DSS probe supplied:
+
+- prior Brain-owned FSS meaning as authoritative continuity;
+- the earlier generated sentence only as non-authoritative conversational context;
+- new authoritative DSS evidence;
+- ARGUS-owned post-DSS specialist understanding;
+- current Crewmate Judgement and authority.
+
+The model successfully expressed the developing discovery as a continuation of the same thought.
+
+This demonstrated that natural conversational continuity does not require the generative model to own Memory.
+
+ARGUS-owned continuity remains authoritative.
+
+Previous generated wording is optional Expression context only.
+
+---
+
+# Planet A Information-Delta Lesson
+
+The first DSS continuity probe emphasised the wrong semantic delta.
+
+For the tested Planet A scenario, FSS had already established five biological genus-level signals.
+
+The later useful DSS evidence was the resolution of those identities as:
+
+- Bacterium
+- Fungoida
+- Osseus
+- Stratum
+- Tussock
+
+The important progression was therefore:
+
+    known biological signal count
+        +
+    environment-based possibility field
+        ->
+    resolved genus identities
+        ->
+    narrower species-candidate field
+
+not:
+
+    five signals
+        ->
+    five signals again
+
+Once the Brain packet made identity resolution the new information, Qwen connected the evidence progression far more naturally.
+
+Durable lesson:
+
+**Expression should receive the meaningful information delta that ARGUS Understanding / Judgement already considers important.**
+
+A bag of true facts is not the same thing as a correctly framed semantic update.
+
+Bad upstream emphasis can produce faithfully bad downstream Expression.
+
+---
+
+# BehaviourMode Expression Guidance
+
+Behaviour modes are operating expressions of one ARGUS identity.
+
+They are not sub-personalities.
+
+The model never selects the mode.
+
+Current research interpretation:
+
+    Observer
+        -> restraint and silence where Judgement requires it
+
+    Crewmate
+        -> normal familiar ARGUS expression
+
+    Specialist
+        -> same ARGUS with increased technical focus when selected by Judgement
+
+    Guardian
+        -> same ARGUS under genuine operational pressure
+
+For Guardian:
+
+    urgency increases
+    directness increases
+    operational clarity dominates
+    verbosity decreases
+    elaborate banter decreases
+
+but:
+
+    identity remains
+    familiarity remains
+    confidence remains
+    characteristic cadence may remain
+
+Do not implement:
+
+    Crewmate = personality on
+    Guardian = personality off
+
+Implement the principle:
+
+**Guardian changes priorities, not identity.**
+
+---
+
+# Crewmate Register Guidance
+
+Internal ARGUS context may be technical, formal or densely structured.
+
+Expression should not inherit that writing register automatically.
+
+In Crewmate mode:
+
+- speak in relaxed natural cadence;
+- contractions are welcome when they arise naturally;
+- clipped phrasing is welcome;
+- informal language is welcome when it fits;
+- scientific or technical subject matter does not automatically require formal speech.
+
+Do not force slang.
+
+Do not force dialect spelling.
+
+Do not deliberately damage grammar merely to prove personality.
+
+The target is a naturally relaxed ARGUS voice rather than a caricature.
+
+---
+
+# Stochastic Artifact Boundary
+
+A generative Expression model will not produce perfectly identical quality on every sample.
+
+Research demonstrated occasional minor artifacts including:
+
+- a joke or character beat that lands slightly too hard;
+- redundant restatement of already-known information;
+- low-level conversational initiative that was not needed;
+- over-polished wording;
+- perspective leakage such as ARGUS referring to his own reasoning in the third person.
+
+Do not automatically patch every isolated artifact with another negative prompt rule.
+
+Excessive prohibition can erase personality and expressive gain.
+
+A small stochastic artifact may be tolerated when it is non-consequential.
+
+The following remain genuine failures:
+
+- semantic meaning changes;
+- epistemic promotion;
+- invented current facts;
+- fabricated game mechanics;
+- fabricated consequential advice;
+- invented current plans, routes, destinations or Commander intentions;
+- unauthorised decisions or procedures;
+- model wording becoming authoritative Memory;
+- Brain-owned significance being materially weakened or escalated.
+
+ARGUS should normally refer to his own cognition in first person.
+
+If third-person self-reference becomes recurrent in production evidence, prefer one small global perspective rule rather than domain-specific patches.
+
+---
+
+# Specialist Context Pack Result
+
+The provisional specialist packs remain specialist research context.
+
+They are not automatically production Knowledge.
+
+The thermal and Exploration probes demonstrated that supplying a reasonably sized complete specialist pack did not automatically cause broad factual pack bleed.
+
+That is useful evidence.
+
+It is not proof that every future domain should always receive an entire specialist chapter.
+
+Preserve the distinction:
+
+    Knowledge available
+        !=
+    Knowledge relevant to this response
+
+Future production selection should be driven by a concrete capability and the smallest context needed to express it truthfully.
+
+---
+
+# Research Evidence Provenance
+
+Representative read-only evidence reports generated during cross-domain validation include:
+
+`ARGUS_HEAT_T1_SHIP_PACK_CREWMATE.txt`
+
+`ARGUS_HEAT_T2B_SHIP_PACK_GUARDIAN.txt`
+
+`ARGUS_FSS_T3_PLANET_A_CREWMATE.txt`
+
+`ARGUS_PLANET_A_T4B_FSS_DSS_IDENTITY_CONTINUITY.txt`
+
+These reports are supporting research evidence.
+
+They are not repository truth.
+
+Durable findings belong in this document.
+
+Implementation truth belongs in repository code and tests.
+
+---
+
+# Production Implementation Gate
+
+The research question:
+
+**Can one structured ARGUS-owned Expression architecture transfer across domains, autonomous cognition, BehaviourModes and successive evidence states?**
+
+is answered:
+
+**YES - with minor stochastic Expression artifacts and without granting the model cognitive authority.**
+
+This passes the Gain Test strongly enough to design the production contract.
+
+It does NOT automatically earn:
+
+- Commander-facing generative output;
+- a universal prompt framework;
+- a generic specialist-pack service;
+- a new persistent Memory subsystem;
+- model-selected BehaviourMode;
+- model-selected initiative;
+- model-owned semantic validation.
+
+The four current Mission Control provider files remain protected WIP.
+
+Do not seal their current full-approved-sentence contract merely because research succeeded.
+
+---
+
+# Exact Production Continuation
+
+Continue:
+
+**EXPRESSION-01A - Production Structured Expression Contract Recon**
+
+Before production mutation, inspect the current code that already owns or transports:
+
+- `CognitivePipelineResult`;
+- `CommunicationExpressionEligibility`;
+- `ResolvedInformation`;
+- `ApprovedConversationalCommunication`;
+- `JudgementResult`;
+- `BehaviourMode`;
+- `AutonomousJudgementContext`;
+- the protected `INaturalExpressionProvider`;
+- the Ollama adapter;
+- Mission Control shadow observation;
+- relevant regression tests.
+
+The next design question is not:
+
+"What giant Expression system should ARGUS have?"
+
+It is:
+
+**What is the smallest truthful Core-owned handoff that carries the validated semantic, epistemic, behavioural and conversational-authority inputs into downstream Expression?**
+
+Do not create an `ExpressionContextAssembler` by assumption.
+
+Do not create a specialist-provider framework by assumption.
+
+Inspect first.
+
+Then let one concrete production slice earn the minimum abstraction.
 
 Brain first.
 
