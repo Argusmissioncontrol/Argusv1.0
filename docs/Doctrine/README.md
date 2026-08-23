@@ -336,6 +336,16 @@ These documents own narrower domains within the canonical architecture.
 They should be consulted when relevant rather than treated as mandatory reading
 for every session.
 
+## `ARGUS_EXPRESSION_GUIDANCE.md`
+
+Owns the living model-neutral specialist guidance for personality-bearing generative Expression.
+
+It preserves validated Expression-context findings, the locked Exobiology V14 research baseline, BehaviourMode handoff guidance and provisional specialist context packs.
+
+It does not own authoritative game truth, Judgement, provider choice or current implementation status.
+
+Consult it when continuing generative Expression work.
+
 ## `CORTEX_ARCHITECTURE.md`
 
 Owns ARGUS's cognitive responsibility architecture and the Five Rooms.

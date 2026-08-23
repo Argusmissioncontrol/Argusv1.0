@@ -24,20 +24,63 @@ Strategic direction belongs in `Roadmap.md`.
 
 # CURRENT ENGINEERING ORDER
 
-Latest sealed implementation / live capability checkpoint:
+Latest sealed implementation checkpoint:
 
-`215b3b001519f8f3635fdb465b77758bf5332226`
+`73dce0aafcd295e928f6fe3dcc2dd9ffe75d9bd2`
 
-`feat: broaden biological sweep closest-candidate language`
+`feat: preserve approved expression envelope`
 
 Current working branch:
 
 `feature/voice-00-live-conversation-harness`
 
-Current active engineering arc:
+Current active research / engineering direction:
 
-**VOICE-00 - Live Conversation Harness**
+**EXPRESSION-01 - Structured Natural Expression Context Transfer**
 
+Status:
+
+**EXOBIOLOGY V14 BASELINE VALIDATED / THERMAL TRANSFER NEXT / PRODUCTION CONTRACT NOT YET SEALED**
+
+Accepted findings:
+
+- generic post-hoc rewriting of finished authoritative prose remains rejected;
+- richer ARGUS-owned structured meaning can produce meaningful natural variation while preserving tested semantics;
+- the validated context shape separates Identity, World / authority, specialist context, current semantic State, epistemic status, Judgement-owned initiative and response scope;
+- `BehaviourMode` is an established ARGUS-owned input that has not yet been explicitly supplied to the Qwen probes;
+- the successful Exobiology personality is the current de facto Crewmate baseline;
+- Exobiology V14 is preserved as a locked research baseline in `docs/Doctrine/ARGUS_EXPRESSION_GUIDANCE.md`;
+- additional specialist context packs in that document are PROVISIONAL / TO BE PROVEN and are not automatic implementation work.
+
+Protected WIP:
+
+Four Mission Control provider / shadow-observation files remain intentionally modified and uncommitted.
+
+Do not reset them.
+
+Do not seal them until the structured-context transfer evidence determines the provider contract that actually deserves production.
+
+External WIP recovery patch:
+
+`C:\Users\any4t\ARGUS_EXPRESSION_WIP_73dce.patch`
+
+Exact next action:
+
+Run a read-only thermal transfer probe using existing `PersistentOverHeating` semantic meaning, explicit `BehaviourMode.Crewmate`, the unchanged locked Identity / World spine and the provisional Ship Architecture / Engineering specialist context.
+
+The existing deterministic semantic expression is:
+
+`Overheating is persisting.`
+
+Do not invent cause, module damage, heat percentage, Commander intention or corrective action.
+
+If thermal transfer succeeds, then evaluate whether a reusable Core-owned structured Expression envelope / context assembler has earned implementation.
+
+Do not build a generic domain-prompt framework before the second domain proves the shape.
+
+Guardian-mode transfer is a separate later test and must use an existing Judgement case that genuinely selects Guardian.
+
+---
 ## VOICE-00A - Local Commander Speech Input
 
 Status:
@@ -502,49 +545,30 @@ referent, distance metric or spatial scale.
 
 Status:
 
-**BOUNDED IMPLEMENTATION NEXT**
+**COMPLETED / SEALED**
 
-Established semantic target:
+Checkpoint:
 
-`InformationSubject.UnsoldExobiologyExpectedBaseValue`
+`2d1262fedb6812676b5338538ee11e4104326e1c`
 
-Current accepted surfaces:
-
-- `How much are we sitting on in exoscans?`
-- `What are the biologicals worth with no bonus?`
-
-Selected bounded new surface:
+The bounded Commander surface:
 
 `What's our exobiology worth before bonuses?`
 
-The semantic contract remains:
+now resolves to the established completed-unsold-exobiology catalogue base-value meaning.
 
-    completed unsold exobiology
-        ->
-    exact catalogue base value
-        ->
-    before bonuses
+Preserved boundaries include:
 
-Known-empty holdings remain a known empty ledger.
+- completed unsold holdings only;
+- catalogue base value before bonuses;
+- known-empty remains known empty;
+- incomplete catalogue truth remains unavailable rather than estimated.
 
-Incomplete catalogue truth remains unavailable rather than estimated.
+Later sealed work preserved the structured `InformationResolution`, added deterministic bounded conversational precision for the supported value family, and preserved an approved Core-owned Expression envelope.
 
-Explicit negative boundaries:
+Those later checkpoints are recorded in `SESSION_STATE.md`.
 
-- `What's our exobiology worth?`
-- `What's our exobiology worth with bonuses?`
-- `How much exobiology data do we have?`
-- `What are our scans worth before bonuses?`
-
-No new parser abstraction is approved.
-
-No fuzzy matching is approved.
-
-No model interpretation is approved.
-
-C5 should change Understanding tests and the bounded request interpreter only
-unless repository evidence proves otherwise.
-
+C5 is no longer active Understanding work.
 ---
 ## VOICE-00 Later Work
 

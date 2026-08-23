@@ -247,6 +247,9 @@ README.md
 
 Living specialist doctrine and records:
 
+ARGUS_EXPRESSION_GUIDANCE.md
+    → Model-neutral generative Expression guidance, validated context baselines and provisional specialist context-pack ownership.
+
 CORTEX_ARCHITECTURE.md
     → Cognitive responsibility architecture.
 
