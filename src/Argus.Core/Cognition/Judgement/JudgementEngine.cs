@@ -163,6 +163,166 @@ public sealed class JudgementEngine
     }
 
 
+    public ConversationJudgementResult Evaluate(
+        ConversationJudgementContext context)
+    {
+        ArgumentNullException.ThrowIfNull(
+            context);
+
+
+        // Unknown conversational meaning cannot earn authority.
+        if (
+            context.Interpretation.Kind ==
+                CommanderConversationRequestKind.Unknown
+        )
+        {
+            return new ConversationJudgementResult(
+                Judgement:
+                    new JudgementResult(
+                        Outcome:
+                            JudgementOutcome.Observe,
+                        Behaviour:
+                            BehaviourMode.Observer,
+                        ShouldCommunicate:
+                            false,
+                        RequiresImmediateAttention:
+                            false),
+                Authority:
+                    ConversationAuthority.None,
+                ResponseScope:
+                    ConversationResponseScope.None);
+        }
+
+
+        // FM-006 safety precedence remains true at the
+        // conversation-specific Judgement boundary.
+        //
+        // Safety may communicate, but it grants no authority
+        // to continue the displaced conversational request.
+        if (context.Attention ==
+            AttentionTarget.Safety)
+        {
+            return new ConversationJudgementResult(
+                Judgement:
+                    new JudgementResult(
+                        Outcome:
+                            JudgementOutcome.Interrupt,
+                        Behaviour:
+                            BehaviourMode.Guardian,
+                        ShouldCommunicate:
+                            true,
+                        RequiresImmediateAttention:
+                            true),
+                Authority:
+                    ConversationAuthority.None,
+                ResponseScope:
+                    ConversationResponseScope.None);
+        }
+
+
+        // A recognised non-critical conversational request
+        // does not automatically own the current moment.
+        //
+        // Conversation must own attention and Commander
+        // workload must permit ordinary communication.
+        if (
+            context.Attention !=
+                AttentionTarget.Conversation ||
+            context.Availability !=
+                CommanderAvailability.Available
+        )
+        {
+            return new ConversationJudgementResult(
+                Judgement:
+                    new JudgementResult(
+                        Outcome:
+                            JudgementOutcome.Defer,
+                        Behaviour:
+                            BehaviourMode.Observer,
+                        ShouldCommunicate:
+                            false,
+                        RequiresImmediateAttention:
+                            false),
+                Authority:
+                    ConversationAuthority.None,
+                ResponseScope:
+                    ConversationResponseScope.None);
+        }
+
+
+        // FM-007.
+        //
+        // Casual interaction earns brief conversational
+        // participation when Context supports the moment.
+        if (
+            context.Interpretation.Kind ==
+                CommanderConversationRequestKind.CasualInteraction
+        )
+        {
+            return new ConversationJudgementResult(
+                Judgement:
+                    new JudgementResult(
+                        Outcome:
+                            JudgementOutcome.Communicate,
+                        Behaviour:
+                            BehaviourMode.Crewmate,
+                        ShouldCommunicate:
+                            true,
+                        RequiresImmediateAttention:
+                            false),
+                Authority:
+                    ConversationAuthority.ConversationOnly,
+                ResponseScope:
+                    ConversationResponseScope.BriefDirectResponse);
+        }
+
+
+        // FM-008.
+        //
+        // ARGUS may engage conversationally with the subject,
+        // but may not perform any part of the generic task.
+        if (
+            context.Interpretation.Kind ==
+                CommanderConversationRequestKind.GenericTaskRequest
+        )
+        {
+            return new ConversationJudgementResult(
+                Judgement:
+                    new JudgementResult(
+                        Outcome:
+                            JudgementOutcome.Communicate,
+                        Behaviour:
+                            BehaviourMode.Crewmate,
+                        ShouldCommunicate:
+                            true,
+                        RequiresImmediateAttention:
+                            false),
+                Authority:
+                    ConversationAuthority.ConversationOnly,
+                ResponseScope:
+                    ConversationResponseScope.BriefDeflection);
+        }
+
+
+        // Future conversational meanings fail closed until an
+        // accepted scenario explicitly earns behaviour.
+        return new ConversationJudgementResult(
+            Judgement:
+                new JudgementResult(
+                    Outcome:
+                        JudgementOutcome.Observe,
+                    Behaviour:
+                        BehaviourMode.Observer,
+                    ShouldCommunicate:
+                        false,
+                    RequiresImmediateAttention:
+                        false),
+            Authority:
+                ConversationAuthority.None,
+            ResponseScope:
+                ConversationResponseScope.None);
+    }
+
     public JudgementResult Evaluate(
         AutonomousJudgementContext context)
     {
