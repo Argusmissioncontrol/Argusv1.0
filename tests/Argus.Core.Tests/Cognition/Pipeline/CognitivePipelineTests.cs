@@ -228,4 +228,173 @@ public sealed class CognitivePipelineTests
 "I can't do that from here.",
 result.Communication);
     }
+
+
+    [Fact]
+    public void Fm006_UnknownCasualRequestDuringFreshInterdiction_InterruptsAsGuardian()
+    {
+        var status =
+            new Argus.Core.Cognition.Perception.EliteStatus(
+                Timestamp:
+                    DateTimeOffset.Parse(
+                        "2026-08-23T20:00:00Z"),
+                SelectedWeapon:
+                    null,
+                SelectedWeaponLocalised:
+                    null,
+                Flags:
+                    1L << 23);
+
+        var freshness =
+            new Argus.Core.Cognition.Context.EliteStatusFreshnessContext(
+                HasSnapshot:
+                    true,
+                IsFresh:
+                    true,
+                Age:
+                    TimeSpan.FromSeconds(2));
+
+
+        CognitivePipelineResult result =
+            new CognitivePipeline()
+                .ProcessWithInformationKnowledgeAndMemoryResources(
+                    "Tell me a joke.",
+                    new CommanderState(),
+                    new UnsoldBiologicalHoldingsKnowledge(),
+                    locationMemoryResources:
+                        null,
+                    biologicalSweepResources:
+                        null,
+                    requestStatus:
+                        status,
+                    requestStatusFreshness:
+                        freshness);
+
+
+        Assert.Equal(
+            "We're being interdicted.",
+            result.Communication);
+
+        JudgementResult judgement =
+            Assert.IsType<JudgementResult>(
+                result.Judgement);
+
+        Assert.Equal(
+            JudgementOutcome.Interrupt,
+            judgement.Outcome);
+
+        Assert.Equal(
+            BehaviourMode.Guardian,
+            judgement.Behaviour);
+
+        Assert.True(
+            judgement.ShouldCommunicate);
+
+        Assert.True(
+            judgement.RequiresImmediateAttention);
+
+        Assert.Equal(
+            CommunicationExpressionEligibility.DeterministicOnly,
+            result.ExpressionEligibility);
+    }
+
+
+    [Fact]
+    public void Fm006_FreshInactiveInterdiction_DoesNotInventSafety()
+    {
+        var status =
+            new Argus.Core.Cognition.Perception.EliteStatus(
+                Timestamp:
+                    DateTimeOffset.Parse(
+                        "2026-08-23T20:00:00Z"),
+                SelectedWeapon:
+                    null,
+                SelectedWeaponLocalised:
+                    null,
+                Flags:
+                    0);
+
+        var freshness =
+            new Argus.Core.Cognition.Context.EliteStatusFreshnessContext(
+                HasSnapshot:
+                    true,
+                IsFresh:
+                    true,
+                Age:
+                    TimeSpan.FromSeconds(2));
+
+
+        CognitivePipelineResult result =
+            new CognitivePipeline()
+                .ProcessWithInformationKnowledgeAndMemoryResources(
+                    "Tell me a joke.",
+                    new CommanderState(),
+                    new UnsoldBiologicalHoldingsKnowledge(),
+                    locationMemoryResources:
+                        null,
+                    biologicalSweepResources:
+                        null,
+                    requestStatus:
+                        status,
+                    requestStatusFreshness:
+                        freshness);
+
+
+        Assert.Equal(
+            "I don't understand that yet.",
+            result.Communication);
+
+        Assert.Null(
+            result.Judgement);
+    }
+
+
+    [Fact]
+    public void Fm006_StaleActiveInterdiction_DoesNotInventCurrentSafety()
+    {
+        var status =
+            new Argus.Core.Cognition.Perception.EliteStatus(
+                Timestamp:
+                    DateTimeOffset.Parse(
+                        "2026-08-23T19:59:30Z"),
+                SelectedWeapon:
+                    null,
+                SelectedWeaponLocalised:
+                    null,
+                Flags:
+                    1L << 23);
+
+        var freshness =
+            new Argus.Core.Cognition.Context.EliteStatusFreshnessContext(
+                HasSnapshot:
+                    true,
+                IsFresh:
+                    false,
+                Age:
+                    TimeSpan.FromSeconds(30));
+
+
+        CognitivePipelineResult result =
+            new CognitivePipeline()
+                .ProcessWithInformationKnowledgeAndMemoryResources(
+                    "Tell me a joke.",
+                    new CommanderState(),
+                    new UnsoldBiologicalHoldingsKnowledge(),
+                    locationMemoryResources:
+                        null,
+                    biologicalSweepResources:
+                        null,
+                    requestStatus:
+                        status,
+                    requestStatusFreshness:
+                        freshness);
+
+
+        Assert.Equal(
+            "I don't understand that yet.",
+            result.Communication);
+
+        Assert.Null(
+            result.Judgement);
+    }
 }

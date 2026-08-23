@@ -95,6 +95,14 @@ public sealed class CognitivePipeline
     private readonly JudgementEngine _judgementEngine =
         new();
 
+    private readonly InterdictionAttentionResolver
+        _interdictionAttentionResolver =
+            new();
+
+    private readonly AutonomousJudgementExpression
+        _autonomousJudgementExpression =
+            new();
+
     private readonly MemoryLocationReferentResolver
         _memoryLocationReferentResolver =
             new();
@@ -259,7 +267,11 @@ public sealed class CognitivePipeline
             SystemPositionKnowledge?
                 systemPositions = null,
             BodyEnvironmentKnowledge?
-                bodyEnvironment = null)
+                bodyEnvironment = null,
+            EliteStatus?
+                requestStatus = null,
+            EliteStatusFreshnessContext?
+                requestStatusFreshness = null)
     {
         ArgumentNullException.ThrowIfNull(
             unsoldBiologicalHoldings);
@@ -280,7 +292,9 @@ public sealed class CognitivePipeline
             biologicalSweepResources,
             biologicalSurvey,
             systemPositions,
-            bodyEnvironment);
+            bodyEnvironment,
+            requestStatus,
+            requestStatusFreshness);
     }
 
     /// <summary>
@@ -337,7 +351,11 @@ public sealed class CognitivePipeline
                 null,
         BodyEnvironmentKnowledge?
             bodyEnvironment =
-                null)
+                null,
+        EliteStatus?
+            requestStatus = null,
+        EliteStatusFreshnessContext?
+            requestStatusFreshness = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(
             commanderText);
@@ -482,6 +500,22 @@ public sealed class CognitivePipeline
         if (intentInterpretation.CandidateIntent ==
             CommanderIntent.Unknown)
         {
+            // FM-006: an otherwise-unhandled casual Commander
+            // request must not displace verified-current Safety.
+            //
+            // Mission Control supplies evidence only.
+            // Core owns Context, Judgement and meaning.
+            CognitivePipelineResult? requestTimeSafety =
+                ProcessRequestTimeSafety(
+                    requestStatus,
+                    requestStatusFreshness);
+
+            if (requestTimeSafety is not null)
+            {
+                return requestTimeSafety;
+            }
+
+
             return new CognitivePipelineResult(
                 Communication:
                     "I don't understand that yet.",
@@ -499,6 +533,82 @@ public sealed class CognitivePipeline
             operationalFacts);
     }
 
+
+    private CognitivePipelineResult? ProcessRequestTimeSafety(
+        EliteStatus? status,
+        EliteStatusFreshnessContext? statusFreshness)
+    {
+        if (statusFreshness is null)
+        {
+            return null;
+        }
+
+
+        AutonomousAttentionResolution? attention =
+            _interdictionAttentionResolver.Resolve(
+                status,
+                statusFreshness);
+
+
+        if (
+            attention is null ||
+            attention.Attention !=
+                AttentionTarget.Safety
+        )
+        {
+            return null;
+        }
+
+
+        // Context has already established the current concern.
+        //
+        // These procedure-specific values remain Unknown because
+        // FM-006 is not inventing a docking or landing request.
+        var judgementContext =
+            new JudgementContext(
+                CommanderIntent:
+                    CommanderIntent.Unknown,
+                Attention:
+                    attention.Attention,
+                TargetClarity:
+                    TargetClarity.Unknown,
+                ProcedureAvailability:
+                    ProcedureAvailability.Unknown,
+                OperationalSafety:
+                    OperationalSafety.Unknown);
+
+
+        JudgementResult judgement =
+            _judgementEngine.Evaluate(
+                judgementContext);
+
+
+        // Preserve the already-established semantic reason for
+        // deterministic Expression. Expression owns wording only.
+        var expressionContext =
+            new AutonomousJudgementContext(
+                Attention:
+                    attention.Attention,
+                AttentionReason:
+                    attention.Reason,
+                Availability:
+                    CommanderAvailability.Unavailable,
+                Significance:
+                    AutonomousAttentionSignificance.Noteworthy);
+
+
+        string? communication =
+            _autonomousJudgementExpression.Express(
+                expressionContext,
+                judgement);
+
+
+        return new CognitivePipelineResult(
+            Communication:
+                communication,
+            Judgement:
+                judgement);
+    }
 
     private CognitivePipelineResult ProcessMemoryRequest(
         CommanderMemoryRequest memoryRequest,
